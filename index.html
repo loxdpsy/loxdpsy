@@ -377,8 +377,8 @@ section[id],article[id]{scroll-margin-top:calc(var(--nav-h) + 20px)}
 .hero__sub strong{color:var(--text);font-weight:600}
 .hero__cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:24px}
 
-.hero__crest{display:grid;place-items:center;max-width:290px;margin-inline:auto}
-.hero__crest svg{width:100%;height:auto}
+.hero__crest{display:flex;flex-direction:column;align-items:center;justify-content:center;max-width:296px;width:100%;margin-inline:auto;position:relative;z-index:2}
+.hero__crest > svg{width:100%;height:auto}
 
 .hero__meta{
   display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:1px;
@@ -3736,6 +3736,280 @@ html[data-theme="dawn"] .phase-banners__sub{color:#4b4338 !important}
 html[data-theme="dawn"] #chron-path-bar span{color:#5e4214 !important}
 html[data-theme="dawn"] .chron-hdr svg,
 html[data-theme="dawn"] #paimon-clock-pill svg{color:#7c5a1f !important}
+/* ==========================================================================
+   PR #11 — Bugfixes, Vibrant Element Crests, Unclipped Weapon Thumbs & Mobile UX
+   ========================================================================== */
+
+/* 1. Hard-prevent giant Paimon Clock compass SVG & any hero overlap (image-49) */
+.hero__crest{
+  height:auto !important;width:100% !important;max-width:316px !important;
+  padding-bottom:4px;overflow:visible !important;
+}
+.paimon-clock{
+  position:relative;width:304px;height:304px;flex:none;
+  display:flex;align-items:center;justify-content:center;
+}
+.paimon-clock__bar{
+  position:relative;z-index:5;display:inline-flex !important;align-items:center !important;
+  justify-content:center !important;gap:7px !important;margin-top:10px !important;
+  max-width:100%;white-space:nowrap;
+}
+.paimon-clock__bar svg,
+.paimon-clock__bar svg.gi-ico,
+#paimon-clock-pill svg{
+  width:15px !important;height:15px !important;min-width:15px !important;max-width:15px !important;
+  flex:0 0 15px !important;display:inline-block !important;vertical-align:middle;
+}
+.hero__meta{position:relative;z-index:2;margin-top:clamp(28px, 3.8vw, 44px) !important}
+
+/* 2. Vibrant Element-Colored Crest Icon & Crisp Weapon Crest (image-46 & image-51) */
+.csg-badge-tl,
+.csg-badge-tr{
+  width:46px !important;height:46px !important;border-radius:50% !important;
+  display:flex !important;align-items:center !important;justify-content:center !important;
+  backdrop-filter:blur(6px);transition:transform .18s ease, box-shadow .18s ease;
+}
+.csg-badge-tl{
+  background:radial-gradient(circle at 38% 32%, rgba(44,56,84,.94), rgba(14,20,34,.96)) !important;
+  border:1.5px solid rgba(216,195,148,.62) !important;
+  color:#f5efe3 !important;
+  box-shadow:0 4px 14px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.08);
+}
+.csg-badge-tl svg{width:23px !important;height:23px !important;fill:#f5efe3 !important;color:#f5efe3 !important;display:block}
+.csg-badge-tr{
+  background:radial-gradient(circle at 40% 35%, color-mix(in srgb, var(--csg-el, #9ad8ff) 28%, #18233a), rgba(10,16,28,.95)) !important;
+  border:1.8px solid var(--csg-el, #9ad8ff) !important;
+  color:var(--csg-el, #9ad8ff) !important;
+  box-shadow:0 0 18px color-mix(in srgb, var(--csg-el, #9ad8ff) 38%, transparent), 0 4px 12px rgba(0,0,0,.5);
+}
+.csg-badge-tr svg,
+.csg-badge-tr svg path{
+  width:25px !important;height:25px !important;
+  fill:var(--csg-el, #9ad8ff) !important;
+  filter:drop-shadow(0 0 6px color-mix(in srgb, var(--csg-el, #9ad8ff) 55%, transparent));
+  display:block;
+}
+.csg-badge-tl:hover,.csg-badge-tr:hover{transform:scale(1.06)}
+
+/* 3. Unclipped Full Weapon Circular Selector Thumbnails (image-52 matching image-50) */
+.sc-thumb{
+  width:56px !important;height:56px !important;padding:2px !important;
+  border-radius:50% !important;overflow:hidden;flex:0 0 auto;
+}
+.sc-thumb--weapon{
+  width:64px !important;height:64px !important;padding:6px !important;
+  border:2px solid rgba(216,195,148,.48) !important;
+  background:radial-gradient(circle at 50% 45%, #2a3a5c 0%, #141e33 65%, #0c1220 100%) !important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08), 0 4px 12px rgba(0,0,0,.34);
+}
+.sc-thumb--weapon[aria-selected="true"]{
+  border-color:#f4d382 !important;
+  background:radial-gradient(circle at 50% 45%, #3b4f78 0%, #1d2a45 70%, #11192b 100%) !important;
+  box-shadow:0 0 0 2px rgba(244,211,130,.28), 0 6px 16px rgba(0,0,0,.45) !important;
+}
+.sc-thumb--weapon img.sc-thumb__weap-img{
+  width:46px !important;height:46px !important;
+  max-width:46px !important;max-height:46px !important;
+  object-fit:contain !important;object-position:center center !important;
+  border-radius:0 !important;padding:0 !important;margin:auto !important;
+  background:transparent !important;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.68));
+}
+.sc-thumb__elem-dot{
+  right:2px !important;bottom:2px !important;width:12px !important;height:12px !important;
+  border:1.8px solid #0e1626 !important;
+}
+
+/* 4. Banner Hub inline 5★ weapon thumbnails */
+.phase-weap-chip--ico{
+  display:inline-flex !important;align-items:center !important;gap:8px !important;
+  padding:5px 11px 5px 6px !important;
+}
+.phase-weap-chip--ico img{
+  width:28px;height:28px;border-radius:50%;object-fit:contain;padding:2px;
+  background:radial-gradient(circle, #2a3a5c, #111827);
+  border:1px solid rgba(216,195,148,.46);flex:0 0 28px;display:block;
+}
+
+/* 5. Build Sheet left-edge guard, scrollable 4–5 weapon list, hover mat chips, team cards */
+html, body{overflow-x:clip;max-width:100%}
+.showcase-shell,.csg-wrap,.csg-topbar,.csg-grid,.csg-col,.csg-teams{
+  box-sizing:border-box;min-width:0;max-width:100%;
+}
+.csg-wrap{width:100%;padding:0}
+.csg-grid > *{min-width:0}
+#csg-weap-list{
+  max-height:288px;overflow-y:auto;padding-right:3px;scrollbar-width:thin;
+  scrollbar-color:rgba(216,195,148,.4) transparent;
+}
+.csg-item-ico--weap{
+  background:radial-gradient(circle, #28385a, #101727) !important;
+}
+.csg-item-ico--weap img{
+  width:34px !important;height:34px !important;object-fit:contain !important;
+}
+.csg-mat{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  padding:4px !important;
+  background:radial-gradient(circle at 50% 35%, rgba(34,47,74,.92), rgba(12,18,32,.96)) !important;
+  border:1.3px solid rgba(216,195,148,.42) !important;
+  transition:transform .15s ease, border-color .15s ease;
+}
+.csg-mat:hover{transform:translateY(-2px);border-color:var(--csg-el, #f0cf80) !important}
+.csg-mat img{width:100%;height:100%;object-fit:contain;display:block}
+.csg-tab-cnt{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:19px;height:18px;padding:0 5px;margin-left:5px;border-radius:999px;
+  font-family:var(--mono);font-size:10px;font-weight:700;
+  background:rgba(216,195,148,.22);border:1px solid rgba(216,195,148,.52);color:#f3d796;
+}
+.csg-teams{
+  display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:12px;padding:18px 20px;
+}
+.csg-team-card{
+  display:flex;flex-direction:column;gap:10px;padding:13px 14px;border-radius:11px;
+  background:linear-gradient(160deg, rgba(22,30,48,.92) 0%, rgba(14,20,34,.96) 100%);
+  border:1px solid rgba(216,195,148,.24);transition:border-color .16s ease, transform .16s ease;
+}
+.csg-team-card:hover{border-color:rgba(216,195,148,.62);transform:translateY(-1px)}
+.csg-team-card.is-primary{border-color:rgba(216,195,148,.58);box-shadow:inset 0 1px 0 rgba(244,218,154,.18)}
+.csg-team-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.csg-team-title{font-family:var(--gi-display);font-size:13px;font-weight:700;color:#f7f0e2}
+.csg-team-row{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:8px}
+.csg-team-u{
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;min-width:0;
+}
+.csg-team-ava{
+  width:46px;height:46px;border-radius:50%;overflow:hidden;
+  border:2px solid var(--u-el, #d8c394);
+  background:radial-gradient(circle, #2a3958, #121a2b);
+  display:flex;align-items:center;justify-content:center;flex:none;
+  box-shadow:0 2px 8px rgba(0,0,0,.42);
+}
+.csg-team-ava img{width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block}
+.csg-team-abbr{font-family:var(--gi-display);font-size:12px;font-weight:700;color:var(--u-el, #f2ece1)}
+.csg-team-u strong{font-size:11px;color:#f3ece0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.csg-team-u small{font-size:9.5px;color:#9eb0c9;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.csg-team-note{margin:0;font-size:11.3px;line-height:1.48;color:#c3d0e3}
+.csg-team-rot{
+  font-family:var(--mono);font-size:10.3px;line-height:1.45;color:#e8d8b5;
+  padding:6px 9px;border-radius:7px;background:rgba(9,13,24,.72);
+  border:1px solid rgba(216,195,148,.22);overflow-wrap:anywhere;
+}
+
+/* Light theme (Paimon Dawn) parity for new PR #11 elements */
+html[data-theme="dawn"] .csg-team-card{
+  background:linear-gradient(160deg, rgba(255,252,245,.96), rgba(244,237,223,.96)) !important;
+  border-color:rgba(138,108,58,.32) !important;
+}
+html[data-theme="dawn"] .csg-team-title{color:#261f16 !important}
+html[data-theme="dawn"] .csg-team-u strong{color:#261f16 !important}
+html[data-theme="dawn"] .csg-team-u small{color:#5e5242 !important}
+html[data-theme="dawn"] .csg-team-note{color:#41372b !important}
+html[data-theme="dawn"] .csg-team-rot{
+  background:rgba(229,218,196,.72) !important;color:#3d2f18 !important;
+  border-color:rgba(138,108,58,.32) !important;
+}
+html[data-theme="dawn"] .csg-tab-cnt{
+  background:rgba(154,116,44,.16) !important;color:#6c4e17 !important;border-color:rgba(154,116,44,.42) !important;
+}
+html[data-theme="dawn"] .sc-thumb--weapon{
+  background:radial-gradient(circle at 50% 45%, #374a6e 0%, #1c2842 100%) !important;
+}
+
+/* 6. Comprehensive Mobile & Phone Compatibility (<=960px, <=860px, <=720px, <=520px, <=390px) */
+@media (max-width:960px){
+  .csg-grid{
+    grid-template-columns:1fr !important;min-height:auto !important;
+    padding:14px 14px 12px !important;gap:14px !important;
+  }
+  /* Show character art, vibrant element crest & mats FIRST on tablets/phones! */
+  .csg-grid > .csg-stage{order:-1;min-height:330px !important}
+  .csg-teams{grid-template-columns:1fr !important;padding:12px 14px !important}
+  .csg-weap-pop{
+    position:static !important;width:100% !important;max-width:100% !important;
+    margin-top:8px !important;transform:none !important;
+  }
+}
+
+@media (max-width:860px){
+  /* Keep compact Paimon Time Clock visible & centered on mobile without clipping! */
+  .hero__crest{
+    display:flex !important;min-height:auto !important;height:auto !important;
+    max-width:250px !important;margin:14px auto 4px !important;
+  }
+  .paimon-clock{width:220px !important;height:220px !important}
+  .hero__pfp-ring{width:104px !important;height:104px !important}
+  .hero__grid{gap:18px !important}
+  .chron-grid{grid-template-columns:repeat(3, minmax(0, 1fr)) !important}
+}
+
+@media (max-width:720px){
+  .wrap, .container{padding-inline:14px !important}
+  .topbar__inner{padding-inline:12px !important;gap:8px !important}
+  .showcase-head, .showcase-shell > div:first-child{
+    flex-direction:column !important;align-items:stretch !important;gap:10px !important;
+  }
+  .seg-pills{width:100%;justify-content:center}
+  .seg-pill{flex:1 1 auto;text-align:center;min-height:36px;padding:7px 10px !important;font-size:11.5px !important}
+  .csg-topbar{
+    flex-direction:column !important;align-items:flex-start !important;
+    gap:10px !important;padding:12px 14px !important;
+  }
+  .csg-top-tabs{width:100%;justify-content:space-between;gap:8px}
+  .csg-top-tab{font-size:11.8px !important;padding:6px 2px !important;min-height:36px}
+  .csg-top-tab[aria-selected="true"]::after{bottom:-4px !important}
+  .csg-roles{width:100%;justify-content:center}
+  .csg-brand-r{width:100%;justify-content:space-between}
+  .csg-footer{
+    flex-direction:column !important;align-items:center !important;
+    gap:12px !important;padding:12px 14px !important;
+  }
+  .csg-footer > div:last-child{width:100%;justify-content:center}
+  .csg-footer .btn{flex:1 1 140px;justify-content:center;min-height:38px}
+  .gi-handbook{padding:12px !important;border-radius:12px !important}
+  .gi-handbook__pages{padding:14px 12px !important}
+  .gi-handbook__quill{display:none !important}
+  .nations-ribbon__row{display:grid !important;grid-template-columns:repeat(3, minmax(0, 1fr)) !important;gap:6px !important}
+  .phase-banners__grid{grid-template-columns:1fr !important}
+  .phase-cards{grid-template-columns:repeat(2, minmax(0, 1fr)) !important;gap:8px !important}
+  .reset-guide__tabs, .banner-hub-tabs{
+    display:flex !important;flex-wrap:wrap !important;gap:6px !important;width:100% !important;
+  }
+  .reset-guide__tab, .banner-hub-tabs .seg-pill{flex:1 1 auto;min-height:36px;font-size:11px !important;justify-content:center}
+  .reset-guide__list{grid-template-columns:1fr !important}
+  .sc-thumbs-row{justify-content:center !important;gap:8px !important}
+}
+
+@media (max-width:520px){
+  .hero__title{font-size:clamp(26px, 8.2vw, 34px) !important;line-height:1.12 !important}
+  .hero__cta{flex-direction:column;align-items:stretch}
+  .hero__cta .btn{justify-content:center;min-height:42px}
+  .hero__meta{grid-template-columns:repeat(2, minmax(0, 1fr)) !important}
+  .chron-grid{grid-template-columns:repeat(2, minmax(0, 1fr)) !important;gap:8px !important}
+  .phase-cards{grid-template-columns:1fr !important}
+  .phase-weap-chip--ico{width:100%;justify-content:flex-start}
+  .csg-team-row{gap:5px !important}
+  .csg-team-ava{width:38px !important;height:38px !important}
+  .csg-team-u strong{font-size:10px !important}
+  .csg-team-u small{font-size:8.6px !important}
+  .csg-mat{width:46px !important;height:46px !important}
+  .csg-badge-tl,.csg-badge-tr{width:40px !important;height:40px !important}
+  .csg-badge-tr svg,.csg-badge-tr svg path{width:21px !important;height:21px !important}
+  .sc-thumb{width:50px !important;height:50px !important}
+  .sc-thumb--weapon{width:56px !important;height:56px !important}
+  .sc-thumb--weapon img.sc-thumb__weap-img{width:40px !important;height:40px !important;max-width:40px !important;max-height:40px !important}
+  #csg-weap-list{max-height:none !important;overflow-y:visible !important}
+  .paimon-clock__bar{font-size:10.5px !important;padding:4px 9px !important}
+}
+
+@media (max-width:390px){
+  .hero__meta{grid-template-columns:1fr !important}
+  .nations-ribbon__row{grid-template-columns:repeat(3, minmax(0, 1fr)) !important}
+  .csg-top-tab{font-size:11px !important}
+  .csg-name{font-size:14px !important;letter-spacing:.08em !important}
+}
+
 </style>
 </head>
 <body>
@@ -4786,15 +5060,9 @@ html[data-theme="dawn"] #paimon-clock-pill svg{color:#7c5a1f !important}
             <button class="showcase-mode-tab" id="sc-mode-weap" type="button" role="tab" aria-selected="false">Weapon</button>
           </div>
 
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
-            <div class="seg-pills" id="sc-layout-pills" role="tablist" aria-label="Character layout style">
-              <button class="seg-pill" id="sc-lay-guide" type="button" role="tab" aria-selected="true" title="3-column interactive Build Sheet (Artifacts, Weapons, Level Slider &amp; Teams)">Build Sheet</button>
-              <button class="seg-pill" id="sc-lay-classic" type="button" role="tab" aria-selected="false" title="Classic story card &amp; lore view">Classic Card</button>
-            </div>
-            <div class="seg-pills" role="tablist" aria-label="Showcase source">
-              <button class="seg-pill" id="sc-src-v73" type="button" role="tab" aria-selected="true">Version 7.3 Preview</button>
-              <button class="seg-pill" id="sc-src-enka" type="button" role="tab" aria-selected="false">My Showcase (4)</button>
-            </div>
+          <div class="seg-pills" role="tablist" aria-label="Showcase source">
+            <button class="seg-pill" id="sc-src-v73" type="button" role="tab" aria-selected="true">Version 7.3 Preview</button>
+            <button class="seg-pill" id="sc-src-enka" type="button" role="tab" aria-selected="false">My Showcase (4)</button>
           </div>
         </div>
 
@@ -4803,7 +5071,7 @@ html[data-theme="dawn"] #paimon-clock-pill svg{color:#7c5a1f !important}
           <div class="csg-topbar">
             <div class="csg-top-tabs" role="tablist" aria-label="Build sheet tabs">
               <button class="csg-top-tab" type="button" role="tab" data-csgtab="build" aria-selected="true">Artifacts &amp; Weapons</button>
-              <button class="csg-top-tab" type="button" role="tab" data-csgtab="teams" aria-selected="false">Recommended Teams</button>
+              <button class="csg-top-tab" type="button" role="tab" data-csgtab="teams" aria-selected="false">Recommended Teams <span class="csg-tab-cnt" id="csg-teams-cnt">4</span></button>
             </div>
             <div class="csg-roles" id="csg-roles" role="tablist" aria-label="Build role"></div>
             <div class="csg-brand-r">
@@ -5779,8 +6047,8 @@ html[data-theme="dawn"] #paimon-clock-pill svg{color:#7c5a1f !important}
                 </button>
               </div>
               <div class="phase-weaps">
-                <button class="phase-weap-chip" type="button" data-open-weap="Silverdawn">Silverdawn <small>5★ Bow</small></button>
-                <button class="phase-weap-chip" type="button" data-open-weap="Torrents of Spring">Torrents of Spring <small>5★ Claymore</small></button>
+                <button class="phase-weap-chip phase-weap-chip--ico" type="button" data-open-weap="Silverdawn"><img class="js-resilient-img" src="https://static.nanoka.cc/assets/gi/UI_Gacha_EquipIcon_Bow_Ullr.webp" data-fallbacks="https://static.wikia.nocookie.net/gensin-impact/images/9/9b/Weapon_Silverdawn.png/revision/latest?cb=20261204132413|https://static.nanoka.cc/assets/gi/UI_EquipIcon_Bow_Ullr.webp" alt="Silverdawn" referrerpolicy="no-referrer"><span>Silverdawn <small>5★ Bow</small></span></button>
+                <button class="phase-weap-chip phase-weap-chip--ico" type="button" data-open-weap="Torrents of Spring"><img class="js-resilient-img" src="https://static.nanoka.cc/assets/gi/UI_Gacha_EquipIcon_Claymore_Anchor.webp" data-fallbacks="https://static.wikia.nocookie.net/gensin-impact/images/2/23/Weapon_Torrents_of_Spring.png/revision/latest?cb=20261204132415|https://static.nanoka.cc/assets/gi/UI_EquipIcon_Claymore_Anchor.webp" alt="Torrents of Spring" referrerpolicy="no-referrer"><span>Torrents of Spring <small>5★ Claymore</small></span></button>
               </div>
             </div>
 
@@ -5829,8 +6097,8 @@ html[data-theme="dawn"] #paimon-clock-pill svg{color:#7c5a1f !important}
                 </button>
               </div>
               <div class="phase-weaps">
-                <button class="phase-weap-chip" type="button" data-open-weap="Angelos' Heptades">Angelos' Heptades <small>5★ Catalyst</small></button>
-                <button class="phase-weap-chip" type="button" data-open-weap="Gest of the Mighty Wolf">Gest of the Mighty Wolf <small>5★ Claymore</small></button>
+                <button class="phase-weap-chip phase-weap-chip--ico" type="button" data-open-weap="Angelos' Heptades"><img class="js-resilient-img" src="https://static.nanoka.cc/assets/gi/UI_EquipIcon_Catalyst_FairyGarden.webp" data-fallbacks="https://static.wikia.nocookie.net/gensin-impact/images/3/3d/Weapon_Angelos%27_Heptades.png/revision/latest?cb=20260520092859" alt="Angelos' Heptades" referrerpolicy="no-referrer"><span>Angelos' Heptades <small>5★ Catalyst</small></span></button>
+                <button class="phase-weap-chip phase-weap-chip--ico" type="button" data-open-weap="Gest of the Mighty Wolf"><img class="js-resilient-img" src="https://static.nanoka.cc/assets/gi/UI_Gacha_EquipIcon_Claymore_EnsisAquilonis.webp" data-fallbacks="https://static.wikia.nocookie.net/gensin-impact/images/3/3b/Weapon_Gest_of_the_Mighty_Wolf.png/revision/latest?cb=20260225040155|https://static.nanoka.cc/assets/gi/UI_EquipIcon_Claymore_EnsisAquilonis.webp" alt="Gest of the Mighty Wolf" referrerpolicy="no-referrer"><span>Gest of the Mighty Wolf <small>5★ Claymore</small></span></button>
               </div>
             </div>
           </div>
@@ -5849,7 +6117,7 @@ html[data-theme="dawn"] #paimon-clock-pill svg{color:#7c5a1f !important}
                   <div class="phase-unit__banner" data-el="Geo">
                     <img class="js-resilient-img is-splash-fallback"
                       src="https://static.nanoka.cc/assets/gi/UI_Gacha_AvatarImg_Zibai.webp"
-                      data-fallbacks="https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Zibai.webp|https://enka.network/ui/UI_AvatarIcon_Zibai.png"
+                      data-fallbacks="https://static.wikia.nocookie.net/gensin-impact/images/f/fb/Zibai_Card.png/revision/latest?cb=20251211040212|https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Zibai.webp|https://enka.network/ui/UI_AvatarIcon_Zibai.png"
                       data-fallback-label="Zibai · Geo Sword"
                       alt="Zibai Event Wish: Harmonious Abundance" referrerpolicy="no-referrer">
                     <span class="phase-unit__pill">LIVE &middot; RERUN</span>
@@ -5864,7 +6132,7 @@ html[data-theme="dawn"] #paimon-clock-pill svg{color:#7c5a1f !important}
                   <div class="phase-unit__banner" data-el="Geo">
                     <img class="js-resilient-img is-splash-fallback"
                       src="https://static.nanoka.cc/assets/gi/UI_Gacha_AvatarImg_Linnea.webp"
-                      data-fallbacks="https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Linnea.webp|https://enka.network/ui/UI_AvatarIcon_Linnea.png"
+                      data-fallbacks="https://static.wikia.nocookie.net/gensin-impact/images/3/31/Linnea_Card.png/revision/latest?cb=20260306040439|https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Linnea.webp|https://enka.network/ui/UI_AvatarIcon_Linnea.png"
                       data-fallback-label="Linnea · Geo Bow"
                       alt="Linnea Event Wish: Ya-hoho! Compendium" referrerpolicy="no-referrer">
                     <span class="phase-unit__pill">LIVE &middot; RERUN</span>
@@ -5890,8 +6158,8 @@ html[data-theme="dawn"] #paimon-clock-pill svg{color:#7c5a1f !important}
               </div>
               <p class="resin-note" style="margin:0 0 10px">Featured 5★ signature weapons paired with Zibai &amp; Linnea (0/1 Fate Point Epitomized Path):</p>
               <div class="phase-weaps" style="margin-bottom:12px">
-                <span class="phase-weap-chip">Lightbearing Moonshard <small>5★ Sword · Zibai</small></span>
-                <span class="phase-weap-chip">Golden Frostbound Oath <small>5★ Bow · Linnea</small></span>
+                <span class="phase-weap-chip phase-weap-chip--ico"><img class="js-resilient-img" src="https://static.wikia.nocookie.net/gensin-impact/images/f/f6/Weapon_Lightbearing_Moonshard.png/revision/latest?cb=20260203180102" alt="Lightbearing Moonshard" referrerpolicy="no-referrer"><span>Lightbearing Moonshard <small>5★ Sword &middot; Zibai</small></span></span>
+                <span class="phase-weap-chip phase-weap-chip--ico"><img class="js-resilient-img" src="https://static.wikia.nocookie.net/gensin-impact/images/c/c8/Weapon_Golden_Frostbound_Oath.png/revision/latest?cb=20260408171816" alt="Golden Frostbound Oath" referrerpolicy="no-referrer"><span>Golden Frostbound Oath <small>5★ Bow &middot; Linnea</small></span></span>
               </div>
               <div class="chron-path-bar">
                 <span><strong>Running alongside:</strong> Natlan Chronicled Wish (<em>Names Forged Beneath Blazing Skies</em>) with 5 limited 5★ Natlan characters &amp; weapons.</span>
@@ -7907,7 +8175,7 @@ const CONFIG = {
   }
   function makeElemSvg(element) {
     const svg = makeSvgEl('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' });
-    svg.appendChild(makeSvgEl('path', { d: ELEM_PATHS[element] || ELEM_PATHS.Cryo }));
+    svg.appendChild(makeSvgEl('path', { d: ELEM_PATHS[element] || ELEM_PATHS.Cryo, fill: 'currentColor' }));
     return svg;
   }
   const ELEM_RESONANCES = {
@@ -8638,13 +8906,31 @@ const CONFIG = {
         b.setAttribute('aria-selected', String(idx === scState.index));
         b.setAttribute('title', `${it.name} (${it.element} · ${it.weaponType})`);
         b.setAttribute('aria-label', it.name);
+        const preferFullGacha = isW && it.splashUrl && /static\.nanoka\.cc\/assets\/gi\/UI_Gacha_EquipIcon_(Bow|Claymore|Polearm|Sword)_/.test(it.splashUrl);
+        const fandomWeapFb = {
+          Silverdawn: 'https://static.wikia.nocookie.net/gensin-impact/images/9/9b/Weapon_Silverdawn.png/revision/latest?cb=20261204132413',
+          'Torrents of Spring': 'https://static.wikia.nocookie.net/gensin-impact/images/2/23/Weapon_Torrents_of_Spring.png/revision/latest?cb=20261204132415',
+          "Angelos' Heptades": 'https://static.wikia.nocookie.net/gensin-impact/images/3/3d/Weapon_Angelos%27_Heptades.png/revision/latest?cb=20260520092859',
+          'Gest of the Mighty Wolf': 'https://static.wikia.nocookie.net/gensin-impact/images/3/3b/Weapon_Gest_of_the_Mighty_Wolf.png/revision/latest?cb=20260225040155',
+          Azurelight: 'https://static.wikia.nocookie.net/gensin-impact/images/b/bd/Weapon_Azurelight.png/revision/latest?cb=20250618034648',
+          'Hymn of the Maelstrom': 'https://static.wikia.nocookie.net/gensin-impact/images/1/1d/Weapon_Hymn_of_the_Maelstrom.png/revision/latest?cb=20260923221340'
+        }[it.name];
         const tUrls = isW
-          ? [
-              ...(Array.isArray(it.iconUrls) ? it.iconUrls : []),
-              it.iconUrl,
-              ...(Array.isArray(it.splashUrls) ? it.splashUrls.filter((u) => !/Version_7\.3_Weapons_/.test(u)) : []),
-              it.splashUrl
-            ].filter(Boolean)
+          ? (preferFullGacha
+              ? [
+                  it.splashUrl,
+                  ...(Array.isArray(it.splashUrls) ? it.splashUrls.filter((u) => !/Version_7\.3_Weapons_/.test(u)) : []),
+                  fandomWeapFb,
+                  ...(Array.isArray(it.iconUrls) ? it.iconUrls : []),
+                  it.iconUrl
+                ]
+              : [
+                  ...(Array.isArray(it.iconUrls) ? it.iconUrls : []),
+                  it.iconUrl,
+                  fandomWeapFb,
+                  ...(Array.isArray(it.splashUrls) ? it.splashUrls.filter((u) => !/Version_7\.3_Weapons_/.test(u)) : []),
+                  it.splashUrl
+                ]).filter(Boolean)
           : [
               ...(Array.isArray(it.iconUrls) ? it.iconUrls : []),
               it.iconUrl
@@ -13752,11 +14038,11 @@ const CONFIG = {
       { n: 'Kinich', el: 'Dendro',  col: '#9be070', w: 'Claymore', sig: 'Fang of the Mountain King', img: ['https://enka.network/ui/UI_AvatarIcon_Kinich.png', 'https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Kinich.webp'] }
     ];
     const CHRON_WEAPS = [
-      { n: 'Vivid Notions', el: 'Catalyst', col: '#c7a4f7', w: '5★ Signature', sig: 'For Varesa', img: ['https://enka.network/ui/UI_EquipIcon_Catalyst_Varesa.png', 'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Catalyst_Varesa.webp'] },
-      { n: "Astral Vulture's", el: 'Bow', col: '#79d4bc', w: '5★ Signature', sig: 'For Chasca', img: ['https://enka.network/ui/UI_EquipIcon_Bow_Qoyllorsina.png', 'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Bow_Qoyllorsina.webp'] },
-      { n: 'Peak Patrol Song', el: 'Sword', col: '#f0c66c', w: '5★ Signature', sig: 'For Xilonen', img: ['https://enka.network/ui/UI_EquipIcon_Sword_Xilonen.png', 'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Sword_Xilonen.webp'] },
+      { n: 'Vivid Notions', el: 'Catalyst', col: '#c7a4f7', w: '5★ Signature', sig: 'For Varesa', img: ['https://static.wikia.nocookie.net/gensin-impact/images/6/63/Weapon_Vivid_Notions.png/revision/latest?cb=20250326200027', 'https://static.wikia.nocookie.net/gensin-impact/images/6/63/Weapon_Vivid_Notions.png/revision/latest'] },
+      { n: "Astral Vulture's", el: 'Bow', col: '#79d4bc', w: '5★ Signature', sig: 'For Chasca', img: ["https://static.wikia.nocookie.net/gensin-impact/images/9/97/Weapon_Astral_Vulture%27s_Crimson_Plumage.png/revision/latest?cb=20241123040025", "https://static.wikia.nocookie.net/gensin-impact/images/9/97/Weapon_Astral_Vulture%27s_Crimson_Plumage.png/revision/latest"] },
+      { n: 'Peak Patrol Song', el: 'Sword', col: '#f0c66c', w: '5★ Signature', sig: 'For Xilonen', img: ['https://static.wikia.nocookie.net/gensin-impact/images/b/b4/Weapon_Peak_Patrol_Song.png/revision/latest?cb=20241009015437', 'https://static.wikia.nocookie.net/gensin-impact/images/b/b4/Weapon_Peak_Patrol_Song.png/revision/latest'] },
       { n: "Surf's Up", el: 'Catalyst', col: '#7eb8f7', w: '5★ Signature', sig: 'For Mualani', img: ['https://enka.network/ui/UI_EquipIcon_Catalyst_MechaPufferfish.png', 'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Catalyst_MechaPufferfish.webp'] },
-      { n: 'Fang of the Mountain', el: 'Claymore', col: '#9be070', w: '5★ Signature', sig: 'For Kinich', img: ['https://enka.network/ui/UI_EquipIcon_Claymore_EmeraldSword.png', 'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Claymore_EmeraldSword.webp'] }
+      { n: 'Fang of the Mountain', el: 'Claymore', col: '#9be070', w: '5★ Signature', sig: 'For Kinich', img: ['https://enka.network/ui/UI_EquipIcon_Claymore_EmeraldSword.png', 'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Claymore_EmeraldSword.webp', 'https://static.wikia.nocookie.net/gensin-impact/images/3/35/Weapon_Fang_of_the_Mountain_King.png/revision/latest'] }
     ];
 
     const grid = $('chron-grid');
@@ -13779,7 +14065,7 @@ const CONFIG = {
         ava.className = 'chron-unit__ava';
         const im = document.createElement('img');
         im.alt = it.n;
-        if (cMode === 'weaps') im.style.cssText = 'width:38px;height:38px;object-fit:contain';
+        if (cMode === 'weaps') im.style.cssText = 'width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 2px 5px rgba(0,0,0,.6))';
         loadImgWithFallbacks(im, it.img, () => { im.remove(); ava.textContent = it.n.slice(0, 2).toUpperCase(); });
         ava.appendChild(im);
         const nm = document.createElement('span'); nm.className = 'chron-unit__nm'; nm.textContent = it.n;
@@ -13807,213 +14093,316 @@ const CONFIG = {
   // ==========================================================================
   // 3-COLUMN CHARACTER BUILD SHOWER (image-42.png Keqing Guide Layout!)
   // ==========================================================================
+  const FW = 'https://static.wikia.nocookie.net/gensin-impact/images/';
+  const EK = 'https://enka.network/ui/';
+  const NN = 'https://static.nanoka.cc/assets/gi/';
+  const AVA = {
+    Anastasya:   [NN + 'UI_AvatarIcon_Anastasya.webp', FW + 'a/a2/Anastasya_Card.png/revision/latest?cb=20261106040227'],
+    Danica:      [NN + 'UI_AvatarIcon_Danica.webp', FW + '6/66/Danica_Card.png/revision/latest?cb=20261107040144'],
+    Nicole:      [NN + 'UI_AvatarIcon_Nicole.webp', EK + 'UI_AvatarIcon_Nicole.png', FW + '1/11/Nicole_Card.png/revision/latest?cb=20260413040349'],
+    Varka:       [NN + 'UI_AvatarIcon_Varka.webp', EK + 'UI_AvatarIcon_Varka.png', FW + 'e/e5/Varka_Card.png/revision/latest?cb=20260123040343'],
+    Skirk:       [EK + 'UI_AvatarIcon_SkirkNew.png', NN + 'UI_AvatarIcon_SkirkNew.webp', FW + '3/35/Skirk_Card.png/revision/latest?cb=20250513040246'],
+    Furina:      [EK + 'UI_AvatarIcon_Furina.png', NN + 'UI_AvatarIcon_Furina.webp'],
+    Escoffier:   [EK + 'UI_AvatarIcon_Escoffier.png', NN + 'UI_AvatarIcon_Escoffier.webp', FW + '7/74/Escoffier_Card.png/revision/latest?cb=20250428131834'],
+    Vodyanitsa:  [EK + 'UI_AvatarIcon_Vodyanitsa.png', NN + 'UI_AvatarIcon_Vodyanitsa.webp', FW + '6/69/Vodyanitsa_Card.png/revision/latest?cb=20260818040249'],
+    Neuvillette: [EK + 'UI_AvatarIcon_Neuvillette.png'],
+    Xilonen:     [EK + 'UI_AvatarIcon_Xilonen.png'],
+    Kazuha:      [EK + 'UI_AvatarIcon_Kazuha.png'],
+    Shenhe:      [EK + 'UI_AvatarIcon_Shenhe.png'],
+    Yelan:       [EK + 'UI_AvatarIcon_Yelan.png'],
+    Xingqiu:     [EK + 'UI_AvatarIcon_Xingqiu.png'],
+    Bennett:     [EK + 'UI_AvatarIcon_Bennett.png'],
+    Xiangling:   [EK + 'UI_AvatarIcon_Xiangling.png'],
+    Fischl:      [EK + 'UI_AvatarIcon_Fischl.png'],
+    Sucrose:     [EK + 'UI_AvatarIcon_Sucrose.png'],
+    Faruzan:     [EK + 'UI_AvatarIcon_Faruzan.png'],
+    Rosaria:     [EK + 'UI_AvatarIcon_Rosaria.png'],
+    Charlotte:   [EK + 'UI_AvatarIcon_Charlotte.png'],
+    Layla:       [EK + 'UI_AvatarIcon_Layla.png'],
+    Diona:       [EK + 'UI_AvatarIcon_Diona.png'],
+    Citlali:     [EK + 'UI_AvatarIcon_Citlali.png', NN + 'UI_AvatarIcon_Citlali.webp'],
+    Flins:       [EK + 'UI_AvatarIcon_Flins.png', NN + 'UI_AvatarIcon_Flins.webp'],
+    Ororon:      [EK + 'UI_AvatarIcon_Olorun.png', NN + 'UI_AvatarIcon_Olorun.webp'],
+    Iansan:      [EK + 'UI_AvatarIcon_Iansan.png', NN + 'UI_AvatarIcon_Iansan.webp'],
+    Mona:        [EK + 'UI_AvatarIcon_Mona.png'],
+    Kokomi:      [EK + 'UI_AvatarIcon_Kokomi.png'],
+    Jean:        [EK + 'UI_AvatarIcon_Qin.png'],
+    Zhongli:     [EK + 'UI_AvatarIcon_Zhongli.png'],
+    Chasca:      [EK + 'UI_AvatarIcon_Chasca.png'],
+    Mualani:     [EK + 'UI_AvatarIcon_Mualani.png'],
+    Varesa:      [EK + 'UI_AvatarIcon_Varesa.png', NN + 'UI_AvatarIcon_Varesa.webp'],
+    Shinobu:     [EK + 'UI_AvatarIcon_Shinobu.png'],
+    Nahida:      [EK + 'UI_AvatarIcon_Nahida.png'],
+    Chevreuse:   [EK + 'UI_AvatarIcon_Chevreuse.png'],
+    Kaeya:       [EK + 'UI_AvatarIcon_Kaeya.png'],
+    Barbara:     [EK + 'UI_AvatarIcon_Barbara.png'],
+    Beidou:      [EK + 'UI_AvatarIcon_Beidou.png'],
+    Kinich:      [EK + 'UI_AvatarIcon_Kinich.png'],
+    Diluc:       [EK + 'UI_AvatarIcon_Diluc.png'],
+    Zibai:       [NN + 'UI_AvatarIcon_Zibai.webp', EK + 'UI_AvatarIcon_Zibai.png', FW + 'f/fb/Zibai_Card.png/revision/latest?cb=20251211040212'],
+    Linnea:      [NN + 'UI_AvatarIcon_Linnea.webp', EK + 'UI_AvatarIcon_Linnea.png', FW + '3/31/Linnea_Card.png/revision/latest?cb=20260306040439'],
+    Mavuika:     [EK + 'UI_AvatarIcon_Mavuika.png', NN + 'UI_AvatarIcon_Mavuika.webp'],
+    Clorinde:    [EK + 'UI_AvatarIcon_Clorinde.png'],
+    Arlecchino:  [EK + 'UI_AvatarIcon_Arlecchino.png']
+  };
+  const UNIT_EL = {
+    Anastasya: 'Cryo', Danica: 'Electro', Nicole: 'Pyro', Varka: 'Anemo', Skirk: 'Cryo',
+    Furina: 'Hydro', Escoffier: 'Cryo', Vodyanitsa: 'Hydro', Neuvillette: 'Hydro',
+    Xilonen: 'Geo', Kazuha: 'Anemo', Shenhe: 'Cryo', Yelan: 'Hydro', Xingqiu: 'Hydro',
+    Bennett: 'Pyro', Xiangling: 'Pyro', Fischl: 'Electro', Sucrose: 'Anemo', Faruzan: 'Anemo',
+    Rosaria: 'Cryo', Charlotte: 'Cryo', Layla: 'Cryo', Diona: 'Cryo', Citlali: 'Cryo',
+    Flins: 'Electro', Ororon: 'Electro', Iansan: 'Electro', Mona: 'Hydro', Kokomi: 'Hydro',
+    Jean: 'Anemo', Zhongli: 'Geo', Chasca: 'Anemo', Mualani: 'Hydro', Varesa: 'Electro',
+    Shinobu: 'Electro', Nahida: 'Dendro', Chevreuse: 'Pyro', Kaeya: 'Cryo', Barbara: 'Hydro',
+    Beidou: 'Electro', Kinich: 'Dendro', Diluc: 'Pyro', Zibai: 'Geo', Linnea: 'Geo',
+    Mavuika: 'Pyro', Clorinde: 'Electro', Arlecchino: 'Pyro'
+  };
+  const u = (nm, rl) => [nm, rl, AVA[nm] || [EK + 'UI_AvatarIcon_' + nm + '.png'], UNIT_EL[nm] || 'Cryo'];
+
   const CSG_GUIDES = {
     Anastasya: {
       base90: { hp: 12736, atk: 356, def: 799 },
       roles: [
-        { id: 'on', label: 'On-Field Spear', subs: ['CRIT DMG% & CRIT Rate%', 'ATK% (~2,100+ target)', 'Energy Recharge (110–125%)', 'Elemental Mastery (optional)'], mains: ['ATK%', 'Cryo DMG%', 'CRIT DMG% / CRIT Rate%'] },
+        { id: 'on', label: 'On-Field Spear', subs: ['CRIT DMG% & CRIT Rate%', 'ATK% (~2,200+ target)', 'Energy Recharge (110–125%)', 'Elemental Mastery (melt flex)'], mains: ['ATK%', 'Cryo DMG%', 'CRIT DMG% / CRIT Rate%'] },
         { id: 'off', label: 'Off-Field Crown', subs: ['Energy Recharge (135–155%)', 'CRIT Rate% & CRIT DMG%', 'ATK%', 'Flat ATK'], mains: ['ATK% / ER%', 'Cryo DMG%', 'CRIT Rate% / CRIT DMG%'] }
       ],
       arts: [
-        { name: 'Epochal Advent', pcs: '×4', sub: '+18% ATK · +20% Cryo CRIT*', ico: 'https://static.nanoka.cc/assets/gi/UI_RelicIcon_15039_4.webp' },
-        { name: 'Blizzard Strayer', pcs: '×4', sub: '+15% Cryo · +40% CR vs Frozen', ico: 'https://enka.network/ui/UI_RelicIcon_14001_4.png' },
-        { name: 'Golden Troupe', pcs: '×2', orName: 'Cryo DMG +15%', sub: '+20% Skill / +15% Cryo mix', ico: 'https://enka.network/ui/UI_RelicIcon_15032_4.png' }
+        { name: 'Epochal Advent', pcs: '×4', sub: 'BiS v7.3 · Stellar Glimmer & Cryo CRIT*', ico: [NN + 'UI_RelicIcon_15049_4.webp', EK + 'UI_RelicIcon_14001_4.png'] },
+        { name: 'Blizzard Strayer', pcs: '×4', sub: '+15% Cryo · +40% CR vs Frozen', ico: [EK + 'UI_RelicIcon_14001_4.png'] },
+        { name: 'Golden Troupe', pcs: '×4', sub: '+70% Off-Field Skill DMG (Crown mode)', ico: [EK + 'UI_RelicIcon_15032_4.png'] }
       ],
       weaps: [
-        { name: 'Silverdawn', sub: '5★ BiS Signature', atk: '46 / 608', stat: 'CRIT DMG 14.4 / 66.2%', desc: 'Increases CRIT Rate & Stellar Glimmer / Cryo DMG whenever Palestar Crown or Blessed Spear hits enemies (preliminary v7.3 data).', ico: 'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Bow_Tsaritsa.webp' },
-        { name: 'Aqua Simulacra', sub: '5★ Top Alt', atk: '44 / 542', stat: 'CRIT DMG 19.2 / 88.2%', desc: 'HP +16%. When enemies are nearby, DMG dealt increases by +20% both on-field and off-field.', ico: 'https://enka.network/ui/UI_EquipIcon_Bow_Kirin_Awaken.png' },
-        { name: 'Polar Star', sub: '5★ Snezhnaya Alt', atk: '46 / 608', stat: 'CRIT Rate 7.2 / 33.1%', desc: 'Skill & Burst DMG +12%. Stacks Ashen Nightstar up to +48% ATK across NA/CA/Skill/Burst.', ico: 'https://enka.network/ui/UI_EquipIcon_Bow_Worldbane_Awaken.png' }
+        { name: 'Silverdawn', sub: '5★ BiS Signature', atk: '48 / 674', stat: 'CRIT DMG 9.6 / 44.1%', desc: 'Grants White Crown\u2019s Bequest on Skill/Burst: +40% ATK & +40% Stellar Glimmer reaction CRIT DMG. Restores 10 Energy every 18s (works off-field).', ico: [NN + 'UI_Gacha_EquipIcon_Bow_Ullr.webp', FW + '9/9b/Weapon_Silverdawn.png/revision/latest?cb=20261204132413', NN + 'UI_EquipIcon_Bow_Ullr.webp'] },
+        { name: 'Aqua Simulacra', sub: '5★ Top Stat-Stick', atk: '44 / 542', stat: 'CRIT DMG 19.2 / 88.2%', desc: 'HP +16%. When enemies are nearby, DMG dealt increases by +20% both on-field and off-field.', ico: [EK + 'UI_EquipIcon_Bow_Kirin_Awaken.png', FW + 'c/cd/Weapon_Aqua_Simulacra.png/revision/latest?cb=20220531054835'] },
+        { name: 'Polar Star', sub: '5★ Snezhnaya Alt', atk: '46 / 608', stat: 'CRIT Rate 7.2 / 33.1%', desc: 'Skill & Burst DMG +12%. Stacks Ashen Nightstar up to +48% ATK across NA/CA/Skill/Burst.', ico: [EK + 'UI_EquipIcon_Bow_Worldbane_Awaken.png', FW + '4/44/Weapon_Polar_Star.png/revision/latest?cb=20211013042349'] },
+        { name: 'The First Great Magic', sub: '5★ Mono-Cryo Alt', atk: '46 / 608', stat: 'CRIT DMG 14.4 / 66.2%', desc: 'CA DMG +16%. Grants up to +48% ATK with 3 same-element Cryo teammates (Skirk + Escoffier).', ico: [EK + 'UI_EquipIcon_Bow_Pledge_Awaken.png', FW + '0/03/Weapon_The_First_Great_Magic.png/revision/latest?cb=20230817015113'] },
+        { name: 'Song of Stillness', sub: '4★ Craftable F2P', atk: '42 / 510', stat: 'ATK 9.0 / 41.3%', desc: 'After being healed (Vodyanitsa / Escoffier / Bennett), increases all DMG dealt by +16–32% for 8s.', ico: [EK + 'UI_EquipIcon_Bow_Vorpal_Awaken.png'] }
       ],
       mats: [
-        { t: 'Shivada Jade Gemstone', ico: 'https://enka.network/ui/UI_ItemIcon_104164.png', fb: 'Cryo Gem' },
-        { t: 'Weekly Boss Drop (v7.3)', ico: 'https://enka.network/ui/UI_ItemIcon_113064.png', fb: 'Boss' },
-        { t: 'Snezhnaya Specialty', ico: 'https://enka.network/ui/UI_ItemIcon_101246.png', fb: 'Local' },
-        { t: 'Talent Book (Crown)', ico: 'https://enka.network/ui/UI_ItemIcon_104319.png', fb: 'Crown' }
+        { t: 'Shivada Jade Gemstone (×6)', ico: [EK + 'UI_ItemIcon_104164.png'], fb: 'Cryo Gem' },
+        { t: 'Shattered Stability Anchor — Wavebinder Boss (×46)', ico: [FW + 'f/fb/Item_Shattered_Stability_Anchor.png/revision/latest?cb=20261104034830'], fb: 'Anchor' },
+        { t: 'Fairy Wormwood — Snezhnaya Local (×168)', ico: [FW + '1/15/Item_Fairy_Wormwood.png/revision/latest?cb=20261104035008'], fb: 'Wormwood' },
+        { t: 'Philosophies of Charity — Mon/Thu/Sun (×114)', ico: [FW + 'c/c4/Item_Philosophies_of_Charity.png/revision/latest?cb=20260812041955'], fb: 'Charity' }
       ],
       teams: [
-        { title: 'Tsaritsa Stellar Freeze', tag: 'BEST TEAM', rot: 'Furina E Q -> Escoffier E Q -> Vodyanitsa E -> Anastasya Hold E + NAs + Q.', units: [['Anastasya','Main DPS','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Anastasya.webp'],['Furina','Sub-DPS','https://enka.network/ui/UI_AvatarIcon_Furina.png'],['Escoffier','RES Shred','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Escoffier.webp'],['Vodyanitsa','Healer','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Vodyanitsa.webp']] },
-        { title: 'Palace Stellar-Conduct', tag: 'v7.3 DUO', rot: 'Danica E -> Furina E Q -> Xilonen E N2 -> Anastasya E Q combo.', units: [['Anastasya','Carry','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Anastasya.webp'],['Danica','Electro Sub','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Danica.webp'],['Furina','Buffer','https://enka.network/ui/UI_AvatarIcon_Furina.png'],['Xilonen','Shred/Heal','https://enka.network/ui/UI_AvatarIcon_Xilonen.png']] }
+        { title: 'Tsaritsa Stellar Glimmer Core', tag: 'META · BIS', note: 'Peak v7.3 ceiling — triggers Stellar Glimmer while Escoffier shreds -55% Cryo/Hydro RES and Vodyanitsa maximizes team buffs & heals.', units: [u('Anastasya', 'Main DPS'), u('Vodyanitsa', 'Hydro / Heal'), u('Escoffier', 'RES Shred'), u('Furina', 'Sub-DPS / DMG%')], rot: 'Furina E Q → Escoffier E Q → Vodyanitsa E Q → Anastasya Q (Hold E) Spear NAs' },
+        { title: 'Dual-Cryo Imperial Freeze', tag: 'DUAL CARRY', note: 'Anastasya takes Off-Field Palestar Crown mode to buff & trigger Cryo alongside Skirk\u2019s Sevenfold Flash on-field window.', units: [u('Skirk', 'On-Field DPS'), u('Anastasya', 'Off-Field Crown'), u('Escoffier', 'Shred / Heal'), u('Furina', 'Fanfare DMG%')], rot: 'Furina E Q → Escoffier E Q → Anastasya E Q → Skirk E Q NA Combo' },
+        { title: 'Pyro Reverse-Melt Sovereign', tag: 'REVERSE MELT', note: 'High screenshot numbers — Nicole provides off-field Pyro + Hexerei shield protection while Bennett & Kazuha amplify ATK and Cryo DMG%.', units: [u('Anastasya', 'Melt Carry'), u('Nicole', 'Pyro / Shield'), u('Bennett', 'ATK / Heal'), u('Kazuha', 'VV Shred')], rot: 'Anastasya E → Kazuha E Q → Bennett E Q → Nicole E Q → Anastasya Q + CAs' },
+        { title: '4★ Accessible Permafreeze', tag: 'F2P FRIENDLY', note: 'Zero other limited 5★ units required — smooth particle funnels, 15% Cryo Resonance CRIT, and reliable Freeze uptime.', units: [u('Anastasya', 'Main DPS'), u('Xingqiu', 'Hydro / IR'), u('Sucrose', 'VV / TTDS'), u('Charlotte', 'Heal / Cryo')], rot: 'Charlotte E Q → Xingqiu E Q → Sucrose E Q → Anastasya Q E Spear Combo' }
       ]
     },
     Danica: {
-      base90: { hp: 13042, atk: 337, def: 785 },
+      base90: { hp: 12182, atk: 344, def: 774 },
       roles: [
-        { id: 'sub', label: 'Stellar-Conduct Sub', subs: ['Energy Recharge (145–165%)', 'CRIT Rate% & CRIT DMG%', 'ATK%', 'Elemental Mastery'], mains: ['ATK% / ER%', 'Electro DMG%', 'CRIT Rate% / CRIT DMG%'] },
-        { id: 'shd', label: 'Royal Aegis Support', subs: ['Energy Recharge (165%+)', 'ATK% (scales shield/hits)', 'CRIT Rate% (Favonius)', 'HP%'], mains: ['ER% / ATK%', 'ATK% / Electro%', 'CRIT Rate%'] }
+        { id: 'dps', label: 'Superconduct DPS', subs: ['CRIT Rate% & CRIT DMG%', 'ATK% (High Base scaling)', 'Energy Recharge (115–130%)', 'Elemental Mastery (bonus)'], mains: ['ATK%', 'Electro DMG%', 'CRIT Rate% / CRIT DMG%'] },
+        { id: 'agg', label: 'Stellar Electro', subs: ['CRIT Rate% & CRIT DMG%', 'EM / ATK% balanced', 'Energy Recharge (120–135%)', 'Flat ATK'], mains: ['ATK% / EM', 'Electro DMG%', 'CRIT Rate% / CRIT DMG%'] }
       ],
       arts: [
-        { name: 'Empyrean Sojourn', pcs: '×4', sub: '+20% ER · +25% Skill/Burst*', ico: 'https://static.nanoka.cc/assets/gi/UI_RelicIcon_15040_4.webp' },
-        { name: 'Emblem of Severed Fate', pcs: '×4', sub: '+20% ER · Burst DMG scales ER', ico: 'https://enka.network/ui/UI_RelicIcon_15020_4.png' },
-        { name: 'Tenacity of the Millelith', pcs: '×4', sub: 'Off-field +20% party ATK + Shield', ico: 'https://enka.network/ui/UI_RelicIcon_15017_4.png' }
+        { name: 'Empyrean Sojourn', pcs: '×4', sub: 'BiS v7.3 · High-tempo Electro & Claymore*', ico: [NN + 'UI_RelicIcon_15050_4.webp', EK + 'UI_RelicIcon_15005_4.png'] },
+        { name: 'Thundering Fury', pcs: '×4', sub: '+15% Electro · Reaction DMG & CD shred', ico: [EK + 'UI_RelicIcon_15005_4.png'] },
+        { name: 'Gilded Dreams', pcs: '×4', sub: '+80 EM · Team ATK% / EM scaling', ico: [EK + 'UI_RelicIcon_15026_4.png'] }
       ],
       weaps: [
-        { name: 'Torrents of Spring', sub: '5★ BiS Signature', atk: '49 / 741', stat: 'ATK 3.6 / 16.5%', desc: 'Wavebreaking Thunder (R1*): +16% ATK; Electro hits boost active Stellar-Conduct DMG +20% for 15s (doubles when triggered, works off-field).', ico: 'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Claymore_Anchor.webp' },
-        { name: "Wolf's Gravestone", sub: '5★ Team Buff', atk: '46 / 608', stat: 'ATK 10.8 / 49.6%', desc: 'Increases ATK by 20%. Hitting foes below 30% HP grants +40% ATK to all party members for 12s.', ico: 'https://enka.network/ui/UI_EquipIcon_Claymore_Wolfmound_Awaken.png' },
-        { name: 'Favonius Greatsword', sub: '4★ Battery', atk: '41 / 454', stat: 'ER 13.3 / 61.3%', desc: 'CRIT hits generate 6 Energy particles for the team, solving ER needs in dual-carry teams.', ico: 'https://enka.network/ui/UI_EquipIcon_Claymore_Zephyrus_Awaken.png' }
+        { name: 'Torrents of Spring', sub: '5★ BiS Signature', atk: '48 / 674', stat: 'CRIT DMG 9.6 / 44.1%', desc: 'Danica\u2019s signature blade crafted for sustained Electro & Stellar Glimmer rotations (v7.3 Phase I Epitome Invocation).', ico: [NN + 'UI_Gacha_EquipIcon_Claymore_Anchor.webp', FW + '2/23/Weapon_Torrents_of_Spring.png/revision/latest?cb=20261204132415', NN + 'UI_EquipIcon_Claymore_Anchor.webp'] },
+        { name: 'Beacon of the Reed Sea', sub: '5★ Top CRIT Alt', atk: '46 / 608', stat: 'CRIT Rate 7.2 / 33.1%', desc: 'Skill hit grants +20% ATK for 8s; taking DMG grants another +20% ATK. Unshielded grants +32% Max HP.', ico: [EK + 'UI_EquipIcon_Claymore_Deshret_Awaken.png', FW + '6/6c/Weapon_Beacon_of_the_Reed_Sea.png/revision/latest?cb=20231219232124'] },
+        { name: 'Wolf\u2019s Gravestone', sub: '5★ High ATK Alt', atk: '46 / 608', stat: 'ATK 10.8 / 49.6%', desc: 'ATK +20%. Hitting enemies under 30% HP boosts whole party ATK by +40% for 12s.', ico: [EK + 'UI_EquipIcon_Claymore_Wolfmound_Awaken.png', FW + '4/4f/Weapon_Wolf%27s_Gravestone.png/revision/latest?cb=20201116035623'] },
+        { name: 'Serpent Spine', sub: '4★ Battle Pass BiS', atk: '42 / 510', stat: 'CRIT Rate 6.0 / 27.6%', desc: 'Up to +30–50% all DMG dealt at 5 stacks on-field. Pair with Nicole, Citlali, or Zhongli shield.', ico: [EK + 'UI_EquipIcon_Claymore_Kione_Awaken.png'] },
+        { name: 'Tidal Shadow', sub: '4★ Craftable F2P', atk: '42 / 510', stat: 'ATK 9.0 / 41.3%', desc: 'Getting healed triggers +24–48% ATK for 8s (easy 100% uptime with Vodyanitsa, Escoffier, or Bennett).', ico: [EK + 'UI_EquipIcon_Claymore_Vorpal_Awaken.png'] }
       ],
       mats: [
-        { t: 'Vajrada Amethyst', ico: 'https://enka.network/ui/UI_ItemIcon_104144.png', fb: 'Electro' },
-        { t: 'Weekly Boss Drop', ico: 'https://enka.network/ui/UI_ItemIcon_113064.png', fb: 'Boss' },
-        { t: 'Snezhnaya Specialty', ico: 'https://enka.network/ui/UI_ItemIcon_101246.png', fb: 'Local' },
-        { t: 'Crown of Insight', ico: 'https://enka.network/ui/UI_ItemIcon_104319.png', fb: 'Crown' }
+        { t: 'Vajrada Amethyst Gemstone (×6)', ico: [EK + 'UI_ItemIcon_104144.png'], fb: 'Electro' },
+        { t: 'Twisted Withered Branch — Weekly Boss (×18)', ico: [FW + 'e/e3/Item_Twisted_Withered_Branch.png/revision/latest?cb=20260520082135'], fb: 'Branch' },
+        { t: 'Flockingweed — Snezhnaya Local (×168)', ico: [FW + '2/21/Item_Flockingweed.png/revision/latest?cb=20260810044810'], fb: 'Local' },
+        { t: 'Philosophies of Glory — Wed/Sat/Sun (×114)', ico: [FW + '4/4a/Item_Philosophies_of_Glory.png/revision/latest?cb=20260812042008'], fb: 'Glory' }
       ],
       teams: [
-        { title: 'Zapolyarny Superconduct', tag: 'SIGNATURE', rot: 'Danica E Q -> Vodyanitsa E -> Anastasya Hold E + Q -> Skirk cleanup.', units: [['Anastasya','Cryo Carry','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Anastasya.webp'],['Danica','Sub/Shred','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Danica.webp'],['Furina','Hydro Buff','https://enka.network/ui/UI_AvatarIcon_Furina.png'],['Vodyanitsa','Healer','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Vodyanitsa.webp']] },
-        { title: 'Double Electro Lunar', tag: 'FLEX', rot: 'Furina E Q -> Danica E Q -> Xilonen E -> Flins on-field burst window.', units: [['Flins','Electro DPS','https://enka.network/ui/UI_AvatarIcon_Flins.png'],['Danica','Sub/Shield','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Danica.webp'],['Furina','Hydro Sub','https://enka.network/ui/UI_AvatarIcon_Furina.png'],['Xilonen','Support','https://enka.network/ui/UI_AvatarIcon_Xilonen.png']] }
+        { title: 'Superconduct Stellar Core', tag: 'META · BIS', note: 'Pairs Phase I headliners — Anastasya provides off-field Cryo Crown + Stellar Glimmer while Xilonen & Furina amplify raw Electro output.', units: [u('Danica', 'Main DPS'), u('Anastasya', 'Cryo Sub-DPS'), u('Furina', 'DMG% Buffer'), u('Xilonen', 'Shred / Heal')], rot: 'Anastasya E → Furina E Q → Xilonen E N2 Q → Danica Q E Combo' },
+        { title: 'Lunar Electro-Charged', tag: 'TAZER · AOE', note: 'Relentless AoE chain lightning — Vodyanitsa maintains Hydro + heals while Ororon triggers Scroll DMG% and off-field Nightsoul hits.', units: [u('Danica', 'On-Field DPS'), u('Vodyanitsa', 'Hydro / Heal'), u('Furina', 'Sub-DPS'), u('Ororon', 'Scroll / Battery')], rot: 'Furina E Q → Vodyanitsa E Q → Ororon E Q → Danica Q E Slashes' },
+        { title: 'Chevreuse Overload Volley', tag: 'OVERLOAD', note: 'Massive -40% Pyro/Electro RES shred + +40% ATK from Chevreuse paired with Nicole\u2019s off-field Pyro shield.', units: [u('Danica', 'Main DPS'), u('Nicole', 'Pyro / Shield'), u('Fischl', 'Battery / Sub'), u('Chevreuse', 'RES Shred / Heal')], rot: 'Fischl E → Chevreuse Q Hold E → Nicole E Q → Danica Q E Combo' },
+        { title: '4★ Aggravate / Quickbloom', tag: 'F2P FRIENDLY', note: 'Nahida or Dendro flex unlocks flat Quicken scaling with low ER needs thanks to Fischl double-Electro resonance.', units: [u('Danica', 'Driver DPS'), u('Fischl', 'A4 Sub-DPS'), u('Nahida', 'EM / Dendro'), u('Shinobu', 'Heal / Quicken')], rot: 'Nahida E Q → Shinobu E → Fischl E/Q → Danica Q E Combo' }
+      ]
+    },
+    Nicole: {
+      base90: { hp: 11840, atk: 329, def: 742 },
+      roles: [
+        { id: 'sup', label: 'Hexerei Shielder', subs: ['ATK% (scales shield & buff)', 'Energy Recharge (160–185%)', 'CRIT Rate% (Favonius flex)', 'CRIT DMG%'], mains: ['ATK% / ER%', 'ATK% / Pyro%', 'ATK% / CRIT Rate%'] },
+        { id: 'sub', label: 'Off-Field Pyro DPS', subs: ['Energy Recharge (145–165%)', 'CRIT Rate% & CRIT DMG%', 'ATK%', 'Elemental Mastery'], mains: ['ATK%', 'Pyro DMG%', 'CRIT Rate% / CRIT DMG%'] }
+      ],
+      arts: [
+        { name: 'Noblesse Oblige', pcs: '×4', sub: '+20% Burst DMG · +20% Team ATK', ico: [EK + 'UI_RelicIcon_15007_4.png'] },
+        { name: 'Tenacity of the Millelith', pcs: '×4', sub: '+20% Team ATK · +30% Shield Strength', ico: [EK + 'UI_RelicIcon_15017_4.png'] },
+        { name: 'Golden Troupe', pcs: '×4', sub: '+70% Off-Field Skill DMG (Sub-DPS)', ico: [EK + 'UI_RelicIcon_15032_4.png'] }
+      ],
+      weaps: [
+        { name: "Angelos' Heptades", sub: '5★ BiS Signature', atk: '49 / 741', stat: 'ATK 3.6 / 16.5%', desc: 'Crown of the Final Scion: massive 741 Base ATK boosting Nicole\u2019s ATK-scaling shield, party DMG bonus, and Energy regeneration.', ico: [NN + 'UI_EquipIcon_Catalyst_FairyGarden.webp', FW + '3/3d/Weapon_Angelos%27_Heptades.png/revision/latest?cb=20260520092859'] },
+        { name: 'Skyward Atlas', sub: '5★ High ATK Alt', atk: '48 / 674', stat: 'ATK 7.2 / 33.1%', desc: 'Elemental DMG +12% with huge Base ATK + ATK% substat — strongest standard stat-stick for shield strength.', ico: [EK + 'UI_EquipIcon_Catalyst_Dvalin_Awaken.png'] },
+        { name: 'Thrilling Tales (TTDS)', sub: '3★ Buffer Staple', atk: '39 / 401', stat: 'HP 7.7 / 35.2%', desc: 'Swapping to your main carry (Varka / Anastasya / Arlecchino) grants a huge +48% ATK buff for 10s.', ico: [EK + 'UI_EquipIcon_Catalyst_Pulpfic_Awaken.png'] },
+        { name: 'Favonius Codex', sub: '4★ Energy Utility', atk: '42 / 510', stat: 'ER 10.0 / 45.9%', desc: 'CRIT hits generate 6 neutral Energy particles — effortlessly solves burst ER needs for the whole team.', ico: [EK + 'UI_EquipIcon_Catalyst_Zephyrus_Awaken.png'] }
+      ],
+      mats: [
+        { t: 'Agnidus Agate Gemstone (×6)', ico: [EK + 'UI_ItemIcon_104114.png', FW + '0/0d/Item_Agnidus_Agate_Gemstone.png/revision/latest?cb=20210106074644'], fb: 'Pyro Gem' },
+        { t: 'Remnant of the Dreadwing — Normal Boss (×46)', ico: [FW + 'e/e6/Item_Remnant_of_the_Dreadwing.png/revision/latest?cb=20260116144307'], fb: 'Boss' },
+        { t: 'Pine Amber — Local Specialty (×168)', ico: [FW + 'e/ef/Item_Pine_Amber.png/revision/latest?cb=20260114200229'], fb: 'Amber' },
+        { t: 'Frost-Etched Warrant — Enemy Drop (×36)', ico: [FW + 'c/c5/Item_Frost-Etched_Warrant.png/revision/latest?cb=20250910051731'], fb: 'Warrant' }
+      ],
+      teams: [
+        { title: 'Hexerei Pyro-Swirl (Varka)', tag: 'META · BIS', note: 'Phase II duo synergy — Nicole activates Hexerei passive, shields Varka against interruption, and infuses Pyro for dual-blade Swirls.', units: [u('Varka', 'Main DPS'), u('Nicole', 'Shield / Buffer'), u('Bennett', 'ATK / Heal'), u('Faruzan', 'Anemo Shred')], rot: 'Faruzan E Q → Bennett E Q → Nicole E Q → Varka Q E Dual-Slash' },
+        { title: 'Mualani Forward-Vape', tag: 'SHARK VAPE', note: 'Reliable off-field Pyro application + protective shield without stealing Mualani\u2019s chunky Sharky Bite vaporize multipliers.', units: [u('Mualani', 'Vape Carry'), u('Nicole', 'Pyro / Shield'), u('Xilonen', 'Shred / Heal'), u('Kazuha', 'VV / EM')], rot: 'Mualani N1 → Xilonen E N2 → Kazuha E → Nicole E Q → Mualani E Bites' },
+        { title: 'Kinich Burning Fortress', tag: 'BURNING', note: 'Zero-interruption Burning uptime so Kinich spins uninterrupted for 5 Scalespiker Cannon shots per rotation.', units: [u('Kinich', 'Main DPS'), u('Nicole', 'Pyro / Shield'), u('Bennett', 'ATK / Heal'), u('Iansan', 'Scroll / ATK')], rot: 'Iansan E Q → Bennett E Q → Nicole E Q → Kinich E Cannons' },
+        { title: 'Reverse-Melt Carry Core', tag: 'MELT SHIELD', note: 'Lets Anastasya fire full-power melted spears/CAs safely behind Nicole\u2019s shield while doubling Pyro Resonance +25% ATK.', units: [u('Anastasya', 'Melt DPS'), u('Nicole', 'Pyro / Shield'), u('Xiangling', 'Pyro Sub'), u('Bennett', 'ATK / Battery')], rot: 'Bennett E Q → Nicole E Q → Xiangling Q E → Anastasya Q E Combo' }
+      ]
+    },
+    Varka: {
+      base90: { hp: 13410, atk: 358, def: 822 },
+      roles: [
+        { id: 'dps', label: 'Hexerei Dual-Wield', subs: ['CRIT Rate% & CRIT DMG%', 'ATK% (High Base)', 'Energy Recharge (115–130%)', 'Elemental Mastery (swirl)'], mains: ['ATK%', 'Anemo DMG%', 'CRIT DMG% / CRIT Rate%'] },
+        { id: 'pyro', label: 'Infusion Hypercarry', subs: ['CRIT DMG% & CRIT Rate%', 'ATK%', 'EM (vape/melt)', 'ER (110–120%)'], mains: ['ATK%', 'Anemo / Elem%', 'CRIT Rate% / CRIT DMG%'] }
+      ],
+      arts: [
+        { name: 'Desert Pavilion Chronicle', pcs: '×4', sub: '+15% Anemo · +40% NA/CA & +10% ATK SPD', ico: [EK + 'UI_RelicIcon_15027_4.png'] },
+        { name: 'Marechaussee Hunter', pcs: '×4', sub: '+36% CRIT Rate with Furina drain', ico: [EK + 'UI_RelicIcon_15031_4.png'] },
+        { name: 'Viridescent Venerer', pcs: '×4', sub: '-40% Elem RES (Driver / Dual-carry)', ico: [EK + 'UI_RelicIcon_15002_4.png'] }
+      ],
+      weaps: [
+        { name: 'Gest of the Mighty Wolf', sub: '5★ BiS Signature', atk: '46 / 608', stat: 'CRIT Rate 7.2 / 33.1%', desc: 'Indomitable Chivalry: boosts DMG% & CRIT DMG for Hexerei Knight dual-wield claymore combos.', ico: [NN + 'UI_Gacha_EquipIcon_Claymore_EnsisAquilonis.webp', FW + '3/3b/Weapon_Gest_of_the_Mighty_Wolf.png/revision/latest?cb=20260225040155', NN + 'UI_EquipIcon_Claymore_EnsisAquilonis.webp'] },
+        { name: 'Wolf\u2019s Gravestone', sub: '5★ Lore & ATK Alt', atk: '46 / 608', stat: 'ATK 10.8 / 49.6%', desc: 'ATK +20%. Below 30% enemy HP grants +40% party ATK for 12s.', ico: [EK + 'UI_EquipIcon_Claymore_Wolfmound_Awaken.png', FW + '4/4f/Weapon_Wolf%27s_Gravestone.png/revision/latest?cb=20201116035623'] },
+        { name: 'Fang of the Mountain King', sub: '5★ Natlan Alt', atk: '49 / 741', stat: 'CRIT Rate 2.4 / 11.0%', desc: 'Massive 741 Base ATK + Skill/Burst DMG stacks for explosive Hexerei Pyro-burning variations.', ico: [EK + 'UI_EquipIcon_Claymore_EmeraldSword.png'] },
+        { name: 'Serpent Spine', sub: '4★ Battle Pass BiS', atk: '42 / 510', stat: 'CRIT Rate 6.0 / 27.6%', desc: 'R5 rivals 5★ alternatives when protected by Nicole\u2019s Hexerei shield.', ico: [EK + 'UI_EquipIcon_Claymore_Kione_Awaken.png'] },
+        { name: 'Tidal Shadow', sub: '4★ Craftable F2P', atk: '42 / 510', stat: 'ATK 9.0 / 41.3%', desc: 'Consistent +24–48% ATK triggered effortlessly by Bennett, Jean, or Furina teams.', ico: [EK + 'UI_EquipIcon_Claymore_Vorpal_Awaken.png'] }
+      ],
+      mats: [
+        { t: 'Vayuda Turquoise Gemstone (×6)', ico: [EK + 'UI_ItemIcon_104154.png', FW + '3/33/Item_Vayuda_Turquoise_Chunk.png/revision/latest?cb=20210106074913'], fb: 'Anemo' },
+        { t: 'Prismatic Severed Tail — Normal Boss (×46)', ico: [FW + '2/2d/Item_Prismatic_Severed_Tail.png/revision/latest?cb=20260224031041'], fb: 'Tail' },
+        { t: 'Wolfhook — Wolvendom, Mondstadt (×168)', ico: [EK + 'UI_ItemIcon_100021.png', FW + '5/57/Item_Wolfhook.png/revision/latest?cb=20201217082557'], fb: 'Wolfhook' },
+        { t: 'Philosophies of Freedom — Mon/Thu/Sun (×114)', ico: [EK + 'UI_ItemIcon_104303.png'], fb: 'Freedom' }
+      ],
+      teams: [
+        { title: 'Grand Master Hexerei Core', tag: 'META · BIS', note: 'Peak dual-element synergy — Faruzan C6 shreds Anemo RES & buffs CRIT DMG while Nicole provides Pyro shield & Hexerei buff.', units: [u('Varka', 'Main DPS'), u('Nicole', 'Shield / Hexerei'), u('Faruzan', 'Anemo Shred'), u('Bennett', 'ATK / Heal')], rot: 'Faruzan E Q → Bennett E Q → Nicole E Q → Varka E Q Dual-Blade NAs' },
+        { title: 'Boreas Hyper-Anemo (Furina)', tag: 'MH SET · HIGH DPS', note: 'Unlocks 4pc Marechaussee +36% CRIT Rate via Furina Fanfare while Jean heals full party & adds C4 -40% Anemo RES.', units: [u('Varka', 'Main DPS'), u('Faruzan', 'Anemo Buffer'), u('Furina', 'Fanfare DMG%'), u('Jean', 'Heal / C4 Shred')], rot: 'Furina E Q → Faruzan E Q → Jean E Q → Varka Q E Slashes' },
+        { title: 'Favonius Storm Tazer', tag: 'AOE DRIVER', note: 'Rapid Anemo Swirls drive double off-field chain damage for multi-wave Abyss floors.', units: [u('Varka', 'Anemo Driver'), u('Furina', 'Hydro Sub'), u('Fischl', 'Electro Sub'), u('Ororon', 'Scroll / AoE')], rot: 'Furina E Q → Fischl E → Ororon E Q → Varka E Q Rapid Cleave' },
+        { title: '4★ Knights Classic', tag: 'F2P FRIENDLY', note: 'High comfort with double-Pyro +25% ATK resonance and effortless energy refund.', units: [u('Varka', 'Main DPS'), u('Faruzan', 'Anemo Shred'), u('Xiangling', 'Pyro Sub'), u('Bennett', 'ATK / Heal')], rot: 'Faruzan Q → Bennett E Q → Xiangling Q E → Varka Q E Combo' }
       ]
     },
     Skirk: {
       base90: { hp: 12417, atk: 359, def: 806 },
       roles: [
-        { id: 'na', label: 'Freeze Hypercarry', subs: ['CRIT Rate% (~85% w/ Cryo Res)', 'CRIT DMG% (240%+)', 'ATK% (2,000+)', 'Zero ER needed (0-Energy kit!)'], mains: ['ATK%', 'Cryo DMG%', 'CRIT Rate% / CRIT DMG%'] },
-        { id: 'qs', label: 'Burst Quickswap', subs: ['CRIT DMG% & CRIT Rate%', 'ATK%', 'Flat ATK', 'Flat HP'], mains: ['ATK%', 'Cryo DMG%', 'CRIT DMG%'] }
+        { id: 'na', label: 'Sevenfold NA Carry', subs: ['CRIT DMG% & CRIT Rate% (cap 85%)', 'ATK% (~2,200+)', 'Zero ER needed (Serpent Subtlety)', 'Flat ATK'], mains: ['ATK%', 'Cryo DMG%', 'CRIT DMG% / CRIT Rate%'] },
+        { id: 'burst', label: 'Havoc Burst Nuke', subs: ['CRIT DMG%', 'CRIT Rate%', 'ATK%', 'Flat ATK'], mains: ['ATK%', 'Cryo DMG%', 'CRIT DMG%'] }
       ],
       arts: [
-        { name: 'Finale of the Deep Galleries', pcs: '×4', sub: '+15% Cryo · +60% NA/Burst at 0 ER', ico: 'https://enka.network/ui/UI_RelicIcon_15040_4.png', eq: true },
-        { name: 'Marechaussee Hunter', pcs: '×4', sub: '+15% NA/CA · +36% CR with Furina', ico: 'https://enka.network/ui/UI_RelicIcon_15031_4.png' },
-        { name: 'Blizzard Strayer', pcs: '×2', orName: 'ATK +18%', sub: 'High-CV temporary 2pc/2pc mix', ico: 'https://enka.network/ui/UI_RelicIcon_14001_4.png' }
+        { name: 'Finale of the Deep Galleries', pcs: '×4', sub: '+15% Cryo · +60% NA or Burst DMG', ico: [EK + 'UI_RelicIcon_15040_4.png'], eq: true },
+        { name: 'Marechaussee Hunter', pcs: '×4', sub: '+36% CRIT Rate w/ Furina drain', ico: [EK + 'UI_RelicIcon_15031_4.png'] },
+        { name: 'Blizzard Strayer', pcs: '×4', sub: '+15% Cryo · +20–40% CR vs Cryo/Frozen', ico: [EK + 'UI_RelicIcon_14001_4.png'] }
       ],
       weaps: [
-        { name: 'Azurelight', sub: '5★ BiS Signature', atk: '48 / 674', stat: 'CRIT Rate 4.8 / 22.1%', desc: 'Within 12s after Skill: +24% ATK; when at 0 Energy, grants an additional +24% ATK & +40% CRIT DMG.', ico: 'https://enka.network/ui/UI_EquipIcon_Sword_SkirkNew_Awaken.png' },
-        { name: 'Mistsplitter Reforged', sub: '5★ Top Alt', atk: '48 / 674', stat: 'CRIT DMG 9.6 / 44.1%', desc: '+12% All Elemental DMG + up to +28% Elemental DMG via 3 Mistsplitter Emblem stacks.', ico: 'https://enka.network/ui/UI_EquipIcon_Sword_Narukami_Awaken.png' },
-        { name: 'Finale of the Deep', sub: '4★ Craftable F2P', atk: '44 / 565', stat: 'ATK 6.0 / 27.6%', desc: 'Skill grants +12% ATK and Bond of Life; clearing Bond via Escoffier/Vodyanitsa heal gives massive flat ATK.', ico: 'https://enka.network/ui/UI_EquipIcon_Sword_Vorpal_Awaken.png' }
+        { name: 'Azurelight', sub: '5★ BiS · EQUIPPED', atk: '48 / 674', stat: 'CRIT Rate 4.8 / 22.1%', desc: '0-Energy triggers +48% ATK and +40% CRIT DMG after casting Elemental Skill — tailor-made for Skirk.', ico: [EK + 'UI_EquipIcon_Sword_Samosvist.png', FW + 'b/bd/Weapon_Azurelight.png/revision/latest?cb=20250618034648'] },
+        { name: 'Mistsplitter Reforged', sub: '5★ Runner-Up', atk: '48 / 674', stat: 'CRIT DMG 9.6 / 44.1%', desc: 'All Elemental DMG +12%, up to +28% Cryo DMG Bonus from Mistsplitter\u2019s Emblem stacks.', ico: [EK + 'UI_EquipIcon_Sword_Narukami_Awaken.png'] },
+        { name: 'Haran Geppaku Futsu', sub: '5★ NA Alt', atk: '46 / 608', stat: 'CRIT Rate 7.2 / 33.1%', desc: 'Elemental DMG +12%; grants up to +40% Normal Attack DMG during Sevenfold Flash mode.', ico: [EK + 'UI_EquipIcon_Sword_Amenoma_Awaken.png'] },
+        { name: 'Primordial Jade Cutter', sub: '5★ Stat-Stick', atk: '44 / 542', stat: 'CRIT Rate 9.6 / 44.1%', desc: 'Huge CRIT Rate cushion + ATK scaling from HP. Watch CRIT overcap with Cryo Resonance.', ico: [EK + 'UI_EquipIcon_Sword_Morax_Awaken.png'] },
+        { name: 'Finale of the Deep', sub: '4★ Craftable BiS', atk: '44 / 565', stat: 'ATK 6.0 / 27.6%', desc: 'Skill grants +12–24% ATK; clearing Bond of Life (Escoffier / Vodyanitsa heal) adds flat ATK up to +300.', ico: [EK + 'UI_EquipIcon_Sword_Vorpal_Awaken.png'] }
       ],
       mats: [
-        { t: 'Shivada Jade Gemstone', ico: 'https://enka.network/ui/UI_ItemIcon_104164.png', fb: 'Cryo Gem' },
-        { t: 'Philosophies of Contention (Mon/Thu/Sun)', ico: 'https://enka.network/ui/UI_ItemIcon_104349.png', fb: 'Contention' },
-        { t: 'Ascended Sample: Knight', ico: 'https://enka.network/ui/UI_ItemIcon_113073.png', fb: 'Knight' },
-        { t: 'Crown of Insight', ico: 'https://enka.network/ui/UI_ItemIcon_104319.png', fb: 'Crown' }
+        { t: 'Shivada Jade Gemstone (×6)', ico: [EK + 'UI_ItemIcon_104164.png'], fb: 'Cryo Gem' },
+        { t: 'Ensnaring Gaze — Tenebrous Papilla Boss (×46)', ico: [FW + 'c/c4/Item_Ensnaring_Gaze.png/revision/latest?cb=20241118063116'], fb: 'Boss' },
+        { t: 'Skysplit Gembloom — Natlan Local (×168)', ico: [FW + 'f/f8/Item_Skysplit_Gembloom.png/revision/latest?cb=20250324130248'], fb: 'Gembloom' },
+        { t: 'Philosophies of Contention — Mon/Thu/Sun (×114)', ico: [EK + 'UI_ItemIcon_104349.png'], fb: 'Contention' }
       ],
       teams: [
-        { title: 'Live Enka Freeze Squad (196k DPS)', tag: 'EQUIPPED', rot: 'Furina E Q -> Escoffier E Q -> Vodyanitsa E Q -> Skirk E N5D ×3 + Q.', units: [['Skirk','Main DPS','https://enka.network/ui/UI_AvatarIcon_SkirkNew.png'],['Furina','Sub-DPS','https://enka.network/ui/UI_AvatarIcon_Furina.png'],['Escoffier','55% Shred','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Escoffier.webp'],['Vodyanitsa','62k HP Heal','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Vodyanitsa.webp']] },
-        { title: 'Triple Cryo Dual-Carry', tag: 'v7.3 UPGRADE', rot: 'Furina E Q -> Escoffier E Q -> Anastasya Tap E Q -> Skirk E NAs.', units: [['Skirk','On-Field','https://enka.network/ui/UI_AvatarIcon_SkirkNew.png'],['Anastasya','Crown Sub','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Anastasya.webp'],['Escoffier','Shred/Heal','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Escoffier.webp'],['Furina','Fanfare','https://enka.network/ui/UI_AvatarIcon_Furina.png']] }
+        { title: 'Your Live Cryo-Hydro Freeze', tag: 'ACTIVE PARTY', note: 'Matches your Enka profile — 4/4 Hydro/Cryo locks Escoffier\u2019s full -55% RES shred & maximizes Skirk\u2019s Death\u2019s Crossing stacks.', units: [u('Skirk', 'Main DPS'), u('Furina', 'DMG% / Sub'), u('Escoffier', 'Shred / Heal'), u('Vodyanitsa', 'HP / Heal')], rot: 'Furina E Q → Escoffier E Q → Vodyanitsa E Q → Skirk E Q NA Combo' },
+        { title: 'Tsaritsa Upgrade (v7.3)', tag: 'UPCOMING BIS', note: 'Swap Vodyanitsa for Anastasya (Off-Field Crown) to add Stellar Glimmer + huge sub-DPS damage while keeping 100% Hydro/Cryo lock.', units: [u('Skirk', 'Main DPS'), u('Anastasya', 'Off-Field Crown'), u('Escoffier', 'Shred / Heal'), u('Furina', 'Fanfare DMG%')], rot: 'Furina E Q → Escoffier E Q → Anastasya E Q → Skirk E Q N5D×3' },
+        { title: 'Triple-Cryo Shenhe Quills', tag: 'SINGLE TARGET', note: 'Shenhe\u2019s Icy Quills supercharge both Skirk & Escoffier simultaneously against unfreezable bosses.', units: [u('Skirk', 'Main DPS'), u('Shenhe', 'Icy Quills'), u('Escoffier', 'Shred / Heal'), u('Yelan', 'Hydro / DMG%')], rot: 'Shenhe Hold E Q → Yelan E Q → Escoffier E Q → Skirk E NA String' },
+        { title: '4★ Hydro-Cryo Freeze', tag: 'F2P FRIENDLY', note: 'Keeps strict Hydro/Cryo passive full with Rosaria CRIT share, Xingqiu interruption resist, and TTDS/healing comfort.', units: [u('Skirk', 'Main DPS'), u('Xingqiu', 'Hydro / IR'), u('Rosaria', 'CRIT Share'), u('Charlotte', 'Heal / TTDS')], rot: 'Xingqiu E Q → Rosaria E Q → Charlotte E Q → Skirk E NA Combo' }
       ]
     },
     Furina: {
       base90: { hp: 15307, atk: 244, def: 696 },
       roles: [
-        { id: 'gt', label: 'Salon Sub-DPS', subs: ['ER% (160–200% solo Hydro)', 'CRIT Rate% & CRIT DMG%', 'HP% (target 40,000 A4 cap)', 'Flat HP'], mains: ['HP% / ER%', 'HP% / Hydro%', 'CRIT Rate% / CRIT DMG%'] },
-        { id: 'totm', label: 'Fanfare Buffer', subs: ['ER% (190%+)', 'HP% (40,000 cap)', 'CRIT Rate% (Favonius)', 'CRIT DMG%'], mains: ['ER% / HP%', 'HP%', 'CRIT Rate% / HP%'] }
+        { id: 'sub', label: 'Sub-DPS / Buffer', subs: ['Energy Recharge (150–185% solo)', 'CRIT Rate% & CRIT DMG%', 'HP% (target 38k–40k)', 'Flat HP'], mains: ['HP% / ER%', 'HP% / Hydro%', 'CRIT Rate% / CRIT DMG%'] },
+        { id: 'solo', label: 'Double Hydro', subs: ['CRIT DMG% & CRIT Rate%', 'HP% (~40k cap for A4)', 'Energy Recharge (125–145%)', 'Flat HP'], mains: ['HP%', 'HP% / Hydro%', 'CRIT Rate% / CRIT DMG%'] }
       ],
       arts: [
-        { name: 'Golden Troupe', pcs: '×4', sub: '+70% off-field Salon Member DMG', ico: 'https://enka.network/ui/UI_RelicIcon_15032_4.png', eq: true },
-        { name: 'Tenacity of the Millelith', pcs: '×4', sub: '+20% HP & +20% party ATK', ico: 'https://enka.network/ui/UI_RelicIcon_15017_4.png' },
-        { name: 'Golden Troupe', pcs: '×2', orName: 'HP +20%', sub: 'Transitional high-ER mix', ico: 'https://enka.network/ui/UI_RelicIcon_15030_4.png' }
+        { name: 'Golden Troupe', pcs: '×4', sub: '+70% Off-Field Salon Skill DMG', ico: [EK + 'UI_RelicIcon_15032_4.png'], eq: true },
+        { name: 'Tenacity of the Millelith', pcs: '×4', sub: '+20% Team ATK (Skirk/ATK buffers)', ico: [EK + 'UI_RelicIcon_15017_4.png'] },
+        { name: 'Vourukasha / Heart', pcs: '×2', orName: 'Golden Troupe ×2', sub: 'Transitional +20% HP / +20% Skill', ico: [EK + 'UI_RelicIcon_15030_4.png'] }
       ],
       weaps: [
-        { name: 'Splendor of Tranquil Waters', sub: '5★ BiS Signature', atk: '44 / 542', stat: 'CRIT DMG 19.2 / 88.2%', desc: 'HP shifts grant +24% Skill DMG (3 stacks) & +28% Max HP (2 stacks) for top personal damage.', ico: 'https://enka.network/ui/UI_EquipIcon_Sword_Regalis_Awaken.png' },
-        { name: 'Fleuve Cendre Ferryman', sub: '4★ Top F2P', atk: '42 / 510', stat: 'ER 10.0 / 45.9%', desc: 'R5: +16% Skill CRIT Rate & +32% ER for 5s after casting Skill (Fontaine fishing!).', ico: 'https://enka.network/ui/UI_EquipIcon_Sword_Machination_Awaken.png' },
-        { name: 'Favonius Sword', sub: '4★ Team Battery', atk: '41 / 454', stat: 'ER 13.3 / 61.3%', desc: 'Solves both Furina and Escoffier energy needs effortlessly in solo-Hydro freeze.', ico: 'https://enka.network/ui/UI_EquipIcon_Sword_Zephyrus_Awaken.png' }
+        { name: 'Splendor of Tranquil Waters', sub: '5★ BiS · EQUIPPED', atk: '44 / 542', stat: 'CRIT DMG 19.2 / 88.2%', desc: 'HP shifts boost Skill DMG up to +24% and Max HP up to +28% off-field.', ico: [EK + 'UI_EquipIcon_Sword_Regalis_Awaken.png'] },
+        { name: 'Festering Desire', sub: '4★ Event BiS', atk: '42 / 510', stat: 'ER 10.0 / 45.9%', desc: '+32% Skill DMG and +12% Skill CRIT Rate at R5 while solving ER requirements.', ico: [EK + 'UI_EquipIcon_Sword_Magnum_Awaken.png'] },
+        { name: 'Fleuve Cendre Ferryman', sub: '4★ Fishing F2P', atk: '42 / 510', stat: 'ER 10.0 / 45.9%', desc: 'Fontaine fishing pipe: +16% Skill CRIT Rate & +32% bonus ER for 5s after casting Skill.', ico: [EK + 'UI_EquipIcon_Sword_Machination_Awaken.png'] },
+        { name: 'Favonius Sword', sub: '4★ Team Battery', atk: '41 / 454', stat: 'ER 13.3 / 61.3%', desc: 'Best option in solo-Hydro teams with high ER demand; feeds white particles to whole party.', ico: [EK + 'UI_EquipIcon_Sword_Zephyrus_Awaken.png'] },
+        { name: 'Key of Khaj-Nisut', sub: '5★ EM/Vape Alt', atk: '44 / 542', stat: 'HP 14.4 / 66.2%', desc: 'Massive Max HP stat-stick + shares EM with team in Forward-Vape & Quickbloom comps.', ico: [EK + 'UI_EquipIcon_Sword_Deshret_Awaken.png'] }
       ],
       mats: [
-        { t: 'Varunada Lazurite', ico: 'https://enka.network/ui/UI_ItemIcon_104124.png', fb: 'Hydro' },
-        { t: 'Philosophies of Justice (Tue/Fri/Sun)', ico: 'https://enka.network/ui/UI_ItemIcon_104343.png', fb: 'Justice' },
-        { t: 'Lightless Mass (Narwhal)', ico: 'https://enka.network/ui/UI_ItemIcon_113056.png', fb: 'Narwhal' },
-        { t: 'Lakelight Lily', ico: 'https://enka.network/ui/UI_ItemIcon_101238.png', fb: 'Lily' }
+        { t: 'Varunada Lazurite Gemstone (×6)', ico: [EK + 'UI_ItemIcon_104124.png'], fb: 'Hydro' },
+        { t: 'Water That Failed To Transcend — Hydro Tulpa (×46)', ico: [FW + 'a/a9/Item_Water_That_Failed_To_Transcend.png/revision/latest?cb=20231108112451'], fb: 'Tulpa' },
+        { t: 'Lakelight Lily — Erinnyes, Fontaine (×168)', ico: [EK + 'UI_ItemIcon_101238.png'], fb: 'Lily' },
+        { t: 'Philosophies of Justice — Tue/Fri/Sun (×114)', ico: [EK + 'UI_ItemIcon_104343.png'], fb: 'Justice' }
       ],
       teams: [
-        { title: 'Skirk C0 · Furina C1 Freeze', tag: 'LIVE PARTY', rot: 'Furina E Q -> Escoffier E Q -> Vodyanitsa E Q -> Skirk combo.', units: [['Skirk','DPS','https://enka.network/ui/UI_AvatarIcon_SkirkNew.png'],['Furina','Buffer/Sub','https://enka.network/ui/UI_AvatarIcon_Furina.png'],['Escoffier','Shred','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Escoffier.webp'],['Vodyanitsa','Healer','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Vodyanitsa.webp']] },
-        { title: 'Neuvillette Top 1.2% Hyper', tag: 'AKASHA CROWN', rot: 'Neuvillette E -> Furina E Q -> Kazuha E -> Xilonen E N2 -> Neuv CA ×3.', units: [['Neuvillette','Top 1.2%','https://enka.network/ui/UI_AvatarIcon_Neuvillette.png'],['Furina','Fanfare','https://enka.network/ui/UI_AvatarIcon_Furina.png'],['Xilonen','RES Shred','https://enka.network/ui/UI_AvatarIcon_Xilonen.png'],['Kazuha','VV Swirl','https://enka.network/ui/UI_AvatarIcon_Kazuha.png']] }
+        { title: 'Neuvillette Hyper (Top 1.2%)', tag: 'AKASHA · BIS', note: 'Powers your Top 1.2% Neuvillette — instant Fanfare stacks, Double Hydro +25% HP resonance, and dual VV + Xilonen RES shred.', units: [u('Neuvillette', 'Main DPS'), u('Furina', 'Fanfare DMG%'), u('Kazuha', 'VV Shred'), u('Xilonen', 'Scroll / Heal')], rot: 'Neuvillette E → Furina E Q → Xilonen E N2 → Kazuha E → Neuvillette CA Q CA×2' },
+        { title: 'Skirk Permafreeze Core', tag: 'ACTIVE PARTY', note: 'Double-Hydro + Double-Cryo locks 100% uptime on Escoffier\u2019s full -55% Hydro & Cryo shred.', units: [u('Skirk', 'Main DPS'), u('Furina', 'Sub-DPS / Buff'), u('Escoffier', 'Shred / Heal'), u('Vodyanitsa', 'Hydro / Heal')], rot: 'Furina E Q → Escoffier E Q → Vodyanitsa E Q → Skirk E Q Combo' },
+        { title: 'Chasca Rainbow Vape-Melt', tag: 'NATLAN CARRY', note: 'Supplies Hydro Shadowhunt shells + massive +75% DMG Fanfare alongside Citlali & Bennett.', units: [u('Chasca', 'Main DPS'), u('Furina', 'Hydro / DMG%'), u('Citlali', 'Scroll / Shield'), u('Bennett', 'ATK / Heal')], rot: 'Furina E Q → Bennett E Q → Citlali E Q → Chasca E CAs' },
+        { title: '4★ Quickbloom Universal', tag: 'F2P FLEX', note: 'Slot-in universal core — slow steady Hydro avoids wiping Quicken aura while boosting personal DMG.', units: [u('Furina', 'Sub-DPS / Buff'), u('Nahida', 'Dendro / EM'), u('Shinobu', 'Hyperbloom'), u('Xingqiu', 'Hydro / IR')], rot: 'Furina E Q → Nahida E Q → Xingqiu E Q → Shinobu E + Drive' }
       ]
     },
     Escoffier: {
       base90: { hp: 13348, atk: 347, def: 732 },
       roles: [
-        { id: 'gt', label: 'Freeze Sub-DPS', subs: ['ER% (130–150%)', 'CRIT Rate% & CRIT DMG%', 'ATK% (scales Heal + Parfait)', 'Flat ATK'], mains: ['ATK% / ER%', 'Cryo DMG%', 'CRIT Rate% / CRIT DMG%'] },
-        { id: 'scr', label: 'Scroll Team Buffer', subs: ['ER% (140%+)', 'CRIT Rate% & CRIT DMG%', 'ATK%', 'Flat ATK'], mains: ['ATK% / ER%', 'Cryo DMG% / ATK%', 'CRIT Rate% / CRIT DMG%'] }
+        { id: 'shred', label: 'Freeze Shred / Heal', subs: ['Energy Recharge (145–175%)', 'CRIT Rate% & CRIT DMG%', 'ATK% (scales healing & dmg)', 'Flat ATK'], mains: ['ATK% / ER%', 'Cryo% / ATK%', 'CRIT Rate% / CRIT DMG%'] },
+        { id: 'heal', label: 'Full Burst Heal', subs: ['Energy Recharge (170%+)', 'ATK%', 'CRIT Rate%', 'Flat ATK'], mains: ['ER% / ATK%', 'ATK%', 'Healing% / ATK%'] }
       ],
       arts: [
-        { name: 'Golden Troupe', pcs: '×4', sub: '#1 personal off-field Skill DMG (+70%)', ico: 'https://enka.network/ui/UI_RelicIcon_15032_4.png' },
-        { name: 'Scroll of the Hero of Cinder City', pcs: '×4', sub: '+12% party Hydro/Cryo DMG', ico: 'https://enka.network/ui/UI_RelicIcon_15037_4.png', eq: true },
-        { name: 'Noblesse Oblige', pcs: '×4', sub: '+20% Burst & +20% party ATK', ico: 'https://enka.network/ui/UI_RelicIcon_15007_4.png' }
+        { name: 'Golden Troupe', pcs: '×4', sub: '+70% Off-Field Cooking Mek DMG', ico: [EK + 'UI_RelicIcon_15032_4.png'], eq: true },
+        { name: 'Noblesse Oblige', pcs: '×4', sub: '+20% Team ATK if no other holder', ico: [EK + 'UI_RelicIcon_15007_4.png'] },
+        { name: 'Tenacity of the Millelith', pcs: '×4', sub: '100% uptime +20% Team ATK buff', ico: [EK + 'UI_RelicIcon_15017_4.png'] }
       ],
       weaps: [
-        { name: 'Symphonist of Scents', sub: '5★ BiS Signature', atk: '46 / 608', stat: 'CRIT DMG 14.4 / 66.2%', desc: '+12% ATK (+12% off-field); healing grants +32% ATK to BOTH Escoffier and healed ally for 3s.', ico: 'https://enka.network/ui/UI_EquipIcon_Pole_Trident_Awaken.png' },
-        { name: 'Deathmatch', sub: '4★ Equipped BP', atk: '41 / 454', stat: 'CRIT Rate 8.0 / 36.8%', desc: 'Huge CRIT Rate stick + +16%/+24% ATK (R1–R5 scaling) making 77/173 ratios easy.', ico: 'https://enka.network/ui/UI_EquipIcon_Pole_Gladiator_Awaken.png' },
-        { name: 'Staff of Homa', sub: '5★ Stat Stick', atk: '46 / 608', stat: 'CRIT DMG 14.4 / 66.2%', desc: '+20% HP and converts Max HP into bonus ATK for strong Cryo sub-DPS damage.', ico: 'https://enka.network/ui/UI_EquipIcon_Pole_Homa_Awaken.png' }
+        { name: 'Symphonist of Scents', sub: '5★ BiS Signature', atk: '46 / 608', stat: 'CRIT DMG 14.4 / 66.2%', desc: 'ATK +12% (+12% off-field). Healing grants +32% ATK to both Escoffier and healed ally for 3s.', ico: [FW + '5/5d/Weapon_Symphonist_of_Scents.png/revision/latest?cb=20250507052735', FW + '5/5d/Weapon_Symphonist_of_Scents.png/revision/latest'] },
+        { name: 'Deathmatch', sub: '4★ BP · EQUIPPED', atk: '41 / 454', stat: 'CRIT Rate 8.0 / 36.8%', desc: '+16–24% ATK based on enemy count. Clean CRIT balance for off-field Golden Troupe ticks.', ico: [EK + 'UI_EquipIcon_Pole_Gladiator_Awaken.png'] },
+        { name: 'Staff of Homa', sub: '5★ Top CRIT Alt', atk: '46 / 608', stat: 'CRIT DMG 14.4 / 66.2%', desc: 'HP +20% & bonus ATK from Max HP — high personal sub-DPS output with Furina.', ico: [EK + 'UI_EquipIcon_Pole_Homa_Awaken.png'] },
+        { name: 'Favonius Lance', sub: '4★ Energy Battery', atk: '44 / 565', stat: 'ER 6.7 / 30.6%', desc: 'High 565 Base ATK for healing + team-wide particle generation (best when Furina needs ER).', ico: [EK + 'UI_EquipIcon_Pole_Zephyrus_Awaken.png'] }
       ],
       mats: [
-        { t: 'Shivada Jade Gemstone', ico: 'https://enka.network/ui/UI_ItemIcon_104164.png', fb: 'Cryo' },
-        { t: 'Philosophies of Justice (Tue/Fri/Sun)', ico: 'https://enka.network/ui/UI_ItemIcon_104343.png', fb: 'Justice' },
-        { t: 'Beryl Conch', ico: 'https://enka.network/ui/UI_ItemIcon_101232.png', fb: 'Conch' },
-        { t: 'Crown of Insight', ico: 'https://enka.network/ui/UI_ItemIcon_104319.png', fb: 'Crown' }
+        { t: 'Shivada Jade Gemstone (×6)', ico: [EK + 'UI_ItemIcon_104164.png'], fb: 'Cryo Gem' },
+        { t: 'Secret Source Airflow Accumulator — Boss (×46)', ico: [FW + 'e/ef/Item_Secret_Source_Airflow_Accumulator.png/revision/latest?cb=20250507020838'], fb: 'Boss' },
+        { t: 'Beryl Conch — Fontaine Underwater (×168)', ico: [EK + 'UI_ItemIcon_101232.png', FW + '1/1c/Item_Beryl_Conch.png/revision/latest?cb=20230816112157'], fb: 'Conch' },
+        { t: 'Philosophies of Justice — Tue/Fri/Sun (×114)', ico: [EK + 'UI_ItemIcon_104343.png'], fb: 'Justice' }
       ],
       teams: [
-        { title: '55% Shred Pure Freeze', tag: 'LIVE C1', rot: '4 Hydro/Cryo units unlock max 55% Cryo/Hydro RES shred + C1 +60% Cryo CD!', units: [['Skirk','Carry','https://enka.network/ui/UI_AvatarIcon_SkirkNew.png'],['Escoffier','C1 Shred','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Escoffier.webp'],['Furina','Hydro Sub','https://enka.network/ui/UI_AvatarIcon_Furina.png'],['Vodyanitsa','Healer','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Vodyanitsa.webp']] },
-        { title: 'Neuvillette Freeze Core', tag: 'ALT TEAM', rot: 'Furina E Q -> Escoffier E Q -> Citlali/Vodyanitsa E -> Neuvillette CA.', units: [['Neuvillette','Hydro DPS','https://enka.network/ui/UI_AvatarIcon_Neuvillette.png'],['Escoffier','55% Shred','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Escoffier.webp'],['Furina','Fanfare','https://enka.network/ui/UI_AvatarIcon_Furina.png'],['Vodyanitsa','Hydro Res','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Vodyanitsa.webp']] }
+        { title: 'Full Hydro-Cryo Shred (Skirk)', tag: 'ACTIVE · -55% RES', note: '4/4 Hydro/Cryo unlocks maximum -55% Cryo & Hydro RES shred + full team heal capping Furina\u2019s Fanfare instantly.', units: [u('Skirk', 'Main DPS'), u('Escoffier', 'Shred / Heal'), u('Furina', 'Sub-DPS / Buff'), u('Vodyanitsa', 'Hydro / Heal')], rot: 'Furina E Q → Escoffier E Q → Vodyanitsa E Q → Skirk E Q Combo' },
+        { title: 'Anastasya Tsaritsa Freeze', tag: 'v7.3 META', note: 'Escoffier\u2019s sub-DPS scales alongside Anastasya\u2019s Cryo buffs and shreds both elements simultaneously.', units: [u('Anastasya', 'Main DPS'), u('Escoffier', 'Shred / Heal'), u('Furina', 'Fanfare DMG%'), u('Yelan', 'Hydro Sub')], rot: 'Furina E Q → Yelan E Q → Escoffier E Q → Anastasya Q E Spear NAs' },
+        { title: 'Neuvillette Freeze-Beam', tag: 'COMFORT · SAFE', note: 'Freezes trash waves in place while giving Neuvillette -55% Hydro RES shred & full-team healing without switching off-element.', units: [u('Neuvillette', 'Main DPS'), u('Furina', 'Fanfare DMG%'), u('Escoffier', 'Shred / Heal'), u('Citlali', 'Scroll / Shield')], rot: 'Furina E Q → Escoffier E Q → Citlali E Q → Neuvillette E CA Q CA×2' },
+        { title: '4★ Budget Freeze Core', tag: 'F2P FRIENDLY', note: 'Turns classic 4★ Cryo/Hydro units into a high-DPS Abyss clear squad via -55% RES shred.', units: [u('Kaeya', 'Quickswap DPS'), u('Rosaria', 'CRIT / Sub'), u('Escoffier', 'Shred / Heal'), u('Xingqiu', 'Hydro / IR')], rot: 'Xingqiu E Q → Escoffier E Q → Rosaria E Q → Kaeya E Q Quickswap' }
       ]
     },
     Vodyanitsa: {
-      base90: { hp: 16210, atk: 205, def: 642 },
+      base90: { hp: 15820, atk: 212, def: 710 },
       roles: [
-        { id: 'hp', label: '60k+ HP Buffer', subs: ['HP% (target 60,000+ HP!)', 'Flat HP (big value on Sands/Gob/Circ)', 'Energy Recharge (125–150%)', 'CRIT optional'], mains: ['HP%', 'HP%', 'HP% / Healing%'] },
-        { id: 'heal', label: 'Fanfare Healer', subs: ['HP% & Flat HP', 'Energy Recharge (145%+)', 'Healing Bonus Circlet', 'Elemental Mastery'], mains: ['HP% / ER%', 'HP%', 'Healing% / HP%'] }
+        { id: 'hp', label: 'Max HP Support', subs: ['HP% (60k+ target)', 'Flat HP', 'Energy Recharge (145–170%)', 'CRIT Rate% (optional)'], mains: ['HP%', 'HP%', 'HP% / Healing%'] },
+        { id: 'buff', label: 'Team Healer / Fanfare', subs: ['Energy Recharge (160–185%)', 'HP%', 'Flat HP', 'Healing Bonus%'], mains: ['ER% / HP%', 'HP%', 'Healing% / HP%'] }
       ],
       arts: [
-        { name: 'Tenacity of the Millelith', pcs: '×4', sub: '+20% HP & permanent +20% party ATK', ico: 'https://enka.network/ui/UI_RelicIcon_15017_4.png', eq: true },
-        { name: 'Song of Days Past', pcs: '×4', sub: 'Converts overhealing into flat DMG', ico: 'https://enka.network/ui/UI_RelicIcon_15033_4.png' },
-        { name: 'Tenacity', pcs: '×2', orName: 'HP +20%', sub: 'Max HP% for Hymn (>40k HP cap)', ico: 'https://enka.network/ui/UI_RelicIcon_15030_4.png' }
+        { name: 'Tenacity + Vourukasha', pcs: '2+2', sub: '+20% HP + +20% HP (62k+ HP active)', ico: [EK + 'UI_RelicIcon_15017_4.png'], eq: true },
+        { name: 'Song of Days Past', pcs: '×4', sub: '+15% Healing · Flat additive active-unit DMG', ico: [EK + 'UI_RelicIcon_15033_4.png'] },
+        { name: 'Ocean-Hued Clam', pcs: '×4', sub: '+15% Healing · 30k AoE Bubble procs', ico: [EK + 'UI_RelicIcon_15022_4.png'] }
       ],
       weaps: [
-        { name: 'Hymn of the Maelstrom', sub: '5★ BiS Equipped', atk: '44 / 542', stat: 'HP 14.4 / 66.2%', desc: 'Healing stacks +Max HP & up to +42% active ATK in Freeze/Stellar Swirl when HP > 40,000!', ico: 'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Catalyst_Vodyanitsa.webp' },
-        { name: 'Prototype Amber', sub: '4★ Craftable F2P', atk: '42 / 510', stat: 'HP 9.0 / 41.3%', desc: 'Refunds Energy and adds teamwide HoT on Burst for instant Furina Fanfare stacks.', ico: 'https://enka.network/ui/UI_EquipIcon_Catalyst_Proto_Awaken.png' },
-        { name: 'Thrilling Tales of Dragon Slayers', sub: '3★ ATK Buffer', atk: '39 / 401', stat: 'HP 7.7 / 35.2%', desc: 'R5: Grants +48% ATK to the next swapped-in main carry for 10s.', ico: 'https://enka.network/ui/UI_EquipIcon_Catalyst_Pulpfic_Awaken.png' }
+        { name: 'Hymn of the Maelstrom', sub: '5★ BiS · EQUIPPED', atk: '44 / 542', stat: 'HP 14.4 / 66.2%', desc: 'Rondo of Slumber: amplifies Max HP, Healing Bonus, and converts HP scaling into team ATK buffs.', ico: [EK + 'UI_EquipIcon_Catalyst_Bludnye.png', FW + '1/1d/Weapon_Hymn_of_the_Maelstrom.png/revision/latest?cb=20260923221340'] },
+        { name: 'Prototype Amber', sub: '4★ Craftable BiS', atk: '42 / 510', stat: 'HP 9.0 / 41.3%', desc: 'Burst restores 12–18 Energy + regenerates 12–18% team HP over 6s — unbeatable F2P utility.', ico: [EK + 'UI_EquipIcon_Catalyst_Proto_Awaken.png'] },
+        { name: 'Thrilling Tales (TTDS)', sub: '3★ Buffer Staple', atk: '39 / 401', stat: 'HP 7.7 / 35.2%', desc: 'HP% substat + grants +48% ATK for 10s to Skirk, Anastasya, or Danica on swap.', ico: [EK + 'UI_EquipIcon_Catalyst_Pulpfic_Awaken.png'] },
+        { name: 'Everlasting Moonglow', sub: '5★ HP / Heal Alt', atk: '46 / 608', stat: 'HP 10.8 / 49.6%', desc: '+10% Healing Bonus + HP-scaling stat stick when Hymn of the Maelstrom is unavailable.', ico: [EK + 'UI_EquipIcon_Catalyst_Kaleido_Awaken.png'] }
       ],
       mats: [
-        { t: 'Varunada Lazurite', ico: 'https://enka.network/ui/UI_ItemIcon_104124.png', fb: 'Hydro' },
-        { t: 'Books of Fortitude (Tue/Fri/Sun)', ico: 'https://enka.network/ui/UI_ItemIcon_104319.png', fb: 'Fortitude' },
-        { t: "Madman's Restraint", ico: 'https://enka.network/ui/UI_ItemIcon_113064.png', fb: 'Boss' },
-        { t: 'Crown of Insight', ico: 'https://enka.network/ui/UI_ItemIcon_104319.png', fb: 'Crown' }
+        { t: 'Varunada Lazurite Gemstone (×6)', ico: [EK + 'UI_ItemIcon_104124.png', FW + 'f/f4/Item_Varunada_Lazurite_Chunk.png/revision/latest?cb=20210106074837'], fb: 'Hydro' },
+        { t: 'Unscorched Blossom Branch — Normal Boss (×46)', ico: [FW + '6/63/Item_Unscorched_Blossom_Branch.png/revision/latest?cb=20260812042033'], fb: 'Branch' },
+        { t: 'Frostfairy Flower — Snezhnaya Local (×168)', ico: [FW + '5/50/Item_Frostfairy_Flower.png/revision/latest?cb=20260810044803'], fb: 'Flower' },
+        { t: 'Philosophies of Fortitude — Tue/Fri/Sun (×114)', ico: [FW + 'e/ee/Item_Philosophies_of_Fortitude.png/revision/latest?cb=20260812042001'], fb: 'Fortitude' }
       ],
       teams: [
-        { title: 'Live Skirk Double-Hydro', tag: '62,437 HP', rot: 'Hydro Resonance pushes Vodyanitsa past 62k HP, maxing Hymn ATK buff + Furina Fanfare.', units: [['Skirk','DPS','https://enka.network/ui/UI_AvatarIcon_SkirkNew.png'],['Furina','Hydro Sub','https://enka.network/ui/UI_AvatarIcon_Furina.png'],['Escoffier','Shred','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Escoffier.webp'],['Vodyanitsa','62k Heal','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Vodyanitsa.webp']] },
-        { title: 'Tsaritsa Palace Freeze', tag: 'v7.3 TEAM', rot: 'Anastasya gains +42% Hymn ATK + 20% Tenacity ATK + Furina Fanfare DMG%.', units: [['Anastasya','Cryo Carry','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Anastasya.webp'],['Vodyanitsa','Buffer','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Vodyanitsa.webp'],['Escoffier','Shred','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Escoffier.webp'],['Furina','Sub-DPS','https://enka.network/ui/UI_AvatarIcon_Furina.png']] }
-      ]
-    },
-    Varka: {
-      base90: { hp: 13624, atk: 352, def: 814 },
-      roles: [
-        { id: 'dps', label: 'Anemo Hypercarry', subs: ['CRIT Rate% & CRIT DMG%', 'ATK%', 'Energy Recharge (120–135%)', 'EM (bonus swirl)'], mains: ['ATK%', 'Anemo DMG%', 'CRIT Rate% / CRIT DMG%'] }
-      ],
-      arts: [
-        { name: 'Desert Pavilion Chronicle', pcs: '×4', sub: '+15% Anemo · +40% NA/CA DMG + SPD', ico: 'https://enka.network/ui/UI_RelicIcon_15027_4.png' },
-        { name: 'Viridescent Venerer', pcs: '×4', sub: 'Team-oriented -40% RES shred', ico: 'https://enka.network/ui/UI_RelicIcon_15002_4.png' }
-      ],
-      weaps: [
-        { name: 'Gest of the Mighty Wolf', sub: '5★ BiS Signature', atk: '46 / 608', stat: 'CRIT Rate 7.2 / 33.1%', desc: 'Grand Master signature claymore boosting ATK SPD, Normal/Plunge & Anemo DMG.', ico: 'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Claymore_Boreas.webp' },
-        { name: "Wolf's Gravestone", sub: '5★ Lore Alt', atk: '46 / 608', stat: 'ATK 10.8 / 49.6%', desc: 'Classic Mondstadt claymore with huge ATK% and party execute buff.', ico: 'https://enka.network/ui/UI_EquipIcon_Claymore_Wolfmound_Awaken.png' }
-      ],
-      mats: [
-        { t: 'Vayuda Turquoise', ico: 'https://enka.network/ui/UI_ItemIcon_104154.png', fb: 'Anemo' },
-        { t: 'Freedom (Mon/Thu/Sun)', ico: 'https://enka.network/ui/UI_ItemIcon_104303.png', fb: 'Freedom' },
-        { t: 'Ascended Sample: Rook', ico: 'https://enka.network/ui/UI_ItemIcon_113074.png', fb: 'Rook' },
-        { t: 'Wolfhook', ico: 'https://enka.network/ui/UI_ItemIcon_100021.png', fb: 'Wolfhook' }
-      ],
-      teams: [
-        { title: 'Hexerei Knights Duo', tag: 'PHASE 2', rot: 'Furina E Q -> Nicole E Q -> Varka E combo with massive Boreas swirls.', units: [['Varka','Anemo DPS','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Varka.webp'],['Nicole','Pyro Sub','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Nicole.webp'],['Furina','Buffer','https://enka.network/ui/UI_AvatarIcon_Furina.png'],['Xilonen','Heal','https://enka.network/ui/UI_AvatarIcon_Xilonen.png']] }
-      ]
-    },
-    Nicole: {
-      base90: { hp: 11240, atk: 348, def: 682 },
-      roles: [
-        { id: 'dps', label: 'Pyro Hexerei DPS', subs: ['CRIT Rate% & CRIT DMG%', 'ATK% & Elemental Mastery', 'Energy Recharge (125–140%)', 'Flat ATK'], mains: ['ATK% / EM', 'Pyro DMG%', 'CRIT Rate% / CRIT DMG%'] }
-      ],
-      arts: [
-        { name: 'Crimson Witch of Flames', pcs: '×4', sub: '+15% Pyro & Vaporize/Melt bonus', ico: 'https://enka.network/ui/UI_RelicIcon_15006_4.png' },
-        { name: 'Marechaussee Hunter', pcs: '×4', sub: '+36% CRIT Rate in Furina teams', ico: 'https://enka.network/ui/UI_RelicIcon_15031_4.png' }
-      ],
-      weaps: [
-        { name: "Angelos' Heptades", sub: '5★ BiS Signature', atk: '49 / 741', stat: 'ATK 3.6 / 16.5%', desc: 'Eternal Court golden box granting high Base ATK and Hexerei Pyro DMG amplification.', ico: 'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Catalyst_FairyGarden.webp' },
-        { name: 'The Widsith', sub: '4★ Burst Alt', atk: '42 / 510', stat: 'CRIT DMG 12.0 / 55.1%', desc: 'High burst damage window from random ATK%, Elemental DMG%, or EM note.', ico: 'https://enka.network/ui/UI_EquipIcon_Catalyst_Troupe_Awaken.png' }
-      ],
-      mats: [
-        { t: 'Agnidus Agate', ico: 'https://enka.network/ui/UI_ItemIcon_104114.png', fb: 'Pyro' },
-        { t: 'Talent Book', ico: 'https://enka.network/ui/UI_ItemIcon_104319.png', fb: 'Crown' },
-        { t: 'Weekly Boss Drop', ico: 'https://enka.network/ui/UI_ItemIcon_113074.png', fb: 'Boss' },
-        { t: 'Crown of Insight', ico: 'https://enka.network/ui/UI_ItemIcon_104319.png', fb: 'Crown' }
-      ],
-      teams: [
-        { title: 'Hexerei Vaporize', tag: 'PHASE 2', rot: 'Furina E Q -> Xilonen E N2 -> Varka E -> Nicole Burst & Charged Attacks.', units: [['Nicole','Pyro DPS','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Nicole.webp'],['Furina','Hydro','https://enka.network/ui/UI_AvatarIcon_Furina.png'],['Varka','Anemo','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Varka.webp'],['Xilonen','Shred','https://enka.network/ui/UI_AvatarIcon_Xilonen.png']] }
+        { title: 'Skirk Double-Hydro Freeze', tag: 'ACTIVE · 62.4K HP', note: 'Double-Hydro +25% HP resonance stacks Vodyanitsa past 62k HP while keeping Furina & Escoffier effortlessly topped off.', units: [u('Skirk', 'Main DPS'), u('Furina', 'Sub-DPS / Buff'), u('Escoffier', 'Shred / Heal'), u('Vodyanitsa', 'HP / Heal')], rot: 'Furina E Q → Escoffier E Q → Vodyanitsa E Q → Skirk E Q Combo' },
+        { title: 'Tsaritsa Stellar Glimmer', tag: 'v7.3 META', note: 'Premier Snezhnaya Hydro partner enabling Anastasya\u2019s Stellar Glimmer reactions + Song of Stillness/Hymn buffs.', units: [u('Anastasya', 'Main DPS'), u('Vodyanitsa', 'Hydro / Heal'), u('Escoffier', 'RES Shred'), u('Furina', 'Fanfare DMG%')], rot: 'Furina E Q → Escoffier E Q → Vodyanitsa E Q → Anastasya Q E Combo' },
+        { title: 'Danica Lunar Tazer', tag: 'ELECTRO-CHARGED', note: 'Smooth off-field Hydro aura & massive sustain for aggressive Claymore uptime.', units: [u('Danica', 'Main DPS'), u('Vodyanitsa', 'Hydro / Heal'), u('Flins', 'Electro Sub'), u('Ororon', 'Scroll / AoE')], rot: 'Vodyanitsa E Q → Flins E Q → Ororon E Q → Danica Q E Slashes' },
+        { title: 'Geo Lunar-Crystallize (Zibai)', tag: 'v7.2 SYNERGY', note: 'Pairs seamlessly with current v7.2 Phase II Zibai & Linnea banners for continuous Hydro crystallize procs & healing.', units: [u('Zibai', 'Geo Carry'), u('Linnea', 'Geo Sub-DPS'), u('Vodyanitsa', 'Hydro / Heal'), u('Xilonen', 'Shred / Buffer')], rot: 'Vodyanitsa E Q → Xilonen E N2 → Linnea E Q → Zibai E Q Combo' }
       ]
     }
   };
@@ -14021,12 +14410,8 @@ const CONFIG = {
   function setupCharBuildSheet() {
     const sheet = $('csg-build-sheet');
     const classicStage = document.querySelector('#showcase-shell .showcase-stage');
-    const layGuide = $('sc-lay-guide');
-    const layClassic = $('sc-lay-classic');
-    const layPills = $('sc-layout-pills');
     if (!sheet || !classicStage) return;
 
-    let useGuide = true;
     let csgTab = 'build';
     let roleIdx = 0;
     let activeWeapPop = -1;
@@ -14037,22 +14422,26 @@ const CONFIG = {
       Cryo: 'rgba(130,206,255,.30)', Hydro: 'rgba(92,168,255,.30)', Electro: 'rgba(182,132,255,.32)',
       Pyro: 'rgba(248,136,96,.30)', Anemo: 'rgba(104,224,186,.30)', Geo: 'rgba(242,198,98,.30)', Dendro: 'rgba(148,224,104,.28)'
     };
+    const ELEM_BRIGHT = {
+      Cryo: '#9ee0ff', Hydro: '#6ebeff', Electro: '#cfa8ff',
+      Pyro: '#ff9466', Anemo: '#70f0cb', Geo: '#f7d26c', Dendro: '#99ea6e'
+    };
     const SLOT_SVG = [
       '<svg viewBox="0 0 24 24"><path d="M5 2h14v2.5c0 4-3.5 5.6-5 6.8 1.5 1.2 5 2.8 5 6.8V22H5v-3.9c0-4 3.5-5.6 5-6.8C8.5 10.1 5 8.5 5 4.5V2Z"/></svg>',
       '<svg viewBox="0 0 24 24"><path d="M4 3h16v4c0 4.5-3.2 7.2-6 8.3V19h4v2H6v-2h4v-3.7C7.2 14.2 4 11.5 4 7V3Z"/></svg>',
       '<svg viewBox="0 0 24 24"><path d="M2 8l5 4 5-7 5 7 5-4-3 11H5L2 8Z"/></svg>'
     ];
     const WEAP_SYM = { Sword: '#gi-w-sword', Claymore: '#gi-w-claymore', Catalyst: '#gi-w-catalyst', Polearm: '#gi-w-polearm', Bow: '#gi-w-bow' };
+    const toArr = (v) => (Array.isArray(v) ? v : (v ? [v] : []));
 
+    // Characters ALWAYS use the 3-column Build Sheet; Weapons use the classic Weapon Stage
     function syncVisibility() {
-      const showGuide = useGuide && scState.mode === 'char';
+      const showGuide = scState.mode === 'char';
       sheet.hidden = !showGuide;
       classicStage.style.display = showGuide ? 'none' : '';
-      if (layPills) layPills.style.display = scState.mode === 'char' ? '' : 'none';
-      if (layGuide) layGuide.setAttribute('aria-selected', String(useGuide));
-      if (layClassic) layClassic.setAttribute('aria-selected', String(!useGuide));
       if (showGuide) renderGuideSheet();
     }
+    window.__syncCsgGuide = syncVisibility;
 
     function updateLevelStats(item, g, liveEnka) {
       const sl = $('csg-lvl-slider');
@@ -14082,10 +14471,14 @@ const CONFIG = {
       const liveEnka = (CONFIG.enkaShowcase || []).find((c) => c.name === item.name) || null;
       if (roleIdx >= g.roles.length) roleIdx = 0;
       const role = g.roles[roleIdx] || g.roles[0];
+      const elCol = ELEM_BRIGHT[item.element] || ELEM_COLORS[item.element] || '#9ad8ff';
 
       sheet.style.setProperty('--csg-glow', ELEM_GLOW[item.element] || ELEM_GLOW.Cryo);
+      sheet.style.setProperty('--csg-el', elCol);
+      sheet.setAttribute('data-el', item.element || 'Cryo');
       if ($('csg-name')) $('csg-name').textContent = item.name.toUpperCase();
       if ($('csg-runes')) $('csg-runes').innerHTML = renderTeyvatRuneSvg(item.name);
+      if ($('csg-teams-cnt')) $('csg-teams-cnt').textContent = String((g.teams || []).length);
 
       const favBtn = $('csg-fav');
       if (favBtn) {
@@ -14138,7 +14531,10 @@ const CONFIG = {
           ico.className = 'csg-item-ico';
           const im = document.createElement('img');
           im.alt = a.name;
-          loadImgWithFallbacks(im, [a.ico], () => { im.remove(); ico.textContent = a.pcs; });
+          loadImgWithFallbacks(im, toArr(a.ico), () => {
+            im.remove();
+            ico.innerHTML = '<svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:#d8c394"><use href="#gi-star4"/></svg>';
+          });
           const bd = document.createElement('span'); bd.className = 'csg-item-badge'; bd.textContent = a.pcs;
           ico.append(im, bd);
           const txt = document.createElement('div'); txt.className = 'csg-item-txt';
@@ -14152,7 +14548,7 @@ const CONFIG = {
         });
       }
 
-      // Weapons list with floating spec popover (image-42.png!)
+      // Weapons list (4–5 ranked options + floating spec popover)
       const wList = $('csg-weap-list');
       const pop = $('csg-weap-pop');
       if (pop && activeWeapPop >= g.weaps.length) activeWeapPop = -1;
@@ -14160,15 +14556,18 @@ const CONFIG = {
         wList.innerHTML = '';
         g.weaps.forEach((w, idx) => {
           if (idx === 2) {
-            const or = document.createElement('div'); or.className = 'csg-or'; or.textContent = 'OR';
+            const or = document.createElement('div'); or.className = 'csg-or'; or.textContent = 'ALT / F2P';
             wList.appendChild(or);
           }
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'csg-item-card' + (idx === activeWeapPop || (activeWeapPop === -1 && idx === 0) ? ' is-active' : '');
-          const ico = document.createElement('div'); ico.className = 'csg-item-ico';
+          const ico = document.createElement('div'); ico.className = 'csg-item-ico csg-item-ico--weap';
           const im = document.createElement('img'); im.alt = w.name;
-          loadImgWithFallbacks(im, [w.ico], () => { im.remove(); ico.textContent = 'W'; });
+          loadImgWithFallbacks(im, toArr(w.ico), () => {
+            im.remove();
+            ico.innerHTML = '<svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:#e8d4a6"><use href="' + (WEAP_SYM[item.weaponType] || '#gi-w-sword') + '"/></svg>';
+          });
           ico.appendChild(im);
           const txt = document.createElement('div'); txt.className = 'csg-item-txt';
           txt.innerHTML = '<div class="csg-item-name">' + w.name + '</div><div class="csg-item-sub">' + w.sub + ' · ' + w.atk.split('/')[1].trim() + ' ATK</div>';
@@ -14183,15 +14582,17 @@ const CONFIG = {
       }
       renderWeapPop(g);
 
-      // Center crests + character splash + 4 ascension material squares
+      // Center crests (vibrant element-colored icon!) + splash + 4 verified ascension mats
       const wc = $('csg-weap-crest');
       if (wc) {
-        wc.title = 'Weapon: ' + item.weaponType;
-        wc.innerHTML = '<svg viewBox="0 0 24 24"><use href="' + (WEAP_SYM[item.weaponType] || '#gi-w-sword') + '"/></svg>';
+        wc.title = 'Weapon Type: ' + item.weaponType;
+        wc.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="' + (WEAP_SYM[item.weaponType] || '#gi-w-sword') + '"/></svg>';
       }
       const ec = $('csg-elem-crest');
       if (ec) {
-        ec.title = 'Element: ' + item.element;
+        ec.title = 'Vision / Element: ' + item.element;
+        ec.style.color = elCol;
+        ec.style.borderColor = elCol;
         ec.innerHTML = '';
         ec.appendChild(makeElemSvg(item.element));
       }
@@ -14207,9 +14608,13 @@ const CONFIG = {
           const box = document.createElement('div');
           box.className = 'csg-mat';
           box.title = m.t;
+          box.setAttribute('data-label', m.fb || '');
           const im = document.createElement('img');
           im.alt = m.t;
-          loadImgWithFallbacks(im, [m.ico], () => { im.remove(); box.textContent = m.fb; });
+          loadImgWithFallbacks(im, toArr(m.ico), () => {
+            im.remove();
+            box.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;fill:' + elCol + '"><use href="#gi-primogem"/></svg>';
+          });
           box.appendChild(im);
           mats.appendChild(box);
         });
@@ -14217,9 +14622,7 @@ const CONFIG = {
 
       // Level slider & stat bars
       const sl = $('csg-lvl-slider');
-      if (sl) {
-        sl.oninput = () => updateLevelStats(item, g, liveEnka);
-      }
+      if (sl) sl.oninput = () => updateLevelStats(item, g, liveEnka);
       updateLevelStats(item, g, liveEnka);
 
       // Main & Sub stats
@@ -14233,15 +14636,55 @@ const CONFIG = {
         ss.innerHTML = role.subs.map((s) => '<li>' + s + '</li>').join('');
       }
 
-      // Teams pane
+      // Recommended Teams pane (4 rich curated teams w/ element-ringed portrait fallbacks!)
       const tp = $('csg-pane-teams');
       if (tp) {
         tp.innerHTML = '';
-        (g.teams || []).forEach((tm) => {
+        (g.teams || []).forEach((tm, tIdx) => {
           const card = document.createElement('div');
-          card.className = 'csg-team-card';
-          const unitsHtml = tm.units.map(([nm, rl, url]) => '<div class="csg-team-u"><img src="' + url + '" alt="' + nm + '" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'"><strong>' + nm + '</strong><small>' + rl + '</small></div>').join('');
-          card.innerHTML = '<div class="csg-team-head"><span class="csg-team-title">' + tm.title + '</span><span class="badge badge--gold">' + tm.tag + '</span></div><div class="csg-team-row">' + unitsHtml + '</div><div class="csg-team-rot"><strong>Rotation:</strong> ' + tm.rot + '</div>';
+          card.className = 'csg-team-card' + (tIdx === 0 ? ' is-primary' : '');
+          const head = document.createElement('div');
+          head.className = 'csg-team-head';
+          head.innerHTML = '<span class="csg-team-title">' + tm.title + '</span><span class="badge ' + (tIdx === 0 ? 'badge--gold' : 'badge--teal') + '">' + tm.tag + '</span>';
+          card.appendChild(head);
+
+          const row = document.createElement('div');
+          row.className = 'csg-team-row';
+          tm.units.forEach(([nm, rl, urls, el]) => {
+            const uEl = document.createElement('div');
+            uEl.className = 'csg-team-u';
+            const uCol = ELEM_BRIGHT[el] || ELEM_COLORS[el] || '#d8c394';
+            uEl.style.setProperty('--u-el', uCol);
+            const ring = document.createElement('div');
+            ring.className = 'csg-team-ava';
+            const im = document.createElement('img');
+            im.alt = nm;
+            im.loading = 'lazy';
+            loadImgWithFallbacks(im, toArr(urls), () => {
+              im.remove();
+              const abbr = document.createElement('span');
+              abbr.className = 'csg-team-abbr';
+              abbr.textContent = nm.slice(0, 2).toUpperCase();
+              ring.appendChild(abbr);
+            });
+            ring.appendChild(im);
+            const st = document.createElement('strong'); st.textContent = nm;
+            const sm = document.createElement('small'); sm.textContent = rl;
+            uEl.append(ring, st, sm);
+            row.appendChild(uEl);
+          });
+          card.appendChild(row);
+
+          if (tm.note) {
+            const nt = document.createElement('p');
+            nt.className = 'csg-team-note';
+            nt.textContent = tm.note;
+            card.appendChild(nt);
+          }
+          const rot = document.createElement('div');
+          rot.className = 'csg-team-rot';
+          rot.innerHTML = '<strong>Rotation:</strong> ' + tm.rot;
+          card.appendChild(rot);
           tp.appendChild(card);
         });
       }
@@ -14254,14 +14697,23 @@ const CONFIG = {
           const b = document.createElement('button');
           b.type = 'button';
           b.className = 'sc-thumb';
+          b.setAttribute('role', 'tab');
           b.setAttribute('aria-selected', String(idx === scState.index));
           b.setAttribute('title', it.name + ' (' + it.element + ' · ' + it.weaponType + ')');
+          b.setAttribute('aria-label', it.name);
           const im = document.createElement('img');
           im.alt = it.name;
-          loadImgWithFallbacks(im, [...(it.iconUrls || []), it.iconUrl].filter(Boolean), () => {});
+          loadImgWithFallbacks(im, [...(it.iconUrls || []), it.iconUrl].filter(Boolean), () => {
+            im.remove();
+            const sp = document.createElement('span');
+            sp.className = 'sc-thumb__abbr';
+            sp.style.color = ELEM_BRIGHT[it.element] || '#f2ece1';
+            sp.textContent = it.name.slice(0, 2).toUpperCase();
+            b.appendChild(sp);
+          });
           const dot = document.createElement('span');
-          dot.className = 'sc-thumb__dot';
-          dot.style.background = ELEM_COLORS[it.element] || '#d8c394';
+          dot.className = 'sc-thumb__elem-dot';
+          dot.style.background = ELEM_BRIGHT[it.element] || ELEM_COLORS[it.element] || '#d8c394';
           b.append(im, dot);
           b.addEventListener('click', () => {
             scState.index = idx;
@@ -14315,8 +14767,6 @@ const CONFIG = {
       const it = getShowcaseItems()[scState.index];
       if (it) openCharScreen(it.name, 'artifacts');
     });
-    if (layGuide) layGuide.addEventListener('click', () => { useGuide = true; syncVisibility(); });
-    if (layClassic) layClassic.addEventListener('click', () => { useGuide = false; syncVisibility(); });
     ['sc-mode-char', 'sc-mode-weap', 'sc-src-v73', 'sc-src-enka'].forEach((id) => {
       const el = $(id);
       if (el) el.addEventListener('click', () => { roleIdx = 0; activeWeapPop = -1; setTimeout(syncVisibility, 0); });
