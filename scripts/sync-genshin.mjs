@@ -499,7 +499,7 @@ export function buildReadmeProfileBlock(stats) {
     '| :---: | :---: | :---: | :---: | :---: | :---: |',
     `| **AR ${escapeMdHtml(stats.genshinAR)}** | **WL ${escapeMdHtml(stats.genshinWorldLevel)}** | **${fmtComma(stats.genshinAchievements)}** | **${escapeMdHtml(stats.genshinAbyss)}** | **${escapeMdHtml(stats.genshinTheater)}** | **${escapeMdHtml(stats.genshinFriendship)}** |`,
     '',
-    `<sub>Last synced via GitHub Actions: <code>${escapeMdHtml(stats.genshinSyncedAt)}</code> · <a href="https://enka.network/u/${encodeURIComponent(stats.genshinUID)}/">View full Enka.Network showcase →</a></sub>`,
+    `<sub>Last synced via GitHub Actions: <code>${escapeMdHtml(stats.genshinSyncedAt)}</code> · <a href="https://enka.network/u/${encodeURIComponent(stats.genshinUID)}/">View full Enka.Network showcase</a></sub>`,
     README_PROFILE_END
   ].join('\n');
 }
@@ -522,13 +522,13 @@ export function buildReadmeCountdownsBlock({ banner, livestream, codes, patchLin
     );
     let status;
     if (!latestMs || latestMs <= nowMs) {
-      status = `🔴 **Ended** · \`${fmtUtcShort(t.america || t.europe || t.asia)}\``;
+      status = `**Ended** · \`${fmtUtcShort(t.america || t.europe || t.asia)}\``;
     } else if (unique.size <= 1) {
-      status = `🟡 Upcoming · \`${fmtUtcShort(t.america)}\` *(Global)*`;
+      status = `Upcoming · \`${fmtUtcShort(t.america)}\` *(Global)*`;
     } else {
-      status = `🟡 NA \`${fmtUtcShort(t.america)}\` · EU \`${fmtUtcShort(t.europe)}\` · AS \`${fmtUtcShort(t.asia)}\``;
+      status = `NA \`${fmtUtcShort(t.america)}\` · EU \`${fmtUtcShort(t.europe)}\` · AS \`${fmtUtcShort(t.asia)}\``;
     }
-    rows.push(`| **Event Wish Banner** | **${label}** | ${status} | [Countdown →](https://loxdpsy.github.io/loxdpsy/#livestream) |`);
+    rows.push(`| **Event Wish Banner** | **${label}** | ${status} | [Countdown](https://loxdpsy.github.io/loxdpsy/#livestream) |`);
   }
 
   if (livestream && livestream.livestreamISO) {
@@ -538,14 +538,14 @@ export function buildReadmeCountdownsBlock({ banner, livestream, codes, patchLin
     let status;
     let link;
     if (Number.isFinite(startMs) && startMs > nowMs) {
-      status = `🟡 Upcoming · \`${fmtUtcShort(livestream.livestreamISO)}\``;
-      link = '[Countdown →](https://loxdpsy.github.io/loxdpsy/#livestream)';
+      status = `Upcoming · \`${fmtUtcShort(livestream.livestreamISO)}\``;
+      link = '[Countdown](https://loxdpsy.github.io/loxdpsy/#livestream)';
     } else if (Number.isFinite(startMs) && nowMs - startMs < durMs) {
-      status = `🔴 **LIVE NOW** · Started \`${fmtUtcShort(livestream.livestreamISO)}\``;
-      link = '[Twitch →](https://www.twitch.tv/genshinimpactofficial/schedule)';
+      status = `**LIVE NOW** · Started \`${fmtUtcShort(livestream.livestreamISO)}\``;
+      link = '[Twitch](https://www.twitch.tv/genshinimpactofficial/schedule)';
     } else {
-      status = `🔴 **Ended** · Aired \`${fmtUtcShort(livestream.livestreamISO)}\``;
-      link = '[VODs →](https://www.youtube.com/@GenshinImpact/videos)';
+      status = `**Ended** · Aired \`${fmtUtcShort(livestream.livestreamISO)}\``;
+      link = '[VODs](https://www.youtube.com/@GenshinImpact/videos)';
     }
     rows.push(`| **Special Program** | **${label}** | ${status} | ${link} |`);
   }
@@ -559,10 +559,10 @@ export function buildReadmeCountdownsBlock({ banner, livestream, codes, patchLin
     const list = Array.isArray(codes.livestreamCodes) ? codes.livestreamCodes : [];
     const isExpired = !list.length || (Number.isFinite(expMs) && expMs <= nowMs);
 
-    lines.push('', `### 🎁 ${heading}${total ? ` (\`${total}\`)` : ''}`, '');
+    lines.push('', `### ${heading}${total ? ` (\`${total}\`)` : ''}`, '');
     if (isExpired) {
       lines.push(
-        `🔴 **Ended** — ${Number.isFinite(expMs) && expMs > 0 ? `Codes expired on \`${fmtUtcShort(codes.codesExpiresISO)}\`` : 'No active livestream codes right now'}. Hidden automatically until the next Special Program sync.`
+        `**Ended** — ${Number.isFinite(expMs) && expMs > 0 ? `Codes expired on \`${fmtUtcShort(codes.codesExpiresISO)}\`` : 'No active livestream codes right now'}. Hidden automatically until the next Special Program sync.`
       );
       if (list.length) {
         lines.push('', '<details>', `<summary>Show ended codes (${list.length})</summary>`, '');
@@ -577,8 +577,8 @@ export function buildReadmeCountdownsBlock({ banner, livestream, codes, patchLin
     } else {
       lines.push(
         codes.codesExpiresISO
-          ? `🟢 **Active** — Valid until \`${fmtUtcShort(codes.codesExpiresISO)}\``
-          : '🟢 **Active** — Expiry TBA',
+          ? `**Active** — Valid until \`${fmtUtcShort(codes.codesExpiresISO)}\``
+          : '**Active** — Expiry TBA',
         '',
         '| Code | Rewards | Official Redeem |',
         '| :--- | :--- | :---: |'
@@ -587,7 +587,7 @@ export function buildReadmeCountdownsBlock({ banner, livestream, codes, patchLin
         const clean = String(c.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
         if (!clean) continue;
         lines.push(
-          `| \`${clean}\` | ${escapeMdHtml(c.rewards || 'In-game rewards')} | [**Redeem →**](https://genshin.hoyoverse.com/en/gift?code=${encodeURIComponent(clean)}) |`
+          `| \`${clean}\` | ${escapeMdHtml(c.rewards || 'In-game rewards')} | [Redeem](https://genshin.hoyoverse.com/en/gift?code=${encodeURIComponent(clean)}) |`
         );
       }
     }
@@ -618,21 +618,21 @@ export function replaceReadmeCountdownsBlock(readme, data, { now = new Date(), f
   const e = readme.indexOf(README_COUNTDOWNS_END);
   if (s === -1 || e === -1 || e < s) return { updated: false, readme };
   const cur = readme.slice(s, e + README_COUNTDOWNS_END.length);
-  const patchMatch = /^\| \*\*Patch Live → Next\*\* \|.*$/m.exec(cur);
+  const patchMatch = /^\| \*\*Patch Live (?:->|→) Next\*\* \|.*$/m.exec(cur);
   const bannerRowMatch = /^\| \*\*Event Wish Banner\*\* \|.*$/m.exec(cur);
   const streamRowMatch = /^\| \*\*Special Program\*\* \|.*$/m.exec(cur);
-  const codesSecMatch = /\n(### 🎁[\s\S]*?)\n<!-- GENSHIN-COUNTDOWNS:END -->/.exec(cur);
+  const codesSecMatch = /\n(### [^\n]+Codes[^\n]*[\s\S]*?)\n<!-- GENSHIN-COUNTDOWNS:END -->/.exec(cur);
 
   let next = buildReadmeCountdownsBlock({ ...data, patchLine: patchMatch ? patchMatch[0] : '' }, now);
   if (!data.banner && bannerRowMatch) {
     next = next.replace(
-      /(\| :--- \| :--- \| :---: \| :---: \|\n(?:\| \*\*Patch Live → Next\*\* \|.*\n)?)/,
+      /(\| :--- \| :--- \| :---: \| :---: \|\n(?:\| \*\*Patch Live (?:->|→) Next\*\* \|.*\n)?)/,
       `$1${bannerRowMatch[0]}\n`
     );
   }
   if (!data.livestream && streamRowMatch) {
     next = next.replace(
-      /(\| :--- \| :--- \| :---: \| :---: \|\n(?:\| \*\*(?:Patch Live → Next|Event Wish Banner)\*\* \|.*\n)*)/,
+      /(\| :--- \| :--- \| :---: \| :---: \|\n(?:\| \*\*(?:Patch Live (?:->|→) Next|Event Wish Banner)\*\* \|.*\n)*)/,
       `$1${streamRowMatch[0]}\n`
     );
   }
