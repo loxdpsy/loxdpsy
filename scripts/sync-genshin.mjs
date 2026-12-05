@@ -49,6 +49,9 @@ const LIVESTREAM_START = '/* LIVESTREAM:START */';
 const LIVESTREAM_END = '/* LIVESTREAM:END */';
 const CODES_START = '/* CODES:START */';
 const CODES_END = '/* CODES:END */';
+const EVENTS_START = '/* EVENTS:START */';
+const EVENTS_END = '/* EVENTS:END */';
+const HOYOLAB_ANN_URL = 'https://sg-hk4e-api.hoyoverse.com/common/hk4e_global/announcement/api/getAnnList?game=hk4e&game_biz=hk4e_global&lang=en&bundle_id=hk4e_global&platform=pc&region=os_usa&level=55&uid=888888888';
 
 const README_PROFILE_START = '<!-- GENSHIN-PROFILE:START -->';
 const README_PROFILE_END = '<!-- GENSHIN-PROFILE:END -->';
@@ -821,6 +824,66 @@ export function replaceMaintenanceBlock(html, data, opts = {}) {
 export function replaceLivestreamBlock(html, data, opts = {}) {
   return replaceMarkerBlock(html, LIVESTREAM_START, LIVESTREAM_END, buildLivestreamBlock(data), opts);
 }
+export function normalizeHoyolabEvents(payload, existingEvents = []) {
+  const base = Array.isArray(existingEvents) && existingEvents.length ? existingEvents.map((e) => ({ ...e })) : [];
+  const rawLists = payload?.data?.list;
+  if (!Array.isArray(rawLists)) return base;
+  const known = new Set(base.map((e) => String(e.name || '').toLowerCase().replace(/[^a-z0-9]/g, '')));
+  const stripHtml = (s) => String(s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const toIsoDay = (s) => {
+    const m = /^(\d{4}-\d{2}-\d{2})/.exec(String(s || '').trim());
+    return m ? m[1] : null;
+  };
+  for (const grp of rawLists) {
+    if (!Array.isArray(grp?.list)) continue;
+    for (const item of grp.list) {
+      if (Number(item?.type) !== 1) continue; // type 1 = Event / Wish announcements
+      const title = stripHtml(item.title || item.subtitle || '');
+      if (!title || title.length < 4) continue;
+      if (/survey|check-in|top-up|feedback|issue|known|hoyolab|privacy|update details|version highlights/i.test(title)) continue;
+      const start = toIsoDay(item.start_time);
+      const end = toIsoDay(item.end_time);
+      if (!start || !end || end < start) continue;
+      // Ignore permanent multi-year notices
+      const spanDays = (Date.parse(end + 'T00:00:00Z') - Date.parse(start + 'T00:00:00Z')) / 86400000;
+      if (spanDays > 60) continue;
+      const key = title.toLowerCase().replace(/[^a-z0-9]/g, '');
+      if (known.has(key) || [...known].some((k) => k.length > 10 && (key.includes(k.slice(0, 12)) || k.includes(key.slice(0, 12))))) continue;
+      known.add(key);
+      const isWish = /event wish|epitome invocation|chronicled wish/i.test(title);
+      const isEndgame = /spiral abyss|imaginarium theater|stygian onslaught/i.test(title);
+      const isMaint = /maintenance/i.test(title);
+      base.push({
+        name: title.slice(0, 68),
+        start,
+        end,
+        category: isWish ? 'wish' : (isEndgame ? 'endgame' : (isMaint ? 'system' : 'event')),
+        reward: isWish ? '5★ Wishes' : (isMaint ? '300 Primogems' : 'In-Game Rewards'),
+        primos: isMaint ? 300 : 0,
+        desc: 'Auto-synced from official HoYoLAB Global in-game announcements (' + start + ' to ' + end + ').'
+      });
+    }
+  }
+  return base.sort((a, b) => String(a.start).localeCompare(String(b.start))).slice(-18);
+}
+
+export function replaceEventsBlock(html, events, { now = new Date(), source = 'HoYoLAB Global + Official v7.3 Calendar', force = false } = {}) {
+  const s = html.indexOf(EVENTS_START);
+  const e = html.indexOf(EVENTS_END);
+  if (s === -1 || e === -1 || e < s || !Array.isArray(events) || !events.length) return { updated: false, html };
+  const cur = html.slice(s, e + EVENTS_END.length);
+  const stripTs = (t) => t.replace(/eventsSyncedAt:\s*"[^"]*"/, 'eventsSyncedAt: ""');
+  const next = [
+    EVENTS_START,
+    `  eventsSyncedAt: "${now.toISOString().replace(/\.\d{3}Z$/, 'Z')}",`,
+    `  eventsSource: ${JSON.stringify(source)},`,
+    `  versionEvents: ${JSON.stringify(events, null, 2).split('\n').map((l, i) => (i === 0 ? l : '  ' + l)).join('\n')},`,
+    `  ${EVENTS_END}`
+  ].join('\n');
+  if (!force && stripTs(cur) === stripTs(next)) return { updated: false, html };
+  return { updated: true, html: html.slice(0, s) + next + html.slice(e + EVENTS_END.length) };
+}
+
 export function replaceCodesBlock(html, data, opts = {}) {
   return replaceMarkerBlock(html, CODES_START, CODES_END, buildCodesBlock(data), opts);
 }
@@ -1157,11 +1220,12 @@ export function buildEventCalendarSvg(events = DEFAULT_VERSION_EVENTS, now = new
     const textInk = isEnded ? '#73829c' : '#dde4f0';
     const rewInk = isEnded ? '#73829c' : (ev.category === 'flagship' || ev.category === 'wish' ? '#f2ece1' : '#b8c8df');
     const rowBg = i % 2 === 0 ? '#162035' : '#19243b';
+    const rawRew = String(ev.reward || 'Rewards').replace(/\s*Primogems?/i, ' Primo').replace(/\s*\+\s*Crown/i, ' + Cr');
     return [
       `  <rect x="20" y="${y}" width="920" height="${rowH - 2}" rx="3" fill="${rowBg}"/>`,
       `  <text x="30" y="${y + 13.5}" fill="${textInk}" font-family="${FONT_SANS}" font-size="10.4" font-weight="${ev.category === 'flagship' || ev.category === 'wish' ? '600' : '400'}">${escapeXml(clipText(ev.name, 31))}</text>`,
       `  <rect x="${x1}" y="${y + 5}" width="${+(x2 - x1).toFixed(1)}" height="10" rx="5" fill="${fill}" fill-opacity="${barOp}"/>`,
-      `  <text x="930" y="${y + 13.5}" text-anchor="end" fill="${rewInk}" font-family="${FONT_MONO}" font-size="9.4">${escapeXml(clipText(isEnded ? 'Ended' : ev.reward, 12))}</text>`
+      `  <text x="930" y="${y + 13.5}" text-anchor="end" fill="${rewInk}" font-family="${FONT_MONO}" font-size="9.4">${escapeXml(clipText(isEnded ? 'Ended' : rawRew, 13))}</text>`
     ].join('\n');
   }).join('\n');
 
@@ -1180,7 +1244,7 @@ export function buildEventCalendarSvg(events = DEFAULT_VERSION_EVENTS, now = new
   <rect x="26" y="1" width="136" height="2.5" fill="#7eb8f7"/>
   <polygon points="26,23 30,19 34,23 30,27" fill="#7eb8f7"/>
   <text x="42" y="26.8" fill="#cde4ff" font-family="${FONT_SANS}" font-size="10.2" font-weight="700" letter-spacing="1.4">VERSION 7.3 EVENT CALENDAR · DEC 2026 - JAN 2027</text>
-  <text x="934" y="26.8" text-anchor="end" fill="#d8c394" font-family="${FONT_MONO}" font-size="9.8">2,550+ Listed Primogems + 4★ Blazing Lionfang</text>
+  <text x="934" y="26.8" text-anchor="end" fill="#d8c394" font-family="${FONT_MONO}" font-size="9.8">Auto-Synced via HoYoLAB · ${events.length} Scheduled Entries</text>
 
 ${rowsXml}
 ${gridXml}
@@ -1720,7 +1784,30 @@ async function main() {
       changed.push('countdowns-board.svg');
     }
   }
-  if (await writeSvgIfChanged('event-calendar.svg', buildEventCalendarSvg(DEFAULT_VERSION_EVENTS, now), { dryRun: opts.dryRun, force: opts.force })) {
+  // ── 5. Auto-sync live Event Calendar from HoYoLAB Global Announcements ──
+  let latestEvents = DEFAULT_VERSION_EVENTS;
+  if (!opts.skipEvents && !opts.mockFile && html.includes(EVENTS_START)) {
+    try {
+      const existingRaw = html.slice(html.indexOf(EVENTS_START), html.indexOf(EVENTS_END));
+      let existing = DEFAULT_VERSION_EVENTS;
+      const vmMatch = /versionEvents:\s*(\[[\s\S]*\])/.exec(existingRaw);
+      if (vmMatch) {
+        try { existing = JSON.parse(vmMatch[1]); } catch { existing = DEFAULT_VERSION_EVENTS; }
+      }
+      const annData = await fetchJsonSafe(HOYOLAB_ANN_URL);
+      const merged = normalizeHoyolabEvents(annData, existing);
+      if (merged.length) {
+        latestEvents = merged;
+        const er = replaceEventsBlock(html, merged, { now, force: opts.force });
+        console.log(`Events OK: ${merged.length} calendar entries synced`);
+        if (er.updated) { html = er.html; changed.push('index.html:EVENTS'); }
+      }
+    } catch (err) {
+      console.warn(`Events sync skipped (${err.message}).`);
+    }
+  }
+
+  if (await writeSvgIfChanged('event-calendar.svg', buildEventCalendarSvg(latestEvents, now), { dryRun: opts.dryRun, force: opts.force })) {
     changed.push('event-calendar.svg');
   }
   if (latestCodes) {
