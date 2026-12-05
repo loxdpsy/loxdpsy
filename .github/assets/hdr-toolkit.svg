@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 54" width="960" height="54" role="img" aria-label="TOOLKIT">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 6 960 42" width="960" height="42" role="img" aria-label="TOOLKIT">
   <!-- Ornamental gold horizontal wings -->
-  <line x1="16" y1="27" x2="336" y2="27" stroke="#8c7a5b" stroke-width="1.2"/>
+  <line x1="6" y1="27" x2="336" y2="27" stroke="#8c7a5b" stroke-width="1.2"/>
   <line x1="48" y1="22.5" x2="324" y2="22.5" stroke="#d3bc8e" stroke-opacity="0.28" stroke-width="0.7"/>
   <line x1="48" y1="31.5" x2="324" y2="31.5" stroke="#d3bc8e" stroke-opacity="0.28" stroke-width="0.7"/>
-  <line x1="624" y1="27" x2="944" y2="27" stroke="#8c7a5b" stroke-width="1.2"/>
+  <line x1="624" y1="27" x2="954" y2="27" stroke="#8c7a5b" stroke-width="1.2"/>
   <line x1="636" y1="22.5" x2="912" y2="22.5" stroke="#d3bc8e" stroke-opacity="0.28" stroke-width="0.7"/>
   <line x1="636" y1="31.5" x2="912" y2="31.5" stroke="#d3bc8e" stroke-opacity="0.28" stroke-width="0.7"/>
-  <polygon points="10,27 16,21 22,27 16,33" fill="#d3bc8e"/>
-  <polygon points="938,27 944,21 950,27 944,33" fill="#d3bc8e"/>
+  <polygon points="1,27 6,22 11,27 6,32" fill="#d3bc8e"/>
+  <polygon points="949,27 954,22 959,27 954,32" fill="#d3bc8e"/>
   <polygon points="334,27 339,22 344,27 339,32" fill="#d3bc8e"/>
   <polygon points="616,27 621,22 626,27 621,32" fill="#d3bc8e"/>
   <!-- Pointed Genshin center plaque -->

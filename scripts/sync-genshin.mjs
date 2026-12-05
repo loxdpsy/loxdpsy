@@ -1202,6 +1202,74 @@ ${todayXml}
 `;
 }
 
+export function buildAkashaTopsSvg(rankings = []) {
+  const rows = (Array.isArray(rankings) ? rankings : []).slice(0, 8);
+  const tierColor = (pct) => {
+    if (pct <= 1.5) return { stroke: '#68f0df', pillBg: '#123e46', pillInk: '#9bfcf0', bar: '#68f0df', bg: '#132b38' };
+    if (pct <= 5)   return { stroke: '#f3cf7a', pillBg: '#3b321d', pillInk: '#fce3a0', bar: '#f3cf7a', bg: '#162035' };
+    if (pct <= 15)  return { stroke: '#c9a6ff', pillBg: '#2e2444', pillInk: '#e2cfff', bar: '#c9a6ff', bg: '#162035' };
+    if (pct <= 35)  return { stroke: '#7eb8f7', pillBg: '#1b2f4d', pillInk: '#cde4ff', bar: '#7eb8f7', bg: '#162035' };
+    if (pct <= 60)  return { stroke: '#79d4bc', pillBg: '#193734', pillInk: '#b7f2e2', bar: '#79d4bc', bg: '#162035' };
+    return { stroke: '#4a5a75', pillBg: '#1d2638', pillInk: '#c4d0e3', bar: '#8e9eb8', bg: '#141d30' };
+  };
+
+  const best = rows[0];
+  const bestTxt = best ? ('BEST: ' + best.name.toUpperCase() + ' TOP ' + Number(best.topPct).toFixed(1) + '%') : 'AKASHA.CV LEADERBOARD';
+
+  const cardW = 224;
+  const cardH = 54;
+  const gapX = 10;
+  const gapY = 8;
+  const startX = 17;
+  const startY = 38;
+  const gridRows = Math.max(1, Math.ceil(rows.length / 4));
+  const height = startY + gridRows * cardH + (gridRows - 1) * gapY + 14;
+
+  const cardsXml = rows.map((r, i) => {
+    const col = i % 4;
+    const row = Math.floor(i / 4);
+    const x = startX + col * (cardW + gapX);
+    const y = startY + row * (cardH + gapY);
+    const pct = Number(r.topPct || 99);
+    const tc = tierColor(pct);
+    const barW = Math.max(8, Math.round(((100 - Math.min(99, pct)) / 100) * (cardW - 20)));
+    const rawName = String(r.name || 'Unit').replace(/^Yumemizuki\s+Mizuki$/i, 'Mizuki').replace(/^Kaedehara\s+Kazuha$/i, 'Kazuha').replace(/^Kamisato\s+/i, '').replace(/^Sangonomiya\s+/i, '').replace(/^Shikanoin\s+/i, '').replace(/^Arataki\s+/i, '');
+    const nm = escapeXml(clipText(rawName, 14) + ' · C' + Number(r.constellation || 0));
+    const bd = escapeXml(clipText(String(r.board || 'Combo') + (r.variant ? ' (' + r.variant + ')' : ''), 26));
+    const rk = '#' + Number(r.ranking || 0).toLocaleString('en-US') + ' / ' + Number(r.outOf || 0).toLocaleString('en-US');
+    const rightFoot = r.nicheLabel ? escapeXml(clipText(r.nicheLabel, 14)) : (Number(r.result || 0).toLocaleString('en-US') + ' avg');
+    const pillTxt = 'Top ' + pct.toFixed(1) + '%';
+    return [
+      `  <g>`,
+      `    <rect x="${x}" y="${y}" width="${cardW}" height="${cardH}" rx="7" fill="${tc.bg}" stroke="${tc.stroke}" stroke-opacity="${i === 0 ? '0.95' : '0.52'}" stroke-width="${i === 0 ? '1.3' : '0.95'}"/>`,
+      `    <rect x="${x}" y="${y}" width="3.2" height="${cardH}" rx="1.6" fill="${tc.bar}"/>`,
+      `    <text x="${x + 11}" y="${y + 17.5}" fill="#f5efe3" font-family="${FONT_SERIF}" font-size="11.2" font-weight="700">${nm}</text>`,
+      `    <rect x="${x + cardW - 64}" y="${y + 6.5}" width="56" height="16" rx="8" fill="${tc.pillBg}" stroke="${tc.stroke}" stroke-width="0.8"/>`,
+      `    <text x="${x + cardW - 36}" y="${y + 17.4}" text-anchor="middle" fill="${tc.pillInk}" font-family="${FONT_MONO}" font-size="8.4" font-weight="700">${pillTxt}</text>`,
+      `    <text x="${x + 11}" y="${y + 30.5}" fill="#9eb0cb" font-family="${FONT_SANS}" font-size="8.4">${bd}</text>`,
+      `    <rect x="${x + 10}" y="${y + 36}" width="${cardW - 20}" height="3.2" rx="1.6" fill="#26334c"/>`,
+      `    <rect x="${x + 10}" y="${y + 36}" width="${barW}" height="3.2" rx="1.6" fill="${tc.bar}"/>`,
+      `    <text x="${x + 11}" y="${y + 49}" fill="#8e9fb8" font-family="${FONT_MONO}" font-size="7.7">${escapeXml(rk)}</text>`,
+      `    <text x="${x + cardW - 9}" y="${y + 49}" text-anchor="end" fill="#d3bc8e" font-family="${FONT_MONO}" font-size="7.7" font-weight="600">${rightFoot}</text>`,
+      `  </g>`
+    ].join('\n');
+  }).join('\n');
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 ${height}" width="960" height="${height}" role="img" aria-label="Akasha.cv Character Tops and Global Leaderboard Rankings">
+  <rect x="1" y="1" width="958" height="${height - 2}" rx="12" fill="#232b3e" stroke="#8c7a5b" stroke-width="1.3"/>
+  <rect x="5" y="5" width="950" height="${height - 10}" rx="9" fill="none" stroke="#d3bc8e" stroke-opacity="0.2" stroke-width="0.8"/>
+  ${genshinCorners(960, height, '#d3bc8e', 9)}
+  <rect x="26" y="1" width="140" height="2.5" fill="#68f0df"/>
+  <polygon points="26,21 30,17 34,21 30,25" fill="#68f0df"/>
+  <text x="42" y="24.5" fill="#d8faf5" font-family="${FONT_SANS}" font-size="10.1" font-weight="700" letter-spacing="1.35">AKASHA.CV GLOBAL CHARACTER TOPS · AUTO-SYNCED 2H</text>
+  <rect x="652" y="11" width="212" height="19" rx="9.5" fill="#123e46" stroke="#68f0df" stroke-width="0.85"/>
+  <text x="758" y="23.6" text-anchor="middle" fill="#9bfcf0" font-family="${FONT_MONO}" font-size="8.6" font-weight="700">${escapeXml(bestTxt)}</text>
+  <text x="942" y="24.2" text-anchor="end" fill="#d3bc8e" font-family="${FONT_SANS}" font-size="9.6" font-weight="600">akasha.cv &gt;</text>
+${cardsXml}
+</svg>
+`;
+}
+
 // ── 6. Pure-HTML README.md auto-sync blocks (zero Markdown tables, zero emojis) ──
 export function buildReadmeProfileBlock(stats) {
   const uid = escapeXml(stats.genshinUID);
@@ -1213,20 +1281,13 @@ export function buildReadmeProfileBlock(stats) {
   const lines = [README_PROFILE_START, '<div align="center">'];
   if (card) {
     lines.push(
-      `  <a href="https://enka.network/u/${encodeURIComponent(stats.genshinUID)}/">`,
-      `    <img src="${card}" alt="Equipped Genshin Impact Namecard for ${nick}" width="960" />`,
-      '  </a>',
-      '  <br />'
+      `  <a href="https://enka.network/u/${encodeURIComponent(stats.genshinUID)}/"><img src="${card}" alt="Equipped Genshin Impact Namecard for ${nick}" width="100%" /></a>`
     );
   }
   lines.push(
-    `  <a href="https://loxdpsy.github.io/loxdpsy/#genshin">`,
-    `    <img src=".github/assets/traveler-stats.svg" alt="Genshin Impact Adventure Record for ${nick} (UID ${uid})" width="960" />`,
-    '  </a>',
-    '  <br />',
-    '  <a href="https://loxdpsy.github.io/loxdpsy/#showcase">',
-    '    <img src=".github/assets/showcase-party.svg" alt="Equipped Character and Weapon Showcase" width="960" />',
-    '  </a>',
+    `  <a href="https://loxdpsy.github.io/loxdpsy/#genshin"><img src=".github/assets/traveler-stats.svg" alt="Genshin Impact Adventure Record for ${nick} (UID ${uid})" width="100%" /></a>`,
+    '  <a href="https://loxdpsy.github.io/loxdpsy/#showcase"><img src=".github/assets/showcase-party.svg" alt="Equipped Character and Weapon Showcase" width="100%" /></a>',
+    `  <a href="https://akasha.cv/profile/${encodeURIComponent(stats.genshinUID)}"><img src=".github/assets/akasha-tops.svg" alt="Akasha.cv Global Character Tops and Leaderboard Rankings" width="100%" /></a>`,
     '</div>',
     README_PROFILE_END
   );
@@ -1248,45 +1309,38 @@ export function buildLivestreamCodesHeaderSvg(codes, now = new Date()) {
   const pillInk = isExpired ? '#f4c0bb' : '#d3bc8e';
 
   return [
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 72" width="960" height="72" role="img" aria-label="' + heading + ' - ' + total + '">',
-    '  <path d="M12,1 H948 Q959,1 959,12 V72 H1 V12 Q1,1 12,1 Z" fill="#232b3e" stroke="#8c7a5b" stroke-width="1.3"/>',
-    '  <rect x="26" y="1" width="164" height="3" rx="1.5" fill="#d3bc8e"/>',
-    '  <path d="M9,21 L9,9 L21,9" fill="none" stroke="#d3bc8e" stroke-width="1.2" stroke-opacity="0.8"/>',
-    '  <path d="M939,9 L951,9 L951,21" fill="none" stroke="#d3bc8e" stroke-width="1.2" stroke-opacity="0.8"/>',
-    '  <polygon points="26,25 31,20 36,25 31,30" fill="#d3bc8e"/>',
-    '  <text x="46" y="29.2">',
-    '    <tspan fill="#f2ece1" font-family="' + FONT_SERIF + '" font-size="13.2" font-weight="700" letter-spacing="0.8">' + heading + '</tspan>',
-    '    <tspan dx="12" fill="#d3bc8e" font-family="' + FONT_MONO + '" font-size="10.6" font-weight="700">· ' + total + '</tspan>',
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 62" width="960" height="62" role="img" aria-label="' + heading + ' - ' + total + '">',
+    '  <rect x="1" y="1" width="958" height="60" rx="10" fill="#232b3e" stroke="#8c7a5b" stroke-width="1.3"/>',
+    '  <rect x="5" y="5" width="950" height="52" rx="7" fill="none" stroke="#d3bc8e" stroke-opacity="0.18" stroke-width="0.75"/>',
+    '  <rect x="26" y="1" width="164" height="2.6" rx="1.3" fill="#d3bc8e"/>',
+    '  <path d="M9,19 L9,9 L19,9 M941,9 L951,9 L951,19" fill="none" stroke="#d3bc8e" stroke-width="1.15" stroke-opacity="0.8"/>',
+    '  <polygon points="26,22 31,17 36,22 31,27" fill="#d3bc8e"/>',
+    '  <text x="46" y="26.2">',
+    '    <tspan fill="#f2ece1" font-family="' + FONT_SERIF + '" font-size="13" font-weight="700" letter-spacing="0.8">' + heading + '</tspan>',
+    '    <tspan dx="12" fill="#d3bc8e" font-family="' + FONT_MONO + '" font-size="10.4" font-weight="700">· ' + total + '</tspan>',
     '  </text>',
-    '  <rect x="668" y="13" width="266" height="24" rx="12" fill="' + pillFill + '" stroke="' + pillStroke + '" stroke-width="0.9"/>',
-    '  <text x="801" y="28.6" text-anchor="middle" fill="' + pillInk + '" font-family="' + FONT_MONO + '" font-size="9.6" font-weight="700">' + escapeXml(validLabel) + '</text>',
-    '  <rect x="2" y="44" width="956" height="28" fill="#182032"/>',
-    '  <line x1="2" y1="44" x2="958" y2="44" stroke="#6c614c" stroke-width="0.9"/>',
-    '  <line x1="2" y1="71.5" x2="958" y2="71.5" stroke="#34435f" stroke-width="0.9"/>',
-    '  <text x="36" y="61.5" fill="#d3bc8e" font-family="' + FONT_SANS + '" font-size="9.5" font-weight="700" letter-spacing="1.5">CODE</text>',
-    '  <text x="286" y="61.5" fill="#d3bc8e" font-family="' + FONT_SANS + '" font-size="9.5" font-weight="700" letter-spacing="1.5">REWARDS</text>',
-    '  <text x="856" y="61.5" text-anchor="middle" fill="#d3bc8e" font-family="' + FONT_SANS + '" font-size="9.5" font-weight="700" letter-spacing="1.5">OFFICIAL GIFT</text>',
+    '  <rect x="668" y="11" width="266" height="22" rx="11" fill="' + pillFill + '" stroke="' + pillStroke + '" stroke-width="0.9"/>',
+    '  <text x="801" y="25.2" text-anchor="middle" fill="' + pillInk + '" font-family="' + FONT_MONO + '" font-size="9.4" font-weight="700">' + escapeXml(validLabel) + '</text>',
+    '  <line x1="16" y1="39" x2="944" y2="39" stroke="#5b5241" stroke-width="0.85"/>',
+    '  <text x="36" y="53" fill="#d3bc8e" font-family="' + FONT_SANS + '" font-size="8.9" font-weight="700" letter-spacing="1.45">CODE · CLICK ANY ROW TO REDEEM</text>',
+    '  <text x="286" y="53" fill="#d3bc8e" font-family="' + FONT_SANS + '" font-size="8.9" font-weight="700" letter-spacing="1.45">REWARDS</text>',
+    '  <text x="856" y="53" text-anchor="middle" fill="#d3bc8e" font-family="' + FONT_SANS + '" font-size="8.9" font-weight="700" letter-spacing="1.45">OFFICIAL GIFT</text>',
     '</svg>',
     ''
   ].join('\n');
 }
 
 export function buildLivestreamCodeRowSvg(item, idx, total, isExpired = false) {
-  const isLast = idx === total - 1;
   const code = escapeXml(String(item?.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 22) || 'CODE');
-  const rawRew = String(item?.rewards || '×100 Primogems').replace(/,/g, ' · ').replace(/\s+/g, ' ').trim();
-  const rewards = escapeXml(clipText(rawRew, 56));
-  const bg = idx % 2 === 0 ? '#1e2638' : '#242d41';
-  const h = isLast ? 58 : 54;
-  const shell = isLast
-    ? '<path d="M1,0 H959 V' + (h - 12) + ' Q959,' + (h - 1) + ' 948,' + (h - 1) + ' H12 Q1,' + (h - 1) + ' 1,' + (h - 12) + ' Z" fill="' + bg + '" stroke="#8c7a5b" stroke-width="1.3"/>'
-    : '<rect x="1" y="0" width="958" height="' + h + '" fill="' + bg + '"/><line x1="1" y1="0" x2="1" y2="' + h + '" stroke="#8c7a5b" stroke-width="1.3"/><line x1="959" y1="0" x2="959" y2="' + h + '" stroke="#8c7a5b" stroke-width="1.3"/>';
-  const sep = isLast
-    ? '<path d="M9,' + (h - 21) + ' L9,' + (h - 9) + ' L21,' + (h - 9) + '" fill="none" stroke="#d3bc8e" stroke-width="1.2" stroke-opacity="0.8"/><path d="M939,' + (h - 9) + ' L951,' + (h - 9) + ' L951,' + (h - 21) + '" fill="none" stroke="#d3bc8e" stroke-width="1.2" stroke-opacity="0.8"/>'
-    : '<line x1="24" y1="' + (h - 0.5) + '" x2="936" y2="' + (h - 0.5) + '" stroke="#32415c" stroke-width="0.85"/>';
+  // Preserve numeric thousands commas like 50,000 — only split list separators ", "
+  const rawRew = String(item?.rewards || '×100 Primogems').replace(/,\s+/g, ' · ').replace(/\s+/g, ' ').trim();
+  const rewards = escapeXml(clipText(rawRew, 58));
+  const bg = idx % 2 === 0 ? '#1d2538' : '#222b40';
+  const accent = isExpired ? '#6e7b91' : '#d3bc8e';
+  const h = 48;
   const btn = isExpired
-    ? '<rect x="786" y="13" width="140" height="28" rx="14" fill="#35232a" stroke="#784a50" stroke-width="1"/><text x="856" y="30.8" text-anchor="middle" fill="#e8b8b3" font-family="' + FONT_SANS + '" font-size="11" font-weight="700" letter-spacing="0.6">Ended</text>'
-    : '<rect x="786" y="12" width="140" height="30" rx="15" fill="#ece5d8" stroke="#d3bc8e" stroke-width="1.2"/><circle cx="804" cy="27" r="8" fill="#3b4255"/><polygon points="802,23.5 808,27 802,30.5" fill="#ece5d8"/><text x="863" y="31" text-anchor="middle" fill="#2d3240" font-family="' + FONT_SANS + '" font-size="11.8" font-weight="700" letter-spacing="0.3">Redeem</text>';
+    ? '<rect x="786" y="10" width="142" height="28" rx="14" fill="#35232a" stroke="#784a50" stroke-width="1"/><text x="857" y="27.8" text-anchor="middle" fill="#e8b8b3" font-family="' + FONT_SANS + '" font-size="11" font-weight="700" letter-spacing="0.6">Ended</text>'
+    : '<rect x="786" y="9.5" width="142" height="29" rx="14.5" fill="#ece5d8" stroke="#d3bc8e" stroke-width="1.2"/><circle cx="803.5" cy="24" r="8" fill="#3b4255"/><polygon points="801.5,20.5 807.5,24 801.5,27.5" fill="#ece5d8"/><text x="864" y="28" text-anchor="middle" fill="#2d3240" font-family="' + FONT_SANS + '" font-size="11.6" font-weight="700" letter-spacing="0.3">Redeem</text>';
   const strike = isExpired ? ' text-decoration="line-through"' : '';
   const codeColor = isExpired ? '#939fb4' : '#f4e4bd';
   const rewColor = isExpired ? '#8a96ac' : '#e6ebf4';
@@ -1294,17 +1348,18 @@ export function buildLivestreamCodeRowSvg(item, idx, total, isExpired = false) {
   return [
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 ' + h + '" width="960" height="' + h + '" role="img" aria-label="Redeem code ' + code + ': ' + rewards + '">',
     '  <defs>',
-    '    <clipPath id="cr-rew-' + idx + '"><rect x="282" y="6" width="488" height="42"/></clipPath>',
+    '    <clipPath id="cr-rew-' + idx + '"><rect x="282" y="4" width="490" height="40"/></clipPath>',
     '  </defs>',
-    '  ' + shell,
-    '  <rect x="28" y="12" width="232" height="30" rx="6" fill="#141b2b" stroke="#6c614c" stroke-width="1"/>',
-    '  <polygon points="42,27 46,23 50,27 46,31" fill="' + (isExpired ? '#6e7b91' : '#d3bc8e') + '"/>',
-    '  <text x="60" y="31.2" fill="' + codeColor + '" font-family="' + FONT_MONO + '" font-size="12.6" font-weight="700" letter-spacing="0.6"' + strike + '>' + code + '</text>',
+    '  <rect x="1" y="1" width="958" height="' + (h - 2) + '" rx="9" fill="' + bg + '" stroke="#7d6e54" stroke-width="1.2"/>',
+    '  <rect x="4.5" y="4.5" width="951" height="' + (h - 9) + '" rx="6.5" fill="none" stroke="#d3bc8e" stroke-opacity="0.14" stroke-width="0.7"/>',
+    '  <rect x="1" y="9" width="3.5" height="' + (h - 18) + '" rx="1.75" fill="' + accent + '"/>',
+    '  <rect x="24" y="9.5" width="236" height="29" rx="6" fill="#131b2c" stroke="#6c614c" stroke-width="0.95"/>',
+    '  <polygon points="39,24 43,20 47,24 43,28" fill="' + accent + '"/>',
+    '  <text x="57" y="28.2" fill="' + codeColor + '" font-family="' + FONT_MONO + '" font-size="12.4" font-weight="700" letter-spacing="0.6"' + strike + '>' + code + '</text>',
     '  <g clip-path="url(#cr-rew-' + idx + ')">',
-    '    <text x="286" y="31.2" fill="' + rewColor + '" font-family="' + FONT_SANS + '" font-size="12.2" font-weight="500">' + rewards + '</text>',
+    '    <text x="286" y="28.2" fill="' + rewColor + '" font-family="' + FONT_SANS + '" font-size="12" font-weight="500">' + rewards + '</text>',
     '  </g>',
     '  ' + btn,
-    '  ' + sep,
     '</svg>',
     ''
   ].join('\n');
@@ -1313,9 +1368,9 @@ export function buildLivestreamCodeRowSvg(item, idx, total, isExpired = false) {
 export function buildLivestreamCodesEmptySvg(codes) {
   const exp = codes?.codesExpiresISO ? 'Expired ' + fmtUtcShort(codes.codesExpiresISO) + ' · ' : '';
   return [
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 58" width="960" height="58" role="img" aria-label="No active livestream codes">',
-    '  <path d="M1,0 H959 V46 Q959,57 948,57 H12 Q1,57 1,46 Z" fill="#1e2638" stroke="#8c7a5b" stroke-width="1.3"/>',
-    '  <text x="480" y="33" text-anchor="middle" fill="#a9b6cb" font-family="' + FONT_SANS + '" font-size="12">' + escapeXml(exp) + 'Codes refresh automatically on the next Special Program Livestream.</text>',
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 48" width="960" height="48" role="img" aria-label="No active livestream codes">',
+    '  <rect x="1" y="1" width="958" height="46" rx="9" fill="#1d2538" stroke="#7d6e54" stroke-width="1.2"/>',
+    '  <text x="480" y="28" text-anchor="middle" fill="#a9b6cb" font-family="' + FONT_SANS + '" font-size="11.8">' + escapeXml(exp) + 'Codes refresh automatically on the next Special Program Livestream.</text>',
     '</svg>',
     ''
   ].join('\n');
@@ -1331,17 +1386,12 @@ export function buildReadmeCodesHtml(codes, now = new Date()) {
 
   const lines = [
     '<div align="center">',
-    '  <a href="https://loxdpsy.github.io/loxdpsy/#codes-panel">',
-    '    <img src=".github/assets/livestream-codes-header.svg" alt="' + heading + '" width="960" />',
-    '  </a>'
+    '  <a href="https://loxdpsy.github.io/loxdpsy/#codes-panel"><img src=".github/assets/livestream-codes-header.svg" alt="' + heading + '" width="100%" /></a>'
   ];
 
   if (isExpired && !list.length) {
     lines.push(
-      '  <br />',
-      '  <a href="https://loxdpsy.github.io/loxdpsy/#codes-panel">',
-      '    <img src=".github/assets/code-row-empty.svg" alt="No active livestream codes" width="960" />',
-      '  </a>'
+      '  <a href="https://loxdpsy.github.io/loxdpsy/#codes-panel"><img src=".github/assets/code-row-empty.svg" alt="No active livestream codes" width="100%" /></a>'
     );
   } else {
     list.forEach((c, i) => {
@@ -1351,10 +1401,7 @@ export function buildReadmeCodesHtml(codes, now = new Date()) {
         ? 'https://loxdpsy.github.io/loxdpsy/#codes-panel'
         : 'https://genshin.hoyoverse.com/en/gift?code=' + encodeURIComponent(clean);
       lines.push(
-        '  <br />',
-        '  <a href="' + href + '">',
-        '    <img src=".github/assets/code-row-' + i + '.svg" alt="' + clean + ' - ' + escapeXml(c.rewards || 'In-game rewards') + '" width="960" />',
-        '  </a>'
+        '  <a href="' + href + '"><img src=".github/assets/code-row-' + i + '.svg" alt="' + clean + ' - ' + escapeXml(c.rewards || 'In-game rewards') + '" width="100%" /></a>'
       );
     });
   }
@@ -1367,15 +1414,10 @@ export function buildReadmeCountdownsBlock({ codes }, now = new Date()) {
   return [
     README_COUNTDOWNS_START,
     '<div align="center">',
-    '  <a href="https://loxdpsy.github.io/loxdpsy/#livestream">',
-    '    <img src=".github/assets/countdowns-board.svg" alt="Genshin Impact Banners, Maintenance and Livestream Timers" width="960" />',
-    '  </a>',
-    '  <br />',
-    '  <a href="https://loxdpsy.github.io/loxdpsy/#calendar">',
-    '    <img src=".github/assets/event-calendar.svg" alt="Version 7.3 Event Calendar Timeline" width="960" />',
-    '  </a>',
+    '  <a href="https://loxdpsy.github.io/loxdpsy/#livestream"><img src=".github/assets/countdowns-board.svg" alt="Genshin Impact Banners, Maintenance and Livestream Timers" width="100%" /></a>',
+    '  <a href="https://loxdpsy.github.io/loxdpsy/#calendar"><img src=".github/assets/event-calendar.svg" alt="Version 7.3 Event Calendar Timeline" width="100%" /></a>',
     '</div>',
-    ...(codesHtml ? ['', codesHtml] : []),
+    ...(codesHtml ? [codesHtml] : []),
     README_COUNTDOWNS_END
   ].join('\n');
 }
@@ -1401,7 +1443,7 @@ export function replaceReadmeCountdownsBlock(readme, data, { now = new Date(), f
   if (!data.codes) {
     const prevCodes = /\n(<div align="center">\s*<a[^>]*>\s*<img src="\.github\/assets\/livestream-codes-header\.svg"[\s\S]*?<\/div>)\n<!-- GENSHIN-COUNTDOWNS:END -->/.exec(cur);
     if (prevCodes) {
-      next = next.replace(README_COUNTDOWNS_END, `\n${prevCodes[1]}\n${README_COUNTDOWNS_END}`);
+      next = next.replace(README_COUNTDOWNS_END, `${prevCodes[1]}\n${README_COUNTDOWNS_END}`);
     }
   }
   if (!force && cur.trim() === next.trim()) return { updated: false, readme };
@@ -1488,6 +1530,7 @@ async function main() {
   const changed = [];
   let latestStats = null;
   let latestShowcase = null;
+  let latestAkasha = null;
   let latestBanner = null;
   let latestMaint = null;
   let latestLivestream = null;
@@ -1558,6 +1601,7 @@ async function main() {
       const akData = await fetchJsonSafe(`${AKASHA_API_BASE}/${uid}`);
       const rankings = normalizeAkashaRankings(akData);
       if (rankings.length) {
+        latestAkasha = rankings;
         const ar = replaceAkashaBlock(html, rankings, { force: opts.force });
         console.log(`Akasha OK: ${rankings.length} ranked builds (best: ${rankings[0].name} Top ${rankings[0].topPct}%)`);
         if (ar.updated) { html = ar.html; changed.push('index.html:AKASHA'); }
@@ -1642,6 +1686,11 @@ async function main() {
   if (latestShowcase?.length) {
     if (await writeSvgIfChanged('showcase-party.svg', buildShowcasePartySvg(latestShowcase), { dryRun: opts.dryRun, force: opts.force })) {
       changed.push('showcase-party.svg');
+    }
+  }
+  if (latestAkasha?.length) {
+    if (await writeSvgIfChanged('akasha-tops.svg', buildAkashaTopsSvg(latestAkasha), { dryRun: opts.dryRun, force: opts.force })) {
+      changed.push('akasha-tops.svg');
     }
   }
   if (latestBanner || latestMaint || latestLivestream) {
