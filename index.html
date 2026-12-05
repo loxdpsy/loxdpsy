@@ -632,26 +632,47 @@ a.stack-item:hover{border-color:var(--border-gold);background:var(--surface-hove
 .sc-tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
 .sc-title-row{display:flex;align-items:center;gap:14px;min-width:0}
 .sc-elem-icon{
-  width:42px;height:42px;flex:none;display:grid;place-items:center;
-  border:1.2px solid rgba(200,223,251,.36);border-radius:10px;
-  background:rgba(16,23,38,.45);
+  position:relative;width:52px;height:52px;flex:none;display:grid;place-items:center;
+  border:1.5px solid var(--sc-accent, #9ad8ff);border-radius:14px;
+  background:var(--sc-elem-bg, #13233b);
+  box-shadow:inset 0 0 0 3px #101726, inset 0 0 0 4px rgba(216,195,148,.42);
+  transition:border-color .18s var(--ease), background .18s var(--ease);
 }
-.sc-elem-icon svg{width:24px;height:24px;fill:currentColor}
+.sc-elem-icon::before,.sc-elem-icon::after{
+  content:'';position:absolute;width:6px;height:6px;background:var(--gold);
+  transform:rotate(45deg);pointer-events:none;
+}
+.sc-elem-icon::before{top:-3.5px;left:50%;margin-left:-3px}
+.sc-elem-icon::after{bottom:-3.5px;left:50%;margin-left:-3px}
+.sc-elem-icon img{width:30px;height:30px;object-fit:contain;display:block}
+.sc-elem-icon svg{width:28px;height:28px;fill:currentColor;display:block}
 .sc-name{
   font-family:var(--serif);font-size:clamp(26px,3.4vw,40px);font-weight:700;
   line-height:1.12;color:var(--parchment);overflow-wrap:break-word;
 }
 .sc-stars{
-  display:flex;align-items:center;gap:4px;margin-top:6px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;
   font-size:15px;letter-spacing:1px;color:var(--star-gold);line-height:1;
 }
-.sc-stars small{margin-left:8px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--sky-hi)}
-.sc-subtitle{margin-top:2px;font-size:12.5px;font-weight:600;letter-spacing:.04em;color:var(--gold)}
+.sc-stars small{
+  margin-left:4px;font-family:var(--mono);font-size:11px;letter-spacing:.05em;
+  color:var(--sc-accent, var(--sky-hi));
+}
+.sc-weap-pill{
+  display:inline-flex;align-items:center;gap:5px;padding:2px 9px 2px 6px;
+  border:1px solid rgba(216,195,148,.34);border-radius:999px;
+  background:rgba(16,23,38,.72);font-family:var(--mono);font-size:10.5px;
+  font-weight:600;letter-spacing:.04em;color:var(--parchment);margin-left:4px;
+}
+.sc-weap-pill img{width:14px;height:14px;object-fit:contain;display:block}
+.sc-subtitle{margin-top:3px;font-size:12.8px;font-weight:600;letter-spacing:.035em;color:var(--gold)}
 
 .sc-actions-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
 .sc-lore{
-  margin-top:16px;padding-right:14px;border-right:2px solid rgba(200,223,251,.4);
-  max-width:50ch;font-size:13.8px;line-height:1.68;color:#dde5f2;
+  margin-top:16px;padding:4px 0 4px 14px;
+  border-left:2.5px solid var(--sc-accent, rgba(154,216,255,.72));
+  border-right:0;
+  max-width:52ch;font-size:13.8px;line-height:1.68;color:#dde5f2;
 }
 .sc-stats-grid{
   display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px;margin-top:16px;
@@ -692,22 +713,44 @@ a.stack-item:hover{border-color:var(--border-gold);background:var(--surface-hove
 }
 .sc-nav-arrow:hover{border-color:var(--gold);color:var(--parchment)}
 
-/* Right visual art pedestal */
+/* Right visual art pedestal — uncropped full character & weapon gacha art */
 .sc-visual{
   position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  min-height:330px;padding:18px;border:1px solid rgba(200,223,251,.2);border-radius:var(--radius-md);
-  background:linear-gradient(180deg, rgba(16,23,38,.32) 0%, rgba(16,23,38,.66) 100%);
-  overflow:hidden;
+  min-height:430px;padding:20px 16px 14px;
+  border:1px solid var(--sc-border, rgba(200,223,251,.24));border-radius:var(--radius-md);
+  background:linear-gradient(180deg, rgba(16,23,38,.36) 0%, rgba(16,23,38,.78) 100%);
+  overflow:visible;
+}
+.sc-visual__stage{
+  position:relative;z-index:1;display:flex;align-items:center;justify-content:center;
+  width:100%;height:368px;overflow:visible;
+}
+@media (max-width:600px){
+  .sc-visual{min-height:360px}
+  .sc-visual__stage{height:300px}
 }
 .sc-visual__frame{
   position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55;
+  overflow:hidden;border-radius:var(--radius-md);
 }
 .sc-visual__img{
-  position:relative;z-index:1;max-height:290px;max-width:100%;width:auto;object-fit:contain;
-  transition:opacity .2s var(--ease);
+  position:relative;z-index:1;max-height:362px;max-width:100%;width:auto;height:auto;
+  object-fit:contain;display:block;cursor:zoom-in;
+  transition:opacity .2s var(--ease), transform .18s var(--ease);
 }
-.sc-visual__img--weapon{max-height:220px;padding:12px}
+.sc-visual__img:hover{transform:scale(1.02)}
+.sc-visual__img--weapon{max-height:368px;max-width:96%;padding:0}
 .sc-visual__img[hidden]{display:none}
+.sc-zoom-btn{
+  position:absolute;top:10px;right:10px;z-index:3;
+  display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0 10px;
+  border:1px solid rgba(216,195,148,.38);border-radius:999px;
+  background:#111a2c;color:var(--parchment);font-family:var(--mono);font-size:10.5px;
+  cursor:pointer;transition:border-color .15s var(--ease), background .15s var(--ease);
+}
+.sc-zoom-btn:hover{border-color:var(--gold);background:#1b2944}
+.sc-zoom-btn[hidden]{display:none}
+.sc-zoom-btn svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.8}
 .sc-visual__crest{
   position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;
   text-align:center;padding:18px 12px;
@@ -717,8 +760,81 @@ a.stack-item:hover{border-color:var(--border-gold);background:var(--surface-hove
 .sc-visual__caption{
   position:relative;z-index:1;margin-top:10px;padding:4px 12px;
   border:1px solid rgba(216,195,148,.36);border-radius:999px;
-  background:rgba(16,23,38,.82);font-family:var(--mono);font-size:10.8px;color:var(--gold);
+  background:#111a2c;font-family:var(--mono);font-size:10.8px;color:var(--gold);
+  text-align:center;max-width:100%;overflow-wrap:break-word;
 }
+.sc-thumb__elem-dot{
+  position:absolute;right:2px;bottom:2px;width:12px;height:12px;
+  border-radius:50%;border:1.5px solid #101726;pointer-events:none;
+}
+.sc-thumb img.sc-thumb__weap-img{object-fit:contain;padding:4px;background:#101726}
+
+/* Element-aware flat matte showcase accents (zero glow) */
+.showcase-shell[data-element="Cryo"]{--sc-accent:#9ad8ff;--sc-elem-bg:#122742;--sc-border:rgba(154,216,255,.32);background:linear-gradient(135deg,#182844 0%,#1f3356 50%,#15233b 100%)}
+.showcase-shell[data-element="Hydro"]{--sc-accent:#6eb5ff;--sc-elem-bg:#102241;--sc-border:rgba(110,181,255,.34);background:linear-gradient(135deg,#152442 0%,#1a3058 50%,#12203a 100%)}
+.showcase-shell[data-element="Electro"]{--sc-accent:#c9a6ff;--sc-elem-bg:#22193f;--sc-border:rgba(201,166,255,.34);background:linear-gradient(135deg,#1f1c3d 0%,#28234d 50%,#191833 100%)}
+.showcase-shell[data-element="Anemo"]{--sc-accent:#7ce6cb;--sc-elem-bg:#102c2b;--sc-border:rgba(124,230,203,.32);background:linear-gradient(135deg,#152b36 0%,#1a3641 50%,#12242d 100%)}
+.showcase-shell[data-element="Pyro"]{--sc-accent:#f29d85;--sc-elem-bg:#331a1d;--sc-border:rgba(242,157,133,.32);background:linear-gradient(135deg,#2b1e2d 0%,#352333 50%,#221825 100%)}
+.showcase-shell[data-element="Geo"]{--sc-accent:#f0d27a;--sc-elem-bg:#2d2413;--sc-border:rgba(240,210,122,.34);background:linear-gradient(135deg,#26242d 0%,#302c32 50%,#1e1d26 100%)}
+.showcase-shell[data-element="Dendro"]{--sc-accent:#8de68b;--sc-elem-bg:#142c1a;--sc-border:rgba(141,230,139,.32);background:linear-gradient(135deg,#162929 0%,#1c342f 50%,#122222 100%)}
+.showcase-shell[data-element] .sc-thumb[aria-selected="true"]{border-color:var(--sc-accent)}
+.showcase-shell[data-element] .showcase-mode-tab[aria-selected="true"]{text-decoration-color:var(--sc-accent)}
+
+/* Sub-showcase contextual strip (Party Elemental Resonances or v7.3 Artifact Sets) */
+.sc-substrip{
+  padding:14px clamp(18px,3vw,30px);
+  border-top:1px solid rgba(200,223,251,.14);
+  background:rgba(16,23,38,.44);
+}
+.sc-substrip__head{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;
+  margin-bottom:10px;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);
+}
+.sc-substrip__head small{font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.02em;text-transform:none;color:var(--mute)}
+.sc-substrip__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:720px){.sc-substrip__grid{grid-template-columns:minmax(0,1fr)}}
+.sc-subcard{
+  display:flex;align-items:flex-start;gap:12px;padding:10px 12px;
+  border:1px solid rgba(200,223,251,.16);border-radius:var(--radius-sm);
+  background:rgba(16,23,38,.66);min-width:0;
+}
+.sc-subcard__icon{
+  width:40px;height:40px;flex:none;display:grid;place-items:center;
+  border:1px solid rgba(216,195,148,.34);border-radius:10px;background:#131f35;overflow:hidden;
+}
+.sc-subcard__icon img{width:32px;height:32px;object-fit:contain;display:block}
+.sc-subcard__icon svg{width:22px;height:22px;fill:currentColor}
+.sc-subcard__body{min-width:0}
+.sc-subcard__title{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+  font-family:var(--serif);font-size:13.5px;font-weight:700;color:var(--parchment);line-height:1.25;
+}
+.sc-subcard__tag{
+  font-family:var(--mono);font-size:9.8px;font-weight:700;letter-spacing:.04em;
+  padding:1px 6px;border-radius:999px;border:1px solid currentColor;
+}
+.sc-subcard__desc{margin-top:3px;font-size:12px;line-height:1.48;color:var(--dim)}
+
+/* Full-Res Artwork Lightbox */
+.sc-lightbox{
+  position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px;background:rgba(10,15,26,.94);
+}
+.sc-lightbox[hidden]{display:none}
+.sc-lightbox__bar{
+  width:min(960px,100%);display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:12px;padding:10px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);
+  background:var(--surface);
+}
+.sc-lightbox__title{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--parchment)}
+.sc-lightbox__sub{font-family:var(--mono);font-size:11px;color:var(--mute)}
+.sc-lightbox__stage{
+  width:min(960px,100%);max-height:calc(100vh - 130px);
+  display:grid;place-items:center;padding:18px;
+  border:1px solid var(--border-sky);border-radius:var(--radius-md);background:#121b2d;
+  overflow:auto;
+}
+.sc-lightbox__stage img{max-width:100%;max-height:calc(100vh - 170px);width:auto;height:auto;object-fit:contain}
 
 /* Vertical circular emblem rail (matches right pillar on official 7.3 site) */
 .sc-rail{
@@ -1069,6 +1185,289 @@ html.js.is-loading .paimon-loader,.paimon-loader.is-leaving{display:flex}
 }
 .paimon-loader__skip:hover{border-color:var(--gold);background:var(--surface-hover);color:var(--parchment)}
 
+/* ==========================================================================
+   Resin Recharge Calculator & Live Server Resets Strip (#genshin companion)
+   ========================================================================== */
+.tools-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px;
+}
+@media (max-width:860px){.tools-grid{grid-template-columns:minmax(0,1fr)}}
+.tool-card{
+  padding:20px 22px;border:1px solid var(--border);border-radius:var(--radius-md);
+  background:var(--surface);box-shadow:var(--shadow-sm);min-width:0;
+}
+.tool-card__head{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;
+  margin-bottom:14px;
+}
+.tool-card__title{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--serif);font-size:17px;font-weight:700;color:var(--parchment);
+}
+.tool-card__icon{
+  width:28px;height:28px;display:grid;place-items:center;flex:none;
+  border:1px solid rgba(154,216,255,.32);border-radius:8px;background:#13233b;color:var(--sky);
+}
+.tool-card__icon svg{width:16px;height:16px;fill:currentColor}
+.resin-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.resin-input-wrap{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;
+  border:1px solid var(--border-sky);border-radius:8px;background:var(--surface-alt);
+}
+.resin-input{
+  width:56px;padding:4px 2px;border:0;background:transparent;color:var(--parchment);
+  font-family:var(--mono);font-size:18px;font-weight:700;text-align:right;
+}
+.resin-input:focus{outline:none}
+.resin-input-wrap span{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.resin-btns{display:flex;flex-wrap:wrap;gap:6px}
+.resin-btn{
+  min-height:30px;padding:0 9px;border:1px solid var(--border);border-radius:6px;
+  background:var(--surface-alt);color:var(--dim);font-family:var(--mono);font-size:11px;
+  font-weight:600;cursor:pointer;transition:border-color .14s var(--ease),color .14s var(--ease);
+}
+.resin-btn:hover{border-color:var(--sky);color:var(--parchment)}
+.resin-bar{
+  position:relative;height:14px;border:1px solid rgba(154,216,255,.28);border-radius:999px;
+  background:#0f1624;overflow:hidden;margin-bottom:8px;
+}
+.resin-bar__fill{
+  height:100%;background:linear-gradient(90deg,#5b9de6 0%,#9ad8ff 100%);
+  border-radius:999px;transition:width .22s var(--ease);
+}
+.resin-bar__ticks{
+  position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);pointer-events:none;
+}
+.resin-bar__ticks i{border-right:1px solid rgba(16,23,38,.7)}
+.resin-bar__ticks i:last-child{border-right:0}
+.resin-meta{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;
+}
+@media (max-width:480px){.resin-meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.resin-stat{
+  padding:8px 10px;border:1px solid var(--border-subtle);border-radius:8px;background:var(--surface-alt);
+}
+.resin-stat dt{font-size:9.6px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.resin-stat dd{margin-top:2px;font-family:var(--mono);font-size:12.2px;font-weight:700;color:var(--parchment);overflow-wrap:break-word}
+.resin-note{margin-top:8px;font-size:11.5px;color:var(--mute)}
+
+.reset-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:480px){.reset-list{grid-template-columns:minmax(0,1fr)}}
+.reset-item{
+  padding:10px 12px;border:1px solid var(--border-subtle);border-radius:8px;background:var(--surface-alt);
+}
+.reset-item__k{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);
+}
+.reset-item__tag{font-family:var(--mono);font-size:9.5px;color:var(--gold)}
+.reset-item__v{margin-top:4px;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--parchment)}
+.reset-item__sub{margin-top:2px;font-size:11px;color:var(--dim)}
+
+/* ==========================================================================
+   Primogem & Wishes Calculator (#wishes)
+   All 4 tiers (F2P / Welkin / BP / Welkin+BP) — Planner, By Patch, All Eras
+   ========================================================================== */
+.wish-shell{
+  border:1px solid var(--border);border-radius:var(--radius-lg);
+  background:var(--surface);box-shadow:var(--shadow-md);overflow:hidden;
+}
+.wish-topbar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;
+  padding:16px clamp(18px,3vw,28px);
+  background:var(--surface-alt);border-bottom:1px solid var(--border-subtle);
+}
+.wish-body{padding:clamp(20px,3vw,30px)}
+.wish-panel[hidden]{display:none}
+
+.tier-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px;
+}
+@media (max-width:920px){.tier-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:500px){.tier-grid{grid-template-columns:minmax(0,1fr)}}
+.tier-card{
+  position:relative;display:flex;flex-direction:column;gap:4px;
+  padding:14px 16px;text-align:left;
+  border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  background:var(--surface-alt);cursor:pointer;
+  transition:border-color .15s var(--ease),background .15s var(--ease);
+}
+.tier-card--static{cursor:default}
+.tier-card:not(.tier-card--static):hover{border-color:var(--sky);background:#1b2842}
+.tier-card[aria-pressed="true"]{
+  border-color:var(--gold);background:#1c2944;
+  box-shadow:inset 0 0 0 1px rgba(216,195,148,.4);
+}
+.tier-card__swatch{
+  display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:middle;
+}
+.tier-card__label{
+  font-size:10.8px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);
+}
+.tier-card__val{
+  font-family:var(--serif);font-size:clamp(22px,2.4vw,28px);font-weight:700;
+  color:var(--parchment);line-height:1.15;
+}
+.tier-card__val small{font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--gold);margin-left:3px}
+.tier-card__sub{font-family:var(--mono);font-size:11.2px;color:var(--mute)}
+.tier-card__delta{font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--sky-hi)}
+
+.planner-grid{
+  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:20px;align-items:start;
+}
+@media (max-width:900px){.planner-grid{grid-template-columns:minmax(0,1fr)}}
+.planner-box{
+  padding:18px 20px;border:1px solid var(--border-subtle);border-radius:var(--radius-md);
+  background:var(--surface-alt);
+}
+.planner-box__title{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+  margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border-subtle);
+  font-family:var(--serif);font-size:16px;font-weight:700;color:var(--parchment);
+}
+.field-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+}
+@media (max-width:520px){.field-grid{grid-template-columns:minmax(0,1fr)}}
+.wfield{display:flex;flex-direction:column;gap:5px;min-width:0}
+.wfield--full{grid-column:1 / -1}
+.wfield label{
+  font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);
+}
+.wfield input[type="number"],.wfield select{
+  width:100%;min-height:38px;padding:6px 10px;
+  border:1px solid var(--border);border-radius:8px;background:#101726;
+  color:var(--parchment);font-family:var(--mono);font-size:13.5px;font-weight:600;
+}
+.wfield input[type="number"]:focus,.wfield select:focus{
+  outline:none;border-color:var(--gold);
+}
+.wfield-hint{font-size:11px;color:var(--mute)}
+.wfield-checks{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px}
+.wcheck{
+  display:inline-flex;align-items:center;gap:7px;font-size:12.3px;color:var(--dim);cursor:pointer;
+}
+.wcheck input{accent-color:var(--gold);cursor:pointer}
+
+.planner-hero-kpi{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px;
+}
+@media (max-width:480px){.planner-hero-kpi{grid-template-columns:minmax(0,1fr)}}
+.pkpi{
+  padding:12px;border:1px solid rgba(216,195,148,.26);border-radius:8px;background:#101726;
+  text-align:center;
+}
+.pkpi dt{font-size:9.8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.pkpi dd{margin-top:4px;font-family:var(--serif);font-size:24px;font-weight:700;color:var(--parchment);line-height:1.1}
+.pkpi dd.pkpi--gold{color:var(--gold)}
+.pkpi dd.pkpi--sky{color:var(--sky)}
+.pkpi small{display:block;margin-top:3px;font-family:var(--mono);font-size:10.4px;color:var(--mute)}
+
+/* Pity milestone progress bar */
+.pity-meter{margin:14px 0}
+.pity-meter__labels{
+  display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--mute);margin-bottom:5px;
+}
+.pity-track{
+  position:relative;height:14px;border:1px solid var(--border);border-radius:999px;
+  background:#0d1422;overflow:hidden;
+}
+.pity-track__fill{height:100%;background:linear-gradient(90deg,#6eb5ff 0%,#d8c394 75%,#f0d27a 100%);transition:width .24s var(--ease)}
+.pity-track__mark{
+  position:absolute;top:0;bottom:0;width:1.5px;background:rgba(242,236,225,.65);pointer-events:none;
+}
+.prob-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+@media (max-width:520px){.prob-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.prob-box{
+  padding:9px 8px;border:1px solid var(--border-subtle);border-radius:8px;background:#101726;text-align:center;
+}
+.prob-box span{display:block;font-size:9.8px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.prob-box strong{display:block;margin-top:3px;font-family:var(--mono);font-size:15px;color:var(--parchment)}
+
+.wish-src-table-wrap{
+  margin-top:16px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);
+  background:var(--surface-alt);overflow-x:auto;
+}
+.wish-table{width:100%;border-collapse:collapse;font-size:12.6px;min-width:600px}
+.wish-table th{
+  padding:10px 12px;text-align:left;font-size:10.2px;font-weight:700;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--gold);background:#101726;border-bottom:1px solid var(--border);
+}
+.wish-table th.num,.wish-table td.num{text-align:right;font-family:var(--mono)}
+.wish-table td{
+  padding:9px 12px;border-bottom:1px solid rgba(154,216,255,.09);color:var(--text);vertical-align:middle;
+}
+.wish-table tbody tr:hover{background:#1c2944}
+.wish-table tr.is-unchecked td{opacity:.44;text-decoration:line-through}
+.wish-table tfoot td{
+  padding:11px 12px;font-weight:700;color:var(--parchment);background:#101726;
+  border-top:1px solid var(--border);
+}
+.wish-cat-pill{
+  display:inline-block;padding:1px 7px;border-radius:999px;font-family:var(--mono);
+  font-size:9.8px;font-weight:600;border:1px solid rgba(154,216,255,.28);color:var(--sky-hi);
+}
+
+/* Flat horizontal 4-tier bar chart */
+.wchart{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.wchart-row{
+  display:grid;grid-template-columns:148px minmax(0,1fr) 82px;gap:10px;align-items:center;
+}
+@media (max-width:600px){.wchart-row{grid-template-columns:96px minmax(0,1fr) 64px}}
+.wchart-label{font-size:12px;font-weight:700;color:var(--parchment);line-height:1.2}
+.wchart-label small{display:block;font-family:var(--mono);font-size:10px;font-weight:500;color:var(--mute)}
+.wchart-bars{display:flex;flex-direction:column;gap:3px}
+.wchart-bar-track{height:8px;border-radius:4px;background:#0e1524;overflow:hidden}
+.wchart-bar-fill{height:100%;border-radius:4px;transition:width .24s var(--ease)}
+.wchart-val{text-align:right;font-family:var(--mono);font-size:11px;color:var(--dim);line-height:1.35}
+.wchart-legend{
+  display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px;padding-top:12px;
+  border-top:1px solid var(--border-subtle);font-size:11.5px;color:var(--dim);
+}
+.wchart-legend span{display:inline-flex;align-items:center;gap:6px}
+.wchart-legend i{display:inline-block;width:10px;height:10px;border-radius:2px}
+.wish-toolbar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;
+  margin-bottom:16px;
+}
+.wish-footnote{
+  padding:12px clamp(18px,3vw,28px);border-top:1px solid var(--border-subtle);
+  background:#111a2b;font-size:11.6px;line-height:1.55;color:var(--mute);
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;
+}
+.wish-preset-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+
+/* ==========================================================================
+   Back-to-Top Floating Action Button (FAB) w/ Scroll-Progress Ring
+   ========================================================================== */
+.btt-fab{
+  position:fixed;right:max(20px, env(safe-area-inset-right));
+  bottom:max(22px, env(safe-area-inset-bottom));
+  z-index:85;width:52px;height:52px;padding:0;
+  display:grid;place-items:center;
+  border:0;border-radius:50%;background:#151f33;color:var(--parchment);
+  box-shadow:0 8px 24px rgba(5,10,20,.55), inset 0 0 0 1px rgba(216,195,148,.28);
+  cursor:pointer;
+  opacity:0;transform:translateY(14px) scale(.94);pointer-events:none;
+  transition:opacity .2s var(--ease), transform .2s var(--ease), background .15s var(--ease), color .15s var(--ease);
+}
+.btt-fab.is-visible{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.btt-fab:hover{background:#1f2e4c;color:var(--gold)}
+.btt-fab:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btt-fab__ring{
+  position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none;
+}
+.btt-fab__ring-bg{fill:none;stroke:rgba(154,216,255,.18);stroke-width:2.6}
+.btt-fab__ring-fg{
+  fill:none;stroke:var(--gold);stroke-width:2.8;stroke-linecap:round;
+  transition:stroke-dashoffset .08s linear;
+}
+.btt-fab__arrow{position:relative;z-index:1;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btt-fab__diamond{
+  position:absolute;top:5px;width:5px;height:5px;background:var(--gold);
+  transform:rotate(45deg);opacity:.85;pointer-events:none;
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
@@ -1088,13 +1487,13 @@ html.js.is-loading .paimon-loader,.paimon-loader.is-leaving{display:flex}
     decoding="sync"
   >
   <div class="paimon-elements" id="paimon-elements" aria-hidden="true">
-    <svg class="paimon-el" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.5 3.6 6 6.2 6 11a6 6 0 1 1-12 0c0-2.6 1.2-5 3-6.8-.2 2 .8 3.3 2 3.8C10.5 7 11.2 4.4 12 2Z"/></svg>
-    <svg class="paimon-el" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5C8.2 7.8 6 11 6 14.5a6 6 0 0 0 12 0C18 11 15.8 7.8 12 2.5Zm0 15.5a3.5 3.5 0 0 1-3.4-3.8c.6 1.2 1.8 2 3.4 2s2.8-.8 3.4-2A3.5 3.5 0 0 1 12 18Z"/></svg>
-    <svg class="paimon-el" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0-8.4 5.8c3.2-.6 5.6.5 6.8 2.2-1.8 1.5-2.6 3.7-2 6A9 9 0 0 0 20.4 15.2c-3.2.6-5.6-.5-6.8-2.2 1.8-1.5 2.6-3.7 2-6A8.9 8.9 0 0 0 12 3Zm0 7.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6Z"/></svg>
-    <svg class="paimon-el" viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 2 5.5 13h5.3L9.8 22 18.5 11h-5.4L13.6 2Z"/></svg>
-    <svg class="paimon-el" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C7 6.4 4.5 10.6 6 15.4 7.2 19 10 20.8 12 21.5c2-.7 4.8-2.5 6-6.1C19.5 10.6 17 6.4 12 3Zm0 4.2c1.2 2.6 1.6 5.4 0 9.6-1.6-4.2-1.2-7 0-9.6Z"/></svg>
-    <svg class="paimon-el" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 14.5 7.5 20.5 7l-3.5 5 3.5 5-6-.5L12 22l-2.5-5.5-6 .5 3.5-5-3.5-5 6 .5L12 2Z"/></svg>
-    <svg class="paimon-el" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 20.5 12 12 21.5 3.5 12 12 2.5Zm0 4.7L7.8 12l4.2 4.8 4.2-4.8L12 7.2Z"/></svg>
+    <svg class="paimon-el" viewBox="0 0 24 24" fill="currentColor"><path d="M12.2 1.8c2.2 3.1 6.3 5.7 6.3 10.9A6.5 6.5 0 0 1 12 19.2c-3.6 0-6.5-2.9-6.5-6.5 0-2.6 1.1-4.8 2.9-6.6-.1 1.7.6 3.1 1.7 3.7-.3-2.9.6-5.7 2.1-8Zm-.2 8.9c-1.3 1.7-2 3-2 4.3a2.1 2.1 0 0 0 4.2 0c0-1.5-.9-2.8-2.2-4.3Zm0 9.6c-2.6 0-4.9-.9-6.5-2.3 1.4 2.5 3.8 4 6.5 4s5.1-1.5 6.5-4c-1.6 1.4-3.9 2.3-6.5 2.3Z"/></svg>
+    <svg class="paimon-el" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.9C8.2 7.1 5.6 10.6 5.6 14.3a6.4 6.4 0 1 0 12.8 0c0-3.7-2.6-7.2-6.4-12.4Zm0 4.3c2.1 3.1 3.6 5.5 3.6 8.1a3.6 3.6 0 1 1-7.2 0c0-2.6 1.5-5 3.6-8.1Zm0 4.1c-1 1.7-1.6 2.8-1.6 4a1.6 1.6 0 0 0 3.2 0c0-1.2-.6-2.3-1.6-4Z"/></svg>
+    <svg class="paimon-el" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.4c-3.1 0-5.7 2.1-6.5 5 1.8-.9 4-.8 5.6.5-.9 1.1-1.3 2.5-1 4-2.5.4-4.7-.5-6.3-2.3A8.8 8.8 0 0 0 12 21.6c3.1 0 5.7-2.1 6.5-5-1.8.9-4 .8-5.6-.5.9-1.1 1.3-2.5 1-4 2.5-.4 4.7.5 6.3 2.3A8.8 8.8 0 0 0 12 2.4Zm0 7.6a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z"/></svg>
+    <svg class="paimon-el" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.3a9.7 9.7 0 1 0 9.7 9.7c0-1.7-.4-3.3-1.2-4.7-1.1 1.8-2.9 2.7-4.8 2.5 1.6-2.1 1.8-4.9.6-6.9A9.6 9.6 0 0 0 12 2.3Zm.8 3.2c1.2 1.8.8 4.4-1.2 6l4.6-.5-4.9 7.6c-1.1-1.7-.8-4.1 1-5.6l-4.4.4 4.9-7.9Z"/></svg>
+    <svg class="paimon-el" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2C7 5.7 4.2 9.9 5.5 14.9c1 3.7 3.8 5.9 6.5 6.9 2.7-1 5.5-3.2 6.5-6.9 1.3-5-1.5-9.2-6.5-12.7Zm0 4c1.9 2.2 3 4.8 2.6 7.9-.3 1.9-1.2 3.5-2.6 4.7-1.4-1.2-2.3-2.8-2.6-4.7-.4-3.1.7-5.7 2.6-7.9Zm0 3.4L10.3 13 12 15.8 13.7 13 12 9.6Z"/></svg>
+    <svg class="paimon-el" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.6 13.8 6l4.3-1.8-1.8 4.3L20.7 12l-4.4 3.5 1.8 4.3-4.3-1.8L12 22.4 10.2 18l-4.3 1.8 1.8-4.3L3.3 12l4.4-3.5-1.8-4.3L10.2 6 12 1.6Zm0 5.4L9.2 12 12 17l2.8-5L12 7Zm0 2.7L13.3 12 12 14.3 10.7 12 12 9.7Z"/></svg>
+    <svg class="paimon-el" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8 21.2 12 12 22.2 2.8 12 12 1.8Zm0 3.7L6.2 12 12 18.5 17.8 12 12 5.5Zm0 3.1L15.1 12 12 15.4 8.9 12 12 8.6Z"/></svg>
   </div>
   <div class="paimon-bar" aria-hidden="true">
     <div class="paimon-bar__fill" id="paimon-bar-fill"></div>
@@ -1126,6 +1525,7 @@ html.js.is-loading .paimon-loader,.paimon-loader.is-leaving{display:flex}
       <a href="#genshin">Genshin</a>
       <a href="#showcase">Showcase</a>
       <a href="#calendar">Calendar</a>
+      <a href="#wishes">Wishes</a>
       <a href="#livestream">Countdowns</a>
     </nav>
 
@@ -1142,7 +1542,8 @@ html.js.is-loading .paimon-loader,.paimon-loader.is-leaving{display:flex}
   <a href="#genshin">Adventure Record <small>03</small></a>
   <a href="#showcase">Character &amp; Weapon <small>04</small></a>
   <a href="#calendar">Event Calendar <small>05</small></a>
-  <a href="#livestream">Countdowns &amp; Codes <small>06</small></a>
+  <a href="#wishes">Wishes Calculator <small>06</small></a>
+  <a href="#livestream">Countdowns &amp; Codes <small>07</small></a>
 </div>
 
 <main id="main">
@@ -1526,12 +1927,103 @@ html.js.is-loading .paimon-loader,.paimon-loader.is-leaving{display:flex}
             <div class="profile__action-links">
               <a class="btn btn--gold btn--sm" id="link-gi-profile" href="#">Enka Profile</a>
               <a class="btn btn--teal btn--sm" href="#showcase">View Party Builds</a>
+              <a class="btn btn--sm" href="#wishes">Wishes Calculator</a>
               <a class="link-muted" id="link-gi-import" href="#">Akasha / Tracker</a>
             </div>
             <span class="profile__sync-stamp" id="gi-sync-stamp">Not yet synced</span>
           </div>
         </div>
       </article>
+
+      <!-- Companion Tools: Original Resin Calculator & Live Server Resets -->
+      <div class="tools-grid reveal" aria-label="Traveler utility tools">
+        <article class="tool-card" aria-labelledby="resin-tool-title">
+          <div class="tool-card__head">
+            <h3 class="tool-card__title" id="resin-tool-title">
+              <span class="tool-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.9A9.8 9.8 0 0 0 19 6.3 7.4 7.4 0 0 1 11.4 17a7.4 7.4 0 0 1-2-14.5c.8-.2 1.7-.3 2.6-.3Zm5.1 2.2 1.1 2.5 2.5 1.1-2.5 1.1-1.1 2.5-1.1-2.5-2.5-1.1 2.5-1.1 1.1-2.5Z"/></svg>
+              </span>
+              Original Resin Calculator
+            </h3>
+            <span class="badge badge--teal" id="resin-status-badge">1 / 8 min</span>
+          </div>
+
+          <div class="resin-row">
+            <label class="resin-input-wrap" for="resin-current">
+              <input class="resin-input" id="resin-current" type="number" min="0" max="200" step="1" value="80" aria-label="Current Original Resin">
+              <span>/ 200</span>
+            </label>
+            <div class="resin-btns" role="group" aria-label="Quick Resin adjustments">
+              <button class="resin-btn" type="button" data-resin-delta="-20">-20</button>
+              <button class="resin-btn" type="button" data-resin-delta="-40">-40</button>
+              <button class="resin-btn" type="button" data-resin-delta="-60">-60</button>
+              <button class="resin-btn" type="button" data-resin-delta="60">+60</button>
+              <button class="resin-btn" type="button" data-resin-set="0">0</button>
+            </div>
+          </div>
+
+          <div class="resin-bar" role="progressbar" id="resin-progressbar" aria-label="Original Resin capacity" aria-valuemin="0" aria-valuemax="200" aria-valuenow="80">
+            <div class="resin-bar__fill" id="resin-bar-fill" style="width:40%"></div>
+            <div class="resin-bar__ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+
+          <dl class="resin-meta">
+            <div class="resin-stat">
+              <dt>Full (200) In</dt>
+              <dd id="resin-time-200">—</dd>
+            </div>
+            <div class="resin-stat">
+              <dt>Full At (Local)</dt>
+              <dd id="resin-at-200">—</dd>
+            </div>
+            <div class="resin-stat">
+              <dt>Condensed</dt>
+              <dd id="resin-condensed">2 craftable</dd>
+            </div>
+          </dl>
+          <p class="resin-note" id="resin-note">160 Resin milestone: — &middot; Ticks automatically every minute while saved in browser.</p>
+        </article>
+
+        <article class="tool-card" aria-labelledby="resets-tool-title">
+          <div class="tool-card__head">
+            <h3 class="tool-card__title" id="resets-tool-title">
+              <span class="tool-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 2a8 8 0 1 1-8 8 8 8 0 0 1 8-8Zm-.8 3v5.6l4.4 2.6.9-1.5-3.6-2.1V7Z"/></svg>
+              </span>
+              Server Resets
+            </h3>
+            <div class="seg-pills" id="reset-server-pills" role="tablist" aria-label="Server region for resets">
+              <button class="seg-pill" type="button" role="tab" data-rserver="america" aria-selected="true" style="min-height:26px;padding:0 10px;font-size:11px">NA</button>
+              <button class="seg-pill" type="button" role="tab" data-rserver="europe" aria-selected="false" style="min-height:26px;padding:0 10px;font-size:11px">EU</button>
+              <button class="seg-pill" type="button" role="tab" data-rserver="asia" aria-selected="false" style="min-height:26px;padding:0 10px;font-size:11px">Asia</button>
+            </div>
+          </div>
+
+          <div class="reset-list">
+            <div class="reset-item">
+              <div class="reset-item__k"><span>Daily Reset</span><span class="reset-item__tag">04:00</span></div>
+              <div class="reset-item__v" id="reset-daily">—</div>
+              <div class="reset-item__sub">Commissions &amp; Welkin</div>
+            </div>
+            <div class="reset-item">
+              <div class="reset-item__k"><span>Weekly Reset</span><span class="reset-item__tag">MON</span></div>
+              <div class="reset-item__v" id="reset-weekly">—</div>
+              <div class="reset-item__sub">Trounce Domains &amp; BP</div>
+            </div>
+            <div class="reset-item">
+              <div class="reset-item__k"><span>Spiral Abyss</span><span class="reset-item__tag">16TH</span></div>
+              <div class="reset-item__v" id="reset-abyss">—</div>
+              <div class="reset-item__sub">Up to 800 Primogems</div>
+            </div>
+            <div class="reset-item">
+              <div class="reset-item__k"><span>Imaginarium</span><span class="reset-item__tag">1ST</span></div>
+              <div class="reset-item__v" id="reset-theater">—</div>
+              <div class="reset-item__sub">Theater &amp; Paimon Shop</div>
+            </div>
+          </div>
+          <p class="resin-note" id="reset-server-label">America (UTC-5) &middot; Fixed HoYoverse server reset time (no DST).</p>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -1551,7 +2043,7 @@ html.js.is-loading .paimon-loader,.paimon-loader.is-leaving{display:flex}
         </p>
       </header>
 
-      <div class="showcase-shell" id="showcase-shell">
+      <div class="showcase-shell" id="showcase-shell" data-element="Cryo" tabindex="0" aria-label="Interactive character and weapon showcase. Use left and right arrow keys to switch entries.">
         <div class="showcase-bar">
           <div class="showcase-heading" role="tablist" aria-label="Showcase mode">
             <svg class="showcase-heading__crest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -1609,16 +2101,22 @@ html.js.is-loading .paimon-loader,.paimon-loader.is-leaving{display:flex}
 
           <div class="sc-visual" id="sc-visual">
             <svg class="sc-visual__frame" viewBox="0 0 360 360" fill="none" aria-hidden="true">
-              <circle cx="180" cy="180" r="142" stroke="#9cc6f8" stroke-opacity="0.3" stroke-width="1"/>
-              <circle cx="180" cy="180" r="118" stroke="#d8c394" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="3 6"/>
-              <polygon points="180,28 332,180 180,332 28,180" stroke="#9cc6f8" stroke-opacity="0.18" stroke-width="1"/>
-              <path d="M180 16 L186 44 L180 52 L174 44 Z" fill="#cde4ff" fill-opacity="0.28"/>
-              <path d="M180 344 L186 316 L180 308 L174 316 Z" fill="#cde4ff" fill-opacity="0.28"/>
-              <path d="M16 180 L44 186 L52 180 L44 174 Z" fill="#cde4ff" fill-opacity="0.28"/>
-              <path d="M344 180 L316 186 L308 180 L316 174 Z" fill="#cde4ff" fill-opacity="0.28"/>
+              <circle cx="180" cy="180" r="146" stroke="#9cc6f8" stroke-opacity="0.28" stroke-width="1"/>
+              <circle cx="180" cy="180" r="120" stroke="#d8c394" stroke-opacity="0.34" stroke-width="1" stroke-dasharray="3 6"/>
+              <polygon points="180,22 338,180 180,338 22,180" stroke="#9cc6f8" stroke-opacity="0.16" stroke-width="1"/>
+              <path d="M180 10 L186 38 L180 46 L174 38 Z" fill="#cde4ff" fill-opacity="0.28"/>
+              <path d="M180 350 L186 322 L180 314 L174 322 Z" fill="#cde4ff" fill-opacity="0.28"/>
+              <path d="M10 180 L38 186 L46 180 L38 174 Z" fill="#cde4ff" fill-opacity="0.28"/>
+              <path d="M350 180 L322 186 L314 180 L322 174 Z" fill="#cde4ff" fill-opacity="0.28"/>
             </svg>
-            <img class="sc-visual__img" id="sc-visual-img" alt="" loading="lazy" decoding="async" hidden>
-            <div class="sc-visual__crest" id="sc-visual-crest" hidden></div>
+            <button class="sc-zoom-btn" id="sc-zoom-btn" type="button" aria-label="View full artwork" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              Full Art
+            </button>
+            <div class="sc-visual__stage">
+              <img class="sc-visual__img" id="sc-visual-img" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" hidden>
+              <div class="sc-visual__crest" id="sc-visual-crest" hidden></div>
+            </div>
             <span class="sc-visual__caption" id="sc-visual-caption"></span>
           </div>
 
@@ -1632,10 +2130,13 @@ html.js.is-loading .paimon-loader,.paimon-loader.is-leaving{display:flex}
           </div>
         </div>
 
+        <div class="sc-substrip" id="sc-substrip" aria-live="polite"></div>
+
         <div class="showcase-foot">
           <span id="sc-foot-note">Showing Version 7.3 "The World She Loves" preview &middot; Official release Dec 16, 2026</span>
           <span>
-            <a href="https://genshin.hoyoverse.com/en/" target="_blank" rel="noopener noreferrer">genshin.hoyoverse.com/en/</a>
+            <span>Use &larr; / &rarr; keys &middot; </span>
+            <a href="https://gi.nanoka.cc/" target="_blank" rel="noopener noreferrer">nanoka.cc Assets</a>
             &middot;
             <a href="https://enka.network/u/675891424/" target="_blank" rel="noopener noreferrer">Enka UID 675891424</a>
           </span>
@@ -1701,8 +2202,386 @@ html.js.is-loading .paimon-loader,.paimon-loader.is-leaving{display:flex}
     </div>
   </section>
 
+  <!-- Primogem & Wishes Calculator (#wishes) -->
+  <section class="section section--alt" id="wishes" aria-labelledby="wishes-title">
+    <span class="section__divider-star" aria-hidden="true">
+      <i></i><svg viewBox="0 0 12 12"><path d="M6 0 7.6 4.4 12 6 7.6 7.6 6 12 4.4 7.6 0 6 4.4 4.4Z"/></svg><i></i>
+    </span>
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow eyebrow--gold"><i aria-hidden="true"></i> Wish &amp; Pity Planner</p>
+        <h2 class="h2" id="wishes-title">Primogem &amp; Wishes Calculator</h2>
+        <p class="lede">
+          Compare pull income across <strong>F2P</strong>, <strong>F2P + Welkin Moon</strong>,
+          <strong>F2P + Battle Pass</strong>, and <strong>F2P + Welkin + Battle Pass</strong>
+          — from a personal pity &amp; savings planner to individual patches and all-time
+          <strong>1.x &ndash; 7.x</strong> version cycles.
+        </p>
+      </header>
+
+      <div class="wish-shell reveal" id="wish-shell">
+        <div class="wish-topbar">
+          <div class="seg-pills" id="wish-mode-tabs" role="tablist" aria-label="Calculator view">
+            <button class="seg-pill" type="button" role="tab" data-wtab="planner" aria-selected="true">Personal Planner</button>
+            <button class="seg-pill" type="button" role="tab" data-wtab="patch" aria-selected="false">By Patch (6.6 &ndash; 7.3)</button>
+            <button class="seg-pill" type="button" role="tab" data-wtab="overall" aria-selected="false">All Versions (1.x &ndash; 7.x)</button>
+          </div>
+
+          <label class="cal-toggle" title="Include the 300 Genesis Crystals granted immediately per 30-day Welkin Moon purchase (+420 prorated per 42-day patch)">
+            <input type="checkbox" id="wish-inc-crystals">
+            <span>Include Welkin +300 Crystals</span>
+          </label>
+        </div>
+
+        <div class="wish-body">
+          <!-- TAB 1: Personal Savings & Pity Planner -->
+          <div class="wish-panel" id="wpanel-planner" role="tabpanel" aria-label="Personal wish planner">
+            <div class="tier-grid" id="planner-tier-grid" role="group" aria-label="Select spending tier">
+              <button class="tier-card" type="button" data-tier="f2p" aria-pressed="true">
+                <span class="tier-card__label"><i class="tier-card__swatch" style="background:#9ad8ff"></i>F2P</span>
+                <span class="tier-card__val"><span id="pt-f2p-w">0</span><small>Wishes</small></span>
+                <span class="tier-card__sub" id="pt-f2p-p">0 Primos equiv.</span>
+                <span class="tier-card__delta">Baseline free pulls</span>
+              </button>
+              <button class="tier-card" type="button" data-tier="welkin" aria-pressed="false">
+                <span class="tier-card__label"><i class="tier-card__swatch" style="background:#7ce6cb"></i>F2P + Welkin</span>
+                <span class="tier-card__val"><span id="pt-welkin-w">0</span><small>Wishes</small></span>
+                <span class="tier-card__sub" id="pt-welkin-p">0 Primos equiv.</span>
+                <span class="tier-card__delta" id="pt-welkin-d">+0 vs F2P</span>
+              </button>
+              <button class="tier-card" type="button" data-tier="bp" aria-pressed="false">
+                <span class="tier-card__label"><i class="tier-card__swatch" style="background:#c9a6ff"></i>F2P + Battle Pass</span>
+                <span class="tier-card__val"><span id="pt-bp-w">0</span><small>Wishes</small></span>
+                <span class="tier-card__sub" id="pt-bp-p">0 Primos equiv.</span>
+                <span class="tier-card__delta" id="pt-bp-d">+0 vs F2P</span>
+              </button>
+              <button class="tier-card" type="button" data-tier="both" aria-pressed="false">
+                <span class="tier-card__label"><i class="tier-card__swatch" style="background:#f0d27a"></i>F2P + Welkin + BP</span>
+                <span class="tier-card__val"><span id="pt-both-w">0</span><small>Wishes</small></span>
+                <span class="tier-card__sub" id="pt-both-p">0 Primos equiv.</span>
+                <span class="tier-card__delta" id="pt-both-d">+0 vs F2P</span>
+              </button>
+            </div>
+
+            <div class="planner-grid">
+              <div class="planner-box">
+                <div class="planner-box__title">
+                  <span>Current Savings &amp; Plan</span>
+                  <button class="btn btn--sm" type="button" id="wish-reset-btn" style="min-height:28px;padding:0 10px;font-size:11px">Reset</button>
+                </div>
+
+                <div class="field-grid">
+                  <div class="wfield">
+                    <label for="wi-primos">Primogems</label>
+                    <input id="wi-primos" type="number" min="0" max="999999" step="10" value="4800">
+                  </div>
+                  <div class="wfield">
+                    <label for="wi-crystals">Genesis Crystals</label>
+                    <input id="wi-crystals" type="number" min="0" max="999999" step="10" value="0">
+                  </div>
+                  <div class="wfield">
+                    <label for="wi-fates">Intertwined Fates</label>
+                    <input id="wi-fates" type="number" min="0" max="9999" step="1" value="10">
+                  </div>
+                  <div class="wfield">
+                    <label for="wi-glitter">Masterless Starglitter</label>
+                    <input id="wi-glitter" type="number" min="0" max="9999" step="1" value="15">
+                    <span class="wfield-hint">5 Starglitter = 1 Fate</span>
+                  </div>
+                  <div class="wfield">
+                    <label for="wi-pity">Current Pity (0 &ndash; 89)</label>
+                    <input id="wi-pity" type="number" min="0" max="89" step="1" value="22">
+                  </div>
+                  <div class="wfield">
+                    <label for="wi-banner">Banner Type</label>
+                    <select id="wi-banner">
+                      <option value="char">Character Event (90 max)</option>
+                      <option value="weap">Weapon Event (80 max)</option>
+                    </select>
+                  </div>
+                  <div class="wfield">
+                    <label for="wi-guarantee">Next 5-Star Status</label>
+                    <select id="wi-guarantee">
+                      <option value="5050">50 / 50 (Not Guaranteed)</option>
+                      <option value="guaranteed">Guaranteed Featured</option>
+                    </select>
+                  </div>
+                  <div class="wfield">
+                    <label for="wi-window">Saving Horizon</label>
+                    <select id="wi-window">
+                      <option value="now">Current Savings Only (0d)</option>
+                      <option value="73p1">Through 7.3 Phase 1 (21d)</option>
+                      <option value="73full" selected>Through Full 7.3 (42d)</option>
+                      <option value="2p">2 Full Patches (84d)</option>
+                      <option value="3p">3 Full Patches (126d)</option>
+                      <option value="custom">Custom Days</option>
+                    </select>
+                  </div>
+                  <div class="wfield" id="wi-custom-days-wrap" hidden>
+                    <label for="wi-custom-days">Custom Days</label>
+                    <input id="wi-custom-days" type="number" min="1" max="730" step="1" value="42">
+                  </div>
+                  <div class="wfield">
+                    <label for="wi-endgame">Endgame Clear Rate</label>
+                    <select id="wi-endgame">
+                      <option value="full">Full Clear (36★ · Act 10 · Stygian)</option>
+                      <option value="profile">My Record (24★ · Act 6 · Stygian)</option>
+                      <option value="casual">Half Clear (~50%)</option>
+                      <option value="none">Skip Endgame Modes</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="wish-preset-row">
+                  <button class="resin-btn" type="button" id="wish-use-record-btn">Use UID 675891424 Record</button>
+                  <button class="resin-btn" type="button" id="wish-add-codes-btn">+300 Live Codes</button>
+                </div>
+
+                <div class="wfield-checks">
+                  <label class="wcheck">
+                    <input type="checkbox" id="wi-stardust" checked>
+                    <span>Include Paimon's Bargains (+5 Fates/mo)</span>
+                  </label>
+                  <label class="wcheck">
+                    <input type="checkbox" id="wi-dailies" checked>
+                    <span>Include Daily Commissions (60/day)</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="planner-box">
+                <div class="planner-box__title">
+                  <span id="planner-active-tier-label">Active Tier: F2P</span>
+                  <span class="badge badge--gold" id="planner-horizon-badge">Full v7.3 (42d)</span>
+                </div>
+
+                <dl class="planner-hero-kpi">
+                  <div class="pkpi">
+                    <dt>Total Wishes</dt>
+                    <dd class="pkpi--gold" id="pk-total-wishes">0</dd>
+                    <small id="pk-total-primos">0 Primos</small>
+                  </div>
+                  <div class="pkpi">
+                    <dt>Effective Pity</dt>
+                    <dd class="pkpi--sky" id="pk-eff-pity">0</dd>
+                    <small id="pk-pity-breakdown">0 + 0 pity</small>
+                  </div>
+                  <div class="pkpi">
+                    <dt>Income Added</dt>
+                    <dd id="pk-income-wishes">+0</dd>
+                    <small id="pk-saved-wishes">0 saved now</small>
+                  </div>
+                </dl>
+
+                <div class="pity-meter">
+                  <div class="pity-meter__labels">
+                    <span>0</span>
+                    <span id="pm-soft-lbl">Soft 74</span>
+                    <span id="pm-hard-lbl">Hard 90</span>
+                    <span id="pm-guar-lbl">Guarantee 180</span>
+                  </div>
+                  <div class="pity-track" aria-hidden="true">
+                    <div class="pity-track__fill" id="pm-fill" style="width:0%"></div>
+                    <span class="pity-track__mark" id="pm-mark-soft" style="left:41.1%"></span>
+                    <span class="pity-track__mark" id="pm-mark-hard" style="left:50%"></span>
+                  </div>
+                </div>
+
+                <p class="resin-note" id="planner-verdict" style="margin-top:6px;color:var(--parchment);font-size:12.5px"></p>
+
+                <div class="prob-grid" aria-label="Exact soft-pity acquisition odds">
+                  <div class="prob-box">
+                    <span>Any 5★</span>
+                    <strong id="prob-any">—</strong>
+                  </div>
+                  <div class="prob-box">
+                    <span id="prob-c0-lbl">Featured C0</span>
+                    <strong id="prob-c0">—</strong>
+                  </div>
+                  <div class="prob-box">
+                    <span id="prob-c1-lbl">Featured C1</span>
+                    <strong id="prob-c1">—</strong>
+                  </div>
+                  <div class="prob-box">
+                    <span id="prob-c2-lbl">Featured C2</span>
+                    <strong id="prob-c2">—</strong>
+                  </div>
+                </div>
+
+                <div class="wchart" id="planner-compare-bars" aria-label="4-tier comparison chart"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: By Patch Breakdown -->
+          <div class="wish-panel" id="wpanel-patch" role="tabpanel" aria-label="Per-patch primogem breakdown" hidden>
+            <div class="wish-toolbar">
+              <div class="seg-pills" id="patch-selector" role="tablist" aria-label="Select Genshin patch"></div>
+              <div class="seg-pills" id="patch-phase-pills" role="tablist" aria-label="Filter v7.3 phase">
+                <button class="seg-pill" type="button" role="tab" data-phase="full" aria-selected="true">Full Patch (42d)</button>
+                <button class="seg-pill" type="button" role="tab" data-phase="p1" aria-selected="false">Phase 1 (21d)</button>
+                <button class="seg-pill" type="button" role="tab" data-phase="p2" aria-selected="false">Phase 2 (21d)</button>
+              </div>
+            </div>
+
+            <div class="tier-grid" id="patch-tier-grid">
+              <div class="tier-card tier-card--static">
+                <span class="tier-card__label"><i class="tier-card__swatch" style="background:#9ad8ff"></i>F2P</span>
+                <span class="tier-card__val"><span id="pat-f2p-w">0</span><small>Wishes</small></span>
+                <span class="tier-card__sub" id="pat-f2p-p">0 Primos equiv.</span>
+                <span class="tier-card__delta" id="pat-af-note">+0 Acquaint Fates</span>
+              </div>
+              <div class="tier-card tier-card--static">
+                <span class="tier-card__label"><i class="tier-card__swatch" style="background:#7ce6cb"></i>F2P + Welkin</span>
+                <span class="tier-card__val"><span id="pat-welkin-w">0</span><small>Wishes</small></span>
+                <span class="tier-card__sub" id="pat-welkin-p">0 Primos equiv.</span>
+                <span class="tier-card__delta" id="pat-welkin-d">+3,780 Primos</span>
+              </div>
+              <div class="tier-card tier-card--static">
+                <span class="tier-card__label"><i class="tier-card__swatch" style="background:#c9a6ff"></i>F2P + Battle Pass</span>
+                <span class="tier-card__val"><span id="pat-bp-w">0</span><small>Wishes</small></span>
+                <span class="tier-card__sub" id="pat-bp-p">0 Primos equiv.</span>
+                <span class="tier-card__delta" id="pat-bp-d">+680 &amp; 4 IF</span>
+              </div>
+              <div class="tier-card tier-card--static">
+                <span class="tier-card__label"><i class="tier-card__swatch" style="background:#f0d27a"></i>F2P + Welkin + BP</span>
+                <span class="tier-card__val"><span id="pat-both-w">0</span><small>Wishes</small></span>
+                <span class="tier-card__sub" id="pat-both-p">0 Primos equiv.</span>
+                <span class="tier-card__delta" id="pat-both-d">+5,100 equiv.</span>
+              </div>
+            </div>
+
+            <div class="wish-toolbar" style="margin-bottom:8px">
+              <p class="resin-note" id="patch-meta-note" style="margin:0;color:var(--dim)"></p>
+              <div class="resin-btns">
+                <button class="resin-btn" type="button" id="patch-check-all">Check All</button>
+                <button class="resin-btn" type="button" id="patch-uncheck-all">Uncheck All</button>
+              </div>
+            </div>
+
+            <div class="wish-src-table-wrap">
+              <table class="wish-table" aria-label="Patch primogem sources">
+                <thead>
+                  <tr>
+                    <th style="width:36px">Inc.</th>
+                    <th>Source</th>
+                    <th>Category</th>
+                    <th class="num">Primogems</th>
+                    <th class="num">Int. Fates</th>
+                    <th class="num">Total Wishes</th>
+                  </tr>
+                </thead>
+                <tbody id="patch-sources-body"></tbody>
+                <tfoot id="patch-sources-foot"></tfoot>
+              </table>
+            </div>
+
+            <div class="planner-box" style="margin-top:18px">
+              <div class="planner-box__title">
+                <span>Recent Patches Comparison (6.6 &ndash; 7.3)</span>
+                <span class="badge">Full 42-day cycles</span>
+              </div>
+              <div class="wchart" id="patch-compare-chart"></div>
+              <div class="wchart-legend">
+                <span><i style="background:#9ad8ff"></i>F2P</span>
+                <span><i style="background:#c9a6ff"></i>F2P + Battle Pass</span>
+                <span><i style="background:#7ce6cb"></i>F2P + Welkin Moon</span>
+                <span><i style="background:#f0d27a"></i>F2P + Welkin + BP</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Overall Versions Archive (1.x - 7.x) -->
+          <div class="wish-panel" id="wpanel-overall" role="tabpanel" aria-label="All Genshin version cycles archive" hidden>
+            <div class="wish-toolbar">
+              <p class="resin-note" style="margin:0;color:var(--dim)">
+                Select any combination of major eras to sum cumulative limited-banner wishes (1.0 through 7.3).
+              </p>
+              <div class="resin-btns">
+                <button class="resin-btn" type="button" id="era-select-all">All Eras (1.x&ndash;7.x)</button>
+                <button class="resin-btn" type="button" id="era-select-recent">Fontaine+ (4.x&ndash;7.x)</button>
+                <button class="resin-btn" type="button" id="era-select-clear">Clear</button>
+              </div>
+            </div>
+
+            <div class="tier-grid" id="era-tier-grid">
+              <div class="tier-card tier-card--static">
+                <span class="tier-card__label"><i class="tier-card__swatch" style="background:#9ad8ff"></i>F2P Total</span>
+                <span class="tier-card__val"><span id="ov-f2p-w">0</span><small>Wishes</small></span>
+                <span class="tier-card__sub" id="ov-f2p-avg">0 / patch avg</span>
+                <span class="tier-card__delta" id="ov-patch-count">0 patches selected</span>
+              </div>
+              <div class="tier-card tier-card--static">
+                <span class="tier-card__label"><i class="tier-card__swatch" style="background:#7ce6cb"></i>F2P + Welkin</span>
+                <span class="tier-card__val"><span id="ov-welkin-w">0</span><small>Wishes</small></span>
+                <span class="tier-card__sub" id="ov-welkin-avg">0 / patch avg</span>
+                <span class="tier-card__delta" id="ov-welkin-d">+0 vs F2P</span>
+              </div>
+              <div class="tier-card tier-card--static">
+                <span class="tier-card__label"><i class="tier-card__swatch" style="background:#c9a6ff"></i>F2P + Battle Pass</span>
+                <span class="tier-card__val"><span id="ov-bp-w">0</span><small>Wishes</small></span>
+                <span class="tier-card__sub" id="ov-bp-avg">0 / patch avg</span>
+                <span class="tier-card__delta" id="ov-bp-d">+0 vs F2P</span>
+              </div>
+              <div class="tier-card tier-card--static">
+                <span class="tier-card__label"><i class="tier-card__swatch" style="background:#f0d27a"></i>F2P + Welkin + BP</span>
+                <span class="tier-card__val"><span id="ov-both-w">0</span><small>Wishes</small></span>
+                <span class="tier-card__sub" id="ov-both-avg">0 / patch avg</span>
+                <span class="tier-card__delta" id="ov-both-d">+0 vs F2P</span>
+              </div>
+            </div>
+
+            <div class="wish-src-table-wrap">
+              <table class="wish-table" aria-label="Major version cycle wish totals">
+                <thead>
+                  <tr>
+                    <th style="width:36px">Inc.</th>
+                    <th>Version Era</th>
+                    <th class="num">Patches</th>
+                    <th class="num">F2P</th>
+                    <th class="num">+ BP</th>
+                    <th class="num">+ Welkin</th>
+                    <th class="num">+ Both</th>
+                    <th class="num">F2P Avg</th>
+                  </tr>
+                </thead>
+                <tbody id="era-table-body"></tbody>
+                <tfoot id="era-table-foot"></tfoot>
+              </table>
+            </div>
+
+            <div class="planner-box" style="margin-top:18px">
+              <div class="planner-box__title">
+                <span>Cumulative Wishes by Major Era (1.x &ndash; 7.x)</span>
+                <span class="badge badge--gold">All 4 Tiers</span>
+              </div>
+              <div class="wchart" id="era-compare-chart"></div>
+              <div class="wchart-legend">
+                <span><i style="background:#9ad8ff"></i>F2P</span>
+                <span><i style="background:#c9a6ff"></i>F2P + Battle Pass</span>
+                <span><i style="background:#7ce6cb"></i>F2P + Welkin Moon</span>
+                <span><i style="background:#f0d27a"></i>F2P + Welkin + BP</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wish-footnote">
+          <span>
+            <strong>Rates:</strong> 160 Primogems = 1 Intertwined Fate &middot;
+            Welkin Moon = 90/day (3,780 per 42d patch; +300 Genesis Crystals/30d purchase optional) &middot;
+            Gnostic Hymn BP = 680 Primogems + 4 IF (1,320 equiv./patch).
+          </span>
+          <span>
+            Historical 1.x&ndash;6.5 totals via Genshin Bookkeeping; 6.6&ndash;7.3 counts are preliminary community estimates and subject to change.
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Version Tracker -->
-  <section class="section section--alt" id="versions" aria-labelledby="versions-title">
+  <section class="section" id="versions" aria-labelledby="versions-title">
     <span class="section__divider-star" aria-hidden="true">
       <i></i><svg viewBox="0 0 12 12"><path d="M6 0 7.6 4.4 12 6 7.6 7.6 6 12 4.4 7.6 0 6 4.4 4.4Z"/></svg><i></i>
     </span>
@@ -1746,7 +2625,7 @@ html.js.is-loading .paimon-loader,.paimon-loader.is-leaving{display:flex}
   </section>
 
   <!-- Countdowns & Codes Hub (Banner, Maintenance, Livestream, Codes) -->
-  <section class="section" id="livestream" aria-labelledby="hub-title">
+  <section class="section section--alt" id="livestream" aria-labelledby="hub-title">
     <span class="section__divider-star" aria-hidden="true">
       <i></i><svg viewBox="0 0 12 12"><path d="M6 0 7.6 4.4 12 6 7.6 7.6 6 12 4.4 7.6 0 6 4.4 4.4Z"/></svg><i></i>
     </span>
@@ -1977,20 +2856,46 @@ html.js.is-loading .paimon-loader,.paimon-loader.is-leaving{display:flex}
         <a href="#genshin">Genshin</a>
         <a href="#showcase">Showcase</a>
         <a href="#calendar">Calendar</a>
+        <a href="#wishes">Wishes</a>
         <a href="#livestream">Countdowns</a>
       </nav>
     </div>
 
     <div class="footer__bottom">
       <p>&copy; <span id="copy-year">2026</span> Haytam (<a href="https://github.com/loxdpsy" target="_blank" rel="noopener noreferrer">@loxdpsy</a>) &middot; Etherealmber Founder's Station</p>
-      <a href="#top">Back to top</a>
       <p class="footer__disc">
         Atlas Translation is an independent project and is not affiliated with Etherealmber.
-        Genshin Impact is a trademark of HoYoverse / COGNOSPHERE. Public profile &amp; showcase data via Enka.Network.
+        Genshin Impact is a trademark of HoYoverse / COGNOSPHERE. Public profile &amp; showcase data via Enka.Network; preview artwork via nanoka.cc &amp; community wiki.
       </p>
     </div>
   </div>
 </footer>
+
+<!-- Floating Action Button: Back to Top w/ Scroll Progress Ring -->
+<button class="btt-fab" id="back-to-top-fab" type="button" aria-label="Back to top" title="Back to top">
+  <svg class="btt-fab__ring" viewBox="0 0 52 52" aria-hidden="true">
+    <circle class="btt-fab__ring-bg" cx="26" cy="26" r="23"/>
+    <circle class="btt-fab__ring-fg" id="btt-fab-ring" cx="26" cy="26" r="23" stroke-dasharray="144.513" stroke-dashoffset="144.513"/>
+  </svg>
+  <span class="btt-fab__diamond" aria-hidden="true"></span>
+  <svg class="btt-fab__arrow" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
+</button>
+
+<!-- Full-Resolution Artwork Lightbox Modal -->
+<div class="sc-lightbox" id="sc-lightbox" role="dialog" aria-modal="true" aria-labelledby="sc-lb-title" hidden>
+  <div class="sc-lightbox__bar">
+    <div>
+      <div class="sc-lightbox__title" id="sc-lb-title">Artwork</div>
+      <div class="sc-lightbox__sub" id="sc-lb-sub"></div>
+    </div>
+    <button class="btn btn--sm" id="sc-lb-close" type="button" aria-label="Close artwork preview">Close (Esc)</button>
+  </div>
+  <div class="sc-lightbox__stage" id="sc-lb-stage">
+    <img id="sc-lb-img" alt="" referrerpolicy="no-referrer">
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -2072,7 +2977,8 @@ const CONFIG = {
         "refinement": 1,
         "baseAtk": 674,
         "subStat": "CRIT DMG 44.1%",
-        "iconUrl": "https://enka.network/ui/UI_EquipIcon_Sword_Samosvist.png"
+        "iconUrl": "https://enka.network/ui/UI_EquipIcon_Sword_Samosvist.png",
+        "gachaUrl": "https://static.nanoka.cc/assets/gi/UI_Gacha_EquipIcon_Sword_Samosvist.webp"
       }
     },
     {
@@ -2104,7 +3010,8 @@ const CONFIG = {
         "refinement": 5,
         "baseAtk": 454,
         "subStat": "Energy Recharge 61.3%",
-        "iconUrl": "https://enka.network/ui/UI_EquipIcon_Sword_Zephyrus.png"
+        "iconUrl": "https://enka.network/ui/UI_EquipIcon_Sword_Zephyrus.png",
+        "gachaUrl": "https://static.nanoka.cc/assets/gi/UI_Gacha_EquipIcon_Sword_Zephyrus.webp"
       }
     },
     {
@@ -2136,7 +3043,8 @@ const CONFIG = {
         "refinement": 1,
         "baseAtk": 454,
         "subStat": "CRIT Rate 36.8%",
-        "iconUrl": "https://enka.network/ui/UI_EquipIcon_Pole_Gladiator.png"
+        "iconUrl": "https://enka.network/ui/UI_EquipIcon_Pole_Gladiator.png",
+        "gachaUrl": "https://static.nanoka.cc/assets/gi/UI_Gacha_EquipIcon_Pole_Gladiator.webp"
       }
     },
     {
@@ -2168,7 +3076,8 @@ const CONFIG = {
         "refinement": 1,
         "baseAtk": 542,
         "subStat": "HP% 66.2%",
-        "iconUrl": "https://enka.network/ui/UI_EquipIcon_Catalyst_Bludnye.png"
+        "iconUrl": "https://enka.network/ui/UI_EquipIcon_Catalyst_Bludnye.png",
+        "gachaUrl": "https://static.nanoka.cc/assets/gi/UI_Gacha_EquipIcon_Catalyst_Bludnye.webp"
       }
     }
   ],
@@ -2228,7 +3137,7 @@ const CONFIG = {
       abbr: 'AN',
       ribbon: 'NEW',
       phase: 'Phase 1 · Dec 16 – Jan 5',
-      title: 'The Tsaritsa · Cryo Archon',
+      title: 'Frostcrown Revival · Cryo Archon',
       element: 'Cryo',
       weaponType: 'Bow',
       rarity: 5,
@@ -2237,26 +3146,35 @@ const CONFIG = {
       signature: 'Silverdawn (5★ Bow)',
       lore: 'The Tsaritsa, sovereign of all Snezhnaya and the Cryo Archon whom the Fatui serve — she who has sworn to defy the Heavenly Principles.',
       stats: [
-        { k: 'Element', v: 'Cryo' },
-        { k: 'Weapon', v: 'Bow' },
-        { k: 'Region', v: 'Snezhnaya' },
-        { k: 'Role', v: 'Dual-Style DPS' },
+        { k: 'Base HP (90)*', v: '12,736' },
+        { k: 'Base ATK (90)*', v: '356' },
+        { k: 'Ascension*', v: 'CRIT DMG 38.4%' },
+        { k: 'Constellation', v: 'Autocratrix' },
         { k: 'Signature', v: 'Silverdawn' },
-        { k: 'Wish Phase', v: '7.3 Phase 1' }
+        { k: 'Birthday', v: 'Dec 22' }
       ],
-      details: '<strong>Dual-stance kit:</strong> Tap Elemental Skill deals recurring off-field AoE Cryo DMG and buffs Stellar Glimmer reactions; Hold Skill shifts her to an on-field Burst finisher sealing party members for a concentrated strike. Also supports exploration in Snezhnaya.',
-      iconUrl: '',
-      splashUrl: '',
-      caption: 'Version 7.3 Phase 1 · Debut Dec 16, 2026',
-      extUrl: 'https://genshin.hoyoverse.com/en/',
-      extLabel: 'Official 7.3 Page'
+      details: '<strong>Dual-stance kit (Polestar\'s Divine Judgment):</strong> Tap Skill grants Blessing of Love and deploys the off-field Palestar Crown (AoE Cryo DMG + Stellar Glimmer reaction); Hold Skill grants Blessing of Honor, infusing Normal Attacks with the Blessed Spear: Dolgomernoye. <strong>*Preliminary Lv.90 database stats (nanoka.cc v7.2.54)</strong> — subject to change on official release.',
+      iconUrl: 'https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Anastasya.webp',
+      iconUrls: [
+        'https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Anastasya.webp',
+        'https://static.wikia.nocookie.net/gensin-impact/images/a/ac/Anastasya_Icon.png/revision/latest?cb=20260923062337'
+      ],
+      splashUrl: 'https://static.nanoka.cc/assets/gi/UI_Gacha_AvatarImg_Anastasya.webp',
+      splashUrls: [
+        'https://static.nanoka.cc/assets/gi/UI_Gacha_AvatarImg_Anastasya.webp',
+        'https://static.wikia.nocookie.net/gensin-impact/images/a/a2/Anastasya_Card.png/revision/latest?cb=20261106040227',
+        'https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Anastasya.webp'
+      ],
+      caption: 'Full Splash Art · 7.3 Phase 1 Debut (Dec 16, 2026)',
+      extUrl: 'https://gi.nanoka.cc/character/10000149',
+      extLabel: 'View on nanoka.cc'
     },
     {
       name: 'Danica',
       abbr: 'DA',
       ribbon: 'NEW',
       phase: 'Phase 1 · Dec 16 – Jan 5',
-      title: 'Head Maid of Zapolyarny Palace',
+      title: "Winter Palace's Attendant Shadow",
       element: 'Electro',
       weaponType: 'Claymore',
       rarity: 5,
@@ -2265,19 +3183,28 @@ const CONFIG = {
       signature: 'Torrents of Spring (5★ Claymore)',
       lore: 'The Head Maid of Zapolyarny Palace, exacting in her duties and formidable in combat.',
       stats: [
-        { k: 'Element', v: 'Electro' },
-        { k: 'Weapon', v: 'Claymore' },
-        { k: 'Region', v: 'Snezhnaya' },
-        { k: 'Role', v: 'RES Shred / Shield' },
+        { k: 'Base HP (90)*', v: '13,042' },
+        { k: 'Base ATK (90)*', v: '337' },
+        { k: 'Ascension*', v: 'ATK 28.8%' },
+        { k: 'Constellation', v: 'Orcinus Orca' },
         { k: 'Signature', v: 'Torrents of Spring' },
-        { k: 'Wish Phase', v: '7.3 Phase 1' }
+        { k: 'Birthday', v: 'Apr 9' }
       ],
-      details: '<strong>Team synergy:</strong> Reduces nearby enemies\' Cryo and Electro RES, provides either a shield for the active character or AoE Electro Stellar-Conduct damage, and boosts party ATK. Lowers stamina use and boosts speed in extreme cold. Ascension boss: Chimeric Shellspinner.',
-      iconUrl: '',
-      splashUrl: '',
-      caption: 'Version 7.3 Phase 1 · Debut Dec 16, 2026',
-      extUrl: 'https://genshin.hoyoverse.com/en/',
-      extLabel: 'Official 7.3 Page'
+      details: '<strong>Team synergy (Scouring Anchor):</strong> Summons Storm Anchor for coordinated off-field Electro hits every 1.5s on Electro/Cryo triggers, reduces Cryo/Electro RES, and builds Will to Cleanse for Royal Aegis shielding or Stellar-Conduct damage. <strong>*Preliminary Lv.90 database stats (nanoka.cc v7.2.54)</strong> — subject to change on release.',
+      iconUrl: 'https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Danica.webp',
+      iconUrls: [
+        'https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Danica.webp',
+        'https://static.wikia.nocookie.net/gensin-impact/images/2/2d/Danica_Icon.png/revision/latest?cb=20260923060858'
+      ],
+      splashUrl: 'https://static.nanoka.cc/assets/gi/UI_Gacha_AvatarImg_Danica.webp',
+      splashUrls: [
+        'https://static.nanoka.cc/assets/gi/UI_Gacha_AvatarImg_Danica.webp',
+        'https://static.wikia.nocookie.net/gensin-impact/images/6/66/Danica_Card.png/revision/latest?cb=20261107040144',
+        'https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Danica.webp'
+      ],
+      caption: 'Full Splash Art · 7.3 Phase 1 Debut (Dec 16, 2026)',
+      extUrl: 'https://gi.nanoka.cc/character/10000147',
+      extLabel: 'View on nanoka.cc'
     },
     {
       name: 'Varka',
@@ -2302,8 +3229,17 @@ const CONFIG = {
       ],
       details: '<strong>Phase 2 schedule:</strong> Confirmed rerun for the second half of Version 7.3. Dates are based on standard 21-day half-patch cadence pending HoYoverse\'s Phase 2 notice.',
       iconUrl: 'https://enka.network/ui/UI_AvatarIcon_Varka.png',
-      splashUrl: 'https://enka.network/ui/UI_Gacha_AvatarImg_Varka.png',
-      caption: 'Official Enka Asset · 7.3 Phase 2 Rerun',
+      iconUrls: [
+        'https://enka.network/ui/UI_AvatarIcon_Varka.png',
+        'https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Varka.webp'
+      ],
+      splashUrl: 'https://static.nanoka.cc/assets/gi/UI_Gacha_AvatarImg_Varka.webp',
+      splashUrls: [
+        'https://static.nanoka.cc/assets/gi/UI_Gacha_AvatarImg_Varka.webp',
+        'https://enka.network/ui/UI_Gacha_AvatarImg_Varka.png',
+        'https://enka.network/ui/UI_AvatarIcon_Varka.png'
+      ],
+      caption: 'Full Splash Art · 7.3 Phase 2 Rerun',
       extUrl: 'https://genshin.hoyoverse.com/en/',
       extLabel: 'Official 7.3 Page'
     },
@@ -2318,7 +3254,7 @@ const CONFIG = {
       rarity: 5,
       region: 'Hexenzirkel',
       banner: 'Phase 2 Event Wish',
-      signature: 'Angelos',
+      signature: "Angelos' Heptades",
       lore: 'Enigmatic Pyro Catalyst featured on the Version 7.3 Phase 2 Event Wish alongside Grand Master Varka.',
       stats: [
         { k: 'Element', v: 'Pyro' },
@@ -2330,8 +3266,17 @@ const CONFIG = {
       ],
       details: '<strong>Phase 2 schedule:</strong> Shares Phase 2 Event Wish pity with Varka. Official HoYoverse Phase 2 Event Wish notice will publish exact 4-star rate-ups and server times.',
       iconUrl: 'https://enka.network/ui/UI_AvatarIcon_Nicole.png',
-      splashUrl: 'https://enka.network/ui/UI_Gacha_AvatarImg_Nicole.png',
-      caption: 'Official Enka Asset · 7.3 Phase 2 Rerun',
+      iconUrls: [
+        'https://enka.network/ui/UI_AvatarIcon_Nicole.png',
+        'https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Nicole.webp'
+      ],
+      splashUrl: 'https://static.nanoka.cc/assets/gi/UI_Gacha_AvatarImg_Nicole.webp',
+      splashUrls: [
+        'https://static.nanoka.cc/assets/gi/UI_Gacha_AvatarImg_Nicole.webp',
+        'https://enka.network/ui/UI_Gacha_AvatarImg_Nicole.png',
+        'https://enka.network/ui/UI_AvatarIcon_Nicole.png'
+      ],
+      caption: 'Full Splash Art · 7.3 Phase 2 Rerun',
       extUrl: 'https://genshin.hoyoverse.com/en/',
       extLabel: 'Official 7.3 Page'
     }
@@ -2350,18 +3295,28 @@ const CONFIG = {
       lore: 'A longbow as pure as a winter dawn, said to have been forged in the first crystal flame ever ignited in a Kresnik\'s Torch.',
       stats: [
         { k: 'Weapon Type', v: 'Bow' },
-        { k: 'Rarity', v: '5-Star' },
+        { k: 'Base ATK (90)*', v: '674' },
+        { k: 'Substat (90)*', v: 'CRIT DMG 44.1%' },
         { k: 'Paired With', v: 'Anastasya' },
         { k: 'Source', v: 'Weapon Wish' },
-        { k: 'Base Stats', v: 'Pending Notice' },
         { k: 'Patch', v: 'Version 7.3' }
       ],
-      details: '<strong>Official reveal:</strong> Unveiled during the December 4, 2026 Version 7.3 Special Program. Full Base ATK, substat, and passive scaling publish with the Phase 1 Event Wish notice.',
-      iconUrl: '',
-      splashUrl: '',
-      caption: '5★ Bow · Version 7.3 Preview',
-      extUrl: 'https://genshin.hoyoverse.com/en/',
-      extLabel: 'Official 7.3 Page'
+      details: '<strong>White Star Overture (R1*):</strong> After Skill or Burst, gain +40% ATK & +40% Stellar Glimmer CRIT DMG for 6s (extendable +3s up to 8× on Stellar Glimmer triggers). Regenerates 10 Energy every 18s (works off-field). <strong>*Preliminary nanoka.cc v7.2.54 data.</strong>',
+      iconUrl: 'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Bow_Ullr.webp',
+      iconUrls: [
+        'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Bow_Ullr.webp',
+        'https://static.wikia.nocookie.net/gensin-impact/images/9/9b/Weapon_Silverdawn.png/revision/latest?cb=20261204132413'
+      ],
+      splashUrl: 'https://static.nanoka.cc/assets/gi/UI_Gacha_EquipIcon_Bow_Ullr.webp',
+      splashUrls: [
+        'https://static.nanoka.cc/assets/gi/UI_Gacha_EquipIcon_Bow_Ullr.webp',
+        'https://static.wikia.nocookie.net/gensin-impact/images/9/9b/Weapon_Silverdawn.png/revision/latest?cb=20261204132413',
+        'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Bow_Ullr.webp'
+      ],
+      caption: 'Full 5★ Bow Art · Click to Expand',
+      extUrl: 'https://gi.nanoka.cc/weapon/15517',
+      extLabel: 'View on nanoka.cc',
+      isWeapon: true
     },
     {
       name: 'Torrents of Spring',
@@ -2375,18 +3330,28 @@ const CONFIG = {
       lore: 'A colossal sword as weighty as a ship\'s anchor. Legend has it that it once belonged to the founder of Port Belovodye.',
       stats: [
         { k: 'Weapon Type', v: 'Claymore' },
-        { k: 'Rarity', v: '5-Star' },
+        { k: 'Base ATK (90)*', v: '741' },
+        { k: 'Substat (90)*', v: 'ATK 16.5%' },
         { k: 'Paired With', v: 'Danica' },
         { k: 'Source', v: 'Weapon Wish' },
-        { k: 'Base Stats', v: 'Pending Notice' },
         { k: 'Patch', v: 'Version 7.3' }
       ],
-      details: '<strong>Official reveal:</strong> Danica\'s signature 5-star claymore arriving in Version 7.3. Exact stats and passive numbers will update once HoYoverse posts the weapon banner details.',
-      iconUrl: '',
-      splashUrl: '',
-      caption: '5★ Claymore · Version 7.3 Preview',
-      extUrl: 'https://genshin.hoyoverse.com/en/',
-      extLabel: 'Official 7.3 Page'
+      details: '<strong>Wavebreaking Thunder (R1*):</strong> +16% ATK; Electro hits increase active character\'s Stellar-Conduct DMG by +20% for 15s. Triggering Stellar-Conduct grants an additional +16% ATK & +20% Stellar-Conduct DMG (works off-field). <strong>*Preliminary nanoka.cc v7.2.54 data.</strong>',
+      iconUrl: 'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Claymore_Anchor.webp',
+      iconUrls: [
+        'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Claymore_Anchor.webp',
+        'https://static.wikia.nocookie.net/gensin-impact/images/2/23/Weapon_Torrents_of_Spring.png/revision/latest?cb=20261204132415'
+      ],
+      splashUrl: 'https://static.nanoka.cc/assets/gi/UI_Gacha_EquipIcon_Claymore_Anchor.webp',
+      splashUrls: [
+        'https://static.nanoka.cc/assets/gi/UI_Gacha_EquipIcon_Claymore_Anchor.webp',
+        'https://static.wikia.nocookie.net/gensin-impact/images/2/23/Weapon_Torrents_of_Spring.png/revision/latest?cb=20261204132415',
+        'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Claymore_Anchor.webp'
+      ],
+      caption: 'Full 5★ Claymore Art · Click to Expand',
+      extUrl: 'https://gi.nanoka.cc/weapon/12517',
+      extLabel: 'View on nanoka.cc',
+      isWeapon: true
     },
     {
       name: 'Blazing Lionfang',
@@ -2400,19 +3365,182 @@ const CONFIG = {
       lore: 'Obtainable for free alongside its refinement material (Condensed Crystallum) during the flagship event "The Wind\'s Refrain, the Flower\'s Name".',
       stats: [
         { k: 'Weapon Type', v: 'Claymore' },
-        { k: 'Rarity', v: '4-Star' },
-        { k: 'Acquisition', v: 'Free Event' },
-        { k: 'Refinement', v: 'Condensed Cryst.' },
+        { k: 'Base ATK (90)*', v: '510' },
+        { k: 'Substat (90)*', v: 'ER 45.9%' },
+        { k: 'Acquisition', v: 'Free Event (R5)' },
         { k: 'Window', v: 'Dec 31 – Jan 18' },
-        { k: 'Bonus', v: '920 Primogems' }
+        { k: 'Event Bonus', v: '920 Primogems' }
       ],
-      details: '<strong>Flagship event weapon:</strong> Join Noelle and companions across Mondstadt and Natlan from December 31, 2026 to January 18, 2027 to unlock R5 Blazing Lionfang, a Crown of Insight, and 920 Primogems.',
-      iconUrl: '',
-      splashUrl: '',
-      caption: 'Free 4★ Event Claymore · R5 Obtainable',
-      extUrl: 'https://genshin.hoyoverse.com/en/',
-      extLabel: 'Official 7.3 Page'
+      details: '<strong>Song of Our Covenant (R1*):</strong> After staying off-field for 5s, gain +20% ATK; switching on-field unleashes a 280% ATK AoE hit (once every 14s). Unlock R5 via flagship event from Dec 31, 2026 to Jan 18, 2027. <strong>*Preliminary nanoka.cc v7.2.54 data.</strong>',
+      iconUrl: 'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Claymore_NatlanEventVennessa.webp',
+      iconUrls: [
+        'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Claymore_NatlanEventVennessa.webp',
+        'https://static.wikia.nocookie.net/gensin-impact/images/9/96/Weapon_Blazing_Lionfang.png/revision/latest?cb=20261204133036'
+      ],
+      splashUrl: 'https://static.nanoka.cc/assets/gi/UI_Gacha_EquipIcon_Claymore_NatlanEventVennessa.webp',
+      splashUrls: [
+        'https://static.nanoka.cc/assets/gi/UI_Gacha_EquipIcon_Claymore_NatlanEventVennessa.webp',
+        'https://static.wikia.nocookie.net/gensin-impact/images/9/96/Weapon_Blazing_Lionfang.png/revision/latest?cb=20261204133036',
+        'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Claymore_NatlanEventVennessa.webp'
+      ],
+      caption: 'Full 4★ Event Claymore · Free R5 · Click to Expand',
+      extUrl: 'https://gi.nanoka.cc/weapon/12438',
+      extLabel: 'View on nanoka.cc',
+      isWeapon: true
     }
+  ],
+
+  previewArtifacts73: [
+    {
+      name: 'Epochal Advent',
+      tag: 'NEW 5★ SET',
+      element: 'Cryo',
+      iconUrl: 'https://static.nanoka.cc/assets/gi/UI_RelicIcon_15049_4.webp',
+      bonus: '2pc: ATK +18%. 4pc: Starspark grants +20% Cryo CRIT Rate & +20% Stellar Glimmer CRIT Rate*.'
+    },
+    {
+      name: 'Empyrean Sojourn',
+      tag: 'NEW 5★ SET',
+      element: 'Electro',
+      iconUrl: 'https://static.nanoka.cc/assets/gi/UI_RelicIcon_15050_4.webp',
+      bonus: '2pc: Energy Recharge +20%. 4pc: Elemental Skill & Burst DMG +25%*.'
+    }
+  ],
+
+  wishPatches: [
+    {
+      id: '7.3',
+      label: '7.3',
+      name: 'Version 7.3 — The World She Loves',
+      dates: 'Dec 16, 2026 – Jan 26, 2027 (42d · No new map · Preliminary)',
+      days: 42,
+      acquaintFates: 10,
+      hasPhases: true,
+      sources: [
+        { name: 'Daily Commissions (Phase 1 · 21d)', cat: 'Daily', primos: 1260, fates: 0, phase: 'p1' },
+        { name: 'Update Maintenance & Bug Fixes', cat: 'System', primos: 600, fates: 0, phase: 'p1' },
+        { name: 'Archon Quest: To a Dawn Unstained', cat: 'Quest', primos: 120, fates: 2, phase: 'p1' },
+        { name: 'Limited-Time Archon Quest Bonus', cat: 'Quest', primos: 560, fates: 0, phase: 'p1' },
+        { name: 'Snezhnaya Reputation / Rewards', cat: 'Quest', primos: 60, fates: 0, phase: 'p1' },
+        { name: 'Phase 1 Events (Flagship + Side)', cat: 'Event', primos: 1420, fates: 0, phase: 'p1' },
+        { name: 'Web / Minor Events (Phase 1)', cat: 'Event', primos: 60, fates: 0, phase: 'p1' },
+        { name: 'Spiral Abyss (Dec 16 Cycle)', cat: 'Endgame', primos: 800, fates: 0, phase: 'p1' },
+        { name: 'Imaginarium Theater (Jan 1 Cycle)', cat: 'Endgame', primos: 1000, fates: 0, phase: 'p1' },
+        { name: 'Stygian Onslaught (Dec 23 Cycle)', cat: 'Endgame', primos: 450, fates: 0, phase: 'p1' },
+        { name: "Paimon's Bargains (Jan Stardust)", cat: 'Shop', primos: 0, fates: 5, phase: 'p1' },
+        { name: 'Character Test Runs (Phase 1)', cat: 'Trial', primos: 40, fates: 0, phase: 'p1' },
+        { name: 'HoYoLAB Daily Check-in (Phase 1)', cat: 'Daily', primos: 120, fates: 0, phase: 'p1' },
+        { name: 'Daily Commissions (Phase 2 · 21d)', cat: 'Daily', primos: 1260, fates: 0, phase: 'p2' },
+        { name: 'Phase 2 Event (Strategic Planning)', cat: 'Event', primos: 420, fates: 0, phase: 'p2' },
+        { name: 'Version 7.4 Special Program Codes', cat: 'System', primos: 300, fates: 0, phase: 'p2' },
+        { name: 'Character Test Runs (Phase 2)', cat: 'Trial', primos: 40, fates: 0, phase: 'p2' },
+        { name: 'HoYoLAB Check-in (Phase 2)', cat: 'Daily', primos: 80, fates: 0, phase: 'p2' },
+        { name: 'Late-Patch Quests, Mail & Misc*', cat: 'Event', primos: 490, fates: 0, phase: 'p2' }
+      ]
+    },
+    {
+      id: '7.2',
+      label: '7.2',
+      name: 'Version 7.2 — Hour of Ruin',
+      dates: 'Nov 4 – Dec 16, 2026 (42d · Live Patch Estimate)',
+      days: 42,
+      acquaintFates: 10,
+      hasPhases: false,
+      sources: [
+        { name: 'Daily Commissions (42d)', cat: 'Daily', primos: 2520, fates: 0, phase: 'full' },
+        { name: 'Update Maintenance & Bug Fixes', cat: 'System', primos: 600, fates: 0, phase: 'full' },
+        { name: 'v7.3 Special Program Codes', cat: 'System', primos: 300, fates: 0, phase: 'full' },
+        { name: 'Exploration, Quests & Achievements', cat: 'Explore', primos: 3827, fates: 2, phase: 'full' },
+        { name: 'Flagship & Version Events', cat: 'Event', primos: 2260, fates: 0, phase: 'full' },
+        { name: 'Spiral Abyss + Theater + Stygian', cat: 'Endgame', primos: 2950, fates: 0, phase: 'full' },
+        { name: "Paimon's Bargains (Stardust)", cat: 'Shop', primos: 0, fates: 5, phase: 'full' },
+        { name: 'Test Runs, Check-in & Web Events', cat: 'Trial', primos: 240, fates: 0, phase: 'full' }
+      ]
+    },
+    {
+      id: '7.1',
+      label: '7.1',
+      name: 'Version 7.1 — 6th Anniversary Patch',
+      dates: 'Sep 23 – Nov 4, 2026 (42d · Community Estimate)',
+      days: 42,
+      acquaintFates: 10,
+      hasPhases: false,
+      sources: [
+        { name: 'Daily Commissions (42d)', cat: 'Daily', primos: 2520, fates: 0, phase: 'full' },
+        { name: 'Anniversary Mail & Log-in Bonus', cat: 'Bonus', primos: 1600, fates: 5, phase: 'full' },
+        { name: 'Update Maintenance & Livestream', cat: 'System', primos: 900, fates: 0, phase: 'full' },
+        { name: 'Flagship & Version Events', cat: 'Event', primos: 2340, fates: 0, phase: 'full' },
+        { name: 'Quests & Exploration', cat: 'Explore', primos: 2350, fates: 0, phase: 'full' },
+        { name: 'Spiral Abyss + Theater + Stygian', cat: 'Endgame', primos: 2250, fates: 0, phase: 'full' },
+        { name: "Paimon's Bargains (Stardust)", cat: 'Shop', primos: 0, fates: 5, phase: 'full' },
+        { name: 'Test Runs, Check-in & Misc', cat: 'Trial', primos: 240, fates: 0, phase: 'full' }
+      ]
+    },
+    {
+      id: '7.0',
+      label: '7.0',
+      name: 'Version 7.0 — Snezhnaya Launch',
+      dates: 'Aug 12 – Sep 23, 2026 (42d · Major Region Expansion)',
+      days: 42,
+      acquaintFates: 15,
+      hasPhases: false,
+      sources: [
+        { name: 'Daily Commissions (42d)', cat: 'Daily', primos: 2520, fates: 0, phase: 'full' },
+        { name: 'Snezhnaya Region Exploration & Offering', cat: 'Explore', primos: 4655, fates: 0, phase: 'full' },
+        { name: 'Archon Quests & World Quests', cat: 'Quest', primos: 1200, fates: 2, phase: 'full' },
+        { name: 'Update Maintenance & Livestream', cat: 'System', primos: 900, fates: 0, phase: 'full' },
+        { name: 'Flagship & Version Events', cat: 'Event', primos: 2200, fates: 0, phase: 'full' },
+        { name: 'Spiral Abyss + Theater + Stygian', cat: 'Endgame', primos: 2250, fates: 0, phase: 'full' },
+        { name: "Paimon's Bargains (Stardust)", cat: 'Shop', primos: 0, fates: 5, phase: 'full' },
+        { name: 'Test Runs, Check-in & Web', cat: 'Trial', primos: 240, fates: 0, phase: 'full' }
+      ]
+    },
+    {
+      id: '6.7',
+      label: '6.7',
+      name: 'Version 6.7 — Luna VIII',
+      dates: '42d Cycle · Final Luna Patch (Estimate)',
+      days: 42,
+      acquaintFates: 10,
+      hasPhases: false,
+      sources: [
+        { name: 'Daily Commissions (42d)', cat: 'Daily', primos: 2520, fates: 0, phase: 'full' },
+        { name: 'Maintenance & v7.0 Livestream', cat: 'System', primos: 900, fates: 0, phase: 'full' },
+        { name: 'Exploration, Summer Map & Quests', cat: 'Explore', primos: 3720, fates: 0, phase: 'full' },
+        { name: 'Flagship & Version Events', cat: 'Event', primos: 2350, fates: 0, phase: 'full' },
+        { name: 'Spiral Abyss + Theater + Stygian', cat: 'Endgame', primos: 2250, fates: 0, phase: 'full' },
+        { name: "Paimon's Bargains (2 Resets)", cat: 'Shop', primos: 0, fates: 10, phase: 'full' },
+        { name: 'Test Runs & Check-in', cat: 'Trial', primos: 240, fates: 0, phase: 'full' }
+      ]
+    },
+    {
+      id: '6.6',
+      label: '6.6',
+      name: 'Version 6.6 — Luna VII',
+      dates: '42d Cycle · No New Map (Estimate)',
+      days: 42,
+      acquaintFates: 10,
+      hasPhases: false,
+      sources: [
+        { name: 'Daily Commissions (42d)', cat: 'Daily', primos: 2520, fates: 0, phase: 'full' },
+        { name: 'Main Story & Other Quests', cat: 'Quest', primos: 880, fates: 2, phase: 'full' },
+        { name: 'Maintenance & Livestream Codes', cat: 'System', primos: 900, fates: 0, phase: 'full' },
+        { name: 'Version Events', cat: 'Event', primos: 1690, fates: 0, phase: 'full' },
+        { name: 'Spiral Abyss (800) + Theater (1,000) + Stygian (450)', cat: 'Endgame', primos: 2250, fates: 0, phase: 'full' },
+        { name: "Paimon's Bargains (Stardust)", cat: 'Shop', primos: 0, fates: 5, phase: 'full' },
+        { name: 'Achievements & Other Sources', cat: 'Trial', primos: 270, fates: 0, phase: 'full' }
+      ]
+    }
+  ],
+
+  wishEras: [
+    { id: '1.x', label: '1.x · Mondstadt & Liyue', range: '1.0 – 1.6', patches: 7, f2pWishes: 564.44, note: 'Genshin Bookkeeping' },
+    { id: '2.x', label: '2.x · Inazuma', range: '2.0 – 2.8', patches: 9, f2pWishes: 688.32, note: 'Genshin Bookkeeping' },
+    { id: '3.x', label: '3.x · Sumeru', range: '3.0 – 3.8', patches: 9, f2pWishes: 668.14, note: 'Genshin Bookkeeping' },
+    { id: '4.x', label: '4.x · Fontaine', range: '4.0 – 4.8', patches: 9, f2pWishes: 690.56, note: 'Genshin Bookkeeping' },
+    { id: '5.x', label: '5.x · Natlan', range: '5.0 – 5.8', patches: 9, f2pWishes: 722.03, note: 'Genshin Bookkeeping' },
+    { id: '6.x', label: '6.x · Luna Cycle', range: 'Luna I – VIII', patches: 8, f2pWishes: 662.17, note: '6.0–6.5 Bookkeeping + 6.6–6.7 est.' },
+    { id: '7.x', label: '7.x · Snezhnaya (So Far)', range: '7.0 – 7.3*', patches: 4, f2pWishes: 330.64, note: 'Sum of 7.0–7.3 estimates' }
   ],
 
   versionEvents: [
@@ -2560,15 +3688,103 @@ const CONFIG = {
     Cryo: '#9ad8ff', Hydro: '#6eb5ff', Electro: '#c9a6ff',
     Anemo: '#7ce6cb', Pyro: '#f29d85', Geo: '#f0d27a', Dendro: '#8de68b'
   };
-  const ELEM_PATHS = {
-    Pyro: 'M12 2c2.5 3.6 6 6.2 6 11a6 6 0 1 1-12 0c0-2.6 1.2-5 3-6.8-.2 2 .8 3.3 2 3.8C10.5 7 11.2 4.4 12 2Z',
-    Hydro: 'M12 2.5C8.2 7.8 6 11 6 14.5a6 6 0 0 0 12 0C18 11 15.8 7.8 12 2.5Zm0 15.5a3.5 3.5 0 0 1-3.4-3.8c.6 1.2 1.8 2 3.4 2s2.8-.8 3.4-2A3.5 3.5 0 0 1 12 18Z',
-    Anemo: 'M12 3a9 9 0 0 0-8.4 5.8c3.2-.6 5.6.5 6.8 2.2-1.8 1.5-2.6 3.7-2 6A9 9 0 0 0 20.4 15.2c-3.2.6-5.6-.5-6.8-2.2 1.8-1.5 2.6-3.7 2-6A8.9 8.9 0 0 0 12 3Zm0 7.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6Z',
-    Electro: 'M13.6 2 5.5 13h5.3L9.8 22 18.5 11h-5.4L13.6 2Z',
-    Dendro: 'M12 3C7 6.4 4.5 10.6 6 15.4 7.2 19 10 20.8 12 21.5c2-.7 4.8-2.5 6-6.1C19.5 10.6 17 6.4 12 3Zm0 4.2c1.2 2.6 1.6 5.4 0 9.6-1.6-4.2-1.2-7 0-9.6Z',
-    Cryo: 'M12 2 14.5 7.5 20.5 7l-3.5 5 3.5 5-6-.5L12 22l-2.5-5.5-6 .5 3.5-5-3.5-5 6 .5L12 2Z',
-    Geo: 'M12 2.5 20.5 12 12 21.5 3.5 12 12 2.5Zm0 4.7L7.8 12l4.2 4.8 4.2-4.8L12 7.2Z'
+  const ELEM_ICONS = {
+    Cryo: 'https://static.nanoka.cc/assets/gi/Cryo.webp',
+    Hydro: 'https://static.nanoka.cc/assets/gi/Hydro.webp',
+    Electro: 'https://static.nanoka.cc/assets/gi/Electro.webp',
+    Anemo: 'https://static.nanoka.cc/assets/gi/Anemo.webp',
+    Pyro: 'https://static.nanoka.cc/assets/gi/Pyro.webp',
+    Geo: 'https://static.nanoka.cc/assets/gi/Geo.webp',
+    Dendro: 'https://static.nanoka.cc/assets/gi/Dendro.webp'
   };
+  const WEAPON_ICONS = {
+    Sword: 'https://static.nanoka.cc/assets/gi/WEAPON_SWORD_ONE_HAND.webp',
+    Claymore: 'https://static.nanoka.cc/assets/gi/WEAPON_CLAYMORE.webp',
+    Bow: 'https://static.nanoka.cc/assets/gi/WEAPON_BOW.webp',
+    Polearm: 'https://static.nanoka.cc/assets/gi/WEAPON_POLE.webp',
+    Catalyst: 'https://static.nanoka.cc/assets/gi/WEAPON_CATALYST.webp'
+  };
+  const ELEM_PATHS = {
+    Pyro: 'M12.2 1.8c2.2 3.1 6.3 5.7 6.3 10.9A6.5 6.5 0 0 1 12 19.2c-3.6 0-6.5-2.9-6.5-6.5 0-2.6 1.1-4.8 2.9-6.6-.1 1.7.6 3.1 1.7 3.7-.3-2.9.6-5.7 2.1-8Zm-.2 8.9c-1.3 1.7-2 3-2 4.3a2.1 2.1 0 0 0 4.2 0c0-1.5-.9-2.8-2.2-4.3Zm0 9.6c-2.6 0-4.9-.9-6.5-2.3 1.4 2.5 3.8 4 6.5 4s5.1-1.5 6.5-4c-1.6 1.4-3.9 2.3-6.5 2.3Z',
+    Hydro: 'M12 1.9C8.2 7.1 5.6 10.6 5.6 14.3a6.4 6.4 0 1 0 12.8 0c0-3.7-2.6-7.2-6.4-12.4Zm0 4.3c2.1 3.1 3.6 5.5 3.6 8.1a3.6 3.6 0 1 1-7.2 0c0-2.6 1.5-5 3.6-8.1Zm0 4.1c-1 1.7-1.6 2.8-1.6 4a1.6 1.6 0 0 0 3.2 0c0-1.2-.6-2.3-1.6-4Z',
+    Anemo: 'M12 2.4c-3.1 0-5.7 2.1-6.5 5 1.8-.9 4-.8 5.6.5-.9 1.1-1.3 2.5-1 4-2.5.4-4.7-.5-6.3-2.3A8.8 8.8 0 0 0 12 21.6c3.1 0 5.7-2.1 6.5-5-1.8.9-4 .8-5.6-.5.9-1.1 1.3-2.5 1-4 2.5-.4 4.7.5 6.3 2.3A8.8 8.8 0 0 0 12 2.4Zm0 7.6a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z',
+    Electro: 'M12 2.3a9.7 9.7 0 1 0 9.7 9.7c0-1.7-.4-3.3-1.2-4.7-1.1 1.8-2.9 2.7-4.8 2.5 1.6-2.1 1.8-4.9.6-6.9A9.6 9.6 0 0 0 12 2.3Zm.8 3.2c1.2 1.8.8 4.4-1.2 6l4.6-.5-4.9 7.6c-1.1-1.7-.8-4.1 1-5.6l-4.4.4 4.9-7.9Z',
+    Dendro: 'M12 2.2C7 5.7 4.2 9.9 5.5 14.9c1 3.7 3.8 5.9 6.5 6.9 2.7-1 5.5-3.2 6.5-6.9 1.3-5-1.5-9.2-6.5-12.7Zm0 4c1.9 2.2 3 4.8 2.6 7.9-.3 1.9-1.2 3.5-2.6 4.7-1.4-1.2-2.3-2.8-2.6-4.7-.4-3.1.7-5.7 2.6-7.9Zm0 3.4L10.3 13 12 15.8 13.7 13 12 9.6Z',
+    Cryo: 'M12 1.6 13.8 6l4.3-1.8-1.8 4.3L20.7 12l-4.4 3.5 1.8 4.3-4.3-1.8L12 22.4 10.2 18l-4.3 1.8 1.8-4.3L3.3 12l4.4-3.5-1.8-4.3L10.2 6 12 1.6Zm0 5.4L9.2 12 12 17l2.8-5L12 7Zm0 2.7L13.3 12 12 14.3 10.7 12 12 9.7Z',
+    Geo: 'M12 1.8 21.2 12 12 22.2 2.8 12 12 1.8Zm0 3.7L6.2 12 12 18.5 17.8 12 12 5.5Zm0 3.1L15.1 12 12 15.4 8.9 12 12 8.6Z'
+  };
+  const ELEM_RESONANCES = {
+    Pyro: { name: 'Fervent Flames', tag: '2× PYRO', desc: 'Affected by Cryo 40% less time. Increases party ATK by +25%.' },
+    Hydro: { name: 'Soothing Water', tag: '2× HYDRO', desc: 'Affected by Pyro 40% less time. Increases party Max HP by +25%.' },
+    Cryo: { name: 'Shattering Ice', tag: '2× CRYO', desc: 'Affected by Electro 40% less time. +15% CRIT Rate vs Frozen or Cryo-affected enemies.' },
+    Electro: { name: 'High Voltage', tag: '2× ELECTRO', desc: 'Affected by Hydro 40% less time. Electro reactions generate 1 Electro Particle (5s CD).' },
+    Anemo: { name: 'Impetuous Winds', tag: '2× ANEMO', desc: '-15% Stamina consumption, +10% Movement SPD, -5% Skill CD.' },
+    Geo: { name: 'Enduring Rock', tag: '2× GEO', desc: '+15% Shield Strength; shielded characters gain +15% DMG and -20% enemy Geo RES.' },
+    Dendro: { name: 'Sprawling Greenery', tag: '2× DENDRO', desc: '+50 Elemental Mastery, plus bonus EM after triggering Dendro reactions.' }
+  };
+
+  function loadImgWithFallbacks(imgEl, urls, onAllFail) {
+    const queue = (Array.isArray(urls) ? urls : [urls])
+      .map((u) => safeUrl(u))
+      .filter((u, idx, arr) => u && u !== '#' && arr.indexOf(u) === idx);
+    if (!queue.length) {
+      if (typeof onAllFail === 'function') onAllFail();
+      return;
+    }
+    let step = 0;
+    imgEl.referrerPolicy = 'no-referrer';
+    imgEl.setAttribute('referrerpolicy', 'no-referrer');
+    imgEl.onerror = () => {
+      step += 1;
+      if (step < queue.length) {
+        imgEl.setAttribute('src', queue[step]);
+      } else {
+        imgEl.onerror = null;
+        if (typeof onAllFail === 'function') onAllFail();
+      }
+    };
+    imgEl.setAttribute('src', queue[0]);
+  }
+
+  function deriveWeaponSplashUrls(weapon) {
+    const out = [];
+    if (weapon?.gachaUrl) out.push(weapon.gachaUrl);
+    const rawIcon = String(weapon?.iconUrl || '');
+    const m = rawIcon.match(/UI_EquipIcon_([A-Za-z0-9_]+?)(?:_Awaken)?\.(?:png|webp)$/i);
+    if (m) {
+      const base = m[1];
+      out.push(`https://static.nanoka.cc/assets/gi/UI_Gacha_EquipIcon_${base}.webp`);
+      out.push(`https://enka.network/ui/UI_Gacha_EquipIcon_${base}.png`);
+      out.push(`https://enka.network/ui/UI_EquipIcon_${base}_Awaken.png`);
+      out.push(`https://static.nanoka.cc/assets/gi/UI_EquipIcon_${base}.webp`);
+    }
+    if (rawIcon) out.push(rawIcon);
+    return out;
+  }
+
+  function renderElementBadge(container, element, sizePx) {
+    container.innerHTML = '';
+    const col = ELEM_COLORS[element] || '#9ad8ff';
+    container.style.color = col;
+    const renderSvgFallback = () => {
+      container.innerHTML = '';
+      const esvg = makeSvgEl('svg', { viewBox: '0 0 24 24', width: String(sizePx), height: String(sizePx), 'aria-hidden': 'true' });
+      esvg.appendChild(makeSvgEl('path', { d: ELEM_PATHS[element] || ELEM_PATHS.Cryo, fill: 'currentColor' }));
+      container.appendChild(esvg);
+    };
+    const iconUrl = ELEM_ICONS[element];
+    if (iconUrl) {
+      const im = document.createElement('img');
+      im.alt = element;
+      im.width = sizePx;
+      im.height = sizePx;
+      im.decoding = 'async';
+      loadImgWithFallbacks(im, [iconUrl], renderSvgFallback);
+      container.appendChild(im);
+    } else {
+      renderSvgFallback();
+    }
+  }
 
   let toastTimer = null;
   function showToast(msg) {
@@ -2832,38 +4048,181 @@ const CONFIG = {
         ],
         details: `<strong>Artifacts:</strong> ${c.artifactSet}. <strong>Weapon:</strong> ${c.weapon.name} (${c.weapon.rarity}★ · Base ATK ${c.weapon.baseAtk}${c.weapon.subStat ? ' · ' + c.weapon.subStat : ''}).${c.elemDmg > 0 ? ` <strong>${c.element} DMG Bonus:</strong> ${c.elemDmg}%.` : ''}${c.em > 0 ? ` <strong>Elemental Mastery:</strong> ${c.em}.` : ''}`,
         iconUrl: c.iconUrl || '',
+        iconUrls: [c.iconUrl].filter(Boolean),
         splashUrl: c.splashUrl || c.iconUrl || '',
-        caption: `${c.name} · C${c.constellation} Lv.${c.level} · ${c.weapon.name}`,
+        splashUrls: [c.splashUrl, c.iconUrl].filter(Boolean),
+        caption: `${c.name} · C${c.constellation} Lv.${c.level} · ${c.weapon.name} · Click to Expand`,
         extUrl: CONFIG.links.genshinProfile,
         extLabel: 'Full Enka Build'
       }));
     }
-    return party.map((c) => ({
-      name: c.weapon.name,
-      abbr: c.weapon.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase(),
-      ribbon: `LV. ${c.weapon.level} · R${c.weapon.refinement}`,
-      phase: `Equipped by ${c.name}`,
-      title: `${c.weapon.rarity}★ ${c.weapon.type} · Enka Showcase`,
-      element: c.element,
-      weaponType: c.weapon.type,
-      rarity: c.weapon.rarity || 5,
-      lore: `Currently equipped on Lv.${c.level} ${c.name} (C${c.constellation}) in Haytam's public Enka.Network showcase.`,
-      stats: [
-        { k: 'Type', v: c.weapon.type },
-        { k: 'Base ATK', v: fmtNum(c.weapon.baseAtk) },
-        { k: 'Substat', v: c.weapon.subStat || '—' },
-        { k: 'Refinement', v: `Rank ${c.weapon.refinement}` },
-        { k: 'Level', v: `${c.weapon.level} / 90` },
-        { k: 'Holder', v: c.name }
-      ],
-      details: `<strong>Build pairing:</strong> Equipped on <strong>${c.name}</strong> with ${c.artifactSet} (${c.cr}% CR / ${c.cd}% CD, Talents ${c.talents}).`,
-      iconUrl: c.weapon.iconUrl || '',
-      splashUrl: c.weapon.iconUrl || '',
-      caption: `${c.weapon.name} · R${c.weapon.refinement} Lv.${c.weapon.level}`,
-      extUrl: CONFIG.links.genshinProfile,
-      extLabel: 'Full Enka Build',
-      isWeapon: true
-    }));
+    return party.map((c) => {
+      const wSplash = deriveWeaponSplashUrls(c.weapon);
+      const wIcons = [c.weapon.iconUrl, ...wSplash].filter(Boolean);
+      return {
+        name: c.weapon.name,
+        abbr: c.weapon.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase(),
+        ribbon: `LV. ${c.weapon.level} · R${c.weapon.refinement}`,
+        phase: `Equipped by ${c.name}`,
+        title: `${c.weapon.rarity}★ ${c.weapon.type} · Enka Showcase`,
+        element: c.element,
+        weaponType: c.weapon.type,
+        rarity: c.weapon.rarity || 5,
+        lore: `Currently equipped on Lv.${c.level} ${c.name} (C${c.constellation}) in Haytam's public Enka.Network showcase.`,
+        stats: [
+          { k: 'Type', v: c.weapon.type },
+          { k: 'Base ATK', v: fmtNum(c.weapon.baseAtk) },
+          { k: 'Substat', v: c.weapon.subStat || '—' },
+          { k: 'Refinement', v: `Rank ${c.weapon.refinement}` },
+          { k: 'Level', v: `${c.weapon.level} / 90` },
+          { k: 'Holder', v: c.name }
+        ],
+        details: `<strong>Build pairing:</strong> Equipped on <strong>${c.name}</strong> with ${c.artifactSet} (${c.cr}% CR / ${c.cd}% CD, Talents ${c.talents}).`,
+        iconUrl: c.weapon.iconUrl || wSplash[0] || '',
+        iconUrls: wIcons,
+        splashUrl: wSplash[0] || c.weapon.iconUrl || '',
+        splashUrls: wSplash,
+        caption: `Full ${c.weapon.rarity}★ ${c.weapon.type} Art · R${c.weapon.refinement} Lv.${c.weapon.level} · Click to Expand`,
+        extUrl: CONFIG.links.genshinProfile,
+        extLabel: 'Full Enka Build',
+        isWeapon: true
+      };
+    });
+  }
+
+  function renderShowcaseSubstrip() {
+    const strip = $('sc-substrip');
+    if (!strip) return;
+    strip.innerHTML = '';
+
+    const head = document.createElement('div');
+    head.className = 'sc-substrip__head';
+    const grid = document.createElement('div');
+    grid.className = 'sc-substrip__grid';
+
+    if (scState.source === 'enka') {
+      const party = Array.isArray(CONFIG.enkaShowcase) ? CONFIG.enkaShowcase : [];
+      const counts = {};
+      party.forEach((c) => { counts[c.element] = (counts[c.element] || 0) + 1; });
+      const active = Object.keys(counts).filter((el) => counts[el] >= 2 && ELEM_RESONANCES[el]);
+
+      const titleSpan = document.createElement('span');
+      titleSpan.textContent = 'Active Party Elemental Resonances';
+      const noteSmall = document.createElement('small');
+      const avgLv = party.length ? Math.round(party.reduce((s, c) => s + Number(c.level || 0), 0) / party.length) : 0;
+      const totCons = party.reduce((s, c) => s + Number(c.constellation || 0), 0);
+      noteSmall.textContent = `${party.length} units · Avg Lv.${avgLv} · Total C${totCons}`;
+      head.appendChild(titleSpan);
+      head.appendChild(noteSmall);
+
+      if (active.length) {
+        active.forEach((el) => {
+          const res = ELEM_RESONANCES[el];
+          const col = ELEM_COLORS[el] || '#9ad8ff';
+          const card = document.createElement('div');
+          card.className = 'sc-subcard';
+          const icon = document.createElement('div');
+          icon.className = 'sc-subcard__icon';
+          icon.style.borderColor = col;
+          renderElementBadge(icon, el, 24);
+          const body = document.createElement('div');
+          body.className = 'sc-subcard__body';
+          const t = document.createElement('div');
+          t.className = 'sc-subcard__title';
+          t.appendChild(document.createTextNode(res.name));
+          const tg = document.createElement('span');
+          tg.className = 'sc-subcard__tag';
+          tg.style.color = col;
+          tg.textContent = res.tag;
+          t.appendChild(tg);
+          const d = document.createElement('p');
+          d.className = 'sc-subcard__desc';
+          d.textContent = res.desc;
+          body.appendChild(t);
+          body.appendChild(d);
+          card.appendChild(icon);
+          card.appendChild(body);
+          grid.appendChild(card);
+        });
+      } else {
+        const card = document.createElement('div');
+        card.className = 'sc-subcard';
+        const body = document.createElement('div');
+        body.className = 'sc-subcard__body';
+        const t = document.createElement('div');
+        t.className = 'sc-subcard__title';
+        t.textContent = 'Protective Canopy (4 Unique Elements)';
+        const d = document.createElement('p');
+        d.className = 'sc-subcard__desc';
+        d.textContent = 'All Elemental RES +15%, Physical RES +15%.';
+        body.appendChild(t);
+        body.appendChild(d);
+        card.appendChild(body);
+        grid.appendChild(card);
+      }
+    } else {
+      const titleSpan = document.createElement('span');
+      titleSpan.textContent = 'New Version 7.3 Artifact Sets';
+      const noteSmall = document.createElement('small');
+      noteSmall.textContent = '*Preliminary nanoka.cc v7.2.54 effects';
+      head.appendChild(titleSpan);
+      head.appendChild(noteSmall);
+
+      (CONFIG.previewArtifacts73 || []).forEach((art) => {
+        const col = ELEM_COLORS[art.element] || '#d8c394';
+        const card = document.createElement('div');
+        card.className = 'sc-subcard';
+        const icon = document.createElement('div');
+        icon.className = 'sc-subcard__icon';
+        icon.style.borderColor = col;
+        const im = document.createElement('img');
+        im.alt = art.name;
+        im.loading = 'lazy';
+        loadImgWithFallbacks(im, [art.iconUrl], () => renderElementBadge(icon, art.element, 24));
+        icon.appendChild(im);
+        const body = document.createElement('div');
+        body.className = 'sc-subcard__body';
+        const t = document.createElement('div');
+        t.className = 'sc-subcard__title';
+        t.appendChild(document.createTextNode(art.name));
+        const tg = document.createElement('span');
+        tg.className = 'sc-subcard__tag';
+        tg.style.color = col;
+        tg.textContent = art.tag;
+        t.appendChild(tg);
+        const d = document.createElement('p');
+        d.className = 'sc-subcard__desc';
+        d.textContent = art.bonus;
+        body.appendChild(t);
+        body.appendChild(d);
+        card.appendChild(icon);
+        card.appendChild(body);
+        grid.appendChild(card);
+      });
+    }
+
+    strip.appendChild(head);
+    strip.appendChild(grid);
+  }
+
+  function openShowcaseLightbox(item, currentSrc) {
+    const lb = $('sc-lightbox');
+    const lbImg = $('sc-lb-img');
+    if (!lb || !lbImg || !currentSrc) return;
+    if ($('sc-lb-title')) $('sc-lb-title').textContent = item.name;
+    if ($('sc-lb-sub')) $('sc-lb-sub').textContent = `${item.rarity || 5}★ ${item.element} · ${item.weaponType} · Full Resolution Preview`;
+    lbImg.alt = item.name;
+    lbImg.setAttribute('referrerpolicy', 'no-referrer');
+    lbImg.setAttribute('src', currentSrc);
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeShowcaseLightbox() {
+    const lb = $('sc-lightbox');
+    if (!lb || lb.hidden) return;
+    lb.hidden = true;
+    document.body.style.overflow = '';
   }
 
   function renderFallbackCrest(container, item) {
@@ -2871,8 +4230,8 @@ const CONFIG = {
     const col = ELEM_COLORS[item.element] || '#9ad8ff';
     const pathD = ELEM_PATHS[item.element] || ELEM_PATHS.Cryo;
     const svg = makeSvgEl('svg', { viewBox: '0 0 140 140', width: '136', height: '136', 'aria-hidden': 'true' });
-    svg.appendChild(makeSvgEl('circle', { cx: 70, cy: 70, r: 62, fill: '#141e33', stroke: col, 'stroke-opacity': '0.5', 'stroke-width': '1.4' }));
-    svg.appendChild(makeSvgEl('polygon', { points: '70,18 122,70 70,122 18,70', fill: 'none', stroke: '#d8c394', 'stroke-opacity': '0.55', 'stroke-width': '1.1' }));
+    svg.appendChild(makeSvgEl('circle', { cx: 70, cy: 70, r: 62, fill: '#141e33', stroke: col, 'stroke-opacity': '0.55', 'stroke-width': '1.5' }));
+    svg.appendChild(makeSvgEl('polygon', { points: '70,18 122,70 70,122 18,70', fill: 'none', stroke: '#d8c394', 'stroke-opacity': '0.6', 'stroke-width': '1.2' }));
     const g = makeSvgEl('g', { transform: 'translate(46 46) scale(2)' });
     g.appendChild(makeSvgEl('path', { d: pathD, fill: col }));
     svg.appendChild(g);
@@ -2900,6 +4259,9 @@ const CONFIG = {
     const item = items[scState.index];
     const col = ELEM_COLORS[item.element] || '#9ad8ff';
 
+    const shell = $('showcase-shell');
+    if (shell) shell.setAttribute('data-element', item.element || 'Cryo');
+
     if ($('sc-mode-char')) $('sc-mode-char').setAttribute('aria-selected', String(scState.mode === 'char'));
     if ($('sc-mode-weap')) $('sc-mode-weap').setAttribute('aria-selected', String(scState.mode === 'weap'));
     if ($('sc-rail-char')) $('sc-rail-char').setAttribute('aria-pressed', String(scState.mode === 'char'));
@@ -2922,12 +4284,9 @@ const CONFIG = {
 
     const elemBox = $('sc-elem-icon');
     if (elemBox) {
-      elemBox.innerHTML = '';
-      elemBox.style.color = col;
       elemBox.style.borderColor = col;
-      const esvg = makeSvgEl('svg', { viewBox: '0 0 24 24', width: '24', height: '24' });
-      esvg.appendChild(makeSvgEl('path', { d: ELEM_PATHS[item.element] || ELEM_PATHS.Cryo, fill: 'currentColor' }));
-      elemBox.appendChild(esvg);
+      elemBox.setAttribute('title', `${item.element} Vision`);
+      renderElementBadge(elemBox, item.element, 30);
     }
 
     const starsEl = $('sc-stars');
@@ -2935,9 +4294,23 @@ const CONFIG = {
       starsEl.textContent = '';
       starsEl.appendChild(document.createTextNode('★'.repeat(item.rarity || 5)));
       const tag = document.createElement('small');
-      tag.textContent = `${item.rarity || 5}-STAR ${item.weaponType.toUpperCase()}`;
+      tag.textContent = `${item.rarity || 5}-STAR · ${(item.element || '').toUpperCase()}`;
       starsEl.appendChild(tag);
-      starsEl.setAttribute('aria-label', `${item.rarity || 5} star rarity`);
+
+      const wPill = document.createElement('span');
+      wPill.className = 'sc-weap-pill';
+      const wIconUrl = WEAPON_ICONS[item.weaponType];
+      if (wIconUrl) {
+        const wi = document.createElement('img');
+        wi.alt = '';
+        wi.width = 14;
+        wi.height = 14;
+        loadImgWithFallbacks(wi, [wIconUrl], () => wi.remove());
+        wPill.appendChild(wi);
+      }
+      wPill.appendChild(document.createTextNode(item.weaponType || ''));
+      starsEl.appendChild(wPill);
+      starsEl.setAttribute('aria-label', `${item.rarity || 5} star ${item.element} ${item.weaponType}`);
     }
 
     if ($('sc-lore')) $('sc-lore').textContent = item.lore || '';
@@ -2984,29 +4357,33 @@ const CONFIG = {
       ext.textContent = item.extLabel || 'Official Site';
     }
 
-    // Visual stage (official Enka asset -> icon fallback -> architectural vector crest)
+    // Visual stage: ordered multi-provider full gacha art fallbacks -> vector crest
     const imgEl = $('sc-visual-img');
     const crestEl = $('sc-visual-crest');
+    const zoomBtn = $('sc-zoom-btn');
     if (imgEl && crestEl) {
-      const primaryUrl = safeUrl(item.splashUrl);
-      const secondaryUrl = safeUrl(item.iconUrl);
-      if (primaryUrl && primaryUrl !== '#') {
+      const candidates = [
+        ...(Array.isArray(item.splashUrls) ? item.splashUrls : []),
+        item.splashUrl,
+        ...(Array.isArray(item.iconUrls) ? item.iconUrls : []),
+        item.iconUrl
+      ].filter(Boolean);
+
+      if (candidates.length) {
         imgEl.hidden = false;
         crestEl.hidden = true;
+        if (zoomBtn) zoomBtn.hidden = false;
         imgEl.className = (scState.mode === 'weap' || item.isWeapon) ? 'sc-visual__img sc-visual__img--weapon' : 'sc-visual__img';
-        imgEl.alt = item.name;
-        imgEl.onerror = () => {
-          if (secondaryUrl && secondaryUrl !== '#' && imgEl.getAttribute('src') !== secondaryUrl) {
-            imgEl.setAttribute('src', secondaryUrl);
-          } else {
-            imgEl.hidden = true;
-            crestEl.hidden = false;
-            renderFallbackCrest(crestEl, item);
-          }
-        };
-        imgEl.setAttribute('src', primaryUrl);
+        imgEl.alt = `${item.name} full artwork`;
+        loadImgWithFallbacks(imgEl, candidates, () => {
+          imgEl.hidden = true;
+          if (zoomBtn) zoomBtn.hidden = true;
+          crestEl.hidden = false;
+          renderFallbackCrest(crestEl, item);
+        });
       } else {
         imgEl.hidden = true;
+        if (zoomBtn) zoomBtn.hidden = true;
         crestEl.hidden = false;
         renderFallbackCrest(crestEl, item);
       }
@@ -3015,7 +4392,7 @@ const CONFIG = {
 
     if ($('sc-foot-note')) {
       $('sc-foot-note').textContent = scState.source === 'v73'
-        ? 'Showing Version 7.3 "The World She Loves" preview · Releases Dec 16, 2026'
+        ? 'Showing Version 7.3 "The World She Loves" preview · Releases Dec 16, 2026 (*preliminary stats)'
         : `Showing live Enka.Network showcase for UID ${CONFIG.genshinUID} · ${fmtSyncStamp(CONFIG.genshinSyncedAt)}`;
     }
 
@@ -3041,21 +4418,25 @@ const CONFIG = {
         b.className = 'sc-thumb';
         b.setAttribute('role', 'tab');
         b.setAttribute('aria-selected', String(idx === scState.index));
-        b.setAttribute('title', it.name);
+        b.setAttribute('title', `${it.name} (${it.element} · ${it.weaponType})`);
         b.setAttribute('aria-label', it.name);
-        const tUrl = safeUrl(it.iconUrl);
-        if (tUrl && tUrl !== '#') {
+        const tUrls = [
+          ...(Array.isArray(it.iconUrls) ? it.iconUrls : []),
+          it.iconUrl
+        ].filter(Boolean);
+        if (tUrls.length) {
           const im = document.createElement('img');
-          im.src = tUrl;
           im.alt = it.name;
           im.loading = 'lazy';
-          im.onerror = () => {
+          if (scState.mode === 'weap' || it.isWeapon) im.className = 'sc-thumb__weap-img';
+          loadImgWithFallbacks(im, tUrls, () => {
             im.remove();
             const sp = document.createElement('span');
             sp.className = 'sc-thumb__abbr';
+            sp.style.color = ELEM_COLORS[it.element] || '#f2ece1';
             sp.textContent = it.abbr || it.name.slice(0, 2);
             b.appendChild(sp);
-          };
+          });
           b.appendChild(im);
         } else {
           const sp = document.createElement('span');
@@ -3064,6 +4445,12 @@ const CONFIG = {
           sp.textContent = it.abbr || it.name.slice(0, 2).toUpperCase();
           b.appendChild(sp);
         }
+        const dot = document.createElement('span');
+        dot.className = 'sc-thumb__elem-dot';
+        dot.style.background = ELEM_COLORS[it.element] || '#9ad8ff';
+        dot.setAttribute('aria-hidden', 'true');
+        b.appendChild(dot);
+
         b.addEventListener('click', () => {
           scState.index = idx;
           scState.expanded = false;
@@ -3084,6 +4471,8 @@ const CONFIG = {
       });
       row.appendChild(next);
     }
+
+    renderShowcaseSubstrip();
   }
 
   function setupShowcase() {
@@ -3098,6 +4487,39 @@ const CONFIG = {
     if ($('sc-view-more-btn')) {
       $('sc-view-more-btn').addEventListener('click', () => {
         scState.expanded = !scState.expanded;
+        renderShowcase();
+      });
+    }
+    const triggerLightbox = () => {
+      const items = getShowcaseItems();
+      const item = items[scState.index];
+      const imgEl = $('sc-visual-img');
+      if (item && imgEl && !imgEl.hidden && imgEl.getAttribute('src')) {
+        openShowcaseLightbox(item, imgEl.getAttribute('src'));
+      }
+    };
+    if ($('sc-zoom-btn')) $('sc-zoom-btn').addEventListener('click', triggerLightbox);
+    if ($('sc-visual-img')) $('sc-visual-img').addEventListener('click', triggerLightbox);
+    if ($('sc-lb-close')) $('sc-lb-close').addEventListener('click', closeShowcaseLightbox);
+    if ($('sc-lightbox')) {
+      $('sc-lightbox').addEventListener('click', (e) => {
+        if (e.target === $('sc-lightbox') || e.target === $('sc-lb-stage')) closeShowcaseLightbox();
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeShowcaseLightbox();
+    });
+    const shell = $('showcase-shell');
+    if (shell) {
+      shell.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        const items = getShowcaseItems();
+        if (!items.length) return;
+        e.preventDefault();
+        scState.index = e.key === 'ArrowRight'
+          ? (scState.index + 1) % items.length
+          : (scState.index - 1 + items.length) % items.length;
+        scState.expanded = false;
         renderShowcase();
       });
     }
@@ -3612,6 +5034,7 @@ const CONFIG = {
     renderLivestreamTick();
     renderCodesTick();
     updateHeroNextCountdown();
+    if (typeof renderResetsTick === 'function') renderResetsTick();
   }
 
   // ── Optional Option B: Live Cloudflare Worker Hydration ──
@@ -3909,12 +5332,966 @@ const CONFIG = {
     tickAll();
   }
 
+  // ── Original Resin Calculator & Server Resets ──
+  const RESET_SERVERS = {
+    america: { offsetH: -5, label: 'America (UTC-5) · Fixed HoYoverse server reset time (no DST).' },
+    europe:  { offsetH:  1, label: 'Europe (UTC+1) · Fixed HoYoverse server reset time (no DST).' },
+    asia:    { offsetH:  8, label: 'Asia (UTC+8) · Fixed HoYoverse server reset time (no DST).' }
+  };
+  let activeResetServer = 'america';
+  let resinState = { value: 80, savedAt: Date.now() };
+
+  function fmtCompactDuration(ms) {
+    if (ms <= 0) return 'Resetting...';
+    const totSec = Math.floor(ms / 1000);
+    const d = Math.floor(totSec / 86400);
+    const h = Math.floor((totSec % 86400) / 3600);
+    const m = Math.floor((totSec % 3600) / 60);
+    const s = totSec % 60;
+    if (d > 0) return `${d}d ${pad2(h)}h ${pad2(m)}m`;
+    return `${pad2(h)}h ${pad2(m)}m ${pad2(s)}s`;
+  }
+
+  function renderResetsTick() {
+    const cfg = RESET_SERVERS[activeResetServer] || RESET_SERVERS.america;
+    const offMs = cfg.offsetH * 3600000;
+    const nowMs = Date.now();
+    const srv = new Date(nowMs + offMs);
+    const y = srv.getUTCFullYear();
+    const mo = srv.getUTCMonth();
+    const da = srv.getUTCDate();
+    const hr = srv.getUTCHours();
+
+    // Daily reset: 04:00 server time
+    let dailySrv = Date.UTC(y, mo, da, 4, 0, 0);
+    if (dailySrv <= srv.getTime()) dailySrv = Date.UTC(y, mo, da + 1, 4, 0, 0);
+
+    // Weekly reset: Monday 04:00 server time
+    const dow = srv.getUTCDay(); // 0=Sun, 1=Mon
+    let daysToMon = (8 - dow) % 7;
+    if (daysToMon === 0 && hr >= 4) daysToMon = 7;
+    const weeklySrv = Date.UTC(y, mo, da + daysToMon, 4, 0, 0);
+
+    // Spiral Abyss: 16th of month 04:00 server time
+    let abyssSrv = Date.UTC(y, mo, 16, 4, 0, 0);
+    if (abyssSrv <= srv.getTime()) abyssSrv = Date.UTC(y, mo + 1, 16, 4, 0, 0);
+
+    // Imaginarium Theater & Paimon's Bargains: 1st of month 04:00 server time
+    let theaterSrv = Date.UTC(y, mo, 1, 4, 0, 0);
+    if (theaterSrv <= srv.getTime()) theaterSrv = Date.UTC(y, mo + 1, 1, 4, 0, 0);
+
+    if ($('reset-daily')) $('reset-daily').textContent = fmtCompactDuration(dailySrv - srv.getTime());
+    if ($('reset-weekly')) $('reset-weekly').textContent = fmtCompactDuration(weeklySrv - srv.getTime());
+    if ($('reset-abyss')) $('reset-abyss').textContent = fmtCompactDuration(abyssSrv - srv.getTime());
+    if ($('reset-theater')) $('reset-theater').textContent = fmtCompactDuration(theaterSrv - srv.getTime());
+    if ($('reset-server-label')) $('reset-server-label').textContent = cfg.label;
+  }
+
+  function renderResinUI(syncInput) {
+    const cap = 200;
+    const elapsedMin = Math.max(0, (Date.now() - resinState.savedAt) / 60000);
+    const liveVal = Math.min(cap, Math.max(0, Math.floor(resinState.value + elapsedMin / 8)));
+    const fracMin = liveVal >= cap ? 0 : (elapsedMin % 8);
+    const inp = $('resin-current');
+    if (inp && syncInput) inp.value = String(liveVal);
+
+    const pct = Math.min(100, Math.max(0, (liveVal / cap) * 100));
+    if ($('resin-bar-fill')) $('resin-bar-fill').style.width = `${pct.toFixed(1)}%`;
+    if ($('resin-progressbar')) $('resin-progressbar').setAttribute('aria-valuenow', String(liveVal));
+
+    const badge = $('resin-status-badge');
+    if (badge) {
+      badge.textContent = liveVal >= cap ? 'Capped!' : `${cap - liveVal} to cap`;
+      badge.className = liveVal >= cap ? 'badge badge--gold' : 'badge badge--teal';
+    }
+
+    const fmtClock = (msFromNow) => {
+      if (msFromNow <= 0) return 'Now';
+      const d = new Date(Date.now() + msFromNow);
+      const isToday = d.toDateString() === new Date().toDateString();
+      const timeStr = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      return isToday ? `Today ${timeStr}` : `Tmrw ${timeStr}`;
+    };
+
+    const minTo200 = liveVal >= cap ? 0 : Math.max(0, (cap - liveVal) * 8 - fracMin);
+    const minTo160 = liveVal >= 160 ? 0 : Math.max(0, (160 - liveVal) * 8 - fracMin);
+
+    if ($('resin-time-200')) {
+      if (liveVal >= cap) {
+        $('resin-time-200').textContent = 'Full';
+      } else {
+        const h = Math.floor(minTo200 / 60);
+        const m = Math.ceil(minTo200 % 60);
+        $('resin-time-200').textContent = `${h}h ${pad2(m)}m`;
+      }
+    }
+    if ($('resin-at-200')) $('resin-at-200').textContent = fmtClock(minTo200 * 60000);
+    const condensed = Math.floor(liveVal / 40);
+    if ($('resin-condensed')) $('resin-condensed').textContent = `${condensed} craftable`;
+    if ($('resin-note')) {
+      $('resin-note').textContent = liveVal >= 160
+        ? `160 Resin milestone reached · ${Math.floor(liveVal / 20)} domain runs available (8 min/Resin).`
+        : `160 Resin in ${Math.floor(minTo160 / 60)}h ${pad2(Math.ceil(minTo160 % 60))}m (${fmtClock(minTo160 * 60000)}) · ${Math.floor(liveVal / 20)} domain runs ready.`;
+    }
+  }
+
+  function setupResinAndResets() {
+    const KEY = 'loxdpsy_resin_v1';
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (saved && Number.isFinite(saved.value) && Number.isFinite(saved.savedAt)) {
+        resinState = { value: Math.max(0, Math.min(200, saved.value)), savedAt: saved.savedAt };
+      }
+    } catch {}
+
+    const saveResin = (val) => {
+      resinState = { value: Math.max(0, Math.min(200, Math.round(Number(val) || 0))), savedAt: Date.now() };
+      try { localStorage.setItem(KEY, JSON.stringify(resinState)); } catch {}
+      renderResinUI(true);
+    };
+
+    const inp = $('resin-current');
+    if (inp) {
+      inp.addEventListener('input', () => {
+        const v = Math.max(0, Math.min(200, Number(inp.value) || 0));
+        resinState = { value: v, savedAt: Date.now() };
+        try { localStorage.setItem(KEY, JSON.stringify(resinState)); } catch {}
+        renderResinUI(false);
+      });
+    }
+
+    document.querySelectorAll('[data-resin-delta]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cur = Number($('resin-current')?.value || resinState.value || 0);
+        saveResin(cur + Number(btn.getAttribute('data-resin-delta') || 0));
+      });
+    });
+    document.querySelectorAll('[data-resin-set]').forEach((btn) => {
+      btn.addEventListener('click', () => saveResin(Number(btn.getAttribute('data-resin-set') || 0)));
+    });
+
+    document.querySelectorAll('#reset-server-pills [data-rserver]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeResetServer = btn.getAttribute('data-rserver') || 'america';
+        document.querySelectorAll('#reset-server-pills [data-rserver]').forEach((b) => {
+          b.setAttribute('aria-selected', String(b === btn));
+        });
+        renderResetsTick();
+      });
+    });
+
+    renderResinUI(true);
+    renderResetsTick();
+    setInterval(() => renderResinUI(false), 60000);
+  }
+
+  // ── Primogem & Wishes Calculator (#wishes) ──
+  function computeExactPityOdds(pulls, startPity, isGuaranteed, bannerType) {
+    const n = Math.max(0, Math.min(1260, Math.floor(pulls)));
+    const isWeap = bannerType === 'weap';
+    const hard = isWeap ? 80 : 90;
+    const rateForPull = (k) => {
+      if (isWeap) {
+        if (k >= 80) return 1;
+        if (k >= 74) return Math.min(1, 0.777 + (k - 73) * 0.035);
+        if (k >= 63) return 0.007 + (k - 62) * 0.07;
+        return 0.007;
+      }
+      if (k >= 90) return 1;
+      if (k >= 74) return Math.min(1, 0.006 + (k - 73) * 0.06);
+      return 0.006;
+    };
+    const baseFeaturedRate = isWeap ? 0.375 : 0.5;
+    const p0 = Math.max(0, Math.min(hard - 1, Math.floor(startPity)));
+
+    // Probability of hitting ANY 5-star in n pulls
+    let noFiveStar = 1;
+    for (let i = 1; i <= n; i++) {
+      const k = p0 + i;
+      const r = rateForPull(k);
+      noFiveStar *= (1 - r);
+      if (noFiveStar <= 0) { noFiveStar = 0; break; }
+    }
+    const probAny = 1 - noFiveStar;
+
+    // Exact DP over state [copies 0..3][guaranteed 0..1][pity 0..hard-1]
+    const S = hard;
+    let cur = new Float64Array(4 * 2 * S);
+    let nxt = new Float64Array(4 * 2 * S);
+    const idx = (c, g, p) => ((c * 2 + g) * S + p);
+    cur[idx(0, isGuaranteed ? 1 : 0, p0)] = 1;
+
+    for (let step = 0; step < n; step++) {
+      nxt.fill(0);
+      for (let c = 0; c < 4; c++) {
+        for (let g = 0; g < 2; g++) {
+          for (let p = 0; p < S; p++) {
+            const prob = cur[idx(c, g, p)];
+            if (prob < 1e-12) continue;
+            if (c === 3) {
+              nxt[idx(3, g, p)] += prob;
+              continue;
+            }
+            const r = rateForPull(p + 1);
+            if (r < 1 && p + 1 < S) {
+              nxt[idx(c, g, p + 1)] += prob * (1 - r);
+            }
+            const fRate = g === 1 ? 1 : baseFeaturedRate;
+            const winC = Math.min(3, c + 1);
+            nxt[idx(winC, 0, 0)] += prob * r * fRate;
+            if (fRate < 1) {
+              nxt[idx(c, 1, 0)] += prob * r * (1 - fRate);
+            }
+          }
+        }
+      }
+      const tmp = cur; cur = nxt; nxt = tmp;
+    }
+
+    const totals = [0, 0, 0, 0];
+    for (let c = 0; c < 4; c++) {
+      for (let g = 0; g < 2; g++) {
+        for (let p = 0; p < S; p++) totals[c] += cur[idx(c, g, p)];
+      }
+    }
+    return {
+      any: probAny,
+      c0: totals[1] + totals[2] + totals[3],
+      c1: totals[2] + totals[3],
+      c2: totals[3]
+    };
+  }
+
+  function setupWishesCalculator() {
+    const STORAGE_KEY = 'loxdpsy_wishes_v1';
+    const TIER_META = [
+      { key: 'f2p', label: 'F2P', color: '#9ad8ff' },
+      { key: 'bp', label: 'F2P + Battle Pass', color: '#c9a6ff' },
+      { key: 'welkin', label: 'F2P + Welkin Moon', color: '#7ce6cb' },
+      { key: 'both', label: 'F2P + Welkin + BP', color: '#f0d27a' }
+    ];
+
+    const state = {
+      tab: 'planner',
+      tier: 'f2p',
+      incCrystals: false,
+      patchId: '7.3',
+      phase: 'full',
+      uncheckedSources: {},
+      selectedEras: {}
+    };
+    (CONFIG.wishEras || []).forEach((e) => { state.selectedEras[e.id] = true; });
+
+    const welkinPerDay = () => 90 + (state.incCrystals ? 10 : 0); // 300 crystals / 30d = 10/d
+    const welkinPerPatch = (days) => Math.round(days * welkinPerDay());
+    const bpPerPatch = (days) => (days >= 40 ? 1320 : Math.round((days / 42) * 1320)); // 680 + 4*160
+    const fmtPct = (v) => {
+      if (v >= 0.99995) return '100.0%';
+      if (v <= 0.00005) return '0.0%';
+      return `${(v * 100).toFixed(v > 0.995 ? 2 : 1)}%`;
+    };
+
+    const build4TierBarRow = (label, sub, vals, maxVal, rightText) => {
+      const row = document.createElement('div');
+      row.className = 'wchart-row';
+      const lbl = document.createElement('div');
+      lbl.className = 'wchart-label';
+      lbl.appendChild(document.createTextNode(label));
+      if (sub) {
+        const sm = document.createElement('small');
+        sm.textContent = sub;
+        lbl.appendChild(sm);
+      }
+      const bars = document.createElement('div');
+      bars.className = 'wchart-bars';
+      TIER_META.forEach((tm) => {
+        const track = document.createElement('div');
+        track.className = 'wchart-bar-track';
+        const fill = document.createElement('div');
+        fill.className = 'wchart-bar-fill';
+        fill.style.background = tm.color;
+        const pct = maxVal > 0 ? Math.min(100, (vals[tm.key] / maxVal) * 100) : 0;
+        fill.style.width = `${pct.toFixed(1)}%`;
+        fill.title = `${tm.label}: ${Math.floor(vals[tm.key]).toLocaleString('en-US')} wishes`;
+        track.appendChild(fill);
+        bars.appendChild(track);
+      });
+      const valEl = document.createElement('div');
+      valEl.className = 'wchart-val';
+      valEl.textContent = rightText;
+      row.appendChild(lbl);
+      row.appendChild(bars);
+      row.appendChild(valEl);
+      return row;
+    };
+
+    // Load saved personal planner inputs
+    const readInputs = () => ({
+      primos: Math.max(0, Number($('wi-primos')?.value || 0)),
+      crystals: Math.max(0, Number($('wi-crystals')?.value || 0)),
+      fates: Math.max(0, Number($('wi-fates')?.value || 0)),
+      glitter: Math.max(0, Number($('wi-glitter')?.value || 0)),
+      pity: Math.max(0, Math.min(89, Number($('wi-pity')?.value || 0))),
+      banner: $('wi-banner')?.value || 'char',
+      guarantee: $('wi-guarantee')?.value || '5050',
+      win: $('wi-window')?.value || '73full',
+      customDays: Math.max(1, Math.min(730, Number($('wi-custom-days')?.value || 42))),
+      endgame: $('wi-endgame')?.value || 'full',
+      stardust: Boolean($('wi-stardust')?.checked),
+      dailies: Boolean($('wi-dailies')?.checked)
+    });
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (saved && typeof saved === 'object') {
+        if (saved.tier && ['f2p', 'welkin', 'bp', 'both'].includes(saved.tier)) state.tier = saved.tier;
+        if (typeof saved.incCrystals === 'boolean') state.incCrystals = saved.incCrystals;
+        if ($('wish-inc-crystals')) $('wish-inc-crystals').checked = state.incCrystals;
+        if (saved.primos !== undefined && $('wi-primos')) $('wi-primos').value = String(saved.primos);
+        if (saved.crystals !== undefined && $('wi-crystals')) $('wi-crystals').value = String(saved.crystals);
+        if (saved.fates !== undefined && $('wi-fates')) $('wi-fates').value = String(saved.fates);
+        if (saved.glitter !== undefined && $('wi-glitter')) $('wi-glitter').value = String(saved.glitter);
+        if (saved.pity !== undefined && $('wi-pity')) $('wi-pity').value = String(saved.pity);
+        if (saved.banner && $('wi-banner')) $('wi-banner').value = saved.banner;
+        if (saved.guarantee && $('wi-guarantee')) $('wi-guarantee').value = saved.guarantee;
+        if (saved.win && $('wi-window')) $('wi-window').value = saved.win;
+        if (saved.customDays !== undefined && $('wi-custom-days')) $('wi-custom-days').value = String(saved.customDays);
+        if (saved.endgame && $('wi-endgame')) $('wi-endgame').value = saved.endgame;
+        if (typeof saved.stardust === 'boolean' && $('wi-stardust')) $('wi-stardust').checked = saved.stardust;
+        if (typeof saved.dailies === 'boolean' && $('wi-dailies')) $('wi-dailies').checked = saved.dailies;
+      }
+    } catch {}
+
+    const persist = () => {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...readInputs(), tier: state.tier, incCrystals: state.incCrystals }));
+      } catch {}
+    };
+
+    function renderPlanner() {
+      const inp = readInputs();
+      const customWrap = $('wi-custom-days-wrap');
+      if (customWrap) customWrap.hidden = inp.win !== 'custom';
+
+      // Endgame multiplier (profile reads Abyss 24* ~ 550/800 + Theater Act 6 ~ 440/1000 + Stygian 450 = 1440/2250 = 0.64)
+      let endgameRatio = 1;
+      if (inp.endgame === 'profile') {
+        const abM = String(CONFIG.genshinAbyss || '').match(/(\d+)\s*★/);
+        const thM = String(CONFIG.genshinTheater || '').match(/Act\s*(\d+)/i);
+        const abStars = abM ? Math.min(36, Number(abM[1])) : 24;
+        const thActs = thM ? Math.min(10, Number(thM[1])) : 6;
+        const abPrimos = Math.floor(abStars / 3) * (abStars >= 27 ? 66.7 : 65);
+        const thPrimos = thActs * 80;
+        const stPrimos = CONFIG.genshinStygian ? 450 : 0;
+        endgameRatio = Math.max(0, Math.min(1, (abPrimos + thPrimos + stPrimos) / 2250));
+      } else if (inp.endgame === 'casual') {
+        endgameRatio = 0.5;
+      } else if (inp.endgame === 'none') {
+        endgameRatio = 0;
+      }
+
+      const savedPrimos = inp.primos + inp.crystals + (inp.fates * 160) + (Math.floor(inp.glitter / 5) * 160);
+      const savedWishes = Math.floor(savedPrimos / 160);
+
+      let days = 0;
+      let horizonLabel = 'Current Savings (0d)';
+      let baseF2pPrimos = 0;
+      let bpCount = 0;
+
+      if (inp.win === 'now') {
+        days = 0; horizonLabel = 'Current Savings (0d)'; baseF2pPrimos = 0; bpCount = 0;
+      } else if (inp.win === '73p1') {
+        days = 21; horizonLabel = '7.3 Phase 1 (21d)'; bpCount = 0.5;
+        baseF2pPrimos = (inp.dailies ? 1260 : 0) + 600 + 440 + 560 + 60 + 1420 + 60 + Math.round(2250 * endgameRatio) + (inp.stardust ? 800 : 0) + 40 + 120;
+      } else if (inp.win === '73full') {
+        days = 42; horizonLabel = 'Full v7.3 (42d)'; bpCount = 1;
+        baseF2pPrimos = (inp.dailies ? 2520 : 0) + 600 + 440 + 560 + 60 + 1840 + 60 + 300 + 80 + 200 + 490 + Math.round(2250 * endgameRatio) + (inp.stardust ? 800 : 0);
+      } else if (inp.win === '2p') {
+        days = 84; horizonLabel = '2 Patches (84d)'; bpCount = 2;
+        const perPatch = (inp.dailies ? 2520 : 0) + 900 + 2200 + 2000 + Math.round(2250 * endgameRatio) + (inp.stardust ? 1100 : 0) + 240;
+        baseF2pPrimos = Math.round(10200 - (inp.dailies ? 0 : 2520) - (inp.stardust ? 0 : 800) - Math.round(2250 * (1 - endgameRatio))) + perPatch;
+      } else if (inp.win === '3p') {
+        days = 126; horizonLabel = '3 Patches (126d)'; bpCount = 3;
+        const perPatch = (inp.dailies ? 2520 : 0) + 900 + 2200 + 2000 + Math.round(2250 * endgameRatio) + (inp.stardust ? 1100 : 0) + 240;
+        baseF2pPrimos = Math.round(10200 - (inp.dailies ? 0 : 2520) - (inp.stardust ? 0 : 800) - Math.round(2250 * (1 - endgameRatio))) + perPatch * 2;
+      } else {
+        days = inp.customDays;
+        horizonLabel = `Custom (${days}d)`;
+        bpCount = days / 42;
+        const dailyP = inp.dailies ? days * 60 : 0;
+        const eventQuestP = Math.round((days / 42) * 5100);
+        const endgameP = Math.round((days / 42) * 2250 * endgameRatio);
+        const shopP = inp.stardust ? Math.floor((days + 14) / 30) * 800 : 0;
+        baseF2pPrimos = dailyP + eventQuestP + endgameP + shopP;
+      }
+
+      const welkinExtra = days > 0 ? Math.round(days * welkinPerDay()) : 0;
+      const bpExtra = days > 0 ? Math.round(bpCount * 1320) : 0;
+
+      const totals = {
+        f2p: savedPrimos + baseF2pPrimos,
+        welkin: savedPrimos + baseF2pPrimos + welkinExtra,
+        bp: savedPrimos + baseF2pPrimos + bpExtra,
+        both: savedPrimos + baseF2pPrimos + welkinExtra + bpExtra
+      };
+      const wishes = {
+        f2p: Math.floor(totals.f2p / 160),
+        welkin: Math.floor(totals.welkin / 160),
+        bp: Math.floor(totals.bp / 160),
+        both: Math.floor(totals.both / 160)
+      };
+
+      ['f2p', 'welkin', 'bp', 'both'].forEach((k) => {
+        if ($(`pt-${k}-w`)) $(`pt-${k}-w`).textContent = fmtNum(wishes[k]);
+        if ($(`pt-${k}-p`)) $(`pt-${k}-p`).textContent = `${fmtNum(totals[k])} Primos equiv.`;
+        if (k !== 'f2p' && $(`pt-${k}-d`)) {
+          const diffW = wishes[k] - wishes.f2p;
+          $(`pt-${k}-d`).textContent = `+${fmtNum(diffW)} wishes vs F2P`;
+        }
+      });
+
+      document.querySelectorAll('#planner-tier-grid [data-tier]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.getAttribute('data-tier') === state.tier));
+      });
+
+      const activeName = { f2p: 'F2P', welkin: 'F2P + Welkin', bp: 'F2P + Battle Pass', both: 'F2P + Welkin + BP' }[state.tier];
+      if ($('planner-active-tier-label')) $('planner-active-tier-label').textContent = `Active Tier: ${activeName}`;
+      if ($('planner-horizon-badge')) $('planner-horizon-badge').textContent = horizonLabel;
+
+      const curW = wishes[state.tier];
+      const curP = totals[state.tier];
+      const incW = Math.max(0, curW - savedWishes);
+      const isWeap = inp.banner === 'weap';
+      const soft = isWeap ? 63 : 74;
+      const hard = isWeap ? 80 : 90;
+      const isGuar = inp.guarantee === 'guaranteed';
+      const guarTarget = isGuar ? hard : hard * 2;
+      const effPity = curW + Math.min(hard - 1, inp.pity);
+
+      if ($('pk-total-wishes')) $('pk-total-wishes').textContent = fmtNum(curW);
+      if ($('pk-total-primos')) $('pk-total-primos').textContent = `${fmtNum(curP)} Primos`;
+      if ($('pk-eff-pity')) $('pk-eff-pity').textContent = fmtNum(effPity);
+      if ($('pk-pity-breakdown')) $('pk-pity-breakdown').textContent = `${curW} + ${Math.min(hard - 1, inp.pity)} pity`;
+      if ($('pk-income-wishes')) $('pk-income-wishes').textContent = `+${fmtNum(incW)}`;
+      if ($('pk-saved-wishes')) $('pk-saved-wishes').textContent = `${fmtNum(savedWishes)} saved now`;
+
+      const scaleMax = hard * 2;
+      if ($('pm-soft-lbl')) $('pm-soft-lbl').textContent = `Soft ${soft}`;
+      if ($('pm-hard-lbl')) $('pm-hard-lbl').textContent = `Hard ${hard}`;
+      if ($('pm-guar-lbl')) $('pm-guar-lbl').textContent = `Guarantee ${scaleMax}`;
+      if ($('pm-mark-soft')) $('pm-mark-soft').style.left = `${(soft / scaleMax) * 100}%`;
+      if ($('pm-mark-hard')) $('pm-mark-hard').style.left = `${(hard / scaleMax) * 100}%`;
+      if ($('pm-fill')) $('pm-fill').style.width = `${Math.min(100, (effPity / scaleMax) * 100).toFixed(1)}%`;
+
+      const needForGuar = Math.max(0, guarTarget - effPity);
+      const verdict = $('planner-verdict');
+      if (verdict) {
+        if (needForGuar === 0) {
+          verdict.textContent = `Guaranteed! You cover worst-case hard pity (${guarTarget}) with ${effPity - guarTarget} wishes to spare.`;
+        } else if (effPity >= soft) {
+          verdict.textContent = `Reaches ${isGuar ? 'guaranteed' : 'first'} soft pity (${soft}+). Need ${needForGuar} more wishes for worst-case hard guarantee (${guarTarget}).`;
+        } else {
+          verdict.textContent = `Need ${soft - effPity} more wishes to reach soft pity (${soft}), or ${needForGuar} for hard guarantee (${guarTarget}).`;
+        }
+      }
+
+      const odds = computeExactPityOdds(curW, inp.pity, isGuar, inp.banner);
+      if ($('prob-any')) $('prob-any').textContent = fmtPct(odds.any);
+      if ($('prob-c0-lbl')) $('prob-c0-lbl').textContent = isWeap ? 'Target R1' : 'Featured C0';
+      if ($('prob-c1-lbl')) $('prob-c1-lbl').textContent = isWeap ? 'Target R2' : 'Featured C1';
+      if ($('prob-c2-lbl')) $('prob-c2-lbl').textContent = isWeap ? 'Target R3' : 'Featured C2';
+      if ($('prob-c0')) $('prob-c0').textContent = fmtPct(odds.c0);
+      if ($('prob-c1')) $('prob-c1').textContent = fmtPct(odds.c1);
+      if ($('prob-c2')) $('prob-c2').textContent = fmtPct(odds.c2);
+
+      const cmpEl = $('planner-compare-bars');
+      if (cmpEl) {
+        cmpEl.innerHTML = '';
+        const mx = Math.max(guarTarget, wishes.both, 1);
+        TIER_META.forEach((tm) => {
+          const row = document.createElement('div');
+          row.className = 'wchart-row';
+          row.style.gridTemplateColumns = '136px minmax(0,1fr) 68px';
+          const lbl = document.createElement('div');
+          lbl.className = 'wchart-label';
+          lbl.textContent = tm.label;
+          if (tm.key === state.tier) lbl.style.color = 'var(--gold)';
+          const track = document.createElement('div');
+          track.className = 'wchart-bar-track';
+          track.style.height = '10px';
+          const fill = document.createElement('div');
+          fill.className = 'wchart-bar-fill';
+          fill.style.background = tm.color;
+          fill.style.width = `${Math.min(100, (wishes[tm.key] / mx) * 100).toFixed(1)}%`;
+          track.appendChild(fill);
+          const v = document.createElement('div');
+          v.className = 'wchart-val';
+          v.textContent = `${fmtNum(wishes[tm.key])} w`;
+          row.appendChild(lbl);
+          row.appendChild(track);
+          row.appendChild(v);
+          cmpEl.appendChild(row);
+        });
+      }
+      persist();
+    }
+
+    function getPatchObj(id) {
+      return (CONFIG.wishPatches || []).find((p) => p.id === id) || (CONFIG.wishPatches || [])[0];
+    }
+
+    function renderPatchTab() {
+      const patches = CONFIG.wishPatches || [];
+      if (!patches.length) return;
+      const patch = getPatchObj(state.patchId);
+
+      // Build selector pills once/update aria-selected
+      const sel = $('patch-selector');
+      if (sel) {
+        sel.innerHTML = '';
+        patches.forEach((p) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'seg-pill';
+          b.setAttribute('role', 'tab');
+          b.setAttribute('aria-selected', String(p.id === patch.id));
+          b.textContent = `v${p.label}`;
+          b.addEventListener('click', () => {
+            state.patchId = p.id;
+            if (!p.hasPhases) state.phase = 'full';
+            renderPatchTab();
+          });
+          sel.appendChild(b);
+        });
+      }
+
+      const phaseBox = $('patch-phase-pills');
+      if (phaseBox) {
+        phaseBox.hidden = !patch.hasPhases;
+        phaseBox.querySelectorAll('[data-phase]').forEach((b) => {
+          b.setAttribute('aria-selected', String(b.getAttribute('data-phase') === state.phase));
+        });
+      }
+
+      const visibleSources = patch.sources
+        .map((s, idx) => ({ ...s, key: `${patch.id}:${idx}` }))
+        .filter((s) => !patch.hasPhases || state.phase === 'full' || s.phase === state.phase);
+
+      const days = (patch.hasPhases && state.phase !== 'full') ? 21 : (patch.days || 42);
+      const bpMult = (patch.hasPhases && state.phase === 'p1') ? 0.5 : (patch.hasPhases && state.phase === 'p2' ? 0.5 : 1);
+
+      let sumPrimos = 0;
+      let sumFates = 0;
+      const tbody = $('patch-sources-body');
+      if (tbody) {
+        tbody.innerHTML = '';
+        visibleSources.forEach((s) => {
+          const checked = !state.uncheckedSources[s.key];
+          if (checked) {
+            sumPrimos += s.primos;
+            sumFates += s.fates;
+          }
+          const tr = document.createElement('tr');
+          if (!checked) tr.className = 'is-unchecked';
+
+          const tdC = document.createElement('td');
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = checked;
+          cb.setAttribute('aria-label', `Include ${s.name}`);
+          cb.addEventListener('change', () => {
+            if (cb.checked) delete state.uncheckedSources[s.key];
+            else state.uncheckedSources[s.key] = true;
+            renderPatchTab();
+          });
+          tdC.appendChild(cb);
+
+          const tdN = document.createElement('td');
+          tdN.textContent = s.name;
+          const tdCat = document.createElement('td');
+          const pill = document.createElement('span');
+          pill.className = 'wish-cat-pill';
+          pill.textContent = s.cat;
+          tdCat.appendChild(pill);
+          const tdP = document.createElement('td');
+          tdP.className = 'num';
+          tdP.textContent = s.primos ? fmtNum(s.primos) : '—';
+          const tdF = document.createElement('td');
+          tdF.className = 'num';
+          tdF.textContent = s.fates ? `${s.fates} IF` : '—';
+          const tdW = document.createElement('td');
+          tdW.className = 'num';
+          tdW.textContent = ((s.primos + s.fates * 160) / 160).toFixed(2);
+
+          tr.appendChild(tdC);
+          tr.appendChild(tdN);
+          tr.appendChild(tdCat);
+          tr.appendChild(tdP);
+          tr.appendChild(tdF);
+          tr.appendChild(tdW);
+          tbody.appendChild(tr);
+        });
+      }
+
+      const f2pEquiv = sumPrimos + sumFates * 160;
+      const wAdd = welkinPerPatch(days);
+      const bpAdd = Math.round(1320 * bpMult);
+      const welkinEquiv = f2pEquiv + wAdd;
+      const bpEquiv = f2pEquiv + bpAdd;
+      const bothEquiv = f2pEquiv + wAdd + bpAdd;
+
+      const tfoot = $('patch-sources-foot');
+      if (tfoot) {
+        tfoot.innerHTML = '';
+        const tr = document.createElement('tr');
+        const cells = [
+          { t: '' },
+          { t: `F2P Subtotal (${days}d)` },
+          { t: `${visibleSources.filter((s) => !state.uncheckedSources[s.key]).length}/${visibleSources.length} active` },
+          { t: fmtNum(sumPrimos), num: true },
+          { t: `${sumFates} IF`, num: true },
+          { t: `${Math.floor(f2pEquiv / 160)} (${(f2pEquiv / 160).toFixed(1)})`, num: true }
+        ];
+        cells.forEach((c) => {
+          const td = document.createElement('td');
+          if (c.num) td.className = 'num';
+          td.textContent = c.t;
+          tr.appendChild(td);
+        });
+        tfoot.appendChild(tr);
+      }
+
+      if ($('pat-f2p-w')) $('pat-f2p-w').textContent = fmtNum(Math.floor(f2pEquiv / 160));
+      if ($('pat-f2p-p')) $('pat-f2p-p').textContent = `${fmtNum(f2pEquiv)} Primos (+${f2pEquiv % 160} rem.)`;
+      if ($('pat-af-note')) $('pat-af-note').textContent = `+${patch.hasPhases && state.phase !== 'full' ? 5 : patch.acquaintFates} Acquaint Fates (Std)`;
+
+      if ($('pat-welkin-w')) $('pat-welkin-w').textContent = fmtNum(Math.floor(welkinEquiv / 160));
+      if ($('pat-welkin-p')) $('pat-welkin-p').textContent = `${fmtNum(welkinEquiv)} Primos equiv.`;
+      if ($('pat-welkin-d')) $('pat-welkin-d').textContent = `+${fmtNum(wAdd)} (${days}d Welkin)`;
+
+      if ($('pat-bp-w')) $('pat-bp-w').textContent = fmtNum(Math.floor(bpEquiv / 160));
+      if ($('pat-bp-p')) $('pat-bp-p').textContent = `${fmtNum(bpEquiv)} Primos equiv.`;
+      if ($('pat-bp-d')) $('pat-bp-d').textContent = `+${fmtNum(bpAdd)} (${bpMult === 1 ? '680 + 4 IF' : 'half BP est.'})`;
+
+      if ($('pat-both-w')) $('pat-both-w').textContent = fmtNum(Math.floor(bothEquiv / 160));
+      if ($('pat-both-p')) $('pat-both-p').textContent = `${fmtNum(bothEquiv)} Primos equiv.`;
+      if ($('pat-both-d')) $('pat-both-d').textContent = `+${fmtNum(wAdd + bpAdd)} vs F2P`;
+
+      if ($('patch-meta-note')) {
+        $('patch-meta-note').textContent = `${patch.name} · ${patch.dates} — Uncheck items already claimed.`;
+      }
+
+      // Compare all recent patches (full 42d)
+      const chart = $('patch-compare-chart');
+      if (chart) {
+        chart.innerHTML = '';
+        const rows = patches.map((p) => {
+          const base = p.sources.reduce((a, s) => a + s.primos + s.fates * 160, 0);
+          const wa = welkinPerPatch(p.days || 42);
+          const ba = bpPerPatch(p.days || 42);
+          return {
+            p,
+            vals: { f2p: base / 160, bp: (base + ba) / 160, welkin: (base + wa) / 160, both: (base + wa + ba) / 160 }
+          };
+        });
+        const maxW = Math.max(...rows.map((r) => r.vals.both), 1);
+        rows.forEach((r) => {
+          chart.appendChild(build4TierBarRow(
+            `Version ${r.p.label}`,
+            r.p.id === '7.3' ? 'Prelim.' : (r.p.id === '7.2' ? 'Live' : 'Archive'),
+            r.vals,
+            maxW,
+            `${Math.floor(r.vals.f2p)}–${Math.floor(r.vals.both)}`
+          ));
+        });
+      }
+    }
+
+    function renderOverallTab() {
+      const eras = CONFIG.wishEras || [];
+      const wPerPatch = welkinPerPatch(42) / 160;
+      const bPerPatch = 1320 / 160; // 8.25 wishes
+
+      let sumP = 0, sumF2p = 0, sumBp = 0, sumW = 0, sumBoth = 0;
+      const tbody = $('era-table-body');
+      if (tbody) {
+        tbody.innerHTML = '';
+        eras.forEach((era) => {
+          const checked = Boolean(state.selectedEras[era.id]);
+          const eF2p = era.f2pWishes;
+          const eBp = eF2p + era.patches * bPerPatch;
+          const eW = eF2p + era.patches * wPerPatch;
+          const eBoth = eF2p + era.patches * (wPerPatch + bPerPatch);
+          if (checked) {
+            sumP += era.patches;
+            sumF2p += eF2p;
+            sumBp += eBp;
+            sumW += eW;
+            sumBoth += eBoth;
+          }
+
+          const tr = document.createElement('tr');
+          if (!checked) tr.className = 'is-unchecked';
+
+          const tdC = document.createElement('td');
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = checked;
+          cb.setAttribute('aria-label', `Include ${era.label}`);
+          cb.addEventListener('change', () => {
+            state.selectedEras[era.id] = cb.checked;
+            renderOverallTab();
+          });
+          tdC.appendChild(cb);
+
+          const tdL = document.createElement('td');
+          const st = document.createElement('strong');
+          st.textContent = era.label;
+          tdL.appendChild(st);
+          const sm = document.createElement('div');
+          sm.style.fontSize = '11px';
+          sm.style.color = 'var(--mute)';
+          sm.textContent = `${era.range} · ${era.note}`;
+          tdL.appendChild(sm);
+
+          const numCell = (txt) => { const td = document.createElement('td'); td.className = 'num'; td.textContent = txt; return td; };
+          tr.appendChild(tdC);
+          tr.appendChild(tdL);
+          tr.appendChild(numCell(String(era.patches)));
+          tr.appendChild(numCell(fmtNum(Math.round(eF2p))));
+          tr.appendChild(numCell(fmtNum(Math.round(eBp))));
+          tr.appendChild(numCell(fmtNum(Math.round(eW))));
+          tr.appendChild(numCell(fmtNum(Math.round(eBoth))));
+          tr.appendChild(numCell((eF2p / era.patches).toFixed(1)));
+          tbody.appendChild(tr);
+        });
+      }
+
+      const tfoot = $('era-table-foot');
+      if (tfoot) {
+        tfoot.innerHTML = '';
+        const tr = document.createElement('tr');
+        const vals = [
+          { t: '' },
+          { t: 'Selected Total (Est. Wishes)' },
+          { t: String(sumP), num: true },
+          { t: fmtNum(Math.round(sumF2p)), num: true },
+          { t: fmtNum(Math.round(sumBp)), num: true },
+          { t: fmtNum(Math.round(sumW)), num: true },
+          { t: fmtNum(Math.round(sumBoth)), num: true },
+          { t: sumP ? (sumF2p / sumP).toFixed(1) : '—', num: true }
+        ];
+        vals.forEach((v) => {
+          const td = document.createElement('td');
+          if (v.num) td.className = 'num';
+          td.textContent = v.t;
+          tr.appendChild(td);
+        });
+        tfoot.appendChild(tr);
+      }
+
+      const rf = Math.round(sumF2p), rw = Math.round(sumW), rb = Math.round(sumBp), rt = Math.round(sumBoth);
+      if ($('ov-f2p-w')) $('ov-f2p-w').textContent = fmtNum(rf);
+      if ($('ov-f2p-avg')) $('ov-f2p-avg').textContent = sumP ? `${(sumF2p / sumP).toFixed(1)} / patch avg` : '0 / patch';
+      if ($('ov-patch-count')) $('ov-patch-count').textContent = `${sumP} patches selected`;
+
+      if ($('ov-welkin-w')) $('ov-welkin-w').textContent = fmtNum(rw);
+      if ($('ov-welkin-avg')) $('ov-welkin-avg').textContent = sumP ? `${(sumW / sumP).toFixed(1)} / patch avg` : '0 / patch';
+      if ($('ov-welkin-d')) $('ov-welkin-d').textContent = `+${fmtNum(rw - rf)} vs F2P`;
+
+      if ($('ov-bp-w')) $('ov-bp-w').textContent = fmtNum(rb);
+      if ($('ov-bp-avg')) $('ov-bp-avg').textContent = sumP ? `${(sumBp / sumP).toFixed(1)} / patch avg` : '0 / patch';
+      if ($('ov-bp-d')) $('ov-bp-d').textContent = `+${fmtNum(rb - rf)} vs F2P`;
+
+      if ($('ov-both-w')) $('ov-both-w').textContent = fmtNum(rt);
+      if ($('ov-both-avg')) $('ov-both-avg').textContent = sumP ? `${(sumBoth / sumP).toFixed(1)} / patch avg` : '0 / patch';
+      if ($('ov-both-d')) $('ov-both-d').textContent = `+${fmtNum(rt - rf)} vs F2P`;
+
+      const chart = $('era-compare-chart');
+      if (chart) {
+        chart.innerHTML = '';
+        const rows = eras.map((e) => ({
+          e,
+          vals: {
+            f2p: e.f2pWishes,
+            bp: e.f2pWishes + e.patches * bPerPatch,
+            welkin: e.f2pWishes + e.patches * wPerPatch,
+            both: e.f2pWishes + e.patches * (wPerPatch + bPerPatch)
+          }
+        }));
+        const maxW = Math.max(...rows.map((r) => r.vals.both), 1);
+        rows.forEach((r) => {
+          chart.appendChild(build4TierBarRow(
+            r.e.id,
+            `${r.e.patches} patches`,
+            r.vals,
+            maxW,
+            `${Math.round(r.vals.f2p)}–${Math.round(r.vals.both)}`
+          ));
+        });
+      }
+    }
+
+    const renderActive = () => {
+      renderPlanner();
+      renderPatchTab();
+      renderOverallTab();
+    };
+
+    // Sub-tab wiring
+    document.querySelectorAll('#wish-mode-tabs [data-wtab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.tab = btn.getAttribute('data-wtab') || 'planner';
+        document.querySelectorAll('#wish-mode-tabs [data-wtab]').forEach((b) => {
+          b.setAttribute('aria-selected', String(b === btn));
+        });
+        ['planner', 'patch', 'overall'].forEach((t) => {
+          const p = $(`wpanel-${t}`);
+          if (p) p.hidden = t !== state.tab;
+        });
+      });
+    });
+
+    // Global Welkin +300 Genesis Crystals toggle
+    if ($('wish-inc-crystals')) {
+      $('wish-inc-crystals').addEventListener('change', (e) => {
+        state.incCrystals = Boolean(e.target.checked);
+        renderActive();
+      });
+    }
+
+    // Tier cards
+    document.querySelectorAll('#planner-tier-grid [data-tier]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.tier = btn.getAttribute('data-tier') || 'f2p';
+        renderPlanner();
+      });
+    });
+
+    // Inputs
+    ['wi-primos', 'wi-crystals', 'wi-fates', 'wi-glitter', 'wi-pity', 'wi-banner', 'wi-guarantee', 'wi-window', 'wi-custom-days', 'wi-endgame', 'wi-stardust', 'wi-dailies'].forEach((id) => {
+      const el = $(id);
+      if (!el) return;
+      el.addEventListener(el.tagName === 'INPUT' && el.type === 'number' ? 'input' : 'change', renderPlanner);
+    });
+
+    if ($('wish-use-record-btn')) {
+      $('wish-use-record-btn').addEventListener('click', () => {
+        if ($('wi-endgame')) $('wi-endgame').value = 'profile';
+        renderPlanner();
+        showToast(`Applied UID ${CONFIG.genshinUID} record (${CONFIG.genshinAbyss}, ${CONFIG.genshinTheater})`);
+      });
+    }
+    if ($('wish-add-codes-btn')) {
+      $('wish-add-codes-btn').addEventListener('click', () => {
+        const inp = $('wi-primos');
+        if (inp) {
+          inp.value = String((Number(inp.value) || 0) + 300);
+          renderPlanner();
+          showToast('Added +300 Primogems from livestream codes');
+        }
+      });
+    }
+    if ($('wish-reset-btn')) {
+      $('wish-reset-btn').addEventListener('click', () => {
+        if ($('wi-primos')) $('wi-primos').value = '0';
+        if ($('wi-crystals')) $('wi-crystals').value = '0';
+        if ($('wi-fates')) $('wi-fates').value = '0';
+        if ($('wi-glitter')) $('wi-glitter').value = '0';
+        if ($('wi-pity')) $('wi-pity').value = '0';
+        if ($('wi-guarantee')) $('wi-guarantee').value = '5050';
+        if ($('wi-window')) $('wi-window').value = '73full';
+        if ($('wi-endgame')) $('wi-endgame').value = 'full';
+        if ($('wi-stardust')) $('wi-stardust').checked = true;
+        if ($('wi-dailies')) $('wi-dailies').checked = true;
+        renderPlanner();
+        showToast('Wish planner reset');
+      });
+    }
+
+    // Patch phase & check all/none
+    document.querySelectorAll('#patch-phase-pills [data-phase]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.phase = btn.getAttribute('data-phase') || 'full';
+        renderPatchTab();
+      });
+    });
+    if ($('patch-check-all')) {
+      $('patch-check-all').addEventListener('click', () => {
+        const patch = getPatchObj(state.patchId);
+        patch.sources.forEach((_, idx) => { delete state.uncheckedSources[`${patch.id}:${idx}`]; });
+        renderPatchTab();
+      });
+    }
+    if ($('patch-uncheck-all')) {
+      $('patch-uncheck-all').addEventListener('click', () => {
+        const patch = getPatchObj(state.patchId);
+        patch.sources.forEach((s, idx) => {
+          if (!patch.hasPhases || state.phase === 'full' || s.phase === state.phase) {
+            state.uncheckedSources[`${patch.id}:${idx}`] = true;
+          }
+        });
+        renderPatchTab();
+      });
+    }
+
+    // Era presets
+    if ($('era-select-all')) {
+      $('era-select-all').addEventListener('click', () => {
+        (CONFIG.wishEras || []).forEach((e) => { state.selectedEras[e.id] = true; });
+        renderOverallTab();
+      });
+    }
+    if ($('era-select-recent')) {
+      $('era-select-recent').addEventListener('click', () => {
+        (CONFIG.wishEras || []).forEach((e) => { state.selectedEras[e.id] = ['4.x', '5.x', '6.x', '7.x'].includes(e.id); });
+        renderOverallTab();
+      });
+    }
+    if ($('era-select-clear')) {
+      $('era-select-clear').addEventListener('click', () => {
+        (CONFIG.wishEras || []).forEach((e) => { state.selectedEras[e.id] = false; });
+        renderOverallTab();
+      });
+    }
+
+    renderActive();
+  }
+
+  // ── Back-to-Top Floating Action Button (FAB) ──
+  function setupBackToTopFab() {
+    const fab = $('back-to-top-fab');
+    const ring = $('btt-fab-ring');
+    if (!fab) return;
+    const circumference = 2 * Math.PI * 23; // 144.513
+    if (ring) ring.setAttribute('stroke-dasharray', circumference.toFixed(3));
+
+    const update = () => {
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      const max = Math.max(1, (document.documentElement.scrollHeight || 0) - (window.innerHeight || 0));
+      const ratio = Math.min(1, Math.max(0, y / max));
+      fab.classList.toggle('is-visible', y > 260);
+      if (ring) ring.setAttribute('stroke-dashoffset', String((circumference * (1 - ratio)).toFixed(2)));
+    };
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    fab.addEventListener('click', () => {
+      const reduce = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+    update();
+  }
+
   // ── Boot ──
   setupPaimonLoader();
   setupNav();
   hydrateStatic();
   setupShowcase();
   setupEventCalendar();
+  setupResinAndResets();
+  setupWishesCalculator();
+  setupBackToTopFab();
   setInterval(tickAll, 1000);
   hydrateFromWorker();
   hydrateCountdownsFromWorker();

@@ -389,7 +389,8 @@ export function normalizeShowcaseAvatars(payload, avatarsMeta = {}, locsEn = {})
         refinement,
         baseAtk,
         subStat,
-        iconUrl: weapIcon ? `https://enka.network/ui/${weapIcon}.png` : ''
+        iconUrl: weapIcon ? `https://enka.network/ui/${weapIcon}.png` : '',
+        gachaUrl: weapIcon ? `https://static.nanoka.cc/assets/gi/${weapIcon.replace(/^UI_EquipIcon_/, 'UI_Gacha_EquipIcon_')}.webp` : ''
       }
     };
   });
