@@ -20,7 +20,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cinzel+Decorative:wght@700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Marcellus&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <script>
   (function(){
@@ -2888,6 +2888,854 @@ html[data-theme="dawn"] .ak-ach-chip strong{color:#157065}
 html[data-theme="dawn"] .resin-btn{background:#f1ece0;color:#3d372e;border-color:#cdc1a8}
 html[data-theme="dawn"] .resin-btn:hover{background:#3b362e;color:#fbf9f4}
 
+/* ==========================================================================
+   PR #10 — Authentic Genshin Impact UI Library, Paimon Time Wheel,
+   Adventurer's Handbook Open Book, 3-Col Build Shower (image-42),
+   Chronicled Wish Hub, Teyvat Script, Weapon Centering & Full Dawn Contrast
+   ========================================================================== */
+:root{
+  --gi-display:'Cinzel','Marcellus','Libre Baskerville',Georgia,serif;
+  --gi-ornate:'Cinzel Decorative','Cinzel',Georgia,serif;
+}
+
+/* Genshin-styled titles with subtle 4-point star diamond ornament */
+.h2,.hero__title,.brand>span:nth-child(2),.sc-name,.csg-name,.phase-banners__title,.akasha-board__title,.comp-suite__title{
+  font-family:var(--gi-display);
+  letter-spacing:.025em;
+}
+.hero__title-accent{font-family:var(--gi-ornate);letter-spacing:.03em}
+.gi-rune-strip{
+  display:inline-flex;align-items:center;gap:4px;vertical-align:middle;
+  opacity:.58;color:var(--gold);user-select:none;pointer-events:none;
+}
+.gi-rune-strip svg{height:11px;width:auto;display:block;fill:currentColor;stroke:currentColor}
+.sec-head__runes{
+  display:flex;align-items:center;gap:10px;margin:4px 0 8px;
+}
+.sec-head__runes .gi-orn-line{
+  height:1px;width:42px;background:linear-gradient(90deg, rgba(216,195,148,.58), transparent);
+}
+.sec-head__runes .gi-orn-line--l{
+  background:linear-gradient(270deg, rgba(216,195,148,.58), transparent);
+}
+
+/* Ornate Genshin horizontal divider star (image-35 top flourish) */
+.section__divider-star{
+  width:auto !important;min-width:168px;padding:0 16px;gap:8px;
+}
+.section__divider-star::before,.section__divider-star::after{
+  content:'';width:38px;height:1px;background:linear-gradient(90deg, transparent, rgba(216,195,148,.75));
+}
+.section__divider-star::after{
+  background:linear-gradient(270deg, transparent, rgba(216,195,148,.75));
+}
+
+/* Reusable inline Genshin resource icons */
+.gi-ico{display:inline-block;width:16px;height:16px;vertical-align:-3px;flex:none}
+.gi-ico--sm{width:14px;height:14px;vertical-align:-2.5px}
+.gi-ico--lg{width:20px;height:20px;vertical-align:-4px}
+.gi-ico--xl{width:24px;height:24px;vertical-align:-5px}
+
+/* ── 1. DEAD-CENTER, ZERO-CLIP Weapon Circular Thumbnails (fixes image-33.png) ── */
+/* Geometry: square inside circle diameter D requires side <= D / sqrt(2) = 0.707*D.
+   62px button - 4px border = 58px inner diameter -> 34px x 34px diagonal = 48.08px (< 58px = ~5px safe margin all around!) */
+.sc-thumbs-row{gap:11px !important;padding:6px 2px !important;min-height:76px !important}
+.sc-thumb{
+  position:relative !important;
+  display:inline-flex !important;align-items:center !important;justify-content:center !important;
+  width:62px !important;height:62px !important;padding:0 !important;
+  border-radius:50% !important;overflow:visible !important;flex:none !important;
+  box-sizing:border-box !important;
+}
+.sc-thumb__clip{
+  width:100%;height:100%;border-radius:50%;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.sc-thumb img:not(.sc-thumb__weap-img){
+  width:100% !important;height:100% !important;display:block !important;
+  object-fit:cover !important;object-position:center 18% !important;
+  border-radius:50% !important;
+}
+.sc-thumb--weapon{
+  padding:0 !important;
+  background:radial-gradient(circle at 50% 45%, #26395a 0%, #141f35 66%, #0b1220 100%) !important;
+  box-shadow:inset 0 0 0 3px rgba(10,16,30,.58), inset 0 0 0 4px rgba(216,195,148,.16) !important;
+}
+.sc-thumb--weapon[aria-selected="true"]{
+  box-shadow:inset 0 0 0 2.5px rgba(10,16,30,.45), 0 0 0 2px rgba(216,195,148,.65), 0 6px 18px rgba(4,10,24,.55) !important;
+}
+.sc-thumb--weapon img.sc-thumb__weap-img{
+  width:36px !important;height:36px !important;
+  min-width:36px !important;min-height:36px !important;
+  max-width:36px !important;max-height:36px !important;
+  margin:auto !important;padding:0 !important;display:block !important;
+  object-fit:contain !important;object-position:center center !important;
+  border-radius:0 !important;background:transparent !important;
+  transform:none !important;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.78)) !important;
+}
+.sc-thumb__elem-dot, .sc-thumb__dot{
+  position:absolute !important;right:-2px !important;bottom:-2px !important;
+  width:14px !important;height:14px !important;border-radius:50% !important;
+  border:2px solid #0e1627 !important;z-index:3 !important;
+  pointer-events:none !important;
+}
+.sc-visual__img--weapon{
+  max-height:312px !important;max-width:78% !important;
+  padding:18px !important;margin:auto !important;
+  object-fit:contain !important;object-position:center center !important;
+}
+
+/* ── 2. ANIMATED PAIMON MENU "TIME" CLOCK BEHIND @LOXDPSY PFP (image-38.png) ── */
+.hero__crest{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:334px;
+}
+.paimon-clock{
+  position:relative;width:304px;height:304px;
+  display:flex;align-items:center;justify-content:center;
+}
+.paimon-clock__svg{
+  position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+  pointer-events:none;
+}
+.paimon-clock__outer{
+  transform-origin:160px 160px;
+  animation:giRingSpin 90s linear infinite;
+}
+.paimon-clock__dial{
+  transform-origin:160px 160px;
+  transition:transform .95s cubic-bezier(.22,.9,.28,1);
+}
+.paimon-clock__needle{
+  transform-origin:160px 160px;
+  transition:transform 1.05s cubic-bezier(.2,.95,.25,1);
+}
+.paimon-clock__orb{
+  transform-origin:160px 160px;
+  transition:transform .95s cubic-bezier(.22,.9,.28,1);
+}
+.hero__pfp-ring{
+  position:relative !important;z-index:4 !important;
+  width:138px !important;height:138px !important;
+  border:2.5px solid #d8c394 !important;
+  box-shadow:0 0 0 4px rgba(17,28,46,.88), 0 0 0 6px rgba(85,134,129,.78), 0 14px 32px rgba(3,8,18,.62) !important;
+}
+.paimon-clock__bar{
+  display:inline-flex;align-items:center;gap:8px;margin-top:8px;
+  padding:4px 6px 4px 11px;border-radius:999px;
+  background:rgba(14,22,38,.88);border:1px solid rgba(216,195,148,.42);
+  font-family:var(--mono);font-size:10.5px;color:#e8dfc8;
+  box-shadow:0 8px 20px rgba(4,9,20,.38);
+}
+.paimon-clock__phase{color:#79d4bc;font-weight:700;letter-spacing:.04em}
+.paimon-clock__btn{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 9px;border-radius:999px;border:1px solid rgba(216,195,148,.52);
+  background:linear-gradient(180deg,#527d77 0%,#3c615c 100%);
+  color:#f7f2e7;font-size:10px;font-weight:700;letter-spacing:.04em;cursor:pointer;
+  transition:transform .16s ease, filter .16s ease;
+}
+.paimon-clock__btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.paimon-clock__btn:active{transform:scale(.96)}
+
+/* Subtle hero sky shift when advancing Paimon Time clock */
+.hero[data-tod="dawn"]{
+  background:radial-gradient(circle 520px at 78% 42%, rgba(244,193,138,.18) 0%, transparent 70%),
+             radial-gradient(circle 540px at 20% 18%, rgba(140,185,244,.15) 0%, transparent 72%),
+             linear-gradient(155deg, #1b2238 0%, #2a2c44 52%, #182035 100%) !important;
+}
+.hero[data-tod="day"]{
+  background:radial-gradient(circle 520px at 78% 36%, rgba(145,204,255,.18) 0%, transparent 70%),
+             radial-gradient(circle 500px at 18% 18%, rgba(216,195,148,.13) 0%, transparent 72%),
+             linear-gradient(155deg, #13233d 0%, #1d355a 52%, #122038 100%) !important;
+}
+.hero[data-tod="dusk"]{
+  background:radial-gradient(circle 540px at 78% 44%, rgba(235,142,126,.17) 0%, transparent 70%),
+             radial-gradient(circle 520px at 20% 24%, rgba(164,132,216,.15) 0%, transparent 72%),
+             linear-gradient(155deg, #1d1a33 0%, #2d2341 52%, #15182b 100%) !important;
+}
+
+/* ── 3. SEVEN NATIONS + REALMS DIAMOND EMBLEM RIBBON (image-37.png) ── */
+.nations-ribbon{
+  margin-top:22px;padding:12px 16px;border-radius:12px;
+  background:linear-gradient(180deg, rgba(18,27,46,.92) 0%, rgba(13,20,35,.96) 100%);
+  border:1px solid rgba(216,195,148,.32);
+  box-shadow:inset 0 0 0 3px rgba(10,16,28,.7), inset 0 0 0 4px rgba(216,195,148,.12);
+}
+.nations-ribbon__head{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+  margin-bottom:10px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);
+  font-weight:700;
+}
+.nations-ribbon__row{
+  display:grid;grid-template-columns:repeat(9, minmax(0,1fr));gap:6px;
+}
+@media (max-width:860px){.nations-ribbon__row{grid-template-columns:repeat(3, minmax(0,1fr))}}
+.nat-chip{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  padding:8px 4px;border-radius:8px;border:1px solid rgba(154,174,205,.18);
+  background:rgba(24,35,58,.55);color:#cbd6e6;cursor:pointer;
+  transition:border-color .16s ease, background .16s ease, transform .16s ease;
+}
+.nat-chip svg{width:34px;height:34px;color:#b2c2d9;transition:color .16s ease, transform .18s ease}
+.nat-chip span{font-size:9.3px;font-weight:700;letter-spacing:.04em;text-align:center;line-height:1.15}
+.nat-chip:hover,.nat-chip[aria-pressed="true"]{
+  border-color:rgba(216,195,148,.78);background:rgba(216,195,148,.12);color:#f7f0e2;transform:translateY(-1px);
+}
+.nat-chip[aria-pressed="true"] svg{color:#e6cfa0;transform:scale(1.06)}
+.nat-chip--active-patch{border-color:rgba(126,184,247,.52)}
+.nations-ribbon__lore{
+  margin-top:9px;padding:7px 11px;border-radius:7px;
+  background:rgba(10,16,28,.58);border:1px solid rgba(216,195,148,.16);
+  font-size:11.6px;color:#c7d2e4;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;
+}
+.nations-ribbon__lore strong{color:#f2ece1;font-family:var(--gi-display)}
+
+/* ── 4. ADVENTURER'S HANDBOOK OPEN BOOK WRAPPER (#calendar & #wishes, image-35.png) ── */
+.gi-handbook{
+  position:relative;border-radius:16px;padding:12px;
+  background:linear-gradient(135deg, #2d251e 0%, #1e1813 50%, #2a211a 100%);
+  border:2px solid #8f7549;
+  box-shadow:
+    inset 0 0 0 2px #140f0c,
+    inset 0 0 0 4px rgba(216,195,148,.28),
+    0 18px 42px rgba(4,8,18,.52);
+}
+.gi-handbook__corner{
+  position:absolute;width:28px;height:28px;pointer-events:none;z-index:4;
+}
+.gi-handbook__corner--tl{top:4px;left:4px}
+.gi-handbook__corner--tr{top:4px;right:4px;transform:scaleX(-1)}
+.gi-handbook__corner--bl{bottom:4px;left:4px;transform:scaleY(-1)}
+.gi-handbook__corner--br{bottom:4px;right:4px;transform:scale(-1)}
+.gi-handbook__quill{
+  position:absolute;right:-14px;top:36px;width:44px;height:142px;
+  pointer-events:none;z-index:1;opacity:.82;
+}
+.gi-handbook__key{
+  position:absolute;left:-14px;bottom:40px;width:36px;height:86px;
+  pointer-events:none;z-index:1;opacity:.78;
+}
+@media (max-width:980px){.gi-handbook__quill,.gi-handbook__key{display:none}}
+.gi-handbook__pages{
+  position:relative;z-index:2;border-radius:10px;padding:20px 22px 18px;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.16) 0%, transparent 3%, transparent 48.5%, rgba(0,0,0,.22) 50%, transparent 51.5%, transparent 97%, rgba(0,0,0,.16) 100%),
+    linear-gradient(180deg, #1b2437 0%, #151e30 100%);
+  border:1px solid rgba(216,195,148,.34);
+  box-shadow:inset 0 0 0 3px rgba(10,15,26,.45);
+}
+.gi-handbook__header{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  padding-bottom:12px;margin-bottom:14px;
+  border-bottom:1px solid rgba(216,195,148,.28);
+}
+.gi-handbook__label{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--gi-display);font-size:12px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:#e8d4a6;
+}
+.gi-handbook__tabs{
+  display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;
+}
+.gi-handbook__tab{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:6px;
+  font-size:10.5px;font-weight:700;letter-spacing:.03em;text-decoration:none;
+  background:rgba(216,195,148,.12);border:1px solid rgba(216,195,148,.34);color:#e8dfc8;
+  cursor:pointer;transition:background .15s ease;
+}
+.gi-handbook__tab:hover,.gi-handbook__tab.is-on{
+  background:#d8c394;color:#221c15;border-color:#f2e2b8;
+}
+/* Cream Parchment Paper mode (default in Dawn theme OR toggled per-book in Night mode!) */
+.gi-handbook.is-parchment .gi-handbook__pages,
+html[data-theme="dawn"] .gi-handbook .gi-handbook__pages{
+  background:
+    linear-gradient(90deg, rgba(112,89,55,.16) 0%, transparent 3.2%, transparent 48.2%, rgba(96,74,44,.22) 50%, transparent 51.8%, transparent 96.8%, rgba(112,89,55,.16) 100%),
+    linear-gradient(180deg, #f6efe1 0%, #ede2cc 100%) !important;
+  border-color:#b89c6b !important;
+  box-shadow:inset 0 0 0 3px rgba(255,252,245,.65), inset 0 0 24px rgba(138,108,65,.14) !important;
+  color:#2b2319 !important;
+  --text:#2b2319;--parchment:#2b2319;--dim:#4e4335;--mute:#6c5f4d;
+  --gold:#7d5b1f;--sky:#2a5085;--sky-hi:#1f3e6b;
+  --surface:#fbf7ef;--surface-alt:#f0e6d2;--border:#c8b48e;--border-subtle:#d9c8a7;
+}
+.gi-handbook.is-parchment .gi-handbook__label,
+html[data-theme="dawn"] .gi-handbook .gi-handbook__label{color:#5e4418 !important}
+.gi-handbook.is-parchment .gi-handbook__tab,
+html[data-theme="dawn"] .gi-handbook .gi-handbook__tab{
+  background:#e6d9bf;border-color:#b89c6b;color:#33281b;
+}
+.gi-handbook.is-parchment .gi-handbook__tab.is-on,
+.gi-handbook.is-parchment .gi-handbook__tab:hover,
+html[data-theme="dawn"] .gi-handbook .gi-handbook__tab.is-on,
+html[data-theme="dawn"] .gi-handbook .gi-handbook__tab:hover{
+  background:#3c2f20;color:#fbf6ec;border-color:#3c2f20;
+}
+.gi-handbook.is-parchment .gantt-wrap,
+.gi-handbook.is-parchment .wish-shell,
+.gi-handbook.is-parchment .ev-card,
+.gi-handbook.is-parchment .planner-box,
+.gi-handbook.is-parchment .tier-card,
+.gi-handbook.is-parchment .pkpi,
+.gi-handbook.is-parchment .prob-box,
+.gi-handbook.is-parchment .gantt-row,
+.gi-handbook.is-parchment .wish-footnote{
+  background:#fbf7ee !important;color:#2b2319 !important;border-color:#cdb993 !important;
+  box-shadow:0 2px 8px rgba(84,64,36,.08) !important;
+}
+.gi-handbook.is-parchment .gantt-track,
+.gi-handbook.is-parchment .pity-track,
+.gi-handbook.is-parchment .wchart-bar-track{background:#e5d9c1 !important}
+.gi-handbook.is-parchment .seg-pills{background:#e7dbc4 !important;border-color:#bfa87e !important}
+.gi-handbook.is-parchment .seg-pill{color:#3c3022 !important}
+.gi-handbook.is-parchment .seg-pill[aria-selected="true"]{background:#3b2f21 !important;color:#fbf6ec !important}
+.gi-handbook.is-parchment input,.gi-handbook.is-parchment select{
+  background:#ffffff !important;color:#2b2319 !important;border-color:#bfa87e !important;
+}
+.gi-handbook.is-parchment .btn,.gi-handbook.is-parchment .resin-btn{
+  background:#efe4ce !important;color:#2e2418 !important;border-color:#bda57a !important;
+}
+.gi-handbook.is-parchment .btn:hover,.gi-handbook.is-parchment .resin-btn:hover{
+  background:#3b2f21 !important;color:#fbf6ec !important;
+}
+.gi-handbook.is-parchment .badge--gold{background:#eadbb9 !important;color:#5c4213 !important;border-color:#b89c63 !important}
+.gi-handbook.is-parchment .badge--teal{background:#d7ebe4 !important;color:#155946 !important;border-color:#7cb5a3 !important}
+.gi-handbook.is-parchment th{background:#eadfc8 !important;color:#2b2319 !important;border-color:#c8b48e !important}
+.gi-handbook.is-parchment td{background:#fbf7ee !important;color:#2b2319 !important;border-color:#dfd1b6 !important}
+.gi-handbook.is-parchment .ev-card__name,.gi-handbook.is-parchment strong{color:#221b13 !important}
+.gi-handbook.is-parchment .ev-card__desc,.gi-handbook.is-parchment .ev-card__dates,.gi-handbook.is-parchment .resin-note{color:#544736 !important}
+
+/* ── 5. 3-COLUMN CHARACTER BUILD SHOWER (image-42.png Keqing Layout!) ── */
+.csg-wrap{
+  position:relative;border-radius:14px;overflow:hidden;margin-top:12px;
+  background:radial-gradient(ellipse 64% 48% at 50% 96%, var(--csg-glow, rgba(126,184,247,.26)) 0%, transparent 72%),
+             linear-gradient(180deg, #0b0d14 0%, #101522 55%, #0c101b 100%);
+  border:1px solid rgba(216,195,148,.38);
+  box-shadow:inset 0 0 0 3px rgba(6,9,16,.7), 0 18px 44px rgba(2,5,12,.58);
+  color:#f2ece1;
+}
+.csg-topbar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 18px;
+  border-bottom:1px solid rgba(216,195,148,.28);
+  background:linear-gradient(180deg, rgba(20,27,42,.92) 0%, rgba(12,16,26,.85) 100%);
+}
+.csg-top-tabs{display:inline-flex;align-items:center;gap:14px}
+.csg-top-tab{
+  position:relative;background:none;border:none;color:#9aaac2;
+  font-family:var(--gi-display);font-size:12.5px;font-weight:700;letter-spacing:.05em;
+  padding:6px 4px;cursor:pointer;transition:color .16s ease;
+}
+.csg-top-tab[aria-selected="true"]{color:#f6efe2}
+.csg-top-tab[aria-selected="true"]::after{
+  content:'';position:absolute;left:0;right:0;bottom:-12px;height:2px;
+  background:linear-gradient(90deg, transparent, #d8c394, transparent);
+}
+.csg-roles{
+  position:relative;display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;
+  padding:4px 10px;border-left:1.5px solid rgba(216,195,148,.65);border-right:1.5px solid rgba(216,195,148,.65);
+  border-radius:10px;background:rgba(18,24,38,.78);
+}
+.csg-role-btn{
+  padding:5px 13px;border-radius:7px;border:1px solid transparent;
+  background:transparent;color:#aebcd2;font-size:11.5px;font-weight:600;cursor:pointer;
+  transition:all .15s ease;
+}
+.csg-role-btn[aria-selected="true"]{
+  background:rgba(216,195,148,.16);border-color:rgba(216,195,148,.72);color:#f9f2e4;
+}
+.csg-brand-r{
+  display:inline-flex;align-items:center;gap:10px;
+}
+.csg-name{font-size:16px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#f7f1e5}
+.csg-fav{
+  width:30px;height:30px;border-radius:50%;border:1px solid rgba(216,195,148,.38);
+  background:rgba(24,33,52,.72);color:#c2cde0;display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .15s ease;
+}
+.csg-fav[aria-pressed="true"]{color:#f28b9a;border-color:#f28b9a;background:rgba(242,139,154,.16)}
+.csg-grid{
+  position:relative;display:grid;
+  grid-template-columns:minmax(220px, .92fr) minmax(260px, 1.18fr) minmax(230px, .95fr);
+  gap:16px;padding:18px 20px 14px;min-height:476px;align-items:stretch;
+}
+@media (max-width:940px){.csg-grid{grid-template-columns:1fr;min-height:auto}}
+.csg-col-title{
+  font-family:var(--gi-display);font-size:12.5px;font-weight:700;letter-spacing:.08em;
+  color:#e8d4a6;text-transform:uppercase;margin:0 0 8px;display:flex;align-items:center;justify-content:space-between;
+}
+.csg-card-list{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.csg-item-card{
+  display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;
+  background:rgba(22,29,45,.86);border:1px solid rgba(255,255,255,.1);
+  color:#ede6d8;text-align:left;cursor:pointer;width:100%;
+  transition:border-color .15s ease, background .15s ease;
+}
+.csg-item-card:hover,.csg-item-card.is-active{
+  border-color:rgba(216,195,148,.78);background:rgba(36,46,70,.92);
+}
+.csg-item-ico{
+  position:relative;width:36px;height:36px;border-radius:7px;flex:none;
+  background:radial-gradient(circle, rgba(216,195,148,.22), rgba(14,20,34,.92));
+  border:1px solid rgba(216,195,148,.34);display:flex;align-items:center;justify-content:center;
+}
+.csg-item-ico img{width:28px;height:28px;object-fit:contain;display:block}
+.csg-item-badge{
+  position:absolute;right:-4px;bottom:-4px;font-family:var(--mono);font-size:8.5px;font-weight:800;
+  padding:1px 4px;border-radius:4px;background:#101726;color:#f3cf7a;border:1px solid rgba(216,195,148,.58);
+}
+.csg-item-txt{min-width:0;flex:1}
+.csg-item-name{font-size:12px;font-weight:700;color:#f4ede0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.csg-item-sub{font-size:10.2px;color:#9eb0cb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.csg-eq-pill{
+  font-family:var(--mono);font-size:8.5px;font-weight:700;padding:2px 6px;border-radius:999px;
+  background:rgba(104,240,223,.16);color:#8df8eb;border:1px solid rgba(104,240,223,.52);flex:none;
+}
+.csg-or{
+  text-align:center;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:#8394b0;
+  margin:-3px 0;text-transform:uppercase;
+}
+/* Floating Weapon Popover matching image-42.png! */
+.csg-weap-pop{
+  position:absolute;left:calc(30% + 4px);bottom:20px;width:270px;z-index:12;
+  padding:12px 14px;border-radius:10px;
+  background:rgba(13,18,30,.97);border:1.4px solid #d8c394;
+  box-shadow:0 16px 36px rgba(0,0,0,.72);color:#ede6d8;
+}
+@media (max-width:940px){.csg-weap-pop{position:static;width:100%;margin-top:8px}}
+.csg-weap-pop__head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}
+.csg-weap-pop__title{font-family:var(--gi-display);font-size:12.5px;font-weight:700;color:#f5d996}
+.csg-weap-pop__x{background:none;border:none;color:#aebcd2;font-size:16px;line-height:1;cursor:pointer;padding:0 2px}
+.csg-weap-pop__stat{font-family:var(--mono);font-size:10.5px;color:#cfe2fb;margin:2px 0}
+.csg-weap-pop__stat strong{color:#f4ede0}
+.csg-weap-pop__desc{font-size:10.9px;line-height:1.45;color:#c3cfe2;margin-top:6px;padding-top:6px;border-top:1px solid rgba(216,195,148,.22)}
+
+/* Center Stage: circular crosshair astrolabe, weapon & element crests, 4 material slots */
+.csg-stage{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  min-height:438px;
+}
+.csg-badge-tl,.csg-badge-tr{
+  position:absolute;top:6px;width:44px;height:44px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(18,25,40,.84);border:1px solid rgba(216,195,148,.42);
+  z-index:4;
+}
+.csg-badge-tl{left:8px;color:#c9d3e3}
+.csg-badge-tr{right:8px}
+.csg-badge-tl svg,.csg-badge-tr svg{width:24px;height:24px}
+.csg-art-box{
+  position:relative;width:100%;height:368px;display:flex;align-items:center;justify-content:center;
+}
+.csg-crosshair{
+  position:absolute;width:308px;height:308px;pointer-events:none;opacity:.46;
+}
+.csg-hero-img{
+  position:relative;z-index:2;max-height:358px;max-width:96%;
+  object-fit:contain;object-position:center center;display:block;
+  filter:drop-shadow(0 18px 28px rgba(0,0,0,.72));
+}
+.csg-mats{
+  position:relative;z-index:4;display:flex;align-items:center;gap:8px;padding:6px 10px;
+  border-radius:10px;background:rgba(12,17,28,.86);border:1px solid rgba(216,195,148,.28);
+}
+.csg-mat{
+  width:40px;height:40px;border-radius:7px;overflow:hidden;position:relative;
+  background:linear-gradient(180deg, rgba(168,138,84,.24), rgba(18,24,38,.94));
+  border:1px solid rgba(216,195,148,.45);display:flex;align-items:center;justify-content:center;
+  font-size:8px;font-weight:700;color:#e8d4a6;text-align:center;line-height:1.05;padding:2px;
+}
+.csg-mat img{width:34px;height:34px;object-fit:contain;display:block}
+
+/* Right Column: Interactive Lv 1..90 slider + HP/ATK/DEF gold bars + Main/Sub Priorities */
+.csg-lvl-box{
+  padding:10px 12px;border-radius:9px;background:rgba(20,27,42,.86);
+  border:1px solid rgba(216,195,148,.24);margin-bottom:12px;
+}
+.csg-lvl-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-family:var(--mono);font-size:11.5px;color:#f3cf7a;font-weight:700;margin-bottom:6px;
+}
+.csg-slider{
+  width:100%;accent-color:#d8c394;cursor:pointer;height:5px;margin:4px 0 10px;
+}
+.csg-stat-bar{display:grid;grid-template-columns:40px 1fr 58px;align-items:center;gap:8px;margin:6px 0}
+.csg-stat-bar__k{font-family:var(--mono);font-size:10px;font-weight:700;color:#b2c1d8}
+.csg-stat-bar__track{height:6px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.csg-stat-bar__fill{height:100%;border-radius:999px;background:linear-gradient(90deg, #f0dcad, #b8985a);transition:width .24s ease}
+.csg-stat-bar__v{font-family:var(--mono);font-size:11px;font-weight:700;color:#f4ede0;text-align:right}
+.csg-pri-card{
+  padding:10px 12px;border-radius:9px;background:rgba(20,27,42,.84);
+  border:1px solid rgba(255,255,255,.1);margin-bottom:10px;
+}
+.csg-pri-row{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#e6dfd0;padding:4px 0}
+.csg-pri-row svg{width:15px;height:15px;fill:#d8c394;flex:none}
+.csg-pri-row strong{color:#d8c394;font-weight:700;min-width:52px;font-size:10.8px}
+.csg-sub-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.csg-sub-list li{font-size:11.4px;color:#dde4f0;display:flex;align-items:center;gap:7px}
+.csg-sub-list li::before{content:'';width:5px;height:5px;transform:rotate(45deg);background:#d8c394;flex:none}
+
+/* Teams sub-view inside Build Shower */
+.csg-teams{padding:18px 20px;display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:14px;min-height:476px;align-content:start}
+@media (max-width:860px){.csg-teams{grid-template-columns:1fr}}
+.csg-team-card{
+  padding:14px 16px;border-radius:11px;background:rgba(20,28,44,.9);
+  border:1px solid rgba(216,195,148,.32);
+}
+.csg-team-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.csg-team-title{font-family:var(--gi-display);font-size:13.5px;font-weight:700;color:#f5ebd7}
+.csg-team-row{display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:8px;margin-bottom:10px}
+.csg-team-u{
+  display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:8px;
+  background:rgba(12,18,30,.85);border:1px solid rgba(255,255,255,.1);
+}
+.csg-team-u img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(216,195,148,.58);background:#1b263c}
+.csg-team-u strong{font-size:10.5px;color:#f2ece1;text-align:center}
+.csg-team-u small{font-size:9px;color:#9db0cc;font-family:var(--mono)}
+.csg-team-rot{font-size:11.2px;color:#c3cfe2;line-height:1.42;border-top:1px solid rgba(216,195,148,.18);padding-top:7px}
+
+.csg-footer{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 18px 14px;border-top:1px solid rgba(216,195,148,.22);
+  background:rgba(10,14,24,.78);
+}
+
+/* ── 6. FATUI HARBINGER WHEEL WATERMARK + LIVE / CHRONICLED WISH HUB ── */
+.phase-banners{position:relative;overflow:hidden}
+.fatui-watermark{
+  position:absolute;right:-36px;top:50%;transform:translateY(-50%);
+  width:280px;height:280px;opacity:.08;pointer-events:none;z-index:0;
+}
+.phase-banners>*:not(.fatui-watermark){position:relative;z-index:1}
+
+.banner-hub-tabs{margin:12px 0 14px}
+.banner-pane[hidden]{display:none !important}
+.chron-box{
+  padding:16px 18px;border-radius:12px;
+  background:linear-gradient(135deg, rgba(46,32,24,.78) 0%, rgba(20,28,46,.92) 56%, rgba(28,22,42,.88) 100%);
+  border:1.3px solid rgba(216,195,148,.58);
+}
+.chron-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.chron-title{font-family:var(--gi-display);font-size:16px;font-weight:800;color:#f7e8c3;margin:0}
+.chron-rules{
+  display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;
+}
+.chron-rule{
+  font-family:var(--mono);font-size:10px;padding:3px 9px;border-radius:999px;
+  background:rgba(12,18,32,.75);border:1px solid rgba(216,195,148,.36);color:#e5d7b5;
+}
+.chron-grid{display:grid;grid-template-columns:repeat(5, minmax(0,1fr));gap:9px;margin-bottom:12px}
+@media (max-width:860px){.chron-grid{grid-template-columns:repeat(2, minmax(0,1fr))}}
+.chron-unit{
+  display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 8px;border-radius:10px;
+  background:rgba(14,20,34,.88);border:1px solid rgba(216,195,148,.3);cursor:pointer;text-align:center;
+  color:#f2ece1;transition:transform .15s ease, border-color .15s ease, background .15s ease;
+}
+.chron-unit:hover,.chron-unit[aria-pressed="true"]{
+  border-color:#f2cf7c;background:rgba(216,195,148,.16);transform:translateY(-2px);
+}
+.chron-unit__ava{
+  width:56px;height:56px;border-radius:50%;overflow:hidden;border:2px solid var(--el-col, #d8c394);
+  background:radial-gradient(circle, #2a3958, #121a2b);display:flex;align-items:center;justify-content:center;
+  font-family:var(--gi-display);font-weight:700;color:#f2ece1;font-size:15px;
+}
+.chron-unit__ava img{width:100%;height:100%;object-fit:cover;display:block}
+.chron-unit__nm{font-weight:700;font-size:12px;color:#f5efe3}
+.chron-unit__el{font-size:10px;color:#aebcd2}
+.chron-unit__sig{font-size:9.3px;color:#d8c394;font-family:var(--mono);line-height:1.2}
+.chron-path-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 12px;border-radius:8px;background:rgba(10,15,26,.78);
+  border:1px dashed rgba(216,195,148,.46);font-size:11.6px;color:#dce4f2;margin-bottom:10px;
+}
+.chron-4star{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;color:#b8c7de;
+}
+.chron-4chip{
+  padding:3px 9px;border-radius:6px;background:rgba(164,132,216,.16);
+  border:1px solid rgba(164,132,216,.42);color:#e1d1fa;font-size:10.2px;font-weight:600;
+}
+
+/* Phase unit fallback compositor (ZERO raw broken <img> icons ever!) */
+.phase-unit__banner{
+  position:relative;overflow:hidden;min-height:132px;aspect-ratio:16/9;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 55% 42%, rgba(126,184,247,.28), #0d1628 72%);
+}
+.phase-unit__banner[data-el="Electro"]{background:radial-gradient(circle at 55% 42%, rgba(182,138,245,.3), #141126 72%)}
+.phase-unit__banner[data-el="Pyro"]{background:radial-gradient(circle at 55% 42%, rgba(244,142,108,.28), #221315 72%)}
+.phase-unit__banner[data-el="Anemo"]{background:radial-gradient(circle at 55% 42%, rgba(114,224,186,.28), #0f2020 72%)}
+.phase-unit__banner[data-el="Geo"]{background:radial-gradient(circle at 55% 42%, rgba(240,198,108,.3), #211a10 72%)}
+.phase-unit__banner img{
+  width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;
+}
+.phase-unit__banner img.is-splash-fallback{
+  object-fit:contain !important;object-position:center center !important;
+  transform:scale(1.14);filter:drop-shadow(0 8px 18px rgba(0,0,0,.6));
+}
+.phase-unit__fallback-crest{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  color:#e8d7b0;font-family:var(--gi-display);font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+}
+
+/* ── 7. DAILY / WEEKLY / MONTHLY RESET EXPLAINER & CHECKLIST ── */
+.reset-guide{
+  margin-top:12px;padding-top:11px;border-top:1px solid rgba(216,195,148,.22);
+}
+.reset-guide__tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.reset-guide__tab{
+  padding:3px 9px;border-radius:6px;border:1px solid rgba(216,195,148,.3);
+  background:rgba(15,23,39,.72);color:#b7c5dc;font-size:10px;font-weight:700;cursor:pointer;
+}
+.reset-guide__tab[aria-selected="true"]{
+  background:#d8c394;color:#1d2230;border-color:#f1dfae;
+}
+.reset-guide__list{
+  display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:6px;
+}
+@media (max-width:620px){.reset-guide__list{grid-template-columns:1fr}}
+.reset-chk{
+  display:flex;align-items:flex-start;gap:7px;padding:6px 8px;border-radius:7px;
+  background:rgba(13,20,34,.72);border:1px solid rgba(255,255,255,.08);
+  font-size:10.6px;line-height:1.3;color:#d6dfed;cursor:pointer;
+}
+.reset-chk input{margin-top:2px;accent-color:#79d4bc;flex:none}
+.reset-chk.is-done{opacity:.58;text-decoration:line-through}
+.reset-chk strong{display:block;color:#f3ede1;font-size:10.9px}
+.reset-chk small{color:#9eb0cb;font-size:9.6px}
+
+/* ==========================================================================
+   8. COMPLETE PAIMON DAWN LIGHT THEME READABILITY FIX (WCAG AA/AAA >= 5.5:1)
+   Covers every dark surface, hardcoded light text, DPS, Wishes, Banners,
+   Party tiles, Code cards, Akasha pills, Buttons, Tables & Inline Styles!
+   ========================================================================== */
+html[data-theme="dawn"]{
+  --text:#1f1c17 !important;
+  --dim:#463f35 !important;
+  --mute:#635a4c !important;
+  --parchment:#1f1c17 !important;
+  --gold:#7a5b1e !important;
+  --sky:#244c87 !important;
+  --sky-hi:#1b3b6b !important;
+  --border:#cfc2a8 !important;
+  --border-subtle:#dfd5c2 !important;
+}
+html[data-theme="dawn"] .nav{
+  background:rgba(252,249,242,.95) !important;
+  border-bottom-color:#d4c7ae !important;
+}
+html[data-theme="dawn"] .brand__sub,
+html[data-theme="dawn"] .brand__sep{color:#6a5f4d !important}
+html[data-theme="dawn"] .nav__links a{color:#2c271f !important}
+html[data-theme="dawn"] .nav__links a:hover,
+html[data-theme="dawn"] .nav__links a.is-active{color:#173d74 !important}
+html[data-theme="dawn"] .burger{background:#efe8d8 !important;border-color:#c6b89c !important}
+html[data-theme="dawn"] .burger span{background:#2a251d !important}
+html[data-theme="dawn"] .mobile-menu{background:#faf6ed !important;color:#1f1c17 !important}
+html[data-theme="dawn"] .mobile-menu a{color:#1f1c17 !important;border-color:#dfd5c2 !important}
+html[data-theme="dawn"] .hero__title,
+html[data-theme="dawn"] .h2,
+html[data-theme="dawn"] .h3,
+html[data-theme="dawn"] .eyebrow{color:#211d17 !important}
+html[data-theme="dawn"] .hero__title-accent{color:#78571a !important}
+html[data-theme="dawn"] .hero__sub,
+html[data-theme="dawn"] .lede,
+html[data-theme="dawn"] .resin-note{color:#463f35 !important}
+html[data-theme="dawn"] .hero__pfp-tag,
+html[data-theme="dawn"] .paimon-clock__bar{
+  background:#f5efe2 !important;color:#272118 !important;border-color:#bda87c !important;
+}
+html[data-theme="dawn"] .paimon-clock__phase{color:#156953 !important}
+html[data-theme="dawn"] .ribbon-tag{
+  background:#ede3ce !important;color:#3d2f17 !important;border-color:#bfa87a !important;
+}
+html[data-theme="dawn"] .ribbon-tag--sky{
+  background:#e1ebf9 !important;color:#1b3e73 !important;border-color:#9bb6de !important;
+}
+html[data-theme="dawn"] .btn,
+html[data-theme="dawn"] .btn-copy{
+  background:#efe8d8 !important;color:#241f18 !important;border-color:#c4b596 !important;
+}
+html[data-theme="dawn"] .btn:hover,
+html[data-theme="dawn"] .btn-copy:hover{
+  background:#e3d8c1 !important;color:#14110c !important;border-color:#9c8456 !important;
+}
+html[data-theme="dawn"] .btn--teal{
+  background:#234c82 !important;color:#ffffff !important;border-color:#1a3a66 !important;
+}
+html[data-theme="dawn"] .btn--teal:hover{background:#1b3c68 !important;color:#ffffff !important}
+html[data-theme="dawn"] .badge--teal{
+  background:#daf0e8 !important;color:#125946 !important;border-color:#7fb8a5 !important;
+}
+html[data-theme="dawn"] .badge--amber{
+  background:#faebd0 !important;color:#734a08 !important;border-color:#d6b06b !important;
+}
+html[data-theme="dawn"] .link-arrow--teal{color:#1b4b82 !important}
+html[data-theme="dawn"] .tool-card__icon{
+  background:#ece4d3 !important;color:#6e521b !important;border-color:#cbb995 !important;
+}
+html[data-theme="dawn"] .tool-card__icon svg{fill:#6e521b !important}
+html[data-theme="dawn"] .resin-bar,
+html[data-theme="dawn"] .gantt-track,
+html[data-theme="dawn"] .pity-track,
+html[data-theme="dawn"] .wchart-bar-track,
+html[data-theme="dawn"] .ak-bar{background:#e2d9c6 !important}
+
+/* Nations Ribbon in Dawn */
+html[data-theme="dawn"] .nations-ribbon{
+  background:linear-gradient(180deg, #ffffff 0%, #f5efe3 100%) !important;
+  border-color:#c8b58e !important;
+  box-shadow:inset 0 0 0 3px #ffffff, inset 0 0 0 4px rgba(184,159,111,.25) !important;
+}
+html[data-theme="dawn"] .nations-ribbon__head{color:#6e521b !important}
+html[data-theme="dawn"] .nat-chip{
+  background:#f8f4eb !important;border-color:#d6c9ae !important;color:#383127 !important;
+}
+html[data-theme="dawn"] .nat-chip svg{color:#5e6c82 !important}
+html[data-theme="dawn"] .nat-chip[aria-pressed="true"],
+html[data-theme="dawn"] .nat-chip:hover{
+  background:#efe4cb !important;border-color:#9e7d3c !important;color:#1f1911 !important;
+}
+html[data-theme="dawn"] .nat-chip[aria-pressed="true"] svg{color:#78571a !important}
+html[data-theme="dawn"] .nations-ribbon__lore{
+  background:#f2ebe0 !important;border-color:#d4c6aa !important;color:#3d352a !important;
+}
+html[data-theme="dawn"] .nations-ribbon__lore strong{color:#1f1911 !important}
+
+/* Party strip, Akasha cards & Reset guide in Dawn */
+html[data-theme="dawn"] .gi-party-strip__head,
+html[data-theme="dawn"] .gi-party-tile__name{color:#221d16 !important}
+html[data-theme="dawn"] .gi-party-tile{
+  background:#f9f5ec !important;border-color:#d2c4a8 !important;color:#221d16 !important;
+}
+html[data-theme="dawn"] .gi-party-tile__meta{color:#544b3e !important}
+html[data-theme="dawn"] .gi-party-tile__cta{color:#1e4d82 !important}
+html[data-theme="dawn"] .gi-party-tile__ava,
+html[data-theme="dawn"] .ak-card__ava{background:#e8dfcc !important}
+html[data-theme="dawn"] .ak-card__board,
+html[data-theme="dawn"] .ak-card__foot{color:#51483b !important}
+html[data-theme="dawn"] .ak-card__avg{color:#705218 !important}
+html[data-theme="dawn"] .ak-ach-chip--note{background:#efe9db !important;color:#4a4236 !important;border-color:#cfc2a8 !important}
+html[data-theme="dawn"] .ak-pill.ak-tier--god,html[data-theme="dawn"] .ag-tier--god{color:#6d3e00 !important;background:#fce7b8 !important;border-color:#c9922c !important}
+html[data-theme="dawn"] .ak-pill.ak-tier--gold,html[data-theme="dawn"] .ag-tier--gold{color:#63460b !important;background:#f7e9c4 !important;border-color:#bfa055 !important}
+html[data-theme="dawn"] .ak-pill.ak-tier--purple,html[data-theme="dawn"] .ag-tier--purple{color:#4e2780 !important;background:#ece2fa !important;border-color:#a582d4 !important}
+html[data-theme="dawn"] .ak-pill.ak-tier--blue,html[data-theme="dawn"] .ag-tier--blue{color:#1a467d !important;background:#dfecfb !important;border-color:#7ca4d6 !important}
+html[data-theme="dawn"] .ak-pill.ak-tier--mint,html[data-theme="dawn"] .ag-tier--mint{color:#135b46 !important;background:#daf2e9 !important;border-color:#6cb59c !important}
+html[data-theme="dawn"] .ak-pill.ak-tier--slate,html[data-theme="dawn"] .ag-tier--slate{color:#3c4452 !important;background:#e8ebf0 !important;border-color:#aeb8c7 !important}
+html[data-theme="dawn"] .reset-guide__tab{background:#efe8d8 !important;color:#3d352a !important;border-color:#cbbba0 !important}
+html[data-theme="dawn"] .reset-guide__tab[aria-selected="true"]{background:#362d21 !important;color:#fbf7ef !important;border-color:#362d21 !important}
+html[data-theme="dawn"] .reset-chk{background:#f7f2e7 !important;border-color:#d8cbb2 !important;color:#332c22 !important}
+html[data-theme="dawn"] .reset-chk strong{color:#1f1a13 !important}
+html[data-theme="dawn"] .reset-chk small{color:#5c5244 !important}
+
+/* Team DPS Calculator (#dps) in Dawn */
+html[data-theme="dawn"] .dps-panel,
+html[data-theme="dawn"] .dps-slot,
+html[data-theme="dawn"] .dps-er-card,
+html[data-theme="dawn"] .dps-rot-row,
+html[data-theme="dawn"] .dps-gantt,
+html[data-theme="dawn"] .dps-slider-row{
+  background:#f7f3ea !important;color:#221d16 !important;border-color:#d1c3a7 !important;
+}
+html[data-theme="dawn"] .dps-slot[aria-selected="true"]{
+  background:#ede3cd !important;border-color:#9e7d3c !important;
+}
+html[data-theme="dawn"] .dps-preset-btn,
+html[data-theme="dawn"] .dps-buff-chip,
+html[data-theme="dawn"] .dps-fx-chip,
+html[data-theme="dawn"] .dps-res-chip{
+  background:#efe8d9 !important;color:#2b241b !important;border-color:#c8b899 !important;
+}
+html[data-theme="dawn"] .dps-buff-chip[aria-pressed="true"],
+html[data-theme="dawn"] .dps-preset-btn[aria-pressed="true"],
+html[data-theme="dawn"] .dps-preset-btn.is-active{
+  background:#234c82 !important;color:#ffffff !important;border-color:#1a3a66 !important;
+}
+html[data-theme="dawn"] .dps-kpi__val,
+html[data-theme="dawn"] .dps-panel__title,
+html[data-theme="dawn"] .dps-slot__dps{color:#1e1913 !important}
+html[data-theme="dawn"] .dps-kpi__lbl,
+html[data-theme="dawn"] .dps-kpi__sub,
+html[data-theme="dawn"] .dps-slot__share,
+html[data-theme="dawn"] .dps-fx-ledger,
+html[data-theme="dawn"] .dps-share-legend{color:#4e4538 !important}
+html[data-theme="dawn"] .dps-er-warn{color:#9a3412 !important}
+html[data-theme="dawn"] .dps-rot-del{color:#8c2323 !important;border-color:#d8a3a3 !important}
+html[data-theme="dawn"] .dps-share-bar{background:#e2d9c6 !important}
+html[data-theme="dawn"] #dps-buff-badge{color:#1f4c85 !important}
+html[data-theme="dawn"] #dps-fx-count{color:#785513 !important}
+
+/* Phase Banners, Chronicled Wish & Timers (#livestream) in Dawn */
+html[data-theme="dawn"] .phase-banners__title,
+html[data-theme="dawn"] .phase-unit__name,
+html[data-theme="dawn"] .cd-num,
+html[data-theme="dawn"] .stream-status,
+html[data-theme="dawn"] .maint-progress__head{color:#1f1a13 !important}
+html[data-theme="dawn"] .phase-banners__sub{color:#52483b !important}
+html[data-theme="dawn"] .phase-col{
+  background:#f7f3e9 !important;border-color:#d1c2a5 !important;
+}
+html[data-theme="dawn"] .phase-col__dates{color:#52483b !important}
+html[data-theme="dawn"] .phase-col__tag--p2{
+  background:#dfeaf9 !important;color:#1a4075 !important;border-color:#93b2dc !important;
+}
+html[data-theme="dawn"] .phase-unit{
+  background:#ffffff !important;border-color:#cfc0a3 !important;color:#221c15 !important;
+}
+html[data-theme="dawn"] .phase-unit__sub{color:#4e4538 !important}
+html[data-theme="dawn"] .phase-unit__wish{color:#755517 !important}
+html[data-theme="dawn"] .phase-unit__stars{color:#b2821c !important}
+html[data-theme="dawn"] .phase-weap-chip{
+  background:#efe8d8 !important;color:#262018 !important;border-color:#c6b595 !important;
+}
+html[data-theme="dawn"] .chron-box{
+  background:linear-gradient(135deg, #f9f1e1 0%, #f5efe5 60%, #f0e8f5 100%) !important;
+  border-color:#bfa166 !important;
+}
+html[data-theme="dawn"] .chron-title{color:#5c4110 !important}
+html[data-theme="dawn"] .chron-rule{background:#efe5cf !important;color:#3d2f16 !important;border-color:#c4aa76 !important}
+html[data-theme="dawn"] .chron-unit{background:#ffffff !important;border-color:#d2c2a2 !important;color:#221c15 !important}
+html[data-theme="dawn"] .chron-unit[aria-pressed="true"]{background:#f5e9cb !important;border-color:#9e7728 !important}
+html[data-theme="dawn"] .chron-unit__nm{color:#1f1912 !important}
+html[data-theme="dawn"] .chron-unit__el{color:#544a3c !important}
+html[data-theme="dawn"] .chron-unit__sig{color:#785616 !important}
+html[data-theme="dawn"] .chron-path-bar{background:#f3ebda !important;color:#332a1f !important;border-color:#bfa470 !important}
+html[data-theme="dawn"] .chron-4star{color:#4d4336 !important}
+html[data-theme="dawn"] .chron-4chip{background:#ece2fa !important;color:#4a247a !important;border-color:#b292dc !important}
+
+/* Wishes / Tables / Codes / FAB in Dawn */
+html[data-theme="dawn"] .pkpi,
+html[data-theme="dawn"] .prob-box,
+html[data-theme="dawn"] .wish-footnote{background:#f8f4ea !important;color:#241e16 !important;border-color:#cfc1a6 !important}
+html[data-theme="dawn"] .tier-card[aria-pressed="true"]{background:#ede3cd !important;border-color:#9a7836 !important}
+html[data-theme="dawn"] th{background:#ede4d2 !important;color:#241e16 !important;border-color:#cbbba0 !important}
+html[data-theme="dawn"] td{background:#fcf9f2 !important;color:#241e16 !important;border-color:#e0d5c0 !important}
+html[data-theme="dawn"] .btt-fab{background:#332b20 !important;color:#fbf6ec !important;border-color:#b89f6f !important}
+html[data-theme="dawn"] .stream-live-banner{background:#d9f2e9 !important;color:#115340 !important;border-color:#6cb59c !important}
+html[data-theme="dawn"] .banner-tag,
+html[data-theme="dawn"] .banner-placeholder-pill{background:#efe8d8 !important;color:#2c251c !important;border-color:#c6b697 !important}
+html[data-theme="dawn"] .phase-unit__pill{background:rgba(16,23,38,.86) !important;color:#f5e6c4 !important;border-color:#d8c394 !important}
+html[data-theme="dawn"] .csg-wrap{--parchment:#f2ece1;--gold:#d8c394;color:#f2ece1}
+html[data-theme="dawn"] .csg-wrap .btn{background:#23314c !important;color:#f2ece1 !important;border-color:rgba(216,195,148,.42) !important}
+html[data-theme="dawn"] .csg-wrap .btn--gi-cream{background:#ece5d8 !important;color:#242a38 !important}
+html[data-theme="dawn"] .showcase-shell .btn{background:#22304b !important;color:#f2ece1 !important;border-color:rgba(216,195,148,.38) !important}
+html[data-theme="dawn"] .showcase-shell .btn--teal{background:#35598f !important;color:#ffffff !important}
+html[data-theme="dawn"] .showcase-shell .seg-pills{background:#121b2e !important;border-color:rgba(216,195,148,.3) !important}
+html[data-theme="dawn"] .showcase-shell .seg-pill{color:#b7c5dc !important}
+html[data-theme="dawn"] .showcase-shell .seg-pill[aria-selected="true"]{background:#ece5d8 !important;color:#1d2436 !important}
+html[data-theme="dawn"] .profile__banner{background:#1b2842 !important;color:#f2ece1 !important}
+html[data-theme="dawn"] .profile__banner *{color:#f2ece1}
+
+
+html[data-theme="dawn"] #dps-buff-badge{color:#1f4e8c !important}
+html[data-theme="dawn"] #dps-fx-count{color:#7c5616 !important}
+html[data-theme="dawn"] .phase-banners__sub{color:#4b4338 !important}
+html[data-theme="dawn"] #chron-path-bar span{color:#5e4214 !important}
+html[data-theme="dawn"] .chron-hdr svg,
+html[data-theme="dawn"] #paimon-clock-pill svg{color:#7c5a1f !important}
 </style>
 </head>
 <body>
@@ -2966,6 +3814,174 @@ html[data-theme="dawn"] .resin-btn:hover{background:#3b362e;color:#fbf9f4}
   </div>
 </div>
 
+<svg id="gi-sprites" xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <defs>
+    <linearGradient id="gi-g-primo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8fbff"/><stop offset="45%" stop-color="#9fe0ff"/><stop offset="100%" stop-color="#b7a7ff"/>
+    </linearGradient>
+    <linearGradient id="gi-g-ifate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7b4f0"/><stop offset="50%" stop-color="#d2d8ff"/><stop offset="100%" stop-color="#75b9ff"/>
+    </linearGradient>
+    <linearGradient id="gi-g-mora" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe799"/><stop offset="55%" stop-color="#e5a93c"/><stop offset="100%" stop-color="#b8781b"/>
+    </linearGradient>
+    <linearGradient id="gi-g-resin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dcf2ff"/><stop offset="55%" stop-color="#87c3f0"/><stop offset="100%" stop-color="#416b9c"/>
+    </linearGradient>
+    <linearGradient id="gi-g-ore" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2c4ff"/><stop offset="55%" stop-color="#b774e8"/><stop offset="100%" stop-color="#69349c"/>
+    </linearGradient>
+  </defs>
+  <!-- Primogem (image-35) -->
+  <symbol id="gi-primogem" viewBox="0 0 24 24">
+    <path d="M12 1.2 15.6 8.4 22.8 12 15.6 15.6 12 22.8 8.4 15.6 1.2 12 8.4 8.4Z" fill="url(#gi-g-primo)" stroke="#4c6b94" stroke-width="1"/>
+    <path d="M12 1.2 12 22.8M1.2 12 22.8 12" stroke="#ffffff" stroke-opacity=".55" stroke-width=".7"/>
+    <path d="M12 5.4 13.8 10.2 18.6 12 13.8 13.8 12 18.6 10.2 13.8 5.4 12 10.2 10.2Z" fill="#ffffff" fill-opacity=".68"/>
+  </symbol>
+  <!-- Intertwined Fate (image-45) -->
+  <symbol id="gi-fate-intertwined" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9.8" fill="none" stroke="url(#gi-g-ifate)" stroke-width="1.8"/>
+    <path d="M12 3.6 14.3 9.7 20.4 12 14.3 14.3 12 20.4 9.7 14.3 3.6 12 9.7 9.7Z" fill="url(#gi-g-ifate)" stroke="#6c5fa3" stroke-width=".65"/>
+    <path d="M3.2 13.8 C8 16.5 16 11.2 21.2 13.5" fill="none" stroke="#85c1ff" stroke-width="1.4" stroke-linecap="round"/>
+    <circle cx="15.2" cy="14.2" r="2.1" fill="#9fd0ff" stroke="#537ab8" stroke-width=".6"/>
+  </symbol>
+  <!-- Acquaint Fate (image-35) -->
+  <symbol id="gi-fate-acquaint" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9.6" fill="#294878" stroke="#9cd0ff" stroke-width="1.5"/>
+    <path d="M12 4.2 14.1 9.9 19.8 12 14.1 14.1 12 19.8 9.9 14.1 4.2 12 9.9 9.9Z" fill="#d9f0ff"/>
+  </symbol>
+  <!-- Original Resin (image-35) -->
+  <symbol id="gi-resin" viewBox="0 0 24 24">
+    <path d="M14.2 2.4A9.8 9.8 0 1 0 21.4 14a7.4 7.4 0 0 1-9.6-9.8c.7-.8 1.6-1.4 2.4-1.8Z" fill="url(#gi-g-resin)" stroke="#2e4d73" stroke-width="1"/>
+    <path d="M16.5 4.2 17.5 6.8 20.1 7.8 17.5 8.8 16.5 11.4 15.5 8.8 12.9 7.8 15.5 6.8Z" fill="#e6f6ff"/>
+  </symbol>
+  <!-- Mora Coin (image-35) -->
+  <symbol id="gi-mora" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10" fill="url(#gi-g-mora)" stroke="#8c5a12" stroke-width="1.2"/>
+    <circle cx="12" cy="12" r="7.5" fill="none" stroke="#fff0b8" stroke-width=".9"/>
+    <path d="M12 6.6 L16.7 14.8 H7.3 Z" fill="none" stroke="#8a560e" stroke-width="1.4" stroke-linejoin="round"/>
+    <circle cx="12" cy="12" r="1.6" fill="#fff4c4"/>
+  </symbol>
+  <!-- Hero's Wit Book (image-35) -->
+  <symbol id="gi-heros-wit" viewBox="0 0 24 24">
+    <rect x="4" y="3" width="16" height="18" rx="2.5" fill="#9e3b43" stroke="#e8c88c" stroke-width="1.2"/>
+    <rect x="6.5" y="5.5" width="11" height="13" rx="1.2" fill="none" stroke="#f4dfb0" stroke-width=".8"/>
+    <path d="M12 8 13.4 11 16.4 12 13.4 13 12 16 10.6 13 7.6 12 10.6 11Z" fill="#f7e7bf"/>
+  </symbol>
+  <!-- Mystic Enhancement Ore (image-35) -->
+  <symbol id="gi-ore" viewBox="0 0 24 24">
+    <polygon points="12,2 16,9 14,21 10,21 8,9" fill="url(#gi-g-ore)" stroke="#4c2375" stroke-width=".9"/>
+    <polygon points="5,8 9,12 8,21 4,19" fill="#c98cf5" stroke="#4c2375" stroke-width=".8"/>
+    <polygon points="19,7 20,18 16,21 15,12" fill="#9f5ad6" stroke="#4c2375" stroke-width=".8"/>
+  </symbol>
+  <!-- Daily Commission Star (image-44) -->
+  <symbol id="gi-commission" viewBox="0 0 24 24">
+    <path d="M12 1 15.8 6.8 22.8 12 15.8 17.2 12 23 8.2 17.2 1.2 12 8.2 6.8Z" fill="#b990f7" stroke="#c8ced9" stroke-width="1.1"/>
+    <path d="M12 5.2 18.2 12 12 18.8 5.8 12Z" fill="#593c8a"/>
+    <path d="M12 10.2 16 14.8 12 19 8 14.8Z" fill="#9d6ef5"/>
+    <path d="M12 13.4 14.4 16.2 12 19 9.6 16.2Z" fill="#e5d4ff"/>
+  </symbol>
+  <!-- Teleport Waypoint (image-43) -->
+  <symbol id="gi-waypoint" viewBox="0 0 24 24">
+    <path d="M12 2 L14 4.8 A6.6 6.6 0 0 1 17.6 12.6 L19.8 12.6 L12 22.4 L4.2 12.6 L6.4 12.6 A6.6 6.6 0 0 1 10 4.8 Z" fill="#f7f4ec" stroke="#464d59" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="12" cy="10.2" r="4.5" fill="#8ce2f7" stroke="#2d84c9" stroke-width="1.3"/>
+    <circle cx="10.4" cy="8.5" r="1" fill="#ffffff"/>
+    <polygon points="12,15.1 13.7,17.2 12,19.3 10.3,17.2" fill="#3a414d"/>
+  </symbol>
+  <!-- Paimon Time Compass (image-38) -->
+  <symbol id="gi-time-compass" viewBox="0 0 24 24">
+    <ellipse cx="12" cy="3.8" rx="2.7" ry="1.1" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <path d="M12 5 13.1 6.7 12 8 10.9 6.7Z" fill="currentColor"/>
+    <path d="M14.2 6.8 A7.8 7.8 0 1 1 9.8 6.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M17.8 8.2 13.6 15.8 6.2 19.8 10.4 12.2Z" fill="currentColor"/>
+    <path d="M12 12.4 13.4 13.9 12 15.4 10.6 13.9Z" fill="#3c615c"/>
+  </symbol>
+  <!-- 5 Weapon Type Emblems (image-41) -->
+  <symbol id="gi-w-sword" viewBox="0 0 24 24">
+    <polygon points="12,2.4 20.6,11 12,19.6 3.4,11" fill="none" stroke="currentColor" stroke-opacity=".42" stroke-width="1.4"/>
+    <path d="M19.5 3.5 L10 13 L7.6 11.4 L6.4 12.6 L9 14.5 L5.2 18.8 L6.2 19.8 L10.5 16 L12.4 18.6 L13.6 17.4 L12 15 L21.5 5.5 Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="gi-w-claymore" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1.8" stroke-dasharray="14 4"/>
+    <path d="M20.6 2.8 L15.8 4.4 L8.6 11.8 L6.4 10.2 L5.1 11.5 L8.3 14.7 L4 19.4 L5.2 20.6 L9.9 16.3 L13.1 19.5 L14.4 18.2 L12.8 16 L20.2 8.8 Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="gi-w-catalyst" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="7.4" fill="none" stroke="currentColor" stroke-opacity=".42" stroke-width="1.6"/>
+    <path d="M12 2.5 L14.4 9.6 L21.5 12 L14.4 14.4 L12 21.5 L9.6 14.4 L2.5 12 L9.6 9.6 Z" fill="currentColor"/>
+    <path d="M5.5 18.5 L12 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="gi-w-polearm" viewBox="0 0 24 24">
+    <polygon points="12,3 21,12 12,21 3,12" fill="none" stroke="currentColor" stroke-opacity=".38" stroke-width="1.5" stroke-dasharray="6 3"/>
+    <path d="M20.4 3.6 L14.2 6.8 L15.4 8 L4 19.4 L5.2 20.6 L16.6 9.2 L17.8 10.4 Z" fill="currentColor"/>
+    <path d="M12.2 8.8 L15.8 12.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="gi-w-bow" viewBox="0 0 24 24">
+    <path d="M5.5 6.5 C12 4.5 19.5 12 17.5 18.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="5.5" y1="6.5" x2="17.5" y2="18.5" stroke="currentColor" stroke-opacity=".5" stroke-width="1.1"/>
+    <path d="M4.2 19.8 L19.8 4.2 M15.2 4.2 H19.8 V8.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <!-- 9 Nation / Region Loading-Screen Diamond Emblems (image-37) -->
+  <symbol id="gi-nat-mondstadt" viewBox="0 0 40 40">
+    <polygon points="20,3 37,20 20,37 3,20" fill="none" stroke="currentColor" stroke-opacity=".42" stroke-width="1.2"/>
+    <circle cx="20" cy="18" r="2.6" fill="currentColor"/>
+    <path d="M20 15.2 16.8 7.5 23.2 7.5Z M22.6 17 30.2 13.2 31.2 19.4Z M21.6 20.2 27.6 26.8 22.6 29.2Z M18.4 20.2 12.4 26.8 17.4 29.2Z M17.4 17 9.8 13.2 8.8 19.4Z" fill="currentColor" fill-opacity=".86"/>
+    <path d="M17.5 28.5 L20 21.5 L22.5 28.5 Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <circle cx="20" cy="1.8" r="1.1" fill="currentColor"/><circle cx="20" cy="38.2" r="1.1" fill="currentColor"/>
+  </symbol>
+  <symbol id="gi-nat-liyue" viewBox="0 0 40 40">
+    <polygon points="20,3 37,20 20,37 3,20" fill="none" stroke="currentColor" stroke-opacity=".42" stroke-width="1.2"/>
+    <path d="M20 8 V31 M13 31 H27 M10 14 H30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <polygon points="20,6 23,10 20,14 17,10" fill="currentColor"/>
+    <polygon points="10,16 14,23 6,23" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <polygon points="10,20 12.5,24.5 10,27 7.5,24.5" fill="currentColor"/>
+    <polygon points="30,16 34,23 26,23" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <polygon points="30,20 32.5,24.5 30,27 27.5,24.5" fill="currentColor"/>
+  </symbol>
+  <symbol id="gi-nat-inazuma" viewBox="0 0 40 40">
+    <polygon points="20,3 37,20 20,37 3,20" fill="none" stroke="currentColor" stroke-opacity=".42" stroke-width="1.2"/>
+    <path d="M8 12 Q20 15.5 32 12 L30.8 15 Q20 17.5 9.2 15Z" fill="currentColor"/>
+    <rect x="10.5" y="17.8" width="19" height="2" fill="currentColor"/>
+    <rect x="13" y="14.8" width="2.6" height="15" fill="currentColor"/>
+    <rect x="24.4" y="14.8" width="2.6" height="15" fill="currentColor"/>
+    <circle cx="20" cy="24" r="3.6" fill="none" stroke="currentColor" stroke-opacity=".65" stroke-width="1.4"/>
+    <circle cx="20" cy="8.8" r="1.5" fill="currentColor"/>
+  </symbol>
+  <symbol id="gi-nat-sumeru" viewBox="0 0 40 40">
+    <polygon points="20,3 37,20 20,37 3,20" fill="none" stroke="currentColor" stroke-opacity=".42" stroke-width="1.2"/>
+    <path d="M20 7 C14 11 11 16 13 22 C15 24 18 24 20 26 C22 24 25 24 27 22 C29 16 26 11 20 7Z" fill="currentColor" fill-opacity=".86"/>
+    <path d="M20 12 V31 M20 18 L15 15 M20 20 L25 16" stroke="#101829" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M16 31 Q20 26 24 31Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="gi-nat-fontaine" viewBox="0 0 40 40">
+    <polygon points="20,3 37,20 20,37 3,20" fill="none" stroke="currentColor" stroke-opacity=".42" stroke-width="1.2"/>
+    <path d="M20 9 V30 M11 30 H29 M20 12 C13 12 11 18 11 26 M20 12 C27 12 29 18 29 26 M20 17 C15.5 17 15 22 15 28 M20 17 C24.5 17 25 22 25 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    <circle cx="20" cy="8.5" r="2" fill="currentColor"/>
+  </symbol>
+  <symbol id="gi-nat-natlan" viewBox="0 0 40 40">
+    <polygon points="20,3 37,20 20,37 3,20" fill="none" stroke="currentColor" stroke-opacity=".42" stroke-width="1.2"/>
+    <circle cx="20" cy="14" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <polygon points="7,26 20,12 33,26 20,34" fill="currentColor" fill-opacity=".8"/>
+    <path d="M14 26 L20 18 L26 26 Z" fill="#101829" fill-opacity=".5"/>
+  </symbol>
+  <symbol id="gi-nat-snezhnaya" viewBox="0 0 40 40">
+    <polygon points="20,3 37,20 20,37 3,20" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.3"/>
+    <polygon points="7,22 16,10 22,18 27,13 33,22" fill="currentColor"/>
+    <path d="M20 24.5 V33.5 M16 26.8 L24 31.2 M24 26.8 L16 31.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="26.5" cy="9.5" r="1.4" fill="currentColor"/>
+  </symbol>
+  <symbol id="gi-nat-teapot" viewBox="0 0 40 40">
+    <polygon points="20,3 37,20 20,37 3,20" fill="none" stroke="currentColor" stroke-opacity=".42" stroke-width="1.2"/>
+    <ellipse cx="20" cy="22" rx="9.5" ry="6.2" fill="currentColor"/>
+    <path d="M14 16 Q20 12 26 16" fill="none" stroke="currentColor" stroke-width="2"/>
+    <circle cx="20" cy="13" r="1.5" fill="currentColor"/>
+    <path d="M29 19 C33 19 33 25 28.5 25 M10.5 21 C7.5 19.5 7 16.5 9 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="gi-nat-chasm" viewBox="0 0 40 40">
+    <polygon points="20,3 37,20 20,37 3,20" fill="none" stroke="currentColor" stroke-opacity=".42" stroke-width="1.2"/>
+    <path d="M12 31 L18 16 L24 31 M10 31 H26 M14 23 L32 10 M32 10 V22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="18" cy="24.5" r="2.2" fill="currentColor"/>
+  </symbol>
+</svg>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="site-nav">
@@ -3065,28 +4081,70 @@ html[data-theme="dawn"] .resin-btn:hover{background:#3b362e;color:#fbf9f4}
         </div>
 
         <div class="hero__crest">
-          <svg class="hero__astrolabe" viewBox="0 0 280 280" width="280" height="280" fill="none" aria-hidden="true">
-            <circle cx="140" cy="140" r="132" stroke="#9cc6f8" stroke-opacity="0.24" stroke-width="1"/>
-            <circle cx="140" cy="140" r="114" stroke="#d3bc8e" stroke-opacity="0.5" stroke-width="1.2" stroke-dasharray="3 7"/>
-            <circle cx="140" cy="140" r="92" stroke="#9cc6f8" stroke-opacity="0.34" stroke-width="1.1"/>
-            <path d="M140 6 L148 40 L140 50 L132 40 Z" fill="#ece5d8" fill-opacity="0.28" stroke="#d3bc8e" stroke-opacity="0.82" stroke-width="1"/>
-            <path d="M140 274 L148 240 L140 230 L132 240 Z" fill="#ece5d8" fill-opacity="0.28" stroke="#d3bc8e" stroke-opacity="0.82" stroke-width="1"/>
-            <path d="M6 140 L40 148 L50 140 L40 132 Z" fill="#ece5d8" fill-opacity="0.28" stroke="#d3bc8e" stroke-opacity="0.82" stroke-width="1"/>
-            <path d="M274 140 L240 148 L230 140 L240 132 Z" fill="#ece5d8" fill-opacity="0.28" stroke="#d3bc8e" stroke-opacity="0.82" stroke-width="1"/>
-            <g stroke="#d3bc8e" stroke-opacity="0.48" stroke-width="1.1">
-              <line x1="56" y1="56" x2="224" y2="224"/>
-              <line x1="224" y1="56" x2="56" y2="224"/>
-            </g>
-            <polygon points="140,42 238,140 140,238 42,140" stroke="#d3bc8e" stroke-opacity="0.32" stroke-width="1"/>
-          </svg>
-          <a class="hero__pfp-ring" href="https://github.com/loxdpsy" target="_blank" rel="noopener noreferrer" aria-label="Haytam (@loxdpsy) on GitHub">
-            <img id="hero-gh-pfp" src="https://github.com/loxdpsy.png?size=320" alt="Haytam (@loxdpsy) GitHub profile picture" width="144" height="144" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://enka.network/ui/UI_AvatarIcon_SkirkNew.png';">
-            <span class="hero__pfp-gem hero__pfp-gem--t" aria-hidden="true"></span>
-            <span class="hero__pfp-gem hero__pfp-gem--b" aria-hidden="true"></span>
-          </a>
+          <div class="paimon-clock" id="paimon-time-wheel" aria-label="Interactive Genshin Impact Teyvat Time Clock">
+            <svg class="paimon-clock__svg" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+              <!-- Outer slow-spinning astrolabe filigree -->
+              <g class="paimon-clock__outer">
+                <circle cx="160" cy="160" r="150" stroke="#9cc6f8" stroke-opacity="0.22" stroke-width="1"/>
+                <circle cx="160" cy="160" r="136" stroke="#d8c394" stroke-opacity="0.48" stroke-width="1.1" stroke-dasharray="3 7"/>
+                <polygon points="160,12 164,20 160,24 156,20" fill="#d8c394" fill-opacity=".85"/>
+                <polygon points="160,308 164,300 160,296 156,300" fill="#d8c394" fill-opacity=".85"/>
+                <polygon points="12,160 20,164 24,160 20,156" fill="#d8c394" fill-opacity=".85"/>
+                <polygon points="308,160 300,164 296,160 300,156" fill="#d8c394" fill-opacity=".85"/>
+              </g>
+              <!-- Official Paimon Time Compass teal halo & thick broken ring (image-38.png) -->
+              <ellipse cx="160" cy="27" rx="22" ry="8.5" stroke="#ece5d8" stroke-width="3.2" stroke-opacity=".86"/>
+              <path d="M160 36 L168 50 L160 58 L152 50 Z" fill="#ece5d8" fill-opacity=".92"/>
+              <circle cx="160" cy="160" r="108" fill="#4f7872" fill-opacity="0.22"/>
+              <path d="M180 54 A108 108 0 1 1 140 54" stroke="#ece5d8" stroke-opacity="0.72" stroke-width="9" stroke-linecap="butt"/>
+              <circle cx="160" cy="160" r="95" stroke="#d8c394" stroke-opacity="0.46" stroke-width="1.1"/>
+              <!-- Cardinal grey-gold triangles (image-38.png) -->
+              <polygon points="160,67 171,86 149,86" fill="#aeb6be" fill-opacity=".68"/>
+              <polygon points="160,253 171,234 149,234" fill="#aeb6be" fill-opacity=".68"/>
+              <polygon points="67,160 86,149 86,171" fill="#aeb6be" fill-opacity=".68"/>
+              <polygon points="253,160 234,149 234,171" fill="#aeb6be" fill-opacity=".68"/>
+              <!-- Rotating 24h hour ticks + Sun / Moon orbit -->
+              <g class="paimon-clock__dial" id="paimon-clock-dial">
+                <g stroke="#d8c394" stroke-opacity=".62" stroke-width="1.3">
+                  <line x1="160" y1="50" x2="160" y2="59"/><line x1="160" y1="261" x2="160" y2="270"/>
+                  <line x1="50" y1="160" x2="59" y2="160"/><line x1="261" y1="160" x2="270" y2="160"/>
+                  <line x1="215" y1="65" x2="210" y2="73"/><line x1="255" y1="105" x2="247" y2="110"/>
+                  <line x1="255" y1="215" x2="247" y2="210"/><line x1="215" y1="255" x2="210" y2="247"/>
+                  <line x1="105" y1="255" x2="110" y2="247"/><line x1="65" y1="215" x2="73" y2="210"/>
+                  <line x1="65" y1="105" x2="73" y2="110"/><line x1="105" y1="65" x2="110" y2="73"/>
+                </g>
+                <!-- Sun at 12:00 top -->
+                <g transform="translate(160 39)">
+                  <circle r="7.5" fill="#18253d" stroke="#f5d284" stroke-width="1.3"/>
+                  <circle r="3.6" fill="#f5d284"/>
+                </g>
+                <!-- Crescent Moon at 00:00 bottom -->
+                <g transform="translate(160 281)">
+                  <circle r="7.5" fill="#18253d" stroke="#9cc6f8" stroke-width="1.3"/>
+                  <path d="M1.2 -3.6 A4 4 0 1 0 1.2 3.6 A3 3 0 1 1 1.2 -3.6 Z" fill="#cde4ff"/>
+                </g>
+              </g>
+              <!-- Diagonal sweeping Paimon diamond compass needle (image-38.png) -->
+              <g class="paimon-clock__needle" id="paimon-clock-needle">
+                <path d="M160 56 L186 160 L160 264 L134 160 Z" fill="#ece5d8" fill-opacity="0.22" stroke="#f2ece1" stroke-opacity="0.88" stroke-width="1.6"/>
+                <path d="M160 56 L174 128 L160 118 L146 128 Z" fill="#f5d284" fill-opacity="0.92"/>
+              </g>
+            </svg>
+            <a class="hero__pfp-ring" href="https://github.com/loxdpsy" target="_blank" rel="noopener noreferrer" aria-label="Haytam (@loxdpsy) on GitHub">
+              <img id="hero-gh-pfp" src="https://github.com/loxdpsy.png?size=320" alt="Haytam (@loxdpsy) GitHub profile picture" width="138" height="138" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://enka.network/ui/UI_AvatarIcon_SkirkNew.png';">
+              <span class="hero__pfp-gem hero__pfp-gem--t" aria-hidden="true"></span>
+              <span class="hero__pfp-gem hero__pfp-gem--b" aria-hidden="true"></span>
+            </a>
+          </div>
           <a class="hero__pfp-tag" href="https://github.com/loxdpsy" target="_blank" rel="noopener noreferrer">
             <i aria-hidden="true"></i> @loxdpsy <i aria-hidden="true"></i>
           </a>
+          <div class="paimon-clock__bar" title="Teyvat Time Wheel — click +6h to advance the sky clock just like Paimon Menu">
+            <svg class="gi-ico gi-ico--sm" style="color:#d8c394"><use href="#gi-time-compass"/></svg>
+            <span id="paimon-clock-time">--:--</span>
+            <span class="paimon-clock__phase" id="paimon-clock-phase">NIGHT</span>
+            <button class="paimon-clock__btn" id="paimon-clock-spin" type="button">+6h</button>
+          </div>
         </div>
       </div>
 
@@ -3108,6 +4166,28 @@ html[data-theme="dawn"] .resin-btn:hover{background:#3b362e;color:#fbf9f4}
           <dd id="meta-region">Morocco <small>EU / Global</small></dd>
         </div>
       </dl>
+
+      <div class="nations-ribbon" id="nations-ribbon" aria-label="Regions and Realms of Teyvat">
+        <div class="nations-ribbon__head">
+          <span><svg class="gi-ico gi-ico--sm" style="margin-right:6px"><use href="#gi-waypoint"/></svg>Regions &amp; Realms of Teyvat</span>
+          <span class="gi-rune-strip" data-teyvat="TEYVAT"></span>
+        </div>
+        <div class="nations-ribbon__row" id="nations-ribbon-row" role="group" aria-label="Select a Teyvat region">
+          <button class="nat-chip" type="button" data-nat="mondstadt" aria-pressed="false"><svg><use href="#gi-nat-mondstadt"/></svg><span>Mondstadt</span></button>
+          <button class="nat-chip" type="button" data-nat="liyue" aria-pressed="false"><svg><use href="#gi-nat-liyue"/></svg><span>Liyue</span></button>
+          <button class="nat-chip" type="button" data-nat="inazuma" aria-pressed="false"><svg><use href="#gi-nat-inazuma"/></svg><span>Inazuma</span></button>
+          <button class="nat-chip" type="button" data-nat="sumeru" aria-pressed="false"><svg><use href="#gi-nat-sumeru"/></svg><span>Sumeru</span></button>
+          <button class="nat-chip" type="button" data-nat="fontaine" aria-pressed="false"><svg><use href="#gi-nat-fontaine"/></svg><span>Fontaine</span></button>
+          <button class="nat-chip" type="button" data-nat="natlan" aria-pressed="false"><svg><use href="#gi-nat-natlan"/></svg><span>Natlan</span></button>
+          <button class="nat-chip nat-chip--active-patch" type="button" data-nat="snezhnaya" aria-pressed="true"><svg><use href="#gi-nat-snezhnaya"/></svg><span>Snezhnaya</span></button>
+          <button class="nat-chip" type="button" data-nat="teapot" aria-pressed="false"><svg><use href="#gi-nat-teapot"/></svg><span>Serenitea Pot</span></button>
+          <button class="nat-chip" type="button" data-nat="chasm" aria-pressed="false"><svg><use href="#gi-nat-chasm"/></svg><span>The Chasm</span></button>
+        </div>
+        <div class="nations-ribbon__lore" id="nations-ribbon-lore">
+          <span><strong>Snezhnaya</strong> &middot; Active Patch v7.3 <em>The World She Loves</em> &middot; Cryo Archon Anastasya &amp; Zapolyarny Palace</span>
+          <span style="font-family:var(--mono);font-size:10.5px;color:var(--gold)">Units: Anastasya, Danica, Vodyanitsa</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -3540,6 +4620,14 @@ html[data-theme="dawn"] .resin-btn:hover{background:#3b362e;color:#fbf9f4}
             </div>
           </div>
           <p class="resin-note" id="reset-server-label">America (UTC-5) &middot; Fixed HoYoverse server reset time (no DST).</p>
+          <div class="reset-guide" id="reset-guide">
+            <div class="reset-guide__tabs" role="tablist" aria-label="What resets breakdown">
+              <button class="reset-guide__tab" type="button" role="tab" data-rg="daily" aria-selected="true"><svg class="gi-ico gi-ico--sm" style="margin-right:3px"><use href="#gi-commission"/></svg>Daily (04:00)</button>
+              <button class="reset-guide__tab" type="button" role="tab" data-rg="weekly" aria-selected="false"><svg class="gi-ico gi-ico--sm" style="margin-right:3px"><use href="#gi-resin"/></svg>Weekly (Mon)</button>
+              <button class="reset-guide__tab" type="button" role="tab" data-rg="monthly" aria-selected="false"><svg class="gi-ico gi-ico--sm" style="margin-right:3px"><use href="#gi-fate-intertwined"/></svg>Monthly &amp; Endgame</button>
+            </div>
+            <div class="reset-guide__list" id="reset-guide-list"></div>
+          </div>
         </article>
       </div>
 
@@ -3687,7 +4775,7 @@ html[data-theme="dawn"] .resin-btn:hover{background:#3b362e;color:#fbf9f4}
       </header>
 
       <div class="showcase-shell" id="showcase-shell" data-element="Cryo" tabindex="0" aria-label="Interactive character and weapon showcase. Use left and right arrow keys to switch entries.">
-        <div class="showcase-bar">
+        <div class="showcase-bar" style="flex-wrap:wrap;gap:10px">
           <div class="showcase-heading" role="tablist" aria-label="Showcase mode">
             <svg class="showcase-heading__crest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <polygon points="12,2 22,12 12,22 2,12"/>
@@ -3698,9 +4786,96 @@ html[data-theme="dawn"] .resin-btn:hover{background:#3b362e;color:#fbf9f4}
             <button class="showcase-mode-tab" id="sc-mode-weap" type="button" role="tab" aria-selected="false">Weapon</button>
           </div>
 
-          <div class="seg-pills" role="tablist" aria-label="Showcase source">
-            <button class="seg-pill" id="sc-src-v73" type="button" role="tab" aria-selected="true">Version 7.3 Preview</button>
-            <button class="seg-pill" id="sc-src-enka" type="button" role="tab" aria-selected="false">My Showcase (4)</button>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+            <div class="seg-pills" id="sc-layout-pills" role="tablist" aria-label="Character layout style">
+              <button class="seg-pill" id="sc-lay-guide" type="button" role="tab" aria-selected="true" title="3-column interactive Build Sheet (Artifacts, Weapons, Level Slider &amp; Teams)">Build Sheet</button>
+              <button class="seg-pill" id="sc-lay-classic" type="button" role="tab" aria-selected="false" title="Classic story card &amp; lore view">Classic Card</button>
+            </div>
+            <div class="seg-pills" role="tablist" aria-label="Showcase source">
+              <button class="seg-pill" id="sc-src-v73" type="button" role="tab" aria-selected="true">Version 7.3 Preview</button>
+              <button class="seg-pill" id="sc-src-enka" type="button" role="tab" aria-selected="false">My Showcase (4)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Column Interactive Character Build Sheet (inspired by Keqing guide layout) -->
+        <div class="csg-wrap" id="csg-build-sheet" aria-label="Interactive 3-column Character Build Sheet">
+          <div class="csg-topbar">
+            <div class="csg-top-tabs" role="tablist" aria-label="Build sheet tabs">
+              <button class="csg-top-tab" type="button" role="tab" data-csgtab="build" aria-selected="true">Artifacts &amp; Weapons</button>
+              <button class="csg-top-tab" type="button" role="tab" data-csgtab="teams" aria-selected="false">Recommended Teams</button>
+            </div>
+            <div class="csg-roles" id="csg-roles" role="tablist" aria-label="Build role"></div>
+            <div class="csg-brand-r">
+              <span class="gi-rune-strip" id="csg-runes"></span>
+              <span class="csg-name" id="csg-name">ANASTASYA</span>
+              <button class="csg-fav" id="csg-fav" type="button" aria-pressed="false" title="Favorite character" aria-label="Toggle favorite character">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.2-9.2C1.2 8.2 3.3 4.5 7 4.5c2.1 0 3.8 1.1 5 2.8 1.2-1.7 2.9-2.8 5-2.8 3.7 0 5.8 3.7 4.2 7.3C19 16.5 12 21 12 21Z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="csg-grid" id="csg-pane-build">
+            <div class="csg-left">
+              <h4 class="csg-col-title"><span>Artifacts</span><span id="csg-art-tag" style="font-family:var(--mono);font-size:9.5px;color:#9eb0cb">BiS Ranked</span></h4>
+              <div class="csg-card-list" id="csg-art-list"></div>
+              <h4 class="csg-col-title"><span>Weapons</span><span style="font-family:var(--mono);font-size:9.5px;color:#9eb0cb">Click for specs</span></h4>
+              <div class="csg-card-list" id="csg-weap-list"></div>
+            </div>
+
+            <div class="csg-stage">
+              <span class="csg-badge-tl" id="csg-weap-crest" title="Weapon Type"></span>
+              <span class="csg-badge-tr" id="csg-elem-crest" title="Vision / Element"></span>
+              <div class="csg-art-box">
+                <svg class="csg-crosshair" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+                  <circle cx="160" cy="160" r="142" stroke="#d8c394" stroke-opacity=".5" stroke-width="1"/>
+                  <circle cx="160" cy="160" r="118" stroke="#9cc6f8" stroke-opacity=".3" stroke-width="1" stroke-dasharray="4 7"/>
+                  <line x1="8" y1="160" x2="36" y2="160" stroke="#d8c394" stroke-width="1.2"/>
+                  <line x1="284" y1="160" x2="312" y2="160" stroke="#d8c394" stroke-width="1.2"/>
+                  <line x1="160" y1="8" x2="160" y2="36" stroke="#d8c394" stroke-width="1.2"/>
+                  <line x1="160" y1="284" x2="160" y2="312" stroke="#d8c394" stroke-width="1.2"/>
+                </svg>
+                <img class="csg-hero-img" id="csg-hero-img" alt="" referrerpolicy="no-referrer">
+              </div>
+              <div class="csg-mats" id="csg-mats" aria-label="Ascension and talent materials"></div>
+            </div>
+
+            <div class="csg-right">
+              <div class="csg-lvl-box">
+                <div class="csg-lvl-head">
+                  <span id="csg-lvl-lbl">Lv. 90</span>
+                  <span id="csg-rank-pill" style="font-size:9.8px;color:#8df8eb"></span>
+                </div>
+                <input class="csg-slider" id="csg-lvl-slider" type="range" min="1" max="90" value="90" aria-label="Preview character level">
+                <div class="csg-stat-bar"><span class="csg-stat-bar__k">HP</span><div class="csg-stat-bar__track"><div class="csg-stat-bar__fill" id="csg-bar-hp"></div></div><span class="csg-stat-bar__v" id="csg-val-hp">—</span></div>
+                <div class="csg-stat-bar"><span class="csg-stat-bar__k">ATK</span><div class="csg-stat-bar__track"><div class="csg-stat-bar__fill" id="csg-bar-atk"></div></div><span class="csg-stat-bar__v" id="csg-val-atk">—</span></div>
+                <div class="csg-stat-bar"><span class="csg-stat-bar__k">DEF</span><div class="csg-stat-bar__track"><div class="csg-stat-bar__fill" id="csg-bar-def"></div></div><span class="csg-stat-bar__v" id="csg-val-def">—</span></div>
+              </div>
+              <h4 class="csg-col-title"><span>Priority Main Stats</span></h4>
+              <div class="csg-pri-card" id="csg-main-stats"></div>
+              <h4 class="csg-col-title"><span>Priority Substats</span></h4>
+              <div class="csg-pri-card"><ul class="csg-sub-list" id="csg-sub-stats"></ul></div>
+            </div>
+
+            <div class="csg-weap-pop" id="csg-weap-pop" hidden>
+              <div class="csg-weap-pop__head">
+                <span class="csg-weap-pop__title" id="csg-wp-title">—</span>
+                <button class="csg-weap-pop__x" id="csg-wp-close" type="button" aria-label="Close weapon details">&times;</button>
+              </div>
+              <div class="csg-weap-pop__stat" id="csg-wp-atk"></div>
+              <div class="csg-weap-pop__stat" id="csg-wp-sub"></div>
+              <p class="csg-weap-pop__desc" id="csg-wp-desc"></p>
+            </div>
+          </div>
+
+          <div class="csg-teams" id="csg-pane-teams" hidden></div>
+
+          <div class="csg-footer">
+            <div class="sc-thumbs-row" id="csg-thumbs-row" style="min-height:66px !important;margin:0 !important"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+              <button class="btn btn--gi-cream btn--sm" id="csg-open-modal" type="button">Inspect Live In-Game Screen</button>
+              <button class="btn btn--sm" id="csg-open-arts" type="button">5pc Artifact Ratings</button>
+            </div>
           </div>
         </div>
 
@@ -3954,6 +5129,36 @@ html[data-theme="dawn"] .resin-btn:hover{background:#3b362e;color:#fbf9f4}
         </p>
       </header>
 
+      <div class="gi-handbook" id="cal-handbook">
+        <svg class="gi-handbook__corner gi-handbook__corner--tl" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 22 V5 Q2 2 5 2 H22 L17 7 H7 V17 Z" fill="#c7a25c" stroke="#57411c" stroke-width="1"/><circle cx="7.5" cy="7.5" r="1.7" fill="#fff1c4"/></svg>
+        <svg class="gi-handbook__corner gi-handbook__corner--tr" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 22 V5 Q2 2 5 2 H22 L17 7 H7 V17 Z" fill="#c7a25c" stroke="#57411c" stroke-width="1"/><circle cx="7.5" cy="7.5" r="1.7" fill="#fff1c4"/></svg>
+        <svg class="gi-handbook__corner gi-handbook__corner--bl" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 22 V5 Q2 2 5 2 H22 L17 7 H7 V17 Z" fill="#c7a25c" stroke="#57411c" stroke-width="1"/><circle cx="7.5" cy="7.5" r="1.7" fill="#fff1c4"/></svg>
+        <svg class="gi-handbook__corner gi-handbook__corner--br" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 22 V5 Q2 2 5 2 H22 L17 7 H7 V17 Z" fill="#c7a25c" stroke="#57411c" stroke-width="1"/><circle cx="7.5" cy="7.5" r="1.7" fill="#fff1c4"/></svg>
+        <svg class="gi-handbook__quill" viewBox="0 0 44 142" aria-hidden="true">
+          <path d="M12 138 C14 96 22 48 36 6 C22 14 8 42 5 74 C3 95 7 110 12 118" fill="#5e5294" fill-opacity=".85" stroke="#c8c2f0" stroke-width=".9"/>
+          <path d="M12 138 C16 96 24 46 36 6" fill="none" stroke="#f0e7d4" stroke-width="1.4"/>
+          <circle cx="32" cy="116" r="2.2" fill="#e8d8ff" fill-opacity=".6"/>
+          <circle cx="37" cy="102" r="1.4" fill="#e8d8ff" fill-opacity=".45"/>
+        </svg>
+        <svg class="gi-handbook__key" viewBox="0 0 36 86" aria-hidden="true">
+          <circle cx="18" cy="18" r="10" fill="none" stroke="#b9c3d4" stroke-width="3"/>
+          <circle cx="18" cy="18" r="4" fill="#d8c394"/>
+          <path d="M18 28 V76 M18 58 H27 M18 68 H24" stroke="#b9c3d4" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="gi-handbook__pages">
+          <div class="gi-handbook__header">
+            <span class="gi-handbook__label">
+              <svg class="gi-ico gi-ico--lg"><use href="#gi-commission"/></svg>
+              Adventurer&apos;s Handbook &middot; Event Chronicle
+              <span class="gi-rune-strip" data-teyvat="EVENTS"></span>
+            </span>
+            <div class="gi-handbook__tabs">
+              <a class="gi-handbook__tab is-on" href="#calendar"><svg class="gi-ico gi-ico--sm"><use href="#gi-primogem"/></svg>Events</a>
+              <a class="gi-handbook__tab" href="#wishes"><svg class="gi-ico gi-ico--sm"><use href="#gi-fate-intertwined"/></svg>Wishes</a>
+              <a class="gi-handbook__tab" href="#gi-companion-suite"><svg class="gi-ico gi-ico--sm"><use href="#gi-resin"/></svg>Domains</a>
+              <button class="gi-handbook__tab" type="button" data-book-paper="cal-handbook" aria-pressed="false">Parchment Paper</button>
+            </div>
+          </div>
       <div class="cal-toolbar">
         <div class="seg-pills" id="cal-filters" role="tablist" aria-label="Filter calendar events">
           <button class="seg-pill" type="button" role="tab" data-cat="all" aria-selected="true">All</button>
@@ -3964,7 +5169,7 @@ html[data-theme="dawn"] .resin-btn:hover{background:#3b362e;color:#fbf9f4}
 
         <div class="cal-summary">
           <span class="badge badge--teal" id="cal-sync-badge" title="Auto-synced every 2h from HoYoLAB Global announcements + live local countdown clock">Auto-Synced 2h &middot; Live Clock</span>
-          <span class="badge badge--gold" id="cal-primo-total">2,550+ Primogems</span>
+          <span class="badge badge--gold" id="cal-primo-total"><svg class="gi-ico gi-ico--sm" style="margin-right:4px"><use href="#gi-primogem"/></svg>2,550+ Primogems</span>
           <label class="cal-toggle">
             <input type="checkbox" id="cal-hide-ended">
             <span>Hide ended</span>
@@ -3994,6 +5199,8 @@ html[data-theme="dawn"] .resin-btn:hover{background:#3b362e;color:#fbf9f4}
       </div>
 
       <div class="cal-grid" id="cal-grid"></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -4014,6 +5221,37 @@ html[data-theme="dawn"] .resin-btn:hover{background:#3b362e;color:#fbf9f4}
         </p>
       </header>
 
+      <div class="gi-handbook" id="wish-handbook">
+        <svg class="gi-handbook__corner gi-handbook__corner--tl" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 22 V5 Q2 2 5 2 H22 L17 7 H7 V17 Z" fill="#c7a25c" stroke="#57411c" stroke-width="1"/><circle cx="7.5" cy="7.5" r="1.7" fill="#fff1c4"/></svg>
+        <svg class="gi-handbook__corner gi-handbook__corner--tr" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 22 V5 Q2 2 5 2 H22 L17 7 H7 V17 Z" fill="#c7a25c" stroke="#57411c" stroke-width="1"/><circle cx="7.5" cy="7.5" r="1.7" fill="#fff1c4"/></svg>
+        <svg class="gi-handbook__corner gi-handbook__corner--bl" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 22 V5 Q2 2 5 2 H22 L17 7 H7 V17 Z" fill="#c7a25c" stroke="#57411c" stroke-width="1"/><circle cx="7.5" cy="7.5" r="1.7" fill="#fff1c4"/></svg>
+        <svg class="gi-handbook__corner gi-handbook__corner--br" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 22 V5 Q2 2 5 2 H22 L17 7 H7 V17 Z" fill="#c7a25c" stroke="#57411c" stroke-width="1"/><circle cx="7.5" cy="7.5" r="1.7" fill="#fff1c4"/></svg>
+        <svg class="gi-handbook__quill" viewBox="0 0 44 142" aria-hidden="true">
+          <path d="M12 138 C14 96 22 48 36 6 C22 14 8 42 5 74 C3 95 7 110 12 118" fill="#5e5294" fill-opacity=".85" stroke="#c8c2f0" stroke-width=".9"/>
+          <path d="M12 138 C16 96 24 46 36 6" fill="none" stroke="#f0e7d4" stroke-width="1.4"/>
+          <circle cx="32" cy="116" r="2.2" fill="#e8d8ff" fill-opacity=".6"/>
+          <circle cx="37" cy="102" r="1.4" fill="#e8d8ff" fill-opacity=".45"/>
+        </svg>
+        <svg class="gi-handbook__key" viewBox="0 0 36 86" aria-hidden="true">
+          <circle cx="18" cy="18" r="10" fill="none" stroke="#b9c3d4" stroke-width="3"/>
+          <circle cx="18" cy="18" r="4" fill="#d8c394"/>
+          <path d="M18 28 V76 M18 58 H27 M18 68 H24" stroke="#b9c3d4" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="gi-handbook__pages">
+          <div class="gi-handbook__header">
+            <span class="gi-handbook__label">
+              <svg class="gi-ico gi-ico--lg"><use href="#gi-fate-intertwined"/></svg>
+              Adventurer&apos;s Handbook &middot; Wish &amp; Primogem Ledger
+              <svg class="gi-ico gi-ico--sm"><use href="#gi-primogem"/></svg>
+              <span class="gi-rune-strip" data-teyvat="WISHES"></span>
+            </span>
+            <div class="gi-handbook__tabs">
+              <a class="gi-handbook__tab" href="#calendar"><svg class="gi-ico gi-ico--sm"><use href="#gi-commission"/></svg>Events</a>
+              <a class="gi-handbook__tab is-on" href="#wishes"><svg class="gi-ico gi-ico--sm"><use href="#gi-fate-intertwined"/></svg>Wishes</a>
+              <a class="gi-handbook__tab" href="#codes-panel"><svg class="gi-ico gi-ico--sm"><use href="#gi-mora"/></svg>Codes</a>
+              <button class="gi-handbook__tab" type="button" data-book-paper="wish-handbook" aria-pressed="false">Parchment Paper</button>
+            </div>
+          </div>
       <div class="wish-shell reveal" id="wish-shell">
         <div class="wish-topbar">
           <div class="seg-pills" id="wish-mode-tabs" role="tablist" aria-label="Calculator view">
@@ -4386,6 +5624,8 @@ html[data-theme="dawn"] .resin-btn:hover{background:#3b362e;color:#fbf9f4}
           </span>
         </div>
       </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -4458,97 +5698,243 @@ html[data-theme="dawn"] .resin-btn:hover{background:#3b362e;color:#fbf9f4}
       </nav>
 
       <div class="phase-banners reveal" id="v73-phase-banners" aria-labelledby="v73-phase-title">
+        <!-- Subtle Fatui Harbinger Constellation Wheel Watermark (Snezhnaya v7.3 motif, image-39.png) -->
+        <svg class="fatui-watermark" viewBox="0 0 260 260" fill="none" aria-hidden="true">
+          <circle cx="130" cy="130" r="118" stroke="#d8c394" stroke-width="2"/>
+          <circle cx="130" cy="130" r="82" stroke="#d8c394" stroke-width="1.5"/>
+          <circle cx="130" cy="130" r="46" stroke="#ece5d8" stroke-width="1.2"/>
+          <path d="M130 88 L142 118 L172 130 L142 142 L130 172 L118 142 L88 130 L118 118 Z" fill="#d8c394" fill-opacity=".45"/>
+          <g stroke="#ece5d8" stroke-width="1.5">
+            <circle cx="130" cy="30" r="14"/><circle cx="184" cy="46" r="12"/><circle cx="220" cy="88" r="12"/>
+            <circle cx="228" cy="144" r="12"/><circle cx="204" cy="196" r="12"/><circle cx="158" cy="226" r="12"/>
+            <circle cx="102" cy="226" r="12"/><circle cx="56" cy="196" r="12"/><circle cx="32" cy="144" r="12"/>
+            <circle cx="40" cy="88" r="12"/><circle cx="76" cy="46" r="12"/>
+          </g>
+          <polygon points="130,2 142,20 130,26 118,20" fill="#ece5d8"/>
+          <polygon points="130,258 140,242 130,236 120,242" fill="#d8c394"/>
+        </svg>
+
         <div class="phase-banners__top">
           <div>
-            <h3 class="phase-banners__title" id="v73-phase-title">Version 7.3 Featured 5★ Event Wishes &middot; Phase 1 &amp; Phase 2</h3>
-            <p style="font-size:12.5px;color:#9fb0ca;margin-top:2px">All four featured 5-star characters and signature weapons across both halves. Tap any unit to open the in-game Character Screen.</p>
+            <h3 class="phase-banners__title" id="v73-phase-title">
+              <svg class="gi-ico gi-ico--lg" style="margin-right:6px"><use href="#gi-fate-intertwined"/></svg>
+              Active, Chronicled &amp; Upcoming Event Wish Banners
+            </h3>
+            <p class="phase-banners__sub" style="font-size:12.5px;color:#9fb0ca;margin-top:2px">Live Version 7.2 Phase II banners (including the active Natlan Chronicled Wish), plus Version 7.3 Phase I &amp; II debuts and reruns. Tap any unit to inspect.</p>
           </div>
-          <span class="badge badge--gold">4 Featured 5★ Units &middot; 4 Signature 5★ Weapons</span>
+          <span class="badge badge--gold">Auto-Synced &middot; Chronicled Supported</span>
         </div>
 
-        <div class="phase-banners__grid">
-          <div class="phase-col">
-            <div class="phase-col__head">
-              <span class="phase-col__tag phase-col__tag--p1">Phase 1 &middot; First Half</span>
-              <span class="phase-col__dates">Dec 16, 2026 &ndash; Jan 5, 2027</span>
-            </div>
-            <div class="phase-cards">
-              <button class="phase-unit" type="button" data-open-char="Anastasya" aria-label="Inspect Anastasya 5-star Cryo Bow">
-                <div class="phase-unit__banner">
-                  <img src="https://static.wikia.nocookie.net/gensin-impact/images/6/67/Version_7.3_Wishes_Phase_I_1.png/revision/latest/scale-to-width-down/640?cb=20261204125421" alt="Anastasya Event Wish: Darkest Night Turns to Dawn" loading="lazy" referrerpolicy="no-referrer">
-                  <span class="phase-unit__pill">NEW &middot; DEBUT</span>
-                </div>
-                <div class="phase-unit__body">
-                  <div class="phase-unit__row">
-                    <span class="phase-unit__name">Anastasya</span>
-                    <span class="phase-unit__stars">★★★★★</span>
-                  </div>
-                  <span class="phase-unit__sub">The Tsaritsa &middot; Cryo &middot; Bow</span>
-                  <span class="phase-unit__wish">Darkest Night Turns to Dawn</span>
-                </div>
-              </button>
+        <div class="seg-pills banner-hub-tabs" id="banner-hub-tabs" role="tablist" aria-label="Banner schedule view">
+          <button class="seg-pill" type="button" role="tab" data-bh="v73" aria-selected="true">Upcoming &middot; v7.3 (P1 &amp; P2)</button>
+          <button class="seg-pill" type="button" role="tab" data-bh="live" aria-selected="false">Live Now &middot; v7.2 P2</button>
+          <button class="seg-pill" type="button" role="tab" data-bh="chron" aria-selected="false">Chronicled Wish (LIVE)</button>
+        </div>
 
-              <button class="phase-unit" type="button" data-open-char="Danica" aria-label="Inspect Danica 5-star Electro Claymore">
-                <div class="phase-unit__banner">
-                  <img src="https://static.wikia.nocookie.net/gensin-impact/images/e/e1/Version_7.3_Wishes_Phase_I_2.png/revision/latest/scale-to-width-down/640?cb=20261204125423" alt="Danica Event Wish: In the Pale Star's Service" loading="lazy" referrerpolicy="no-referrer">
-                  <span class="phase-unit__pill">NEW &middot; DEBUT</span>
-                </div>
-                <div class="phase-unit__body">
-                  <div class="phase-unit__row">
-                    <span class="phase-unit__name">Danica</span>
-                    <span class="phase-unit__stars">★★★★★</span>
+        <!-- PANE 1: UPCOMING VERSION 7.3 (Multi-tier resilient banner art, NEVER breaks!) -->
+        <div class="banner-pane" id="bh-pane-v73">
+          <div class="phase-banners__grid">
+            <div class="phase-col">
+              <div class="phase-col__head">
+                <span class="phase-col__tag phase-col__tag--p1">Phase 1 &middot; First Half</span>
+                <span class="phase-col__dates">Dec 16, 2026 &ndash; Jan 5, 2027</span>
+              </div>
+              <div class="phase-cards">
+                <button class="phase-unit" type="button" data-open-char="Anastasya" aria-label="Inspect Anastasya 5-star Cryo Bow">
+                  <div class="phase-unit__banner" data-el="Cryo">
+                    <img class="js-resilient-img"
+                      src="https://static.wikia.nocookie.net/gensin-impact/images/6/67/Version_7.3_Wishes_Phase_I_1.png/revision/latest/scale-to-width-down/1000?cb=20261204125421"
+                      data-fallbacks="https://static.wikia.nocookie.net/gensin-impact/images/6/67/Version_7.3_Wishes_Phase_I_1.png/revision/latest|https://static.nanoka.cc/assets/gi/UI_Gacha_AvatarImg_Anastasya.webp|https://static.wikia.nocookie.net/gensin-impact/images/a/a2/Anastasya_Card.png/revision/latest|https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Anastasya.webp"
+                      data-fallback-label="Anastasya · Cryo Bow"
+                      alt="Anastasya Event Wish: Darkest Night Turns to Dawn" referrerpolicy="no-referrer">
+                    <span class="phase-unit__pill">NEW &middot; DEBUT</span>
                   </div>
-                  <span class="phase-unit__sub">Electro &middot; Claymore</span>
-                  <span class="phase-unit__wish">In the Pale Star's Service</span>
-                </div>
-              </button>
+                  <div class="phase-unit__body">
+                    <div class="phase-unit__row">
+                      <span class="phase-unit__name">Anastasya</span>
+                      <span class="phase-unit__stars">★★★★★</span>
+                    </div>
+                    <span class="phase-unit__sub">The Tsaritsa &middot; Cryo &middot; Bow</span>
+                    <span class="phase-unit__wish">Darkest Night Turns to Dawn</span>
+                  </div>
+                </button>
+
+                <button class="phase-unit" type="button" data-open-char="Danica" aria-label="Inspect Danica 5-star Electro Claymore">
+                  <div class="phase-unit__banner" data-el="Electro">
+                    <img class="js-resilient-img"
+                      src="https://static.wikia.nocookie.net/gensin-impact/images/e/e1/Version_7.3_Wishes_Phase_I_2.png/revision/latest/scale-to-width-down/1000?cb=20261204125423"
+                      data-fallbacks="https://static.wikia.nocookie.net/gensin-impact/images/e/e1/Version_7.3_Wishes_Phase_I_2.png/revision/latest|https://static.nanoka.cc/assets/gi/UI_Gacha_AvatarImg_Danica.webp|https://static.wikia.nocookie.net/gensin-impact/images/6/66/Danica_Card.png/revision/latest|https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Danica.webp"
+                      data-fallback-label="Danica · Electro Claymore"
+                      alt="Danica Event Wish: In the Pale Star's Service" referrerpolicy="no-referrer">
+                    <span class="phase-unit__pill">NEW &middot; DEBUT</span>
+                  </div>
+                  <div class="phase-unit__body">
+                    <div class="phase-unit__row">
+                      <span class="phase-unit__name">Danica</span>
+                      <span class="phase-unit__stars">★★★★★</span>
+                    </div>
+                    <span class="phase-unit__sub">Electro &middot; Claymore</span>
+                    <span class="phase-unit__wish">In the Pale Star's Service</span>
+                  </div>
+                </button>
+              </div>
+              <div class="phase-weaps">
+                <button class="phase-weap-chip" type="button" data-open-weap="Silverdawn">Silverdawn <small>5★ Bow</small></button>
+                <button class="phase-weap-chip" type="button" data-open-weap="Torrents of Spring">Torrents of Spring <small>5★ Claymore</small></button>
+              </div>
             </div>
-            <div class="phase-weaps">
-              <button class="phase-weap-chip" type="button" data-open-weap="Silverdawn">Silverdawn <small>5★ Bow</small></button>
-              <button class="phase-weap-chip" type="button" data-open-weap="Torrents of Spring">Torrents of Spring <small>5★ Claymore</small></button>
+
+            <div class="phase-col">
+              <div class="phase-col__head">
+                <span class="phase-col__tag phase-col__tag--p2">Phase 2 &middot; Second Half</span>
+                <span class="phase-col__dates">Jan 5 &ndash; Jan 26, 2027</span>
+              </div>
+              <div class="phase-cards">
+                <button class="phase-unit" type="button" data-open-char="Nicole" aria-label="Inspect Nicole 5-star Pyro Catalyst">
+                  <div class="phase-unit__banner" data-el="Pyro">
+                    <img class="js-resilient-img"
+                      src="https://static.wikia.nocookie.net/gensin-impact/images/1/1d/Version_7.3_Wishes_Phase_II_1.png/revision/latest/scale-to-width-down/1000?cb=20261204125426"
+                      data-fallbacks="https://static.wikia.nocookie.net/gensin-impact/images/1/1d/Version_7.3_Wishes_Phase_II_1.png/revision/latest|https://static.nanoka.cc/assets/gi/UI_Gacha_AvatarImg_Nicole.webp|https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Nicole.webp"
+                      data-fallback-label="Nicole · Pyro Catalyst"
+                      alt="Nicole Event Wish: Angel's Reverie" referrerpolicy="no-referrer">
+                    <span class="phase-unit__pill">RERUN</span>
+                  </div>
+                  <div class="phase-unit__body">
+                    <div class="phase-unit__row">
+                      <span class="phase-unit__name">Nicole</span>
+                      <span class="phase-unit__stars">★★★★★</span>
+                    </div>
+                    <span class="phase-unit__sub">Pyro &middot; Catalyst</span>
+                    <span class="phase-unit__wish">Angel's Reverie</span>
+                  </div>
+                </button>
+
+                <button class="phase-unit" type="button" data-open-char="Varka" aria-label="Inspect Varka 5-star Anemo Claymore">
+                  <div class="phase-unit__banner" data-el="Anemo">
+                    <img class="js-resilient-img"
+                      src="https://static.wikia.nocookie.net/gensin-impact/images/f/fd/Version_7.3_Wishes_Phase_II_2.png/revision/latest/scale-to-width-down/1000?cb=20261204125428"
+                      data-fallbacks="https://static.wikia.nocookie.net/gensin-impact/images/f/fd/Version_7.3_Wishes_Phase_II_2.png/revision/latest|https://static.nanoka.cc/assets/gi/UI_Gacha_AvatarImg_Varka.webp|https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Varka.webp"
+                      data-fallback-label="Varka · Anemo Claymore"
+                      alt="Varka Event Wish: The Northerly Wind's Song of Triumph" referrerpolicy="no-referrer">
+                    <span class="phase-unit__pill">RERUN</span>
+                  </div>
+                  <div class="phase-unit__body">
+                    <div class="phase-unit__row">
+                      <span class="phase-unit__name">Varka</span>
+                      <span class="phase-unit__stars">★★★★★</span>
+                    </div>
+                    <span class="phase-unit__sub">Anemo &middot; Claymore</span>
+                    <span class="phase-unit__wish">Northerly Wind's Song</span>
+                  </div>
+                </button>
+              </div>
+              <div class="phase-weaps">
+                <button class="phase-weap-chip" type="button" data-open-weap="Angelos' Heptades">Angelos' Heptades <small>5★ Catalyst</small></button>
+                <button class="phase-weap-chip" type="button" data-open-weap="Gest of the Mighty Wolf">Gest of the Mighty Wolf <small>5★ Claymore</small></button>
+              </div>
             </div>
           </div>
+        </div>
 
-          <div class="phase-col">
-            <div class="phase-col__head">
-              <span class="phase-col__tag phase-col__tag--p2">Phase 2 &middot; Second Half</span>
-              <span class="phase-col__dates">Jan 5 &ndash; Jan 26, 2027</span>
-            </div>
-            <div class="phase-cards">
-              <button class="phase-unit" type="button" data-open-char="Nicole" aria-label="Inspect Nicole 5-star Pyro Catalyst">
-                <div class="phase-unit__banner">
-                  <img src="https://static.wikia.nocookie.net/gensin-impact/images/1/1d/Version_7.3_Wishes_Phase_II_1.png/revision/latest/scale-to-width-down/640?cb=20261204125426" alt="Nicole Event Wish: Angel's Reverie" loading="lazy" referrerpolicy="no-referrer">
-                  <span class="phase-unit__pill" style="color:#cde4ff;border-color:#6fa3e6">RERUN</span>
-                </div>
-                <div class="phase-unit__body">
-                  <div class="phase-unit__row">
-                    <span class="phase-unit__name">Nicole</span>
-                    <span class="phase-unit__stars">★★★★★</span>
+        <!-- PANE 2: LIVE RIGHT NOW — VERSION 7.2 PHASE II -->
+        <div class="banner-pane" id="bh-pane-live" hidden>
+          <div class="phase-banners__grid">
+            <div class="phase-col">
+              <div class="phase-col__head">
+                <span class="phase-col__tag phase-col__tag--p1">LIVE NOW &middot; v7.2 Phase II</span>
+                <span class="phase-col__dates" id="v72-live-cd">Nov 24 &ndash; Dec 15, 2026</span>
+              </div>
+              <div class="phase-cards">
+                <div class="phase-unit" style="cursor:default">
+                  <div class="phase-unit__banner" data-el="Geo">
+                    <img class="js-resilient-img is-splash-fallback"
+                      src="https://static.nanoka.cc/assets/gi/UI_Gacha_AvatarImg_Zibai.webp"
+                      data-fallbacks="https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Zibai.webp|https://enka.network/ui/UI_AvatarIcon_Zibai.png"
+                      data-fallback-label="Zibai · Geo Sword"
+                      alt="Zibai Event Wish: Harmonious Abundance" referrerpolicy="no-referrer">
+                    <span class="phase-unit__pill">LIVE &middot; RERUN</span>
                   </div>
-                  <span class="phase-unit__sub">Pyro &middot; Catalyst</span>
-                  <span class="phase-unit__wish">Angel's Reverie</span>
+                  <div class="phase-unit__body">
+                    <div class="phase-unit__row"><span class="phase-unit__name">Zibai</span><span class="phase-unit__stars">★★★★★</span></div>
+                    <span class="phase-unit__sub">White Horse Adeptus &middot; Geo &middot; Sword</span>
+                    <span class="phase-unit__wish">Harmonious Abundance</span>
+                  </div>
                 </div>
-              </button>
+                <div class="phase-unit" style="cursor:default">
+                  <div class="phase-unit__banner" data-el="Geo">
+                    <img class="js-resilient-img is-splash-fallback"
+                      src="https://static.nanoka.cc/assets/gi/UI_Gacha_AvatarImg_Linnea.webp"
+                      data-fallbacks="https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Linnea.webp|https://enka.network/ui/UI_AvatarIcon_Linnea.png"
+                      data-fallback-label="Linnea · Geo Bow"
+                      alt="Linnea Event Wish: Ya-hoho! Compendium" referrerpolicy="no-referrer">
+                    <span class="phase-unit__pill">LIVE &middot; RERUN</span>
+                  </div>
+                  <div class="phase-unit__body">
+                    <div class="phase-unit__row"><span class="phase-unit__name">Linnea</span><span class="phase-unit__stars">★★★★★</span></div>
+                    <span class="phase-unit__sub">Augur of Wonders &middot; Geo &middot; Bow</span>
+                    <span class="phase-unit__wish">Ya-hoho! Compendium</span>
+                  </div>
+                </div>
+              </div>
+              <div class="chron-4star" style="margin-top:10px">
+                <strong>Boosted 4★:</strong>
+                <span class="chron-4chip">Illuga (Geo · Polearm)</span>
+                <span class="chron-4chip">Aino (Hydro)</span>
+                <span class="chron-4chip">Ningguang (Geo · Catalyst)</span>
+              </div>
+            </div>
+            <div class="phase-col">
+              <div class="phase-col__head">
+                <span class="phase-col__tag phase-col__tag--p2">Epitome Invocation &middot; Weapons</span>
+                <span class="phase-col__dates">Ends Dec 15, 2026</span>
+              </div>
+              <p class="resin-note" style="margin:0 0 10px">Featured 5★ signature weapons paired with Zibai &amp; Linnea (0/1 Fate Point Epitomized Path):</p>
+              <div class="phase-weaps" style="margin-bottom:12px">
+                <span class="phase-weap-chip">Lightbearing Moonshard <small>5★ Sword · Zibai</small></span>
+                <span class="phase-weap-chip">Golden Frostbound Oath <small>5★ Bow · Linnea</small></span>
+              </div>
+              <div class="chron-path-bar">
+                <span><strong>Running alongside:</strong> Natlan Chronicled Wish (<em>Names Forged Beneath Blazing Skies</em>) with 5 limited 5★ Natlan characters &amp; weapons.</span>
+                <button class="btn btn--sm" type="button" id="jump-chron-btn">Open Chronicled &rsaquo;</button>
+              </div>
+              <p class="resin-note" style="margin:6px 0 0">Closes Dec 15 at <strong>06:59 UTC</strong> (Asia) &middot; <strong>13:59 UTC</strong> (EU) &middot; <strong>19:59 UTC</strong> (America).</p>
+            </div>
+          </div>
+        </div>
 
-              <button class="phase-unit" type="button" data-open-char="Varka" aria-label="Inspect Varka 5-star Anemo Claymore">
-                <div class="phase-unit__banner">
-                  <img src="https://static.wikia.nocookie.net/gensin-impact/images/f/fd/Version_7.3_Wishes_Phase_II_2.png/revision/latest/scale-to-width-down/640?cb=20261204125428" alt="Varka Event Wish: The Northerly Wind's Song of Triumph" loading="lazy" referrerpolicy="no-referrer">
-                  <span class="phase-unit__pill" style="color:#cde4ff;border-color:#6fa3e6">RERUN</span>
-                </div>
-                <div class="phase-unit__body">
-                  <div class="phase-unit__row">
-                    <span class="phase-unit__name">Varka</span>
-                    <span class="phase-unit__stars">★★★★★</span>
-                  </div>
-                  <span class="phase-unit__sub">Anemo &middot; Claymore</span>
-                  <span class="phase-unit__wish">Northerly Wind's Song</span>
-                </div>
-              </button>
+        <!-- PANE 3: CHRONICLED WISH (LIVE NATLAN RUN + DYNAMIC PATH SELECTOR + PAST RUNS) -->
+        <div class="banner-pane" id="bh-pane-chron" hidden>
+          <div class="chron-box" id="chron-wish-box">
+            <div class="chron-head">
+              <div>
+                <span class="badge badge--teal" style="margin-bottom:5px">LIVE NOW &middot; Nov 24 &ndash; Dec 15, 2026</span>
+                <h4 class="chron-title">
+                  <svg class="gi-ico gi-ico--lg" style="margin-right:5px;color:#f5d284"><use href="#gi-nat-natlan"/></svg>
+                  Names Forged Beneath Blazing Skies &middot; Natlan Chronicled Wish
+                </h4>
+              </div>
+              <div class="seg-pills" id="chron-type-pills" role="tablist" aria-label="Chronicled Wish pool type">
+                <button class="seg-pill" type="button" role="tab" data-ctype="chars" aria-selected="true" style="min-height:28px;font-size:11px">5★ Characters (5)</button>
+                <button class="seg-pill" type="button" role="tab" data-ctype="weaps" aria-selected="false" style="min-height:28px;font-size:11px">5★ Weapons (5)</button>
+              </div>
             </div>
-            <div class="phase-weaps">
-              <button class="phase-weap-chip" type="button" data-open-weap="Angelos' Heptades">Angelos' Heptades <small>5★ Catalyst</small></button>
-              <button class="phase-weap-chip" type="button" data-open-weap="Gest of the Mighty Wolf">Gest of the Mighty Wolf <small>5★ Claymore</small></button>
+            <div class="chron-rules">
+              <span class="chron-rule">50/50 Designated Item</span>
+              <span class="chron-rule">1 Fate Point Guarantee</span>
+              <span class="chron-rule">Char Path = Chars Only · Weap Path = Weaps Only</span>
+              <span class="chron-rule">Independent Pity (90 hard / 74 soft)</span>
             </div>
+            <div class="chron-grid" id="chron-grid"></div>
+            <div class="chron-path-bar" id="chron-path-bar"></div>
+            <div class="chron-4star">
+              <strong>4★ Pool:</strong>
+              <span class="chron-4chip">Ifa</span>
+              <span class="chron-4chip">Iansan</span>
+              <span class="chron-4chip">Ororon</span>
+              <span class="chron-4chip">Kachina</span>
+              <span style="margin-left:6px"><strong>Limited 4★ Weapons:</strong> Sturdy Bone &middot; Fruitful Hook &middot; Mountain-Bracing Bolt &middot; Waveriding Whirl &middot; Flower-Wreathed Feathers</span>
+            </div>
+            <p class="resin-note" style="margin:8px 0 0"><strong>Past Chronicled Wishes:</strong> Mondstadt (v4.5) &middot; Liyue (v5.3) &middot; Inazuma (v5.6) &middot; Fontaine (v6.5: Emilie, Clorinde, Navia, Sigewinne, Lyney) &middot; <strong>Natlan (v7.2, Active)</strong>. Future Chronicled Wishes announced on HoYoLAB auto-sync every 2 hours.</p>
           </div>
         </div>
       </div>
@@ -4561,7 +5947,7 @@ html[data-theme="dawn"] .resin-btn:hover{background:#3b362e;color:#fbf9f4}
               <span class="stream-status__dot" aria-hidden="true"></span>
               <span id="maint-status-text">Upcoming Maintenance</span>
             </span>
-            <span class="badge badge--gold" id="maint-reward-badge">Primogems &times;300</span>
+            <span class="badge badge--gold" id="maint-reward-badge"><svg class="gi-ico gi-ico--sm" style="margin-right:4px"><use href="#gi-primogem"/></svg>Primogems &times;300</span>
           </div>
 
           <h3 class="stream-title" id="maint-title">—</h3>
@@ -6543,12 +7929,27 @@ const CONFIG = {
       return;
     }
     let step = 0;
+    let retriedCurrent = false;
     imgEl.referrerPolicy = 'no-referrer';
     imgEl.setAttribute('referrerpolicy', 'no-referrer');
     imgEl.onerror = () => {
+      // Retry first URL once after short backoff for transient Fandom/CDN rate-limit bursts
+      if (!retriedCurrent && step === 0 && /wikia\.nocookie\.net/.test(queue[0])) {
+        retriedCurrent = true;
+        const cleanUrl = queue[0].replace(/\/scale-to-width-down\/\d+/, '');
+        if (cleanUrl !== queue[0]) {
+          imgEl.setAttribute('src', cleanUrl);
+          return;
+        }
+      }
+      retriedCurrent = false;
       step += 1;
       if (step < queue.length) {
-        imgEl.setAttribute('src', queue[step]);
+        const nextUrl = queue[step];
+        if (/UI_Gacha_AvatarImg_/.test(nextUrl) && imgEl.closest && imgEl.closest('.phase-unit__banner')) {
+          imgEl.classList.add('is-splash-fallback');
+        }
+        imgEl.setAttribute('src', nextUrl);
       } else {
         imgEl.onerror = null;
         if (typeof onAllFail === 'function') onAllFail();
@@ -10030,7 +11431,7 @@ const CONFIG = {
         });
 
         const lvlTag = b.querySelector('span');
-        if (lvlTag) lvlTag.textContent = '+' + (piece.level ?? 20);
+        if (lvlTag && !pr) lvlTag.textContent = '+' + (piece.level ?? 20);
       });
     }
 
@@ -12055,7 +13456,883 @@ const CONFIG = {
   setupEventCalendar();
   setupResinAndResets();
   setupCompanionSuite();
+
+  // ==========================================================================
+  // PR #10 — Teyvat Script (Statue of the Seven Runic Cipher), Paimon Time Wheel,
+  //          Nations Ribbon, Adventurer's Handbook Paper Toggle, Reset Checklist,
+  //          Resilient Image Guard, Chronicled Wish Selector & 3-Col Build Sheet
+  // ==========================================================================
+  const TEYVAT_GLYPHS = {
+    A:'M1 10 L4 1 L7 10 M2.3 6.5 H5.7 M4 1 L4 0',
+    B:'M1.5 1 V10 H5.5 L6.8 8 L5 5.5 L6.5 3 L5 1 Z',
+    C:'M6.5 2 L3 1 L1.2 4 V7 L3 10 L6.5 9',
+    D:'M1.5 10 V1 L5.5 2.5 L6.8 5.5 L5.5 8.5 Z',
+    E:'M6.5 1 H2 V10 H6.5 M2 5.5 H5.2 M5.2 4.5 L6.4 5.5 L5.2 6.5',
+    F:'M6.5 1 H2 V10 M2 5.2 H5.6',
+    G:'M6.4 2.2 L3.2 1 L1.2 4 V7.5 L3.5 10 L6.5 8.5 V5.5 H4',
+    H:'M1.5 1 V10 M6.5 1 V10 M1.5 5.5 L4 4 L6.5 5.5',
+    I:'M4 0.5 L5.3 5.5 L4 10.5 L2.7 5.5 Z',
+    J:'M5.5 1 V8 L3.2 10 L1.2 8.2',
+    K:'M1.5 1 V10 M6.5 1 L2.2 5.5 L6.5 10',
+    L:'M2 1 V10 H6.5 M2 1 L0.8 2.5',
+    M:'M1 10 V1 L4 5.8 L7 1 V10',
+    N:'M1.5 10 V1 L6.5 10 V1',
+    O:'M4 1 L6.8 5.5 L4 10 L1.2 5.5 Z',
+    P:'M1.8 10 V1 H5.6 L6.8 3.5 L5.6 6 H1.8',
+    Q:'M4 1 L6.8 5.2 L4 9.5 L1.2 5.2 Z M4.6 7.4 L7 10.6',
+    R:'M1.8 10 V1 H5.5 L6.6 3.5 L5.2 5.6 H1.8 M4.2 5.6 L6.8 10',
+    S:'M6.4 2 L3.8 1 L1.5 3 L6.4 7.5 L3.8 10 L1.4 8.6',
+    T:'M0.8 1.5 H7.2 M4 1.5 V10.2 M4 0.4 L4.9 1.5 L4 2.6 L3.1 1.5 Z',
+    U:'M1.5 1 V7.8 L4 10 L6.5 7.8 V1',
+    V:'M1.2 1 L4 10 L6.8 1 M4 10 L4 10.8',
+    W:'M0.8 1 L2.4 10 L4 4.8 L5.6 10 L7.2 1',
+    X:'M1.2 1 L6.8 10 M6.8 1 L1.2 10',
+    Y:'M1.2 1 L4 5.5 L6.8 1 M4 5.5 V10.2',
+    Z:'M1.2 1.2 H6.8 L1.2 9.8 H6.8'
+  };
+
+  function renderTeyvatRuneSvg(word) {
+    const clean = String(word || '').toUpperCase().replace(/[^A-Z ]/g, '').slice(0, 16);
+    const step = 9.2;
+    const w = Math.max(12, Math.round(clean.length * step + 4));
+    const paths = [];
+    for (let i = 0; i < clean.length; i++) {
+      const ch = clean[i];
+      if (ch === ' ') continue;
+      const d = TEYVAT_GLYPHS[ch];
+      if (d) {
+        paths.push('<g transform="translate(' + (i * step + 1).toFixed(1) + ' 1) scale(1,-1) translate(0,-11)"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></g>');
+      }
+    }
+    return '<svg viewBox="0 0 ' + w + ' 13" width="' + w + '" height="13" aria-hidden="true">' + paths.join('') + '</svg>';
+  }
+
+  function hydrateTeyvatRunes() {
+    document.querySelectorAll('[data-teyvat]').forEach((el) => {
+      el.innerHTML = renderTeyvatRuneSvg(el.getAttribute('data-teyvat'));
+      el.title = 'Teyvat Script: ' + el.getAttribute('data-teyvat');
+    });
+    const secMap = {
+      'eth-title': 'ARCHIVE',
+      'atlas-title': 'ATLAS',
+      'profiles-title': 'TRAVELER',
+      'showcase-title': 'CONSTELLATION',
+      'dps-title': 'COMBAT',
+      'calendar-title': 'CHRONICLE',
+      'wishes-title': 'DESTINY',
+      'versions-title': 'HISTORY',
+      'hub-title': 'CELESTIA'
+    };
+    Object.entries(secMap).forEach(([id, word]) => {
+      const h = $(id);
+      if (!h || h.dataset.runed) return;
+      h.dataset.runed = '1';
+      const wrap = document.createElement('div');
+      wrap.className = 'sec-head__runes';
+      wrap.setAttribute('aria-hidden', 'true');
+      wrap.innerHTML = '<span class="gi-orn-line gi-orn-line--l"></span><span class="gi-rune-strip">' + renderTeyvatRuneSvg(word) + '</span><span class="gi-orn-line"></span>';
+      if (h.parentNode) h.parentNode.insertBefore(wrap, h.nextSibling);
+    });
+  }
+
+  // Interactive Paimon Menu Time Clock behind @loxdpsy PFP (image-38.png)
+  function setupPaimonTimeClock() {
+    const dial = $('paimon-clock-dial');
+    const needle = $('paimon-clock-needle');
+    const timeEl = $('paimon-clock-time');
+    const phaseEl = $('paimon-clock-phase');
+    const spinBtn = $('paimon-clock-spin');
+    const hero = $('top');
+    if (!dial || !needle) return;
+    let offsetHours = 0;
+
+    function updateClock() {
+      const now = new Date(Date.now() + offsetHours * 3600000);
+      const h = now.getHours();
+      const m = now.getMinutes();
+      const frac = h + m / 60; // 0..24
+      // 12:00 puts Sun at top (0 deg), 00:00 puts Moon at top (180 deg)
+      const dialDeg = ((frac - 12) / 24) * 360;
+      const needleDeg = (frac / 12) * 360;
+      dial.style.transform = 'rotate(' + dialDeg.toFixed(1) + 'deg)';
+      needle.style.transform = 'rotate(' + needleDeg.toFixed(1) + 'deg)';
+      if (timeEl) timeEl.textContent = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+      let tod = 'night';
+      let label = 'NIGHT';
+      if (h >= 5 && h < 9) { tod = 'dawn'; label = 'DAWN'; }
+      else if (h >= 9 && h < 17) { tod = 'day'; label = 'DAY'; }
+      else if (h >= 17 && h < 21) { tod = 'dusk'; label = 'DUSK'; }
+      if (phaseEl) phaseEl.textContent = label;
+      if (hero) {
+        if (offsetHours === 0) hero.removeAttribute('data-tod');
+        else hero.setAttribute('data-tod', tod);
+      }
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+    if (spinBtn) {
+      spinBtn.addEventListener('click', () => {
+        offsetHours = (offsetHours + 6) % 24;
+        updateClock();
+        if (typeof GenshinSFX !== 'undefined' && GenshinSFX.tab) GenshinSFX.tab();
+      });
+    }
+  }
+
+  // Interactive Seven Nations + Realms Diamond Emblem Ribbon (image-37.png)
+  function setupNationsRibbon() {
+    const row = $('nations-ribbon-row');
+    const lore = $('nations-ribbon-lore');
+    if (!row || !lore) return;
+    const DATA = {
+      mondstadt: { t: 'Mondstadt', sub: 'City of Freedom · Anemo · Barbatos', units: 'Varka, Diluc · Books: Freedom / Resistance' },
+      liyue:     { t: 'Liyue', sub: 'Harbor of Contracts · Geo · Morax', units: 'Zibai (v7.2 P2 live!), Ningguang' },
+      inazuma:   { t: 'Inazuma', sub: 'Nation of Eternity · Electro · Beelzebul', units: 'Yumemizuki Mizuki (Akasha Top 81.2%)' },
+      sumeru:    { t: 'Sumeru', sub: 'Land of Wisdom · Dendro · Buer', units: 'Akademiya & Great Red Sand' },
+      fontaine:  { t: 'Fontaine', sub: 'Court of Justice · Hydro · Focalors', units: 'Neuvillette (Top 1.2%!), Furina, Escoffier' },
+      natlan:    { t: 'Natlan', sub: 'Nation of War · Pyro · Haborym', units: 'Chronicled Wish LIVE: Varesa, Chasca, Xilonen, Mualani, Kinich' },
+      snezhnaya: { t: 'Snezhnaya', sub: 'Active Patch v7.3 The World She Loves · Cryo Archon', units: 'Anastasya, Danica, Vodyanitsa' },
+      teapot:    { t: 'Serenitea Pot', sub: 'Sub-Space Realm · Tubby Depot', units: 'Weekly Transient Resin (60) · Realm Currency' },
+      chasm:     { t: 'The Chasm', sub: 'Subterranean Mines & Nod-Krai Crossroads', units: 'Linnea, Flins · Abyssal Lore Archive' }
+    };
+    const btns = Array.from(row.querySelectorAll('.nat-chip'));
+    btns.forEach((b) => {
+      b.addEventListener('click', () => {
+        const k = b.getAttribute('data-nat');
+        const d = DATA[k];
+        if (!d) return;
+        btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        lore.innerHTML = '<span><strong>' + d.t + '</strong> &middot; ' + d.sub + '</span><span style="font-family:var(--mono);font-size:10.5px;color:var(--gold)">' + d.units + '</span>';
+        if (typeof GenshinSFX !== 'undefined' && GenshinSFX.tab) GenshinSFX.tab();
+      });
+    });
+  }
+
+  // Adventurer's Handbook Cream Parchment Paper toggle
+  function setupHandbookPaperToggles() {
+    document.querySelectorAll('[data-book-paper]').forEach((btn) => {
+      const targetId = btn.getAttribute('data-book-paper');
+      const box = $(targetId);
+      if (!box) return;
+      const storeKey = 'loxdpsy_book_' + targetId;
+      try {
+        if (localStorage.getItem(storeKey) === '1') {
+          box.classList.add('is-parchment');
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.add('is-on');
+        }
+      } catch {}
+      btn.addEventListener('click', () => {
+        const on = box.classList.toggle('is-parchment');
+        btn.setAttribute('aria-pressed', String(on));
+        btn.classList.toggle('is-on', on);
+        btn.textContent = on ? 'Dark Grimoire' : 'Parchment Paper';
+        try { localStorage.setItem(storeKey, on ? '1' : '0'); } catch {}
+      });
+    });
+  }
+
+  // Daily / Weekly / Monthly Reset Explainer & Auto-Resetting Checklist
+  function setupResetGuide() {
+    const listEl = $('reset-guide-list');
+    const root = $('reset-guide');
+    if (!listEl || !root) return;
+    const KEY = 'loxdpsy_reset_chk_v1';
+    const ITEMS = {
+      daily: [
+        { id: 'd_comm', t: '4× Daily Commissions', s: '60 Primogems (or Encounter Pts)' },
+        { id: 'd_resin', t: 'Spend Original Resin', s: '180/day (1 / 8 min · cap 200)' },
+        { id: 'd_welkin', t: 'Welkin Moon & Check-In', s: '90 Primos + HoYoLAB daily bonus' },
+        { id: 'd_exped', t: 'Expeditions & Domains', s: 'Talent / Weapon books rotate 04:00' }
+      ],
+      weekly: [
+        { id: 'w_boss', t: '3× Weekly Boss Discounts', s: '30 Resin each (down from 60)' },
+        { id: 'w_bp', t: 'Battle Pass Weekly XP', s: '10,000 BP XP cap resets Mon 04:00' },
+        { id: 'w_rep', t: 'Reputation Bounties', s: '3 Bounties + 3 Requests (150k Mora)' },
+        { id: 'w_pot', t: 'Teapot Transient Resin', s: '60 Resin from Tubby + Transformer' }
+      ],
+      monthly: [
+        { id: 'm_shop', t: "Paimon's Bargains (1st)", s: '5× Intertwined + 5× Acquaint Fate' },
+        { id: 'm_it', t: 'Imaginarium Theater (1st)', s: 'Up to 800–1,000 Primogems' },
+        { id: 'm_abyss', t: 'Spiral Abyss (16th)', s: 'Floors 9–12 · up to 800 Primogems' },
+        { id: 'm_so', t: 'Stygian Onslaught (Patch)', s: '450 Primos + Dust of Enlightenment' }
+      ]
+    };
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch {}
+    let activeTab = 'daily';
+
+    function render() {
+      listEl.innerHTML = '';
+      (ITEMS[activeTab] || []).forEach((it) => {
+        const lab = document.createElement('label');
+        const done = Boolean(saved[it.id]);
+        lab.className = 'reset-chk' + (done ? ' is-done' : '');
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = done;
+        cb.addEventListener('change', () => {
+          saved[it.id] = cb.checked;
+          lab.classList.toggle('is-done', cb.checked);
+          try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {}
+        });
+        const txt = document.createElement('span');
+        txt.innerHTML = '<strong>' + it.t + '</strong><small>' + it.s + '</small>';
+        lab.append(cb, txt);
+        listEl.appendChild(lab);
+      });
+    }
+    const tabs = Array.from(root.querySelectorAll('.reset-guide__tab'));
+    tabs.forEach((t) => {
+      t.addEventListener('click', () => {
+        activeTab = t.getAttribute('data-rg') || 'daily';
+        tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+        render();
+      });
+    });
+    render();
+  }
+
+  // Global Resilient Image Loader — NEVER shows broken <img> icons (fixes image-34.png!)
+  function setupResilientImages() {
+    document.querySelectorAll('img.js-resilient-img').forEach((img) => {
+      const primary = img.getAttribute('src') || '';
+      const extras = String(img.getAttribute('data-fallbacks') || '').split('|').map((s) => s.trim()).filter(Boolean);
+      const label = img.getAttribute('data-fallback-label') || img.alt || 'Genshin Impact';
+      const urls = [primary, ...extras].filter(Boolean);
+      loadImgWithFallbacks(img, urls, () => {
+        img.hidden = true;
+        const parent = img.parentNode;
+        if (parent && !parent.querySelector('.phase-unit__fallback-crest')) {
+          const d = document.createElement('div');
+          d.className = 'phase-unit__fallback-crest';
+          d.innerHTML = '<svg width="34" height="34" viewBox="0 0 24 24"><use href="#gi-fate-intertwined"/></svg><span>' + label + '</span>';
+          parent.appendChild(d);
+        }
+      });
+    });
+  }
+
+  // Banner Runs Hub + Interactive Natlan Chronicled Wish Selector
+  function setupBannerRunsHub() {
+    const tabBar = $('banner-hub-tabs');
+    if (tabBar) {
+      const tabs = Array.from(tabBar.querySelectorAll('[data-bh]'));
+      const switchBh = (k) => {
+        tabs.forEach((b) => b.setAttribute('aria-selected', String(b.getAttribute('data-bh') === k)));
+        ['v73', 'live', 'chron'].forEach((id) => {
+          const p = $('bh-pane-' + id);
+          if (p) p.hidden = id !== k;
+        });
+      };
+      tabs.forEach((b) => b.addEventListener('click', () => switchBh(b.getAttribute('data-bh'))));
+      const jump = $('jump-chron-btn');
+      if (jump) jump.addEventListener('click', () => switchBh('chron'));
+    }
+
+    // Live v7.2 P2 remaining countdown string
+    const v72Cd = $('v72-live-cd');
+    if (v72Cd) {
+      const endMs = Date.parse('2026-12-15T19:59:00Z');
+      const left = endMs - Date.now();
+      if (left > 0) {
+        const d = Math.floor(left / 86400000);
+        const h = Math.floor((left % 86400000) / 3600000);
+        v72Cd.textContent = 'Ends Dec 15 · ' + d + 'd ' + h + 'h left (NA)';
+      } else {
+        v72Cd.textContent = 'Nov 24 – Dec 15, 2026 · Ended';
+      }
+    }
+
+    const CHRON_CHARS = [
+      { n: 'Varesa', el: 'Electro', col: '#c7a4f7', w: 'Catalyst', sig: 'Vivid Notions', img: ['https://enka.network/ui/UI_AvatarIcon_Varesa.png', 'https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Varesa.webp'] },
+      { n: 'Chasca', el: 'Anemo',   col: '#79d4bc', w: 'Bow',      sig: "Astral Vulture's Plumage", img: ['https://enka.network/ui/UI_AvatarIcon_Chasca.png', 'https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Chasca.webp'] },
+      { n: 'Xilonen',el: 'Geo',     col: '#f0c66c', w: 'Sword',    sig: 'Peak Patrol Song', img: ['https://enka.network/ui/UI_AvatarIcon_Xilonen.png', 'https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Xilonen.webp'] },
+      { n: 'Mualani',el: 'Hydro',   col: '#7eb8f7', w: 'Catalyst', sig: "Surf's Up", img: ['https://enka.network/ui/UI_AvatarIcon_Mualani.png', 'https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Mualani.webp'] },
+      { n: 'Kinich', el: 'Dendro',  col: '#9be070', w: 'Claymore', sig: 'Fang of the Mountain King', img: ['https://enka.network/ui/UI_AvatarIcon_Kinich.png', 'https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Kinich.webp'] }
+    ];
+    const CHRON_WEAPS = [
+      { n: 'Vivid Notions', el: 'Catalyst', col: '#c7a4f7', w: '5★ Signature', sig: 'For Varesa', img: ['https://enka.network/ui/UI_EquipIcon_Catalyst_Varesa.png', 'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Catalyst_Varesa.webp'] },
+      { n: "Astral Vulture's", el: 'Bow', col: '#79d4bc', w: '5★ Signature', sig: 'For Chasca', img: ['https://enka.network/ui/UI_EquipIcon_Bow_Qoyllorsina.png', 'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Bow_Qoyllorsina.webp'] },
+      { n: 'Peak Patrol Song', el: 'Sword', col: '#f0c66c', w: '5★ Signature', sig: 'For Xilonen', img: ['https://enka.network/ui/UI_EquipIcon_Sword_Xilonen.png', 'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Sword_Xilonen.webp'] },
+      { n: "Surf's Up", el: 'Catalyst', col: '#7eb8f7', w: '5★ Signature', sig: 'For Mualani', img: ['https://enka.network/ui/UI_EquipIcon_Catalyst_MechaPufferfish.png', 'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Catalyst_MechaPufferfish.webp'] },
+      { n: 'Fang of the Mountain', el: 'Claymore', col: '#9be070', w: '5★ Signature', sig: 'For Kinich', img: ['https://enka.network/ui/UI_EquipIcon_Claymore_EmeraldSword.png', 'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Claymore_EmeraldSword.webp'] }
+    ];
+
+    const grid = $('chron-grid');
+    const pathBar = $('chron-path-bar');
+    const tp = $('chron-type-pills');
+    if (!grid || !pathBar) return;
+    let cMode = 'chars';
+    let selIdx = 2; // default Xilonen
+
+    function renderChron() {
+      const list = cMode === 'chars' ? CHRON_CHARS : CHRON_WEAPS;
+      grid.innerHTML = '';
+      list.forEach((it, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chron-unit';
+        b.style.setProperty('--el-col', it.col);
+        b.setAttribute('aria-pressed', String(i === selIdx));
+        const ava = document.createElement('div');
+        ava.className = 'chron-unit__ava';
+        const im = document.createElement('img');
+        im.alt = it.n;
+        if (cMode === 'weaps') im.style.cssText = 'width:38px;height:38px;object-fit:contain';
+        loadImgWithFallbacks(im, it.img, () => { im.remove(); ava.textContent = it.n.slice(0, 2).toUpperCase(); });
+        ava.appendChild(im);
+        const nm = document.createElement('span'); nm.className = 'chron-unit__nm'; nm.textContent = it.n;
+        const el = document.createElement('span'); el.className = 'chron-unit__el'; el.textContent = it.el + ' · ' + it.w;
+        const sg = document.createElement('span'); sg.className = 'chron-unit__sig'; sg.textContent = it.sig;
+        b.append(ava, nm, el, sg);
+        b.addEventListener('click', () => { selIdx = i; renderChron(); });
+        grid.appendChild(b);
+      });
+      const pick = list[selIdx] || list[0];
+      pathBar.innerHTML = '<span><strong>Chronicled Path Set:</strong> ' + pick.n + ' (' + pick.el + ') &mdash; 50% on first 5★; losing grants <strong>1/1 Fate Point</strong> guaranteeing ' + pick.n + ' next 5★.</span><span style="font-family:var(--mono);font-size:10.5px;color:#f5d284">' + (cMode === 'chars' ? '5★ Pool: Characters Only' : '5★ Pool: Weapons Only') + '</span>';
+    }
+    if (tp) {
+      const bs = Array.from(tp.querySelectorAll('[data-ctype]'));
+      bs.forEach((b) => b.addEventListener('click', () => {
+        cMode = b.getAttribute('data-ctype') || 'chars';
+        selIdx = 0;
+        bs.forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+        renderChron();
+      }));
+    }
+    renderChron();
+  }
+
+  // ==========================================================================
+  // 3-COLUMN CHARACTER BUILD SHOWER (image-42.png Keqing Guide Layout!)
+  // ==========================================================================
+  const CSG_GUIDES = {
+    Anastasya: {
+      base90: { hp: 12736, atk: 356, def: 799 },
+      roles: [
+        { id: 'on', label: 'On-Field Spear', subs: ['CRIT DMG% & CRIT Rate%', 'ATK% (~2,100+ target)', 'Energy Recharge (110–125%)', 'Elemental Mastery (optional)'], mains: ['ATK%', 'Cryo DMG%', 'CRIT DMG% / CRIT Rate%'] },
+        { id: 'off', label: 'Off-Field Crown', subs: ['Energy Recharge (135–155%)', 'CRIT Rate% & CRIT DMG%', 'ATK%', 'Flat ATK'], mains: ['ATK% / ER%', 'Cryo DMG%', 'CRIT Rate% / CRIT DMG%'] }
+      ],
+      arts: [
+        { name: 'Epochal Advent', pcs: '×4', sub: '+18% ATK · +20% Cryo CRIT*', ico: 'https://static.nanoka.cc/assets/gi/UI_RelicIcon_15039_4.webp' },
+        { name: 'Blizzard Strayer', pcs: '×4', sub: '+15% Cryo · +40% CR vs Frozen', ico: 'https://enka.network/ui/UI_RelicIcon_14001_4.png' },
+        { name: 'Golden Troupe', pcs: '×2', orName: 'Cryo DMG +15%', sub: '+20% Skill / +15% Cryo mix', ico: 'https://enka.network/ui/UI_RelicIcon_15032_4.png' }
+      ],
+      weaps: [
+        { name: 'Silverdawn', sub: '5★ BiS Signature', atk: '46 / 608', stat: 'CRIT DMG 14.4 / 66.2%', desc: 'Increases CRIT Rate & Stellar Glimmer / Cryo DMG whenever Palestar Crown or Blessed Spear hits enemies (preliminary v7.3 data).', ico: 'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Bow_Tsaritsa.webp' },
+        { name: 'Aqua Simulacra', sub: '5★ Top Alt', atk: '44 / 542', stat: 'CRIT DMG 19.2 / 88.2%', desc: 'HP +16%. When enemies are nearby, DMG dealt increases by +20% both on-field and off-field.', ico: 'https://enka.network/ui/UI_EquipIcon_Bow_Kirin_Awaken.png' },
+        { name: 'Polar Star', sub: '5★ Snezhnaya Alt', atk: '46 / 608', stat: 'CRIT Rate 7.2 / 33.1%', desc: 'Skill & Burst DMG +12%. Stacks Ashen Nightstar up to +48% ATK across NA/CA/Skill/Burst.', ico: 'https://enka.network/ui/UI_EquipIcon_Bow_Worldbane_Awaken.png' }
+      ],
+      mats: [
+        { t: 'Shivada Jade Gemstone', ico: 'https://enka.network/ui/UI_ItemIcon_104164.png', fb: 'Cryo Gem' },
+        { t: 'Weekly Boss Drop (v7.3)', ico: 'https://enka.network/ui/UI_ItemIcon_113064.png', fb: 'Boss' },
+        { t: 'Snezhnaya Specialty', ico: 'https://enka.network/ui/UI_ItemIcon_101246.png', fb: 'Local' },
+        { t: 'Talent Book (Crown)', ico: 'https://enka.network/ui/UI_ItemIcon_104319.png', fb: 'Crown' }
+      ],
+      teams: [
+        { title: 'Tsaritsa Stellar Freeze', tag: 'BEST TEAM', rot: 'Furina E Q -> Escoffier E Q -> Vodyanitsa E -> Anastasya Hold E + NAs + Q.', units: [['Anastasya','Main DPS','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Anastasya.webp'],['Furina','Sub-DPS','https://enka.network/ui/UI_AvatarIcon_Furina.png'],['Escoffier','RES Shred','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Escoffier.webp'],['Vodyanitsa','Healer','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Vodyanitsa.webp']] },
+        { title: 'Palace Stellar-Conduct', tag: 'v7.3 DUO', rot: 'Danica E -> Furina E Q -> Xilonen E N2 -> Anastasya E Q combo.', units: [['Anastasya','Carry','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Anastasya.webp'],['Danica','Electro Sub','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Danica.webp'],['Furina','Buffer','https://enka.network/ui/UI_AvatarIcon_Furina.png'],['Xilonen','Shred/Heal','https://enka.network/ui/UI_AvatarIcon_Xilonen.png']] }
+      ]
+    },
+    Danica: {
+      base90: { hp: 13042, atk: 337, def: 785 },
+      roles: [
+        { id: 'sub', label: 'Stellar-Conduct Sub', subs: ['Energy Recharge (145–165%)', 'CRIT Rate% & CRIT DMG%', 'ATK%', 'Elemental Mastery'], mains: ['ATK% / ER%', 'Electro DMG%', 'CRIT Rate% / CRIT DMG%'] },
+        { id: 'shd', label: 'Royal Aegis Support', subs: ['Energy Recharge (165%+)', 'ATK% (scales shield/hits)', 'CRIT Rate% (Favonius)', 'HP%'], mains: ['ER% / ATK%', 'ATK% / Electro%', 'CRIT Rate%'] }
+      ],
+      arts: [
+        { name: 'Empyrean Sojourn', pcs: '×4', sub: '+20% ER · +25% Skill/Burst*', ico: 'https://static.nanoka.cc/assets/gi/UI_RelicIcon_15040_4.webp' },
+        { name: 'Emblem of Severed Fate', pcs: '×4', sub: '+20% ER · Burst DMG scales ER', ico: 'https://enka.network/ui/UI_RelicIcon_15020_4.png' },
+        { name: 'Tenacity of the Millelith', pcs: '×4', sub: 'Off-field +20% party ATK + Shield', ico: 'https://enka.network/ui/UI_RelicIcon_15017_4.png' }
+      ],
+      weaps: [
+        { name: 'Torrents of Spring', sub: '5★ BiS Signature', atk: '49 / 741', stat: 'ATK 3.6 / 16.5%', desc: 'Wavebreaking Thunder (R1*): +16% ATK; Electro hits boost active Stellar-Conduct DMG +20% for 15s (doubles when triggered, works off-field).', ico: 'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Claymore_Anchor.webp' },
+        { name: "Wolf's Gravestone", sub: '5★ Team Buff', atk: '46 / 608', stat: 'ATK 10.8 / 49.6%', desc: 'Increases ATK by 20%. Hitting foes below 30% HP grants +40% ATK to all party members for 12s.', ico: 'https://enka.network/ui/UI_EquipIcon_Claymore_Wolfmound_Awaken.png' },
+        { name: 'Favonius Greatsword', sub: '4★ Battery', atk: '41 / 454', stat: 'ER 13.3 / 61.3%', desc: 'CRIT hits generate 6 Energy particles for the team, solving ER needs in dual-carry teams.', ico: 'https://enka.network/ui/UI_EquipIcon_Claymore_Zephyrus_Awaken.png' }
+      ],
+      mats: [
+        { t: 'Vajrada Amethyst', ico: 'https://enka.network/ui/UI_ItemIcon_104144.png', fb: 'Electro' },
+        { t: 'Weekly Boss Drop', ico: 'https://enka.network/ui/UI_ItemIcon_113064.png', fb: 'Boss' },
+        { t: 'Snezhnaya Specialty', ico: 'https://enka.network/ui/UI_ItemIcon_101246.png', fb: 'Local' },
+        { t: 'Crown of Insight', ico: 'https://enka.network/ui/UI_ItemIcon_104319.png', fb: 'Crown' }
+      ],
+      teams: [
+        { title: 'Zapolyarny Superconduct', tag: 'SIGNATURE', rot: 'Danica E Q -> Vodyanitsa E -> Anastasya Hold E + Q -> Skirk cleanup.', units: [['Anastasya','Cryo Carry','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Anastasya.webp'],['Danica','Sub/Shred','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Danica.webp'],['Furina','Hydro Buff','https://enka.network/ui/UI_AvatarIcon_Furina.png'],['Vodyanitsa','Healer','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Vodyanitsa.webp']] },
+        { title: 'Double Electro Lunar', tag: 'FLEX', rot: 'Furina E Q -> Danica E Q -> Xilonen E -> Flins on-field burst window.', units: [['Flins','Electro DPS','https://enka.network/ui/UI_AvatarIcon_Flins.png'],['Danica','Sub/Shield','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Danica.webp'],['Furina','Hydro Sub','https://enka.network/ui/UI_AvatarIcon_Furina.png'],['Xilonen','Support','https://enka.network/ui/UI_AvatarIcon_Xilonen.png']] }
+      ]
+    },
+    Skirk: {
+      base90: { hp: 12417, atk: 359, def: 806 },
+      roles: [
+        { id: 'na', label: 'Freeze Hypercarry', subs: ['CRIT Rate% (~85% w/ Cryo Res)', 'CRIT DMG% (240%+)', 'ATK% (2,000+)', 'Zero ER needed (0-Energy kit!)'], mains: ['ATK%', 'Cryo DMG%', 'CRIT Rate% / CRIT DMG%'] },
+        { id: 'qs', label: 'Burst Quickswap', subs: ['CRIT DMG% & CRIT Rate%', 'ATK%', 'Flat ATK', 'Flat HP'], mains: ['ATK%', 'Cryo DMG%', 'CRIT DMG%'] }
+      ],
+      arts: [
+        { name: 'Finale of the Deep Galleries', pcs: '×4', sub: '+15% Cryo · +60% NA/Burst at 0 ER', ico: 'https://enka.network/ui/UI_RelicIcon_15040_4.png', eq: true },
+        { name: 'Marechaussee Hunter', pcs: '×4', sub: '+15% NA/CA · +36% CR with Furina', ico: 'https://enka.network/ui/UI_RelicIcon_15031_4.png' },
+        { name: 'Blizzard Strayer', pcs: '×2', orName: 'ATK +18%', sub: 'High-CV temporary 2pc/2pc mix', ico: 'https://enka.network/ui/UI_RelicIcon_14001_4.png' }
+      ],
+      weaps: [
+        { name: 'Azurelight', sub: '5★ BiS Signature', atk: '48 / 674', stat: 'CRIT Rate 4.8 / 22.1%', desc: 'Within 12s after Skill: +24% ATK; when at 0 Energy, grants an additional +24% ATK & +40% CRIT DMG.', ico: 'https://enka.network/ui/UI_EquipIcon_Sword_SkirkNew_Awaken.png' },
+        { name: 'Mistsplitter Reforged', sub: '5★ Top Alt', atk: '48 / 674', stat: 'CRIT DMG 9.6 / 44.1%', desc: '+12% All Elemental DMG + up to +28% Elemental DMG via 3 Mistsplitter Emblem stacks.', ico: 'https://enka.network/ui/UI_EquipIcon_Sword_Narukami_Awaken.png' },
+        { name: 'Finale of the Deep', sub: '4★ Craftable F2P', atk: '44 / 565', stat: 'ATK 6.0 / 27.6%', desc: 'Skill grants +12% ATK and Bond of Life; clearing Bond via Escoffier/Vodyanitsa heal gives massive flat ATK.', ico: 'https://enka.network/ui/UI_EquipIcon_Sword_Vorpal_Awaken.png' }
+      ],
+      mats: [
+        { t: 'Shivada Jade Gemstone', ico: 'https://enka.network/ui/UI_ItemIcon_104164.png', fb: 'Cryo Gem' },
+        { t: 'Philosophies of Contention (Mon/Thu/Sun)', ico: 'https://enka.network/ui/UI_ItemIcon_104349.png', fb: 'Contention' },
+        { t: 'Ascended Sample: Knight', ico: 'https://enka.network/ui/UI_ItemIcon_113073.png', fb: 'Knight' },
+        { t: 'Crown of Insight', ico: 'https://enka.network/ui/UI_ItemIcon_104319.png', fb: 'Crown' }
+      ],
+      teams: [
+        { title: 'Live Enka Freeze Squad (196k DPS)', tag: 'EQUIPPED', rot: 'Furina E Q -> Escoffier E Q -> Vodyanitsa E Q -> Skirk E N5D ×3 + Q.', units: [['Skirk','Main DPS','https://enka.network/ui/UI_AvatarIcon_SkirkNew.png'],['Furina','Sub-DPS','https://enka.network/ui/UI_AvatarIcon_Furina.png'],['Escoffier','55% Shred','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Escoffier.webp'],['Vodyanitsa','62k HP Heal','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Vodyanitsa.webp']] },
+        { title: 'Triple Cryo Dual-Carry', tag: 'v7.3 UPGRADE', rot: 'Furina E Q -> Escoffier E Q -> Anastasya Tap E Q -> Skirk E NAs.', units: [['Skirk','On-Field','https://enka.network/ui/UI_AvatarIcon_SkirkNew.png'],['Anastasya','Crown Sub','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Anastasya.webp'],['Escoffier','Shred/Heal','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Escoffier.webp'],['Furina','Fanfare','https://enka.network/ui/UI_AvatarIcon_Furina.png']] }
+      ]
+    },
+    Furina: {
+      base90: { hp: 15307, atk: 244, def: 696 },
+      roles: [
+        { id: 'gt', label: 'Salon Sub-DPS', subs: ['ER% (160–200% solo Hydro)', 'CRIT Rate% & CRIT DMG%', 'HP% (target 40,000 A4 cap)', 'Flat HP'], mains: ['HP% / ER%', 'HP% / Hydro%', 'CRIT Rate% / CRIT DMG%'] },
+        { id: 'totm', label: 'Fanfare Buffer', subs: ['ER% (190%+)', 'HP% (40,000 cap)', 'CRIT Rate% (Favonius)', 'CRIT DMG%'], mains: ['ER% / HP%', 'HP%', 'CRIT Rate% / HP%'] }
+      ],
+      arts: [
+        { name: 'Golden Troupe', pcs: '×4', sub: '+70% off-field Salon Member DMG', ico: 'https://enka.network/ui/UI_RelicIcon_15032_4.png', eq: true },
+        { name: 'Tenacity of the Millelith', pcs: '×4', sub: '+20% HP & +20% party ATK', ico: 'https://enka.network/ui/UI_RelicIcon_15017_4.png' },
+        { name: 'Golden Troupe', pcs: '×2', orName: 'HP +20%', sub: 'Transitional high-ER mix', ico: 'https://enka.network/ui/UI_RelicIcon_15030_4.png' }
+      ],
+      weaps: [
+        { name: 'Splendor of Tranquil Waters', sub: '5★ BiS Signature', atk: '44 / 542', stat: 'CRIT DMG 19.2 / 88.2%', desc: 'HP shifts grant +24% Skill DMG (3 stacks) & +28% Max HP (2 stacks) for top personal damage.', ico: 'https://enka.network/ui/UI_EquipIcon_Sword_Regalis_Awaken.png' },
+        { name: 'Fleuve Cendre Ferryman', sub: '4★ Top F2P', atk: '42 / 510', stat: 'ER 10.0 / 45.9%', desc: 'R5: +16% Skill CRIT Rate & +32% ER for 5s after casting Skill (Fontaine fishing!).', ico: 'https://enka.network/ui/UI_EquipIcon_Sword_Machination_Awaken.png' },
+        { name: 'Favonius Sword', sub: '4★ Team Battery', atk: '41 / 454', stat: 'ER 13.3 / 61.3%', desc: 'Solves both Furina and Escoffier energy needs effortlessly in solo-Hydro freeze.', ico: 'https://enka.network/ui/UI_EquipIcon_Sword_Zephyrus_Awaken.png' }
+      ],
+      mats: [
+        { t: 'Varunada Lazurite', ico: 'https://enka.network/ui/UI_ItemIcon_104124.png', fb: 'Hydro' },
+        { t: 'Philosophies of Justice (Tue/Fri/Sun)', ico: 'https://enka.network/ui/UI_ItemIcon_104343.png', fb: 'Justice' },
+        { t: 'Lightless Mass (Narwhal)', ico: 'https://enka.network/ui/UI_ItemIcon_113056.png', fb: 'Narwhal' },
+        { t: 'Lakelight Lily', ico: 'https://enka.network/ui/UI_ItemIcon_101238.png', fb: 'Lily' }
+      ],
+      teams: [
+        { title: 'Skirk C0 · Furina C1 Freeze', tag: 'LIVE PARTY', rot: 'Furina E Q -> Escoffier E Q -> Vodyanitsa E Q -> Skirk combo.', units: [['Skirk','DPS','https://enka.network/ui/UI_AvatarIcon_SkirkNew.png'],['Furina','Buffer/Sub','https://enka.network/ui/UI_AvatarIcon_Furina.png'],['Escoffier','Shred','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Escoffier.webp'],['Vodyanitsa','Healer','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Vodyanitsa.webp']] },
+        { title: 'Neuvillette Top 1.2% Hyper', tag: 'AKASHA CROWN', rot: 'Neuvillette E -> Furina E Q -> Kazuha E -> Xilonen E N2 -> Neuv CA ×3.', units: [['Neuvillette','Top 1.2%','https://enka.network/ui/UI_AvatarIcon_Neuvillette.png'],['Furina','Fanfare','https://enka.network/ui/UI_AvatarIcon_Furina.png'],['Xilonen','RES Shred','https://enka.network/ui/UI_AvatarIcon_Xilonen.png'],['Kazuha','VV Swirl','https://enka.network/ui/UI_AvatarIcon_Kazuha.png']] }
+      ]
+    },
+    Escoffier: {
+      base90: { hp: 13348, atk: 347, def: 732 },
+      roles: [
+        { id: 'gt', label: 'Freeze Sub-DPS', subs: ['ER% (130–150%)', 'CRIT Rate% & CRIT DMG%', 'ATK% (scales Heal + Parfait)', 'Flat ATK'], mains: ['ATK% / ER%', 'Cryo DMG%', 'CRIT Rate% / CRIT DMG%'] },
+        { id: 'scr', label: 'Scroll Team Buffer', subs: ['ER% (140%+)', 'CRIT Rate% & CRIT DMG%', 'ATK%', 'Flat ATK'], mains: ['ATK% / ER%', 'Cryo DMG% / ATK%', 'CRIT Rate% / CRIT DMG%'] }
+      ],
+      arts: [
+        { name: 'Golden Troupe', pcs: '×4', sub: '#1 personal off-field Skill DMG (+70%)', ico: 'https://enka.network/ui/UI_RelicIcon_15032_4.png' },
+        { name: 'Scroll of the Hero of Cinder City', pcs: '×4', sub: '+12% party Hydro/Cryo DMG', ico: 'https://enka.network/ui/UI_RelicIcon_15037_4.png', eq: true },
+        { name: 'Noblesse Oblige', pcs: '×4', sub: '+20% Burst & +20% party ATK', ico: 'https://enka.network/ui/UI_RelicIcon_15007_4.png' }
+      ],
+      weaps: [
+        { name: 'Symphonist of Scents', sub: '5★ BiS Signature', atk: '46 / 608', stat: 'CRIT DMG 14.4 / 66.2%', desc: '+12% ATK (+12% off-field); healing grants +32% ATK to BOTH Escoffier and healed ally for 3s.', ico: 'https://enka.network/ui/UI_EquipIcon_Pole_Trident_Awaken.png' },
+        { name: 'Deathmatch', sub: '4★ Equipped BP', atk: '41 / 454', stat: 'CRIT Rate 8.0 / 36.8%', desc: 'Huge CRIT Rate stick + +16%/+24% ATK (R1–R5 scaling) making 77/173 ratios easy.', ico: 'https://enka.network/ui/UI_EquipIcon_Pole_Gladiator_Awaken.png' },
+        { name: 'Staff of Homa', sub: '5★ Stat Stick', atk: '46 / 608', stat: 'CRIT DMG 14.4 / 66.2%', desc: '+20% HP and converts Max HP into bonus ATK for strong Cryo sub-DPS damage.', ico: 'https://enka.network/ui/UI_EquipIcon_Pole_Homa_Awaken.png' }
+      ],
+      mats: [
+        { t: 'Shivada Jade Gemstone', ico: 'https://enka.network/ui/UI_ItemIcon_104164.png', fb: 'Cryo' },
+        { t: 'Philosophies of Justice (Tue/Fri/Sun)', ico: 'https://enka.network/ui/UI_ItemIcon_104343.png', fb: 'Justice' },
+        { t: 'Beryl Conch', ico: 'https://enka.network/ui/UI_ItemIcon_101232.png', fb: 'Conch' },
+        { t: 'Crown of Insight', ico: 'https://enka.network/ui/UI_ItemIcon_104319.png', fb: 'Crown' }
+      ],
+      teams: [
+        { title: '55% Shred Pure Freeze', tag: 'LIVE C1', rot: '4 Hydro/Cryo units unlock max 55% Cryo/Hydro RES shred + C1 +60% Cryo CD!', units: [['Skirk','Carry','https://enka.network/ui/UI_AvatarIcon_SkirkNew.png'],['Escoffier','C1 Shred','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Escoffier.webp'],['Furina','Hydro Sub','https://enka.network/ui/UI_AvatarIcon_Furina.png'],['Vodyanitsa','Healer','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Vodyanitsa.webp']] },
+        { title: 'Neuvillette Freeze Core', tag: 'ALT TEAM', rot: 'Furina E Q -> Escoffier E Q -> Citlali/Vodyanitsa E -> Neuvillette CA.', units: [['Neuvillette','Hydro DPS','https://enka.network/ui/UI_AvatarIcon_Neuvillette.png'],['Escoffier','55% Shred','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Escoffier.webp'],['Furina','Fanfare','https://enka.network/ui/UI_AvatarIcon_Furina.png'],['Vodyanitsa','Hydro Res','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Vodyanitsa.webp']] }
+      ]
+    },
+    Vodyanitsa: {
+      base90: { hp: 16210, atk: 205, def: 642 },
+      roles: [
+        { id: 'hp', label: '60k+ HP Buffer', subs: ['HP% (target 60,000+ HP!)', 'Flat HP (big value on Sands/Gob/Circ)', 'Energy Recharge (125–150%)', 'CRIT optional'], mains: ['HP%', 'HP%', 'HP% / Healing%'] },
+        { id: 'heal', label: 'Fanfare Healer', subs: ['HP% & Flat HP', 'Energy Recharge (145%+)', 'Healing Bonus Circlet', 'Elemental Mastery'], mains: ['HP% / ER%', 'HP%', 'Healing% / HP%'] }
+      ],
+      arts: [
+        { name: 'Tenacity of the Millelith', pcs: '×4', sub: '+20% HP & permanent +20% party ATK', ico: 'https://enka.network/ui/UI_RelicIcon_15017_4.png', eq: true },
+        { name: 'Song of Days Past', pcs: '×4', sub: 'Converts overhealing into flat DMG', ico: 'https://enka.network/ui/UI_RelicIcon_15033_4.png' },
+        { name: 'Tenacity', pcs: '×2', orName: 'HP +20%', sub: 'Max HP% for Hymn (>40k HP cap)', ico: 'https://enka.network/ui/UI_RelicIcon_15030_4.png' }
+      ],
+      weaps: [
+        { name: 'Hymn of the Maelstrom', sub: '5★ BiS Equipped', atk: '44 / 542', stat: 'HP 14.4 / 66.2%', desc: 'Healing stacks +Max HP & up to +42% active ATK in Freeze/Stellar Swirl when HP > 40,000!', ico: 'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Catalyst_Vodyanitsa.webp' },
+        { name: 'Prototype Amber', sub: '4★ Craftable F2P', atk: '42 / 510', stat: 'HP 9.0 / 41.3%', desc: 'Refunds Energy and adds teamwide HoT on Burst for instant Furina Fanfare stacks.', ico: 'https://enka.network/ui/UI_EquipIcon_Catalyst_Proto_Awaken.png' },
+        { name: 'Thrilling Tales of Dragon Slayers', sub: '3★ ATK Buffer', atk: '39 / 401', stat: 'HP 7.7 / 35.2%', desc: 'R5: Grants +48% ATK to the next swapped-in main carry for 10s.', ico: 'https://enka.network/ui/UI_EquipIcon_Catalyst_Pulpfic_Awaken.png' }
+      ],
+      mats: [
+        { t: 'Varunada Lazurite', ico: 'https://enka.network/ui/UI_ItemIcon_104124.png', fb: 'Hydro' },
+        { t: 'Books of Fortitude (Tue/Fri/Sun)', ico: 'https://enka.network/ui/UI_ItemIcon_104319.png', fb: 'Fortitude' },
+        { t: "Madman's Restraint", ico: 'https://enka.network/ui/UI_ItemIcon_113064.png', fb: 'Boss' },
+        { t: 'Crown of Insight', ico: 'https://enka.network/ui/UI_ItemIcon_104319.png', fb: 'Crown' }
+      ],
+      teams: [
+        { title: 'Live Skirk Double-Hydro', tag: '62,437 HP', rot: 'Hydro Resonance pushes Vodyanitsa past 62k HP, maxing Hymn ATK buff + Furina Fanfare.', units: [['Skirk','DPS','https://enka.network/ui/UI_AvatarIcon_SkirkNew.png'],['Furina','Hydro Sub','https://enka.network/ui/UI_AvatarIcon_Furina.png'],['Escoffier','Shred','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Escoffier.webp'],['Vodyanitsa','62k Heal','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Vodyanitsa.webp']] },
+        { title: 'Tsaritsa Palace Freeze', tag: 'v7.3 TEAM', rot: 'Anastasya gains +42% Hymn ATK + 20% Tenacity ATK + Furina Fanfare DMG%.', units: [['Anastasya','Cryo Carry','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Anastasya.webp'],['Vodyanitsa','Buffer','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Vodyanitsa.webp'],['Escoffier','Shred','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Escoffier.webp'],['Furina','Sub-DPS','https://enka.network/ui/UI_AvatarIcon_Furina.png']] }
+      ]
+    },
+    Varka: {
+      base90: { hp: 13624, atk: 352, def: 814 },
+      roles: [
+        { id: 'dps', label: 'Anemo Hypercarry', subs: ['CRIT Rate% & CRIT DMG%', 'ATK%', 'Energy Recharge (120–135%)', 'EM (bonus swirl)'], mains: ['ATK%', 'Anemo DMG%', 'CRIT Rate% / CRIT DMG%'] }
+      ],
+      arts: [
+        { name: 'Desert Pavilion Chronicle', pcs: '×4', sub: '+15% Anemo · +40% NA/CA DMG + SPD', ico: 'https://enka.network/ui/UI_RelicIcon_15027_4.png' },
+        { name: 'Viridescent Venerer', pcs: '×4', sub: 'Team-oriented -40% RES shred', ico: 'https://enka.network/ui/UI_RelicIcon_15002_4.png' }
+      ],
+      weaps: [
+        { name: 'Gest of the Mighty Wolf', sub: '5★ BiS Signature', atk: '46 / 608', stat: 'CRIT Rate 7.2 / 33.1%', desc: 'Grand Master signature claymore boosting ATK SPD, Normal/Plunge & Anemo DMG.', ico: 'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Claymore_Boreas.webp' },
+        { name: "Wolf's Gravestone", sub: '5★ Lore Alt', atk: '46 / 608', stat: 'ATK 10.8 / 49.6%', desc: 'Classic Mondstadt claymore with huge ATK% and party execute buff.', ico: 'https://enka.network/ui/UI_EquipIcon_Claymore_Wolfmound_Awaken.png' }
+      ],
+      mats: [
+        { t: 'Vayuda Turquoise', ico: 'https://enka.network/ui/UI_ItemIcon_104154.png', fb: 'Anemo' },
+        { t: 'Freedom (Mon/Thu/Sun)', ico: 'https://enka.network/ui/UI_ItemIcon_104303.png', fb: 'Freedom' },
+        { t: 'Ascended Sample: Rook', ico: 'https://enka.network/ui/UI_ItemIcon_113074.png', fb: 'Rook' },
+        { t: 'Wolfhook', ico: 'https://enka.network/ui/UI_ItemIcon_100021.png', fb: 'Wolfhook' }
+      ],
+      teams: [
+        { title: 'Hexerei Knights Duo', tag: 'PHASE 2', rot: 'Furina E Q -> Nicole E Q -> Varka E combo with massive Boreas swirls.', units: [['Varka','Anemo DPS','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Varka.webp'],['Nicole','Pyro Sub','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Nicole.webp'],['Furina','Buffer','https://enka.network/ui/UI_AvatarIcon_Furina.png'],['Xilonen','Heal','https://enka.network/ui/UI_AvatarIcon_Xilonen.png']] }
+      ]
+    },
+    Nicole: {
+      base90: { hp: 11240, atk: 348, def: 682 },
+      roles: [
+        { id: 'dps', label: 'Pyro Hexerei DPS', subs: ['CRIT Rate% & CRIT DMG%', 'ATK% & Elemental Mastery', 'Energy Recharge (125–140%)', 'Flat ATK'], mains: ['ATK% / EM', 'Pyro DMG%', 'CRIT Rate% / CRIT DMG%'] }
+      ],
+      arts: [
+        { name: 'Crimson Witch of Flames', pcs: '×4', sub: '+15% Pyro & Vaporize/Melt bonus', ico: 'https://enka.network/ui/UI_RelicIcon_15006_4.png' },
+        { name: 'Marechaussee Hunter', pcs: '×4', sub: '+36% CRIT Rate in Furina teams', ico: 'https://enka.network/ui/UI_RelicIcon_15031_4.png' }
+      ],
+      weaps: [
+        { name: "Angelos' Heptades", sub: '5★ BiS Signature', atk: '49 / 741', stat: 'ATK 3.6 / 16.5%', desc: 'Eternal Court golden box granting high Base ATK and Hexerei Pyro DMG amplification.', ico: 'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Catalyst_FairyGarden.webp' },
+        { name: 'The Widsith', sub: '4★ Burst Alt', atk: '42 / 510', stat: 'CRIT DMG 12.0 / 55.1%', desc: 'High burst damage window from random ATK%, Elemental DMG%, or EM note.', ico: 'https://enka.network/ui/UI_EquipIcon_Catalyst_Troupe_Awaken.png' }
+      ],
+      mats: [
+        { t: 'Agnidus Agate', ico: 'https://enka.network/ui/UI_ItemIcon_104114.png', fb: 'Pyro' },
+        { t: 'Talent Book', ico: 'https://enka.network/ui/UI_ItemIcon_104319.png', fb: 'Crown' },
+        { t: 'Weekly Boss Drop', ico: 'https://enka.network/ui/UI_ItemIcon_113074.png', fb: 'Boss' },
+        { t: 'Crown of Insight', ico: 'https://enka.network/ui/UI_ItemIcon_104319.png', fb: 'Crown' }
+      ],
+      teams: [
+        { title: 'Hexerei Vaporize', tag: 'PHASE 2', rot: 'Furina E Q -> Xilonen E N2 -> Varka E -> Nicole Burst & Charged Attacks.', units: [['Nicole','Pyro DPS','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Nicole.webp'],['Furina','Hydro','https://enka.network/ui/UI_AvatarIcon_Furina.png'],['Varka','Anemo','https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Varka.webp'],['Xilonen','Shred','https://enka.network/ui/UI_AvatarIcon_Xilonen.png']] }
+      ]
+    }
+  };
+
+  function setupCharBuildSheet() {
+    const sheet = $('csg-build-sheet');
+    const classicStage = document.querySelector('#showcase-shell .showcase-stage');
+    const layGuide = $('sc-lay-guide');
+    const layClassic = $('sc-lay-classic');
+    const layPills = $('sc-layout-pills');
+    if (!sheet || !classicStage) return;
+
+    let useGuide = true;
+    let csgTab = 'build';
+    let roleIdx = 0;
+    let activeWeapPop = -1;
+    let favs = {};
+    try { favs = JSON.parse(localStorage.getItem('loxdpsy_fav_chars_v1') || '{}') || {}; } catch {}
+
+    const ELEM_GLOW = {
+      Cryo: 'rgba(130,206,255,.30)', Hydro: 'rgba(92,168,255,.30)', Electro: 'rgba(182,132,255,.32)',
+      Pyro: 'rgba(248,136,96,.30)', Anemo: 'rgba(104,224,186,.30)', Geo: 'rgba(242,198,98,.30)', Dendro: 'rgba(148,224,104,.28)'
+    };
+    const SLOT_SVG = [
+      '<svg viewBox="0 0 24 24"><path d="M5 2h14v2.5c0 4-3.5 5.6-5 6.8 1.5 1.2 5 2.8 5 6.8V22H5v-3.9c0-4 3.5-5.6 5-6.8C8.5 10.1 5 8.5 5 4.5V2Z"/></svg>',
+      '<svg viewBox="0 0 24 24"><path d="M4 3h16v4c0 4.5-3.2 7.2-6 8.3V19h4v2H6v-2h4v-3.7C7.2 14.2 4 11.5 4 7V3Z"/></svg>',
+      '<svg viewBox="0 0 24 24"><path d="M2 8l5 4 5-7 5 7 5-4-3 11H5L2 8Z"/></svg>'
+    ];
+    const WEAP_SYM = { Sword: '#gi-w-sword', Claymore: '#gi-w-claymore', Catalyst: '#gi-w-catalyst', Polearm: '#gi-w-polearm', Bow: '#gi-w-bow' };
+
+    function syncVisibility() {
+      const showGuide = useGuide && scState.mode === 'char';
+      sheet.hidden = !showGuide;
+      classicStage.style.display = showGuide ? 'none' : '';
+      if (layPills) layPills.style.display = scState.mode === 'char' ? '' : 'none';
+      if (layGuide) layGuide.setAttribute('aria-selected', String(useGuide));
+      if (layClassic) layClassic.setAttribute('aria-selected', String(!useGuide));
+      if (showGuide) renderGuideSheet();
+    }
+
+    function updateLevelStats(item, g, liveEnka) {
+      const sl = $('csg-lvl-slider');
+      const lv = Number(sl ? sl.value : 90);
+      if ($('csg-lvl-lbl')) $('csg-lvl-lbl').textContent = (liveEnka && lv === 90) ? 'Lv. 90 · LIVE' : ('Lv. ' + lv);
+      const frac = 0.08 + 0.92 * Math.pow(lv / 90, 1.06);
+      const base = g.base90 || { hp: 12500, atk: 340, def: 760 };
+      const hp = (liveEnka && lv === 90 && liveEnka.hp) ? Math.round(liveEnka.hp) : Math.round(base.hp * frac);
+      const atk = (liveEnka && lv === 90 && liveEnka.atk) ? Math.round(liveEnka.atk) : Math.round(base.atk * frac);
+      const def = (liveEnka && lv === 90 && liveEnka.def) ? Math.round(liveEnka.def) : Math.round(base.def * frac);
+      const hpMax = (liveEnka && lv === 90) ? 65000 : 17000;
+      const atkMax = (liveEnka && lv === 90) ? 2600 : 400;
+      const defMax = 1200;
+      if ($('csg-bar-hp')) $('csg-bar-hp').style.width = Math.min(100, Math.max(8, (hp / hpMax) * 100)).toFixed(1) + '%';
+      if ($('csg-bar-atk')) $('csg-bar-atk').style.width = Math.min(100, Math.max(8, (atk / atkMax) * 100)).toFixed(1) + '%';
+      if ($('csg-bar-def')) $('csg-bar-def').style.width = Math.min(100, Math.max(8, (def / defMax) * 100)).toFixed(1) + '%';
+      if ($('csg-val-hp')) $('csg-val-hp').textContent = hp.toLocaleString('en-US');
+      if ($('csg-val-atk')) $('csg-val-atk').textContent = atk.toLocaleString('en-US');
+      if ($('csg-val-def')) $('csg-val-def').textContent = def.toLocaleString('en-US');
+    }
+
+    function renderGuideSheet() {
+      const items = getShowcaseItems();
+      const item = items[scState.index] || items[0];
+      if (!item) return;
+      const g = CSG_GUIDES[item.name] || CSG_GUIDES.Anastasya;
+      const liveEnka = (CONFIG.enkaShowcase || []).find((c) => c.name === item.name) || null;
+      if (roleIdx >= g.roles.length) roleIdx = 0;
+      const role = g.roles[roleIdx] || g.roles[0];
+
+      sheet.style.setProperty('--csg-glow', ELEM_GLOW[item.element] || ELEM_GLOW.Cryo);
+      if ($('csg-name')) $('csg-name').textContent = item.name.toUpperCase();
+      if ($('csg-runes')) $('csg-runes').innerHTML = renderTeyvatRuneSvg(item.name);
+
+      const favBtn = $('csg-fav');
+      if (favBtn) {
+        const isFav = Boolean(favs[item.name]);
+        favBtn.setAttribute('aria-pressed', String(isFav));
+        const p = favBtn.querySelector('path');
+        if (p) p.setAttribute('fill', isFav ? 'currentColor' : 'none');
+      }
+
+      // Role pills
+      const rEl = $('csg-roles');
+      if (rEl) {
+        rEl.innerHTML = '';
+        g.roles.forEach((r, idx) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'csg-role-btn';
+          b.setAttribute('aria-selected', String(idx === roleIdx));
+          b.textContent = r.label;
+          b.addEventListener('click', () => { roleIdx = idx; renderGuideSheet(); });
+          rEl.appendChild(b);
+        });
+      }
+
+      // Rank pill (verified Akasha Top % OR honest Enka RV% estimate)
+      const rp = $('csg-rank-pill');
+      if (rp) {
+        const ak = getAkashaForName(item.name);
+        if (ak) {
+          rp.textContent = 'Akasha Top ' + ak.topPct.toFixed(1) + '%';
+          rp.style.color = ak.topPct <= 5 ? '#68f0df' : '#f3cf7a';
+        } else if (liveEnka) {
+          const br = computeBuildRating(liveEnka);
+          rp.textContent = 'Est. Top ~' + br.estTopPct + '% · ' + br.grade;
+          rp.style.color = '#9cc6f8';
+        } else {
+          rp.textContent = 'v7.3 Preview';
+          rp.style.color = '#d8c394';
+        }
+      }
+
+      // Artifacts list
+      const aList = $('csg-art-list');
+      if (aList) {
+        aList.innerHTML = '';
+        g.arts.forEach((a, idx) => {
+          const card = document.createElement('div');
+          card.className = 'csg-item-card' + ((a.eq || (idx === 0 && !liveEnka)) ? ' is-active' : '');
+          const ico = document.createElement('div');
+          ico.className = 'csg-item-ico';
+          const im = document.createElement('img');
+          im.alt = a.name;
+          loadImgWithFallbacks(im, [a.ico], () => { im.remove(); ico.textContent = a.pcs; });
+          const bd = document.createElement('span'); bd.className = 'csg-item-badge'; bd.textContent = a.pcs;
+          ico.append(im, bd);
+          const txt = document.createElement('div'); txt.className = 'csg-item-txt';
+          txt.innerHTML = '<div class="csg-item-name">' + a.name + (a.orName ? ' / ' + a.orName : '') + '</div><div class="csg-item-sub">' + a.sub + '</div>';
+          card.append(ico, txt);
+          if (a.eq && liveEnka) {
+            const ep = document.createElement('span'); ep.className = 'csg-eq-pill'; ep.textContent = 'EQUIPPED';
+            card.appendChild(ep);
+          }
+          aList.appendChild(card);
+        });
+      }
+
+      // Weapons list with floating spec popover (image-42.png!)
+      const wList = $('csg-weap-list');
+      const pop = $('csg-weap-pop');
+      if (pop && activeWeapPop >= g.weaps.length) activeWeapPop = -1;
+      if (wList) {
+        wList.innerHTML = '';
+        g.weaps.forEach((w, idx) => {
+          if (idx === 2) {
+            const or = document.createElement('div'); or.className = 'csg-or'; or.textContent = 'OR';
+            wList.appendChild(or);
+          }
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'csg-item-card' + (idx === activeWeapPop || (activeWeapPop === -1 && idx === 0) ? ' is-active' : '');
+          const ico = document.createElement('div'); ico.className = 'csg-item-ico';
+          const im = document.createElement('img'); im.alt = w.name;
+          loadImgWithFallbacks(im, [w.ico], () => { im.remove(); ico.textContent = 'W'; });
+          ico.appendChild(im);
+          const txt = document.createElement('div'); txt.className = 'csg-item-txt';
+          txt.innerHTML = '<div class="csg-item-name">' + w.name + '</div><div class="csg-item-sub">' + w.sub + ' · ' + w.atk.split('/')[1].trim() + ' ATK</div>';
+          btn.append(ico, txt);
+          btn.addEventListener('click', () => {
+            activeWeapPop = activeWeapPop === idx ? -1 : idx;
+            renderWeapPop(g);
+            Array.from(wList.querySelectorAll('.csg-item-card')).forEach((c, ci) => c.classList.toggle('is-active', ci === activeWeapPop));
+          });
+          wList.appendChild(btn);
+        });
+      }
+      renderWeapPop(g);
+
+      // Center crests + character splash + 4 ascension material squares
+      const wc = $('csg-weap-crest');
+      if (wc) {
+        wc.title = 'Weapon: ' + item.weaponType;
+        wc.innerHTML = '<svg viewBox="0 0 24 24"><use href="' + (WEAP_SYM[item.weaponType] || '#gi-w-sword') + '"/></svg>';
+      }
+      const ec = $('csg-elem-crest');
+      if (ec) {
+        ec.title = 'Element: ' + item.element;
+        ec.innerHTML = '';
+        ec.appendChild(makeElemSvg(item.element));
+      }
+      const himg = $('csg-hero-img');
+      if (himg) {
+        himg.alt = item.name;
+        loadImgWithFallbacks(himg, [...(item.splashUrls || []), item.splashUrl, item.iconUrl].filter(Boolean), () => {});
+      }
+      const mats = $('csg-mats');
+      if (mats) {
+        mats.innerHTML = '';
+        g.mats.forEach((m) => {
+          const box = document.createElement('div');
+          box.className = 'csg-mat';
+          box.title = m.t;
+          const im = document.createElement('img');
+          im.alt = m.t;
+          loadImgWithFallbacks(im, [m.ico], () => { im.remove(); box.textContent = m.fb; });
+          box.appendChild(im);
+          mats.appendChild(box);
+        });
+      }
+
+      // Level slider & stat bars
+      const sl = $('csg-lvl-slider');
+      if (sl) {
+        sl.oninput = () => updateLevelStats(item, g, liveEnka);
+      }
+      updateLevelStats(item, g, liveEnka);
+
+      // Main & Sub stats
+      const ms = $('csg-main-stats');
+      if (ms) {
+        const names = ['Sands', 'Goblet', 'Circlet'];
+        ms.innerHTML = role.mains.map((val, i) => '<div class="csg-pri-row">' + SLOT_SVG[i] + '<strong>' + names[i] + '</strong><span>' + val + '</span></div>').join('');
+      }
+      const ss = $('csg-sub-stats');
+      if (ss) {
+        ss.innerHTML = role.subs.map((s) => '<li>' + s + '</li>').join('');
+      }
+
+      // Teams pane
+      const tp = $('csg-pane-teams');
+      if (tp) {
+        tp.innerHTML = '';
+        (g.teams || []).forEach((tm) => {
+          const card = document.createElement('div');
+          card.className = 'csg-team-card';
+          const unitsHtml = tm.units.map(([nm, rl, url]) => '<div class="csg-team-u"><img src="' + url + '" alt="' + nm + '" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'"><strong>' + nm + '</strong><small>' + rl + '</small></div>').join('');
+          card.innerHTML = '<div class="csg-team-head"><span class="csg-team-title">' + tm.title + '</span><span class="badge badge--gold">' + tm.tag + '</span></div><div class="csg-team-row">' + unitsHtml + '</div><div class="csg-team-rot"><strong>Rotation:</strong> ' + tm.rot + '</div>';
+          tp.appendChild(card);
+        });
+      }
+
+      // Circular character selector thumbs in footer
+      const trow = $('csg-thumbs-row');
+      if (trow) {
+        trow.innerHTML = '';
+        items.forEach((it, idx) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'sc-thumb';
+          b.setAttribute('aria-selected', String(idx === scState.index));
+          b.setAttribute('title', it.name + ' (' + it.element + ' · ' + it.weaponType + ')');
+          const im = document.createElement('img');
+          im.alt = it.name;
+          loadImgWithFallbacks(im, [...(it.iconUrls || []), it.iconUrl].filter(Boolean), () => {});
+          const dot = document.createElement('span');
+          dot.className = 'sc-thumb__dot';
+          dot.style.background = ELEM_COLORS[it.element] || '#d8c394';
+          b.append(im, dot);
+          b.addEventListener('click', () => {
+            scState.index = idx;
+            roleIdx = 0;
+            activeWeapPop = -1;
+            renderShowcase();
+            renderGuideSheet();
+          });
+          trow.appendChild(b);
+        });
+      }
+
+      if ($('csg-pane-build')) $('csg-pane-build').hidden = csgTab !== 'build';
+      if ($('csg-pane-teams')) $('csg-pane-teams').hidden = csgTab !== 'teams';
+    }
+
+    function renderWeapPop(g) {
+      const pop = $('csg-weap-pop');
+      if (!pop) return;
+      if (activeWeapPop < 0 || !g.weaps[activeWeapPop]) { pop.hidden = true; return; }
+      const w = g.weaps[activeWeapPop];
+      pop.hidden = false;
+      if ($('csg-wp-title')) $('csg-wp-title').textContent = w.name;
+      if ($('csg-wp-atk')) $('csg-wp-atk').innerHTML = 'Base ATK (Lv.1 / 90): <strong>' + w.atk + '</strong>';
+      if ($('csg-wp-sub')) $('csg-wp-sub').innerHTML = 'Substat: <strong>' + w.stat + '</strong>';
+      if ($('csg-wp-desc')) $('csg-wp-desc').textContent = w.desc;
+    }
+
+    // Wire buttons
+    sheet.querySelectorAll('[data-csgtab]').forEach((b) => {
+      b.addEventListener('click', () => {
+        csgTab = b.getAttribute('data-csgtab') || 'build';
+        sheet.querySelectorAll('[data-csgtab]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+        if ($('csg-pane-build')) $('csg-pane-build').hidden = csgTab !== 'build';
+        if ($('csg-pane-teams')) $('csg-pane-teams').hidden = csgTab !== 'teams';
+      });
+    });
+    if ($('csg-wp-close')) $('csg-wp-close').addEventListener('click', () => { activeWeapPop = -1; $('csg-weap-pop').hidden = true; });
+    if ($('csg-fav')) $('csg-fav').addEventListener('click', () => {
+      const it = getShowcaseItems()[scState.index];
+      if (!it) return;
+      favs[it.name] = !favs[it.name];
+      try { localStorage.setItem('loxdpsy_fav_chars_v1', JSON.stringify(favs)); } catch {}
+      renderGuideSheet();
+    });
+    if ($('csg-open-modal')) $('csg-open-modal').addEventListener('click', () => {
+      const it = getShowcaseItems()[scState.index];
+      if (it) openCharScreen(it.name, 'attributes');
+    });
+    if ($('csg-open-arts')) $('csg-open-arts').addEventListener('click', () => {
+      const it = getShowcaseItems()[scState.index];
+      if (it) openCharScreen(it.name, 'artifacts');
+    });
+    if (layGuide) layGuide.addEventListener('click', () => { useGuide = true; syncVisibility(); });
+    if (layClassic) layClassic.addEventListener('click', () => { useGuide = false; syncVisibility(); });
+    ['sc-mode-char', 'sc-mode-weap', 'sc-src-v73', 'sc-src-enka'].forEach((id) => {
+      const el = $(id);
+      if (el) el.addEventListener('click', () => { roleIdx = 0; activeWeapPop = -1; setTimeout(syncVisibility, 0); });
+    });
+    syncVisibility();
+  }
+
   setupWishesCalculator();
+  hydrateTeyvatRunes();
+  setupPaimonTimeClock();
+  setupNationsRibbon();
+  setupHandbookPaperToggles();
+  setupResetGuide();
+  setupResilientImages();
+  setupBannerRunsHub();
+  setupCharBuildSheet();
   setInterval(() => { renderEventCalendar(); }, 60000);
   setupBackToTopFab();
   setInterval(tickAll, 1000);

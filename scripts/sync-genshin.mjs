@@ -1004,33 +1004,56 @@ export function buildShowcasePartySvg(avatars) {
     const wRef = `R${Number(av.weapon?.refinement || 1)}`;
     const setLine = escapeXml(clipText(av.artifactSet || '', 26));
 
+    const wGlyph = ({
+      Sword: 'M18 4 L9 13 L7 11.5 L6 12.5 L8.4 14.5 L5 18.5 L6 19.5 L10 16 L12 18.5 L13 17.5 L11.5 15 L20 6 Z',
+      Claymore: 'M19.5 3 L15 4.8 L8.4 11.6 L6 10 L5 11.2 L8 14.4 L4 19 L5.2 20 L9.8 16 L13 19 L14 17.8 L12.5 15.6 L19 8.8 Z',
+      Catalyst: 'M12 3 L14.2 9.8 L21 12 L14.2 14.2 L12 21 L9.8 14.2 L3 12 L9.8 9.8 Z',
+      Polearm: 'M19.5 4 L13.8 7 L15 8.2 L4.5 18.8 L5.6 19.8 L16.2 9.4 L17.4 10.6 Z',
+      Bow: 'M6 6.5 C12 5 19 12 17.5 18 M5 19 L19 5'
+    })[av.weaponType] || 'M12 3 L14.2 9.8 L21 12 L14.2 14.2 L12 21 L9.8 14.2 L3 12 L9.8 9.8 Z';
+    const hpPct = Math.min(100, Math.max(18, Math.round((Number(av.hp || 18000) / 65000) * 100)));
+    const critScore = isHpScaler ? Math.min(100, Math.round((Number(av.er || 120) / 220) * 100)) : Math.min(100, Math.max(22, Math.round(((Number(av.cr || 50) * 2 + Number(av.cd || 120)) / 380) * 100)));
+    const barW = cardW - 76;
+    const setShort = escapeXml(clipText((av.artifactSet || '4pc Set').replace(/ of the /gi, ' · '), 24));
+
     return [
       `  <g>`,
-      `    <rect x="${x}" y="44" width="${cardW}" height="122" rx="8" fill="#141d30" stroke="#314466" stroke-width="1"/>`,
-      `    <rect x="${x}" y="44" width="${cardW}" height="3" rx="1.5" fill="${col}"/>`,
-      `    <circle cx="${x + 24}" cy="65" r="10.8" fill="#1b2436" stroke="${col}" stroke-opacity="0.82" stroke-width="1"/>`,
-      `    <circle cx="${x + 24}" cy="65" r="13.2" fill="none" stroke="#d3bc8e" stroke-opacity="0.32" stroke-width="0.65" stroke-dasharray="2 2"/>`,
-      `    ${svgElemIcon(av.element, x + 16.5, 57.5, 15, col)}`,
-      `    <text x="${x + 41}" y="70" fill="#f2ece1" font-family="${FONT_SERIF}" font-size="14.6" font-weight="700">${name}</text>`,
-      `    <rect x="${x + cardW - 44}" y="55" width="30" height="19" rx="4" fill="#1e2d48" stroke="${col}" stroke-opacity="0.6" stroke-width="0.8"/>`,
-      `    <text x="${x + cardW - 29}" y="68" text-anchor="middle" fill="${col}" font-family="${FONT_MONO}" font-size="9.6" font-weight="700">${cTag}</text>`,
-      `    <text x="${x + 14}" y="87" fill="#9fb0ca" font-family="${FONT_SANS}" font-size="10.2">${metaLine}</text>`,
-      `    <line x1="${x + 14}" y1="96" x2="${x + cardW - 14}" y2="96" stroke="#253552" stroke-width="0.9"/>`,
-      `    <text x="${x + 14}" y="110" fill="#7f91ad" font-family="${FONT_SANS}" font-size="8.4" font-weight="700" letter-spacing="0.8">${statLabel1}</text>`,
-      `    <text x="${x + cardW - 14}" y="110" text-anchor="end" fill="#7f91ad" font-family="${FONT_SANS}" font-size="8.4" font-weight="700" letter-spacing="0.8">${statLabel2}</text>`,
-      `    <text x="${x + 14}" y="125" fill="#f2ece1" font-family="${FONT_MONO}" font-size="10.8" font-weight="700">${escapeXml(statVal1)}</text>`,
-      `    <text x="${x + cardW - 14}" y="125" text-anchor="end" fill="#d8c394" font-family="${FONT_MONO}" font-size="10.5">${escapeXml(statVal2)}</text>`,
-      `    <rect x="${x + 12}" y="135" width="${cardW - 24}" height="22" rx="5" fill="#1c273e" stroke="#2f4264" stroke-width="0.8"/>`,
-      `    <text x="${x + 20}" y="149.5" fill="#cde4ff" font-family="${FONT_SANS}" font-size="9.6" font-weight="600">${wName}</text>`,
-      `    <text x="${x + cardW - 20}" y="149.5" text-anchor="end" fill="#d8c394" font-family="${FONT_MONO}" font-size="9.2">${wRef}</text>`,
+      `    <rect x="${x}" y="42" width="${cardW}" height="142" rx="8" fill="#101726" stroke="#3c4f72" stroke-width="1"/>`,
+      `    <rect x="${x}" y="42" width="${cardW}" height="3" rx="1.5" fill="${col}"/>`,
+      `    <circle cx="${x + 23}" cy="62" r="10.5" fill="#1b2436" stroke="${col}" stroke-opacity="0.86" stroke-width="1"/>`,
+      `    <circle cx="${x + 23}" cy="62" r="13" fill="none" stroke="#d3bc8e" stroke-opacity="0.34" stroke-width="0.65" stroke-dasharray="2 2"/>`,
+      `    ${svgElemIcon(av.element, x + 15.5, 54.5, 15, col)}`,
+      `    <text x="${x + 40}" y="66.5" fill="#f5efe3" font-family="${FONT_SERIF}" font-size="14.2" font-weight="700">${name}</text>`,
+      `    <rect x="${x + cardW - 42}" y="52.5" width="30" height="17" rx="4" fill="#1e2d48" stroke="${col}" stroke-opacity="0.65" stroke-width="0.8"/>`,
+      `    <text x="${x + cardW - 27}" y="64" text-anchor="middle" fill="${col}" font-family="${FONT_MONO}" font-size="9.2" font-weight="700">${cTag}</text>`,
+      `    <text x="${x + 13}" y="82.5" fill="#9fb0ca" font-family="${FONT_SANS}" font-size="9.6">${metaLine} · ${escapeXml(statVal2)}</text>`,
+      `    <line x1="${x + 12}" y1="89.5" x2="${x + cardW - 12}" y2="89.5" stroke="#253552" stroke-width="0.85"/>`,
+      `    <!-- Image-42 Build Sheet horizontal gold stat bars -->`,
+      `    <text x="${x + 13}" y="103" fill="#8e9fb8" font-family="${FONT_MONO}" font-size="7.9" font-weight="700">${isHpScaler ? 'HP' : 'CV'}</text>`,
+      `    <rect x="${x + 31}" y="97.5" width="${barW}" height="5" rx="2.5" fill="#233049"/>`,
+      `    <rect x="${x + 31}" y="97.5" width="${Math.round(barW * (isHpScaler ? hpPct : critScore) / 100)}" height="5" rx="2.5" fill="#e6cfa0"/>`,
+      `    <text x="${x + cardW - 12}" y="103" text-anchor="end" fill="#f2ece1" font-family="${FONT_MONO}" font-size="8.4" font-weight="700">${escapeXml(isHpScaler ? fmtComma(av.hp) : (av.cr + '/' + av.cd))}</text>`,
+      `    <text x="${x + 13}" y="117" fill="#8e9fb8" font-family="${FONT_MONO}" font-size="7.9" font-weight="700">ER</text>`,
+      `    <rect x="${x + 31}" y="111.5" width="${barW}" height="5" rx="2.5" fill="#233049"/>`,
+      `    <rect x="${x + 31}" y="111.5" width="${Math.min(barW, Math.round(barW * Number(av.er || 100) / 220))}" height="5" rx="2.5" fill="${col}"/>`,
+      `    <text x="${x + cardW - 12}" y="117" text-anchor="end" fill="#d8c394" font-family="${FONT_MONO}" font-size="8.4">${escapeXml((av.er || 100) + '%')}</text>`,
+      `    <!-- Artifact Set pill -->`,
+      `    <rect x="${x + 12}" y="126" width="${cardW - 24}" height="19" rx="4.5" fill="#172236" stroke="#2c3e5e" stroke-width="0.75"/>`,
+      `    <polygon points="${x + 21},132 ${x + 24.5},135.5 ${x + 21},139 ${x + 17.5},135.5" fill="#d8c394"/>`,
+      `    <text x="${x + 29}" y="138.6" fill="#d8c394" font-family="${FONT_SANS}" font-size="8.6" font-weight="600">${setShort}</text>`,
+      `    <!-- Weapon pill w/ official Weapon Type glyph (image-41) -->`,
+      `    <rect x="${x + 12}" y="149" width="${cardW - 24}" height="24" rx="5" fill="#1c273e" stroke="#465878" stroke-width="0.8"/>`,
+      `    <g transform="translate(${x + 17} 154) scale(0.58)"><path d="${wGlyph}" fill="${av.weaponType === 'Bow' ? 'none' : '#cde4ff'}" stroke="#cde4ff" stroke-width="${av.weaponType === 'Bow' ? '2.2' : '0'}"/></g>`,
+      `    <text x="${x + 33}" y="164.2" fill="#e6f0ff" font-family="${FONT_SANS}" font-size="9.3" font-weight="600">${wName}</text>`,
+      `    <text x="${x + cardW - 18}" y="164.2" text-anchor="end" fill="#f3cf7a" font-family="${FONT_MONO}" font-size="8.9" font-weight="700">${wRef}</text>`,
       `  </g>`
     ].join('\n');
   }).join('\n');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 184" width="960" height="184" role="img" aria-label="Equipped Character and Weapon Showcase">
-  <rect x="1" y="1" width="958" height="182" rx="12" fill="#232b3e" stroke="#8c7a5b" stroke-width="1.3"/>
-  <rect x="5" y="5" width="950" height="174" rx="9" fill="none" stroke="#d3bc8e" stroke-opacity="0.2" stroke-width="0.8"/>
-  ${genshinCorners(960, 184, '#d3bc8e', 9)}
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 198" width="960" height="198" role="img" aria-label="Equipped Character and Weapon Showcase">
+  <rect x="1" y="1" width="958" height="196" rx="12" fill="#1d2538" stroke="#8c7a5b" stroke-width="1.35"/>
+  <rect x="5" y="5" width="950" height="188" rx="9" fill="none" stroke="#d3bc8e" stroke-opacity="0.22" stroke-width="0.8"/>
+  ${genshinCorners(960, 198, '#d3bc8e', 9)}
   <rect x="26" y="1" width="120" height="2.5" fill="#7eb8f7"/>
   <polygon points="26,23 30,19 34,23 30,27" fill="#7eb8f7"/>
   <text x="42" y="26.8" fill="#cde4ff" font-family="${FONT_SANS}" font-size="10.2" font-weight="700" letter-spacing="1.4">CHARACTER · WEAPON SHOWCASE (LIVE ENKA PARTY)</text>
@@ -1238,12 +1261,16 @@ export function buildEventCalendarSvg(events = DEFAULT_VERSION_EVENTS, now = new
 
   const legY = height - 13;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 ${height}" width="960" height="${height}" role="img" aria-label="Version 7.3 Event Calendar Timeline">
-  <rect x="1" y="1" width="958" height="${height - 2}" rx="12" fill="#232b3e" stroke="#8c7a5b" stroke-width="1.3"/>
-  <rect x="5" y="5" width="950" height="${height - 10}" rx="9" fill="none" stroke="#d3bc8e" stroke-opacity="0.2" stroke-width="0.8"/>
-  ${genshinCorners(960, height, '#d3bc8e', 9)}
-  <rect x="26" y="1" width="136" height="2.5" fill="#7eb8f7"/>
-  <polygon points="26,23 30,19 34,23 30,27" fill="#7eb8f7"/>
-  <text x="42" y="26.8" fill="#cde4ff" font-family="${FONT_SANS}" font-size="10.2" font-weight="700" letter-spacing="1.4">VERSION 7.3 EVENT CALENDAR · DEC 2026 - JAN 2027</text>
+  <!-- Adventurer's Handbook Leather Cover + Brass Corner Mounts (image-35.png) -->
+  <rect x="1" y="1" width="958" height="${height - 2}" rx="13" fill="#261f19" stroke="#9d814f" stroke-width="1.6"/>
+  <rect x="7" y="7" width="946" height="${height - 14}" rx="9" fill="#1c2538" stroke="#c7a96c" stroke-opacity="0.46" stroke-width="1"/>
+  <line x1="480" y1="8" x2="480" y2="${height - 8}" stroke="#0b101b" stroke-opacity="0.28" stroke-width="2"/>
+  <path d="M2 20 V5 Q2 2 5 2 H20 L15 7 H7 V15 Z" fill="#c7a25c"/><path d="M958 20 V5 Q958 2 955 2 H940 L945 7 H953 V15 Z" fill="#c7a25c"/>
+  <path d="M2 ${height - 20} V${height - 5} Q2 ${height - 2} 5 ${height - 2} H20 L15 ${height - 7} H7 V${height - 15} Z" fill="#c7a25c"/>
+  <path d="M958 ${height - 20} V${height - 5} Q958 ${height - 2} 955 ${height - 2} H940 L945 ${height - 7} H953 V${height - 15} Z" fill="#c7a25c"/>
+  <!-- Primogem Crystal & Handbook Header -->
+  <path d="M31 15 L33.6 20.4 L39 23 L33.6 25.6 L31 31 L28.4 25.6 L23 23 L28.4 20.4 Z" fill="#a8e4ff" stroke="#537ab0" stroke-width="0.7"/>
+  <text x="46" y="26.8" fill="#f3e6c8" font-family="${FONT_SERIF}" font-size="11.2" font-weight="700" letter-spacing="1.2">ADVENTURER&#39;S HANDBOOK · VERSION 7.3 EVENT CALENDAR</text>
   <text x="934" y="26.8" text-anchor="end" fill="#d8c394" font-family="${FONT_MONO}" font-size="9.8">Auto-Synced via HoYoLAB · ${events.length} Scheduled Entries</text>
 
 ${rowsXml}
@@ -1262,6 +1289,74 @@ ${todayXml}
   <rect x="416" y="${legY - 8}" width="12" height="7" rx="3.5" fill="#f0a695"/>
   <text x="434" y="${legY - 1}" fill="#9fb0ca" font-family="${FONT_SANS}" font-size="9.4">Maintenance</text>
   <text x="930" y="${legY - 1}" text-anchor="end" fill="#8898b2" font-family="${FONT_MONO}" font-size="9.0">White marker = Today (${now.toISOString().slice(0, 10)})</text>
+</svg>
+`;
+}
+
+
+export function buildResetsBannersSvg(events = [], now = new Date()) {
+  const chronFromEvents = (Array.isArray(events) ? events : []).find((e) => /chronicled wish/i.test(String(e.name || '')));
+  const chronTitle = escapeXml(clipText(chronFromEvents?.name || 'Names Forged Beneath Blazing Skies', 38));
+  const chronDates = chronFromEvents ? (chronFromEvents.start + ' -> ' + chronFromEvents.end) : 'Nov 24 -> Dec 15, 2026 (LIVE)';
+  const isV72Live = now.getTime() < Date.parse('2026-12-15T19:59:00Z');
+  const badgeTxt = isV72Live ? 'LIVE NOW' : 'NEXT CYCLE';
+  const badgeBg = isV72Live ? '#143c35' : '#2a2836';
+  const badgeInk = isV72Live ? '#8cf4dc' : '#d8c394';
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 138" width="960" height="138" role="img" aria-label="Daily and Weekly Server Resets plus Active and Chronicled Wish Banners">
+  <rect x="1" y="1" width="958" height="136" rx="12" fill="#1e273a" stroke="#8c7a5b" stroke-width="1.3"/>
+  <rect x="5" y="5" width="950" height="128" rx="9" fill="none" stroke="#d3bc8e" stroke-opacity="0.2" stroke-width="0.8"/>
+  ${genshinCorners(960, 138, '#d3bc8e', 9)}
+  <rect x="24" y="1" width="136" height="2.4" fill="#b990f7"/>
+  <rect x="492" y="1" width="154" height="2.4" fill="#f3cf7a"/>
+
+  <!-- LEFT PANEL: Daily / Weekly / Monthly Server Resets -->
+  <rect x="18" y="16" width="454" height="106" rx="9" fill="#141d30" stroke="#314466" stroke-width="1"/>
+  <!-- Official Daily Commission Star Icon (image-44) -->
+  <path d="M36 26 L38.5 30 L43 33 L38.5 36 L36 40 L33.5 36 L29 33 L33.5 30 Z" fill="#b990f7" stroke="#d7ddeb" stroke-width="0.7"/>
+  <path d="M36 29.5 L39.5 33 L36 36.5 L32.5 33 Z" fill="#593c8a"/>
+  <text x="50" y="36.5" fill="#f2ece1" font-family="${FONT_SERIF}" font-size="11.2" font-weight="700" letter-spacing="0.8">DAILY · WEEKLY · MONTHLY RESETS</text>
+  <text x="458" y="36.2" text-anchor="end" fill="#9fb0ca" font-family="${FONT_MONO}" font-size="8.2">NA -5 · EU +1 · ASIA +8</text>
+  <line x1="28" y1="45" x2="462" y2="45" stroke="#263654" stroke-width="0.85"/>
+
+  <rect x="28" y="52" width="138" height="60" rx="6" fill="#1a253b" stroke="#475878" stroke-width="0.8"/>
+  <text x="37" y="66" fill="#d3b4ff" font-family="${FONT_MONO}" font-size="8.2" font-weight="700">DAILY · 04:00</text>
+  <text x="37" y="80" fill="#f2ece1" font-family="${FONT_SANS}" font-size="9.1" font-weight="600">4x Commissions</text>
+  <text x="37" y="93" fill="#9eb0cb" font-family="${FONT_SANS}" font-size="8.1">60 Primo + Welkin</text>
+  <text x="37" y="104" fill="#9eb0cb" font-family="${FONT_SANS}" font-size="8.1">Domains + 180 Resin</text>
+
+  <rect x="176" y="52" width="138" height="60" rx="6" fill="#1a253b" stroke="#475878" stroke-width="0.8"/>
+  <text x="185" y="66" fill="#8fd0ff" font-family="${FONT_MONO}" font-size="8.2" font-weight="700">WEEKLY · MON</text>
+  <text x="185" y="80" fill="#f2ece1" font-family="${FONT_SANS}" font-size="9.1" font-weight="600">3x Trounce Bosses</text>
+  <text x="185" y="93" fill="#9eb0cb" font-family="${FONT_SANS}" font-size="8.1">30 Resin discount</text>
+  <text x="185" y="104" fill="#9eb0cb" font-family="${FONT_SANS}" font-size="8.1">BP + Rep + Teapot</text>
+
+  <rect x="324" y="52" width="138" height="60" rx="6" fill="#1a253b" stroke="#475878" stroke-width="0.8"/>
+  <text x="333" y="66" fill="#f3cf7a" font-family="${FONT_MONO}" font-size="8.2" font-weight="700">1ST &amp; 16TH</text>
+  <text x="333" y="80" fill="#f2ece1" font-family="${FONT_SANS}" font-size="9.1" font-weight="600">Theater &amp; Abyss</text>
+  <text x="333" y="93" fill="#9eb0cb" font-family="${FONT_SANS}" font-size="8.1">1st: 5 IF + 5 AF Shop</text>
+  <text x="333" y="104" fill="#9eb0cb" font-family="${FONT_SANS}" font-size="8.1">16th: Abyss 800 Primo</text>
+
+  <!-- RIGHT PANEL: Active Banners & Chronicled Wish (image-45 Intertwined Fate) -->
+  <rect x="488" y="16" width="454" height="106" rx="9" fill="#141d30" stroke="#7c6844" stroke-width="1"/>
+  <circle cx="506" cy="33" r="6.8" fill="none" stroke="#f0b5f2" stroke-width="1.3"/>
+  <path d="M506 27.6 L507.8 31.4 L511.6 33 L507.8 34.6 L506 38.4 L504.2 34.6 L500.4 33 L504.2 31.4 Z" fill="#9fd0ff"/>
+  <text x="520" y="36.5" fill="#f5e6c4" font-family="${FONT_SERIF}" font-size="11.2" font-weight="700" letter-spacing="0.7">ACTIVE &amp; CHRONICLED WISH RUNS</text>
+  <rect x="866" y="24.5" width="64" height="16" rx="8" fill="${badgeBg}" stroke="${badgeInk}" stroke-width="0.75"/>
+  <text x="898" y="35.3" text-anchor="middle" fill="${badgeInk}" font-family="${FONT_MONO}" font-size="7.7" font-weight="700">${badgeTxt}</text>
+  <line x1="498" y1="45" x2="932" y2="45" stroke="#36322b" stroke-width="0.85"/>
+
+  <rect x="498" y="52" width="194" height="60" rx="6" fill="#1a243a" stroke="#475878" stroke-width="0.8"/>
+  <text x="508" y="65.5" fill="#9cc6f8" font-family="${FONT_MONO}" font-size="7.9" font-weight="700">v7.2 P2 · ENDS DEC 15</text>
+  <text x="508" y="79.5" fill="#f2ece1" font-family="${FONT_SANS}" font-size="9.4" font-weight="700">Zibai (Geo) · Linnea (Geo)</text>
+  <text x="508" y="92.5" fill="#a8b8d0" font-family="${FONT_SANS}" font-size="8.0">4★: Illuga · Aino · Ningguang</text>
+  <text x="508" y="104" fill="#d8c394" font-family="${FONT_MONO}" font-size="7.6">Next: Anastasya &amp; Danica (Dec 16)</text>
+
+  <rect x="702" y="52" width="230" height="60" rx="6" fill="#221d24" stroke="#a68a52" stroke-width="0.9"/>
+  <text x="712" y="65.5" fill="#f3cf7a" font-family="${FONT_MONO}" font-size="7.8" font-weight="700">NATLAN CHRONICLED WISH · 1 FATE PT</text>
+  <text x="712" y="79.5" fill="#f8efe0" font-family="${FONT_SANS}" font-size="8.8" font-weight="700">${chronTitle}</text>
+  <text x="712" y="92.5" fill="#e0d0b4" font-family="${FONT_SANS}" font-size="7.9">Varesa · Chasca · Xilonen · Mualani · Kinich</text>
+  <text x="712" y="104" fill="#9eb0cb" font-family="${FONT_MONO}" font-size="7.4">${escapeXml(chronDates)} · +5 Sig Weapons</text>
 </svg>
 `;
 }
@@ -1378,7 +1473,7 @@ export function buildLivestreamCodesHeaderSvg(codes, now = new Date()) {
     '  <rect x="5" y="5" width="950" height="52" rx="7" fill="none" stroke="#d3bc8e" stroke-opacity="0.18" stroke-width="0.75"/>',
     '  <rect x="26" y="1" width="164" height="2.6" rx="1.3" fill="#d3bc8e"/>',
     '  <path d="M9,19 L9,9 L19,9 M941,9 L951,9 L951,19" fill="none" stroke="#d3bc8e" stroke-width="1.15" stroke-opacity="0.8"/>',
-    '  <polygon points="26,22 31,17 36,22 31,27" fill="#d3bc8e"/>',
+    '  <path d="M31 14.5 L33.5 19.8 L38.8 22.2 L33.5 24.6 L31 29.9 L28.5 24.6 L23.2 22.2 L28.5 19.8 Z" fill="#a8e4ff" stroke="#537ab0" stroke-width="0.7"/>',
     '  <text x="46" y="26.2">',
     '    <tspan fill="#f2ece1" font-family="' + FONT_SERIF + '" font-size="13" font-weight="700" letter-spacing="0.8">' + heading + '</tspan>',
     '    <tspan dx="12" fill="#d3bc8e" font-family="' + FONT_MONO + '" font-size="10.4" font-weight="700">· ' + total + '</tspan>',
@@ -1479,6 +1574,7 @@ export function buildReadmeCountdownsBlock({ codes }, now = new Date()) {
     README_COUNTDOWNS_START,
     '<div align="center">',
     '  <a href="https://loxdpsy.github.io/loxdpsy/#livestream"><img src=".github/assets/countdowns-board.svg" alt="Genshin Impact Banners, Maintenance and Livestream Timers" width="100%" /></a>',
+    '  <a href="https://loxdpsy.github.io/loxdpsy/#v73-phase-banners"><img src=".github/assets/resets-banners.svg" alt="Daily, Weekly and Monthly Resets plus Active and Chronicled Wish Banners" width="100%" /></a>',
     '  <a href="https://loxdpsy.github.io/loxdpsy/#calendar"><img src=".github/assets/event-calendar.svg" alt="Version 7.3 Event Calendar Timeline" width="100%" /></a>',
     '</div>',
     ...(codesHtml ? [codesHtml] : []),
@@ -1809,6 +1905,9 @@ async function main() {
 
   if (await writeSvgIfChanged('event-calendar.svg', buildEventCalendarSvg(latestEvents, now), { dryRun: opts.dryRun, force: opts.force })) {
     changed.push('event-calendar.svg');
+  }
+  if (await writeSvgIfChanged('resets-banners.svg', buildResetsBannersSvg(latestEvents, now), { dryRun: opts.dryRun, force: opts.force })) {
+    changed.push('resets-banners.svg');
   }
   if (latestCodes) {
     const expMs = latestCodes.codesExpiresISO ? new Date(latestCodes.codesExpiresISO).getTime() : NaN;
