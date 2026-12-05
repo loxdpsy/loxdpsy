@@ -10,6 +10,7 @@
   <a href="https://loxdpsy.github.io/AT/"><img src=".github/assets/card-atlas.svg" alt="Atlas Translation - Standalone Project" width="49%" /></a>
   <a href="https://github.com/Etherealmber/atlas-commerce"><img src=".github/assets/pill-web-core.svg" alt="Web Core" width="10%" /></a><a href="https://github.com/Etherealmber/atlas-commerce-android"><img src=".github/assets/pill-android.svg" alt="Android" width="9%" /></a><a href="https://github.com/Etherealmber/atlas-commerce-desktop"><img src=".github/assets/pill-desktop.svg" alt="Desktop" width="9%" /></a><a href="https://github.com/Etherealmber/afmarbre-main"><img src=".github/assets/pill-production.svg" alt="Production" width="11%" /></a><a href="https://github.com/loxdpsy/support-page"><img src=".github/assets/pill-support.svg" alt="Support" width="9%" /></a> <a href="https://loxdpsy.github.io/AT/"><img src=".github/assets/pill-at-web.svg" alt="Atlas Website" width="10%" /></a><a href="https://github.com/loxdpsy/AT"><img src=".github/assets/pill-at-repo.svg" alt="Atlas Repository" width="11%" /></a><a href="https://github.com/loxdpsy/AT/releases"><img src=".github/assets/pill-at-releases.svg" alt="Atlas Releases" width="10%" /></a><img src=".github/assets/pill-at-standalone.svg" alt="Independent Project - Not part of Etherealmber" width="18%" />
   <img src=".github/assets/hdr-genshin.svg" alt="Genshin Impact - Adventure Record" width="100%" />
+  <a href="https://loxdpsy.github.io/loxdpsy/#nations-ribbon"><img src=".github/assets/nations-ribbon.svg" alt="Regions and Realms of Teyvat - Nine Nation Diamond Emblems" width="100%" /></a>
 </div>
 
 <!-- GENSHIN-PROFILE:START -->
@@ -32,6 +33,7 @@
 <!-- GENSHIN-COUNTDOWNS:START -->
 <div align="center">
   <a href="https://loxdpsy.github.io/loxdpsy/#livestream"><img src=".github/assets/countdowns-board.svg" alt="Genshin Impact Banners, Maintenance and Livestream Timers" width="100%" /></a>
+  <a href="https://loxdpsy.github.io/loxdpsy/#v73-phase-banners"><img src=".github/assets/resets-banners.svg" alt="Daily, Weekly and Monthly Resets plus Active and Chronicled Wish Banners" width="100%" /></a>
   <a href="https://loxdpsy.github.io/loxdpsy/#calendar"><img src=".github/assets/event-calendar.svg" alt="Version 7.3 Event Calendar Timeline" width="100%" /></a>
 </div>
 <div align="center">
