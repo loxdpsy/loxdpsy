@@ -1,0 +1,60 @@
+name: Sync Genshin Profile, Banners & Codes
+
+on:
+  schedule:
+    # Auto-updates every 6 hours (00:17, 06:17, 12:17, 18:17 UTC)
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      uid:
+        description: 'Optional Genshin UID override (defaults to vars.GENSHIN_UID or 675891424)'
+        required: false
+        type: string
+      force:
+        description: 'Rewrite timestamps even if stats/banners/codes have not changed'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-genshin
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    name: Auto-sync Enka.Network & gengamer.in countdowns
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Sync Enka profile, banner countdown, livestream & codes
+        env:
+          GENSHIN_UID: ${{ inputs.uid || vars.GENSHIN_UID || '675891424' }}
+          FORCE_SYNC: ${{ inputs.force }}
+        run: |
+          if [ "$FORCE_SYNC" = "true" ]; then
+            node scripts/sync-genshin.mjs --force
+          else
+            node scripts/sync-genshin.mjs
+          fi
+
+      - name: Commit updated index.html if changed
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "chore: auto-sync Genshin stats, banner countdown & livestream codes"
+          git push
