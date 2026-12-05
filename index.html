@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>loxdpsy — Etherealmber Founder's Station</title>
 <meta name="description" content="Personal founder's station for Haytam (loxdpsy) — Etherealmber, standalone Atlas Translation, Genshin Impact Traveler record via Enka.Network, version tracker, and live broadcast countdown.">
-<meta name="theme-color" content="#080d1a">
+<meta name="theme-color" content="#111524">
 <meta name="color-scheme" content="dark">
 
 <!-- Open Graph / Social -->
@@ -17,49 +17,74 @@
 <meta property="og:description" content="Etherealmber, Atlas Translation (standalone), Genshin Impact Traveler record, patch tracker, and client-side broadcast countdown.">
 <meta name="twitter:card" content="summary_large_image">
 
-<!-- Inline SVG Favicon: midnight navy tile + gold diamond & 4-point star -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23080d1a'/%3E%3Cpath d='M16 4.5 27.5 16 16 27.5 4.5 16Z' fill='none' stroke='%23d6b16e' stroke-width='1.6'/%3E%3Cpath d='M16 9.5c.8 4 2.5 5.7 6.5 6.5-4 .8-5.7 2.5-6.5 6.5-.8-4-2.5-5.7-6.5-6.5 4-.8 5.7-2.5 6.5-6.5Z' fill='%23f2dfb3'/%3E%3C/svg%3E">
+<!-- Inline SVG Favicon: Teyvat indigo tile + Genshin brass diamond & 4-point star -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111524'/%3E%3Cpath d='M16 4.5 27.5 16 16 27.5 4.5 16Z' fill='none' stroke='%23d3bc8e' stroke-width='1.7'/%3E%3Cpath d='M16 9.5c.8 4 2.5 5.7 6.5 6.5-4 .8-5.7 2.5-6.5 6.5-.8-4-2.5-5.7-6.5-6.5 4-.8 5.7-2.5 6.5-6.5Z' fill='%23ece5d8'/%3E%3C/svg%3E">
 
 <!-- Optional editorial typography (gracefully falls back to system Palatino/Georgia & sans offline) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<script>document.documentElement.classList.add('js');</script>
+<script>
+  (function(){
+    var r = document.documentElement;
+    r.classList.add('js');
+    var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!rm) r.classList.add('is-loading');
+  })();
+</script>
+<noscript><style>.paimon-loader{display:none!important}</style></noscript>
 
 <style>
 /* ==========================================================================
-   Etherealmber Founder's Station — Design Tokens
-   Palette: Deep Teyvat Navy · Antique Gold · Hearth Amber · Resonance Teal
+   Etherealmber Founder's Station — Authentic Genshin Impact Design Tokens
+   Palette: Teyvat Slate-Indigo (#111524 / #1C2134) · Parchment Ivory (#ECE5D8)
+            Menu Brass Gold (#D3BC8E) · Wish Amber (#E6B25C)
+            Primogem Turquoise (#74D9D5) · Snezhnaya Cryo Frost (#9EE6FF)
    ========================================================================== */
 :root{
   color-scheme:dark;
-  --bg:#080d1a;
-  --bg-deep:#050914;
-  --bg-elev:#0e1629;
-  --panel:rgba(15,23,42,.72);
-  --panel-hi:rgba(20,31,56,.86);
-  --panel-solid:#10192e;
+  --bg:#111524;
+  --bg-deep:#0b0e1a;
+  --bg-elev:#181e33;
+  --panel:rgba(28,33,52,.82);
+  --panel-hi:rgba(37,44,68,.92);
+  --panel-solid:#1c2134;
+  --btn-slate:#2f364c;
+  --btn-slate-deep:#23293c;
+  --btn-ink:#2b3143;
 
-  --text:#f3ede0;
-  --dim:#b9b5aa;
-  --mute:#848ba1;
+  --text:#ece5d8;
+  --dim:#c3bbb0;
+  --mute:#9498ad;
 
-  --gold:#d6b16e;
-  --gold-hi:#f2dfb3;
-  --gold-soft:rgba(214,177,110,.14);
-  --amber:#e29d4b;
-  --amber-soft:rgba(226,157,75,.14);
-  --teal:#58d7cf;
-  --teal-hi:#a2f6f0;
-  --teal-deep:#1f8690;
-  --teal-soft:rgba(88,215,207,.12);
-  --live:#f24b5d;
+  --gold:#d3bc8e;
+  --gold-hi:#f5e6c4;
+  --gold-deep:#9e8455;
+  --gold-soft:rgba(211,188,142,.16);
+  --amber:#e6b25c;
+  --amber-soft:rgba(230,178,92,.16);
+  --teal:#74d9d5;
+  --teal-hi:#c2f7f4;
+  --teal-deep:#2c8e94;
+  --teal-soft:rgba(116,217,213,.13);
+  --cryo:#9ee6ff;
+  --live:#e95965;
 
-  --line:rgba(235,219,185,.10);
-  --line-2:rgba(235,219,185,.19);
-  --line-gold:rgba(214,177,110,.42);
-  --line-teal:rgba(88,215,207,.40);
+  /* 7 Elemental accents (Pyro, Hydro, Anemo, Electro, Dendro, Cryo, Geo) */
+  --el-pyro:#ef7a35;
+  --el-hydro:#4cc2f1;
+  --el-anemo:#74d9d5;
+  --el-electro:#af8ec1;
+  --el-dendro:#a5c83b;
+  --el-cryo:#9ee6ff;
+  --el-geo:#e6b25c;
+
+  --line:rgba(211,188,142,.15);
+  --line-2:rgba(211,188,142,.28);
+  --line-gold:rgba(211,188,142,.58);
+  --line-teal:rgba(116,217,213,.48);
+  --gi-inset:inset 0 0 0 1px rgba(211,188,142,.10);
 
   --display:"Cinzel","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
   --serif:"EB Garamond","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Hoefler Text",Georgia,"Times New Roman",serif;
@@ -68,8 +93,8 @@
   --gutter:clamp(20px,5vw,56px);
   --maxw:1160px;
   --nav-h:68px;
-  --radius-lg:24px;
-  --radius-md:18px;
+  --radius-lg:22px;
+  --radius-md:16px;
   --radius-sm:12px;
   --ease:cubic-bezier(.22,.61,.36,1);
 }
@@ -81,8 +106,9 @@ html{
   text-size-adjust:100%;
   scroll-behavior:smooth;
   overflow-x:hidden;
-  scrollbar-color:#263454 var(--bg);
+  scrollbar-color:#3b4463 var(--bg);
 }
+html.is-loading{overflow:hidden}
 body{
   margin:0;
   min-height:100vh;
@@ -96,7 +122,7 @@ body{
   overflow-x:hidden;
 }
 
-/* Atmospheric multi-layer celestial backdrop */
+/* Atmospheric multi-layer Teyvat / Celestia night sky */
 body::before{
   content:"";
   position:fixed;
@@ -104,11 +130,12 @@ body::before{
   z-index:-2;
   pointer-events:none;
   background:
-    radial-gradient(62vw 52vh at 8% -6%, rgba(88,215,207,.10), transparent 62%),
-    radial-gradient(54vw 48vh at 96% 12%, rgba(214,177,110,.11), transparent 60%),
-    radial-gradient(46vw 42vh at 78% 72%, rgba(226,157,75,.06), transparent 64%),
-    radial-gradient(52vw 48vh at 16% 88%, rgba(88,215,207,.07), transparent 62%),
-    linear-gradient(180deg, #070c18 0%, #0a1122 48%, #060a15 100%);
+    radial-gradient(58vw 48vh at 10% -4%, rgba(116,217,213,.13), transparent 62%),
+    radial-gradient(56vw 50vh at 94% 10%, rgba(211,188,142,.14), transparent 58%),
+    radial-gradient(40vw 36vh at 52% 28%, rgba(158,230,255,.05), transparent 66%),
+    radial-gradient(48vw 42vh at 80% 74%, rgba(230,178,92,.08), transparent 64%),
+    radial-gradient(54vw 48vh at 16% 88%, rgba(116,217,213,.08), transparent 62%),
+    linear-gradient(180deg, #0e1222 0%, #151b30 46%, #111629 78%, #0b0e1a 100%);
 }
 /* Subtle vignette & starlight grain */
 body::after{
@@ -118,16 +145,16 @@ body::after{
   z-index:-2;
   pointer-events:none;
   background-image:
-    radial-gradient(1px 1px at 12% 18%, rgba(242,223,179,.32), transparent),
-    radial-gradient(1px 1px at 28% 42%, rgba(88,215,207,.24), transparent),
-    radial-gradient(1.2px 1.2px at 47% 14%, rgba(242,223,179,.28), transparent),
-    radial-gradient(1px 1px at 66% 31%, rgba(255,255,255,.22), transparent),
-    radial-gradient(1.2px 1.2px at 84% 22%, rgba(242,223,179,.30), transparent),
-    radial-gradient(1px 1px at 91% 62%, rgba(88,215,207,.25), transparent),
-    radial-gradient(1px 1px at 36% 78%, rgba(242,223,179,.22), transparent),
-    radial-gradient(1px 1px at 18% 68%, rgba(255,255,255,.18), transparent);
-  background-size:640px 640px;
-  opacity:.75;
+    radial-gradient(1.1px 1.1px at 12% 18%, rgba(245,230,196,.38), transparent),
+    radial-gradient(1px 1px at 28% 42%, rgba(116,217,213,.28), transparent),
+    radial-gradient(1.3px 1.3px at 47% 14%, rgba(245,230,196,.34), transparent),
+    radial-gradient(1px 1px at 66% 31%, rgba(236,229,216,.24), transparent),
+    radial-gradient(1.3px 1.3px at 84% 22%, rgba(230,178,92,.32), transparent),
+    radial-gradient(1.1px 1.1px at 91% 62%, rgba(158,230,255,.28), transparent),
+    radial-gradient(1px 1px at 36% 78%, rgba(245,230,196,.24), transparent),
+    radial-gradient(1px 1px at 18% 68%, rgba(236,229,216,.20), transparent);
+  background-size:600px 600px;
+  opacity:.82;
 }
 
 #starfield{
@@ -137,7 +164,7 @@ body::after{
   width:100%;
   height:100%;
   pointer-events:none;
-  opacity:.7;
+  opacity:.74;
 }
 
 html.menu-open{overflow:hidden}
@@ -146,8 +173,8 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
 h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
 ul,ol{padding:0;list-style:none}
-::selection{background:rgba(214,177,110,.30);color:#fff}
-:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:6px}
+::selection{background:rgba(211,188,142,.34);color:#fff9ec}
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:8px}
 section[id],article[id]{scroll-margin-top:calc(var(--nav-h) + 24px)}
 
 .wrap{
@@ -159,15 +186,16 @@ section[id],article[id]{scroll-margin-top:calc(var(--nav-h) + 24px)}
   overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
 }
 .skip{
-  position:fixed;left:16px;top:-64px;z-index:120;
+  position:fixed;left:16px;top:-64px;z-index:220;
   padding:10px 18px;border-radius:999px;
-  background:linear-gradient(180deg,var(--gold-hi),var(--gold));
-  color:#151008;font-size:13.5px;font-weight:700;
+  background:linear-gradient(180deg,#f5ede0,#dfd0b0);
+  color:var(--btn-ink);font-size:13.5px;font-weight:700;
+  box-shadow:0 8px 24px rgba(0,0,0,.45);
   transition:top .3s var(--ease);
 }
 .skip:focus{top:14px}
 
-/* ---------- Navigation ---------- */
+/* ---------- Navigation (with subtle 7-element top hairline) ---------- */
 .nav{
   position:fixed;
   top:0;left:0;right:0;
@@ -176,8 +204,27 @@ section[id],article[id]{scroll-margin-top:calc(var(--nav-h) + 24px)}
   border-bottom:1px solid transparent;
   transition:background .4s var(--ease), border-color .4s var(--ease), box-shadow .4s var(--ease);
 }
+.nav::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg,
+    transparent 0%,
+    var(--el-pyro) 14%,
+    var(--el-hydro) 26%,
+    var(--el-anemo) 38%,
+    var(--el-electro) 50%,
+    var(--el-dendro) 62%,
+    var(--el-cryo) 74%,
+    var(--el-geo) 86%,
+    transparent 100%
+  );
+  opacity:.42;
+  pointer-events:none;
+}
 .nav.is-scrolled,.menu-open .nav{
-  background:rgba(8,13,26,.80);
+  background:rgba(19,24,42,.88);
   -webkit-backdrop-filter:saturate(165%) blur(18px);
   backdrop-filter:saturate(165%) blur(18px);
   border-bottom-color:var(--line);
@@ -350,68 +397,131 @@ section[id],article[id]{scroll-margin-top:calc(var(--nav-h) + 24px)}
   .mobile-menu{display:none}
 }
 
-/* ---------- Buttons ---------- */
+/* ---------- Authentic Genshin Impact UI Buttons ---------- */
 .btn{
+  position:relative;
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:8px;
+  gap:9px;
   min-height:46px;
-  padding:0 24px;
-  border:1px solid var(--line-2);
+  padding:0 22px;
+  border:1.5px solid rgba(211,188,142,.40);
   border-radius:999px;
-  background:rgba(243,237,224,.04);
+  background:linear-gradient(180deg, var(--btn-slate) 0%, var(--btn-slate-deep) 100%);
   color:var(--text);
-  font-size:14.5px;
-  font-weight:550;
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:.01em;
   cursor:pointer;
   white-space:nowrap;
+  box-shadow:
+    inset 0 0 0 1px rgba(236,229,216,.08),
+    inset 0 1px 0 rgba(255,250,240,.10),
+    0 10px 24px -14px rgba(0,0,0,.85);
   -webkit-tap-highlight-color:transparent;
-  transition:transform .3s var(--ease), background .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease), color .3s var(--ease);
+  transition:transform .22s var(--ease), background .28s var(--ease), border-color .28s var(--ease), box-shadow .28s var(--ease), color .25s var(--ease);
 }
 .btn:hover{
   transform:translateY(-1.5px);
-  border-color:var(--line-gold);
-  background:rgba(214,177,110,.09);
-  color:var(--gold-hi);
+  border-color:var(--gold-hi);
+  background:linear-gradient(180deg, #3c4460 0%, #2b324a 100%);
+  color:#fffaf0;
+  box-shadow:
+    inset 0 0 0 1px rgba(245,230,196,.20),
+    0 0 0 2px rgba(211,188,142,.18),
+    0 14px 28px -12px rgba(0,0,0,.88);
 }
-.btn:active{transform:translateY(0)}
+.btn:active{transform:scale(.975) translateY(0)}
 
+/* Classic Genshin Impact ivory-gold "Confirm" pill with iconic golden ring emblem */
 .btn--gold{
-  border-color:transparent;
-  background:linear-gradient(180deg,#f0ddb0 0%,#d1aa62 100%);
-  color:#140f06;
-  font-weight:650;
-  box-shadow:0 12px 32px -12px rgba(214,177,110,.58);
+  border-color:rgba(255,248,230,.85);
+  background:linear-gradient(180deg, #f3ecde 0%, #e1d2b3 100%);
+  color:var(--btn-ink);
+  font-weight:700;
+  padding-left:16px;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(211,188,142,.48),
+    0 12px 28px -12px rgba(211,188,142,.55);
+}
+.btn--gold::before{
+  content:"";
+  flex:none;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:#31384c;
+  box-shadow:
+    inset 0 0 0 2.5px #31384c,
+    inset 0 0 0 5px #f0be59,
+    0 0 0 1px rgba(49,56,76,.18);
+  transition:transform .25s var(--ease), box-shadow .25s var(--ease);
 }
 .btn--gold:hover{
-  border-color:transparent;
-  background:linear-gradient(180deg,#f7e8c2 0%,#dcb770 100%);
-  color:#110c04;
-  box-shadow:0 16px 38px -12px rgba(214,177,110,.76);
+  border-color:#fffdf8;
+  background:linear-gradient(180deg, #faf5ea 0%, #ebdcb9 100%);
+  color:#1f2433;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(230,178,92,.62),
+    0 0 0 2.5px rgba(245,230,196,.30),
+    0 14px 32px -10px rgba(230,178,92,.62);
+}
+.btn--gold:hover::before{
+  transform:scale(1.06);
+  box-shadow:
+    inset 0 0 0 2.5px #262c3e,
+    inset 0 0 0 5.2px #ffd36b,
+    0 0 8px rgba(230,178,92,.45);
 }
 
+/* Primogem / Cryo-Anemo crystal pill button */
 .btn--teal{
-  border-color:rgba(88,215,207,.38);
-  background:rgba(88,215,207,.08);
+  border-color:rgba(116,217,213,.48);
+  background:linear-gradient(180deg, rgba(42,68,86,.92) 0%, rgba(25,41,58,.96) 100%);
   color:var(--teal-hi);
+  box-shadow:
+    inset 0 0 0 1px rgba(158,230,255,.16),
+    0 10px 26px -14px rgba(116,217,213,.45);
+}
+.btn--teal::before{
+  content:"";
+  flex:none;
+  width:8px;
+  height:8px;
+  background:linear-gradient(135deg, #fffaf0 0%, var(--teal) 100%);
+  transform:rotate(45deg);
+  box-shadow:0 0 10px rgba(116,217,213,.7);
+  transition:transform .28s var(--ease);
 }
 .btn--teal:hover{
-  border-color:rgba(88,215,207,.72);
-  background:rgba(88,215,207,.16);
-  color:#eafffd;
-  box-shadow:0 12px 32px -14px rgba(88,215,207,.55);
+  border-color:var(--cryo);
+  background:linear-gradient(180deg, rgba(54,88,110,.96) 0%, rgba(30,52,72,.98) 100%);
+  color:#f2ffff;
+  box-shadow:
+    inset 0 0 0 1px rgba(194,247,244,.30),
+    0 0 0 2px rgba(116,217,213,.22),
+    0 14px 32px -12px rgba(116,217,213,.58);
 }
+.btn--teal:hover::before{transform:rotate(135deg) scale(1.12)}
 
 .btn--sm{
   min-height:40px;
-  padding:0 18px;
-  font-size:13.5px;
+  padding:0 17px;
+  font-size:13px;
+}
+.btn--gold.btn--sm{padding-left:12px}
+.btn--gold.btn--sm::before{
+  width:15px;
+  height:15px;
+  box-shadow:
+    inset 0 0 0 2px #31384c,
+    inset 0 0 0 4.2px #f0be59;
 }
 
-/* Signature chamfered Genshin-Celestial primary CTA (echoing reference showcase frame) */
+/* Signature chamfered 5-Star Wish / Celestia primary CTA */
 .celbtn{
-  --c:12px;
+  --c:11px;
   position:relative;
   isolation:isolate;
   display:inline-flex;
@@ -419,17 +529,17 @@ section[id],article[id]{scroll-margin-top:calc(var(--nav-h) + 24px)}
   justify-content:center;
   gap:10px;
   min-height:50px;
-  padding:0 30px;
-  color:var(--gold-hi);
+  padding:0 28px;
+  color:#fff8e6;
   font-family:var(--display);
-  font-size:12.5px;
-  font-weight:600;
+  font-size:12px;
+  font-weight:700;
   letter-spacing:.16em;
   text-transform:uppercase;
   white-space:nowrap;
   cursor:pointer;
-  filter:drop-shadow(0 6px 20px rgba(214,177,110,.26));
-  transition:transform .3s var(--ease), filter .35s var(--ease), color .3s var(--ease);
+  filter:drop-shadow(0 8px 22px rgba(211,188,142,.34));
+  transition:transform .25s var(--ease), filter .32s var(--ease), color .25s var(--ease);
 }
 .celbtn::before,
 .celbtn::after{
@@ -437,42 +547,42 @@ section[id],article[id]{scroll-margin-top:calc(var(--nav-h) + 24px)}
   position:absolute;
   z-index:-1;
   clip-path:polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c));
-  transition:filter .35s var(--ease), opacity .35s var(--ease);
+  transition:filter .32s var(--ease), opacity .32s var(--ease);
 }
 .celbtn::before{
   inset:0;
-  background:linear-gradient(135deg, #f5e5bd 0%, #d6b16e 48%, #e29d4b 78%, #58d7cf 100%);
+  background:linear-gradient(135deg, #fff5d6 0%, #d3bc8e 42%, #e6b25c 74%, #9ee6ff 100%);
 }
 .celbtn::after{
-  inset:1.5px;
-  --c:11px;
+  inset:2px;
+  --c:10px;
   background:
-    radial-gradient(75% 120% at 50% 100%, rgba(214,177,110,.24), transparent 68%),
-    linear-gradient(180deg, #16213c 0%, #0d1528 100%);
+    radial-gradient(85% 130% at 50% 100%, rgba(230,178,92,.30), transparent 66%),
+    linear-gradient(180deg, #2b334f 0%, #191f34 100%);
 }
 .celbtn__shine{
   position:absolute;
   inset:2px;
   z-index:-1;
   overflow:hidden;
-  clip-path:polygon(11px 0, calc(100% - 11px) 0, 100% 11px, 100% calc(100% - 11px), calc(100% - 11px) 100%, 11px 100%, 0 calc(100% - 11px), 0 11px);
+  clip-path:polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
   pointer-events:none;
 }
 .celbtn__shine::before{
   content:"";
   position:absolute;
   inset:-40% -60%;
-  background:linear-gradient(115deg, transparent 35%, rgba(242,223,179,.28) 50%, transparent 65%);
+  background:linear-gradient(115deg, transparent 35%, rgba(245,230,196,.34) 50%, transparent 65%);
   transform:translateX(-65%);
-  transition:transform .75s var(--ease);
+  transition:transform .7s var(--ease);
 }
 .celbtn:hover{
   transform:translateY(-2px);
-  color:#fff8e6;
-  filter:drop-shadow(0 10px 26px rgba(214,177,110,.44));
+  color:#ffffff;
+  filter:drop-shadow(0 10px 28px rgba(230,178,92,.52));
 }
 .celbtn:hover .celbtn__shine::before{transform:translateX(65%)}
-.celbtn:active{transform:translateY(0)}
+.celbtn:active{transform:scale(.98) translateY(0)}
 
 /* ---------- Shared Text & Section Framing ---------- */
 .section{
@@ -834,15 +944,16 @@ section[id],article[id]{scroll-margin-top:calc(var(--nav-h) + 24px)}
   flex-direction:column;
   min-width:0;
   padding:clamp(24px,3vw,34px);
-  border:1px solid var(--line);
+  border:1px solid var(--line-2);
   border-radius:var(--radius-lg);
   background:
-    linear-gradient(180deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.012) 100%),
+    linear-gradient(180deg, rgba(245,230,196,.05) 0%, rgba(28,33,52,.18) 100%),
     var(--panel);
-  -webkit-backdrop-filter:blur(10px);
-  backdrop-filter:blur(10px);
+  box-shadow:var(--gi-inset), 0 18px 42px -30px rgba(0,0,0,.85);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
   overflow:hidden;
-  transition:border-color .4s var(--ease), transform .4s var(--ease), box-shadow .4s var(--ease);
+  transition:border-color .35s var(--ease), transform .35s var(--ease), box-shadow .35s var(--ease);
 }
 /* Top specular accent edge */
 .card::before{
@@ -1733,26 +1844,30 @@ a.stack-item:hover{
   gap:4px;
   margin-top:22px;
   padding:4px;
-  border:1px solid var(--line-2);
+  border:1.5px solid var(--line-2);
   border-radius:999px;
-  background:rgba(8,13,26,.72);
+  background:rgba(17,21,36,.84);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.35);
 }
 .server-tab{
-  padding:7px 16px;
+  padding:8px 18px;
   border:0;
   border-radius:999px;
   background:transparent;
   color:var(--dim);
   font-size:12.5px;
-  font-weight:600;
+  font-weight:650;
+  letter-spacing:.01em;
   cursor:pointer;
-  transition:background .25s var(--ease), color .25s var(--ease), box-shadow .25s var(--ease);
+  transition:background .24s var(--ease), color .24s var(--ease), box-shadow .24s var(--ease), transform .18s var(--ease);
 }
-.server-tab:hover{color:var(--text)}
+.server-tab:hover{color:var(--gold-hi)}
+.server-tab:active{transform:scale(.97)}
 .server-tab[aria-selected="true"]{
-  background:linear-gradient(180deg, rgba(214,177,110,.26), rgba(214,177,110,.11));
-  color:var(--gold-hi);
-  box-shadow:inset 0 0 0 1px rgba(214,177,110,.45);
+  background:linear-gradient(180deg, #f3ecde 0%, #e1d2b3 100%);
+  color:var(--btn-ink);
+  font-weight:700;
+  box-shadow:0 4px 14px -4px rgba(211,188,142,.55), inset 0 0 0 1px rgba(255,252,245,.8);
 }
 .server-note{
   margin-top:8px;
@@ -1829,18 +1944,23 @@ a.stack-item:hover{
 .codes-ended-box strong{color:#ffcad0;font-weight:600}
 .codes-panel.is-expired .codes-ended-box{display:flex}
 .btn-ghost-toggle{
-  padding:7px 14px;
-  border:1px solid var(--line-2);
+  padding:8px 16px;
+  border:1.5px solid rgba(211,188,142,.38);
   border-radius:999px;
-  background:rgba(8,13,26,.65);
-  color:var(--dim);
+  background:linear-gradient(180deg, var(--btn-slate) 0%, var(--btn-slate-deep) 100%);
+  color:var(--text);
   font-size:12.5px;
   font-weight:600;
   cursor:pointer;
   white-space:nowrap;
-  transition:border-color .25s var(--ease), color .25s var(--ease);
+  transition:border-color .22s var(--ease), color .22s var(--ease), transform .18s var(--ease), box-shadow .22s var(--ease);
 }
-.btn-ghost-toggle:hover{border-color:var(--gold);color:var(--gold-hi)}
+.btn-ghost-toggle:hover{
+  border-color:var(--gold-hi);
+  color:#fffaf0;
+  box-shadow:0 0 0 2px rgba(211,188,142,.18);
+}
+.btn-ghost-toggle:active{transform:scale(.97)}
 
 /* ---------- Livestream Redemption Codes Panel ---------- */
 .codes-panel{
@@ -1989,31 +2109,42 @@ a.stack-item:hover{
   display:inline-flex;
   align-items:center;
   justify-content:center;
+  gap:6px;
   min-height:38px;
-  padding:0 15px;
-  border:1px solid var(--line-2);
+  padding:0 16px;
+  border:1.5px solid rgba(211,188,142,.36);
   border-radius:999px;
-  background:rgba(255,255,255,.04);
+  background:linear-gradient(180deg, var(--btn-slate) 0%, var(--btn-slate-deep) 100%);
   color:var(--text);
-  font-size:13px;
+  font-size:12.8px;
   font-weight:600;
   cursor:pointer;
-  transition:border-color .25s var(--ease), background .25s var(--ease), color .25s var(--ease);
+  box-shadow:inset 0 1px 0 rgba(255,250,240,.08);
+  transition:border-color .22s var(--ease), background .22s var(--ease), color .22s var(--ease), transform .18s var(--ease), box-shadow .22s var(--ease);
 }
 .btn-copy:hover{
-  border-color:var(--teal);
-  background:rgba(88,215,207,.10);
-  color:var(--teal-hi);
+  border-color:var(--gold-hi);
+  background:linear-gradient(180deg, #3c4460 0%, #2b324a 100%);
+  color:#fffaf0;
+  box-shadow:0 0 0 2px rgba(211,188,142,.18);
 }
+.btn-copy:active{transform:scale(.97)}
 .btn-copy.is-copied{
-  border-color:rgba(88,215,207,.65);
-  background:rgba(88,215,207,.20);
-  color:#eafffd;
+  border-color:rgba(116,217,213,.78);
+  background:linear-gradient(180deg, rgba(46,92,102,.92), rgba(29,60,70,.96));
+  color:#effffe;
 }
 .btn-redeem{
   min-height:38px;
-  padding:0 16px;
-  font-size:13px;
+  padding:0 15px 0 11px;
+  font-size:12.8px;
+}
+.btn-redeem::before{
+  width:13px;
+  height:13px;
+  box-shadow:
+    inset 0 0 0 1.8px #31384c,
+    inset 0 0 0 3.7px #f0be59;
 }
 .codes-panel.is-expired .btn-redeem{
   pointer-events:none;
@@ -2127,6 +2258,215 @@ a.stack-item:hover{
   transform:translate(-50%, 0);
 }
 
+/* ---------- Genshin Impact Ornamental Surface Framing & Inline Loaders ---------- */
+.profile,
+.version,
+.stream-card,
+.codes-panel{
+  box-shadow:var(--gi-inset), 0 22px 48px -32px rgba(0,0,0,.90);
+}
+.profile__banner.is-loading::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:2;
+  background:linear-gradient(110deg, transparent 22%, rgba(245,230,196,.12) 48%, rgba(116,217,213,.10) 54%, transparent 78%);
+  background-size:220% 100%;
+  animation:giShimmer 1.35s linear infinite;
+  pointer-events:none;
+}
+@keyframes giShimmer{
+  from{background-position:120% 0}
+  to{background-position:-100% 0}
+}
+.sync-star-spin{
+  display:inline-block;
+  margin-right:4px;
+  color:var(--gold-hi);
+  animation:spinCW 1.4s linear infinite;
+}
+
+/* ---------- Paimon Loading Screen (Genshin Impact 7-Element Boot Loader) ---------- */
+.paimon-loader{
+  position:fixed;
+  inset:0;
+  z-index:200;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:
+    radial-gradient(60vw 52vh at 50% 42%, rgba(211,188,142,.15), transparent 64%),
+    radial-gradient(50vw 44vh at 24% 20%, rgba(116,217,213,.12), transparent 62%),
+    radial-gradient(44vw 40vh at 78% 80%, rgba(158,230,255,.09), transparent 64%),
+    linear-gradient(180deg, #0e1222 0%, #161c32 52%, #0c101e 100%);
+  color:var(--text);
+  opacity:1;
+  transition:opacity .44s var(--ease), transform .44s var(--ease), visibility .44s var(--ease);
+}
+html.js.is-loading .paimon-loader,
+.paimon-loader.is-leaving{
+  display:flex;
+}
+.paimon-loader.is-leaving{
+  opacity:0;
+  transform:scale(1.022);
+  visibility:hidden;
+  pointer-events:none;
+}
+.paimon-loader__frame{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:min(100%, 440px);
+  padding:34px 28px 26px;
+  border:1px solid rgba(211,188,142,.34);
+  border-radius:26px;
+  background:rgba(24,30,51,.72);
+  box-shadow:
+    inset 0 0 0 1px rgba(211,188,142,.12),
+    0 32px 72px -28px rgba(0,0,0,.92);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  text-align:center;
+}
+.paimon-loader__stage{
+  position:relative;
+  width:154px;
+  height:154px;
+  display:grid;
+  place-items:center;
+}
+.paimon-loader__ring{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  animation:spinCW 26s linear infinite;
+  opacity:.72;
+}
+.paimon-loader__svg{
+  position:relative;
+  width:128px;
+  height:128px;
+  filter:drop-shadow(0 12px 24px rgba(0,0,0,.55));
+  animation:paimonFloat 2.4s ease-in-out infinite;
+}
+.paimon-halo{
+  transform-origin:80px 30px;
+  animation:haloTilt 2.4s ease-in-out infinite;
+}
+.paimon-eyes{
+  transform-origin:80px 76px;
+  animation:paimonBlink 3.6s ease-in-out infinite;
+}
+.paimon-spark-a{animation:sparkTwinkle 1.6s ease-in-out infinite}
+.paimon-spark-b{animation:sparkTwinkle 1.6s ease-in-out .6s infinite}
+@keyframes paimonFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+@keyframes haloTilt{
+  0%,100%{transform:translateY(0) rotate(-7deg)}
+  50%{transform:translateY(-3px) rotate(-2deg)}
+}
+@keyframes paimonBlink{
+  0%,42%,48%,100%{transform:scaleY(1)}
+  45%{transform:scaleY(.08)}
+}
+@keyframes sparkTwinkle{
+  0%,100%{opacity:.95;transform:scale(1)}
+  50%{opacity:.35;transform:scale(.72)}
+}
+.paimon-loader__eyebrow{
+  margin-top:8px;
+  font-family:var(--display);
+  font-size:10.5px;
+  font-weight:600;
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+.paimon-elements{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  margin-top:18px;
+}
+.paimon-el{
+  width:20px;
+  height:20px;
+  color:rgba(211,188,142,.22);
+  transform:scale(.9);
+  transition:color .28s var(--ease), transform .28s var(--ease), filter .28s var(--ease);
+}
+.paimon-el.is-lit{
+  color:var(--el-c, var(--gold-hi));
+  transform:scale(1.08);
+  filter:drop-shadow(0 0 8px currentColor);
+}
+.paimon-bar{
+  width:100%;
+  height:5px;
+  margin-top:14px;
+  border-radius:999px;
+  background:rgba(211,188,142,.14);
+  overflow:hidden;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.45);
+}
+.paimon-bar__fill{
+  width:0%;
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg, var(--gold) 0%, var(--gold-hi) 60%, var(--teal) 100%);
+  box-shadow:0 0 12px rgba(245,230,196,.65);
+  transition:width .16s linear;
+}
+.paimon-loader__meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  width:100%;
+  margin-top:12px;
+  font-size:12.5px;
+  color:var(--dim);
+}
+.paimon-loader__tip{
+  text-align:left;
+  line-height:1.4;
+}
+.paimon-loader__pct{
+  flex:none;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12px;
+  font-weight:600;
+  color:var(--gold-hi);
+  font-variant-numeric:tabular-nums;
+}
+.paimon-loader__skip{
+  margin-top:16px;
+  padding:6px 14px;
+  border:1px solid rgba(211,188,142,.30);
+  border-radius:999px;
+  background:rgba(47,54,76,.65);
+  color:var(--dim);
+  font-size:11.5px;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:border-color .2s var(--ease), color .2s var(--ease), background .2s var(--ease);
+}
+.paimon-loader__skip:hover{
+  border-color:var(--gold-hi);
+  color:var(--gold-hi);
+  background:rgba(60,68,96,.85);
+}
+
 /* ---------- Reduced Motion ---------- */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -2136,11 +2476,118 @@ a.stack-item:hover{
     transition-duration:.001ms!important;
   }
   .js .reveal{opacity:1}
-  #starfield{display:none}
+  #starfield,.paimon-loader{display:none!important}
 }
 </style>
 </head>
 <body>
+<!-- Paimon Loading Overlay (Genshin Impact 7-Element Boot State · skippable & non-blocking) -->
+<div class="paimon-loader" id="paimon-loader" role="status" aria-live="polite" aria-label="Loading Etherealmber Founder's Station">
+  <div class="paimon-loader__frame">
+    <div class="paimon-loader__stage" aria-hidden="true">
+      <svg class="paimon-loader__ring" viewBox="0 0 160 160" fill="none">
+        <circle cx="80" cy="80" r="72" stroke="#d3bc8e" stroke-opacity=".35" stroke-width="1" stroke-dasharray="3 6"/>
+        <circle cx="80" cy="80" r="62" stroke="#74d9d5" stroke-opacity=".28" stroke-width="1" stroke-dasharray="10 8"/>
+        <path d="M80 6l3.5 9-3.5-2.5L76.5 15Z" fill="#f5e6c4"/>
+        <path d="M80 154l3.5-9-3.5 2.5-3.5-2.5Z" fill="#f5e6c4"/>
+        <path d="M6 80l9-3.5-2.5 3.5L15 83.5Z" fill="#74d9d5"/>
+        <path d="M154 80l-9-3.5 2.5 3.5-2.5 3.5Z" fill="#74d9d5"/>
+      </svg>
+      <!-- Inline custom vector Paimon mascot -->
+      <svg class="paimon-loader__svg" viewBox="0 0 160 160">
+        <defs>
+          <linearGradient id="pm-cape" x1="0" y1="0" x2=".3" y2="1">
+            <stop offset="0%" stop-color="#283562"/>
+            <stop offset="100%" stop-color="#101730"/>
+          </linearGradient>
+          <linearGradient id="pm-hair" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="68%" stop-color="#ece5d8"/>
+            <stop offset="100%" stop-color="#cdc7d9"/>
+          </linearGradient>
+          <linearGradient id="pm-halo" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff6d8"/>
+            <stop offset="50%" stop-color="#e6b25c"/>
+            <stop offset="100%" stop-color="#b48a42"/>
+          </linearGradient>
+        </defs>
+        <!-- Starry cape -->
+        <path d="M44 96 C26 118 22 142 40 150 C64 142 96 142 120 150 C138 142 134 118 116 96 Z" fill="url(#pm-cape)" stroke="#d3bc8e" stroke-width="1.6"/>
+        <circle cx="52" cy="124" r="1.6" fill="#f5e6c4"/>
+        <circle cx="62" cy="134" r="1.2" fill="#74d9d5"/>
+        <circle cx="106" cy="126" r="1.6" fill="#f5e6c4"/>
+        <circle cx="96" cy="136" r="1.1" fill="#9ee6ff"/>
+        <!-- White tunic & rose-gold scarf -->
+        <path d="M58 102 C54 124 60 142 80 144 C100 142 106 124 102 102 Z" fill="#f5efe4" stroke="#d3bc8e" stroke-width="1.4"/>
+        <path d="M55 97 Q80 112 105 97 Q98 108 80 112 Q62 108 55 97 Z" fill="#d9b282" stroke="#f5e6c4" stroke-width="1"/>
+        <path d="M80 117 l7 12 h-14 z" fill="none" stroke="#c89f5d" stroke-width="1.4"/>
+        <circle cx="80" cy="125" r="2.2" fill="#e6b25c"/>
+        <!-- Golden crown halo -->
+        <g class="paimon-halo">
+          <ellipse cx="80" cy="30" rx="33" ry="9" fill="none" stroke="url(#pm-halo)" stroke-width="4.2"/>
+          <path d="M58 24 L62 13 L70 21 L80 9 L90 21 L98 13 L102 24" fill="none" stroke="url(#pm-halo)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="80" cy="9" r="2.4" fill="#fff8e1"/>
+        </g>
+        <!-- Fluffy bob hair -->
+        <path d="M41 72 C35 46 53 31 80 31 C107 31 125 46 119 72 C125 90 115 104 102 104 L58 104 C45 104 35 90 41 72 Z" fill="url(#pm-hair)" stroke="#c5bece" stroke-width="1.2"/>
+        <!-- Face -->
+        <ellipse cx="80" cy="76" rx="27" ry="24" fill="#fff2e6"/>
+        <!-- Front bangs -->
+        <path d="M50 67 C53 44 70 36 80 36 C91 36 107 44 110 67 C102 61 95 57 89 67 C84 57 76 57 71 67 C65 57 58 61 50 67 Z" fill="url(#pm-hair)"/>
+        <path d="M50 69 C45 86 51 98 60 102 C56 90 57 80 58 70 Z" fill="#faf7f2"/>
+        <path d="M110 69 C115 86 109 98 100 102 C104 90 103 80 102 70 Z" fill="#faf7f2"/>
+        <!-- Iconic black & gold 4-point star hairpin -->
+        <g transform="translate(101 55) rotate(16)">
+          <path d="M0 -12 C2 -3.5 3.5 -2 12 0 C3.5 2 2 3.5 0 12 C-2 3.5 -3.5 2 -12 0 C-3.5 -2 -2 -3.5 0 -12 Z" fill="#181c2b" stroke="#e6b25c" stroke-width="1.8"/>
+          <circle r="2.3" fill="#f5e6c4"/>
+        </g>
+        <!-- Blinking starry navy eyes -->
+        <g class="paimon-eyes">
+          <ellipse cx="69.5" cy="78" rx="5.2" ry="6.5" fill="#1b2444"/>
+          <ellipse cx="69.5" cy="80" rx="3.9" ry="3.2" fill="#3c5292" opacity=".7"/>
+          <circle cx="67.8" cy="75.5" r="2" fill="#ffffff"/>
+          <circle cx="71.2" cy="80.5" r="1" fill="#f5e6c4"/>
+          <ellipse cx="90.5" cy="78" rx="5.2" ry="6.5" fill="#1b2444"/>
+          <ellipse cx="90.5" cy="80" rx="3.9" ry="3.2" fill="#3c5292" opacity=".7"/>
+          <circle cx="88.8" cy="75.5" r="2" fill="#ffffff"/>
+          <circle cx="92.2" cy="80.5" r="1" fill="#f5e6c4"/>
+        </g>
+        <!-- Rosy cheeks & smile -->
+        <ellipse cx="62" cy="84.5" rx="4" ry="2.1" fill="#f4979c" opacity=".46"/>
+        <ellipse cx="98" cy="84.5" rx="4" ry="2.1" fill="#f4979c" opacity=".46"/>
+        <path d="M75.5 87.5 Q80 92.2 84.5 87.5" fill="none" stroke="#8a5a52" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- Twinkling sparkles -->
+        <path class="paimon-spark-a" d="M25 48 c1 4.4 2.8 6.2 7.2 7.2 -4.4 1 -6.2 2.8 -7.2 7.2 -1 -4.4 -2.8 -6.2 -7.2 -7.2 4.4 -1 6.2 -2.8 7.2 -7.2z" fill="#f5e6c4"/>
+        <path class="paimon-spark-b" d="M135 42 c.8 3.6 2.4 5.2 6 6 -3.6 .8 -5.2 2.4 -6 6 -.8 -3.6 -2.4 -5.2 -6 -6 3.6 -.8 5.2 -2.4 6 -6z" fill="#74d9d5"/>
+      </svg>
+    </div>
+
+    <p class="paimon-loader__eyebrow">Etherealmber · Teyvat Archive</p>
+
+    <!-- 7 Elements progressive loading row (Pyro, Hydro, Anemo, Electro, Dendro, Cryo, Geo) -->
+    <div class="paimon-elements" id="paimon-elements" aria-hidden="true">
+      <svg class="paimon-el" style="--el-c:var(--el-pyro)" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.5 3.6 6 6.2 6 11a6 6 0 1 1-12 0c0-2.6 1.2-5 3-6.8-.2 2 .8 3.3 2 3.8C10.5 7 11.2 4.4 12 2Z"/></svg>
+      <svg class="paimon-el" style="--el-c:var(--el-hydro)" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5C8.2 7.8 6 11 6 14.5a6 6 0 0 0 12 0C18 11 15.8 7.8 12 2.5Zm0 15.5a3.5 3.5 0 0 1-3.4-3.8c.6 1.2 1.8 2 3.4 2s2.8-.8 3.4-2A3.5 3.5 0 0 1 12 18Z"/></svg>
+      <svg class="paimon-el" style="--el-c:var(--el-anemo)" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0-8.4 5.8c3.2-.6 5.6.5 6.8 2.2-1.8 1.5-2.6 3.7-2 6A9 9 0 0 0 20.4 15.2c-3.2.6-5.6-.5-6.8-2.2 1.8-1.5 2.6-3.7 2-6A8.9 8.9 0 0 0 12 3Zm0 7.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6Z"/></svg>
+      <svg class="paimon-el" style="--el-c:var(--el-electro)" viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 2 5.5 13h5.3L9.8 22 18.5 11h-5.4L13.6 2Z"/></svg>
+      <svg class="paimon-el" style="--el-c:var(--el-dendro)" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C7 6.4 4.5 10.6 6 15.4 7.2 19 10 20.8 12 21.5c2-.7 4.8-2.5 6-6.1C19.5 10.6 17 6.4 12 3Zm0 4.2c1.2 2.6 1.6 5.4 0 9.6-1.6-4.2-1.2-7 0-9.6Z"/></svg>
+      <svg class="paimon-el" style="--el-c:var(--el-cryo)" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 14.5 7.5 20.5 7l-3.5 5 3.5 5-6-.5L12 22l-2.5-5.5-6 .5 3.5-5-3.5-5 6 .5L12 2Z"/></svg>
+      <svg class="paimon-el" style="--el-c:var(--el-geo)" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 20.5 12 12 21.5 3.5 12 12 2.5Zm0 4.7L7.8 12l4.2 4.8 4.2-4.8L12 7.2Z"/></svg>
+    </div>
+
+    <div class="paimon-bar" aria-hidden="true">
+      <div class="paimon-bar__fill" id="paimon-bar-fill"></div>
+    </div>
+
+    <div class="paimon-loader__meta">
+      <span class="paimon-loader__tip" id="paimon-tip">Paimon is syncing Etherealmber &amp; Teyvat star charts…</span>
+      <span class="paimon-loader__pct" id="paimon-pct">0%</span>
+    </div>
+
+    <button class="paimon-loader__skip" id="paimon-skip-btn" type="button">Skip ✦</button>
+  </div>
+</div>
+
 <a class="skip" href="#main">Skip to content</a>
 
 <!-- Ambient starlight motes canvas -->
@@ -2509,7 +2956,7 @@ a.stack-item:hover{
         <p class="eyebrow"><i aria-hidden="true"></i> Worlds Beyond</p>
         <h2 class="h2" id="profiles-title">Adventure Record</h2>
         <p class="lede">
-          Public Genshin Impact snapshot in Teyvat — refreshed daily by GitHub Actions
+          Public Genshin Impact snapshot in Teyvat — refreshed every 2 hours by GitHub Actions
           (<code>scripts/sync-genshin.mjs</code>) and optionally upgraded live through a cached
           Cloudflare Worker via <strong>Enka.Network</strong>.
         </p>
@@ -2656,7 +3103,7 @@ a.stack-item:hover{
 
       <p class="footnote reveal" id="stats-footnote">
         Auto-sync ready with zero login cookies: add repository variable <code>GENSHIN_UID</code>
-        for daily GitHub Action refreshes (<strong>Option A</strong>), and/or deploy
+        for every-2-hour GitHub Action refreshes (<strong>Option A</strong>), and/or deploy
         <code>worker/enka-proxy.js</code> and paste its URL into <code>CONFIG.enkaWorkerUrl</code>
         for live cached Enka.Network updates (<strong>Option B</strong>).
       </p>
@@ -2730,7 +3177,7 @@ a.stack-item:hover{
         <p class="eyebrow eyebrow--teal"><i aria-hidden="true"></i> Auto-Synced Timers</p>
         <h2 class="h2" id="hub-title">Banners, Livestream &amp; Codes</h2>
         <p class="lede">
-          Synced every 6 hours from <strong>genshin-countdown.gengamer.in</strong> via GitHub
+          Synced every 2 hours from <strong>genshin-countdown.gengamer.in</strong> via GitHub
           Actions (ad-free). Timers and redemption codes automatically switch to
           <strong>Ended</strong> and hide once their deadline passes on your clock.
         </p>
@@ -2879,7 +3326,7 @@ a.stack-item:hover{
           <div class="codes-foot">
             <button class="btn-copy" id="copy-all-codes-btn" type="button">Copy all codes</button>
             <p>
-              Auto-synced every 6h from
+              Auto-synced every 2h from
               <a id="link-codes-source" href="https://genshin-countdown.gengamer.in/livestream" target="_blank" rel="noopener noreferrer">genshin-countdown.gengamer.in/livestream</a>
               <span id="countdowns-sync-stamp"></span>
             </p>
@@ -3005,10 +3452,10 @@ const CONFIG = {
 
   // ── Option B: Optional Cloudflare Worker URL for live cached Enka.Network fetches ──
   // Deploy worker/enka-proxy.js and paste its base URL (e.g. 'https://enka-proxy.your-sub.workers.dev').
-  // Leave blank to use Option A's daily GitHub Action snapshot below with zero external runtime calls.
-  enkaWorkerUrl:         '',                       // ← OPTIONAL (Option B)
+  // Leave blank to use Option A's every-2-hour GitHub Action snapshot below with zero external runtime calls.
+  enkaWorkerUrl: '',                       // ← OPTIONAL (Option B)
 
-  // ── Option A: Genshin Impact Profile (auto-updated daily by scripts/sync-genshin.mjs) ──
+  // ── Option A: Genshin Impact Profile (auto-updated every 2h by scripts/sync-genshin.mjs) ──
   // Do not remove the ENKA:START / ENKA:END comments — the GitHub Action updates between them.
   /* ENKA:START */
   genshinUID:            '675891424',
@@ -3106,10 +3553,10 @@ const CONFIG = {
     }
   }
 
-  // ── Banner loader with graceful onerror fallback ──
+  // ── Banner loader with shimmer state & graceful onerror fallback ──
   window.__onBannerError = function (img) {
     const wrap = img.closest('.profile__banner');
-    if (wrap) wrap.classList.remove('has-photo');
+    if (wrap) wrap.classList.remove('has-photo', 'is-loading');
     const pill = wrap && wrap.querySelector('.banner-placeholder-pill');
     if (pill) pill.textContent = 'Banner placeholder';
   };
@@ -3122,15 +3569,21 @@ const CONFIG = {
     const inlineSrc = (img.getAttribute('src') || '').trim();
     const target = (configUrl || '').trim() || inlineSrc;
     if (!target || target.includes('your-genshin-banner')) {
-      wrap.classList.remove('has-photo');
+      wrap.classList.remove('has-photo', 'is-loading');
       return;
     }
 
+    const pill = wrap.querySelector('.banner-placeholder-pill');
+    wrap.classList.add('is-loading');
+    if (pill) pill.textContent = 'Loading namecard…';
+
     img.addEventListener('load', () => {
+      wrap.classList.remove('is-loading');
       if (img.naturalWidth > 0) wrap.classList.add('has-photo');
     });
     img.src = target;
     if (img.complete && img.naturalWidth > 0) {
+      wrap.classList.remove('is-loading');
       wrap.classList.add('has-photo');
     }
   }
@@ -3968,8 +4421,20 @@ const CONFIG = {
     const base = (CONFIG.enkaWorkerUrl || '').trim().replace(/\/+$/, '');
     if (!base || !isSafeExternal(base) || typeof fetch !== 'function') return;
 
+    const stamp = $('countdowns-sync-stamp');
+    if (stamp) {
+      stamp.textContent = ' · ';
+      const spin = document.createElement('span');
+      spin.className = 'sync-star-spin';
+      spin.setAttribute('aria-hidden', 'true');
+      spin.textContent = '✦';
+      stamp.appendChild(spin);
+      stamp.appendChild(document.createTextNode('Paimon syncing…'));
+    }
+
     const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
     const timer = ctrl ? setTimeout(() => ctrl.abort(), 8000) : null;
+    let updatedLive = false;
 
     fetch(base + '/api/countdowns', {
       headers: { Accept: 'application/json' },
@@ -3978,6 +4443,7 @@ const CONFIG = {
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (!data || typeof data !== 'object') return;
+        updatedLive = true;
         if (data.banner && data.banner.bannerTimesISO) {
           CONFIG.bannerTitle = data.banner.bannerTitle || CONFIG.bannerTitle;
           CONFIG.bannerSubtitle = data.banner.bannerSubtitle ?? CONFIG.bannerSubtitle;
@@ -4002,7 +4468,6 @@ const CONFIG = {
           CONFIG.livestreamCodes = data.codes.livestreamCodes;
           renderCodesList();
         }
-        const stamp = $('countdowns-sync-stamp');
         if (stamp) stamp.textContent = ' · Live via Worker';
         tickAllCountdowns();
       })
@@ -4011,6 +4476,7 @@ const CONFIG = {
       })
       .finally(() => {
         if (timer) clearTimeout(timer);
+        if (!updatedLive && stamp) stamp.textContent = '';
       });
   }
 
@@ -4158,8 +4624,8 @@ const CONFIG = {
         if (m.x > w + 8) m.x = -8;
         const alpha = 0.12 + 0.30 * (0.5 + 0.5 * Math.sin(m.phase));
         ctx.fillStyle = m.teal
-          ? 'rgba(88,215,207,' + alpha.toFixed(3) + ')'
-          : 'rgba(242,223,179,' + alpha.toFixed(3) + ')';
+          ? 'rgba(116,217,213,' + alpha.toFixed(3) + ')'
+          : 'rgba(245,230,196,' + alpha.toFixed(3) + ')';
         ctx.beginPath();
         ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
         ctx.fill();
@@ -4178,7 +4644,83 @@ const CONFIG = {
     });
   }
 
+  // ── Paimon 7-Element Boot Loader (fast, skippable, reduced-motion aware) ──
+  function setupPaimonLoader() {
+    const root = document.documentElement;
+    const overlay = $('paimon-loader');
+    if (!overlay || !root.classList.contains('is-loading')) return;
+
+    const fillEl = $('paimon-bar-fill');
+    const pctEl = $('paimon-pct');
+    const tipEl = $('paimon-tip');
+    const skipBtn = $('paimon-skip-btn');
+    const elIcons = Array.from(overlay.querySelectorAll('.paimon-el'));
+    const tips = [
+      'Paimon is tuning the Etherealmber star charts…',
+      'Checking Traveler records from Enka.Network…',
+      'Aligning Teyvat banners & Primogem codes…'
+    ];
+
+    let done = false;
+    let step = 0;
+    const totalSteps = 14;
+    let tickTimer = null;
+    let hardTimer = null;
+
+    function setProgress(pct) {
+      const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+      if (fillEl) fillEl.style.width = clamped + '%';
+      if (pctEl) pctEl.textContent = clamped + '%';
+      const litCount = Math.ceil((clamped / 100) * elIcons.length);
+      elIcons.forEach((icon, i) => icon.classList.toggle('is-lit', i < litCount));
+      if (tipEl) {
+        const tipIdx = clamped < 38 ? 0 : (clamped < 78 ? 1 : 2);
+        tipEl.textContent = tips[tipIdx];
+      }
+    }
+
+    function dismiss() {
+      if (done) return;
+      done = true;
+      if (tickTimer) clearInterval(tickTimer);
+      if (hardTimer) clearTimeout(hardTimer);
+      document.removeEventListener('keydown', onKey);
+      setProgress(100);
+      overlay.classList.add('is-leaving');
+      overlay.setAttribute('aria-hidden', 'true');
+      root.classList.remove('is-loading');
+      setTimeout(() => {
+        overlay.classList.remove('is-leaving');
+      }, 480);
+    }
+
+    function onKey(e) {
+      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') dismiss();
+    }
+
+    if (skipBtn) skipBtn.addEventListener('click', dismiss);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) dismiss();
+    });
+    document.addEventListener('keydown', onKey);
+
+    setProgress(12);
+    tickTimer = setInterval(() => {
+      step += 1;
+      const pct = Math.min(100, Math.round(12 + (step / totalSteps) * 88));
+      setProgress(pct);
+      if (step >= totalSteps) {
+        clearInterval(tickTimer);
+        setTimeout(dismiss, 140);
+      }
+    }, 62);
+
+    // Guarantee loader never stalls visitors
+    hardTimer = setTimeout(dismiss, 1500);
+  }
+
   // ── Boot ──
+  setupPaimonLoader();
   hydrateStatic();
   renderVersions();
   setupCountdowns();
