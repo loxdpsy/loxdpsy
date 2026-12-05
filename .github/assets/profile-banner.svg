@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Haytam (loxdpsy) — Etherealmber Founder's Station">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1120"/>
+      <stop offset="48%" stop-color="#192038"/>
+      <stop offset="100%" stop-color="#111629"/>
+    </linearGradient>
+    <radialGradient id="goldGlow" cx="79%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#f5e6c4" stop-opacity="0.22"/>
+      <stop offset="40%" stop-color="#d3bc8e" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0d1120" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cryoGlow" cx="14%" cy="18%" r="42%">
+      <stop offset="0%" stop-color="#74d9d5" stop-opacity="0.18"/>
+      <stop offset="52%" stop-color="#9ee6ff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0d1120" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="amberGlow" cx="46%" cy="100%" r="36%">
+      <stop offset="0%" stop-color="#e6b25c" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0d1120" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d3bc8e" stop-opacity="0.15"/>
+      <stop offset="22%" stop-color="#d3bc8e" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#f5e6c4" stop-opacity="0.95"/>
+      <stop offset="78%" stop-color="#74d9d5" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#d3bc8e" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="titleGold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ece5d8"/>
+      <stop offset="55%" stop-color="#f5e6c4"/>
+      <stop offset="100%" stop-color="#d3bc8e"/>
+    </linearGradient>
+    <linearGradient id="capeGrad" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#222d52"/>
+      <stop offset="100%" stop-color="#0e1429"/>
+    </linearGradient>
+    <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcfaf6"/>
+      <stop offset="70%" stop-color="#ece5d8"/>
+      <stop offset="100%" stop-color="#cfc9d8"/>
+    </linearGradient>
+    <linearGradient id="haloGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff4d2"/>
+      <stop offset="50%" stop-color="#e6b25c"/>
+      <stop offset="100%" stop-color="#b89048"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="1200" height="320" rx="22"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Sky & nebulae -->
+    <rect width="1200" height="320" fill="url(#sky)"/>
+    <rect width="1200" height="320" fill="url(#goldGlow)"/>
+    <rect width="1200" height="320" fill="url(#cryoGlow)"/>
+    <rect width="1200" height="320" fill="url(#amberGlow)"/>
+
+    <!-- Subtle constellation grid lines -->
+    <g stroke="#d3bc8e" stroke-opacity="0.14" stroke-width="0.9" fill="none">
+      <path d="M62 84 L138 56 L224 92 L292 48"/>
+      <path d="M480 42 L548 76 L622 50 L688 94"/>
+      <path d="M720 266 L790 232 L858 262"/>
+    </g>
+
+    <!-- Twinkling starfield -->
+    <g fill="#f5e6c4">
+      <circle cx="62" cy="84" r="1.8" opacity="0.7"/>
+      <circle cx="138" cy="56" r="1.5" opacity="0.55"/>
+      <circle cx="224" cy="92" r="2.1" opacity="0.65"/>
+      <circle cx="292" cy="48" r="1.4" opacity="0.5"/>
+      <circle cx="480" cy="42" r="1.7" opacity="0.6"/>
+      <circle cx="548" cy="76" r="1.3" opacity="0.45"/>
+      <circle cx="622" cy="50" r="2.0" opacity="0.65"/>
+      <circle cx="688" cy="94" r="1.5" opacity="0.5"/>
+      <circle cx="720" cy="266" r="1.5" opacity="0.55"/>
+      <circle cx="790" cy="232" r="1.9" opacity="0.6"/>
+      <circle cx="1125" cy="72" r="2.0" opacity="0.7"/>
+      <circle cx="1095" cy="248" r="1.7" opacity="0.6"/>
+      <circle cx="388" cy="268" r="1.4" opacity="0.45"/>
+    </g>
+    <g fill="#74d9d5">
+      <circle cx="176" cy="252" r="1.6" opacity="0.55"/>
+      <circle cx="592" cy="246" r="1.4" opacity="0.45"/>
+      <circle cx="812" cy="64" r="1.8" opacity="0.65"/>
+      <circle cx="1142" cy="176" r="1.5" opacity="0.55"/>
+    </g>
+
+    <!-- Right-side Genshin Astrolabe rings -->
+    <g transform="translate(960 160)" fill="none">
+      <circle r="168" stroke="#d3bc8e" stroke-opacity="0.16" stroke-width="1"/>
+      <circle r="144" stroke="#d3bc8e" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 7"/>
+      <circle r="118" stroke="#74d9d5" stroke-opacity="0.30" stroke-width="1" stroke-dasharray="10 8"/>
+      <circle r="92" stroke="#d3bc8e" stroke-opacity="0.34" stroke-width="1.2"/>
+      <path d="M0 -144 L144 0 L0 144 L-144 0 Z" stroke="#d3bc8e" stroke-opacity="0.16" stroke-width="0.9"/>
+      <ellipse rx="154" ry="56" transform="rotate(-24)" stroke="#d3bc8e" stroke-opacity="0.20" stroke-width="0.9"/>
+      <ellipse rx="154" ry="56" transform="rotate(24)" stroke="#74d9d5" stroke-opacity="0.18" stroke-width="0.9"/>
+      <!-- 4-point compass ticks -->
+      <path d="M0 -118 l4 12 -4 -3 -4 3z" fill="#f5e6c4" opacity="0.7"/>
+      <path d="M0 118 l4 -12 -4 3 -4 -3z" fill="#f5e6c4" opacity="0.7"/>
+      <path d="M-118 0 l12 -4 -3 4 3 4z" fill="#74d9d5" opacity="0.7"/>
+      <path d="M118 0 l-12 -4 3 4 -3 4z" fill="#74d9d5" opacity="0.7"/>
+    </g>
+
+    <!-- Stylized Paimon Emblem floating in the astrolabe -->
+    <g transform="translate(960 158)">
+      <!-- Flowing starry cape -->
+      <path d="M-38 22 C-58 46 -64 78 -44 90 C-18 82 18 82 44 90 C64 78 58 46 38 22 Z" fill="url(#capeGrad)" stroke="#d3bc8e" stroke-width="1.5"/>
+      <path d="M-28 52 L-16 64 L-6 54" stroke="#74d9d5" stroke-opacity="0.45" stroke-width="0.8" fill="none"/>
+      <circle cx="-28" cy="52" r="1.5" fill="#f5e6c4"/>
+      <circle cx="-16" cy="64" r="1.2" fill="#74d9d5"/>
+      <circle cx="24" cy="58" r="1.5" fill="#f5e6c4"/>
+      <circle cx="14" cy="70" r="1.1" fill="#f5e6c4"/>
+      <circle cx="32" cy="72" r="1.2" fill="#9ee6ff"/>
+
+      <!-- Rose-gold scarf collar & white tunic -->
+      <path d="M-24 30 C-28 56 -22 78 0 80 C22 78 28 56 24 30 Z" fill="#f4eee2" stroke="#d3bc8e" stroke-width="1.3"/>
+      <path d="M-26 24 Q0 38 26 24 Q20 34 0 38 Q-20 34 -26 24 Z" fill="#d9b282" stroke="#f5e6c4" stroke-width="0.9"/>
+      <!-- Triquetra knot accent on chest -->
+      <path d="M0 44 l7 12 h-14 z" fill="none" stroke="#c89f5d" stroke-width="1.4"/>
+      <circle cx="0" cy="52" r="2.2" fill="#e6b25c"/>
+
+      <!-- Tilted golden Celestia crown/halo -->
+      <g transform="translate(0 -52) rotate(-7)">
+        <ellipse rx="36" ry="10" fill="none" stroke="url(#haloGrad)" stroke-width="4.2"/>
+        <ellipse rx="36" ry="10" fill="none" stroke="#fff7df" stroke-width="1" opacity="0.7"/>
+        <path d="M-24 -6 L-20 -17 L-11 -9 L0 -21 L11 -9 L20 -17 L24 -6" fill="none" stroke="url(#haloGrad)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="0" cy="-21" r="2.5" fill="#fff7df"/>
+      </g>
+
+      <!-- Back fluffy bob hair -->
+      <path d="M-40 -6 C-46 -32 -28 -50 0 -50 C28 -50 46 -32 40 -6 C46 12 36 28 24 28 L-24 28 C-36 28 -46 12 -40 -6 Z" fill="url(#hairGrad)" stroke="#c5bece" stroke-width="1.2"/>
+
+      <!-- Face -->
+      <ellipse cx="0" cy="-3" rx="28" ry="25" fill="#fff1e4"/>
+
+      <!-- Front bangs -->
+      <path d="M-31 -12 C-28 -36 -10 -44 0 -44 C12 -44 28 -36 31 -12 C23 -18 16 -22 10 -12 C4 -22 -4 -22 -10 -12 C-16 -22 -23 -18 -31 -12 Z" fill="url(#hairGrad)"/>
+      <!-- Cute side hair locks -->
+      <path d="M-31 -10 C-36 8 -30 22 -21 26 C-25 14 -24 2 -23 -8 Z" fill="#f7f3ec"/>
+      <path d="M31 -10 C36 8 30 22 21 26 C25 14 24 2 23 -8 Z" fill="#f7f3ec"/>
+
+      <!-- Iconic black & gold 4-point star hairpin -->
+      <g transform="translate(22 -24) rotate(16)">
+        <path d="M0 -13 C2 -4 4 -2 13 0 C4 2 2 4 0 13 C-2 4 -4 2 -13 0 C-4 -2 -2 -4 0 -13 Z" fill="#181c2b" stroke="#e6b25c" stroke-width="1.8"/>
+        <circle r="2.5" fill="#f5e6c4"/>
+      </g>
+
+      <!-- Expressive starry navy eyes -->
+      <g>
+        <ellipse cx="-11" cy="0" rx="5.5" ry="6.8" fill="#1c2544"/>
+        <ellipse cx="-11" cy="2" rx="4.2" ry="3.5" fill="#3a4c84" opacity="0.65"/>
+        <circle cx="-12.8" cy="-2.6" r="2.1" fill="#ffffff"/>
+        <circle cx="-9.2" cy="2.6" r="1.1" fill="#f5e6c4"/>
+
+        <ellipse cx="11" cy="0" rx="5.5" ry="6.8" fill="#1c2544"/>
+        <ellipse cx="11" cy="2" rx="4.2" ry="3.5" fill="#3a4c84" opacity="0.65"/>
+        <circle cx="9.2" cy="-2.6" r="2.1" fill="#ffffff"/>
+        <circle cx="12.8" cy="2.6" r="1.1" fill="#f5e6c4"/>
+      </g>
+
+      <!-- Soft blush & cheerful smile -->
+      <ellipse cx="-18" cy="6.5" rx="4.2" ry="2.2" fill="#f4979c" opacity="0.45"/>
+      <ellipse cx="18" cy="6.5" rx="4.2" ry="2.2" fill="#f4979c" opacity="0.45"/>
+      <path d="M-4.5 9.5 Q0 14.5 4.5 9.5" fill="none" stroke="#8a5a52" stroke-width="1.8" stroke-linecap="round"/>
+
+      <!-- Floating Primogem sparkles -->
+      <path d="M-56 -26 c1.2 5 3.4 7.2 8.4 8.4 -5 1.2 -7.2 3.4 -8.4 8.4 -1.2 -5 -3.4 -7.2 -8.4 -8.4 5 -1.2 7.2 -3.4 8.4 -8.4z" fill="#f5e6c4" opacity="0.9"/>
+      <path d="M62 -36 c0.9 3.8 2.6 5.5 6.4 6.4 -3.8 0.9 -5.5 2.6 -6.4 6.4 -0.9 -3.8 -2.6 -5.5 -6.4 -6.4 3.8 -0.9 5.5 -2.6 6.4 -6.4z" fill="#74d9d5" opacity="0.9"/>
+      <path d="M58 18 c0.7 2.8 1.9 4 4.8 4.8 -2.9 0.8 -4.1 2 -4.8 4.8 -0.7 -2.8 -1.9 -4 -4.8 -4.8 2.9 -0.8 4.1 -2 4.8 -4.8z" fill="#f5e6c4" opacity="0.75"/>
+    </g>
+
+    <!-- Outer & inner double Genshin brass frame -->
+    <rect x="1.5" y="1.5" width="1197" height="317" rx="21" fill="none" stroke="#d3bc8e" stroke-opacity="0.42" stroke-width="1.5"/>
+    <rect x="12" y="12" width="1176" height="296" rx="15" fill="none" stroke="#d3bc8e" stroke-opacity="0.16" stroke-width="1"/>
+    <!-- Top specular bar -->
+    <rect x="120" y="1" width="960" height="2" fill="url(#brass)"/>
+    <!-- Corner filigree ticks -->
+    <g stroke="#d3bc8e" stroke-opacity="0.65" stroke-width="1.5" fill="none">
+      <path d="M22 36 V22 H36"/>
+      <path d="M1164 22 H1178 V36"/>
+      <path d="M22 284 V298 H36"/>
+      <path d="M1164 298 H1178 V284"/>
+    </g>
+
+    <!-- Left Content Block -->
+    <g transform="translate(68 74)">
+      <!-- Eyebrow pill -->
+      <rect x="0" y="0" width="320" height="29" rx="14.5" fill="#1c2134" fill-opacity="0.9" stroke="#d3bc8e" stroke-opacity="0.48" stroke-width="1"/>
+      <path d="M18 14.5 L22 10.5 L26 14.5 L22 18.5 Z" fill="#e6b25c"/>
+      <text x="36" y="19" fill="#f5e6c4" font-family="Georgia, 'Palatino Linotype', serif" font-size="11.5" font-weight="600" letter-spacing="2.8">ETHEREALMBER · FOUNDER'S STATION</text>
+
+      <!-- Main Title -->
+      <text x="0" y="96" fill="url(#titleGold)" font-family="Georgia, 'Palatino Linotype', 'Book Antiqua', serif" font-size="56" font-weight="600" letter-spacing="0.5">Haytam</text>
+      <text x="224" y="96" fill="#74d9d5" font-family="Georgia, 'Palatino Linotype', serif" font-size="34" font-weight="400" opacity="0.88">/ @loxdpsy</text>
+
+      <!-- Divider with 4-point star -->
+      <line x1="0" y1="118" x2="210" y2="118" stroke="#d3bc8e" stroke-opacity="0.45" stroke-width="1"/>
+      <path d="M222 110 c1 4.8 3.2 7 8 8 -4.8 1 -7 3.2 -8 8 -1 -4.8 -3.2 -7 -8 -8 4.8 -1 7 -3.2 8 -8z" fill="#e6b25c"/>
+      <line x1="234" y1="118" x2="540" y2="118" stroke="#74d9d5" stroke-opacity="0.35" stroke-width="1"/>
+
+      <!-- Subtitle -->
+      <text x="0" y="148" fill="#ece5d8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16.5" opacity="0.92">Founder &amp; builder at Etherealmber — edge-first commerce built in Morocco</text>
+      <text x="0" y="174" fill="#c3bbb0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14">Standalone creator of Atlas Translation  ·  Genshin Impact Traveler (AR 59 · NA · UID 675891424)</text>
+
+      <!-- 7 Elemental Accent Diamonds -->
+      <g transform="translate(0 202)">
+        <g transform="translate(8 0)"><path d="M0 -6 L6 0 L0 6 L-6 0 Z" fill="#ef7a35"/></g>
+        <g transform="translate(30 0)"><path d="M0 -6 L6 0 L0 6 L-6 0 Z" fill="#4cc2f1"/></g>
+        <g transform="translate(52 0)"><path d="M0 -6 L6 0 L0 6 L-6 0 Z" fill="#74d9d5"/></g>
+        <g transform="translate(74 0)"><path d="M0 -6 L6 0 L0 6 L-6 0 Z" fill="#af8ec1"/></g>
+        <g transform="translate(96 0)"><path d="M0 -6 L6 0 L0 6 L-6 0 Z" fill="#a5c83b"/></g>
+        <g transform="translate(118 0)"><path d="M0 -6 L6 0 L0 6 L-6 0 Z" fill="#9ee6ff"/></g>
+        <g transform="translate(140 0)"><path d="M0 -6 L6 0 L0 6 L-6 0 Z" fill="#e6b25c"/></g>
+        <text x="164" y="4.5" fill="#9498ad" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" letter-spacing="1.2">LOXDPSY.GITHUB.IO/LOXDPSY  ·  AUTO-SYNC EVERY 2H</text>
+      </g>
+    </g>
+  </g>
+</svg>

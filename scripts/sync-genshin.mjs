@@ -24,6 +24,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const INDEX_PATH = path.resolve(__dirname, '..', 'index.html');
+const README_PATH = path.resolve(__dirname, '..', 'README.md');
 
 const ENKA_START = '/* ENKA:START */';
 const ENKA_END = '/* ENKA:END */';
@@ -33,8 +34,12 @@ const LIVESTREAM_START = '/* LIVESTREAM:START */';
 const LIVESTREAM_END = '/* LIVESTREAM:END */';
 const CODES_START = '/* CODES:START */';
 const CODES_END = '/* CODES:END */';
+const README_PROFILE_START = '<!-- GENSHIN-PROFILE:START -->';
+const README_PROFILE_END = '<!-- GENSHIN-PROFILE:END -->';
+const README_COUNTDOWNS_START = '<!-- GENSHIN-COUNTDOWNS:START -->';
+const README_COUNTDOWNS_END = '<!-- GENSHIN-COUNTDOWNS:END -->';
 
-const USER_AGENT = 'loxdpsy-station-sync/1.2 (+https://github.com/loxdpsy/loxdpsy)';
+const USER_AGENT = 'loxdpsy-station-sync/1.3 (+https://github.com/loxdpsy/loxdpsy)';
 const NAMECARDS_URL = 'https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/namecards.json';
 const GENGAMER_BANNER_URL = 'https://genshin-countdown.gengamer.in/';
 const GENGAMER_LIVESTREAM_URL = 'https://genshin-countdown.gengamer.in/livestream';
@@ -429,6 +434,216 @@ export function replaceCodesBlock(html, data, opts = {}) {
   return replaceMarkerBlock(html, CODES_START, CODES_END, buildCodesBlock(data), opts);
 }
 
+// ── 4. GitHub Profile README.md auto-sync blocks ──
+const REGION_LABELS = {
+  NA: 'America (NA)',
+  EU: 'Europe (EU)',
+  ASIA: 'Asia',
+  SAR: 'TW / HK / MO (SAR)',
+  CN: 'Celestia (CN)'
+};
+
+function escapeMdHtml(v) {
+  return String(v ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/\|/g, '\\|')
+    .replace(/\r?\n/g, ' ')
+    .trim();
+}
+
+function fmtComma(v) {
+  const n = Number(v);
+  return Number.isFinite(n) ? n.toLocaleString('en-US') : escapeMdHtml(v || '—');
+}
+
+function fmtUtcShort(iso) {
+  if (!iso) return 'TBA';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return 'TBA';
+  return d.toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
+}
+
+export function buildReadmeProfileBlock(stats) {
+  const uid = escapeMdHtml(stats.genshinUID);
+  const nick = escapeMdHtml(stats.genshinNickname || 'Traveler');
+  const sig = escapeMdHtml(stats.genshinSignature || '');
+  const region = REGION_LABELS[stats.genshinRegion] || escapeMdHtml(stats.genshinRegion || 'Teyvat');
+  const card = /^https:\/\/enka\.network\/ui\/[A-Za-z0-9_]+\.png$/.test(stats.genshinNamecardUrl || '')
+    ? stats.genshinNamecardUrl
+    : '';
+  const bannerLines = card
+    ? [
+        '<div align="center">',
+        `  <a href="https://enka.network/u/${encodeURIComponent(stats.genshinUID)}/">`,
+        `    <img src="${card}" alt="Equipped Genshin Impact Namecard" width="680" />`,
+        '  </a>',
+        '  <br />',
+        `  <sub><strong>${nick}</strong>${sig ? ` · <em>&quot;${sig}&quot;</em>` : ''} · ${region} · UID <code>${uid}</code></sub>`,
+        '</div>',
+        '',
+        '<br />',
+        ''
+      ]
+    : [
+        `**${nick}**${sig ? ` · *"${sig}"*` : ''} · ${region} · UID \`${uid}\``,
+        ''
+      ];
+
+  return [
+    README_PROFILE_START,
+    ...bannerLines,
+    '| Adventure Rank | World Level | Achievements | Spiral Abyss | Imaginarium Theater | Max Friendship |',
+    '| :---: | :---: | :---: | :---: | :---: | :---: |',
+    `| **AR ${escapeMdHtml(stats.genshinAR)}** | **WL ${escapeMdHtml(stats.genshinWorldLevel)}** | **${fmtComma(stats.genshinAchievements)}** | **${escapeMdHtml(stats.genshinAbyss)}** | **${escapeMdHtml(stats.genshinTheater)}** | **${escapeMdHtml(stats.genshinFriendship)}** |`,
+    '',
+    `<sub>Last synced via GitHub Actions: <code>${escapeMdHtml(stats.genshinSyncedAt)}</code> · <a href="https://enka.network/u/${encodeURIComponent(stats.genshinUID)}/">View full Enka.Network showcase →</a></sub>`,
+    README_PROFILE_END
+  ].join('\n');
+}
+
+export function buildReadmeCountdownsBlock({ banner, livestream, codes, patchLine }, now = new Date()) {
+  const nowMs = now.getTime();
+  const rows = [
+    '| Tracker | Current Entry | Status / UTC Time | Live Timer |',
+    '| :--- | :--- | :---: | :---: |'
+  ];
+
+  if (patchLine) rows.push(patchLine);
+
+  if (banner && banner.bannerTimesISO) {
+    const t = banner.bannerTimesISO;
+    const label = escapeMdHtml(banner.bannerSubtitle || banner.bannerTitle || 'Event Wish Banner');
+    const unique = new Set([t.america, t.europe, t.asia].filter(Boolean));
+    const latestMs = Math.max(
+      ...[t.america, t.europe, t.asia].map((iso) => (iso ? new Date(iso).getTime() : 0)).filter(Number.isFinite)
+    );
+    let status;
+    if (!latestMs || latestMs <= nowMs) {
+      status = `🔴 **Ended** · \`${fmtUtcShort(t.america || t.europe || t.asia)}\``;
+    } else if (unique.size <= 1) {
+      status = `🟡 Upcoming · \`${fmtUtcShort(t.america)}\` *(Global)*`;
+    } else {
+      status = `🟡 NA \`${fmtUtcShort(t.america)}\` · EU \`${fmtUtcShort(t.europe)}\` · AS \`${fmtUtcShort(t.asia)}\``;
+    }
+    rows.push(`| **Event Wish Banner** | **${label}** | ${status} | [Countdown →](https://loxdpsy.github.io/loxdpsy/#livestream) |`);
+  }
+
+  if (livestream && livestream.livestreamISO) {
+    const startMs = new Date(livestream.livestreamISO).getTime();
+    const durMs = (Number(livestream.livestreamDurationMin) || 90) * 60_000;
+    const label = escapeMdHtml(livestream.livestreamLabel || 'Special Program Livestream');
+    let status;
+    let link;
+    if (Number.isFinite(startMs) && startMs > nowMs) {
+      status = `🟡 Upcoming · \`${fmtUtcShort(livestream.livestreamISO)}\``;
+      link = '[Countdown →](https://loxdpsy.github.io/loxdpsy/#livestream)';
+    } else if (Number.isFinite(startMs) && nowMs - startMs < durMs) {
+      status = `🔴 **LIVE NOW** · Started \`${fmtUtcShort(livestream.livestreamISO)}\``;
+      link = '[Twitch →](https://www.twitch.tv/genshinimpactofficial/schedule)';
+    } else {
+      status = `🔴 **Ended** · Aired \`${fmtUtcShort(livestream.livestreamISO)}\``;
+      link = '[VODs →](https://www.youtube.com/@GenshinImpact/videos)';
+    }
+    rows.push(`| **Special Program** | **${label}** | ${status} | ${link} |`);
+  }
+
+  const lines = [README_COUNTDOWNS_START, ...rows];
+
+  if (codes) {
+    const heading = escapeMdHtml(codes.codesHeading || 'Livestream Redemption Codes');
+    const total = escapeMdHtml(codes.codesTotalReward || '');
+    const expMs = codes.codesExpiresISO ? new Date(codes.codesExpiresISO).getTime() : NaN;
+    const list = Array.isArray(codes.livestreamCodes) ? codes.livestreamCodes : [];
+    const isExpired = !list.length || (Number.isFinite(expMs) && expMs <= nowMs);
+
+    lines.push('', `### 🎁 ${heading}${total ? ` (\`${total}\`)` : ''}`, '');
+    if (isExpired) {
+      lines.push(
+        `🔴 **Ended** — ${Number.isFinite(expMs) && expMs > 0 ? `Codes expired on \`${fmtUtcShort(codes.codesExpiresISO)}\`` : 'No active livestream codes right now'}. Hidden automatically until the next Special Program sync.`
+      );
+      if (list.length) {
+        lines.push('', '<details>', `<summary>Show ended codes (${list.length})</summary>`, '');
+        lines.push('| Code | Rewards | Status |', '| :--- | :--- | :---: |');
+        for (const c of list) {
+          const clean = String(c.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+          if (!clean) continue;
+          lines.push(`| ~~\`${clean}\`~~ | ${escapeMdHtml(c.rewards || 'In-game rewards')} | Ended |`);
+        }
+        lines.push('', '</details>');
+      }
+    } else {
+      lines.push(
+        codes.codesExpiresISO
+          ? `🟢 **Active** — Valid until \`${fmtUtcShort(codes.codesExpiresISO)}\``
+          : '🟢 **Active** — Expiry TBA',
+        '',
+        '| Code | Rewards | Official Redeem |',
+        '| :--- | :--- | :---: |'
+      );
+      for (const c of list) {
+        const clean = String(c.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+        if (!clean) continue;
+        lines.push(
+          `| \`${clean}\` | ${escapeMdHtml(c.rewards || 'In-game rewards')} | [**Redeem →**](https://genshin.hoyoverse.com/en/gift?code=${encodeURIComponent(clean)}) |`
+        );
+      }
+    }
+  }
+
+  lines.push(README_COUNTDOWNS_END);
+  return lines.join('\n');
+}
+
+function stripReadmeSyncTimestamp(block) {
+  return block.replace(/Last synced via GitHub Actions: <code>[^<]*<\/code>/g, '').trim();
+}
+
+export function replaceReadmeProfileBlock(readme, stats, { force = false } = {}) {
+  const s = readme.indexOf(README_PROFILE_START);
+  const e = readme.indexOf(README_PROFILE_END);
+  if (s === -1 || e === -1 || e < s) return { updated: false, readme };
+  const next = buildReadmeProfileBlock(stats);
+  const cur = readme.slice(s, e + README_PROFILE_END.length);
+  if (!force && stripReadmeSyncTimestamp(cur) === stripReadmeSyncTimestamp(next)) {
+    return { updated: false, readme };
+  }
+  return { updated: true, readme: readme.slice(0, s) + next + readme.slice(e + README_PROFILE_END.length) };
+}
+
+export function replaceReadmeCountdownsBlock(readme, data, { now = new Date(), force = false } = {}) {
+  const s = readme.indexOf(README_COUNTDOWNS_START);
+  const e = readme.indexOf(README_COUNTDOWNS_END);
+  if (s === -1 || e === -1 || e < s) return { updated: false, readme };
+  const cur = readme.slice(s, e + README_COUNTDOWNS_END.length);
+  const patchMatch = /^\| \*\*Patch Live → Next\*\* \|.*$/m.exec(cur);
+  const bannerRowMatch = /^\| \*\*Event Wish Banner\*\* \|.*$/m.exec(cur);
+  const streamRowMatch = /^\| \*\*Special Program\*\* \|.*$/m.exec(cur);
+  const codesSecMatch = /\n(### 🎁[\s\S]*?)\n<!-- GENSHIN-COUNTDOWNS:END -->/.exec(cur);
+
+  let next = buildReadmeCountdownsBlock({ ...data, patchLine: patchMatch ? patchMatch[0] : '' }, now);
+  if (!data.banner && bannerRowMatch) {
+    next = next.replace(
+      /(\| :--- \| :--- \| :---: \| :---: \|\n(?:\| \*\*Patch Live → Next\*\* \|.*\n)?)/,
+      `$1${bannerRowMatch[0]}\n`
+    );
+  }
+  if (!data.livestream && streamRowMatch) {
+    next = next.replace(
+      /(\| :--- \| :--- \| :---: \| :---: \|\n(?:\| \*\*(?:Patch Live → Next|Event Wish Banner)\*\* \|.*\n)*)/,
+      `$1${streamRowMatch[0]}\n`
+    );
+  }
+  if (!data.codes && codesSecMatch) {
+    next = next.replace(README_COUNTDOWNS_END, `\n${codesSecMatch[1]}\n${README_COUNTDOWNS_END}`);
+  }
+
+  if (!force && cur.trim() === next.trim()) return { updated: false, readme };
+  return { updated: true, readme: readme.slice(0, s) + next + readme.slice(e + README_COUNTDOWNS_END.length) };
+}
+
 // ── Network loaders ──
 function parseArgs(argv) {
   const opts = {
@@ -481,7 +696,18 @@ async function main() {
   const opts = parseArgs(process.argv.slice(2));
   const uid = (opts.uid || process.env.GENSHIN_UID || '').trim();
   let html = await fs.readFile(INDEX_PATH, 'utf8');
-  let anyUpdated = false;
+  let readme = null;
+  try {
+    readme = await fs.readFile(README_PATH, 'utf8');
+  } catch {
+    readme = null;
+  }
+  let anyHtmlUpdated = false;
+  let anyReadmeUpdated = false;
+  let latestStats = null;
+  let latestBanner = null;
+  let latestLivestream = null;
+  let latestCodes = null;
 
   // ── 1. Enka.Network Profile ──
   if (!uid) {
@@ -516,9 +742,10 @@ async function main() {
       const prevCard = /genshinNamecardUrl:\s*['"]([^'"]*)['"]/.exec(html)?.[1] || '';
       const resolvedCard = opts.mockFile ? '' : await resolveNamecardUrl(response.data?.playerInfo?.nameCardId);
       const stats = normalizePlayerInfo(uid, response.data, { namecardUrl: resolvedCard || prevCard });
+      latestStats = stats;
       const r = replaceEnkaBlock(html, stats, { force: opts.force });
       console.log(`Enka OK: ${stats.genshinNickname} (${stats.genshinRegion}) AR ${stats.genshinAR} · WL ${stats.genshinWorldLevel} · Ach ${stats.genshinAchievements}`);
-      if (r.updated) { html = r.html; anyUpdated = true; console.log('  -> ENKA block updated.'); }
+      if (r.updated) { html = r.html; anyHtmlUpdated = true; console.log('  -> ENKA block updated.'); }
     }
   }
 
@@ -529,9 +756,10 @@ async function main() {
       if (bHtml) {
         const parsed = parseGengamerBannerHtml(bHtml);
         if (parsed && parsed.bannerTimesISO.america) {
+          latestBanner = parsed;
           const r = replaceBannerBlock(html, parsed, { force: opts.force });
           console.log(`Banner OK: "${parsed.bannerTitle}" (${parsed.bannerSubtitle || '—'}) -> NA ${parsed.bannerTimesISO.america}`);
-          if (r.updated) { html = r.html; anyUpdated = true; console.log('  -> BANNER block updated.'); }
+          if (r.updated) { html = r.html; anyHtmlUpdated = true; console.log('  -> BANNER block updated.'); }
         } else {
           console.log('Banner page parsed without release timestamps — keeping existing BANNER block.');
         }
@@ -549,18 +777,20 @@ async function main() {
         const parsed = parseGengamerHtml(lHtml);
         if (parsed) {
           if (parsed.livestreamISO) {
+            latestLivestream = parsed;
             const lr = replaceLivestreamBlock(html, parsed, { force: opts.force });
             console.log(`Livestream OK: "${parsed.livestreamLabel}" -> ${parsed.livestreamISO}`);
-            if (lr.updated) { html = lr.html; anyUpdated = true; console.log('  -> LIVESTREAM block updated.'); }
+            if (lr.updated) { html = lr.html; anyHtmlUpdated = true; console.log('  -> LIVESTREAM block updated.'); }
           }
           if (parsed.livestreamCodes.length) {
             const prevExp = /codesExpiresISO:\s*['"]([^'"]*)['"]/.exec(html)?.[1] || '';
             const prevAired = /codesAiredISO:\s*['"]([^'"]*)['"]/.exec(html)?.[1] || '';
             if (!parsed.codesExpiresISO) parsed.codesExpiresISO = prevExp;
             if (!parsed.codesAiredISO) parsed.codesAiredISO = prevAired;
+            latestCodes = parsed;
             const cr = replaceCodesBlock(html, parsed, { force: opts.force });
             console.log(`Codes OK: ${parsed.livestreamCodes.map((c) => c.code).join(', ')} (expires ${parsed.codesExpiresISO || 'TBA'})`);
-            if (cr.updated) { html = cr.html; anyUpdated = true; console.log('  -> CODES block updated.'); }
+            if (cr.updated) { html = cr.html; anyHtmlUpdated = true; console.log('  -> CODES block updated.'); }
           } else {
             console.log('No official HoYoverse codes posted on livestream page — keeping existing CODES block (auto-hides on expiry).');
           }
@@ -571,17 +801,34 @@ async function main() {
     }
   }
 
-  if (!anyUpdated) {
-    console.log('index.html is already up to date.');
+  // ── 4. Mirror live blocks into special GitHub profile README.md ──
+  if (readme !== null) {
+    if (latestStats) {
+      const rp = replaceReadmeProfileBlock(readme, latestStats, { force: opts.force });
+      if (rp.updated) { readme = rp.readme; anyReadmeUpdated = true; console.log('  -> README.md profile block updated.'); }
+    }
+    if (latestBanner || latestLivestream || latestCodes) {
+      const rc = replaceReadmeCountdownsBlock(
+        readme,
+        { banner: latestBanner, livestream: latestLivestream, codes: latestCodes },
+        { force: opts.force }
+      );
+      if (rc.updated) { readme = rc.readme; anyReadmeUpdated = true; console.log('  -> README.md countdowns block updated.'); }
+    }
+  }
+
+  if (!anyHtmlUpdated && !anyReadmeUpdated) {
+    console.log('index.html and README.md are already up to date.');
     process.exit(0);
   }
   if (opts.dryRun) {
-    console.log('[dry-run] Updates detected — index.html was not modified.');
+    console.log('[dry-run] Updates detected — files were not modified.');
     process.exit(0);
   }
 
-  await fs.writeFile(INDEX_PATH, html, 'utf8');
-  console.log('Updated index.html successfully.');
+  if (anyHtmlUpdated) await fs.writeFile(INDEX_PATH, html, 'utf8');
+  if (anyReadmeUpdated) await fs.writeFile(README_PATH, readme, 'utf8');
+  console.log(`Updated ${[anyHtmlUpdated && 'index.html', anyReadmeUpdated && 'README.md'].filter(Boolean).join(' & ')} successfully.`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
