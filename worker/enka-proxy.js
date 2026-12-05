@@ -9,9 +9,10 @@
  */
 
 const DEFAULT_ORIGIN = 'https://loxdpsy.github.io';
-const DEFAULT_UA = 'loxdpsy-enka-worker/1.2 (+https://loxdpsy.github.io/loxdpsy/)';
+const DEFAULT_UA = 'loxdpsy-enka-worker/1.3 (+https://loxdpsy.github.io/loxdpsy/)';
 const NAMECARDS_URL = 'https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/namecards.json';
 const GENGAMER_BANNER_URL = 'https://genshin-countdown.gengamer.in/';
+const GENGAMER_MAINT_URL = 'https://genshin-countdown.gengamer.in/maintenance';
 const GENGAMER_LIVESTREAM_URL = 'https://genshin-countdown.gengamer.in/livestream';
 
 const MIN_TTL = 60;
@@ -282,6 +283,29 @@ async function resolveNamecardUrl(nameCardId, cache, ctx, userAgent) {
   return '';
 }
 
+function parseMaintenanceHtml(html, now = new Date()) {
+  const raw = String(html || '');
+  const h1 = /<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(raw);
+  const title = h1 ? stripTags(h1[1]).replace(/\s+/g, ' ').slice(0, 110) : 'Genshin Impact Maintenance Countdown';
+  const plain = stripTags(raw).replace(/\n+/g, '\n');
+  const startRe = new RegExp(`(?:Start|Maintenance|Release)\\s+Date\\s*&\\s*Time:\\s*([^\\n<|]{6,72}?\\b${TZ_PAT}\\b)`, 'i');
+  const sm = startRe.exec(plain);
+  const startISO = sm ? parseHumanDateToISO(sm[1], now) : '';
+  if (!startISO) return null;
+  const endRe = new RegExp(`End\\s+Date\\s*&\\s*Time:\\s*([^\\n<|]{6,72}?\\b${TZ_PAT}\\b)`, 'i');
+  const em = endRe.exec(plain);
+  const parsedEnd = em ? parseHumanDateToISO(em[1], now) : '';
+  let durationMin = 300;
+  if (parsedEnd) {
+    const diff = Math.round((new Date(parsedEnd).getTime() - new Date(startISO).getTime()) / 60_000);
+    if (diff >= 60 && diff <= 720) durationMin = diff;
+  }
+  const endISO = parsedEnd || new Date(new Date(startISO).getTime() + durationMin * 60_000).toISOString().replace('.000Z', 'Z');
+  const rewM = /Maintenance\s+Rewards?:\s*([^\n|]{3,60})/i.exec(plain);
+  const rewards = rewM ? rewM[1].replace(/\s*x(\d+)/i, ' ×$1').trim().slice(0, 60) : 'Primogems ×300';
+  return { title, startISO, endISO, durationMin, rewards };
+}
+
 async function handleCountdowns(origin, env, cache, ctx) {
   const cacheKey = new Request('https://enka-cache.internal/v1/gi/countdowns');
   if (cache) {
@@ -295,14 +319,19 @@ async function handleCountdowns(origin, env, cache, ctx) {
   }
 
   const ua = env.USER_AGENT || DEFAULT_UA;
-  const [bRes, lRes] = await Promise.allSettled([
+  const [bRes, mRes, lRes] = await Promise.allSettled([
     fetch(GENGAMER_BANNER_URL, { headers: { 'User-Agent': ua, Accept: 'text/html' }, signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS) }),
+    fetch(GENGAMER_MAINT_URL, { headers: { 'User-Agent': ua, Accept: 'text/html' }, signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS) }),
     fetch(GENGAMER_LIVESTREAM_URL, { headers: { 'User-Agent': ua, Accept: 'text/html' }, signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS) })
   ]);
 
   let banner = null;
   if (bRes.status === 'fulfilled' && bRes.value.ok) {
     banner = parseBannerHtml(await bRes.value.text());
+  }
+  let maintenance = null;
+  if (mRes.status === 'fulfilled' && mRes.value.ok) {
+    maintenance = parseMaintenanceHtml(await mRes.value.text());
   }
   let livestream = null;
   let codes = null;
@@ -312,12 +341,12 @@ async function handleCountdowns(origin, env, cache, ctx) {
     codes = parsed.codes;
   }
 
-  if (!banner && !livestream && !codes) {
+  if (!banner && !maintenance && !livestream && !codes) {
     return jsonResponse({ error: 'Upstream countdown pages unavailable.' }, { status: 502, origin });
   }
 
   const response = jsonResponse(
-    { banner, livestream, codes, updatedAt: new Date().toISOString(), source: 'gengamer-worker' },
+    { banner, maintenance, livestream, codes, updatedAt: new Date().toISOString(), source: 'gengamer-worker' },
     {
       status: 200,
       origin,

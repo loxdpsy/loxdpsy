@@ -1,38 +1,114 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="Haytam (@loxdpsy) - Etherealmber Founder's Station">
-  <rect width="1200" height="280" rx="14" fill="#1e222b"/>
-  <rect x="1" y="1" width="1198" height="278" rx="13" fill="none" stroke="#5e5647" stroke-width="1.5"/>
-  <rect x="10" y="10" width="1180" height="260" rx="8" fill="#282d3a" stroke="#3b4152" stroke-width="1"/>
-  <!-- Top sky accent bar matching genshin.hoyoverse.com navigation highlight -->
-  <rect x="64" y="10" width="140" height="3" fill="#69c0ff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 286" width="960" height="286" role="img" aria-label="Haytam (@loxdpsy) - Etherealmber Founder's Station">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#17233b"/>
+      <stop offset="52%" stop-color="#203152"/>
+      <stop offset="100%" stop-color="#152036"/>
+    </linearGradient>
+    <linearGradient id="frost-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9cc6f8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#9cc6f8" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="inner-clip">
+      <rect x="10" y="10" width="940" height="266" rx="9"/>
+    </clipPath>
+    <clipPath id="hero-text-clip">
+      <rect x="44" y="28" width="600" height="236"/>
+    </clipPath>
+  </defs>
 
-  <!-- Minimal geometric compass frame on right (flat, no gradients or glow) -->
-  <g transform="translate(1010 140)" fill="none" stroke="#d3bc8e">
-    <circle r="86" stroke-opacity="0.18" stroke-width="1"/>
-    <circle r="66" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4 6"/>
-    <path d="M0 -86 L86 0 L0 86 L-86 0 Z" stroke-opacity="0.18" stroke-width="1"/>
-    <path d="M0 -42 L42 0 L0 42 L-42 0 Z" stroke-opacity="0.45" stroke-width="1.2"/>
-    <path d="M0 -14 L14 0 L0 14 L-14 0 Z" fill="#ece5d8" fill-opacity="0.85" stroke="none"/>
+  <!-- Outer double frame -->
+  <rect width="960" height="286" rx="14" fill="#121a2b"/>
+  <rect x="0.75" y="0.75" width="958.5" height="284.5" rx="13.25" fill="none" stroke="#6a5f4d" stroke-width="1.5"/>
+
+  <g clip-path="url(#inner-clip)">
+    <rect x="10" y="10" width="940" height="266" fill="url(#bg-grad)"/>
+    <!-- Subtle architectural frost facets (flat polygons, no blur/glow) -->
+    <polygon points="620,10 950,10 950,276 540,276" fill="url(#frost-sheen)"/>
+    <polygon points="710,10 950,10 950,185" fill="#7eb8f7" fill-opacity="0.06"/>
+    <polygon points="640,276 950,112 950,276" fill="#0f1727" fill-opacity="0.28"/>
+    <line x1="620" y1="10" x2="540" y2="276" stroke="#9cc6f8" stroke-opacity="0.12" stroke-width="1"/>
+
+    <!-- Top sky active bar matching genshin.hoyoverse.com navigation highlight -->
+    <rect x="52" y="10" width="152" height="3.5" fill="#7eb8f7"/>
+
+    <!-- Right-side geometric Snezhnaya 8-point frost crest (strictly x >= 668) -->
+    <g transform="translate(800 143)" fill="none">
+      <!-- Outer arch ring -->
+      <circle r="102" stroke="#9cc6f8" stroke-opacity="0.18" stroke-width="1"/>
+      <circle r="86" stroke="#d8c394" stroke-opacity="0.34" stroke-width="1" stroke-dasharray="3 6"/>
+      <circle r="64" stroke="#9cc6f8" stroke-opacity="0.28" stroke-width="1.1"/>
+      <!-- Cardinal spires -->
+      <path d="M0 -98 L8 -64 L0 -54 L-8 -64 Z" fill="#cde4ff" fill-opacity="0.22" stroke="#cde4ff" stroke-opacity="0.55" stroke-width="0.9"/>
+      <path d="M0 98 L8 64 L0 54 L-8 64 Z" fill="#cde4ff" fill-opacity="0.22" stroke="#cde4ff" stroke-opacity="0.55" stroke-width="0.9"/>
+      <path d="M-98 0 L-64 8 L-54 0 L-64 -8 Z" fill="#cde4ff" fill-opacity="0.22" stroke="#cde4ff" stroke-opacity="0.55" stroke-width="0.9"/>
+      <path d="M98 0 L64 8 L54 0 L64 -8 Z" fill="#cde4ff" fill-opacity="0.22" stroke="#cde4ff" stroke-opacity="0.55" stroke-width="0.9"/>
+      <!-- Diagonal snowflake arms -->
+      <g stroke="#d8c394" stroke-opacity="0.48" stroke-width="1.1">
+        <line x1="-58" y1="-58" x2="58" y2="58"/>
+        <line x1="58" y1="-58" x2="-58" y2="58"/>
+        <path d="M-46 -34 L-34 -34 L-34 -46"/>
+        <path d="M46 -34 L34 -34 L34 -46"/>
+        <path d="M-46 34 L-34 34 L-34 46"/>
+        <path d="M46 34 L34 34 L34 46"/>
+      </g>
+      <!-- Rotated diamonds -->
+      <polygon points="0,-46 46,0 0,46 -46,0" fill="#182540" fill-opacity="0.72" stroke="#d8c394" stroke-opacity="0.7" stroke-width="1.2"/>
+      <polygon points="0,-28 28,0 0,28 -28,0" fill="none" stroke="#9cc6f8" stroke-opacity="0.7" stroke-width="1"/>
+      <!-- Crisp 4-point star center -->
+      <path d="M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z" fill="#f2ece1"/>
+      <!-- Small orbital diamonds -->
+      <polygon points="0,-106 3,-102 0,-98 -3,-102" fill="#d8c394"/>
+      <polygon points="0,98 3,102 0,106 -3,102" fill="#d8c394"/>
+      <polygon points="-106,0 -102,3 -98,0 -102,-3" fill="#d8c394"/>
+      <polygon points="98,0 102,3 106,0 102,-3" fill="#d8c394"/>
+    </g>
   </g>
 
-  <!-- Corner notches -->
-  <g stroke="#d3bc8e" stroke-opacity="0.5" stroke-width="1.2" fill="none">
+  <!-- Inner hairline stroke -->
+  <rect x="10" y="10" width="940" height="266" rx="9" fill="none" stroke="#3c5278" stroke-width="1"/>
+
+  <!-- Subtle corner brackets -->
+  <g stroke="#d8c394" stroke-opacity="0.65" stroke-width="1.25" fill="none">
     <path d="M22 36 V22 H36"/>
-    <path d="M1164 22 H1178 V36"/>
-    <path d="M22 244 V258 H36"/>
-    <path d="M1164 258 H1178 V244"/>
+    <path d="M924 22 H938 V36"/>
+    <path d="M22 250 V264 H36"/>
+    <path d="M924 264 H938 V250"/>
   </g>
 
-  <g transform="translate(64 66)">
-    <rect x="0" y="0" width="268" height="26" rx="5" fill="#20242f" stroke="#5e5647" stroke-width="1"/>
-    <path d="M14 13 L18 9 L22 13 L18 17 Z" fill="#d3bc8e"/>
-    <text x="32" y="17" fill="#d3bc8e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" letter-spacing="1.6">ETHEREALMBER / FOUNDER</text>
+  <!-- Left content zone: strictly inside x=52..640, single <text>+<tspan> for mixed headline -->
+  <g clip-path="url(#hero-text-clip)">
+    <!-- Chamfered parchment ribbon badge (modeled after official Genshin 7.3 NEW tag) -->
+    <polygon points="62,46 276,46 286,58 276,70 62,70 52,58" fill="#f2ece1"/>
+    <polygon points="64,48 274,48 283,58 274,68 64,68 55,58" fill="none" stroke="#c7b590" stroke-width="0.9"/>
+    <polygon points="68,58 71.5,54.5 75,58 71.5,61.5" fill="#3b5b90"/>
+    <polygon points="263,58 266.5,54.5 270,58 266.5,61.5" fill="#3b5b90"/>
+    <text x="169" y="61.8" text-anchor="middle" fill="#222e46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" letter-spacing="1.4">ETHEREALMBER · FOUNDER</text>
 
-    <text x="0" y="90" fill="#ece5d8" font-family="Georgia, 'Palatino Linotype', serif" font-size="50" font-weight="600">Haytam</text>
-    <text x="200" y="90" fill="#d3bc8e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="500">@loxdpsy</text>
+    <!-- Single <text> with <tspan> guarantees zero collision across all OS/browser fonts -->
+    <text x="52" y="130">
+      <tspan fill="#f2ece1" font-family="Georgia, 'Times New Roman', serif" font-size="48" font-weight="700">Haytam</tspan>
+      <tspan dx="18" fill="#9bc6f8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="500">@loxdpsy</tspan>
+    </text>
 
-    <line x1="0" y1="112" x2="540" y2="112" stroke="#3b4152" stroke-width="1"/>
+    <!-- Diamond-dotted divider rule matching official Genshin 7.3 preview page -->
+    <line x1="52" y1="150" x2="486" y2="150" stroke="#7eb8f7" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="496" cy="150" r="1.4" fill="#d8c394"/>
+    <circle cx="505" cy="150" r="1.4" fill="#d8c394"/>
+    <path d="M518 144 L520.2 147.8 L524 150 L520.2 152.2 L518 156 L515.8 152.2 L512 150 L515.8 147.8 Z" fill="#f2ece1"/>
 
-    <text x="0" y="140" fill="#c2bdb0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5">Founder and builder at Etherealmber, building edge-first commerce software in Morocco.</text>
-    <text x="0" y="164" fill="#989ca9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">loxdpsy.github.io/loxdpsy  |  UID 675891424 (NA)  |  Auto-synced every 2h</text>
+    <!-- Subtitle lines -->
+    <text x="52" y="180" fill="#e1e7f2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="500">Building edge-first commerce software in Morocco</text>
+    <text x="52" y="203" fill="#a2b2cc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">Founder at Etherealmber · Independent browser tools · Genshin Impact archive</text>
+
+    <!-- Three evenly padded metadata pills (wide safety margin for monospace widths) -->
+    <rect x="52" y="222" width="212" height="28" rx="14" fill="#141e31" stroke="#3c5278" stroke-width="1"/>
+    <text x="158" y="240" text-anchor="middle" fill="#cde4ff" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8">loxdpsy.github.io/loxdpsy</text>
+
+    <rect x="276" y="222" width="166" height="28" rx="14" fill="#141e31" stroke="#5e5647" stroke-width="1"/>
+    <text x="359" y="240" text-anchor="middle" fill="#d8c394" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8">UID 675891424 · NA</text>
+
+    <rect x="454" y="222" width="136" height="28" rx="14" fill="#141e31" stroke="#3c5278" stroke-width="1"/>
+    <text x="522" y="240" text-anchor="middle" fill="#a9b9d3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">SYNCED EVERY 2H</text>
   </g>
 </svg>

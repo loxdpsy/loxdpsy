@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 226 42" width="226" height="42" role="img" aria-label="Atlas Translation">
+  <rect x="1" y="1" width="224" height="40" rx="20" fill="#1e2c45" stroke="#7eb8f7" stroke-width="1.2"/>
+  <rect x="4" y="4" width="218" height="34" rx="17" fill="none" stroke="#476694" stroke-width="0.8"/>
+  <polygon points="20,21 24,17 28,21 24,25" fill="#7eb8f7"/>
+  <polygon points="198,21 202,17 206,21 202,25" fill="#7eb8f7"/>
+  <text x="113" y="25.2" text-anchor="middle" fill="#d9e9fc" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" font-weight="700">Atlas Translation</text>
+</svg>

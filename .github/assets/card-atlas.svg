@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 282" width="470" height="282" role="img" aria-label="Atlas Translation Standalone Card">
+  <defs>
+    <clipPath id="at-clip">
+      <rect x="1" y="1" width="468" height="280" rx="11"/>
+    </clipPath>
+  </defs>
+  <rect x="1" y="1" width="468" height="280" rx="11" fill="#1c273e" stroke="#45618c" stroke-width="1.3"/>
+  <g clip-path="url(#at-clip)">
+    <rect x="1" y="1" width="468" height="3.5" fill="#7eb8f7"/>
+    <polygon points="365,1 469,1 469,105" fill="#7eb8f7" fill-opacity="0.06"/>
+  </g>
+  <!-- Top bar -->
+  <polygon points="30,22 184,22 192,32 184,42 30,42 22,32" fill="#1e314e" stroke="#4c72a8" stroke-width="0.9"/>
+  <text x="107" y="35.6" text-anchor="middle" fill="#cde4ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">STANDALONE PROJECT</text>
+  <text x="446" y="36" text-anchor="end" fill="#96a4bd" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2">v0.0.2.7 · MPL-2.0</text>
+
+  <!-- Title & description -->
+  <text x="24" y="75" fill="#f2ece1" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="700">Atlas Translation</text>
+  <text x="24" y="96" fill="#c0cadb" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2">In-browser translation for pages, selections &amp; documents.</text>
+
+  <!-- Explicit independent disclaimer box -->
+  <rect x="24" y="112" width="422" height="44" rx="6" fill="#162640" stroke="#456799" stroke-width="1"/>
+  <rect x="24" y="112" width="3.5" height="44" rx="1.5" fill="#7eb8f7"/>
+  <text x="38" y="130" fill="#cde4ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700">Independent Personal Project</text>
+  <text x="38" y="146" fill="#aebed6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8">Not part of Etherealmber or the Atlas Commerce suite.</text>
+
+  <!-- Engine pills (2 balanced rows, generous widths) -->
+  <text x="24" y="176" fill="#8e9eb8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" font-weight="700" letter-spacing="1.1">SUPPORTED ENGINES &amp; BROWSERS</text>
+
+  <rect x="24" y="185" width="96" height="24" rx="5" fill="#141d30" stroke="#2f4060" stroke-width="0.9"/>
+  <text x="72" y="200.5" text-anchor="middle" fill="#d3dbe8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">Google</text>
+
+  <rect x="128" y="185" width="96" height="24" rx="5" fill="#141d30" stroke="#2f4060" stroke-width="0.9"/>
+  <text x="176" y="200.5" text-anchor="middle" fill="#d3dbe8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">Bing</text>
+
+  <rect x="232" y="185" width="102" height="24" rx="5" fill="#141d30" stroke="#2f4060" stroke-width="0.9"/>
+  <text x="283" y="200.5" text-anchor="middle" fill="#d3dbe8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">DeepL API</text>
+
+  <rect x="342" y="185" width="104" height="24" rx="5" fill="#141d30" stroke="#2f4060" stroke-width="0.9"/>
+  <text x="394" y="200.5" text-anchor="middle" fill="#d3dbe8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">Yandex</text>
+
+  <rect x="24" y="216" width="132" height="24" rx="5" fill="#141d30" stroke="#2f4060" stroke-width="0.9"/>
+  <text x="90" y="231.5" text-anchor="middle" fill="#d3dbe8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">Groq / OpenRouter</text>
+
+  <rect x="164" y="216" width="106" height="24" rx="5" fill="#141d30" stroke="#2f4060" stroke-width="0.9"/>
+  <text x="217" y="231.5" text-anchor="middle" fill="#d3dbe8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">LibreTranslate</text>
+
+  <rect x="278" y="216" width="168" height="24" rx="5" fill="#141d30" stroke="#3c547d" stroke-width="0.9"/>
+  <text x="362" y="231.5" text-anchor="middle" fill="#cde4ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">Chromium 109+ &amp; Firefox</text>
+
+  <!-- Footer -->
+  <line x1="24" y1="255" x2="446" y2="255" stroke="#2d3e5e" stroke-width="0.9"/>
+  <text x="24" y="271" fill="#8e9eb8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8">Forked from TWP by FilipePS</text>
+  <text x="446" y="271" text-anchor="end" fill="#7eb8f7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700">Open Atlas Site &gt;</text>
+</svg>
