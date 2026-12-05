@@ -38,6 +38,9 @@ const ENKA_START = '/* ENKA:START */';
 const ENKA_END = '/* ENKA:END */';
 const SHOWCASE_START = '/* SHOWCASE:START */';
 const SHOWCASE_END = '/* SHOWCASE:END */';
+const AKASHA_START = '/* AKASHA:START */';
+const AKASHA_END = '/* AKASHA:END */';
+const AKASHA_API_BASE = 'https://akasha.cv/api/getCalculationsForUser';
 const BANNER_START = '/* BANNER:START */';
 const BANNER_END = '/* BANNER:END */';
 const MAINT_START = '/* MAINTENANCE:START */';
@@ -347,13 +350,61 @@ export function normalizeShowcaseAvatars(payload, avatarsMeta = {}, locsEn = {})
       ? `${STAT_LABEL_MAP[wStats[1].appendPropId] || 'Stat'} ${wStats[1].statValue}${wStats[1].appendPropId === 'FIGHT_PROP_ELEMENT_MASTERY' ? '' : '%'}`
       : '';
 
+    const SLOT_ORDER = {
+      EQUIP_BRACER: 0,
+      EQUIP_NECKLACE: 1,
+      EQUIP_SHOES: 2,
+      EQUIP_RING: 3,
+      EQUIP_DRESS: 4
+    };
+    const SLOT_NAMES = ['Flower of Life', 'Plume of Death', 'Sands of Eon', 'Goblet of Eonothem', 'Circlet of Logos'];
+    const FLAT_PROPS = new Set(['FIGHT_PROP_HP', 'FIGHT_PROP_ATTACK', 'FIGHT_PROP_DEFENSE', 'FIGHT_PROP_ELEMENT_MASTERY']);
+    const fmtPropLabel = (p) => STAT_LABEL_MAP[p] || String(p || '').replace(/^FIGHT_PROP_/, '').replace(/_/g, ' ');
+    const fmtPropVal = (p, v) => FLAT_PROPS.has(p) ? String(Math.round(Number(v || 0))) : `${Number(v || 0)}%`;
+
     const setCounts = new Map();
+    const artifacts = [];
+    let totalSubCv = 0;
     for (const eq of equips) {
       if (eq.flat?.itemType !== 'ITEM_RELIQUARY') continue;
       const setId = Number(eq.flat.setId || 0);
       const setName = locsEn[String(eq.flat.setNameTextMapHash)] || RELIC_SET_FALLBACK[setId] || (setId ? `Set ${setId}` : '');
       if (setName) setCounts.set(setName, (setCounts.get(setName) || 0) + 1);
+      const slotIdx = SLOT_ORDER[eq.flat.equipType] ?? artifacts.length;
+      const iconName = /^[A-Za-z0-9_]+$/.test(eq.flat.icon || '') ? eq.flat.icon : '';
+      const ms = eq.flat.reliquaryMainstat || {};
+      const subs = (Array.isArray(eq.flat.reliquarySubstats) ? eq.flat.reliquarySubstats : []).map((sb) => ({
+        stat: fmtPropLabel(sb.appendPropId),
+        prop: sb.appendPropId || '',
+        val: fmtPropVal(sb.appendPropId, sb.statValue),
+        num: Number(sb.statValue || 0)
+      }));
+      let pieceCv = 0;
+      for (const sb of subs) {
+        if (sb.prop === 'FIGHT_PROP_CRITICAL') pieceCv += sb.num * 2;
+        if (sb.prop === 'FIGHT_PROP_CRITICAL_HURT') pieceCv += sb.num;
+      }
+      pieceCv = +pieceCv.toFixed(1);
+      totalSubCv += pieceCv;
+      artifacts.push({
+        slot: slotIdx,
+        slotName: SLOT_NAMES[slotIdx] || 'Artifact',
+        setId,
+        setName,
+        rarity: Number(eq.flat.rankLevel || 5),
+        level: Math.max(0, Number(eq.reliquary?.level || 21) - 1),
+        icon: iconName,
+        iconUrl: iconName ? `https://enka.network/ui/${iconName}.png` : '',
+        nanokaUrl: iconName ? `https://static.nanoka.cc/assets/gi/${iconName}.webp` : '',
+        mainStat: fmtPropLabel(ms.mainPropId),
+        mainVal: fmtPropVal(ms.mainPropId, ms.statValue),
+        cv: pieceCv,
+        substats: subs.map(({ stat, val }) => ({ stat, val }))
+      });
     }
+    artifacts.sort((a, b) => a.slot - b.slot);
+    const critValue = +totalSubCv.toFixed(1);
+
     const artifactSets = [...setCounts.entries()]
       .filter(([, count]) => count >= 2)
       .sort((a, b) => b[1] - a[1])
@@ -381,6 +432,8 @@ export function normalizeShowcaseAvatars(payload, avatarsMeta = {}, locsEn = {})
       em,
       elemDmg,
       artifactSet: artifactSets,
+      critValue,
+      artifacts,
       weapon: {
         name: locsEn[String(weapEntry?.flat?.nameTextMapHash)] || WEAPON_ICON_FALLBACK[weapIcon] || weapIcon.replace(/^UI_EquipIcon_/, '') || 'Weapon',
         type: weaponType,
@@ -414,6 +467,62 @@ export function buildEnkaBlock(stats) {
     `  genshinSyncedAt:       ${safeJsString(stats.genshinSyncedAt)},`,
     `  genshinSyncSource:     ${safeJsString(stats.genshinSyncSource)},`,
     `  ${ENKA_END}`
+  ].join('\n');
+}
+
+export function normalizeAkashaRankings(payload) {
+  const rows = Array.isArray(payload?.data) ? payload.data : [];
+  const bestByChar = new Map();
+  for (const r of rows) {
+    const fit = r?.calculations?.fit;
+    if (!fit || !fit.ranking || !fit.outOf) continue;
+    if (r.label === 'niche' && bestByChar.has(r.characterId)) continue;
+    const pct = +((Number(fit.ranking) / Number(fit.outOf)) * 100).toFixed(1);
+    const entry = {
+      id: String(r.characterId || ''),
+      name: String(r.name || ''),
+      constellation: Number(r.constellation || 0),
+      iconUrl: typeof r.icon === 'string' && r.icon.startsWith('https://') ? r.icon : '',
+      weapon: String(r.weapon?.name || ''),
+      refinement: Number(r.weapon?.weaponInfo?.refinementLevel?.value || 0) + 1,
+      board: String(fit.name || fit.short || 'Leaderboard'),
+      short: String(fit.short || 'COMBO'),
+      variant: String(fit.variant?.displayName || ''),
+      calcWeapon: String(fit.weapon?.name || ''),
+      result: Math.round(Number(fit.result || 0)),
+      ranking: Number(fit.ranking),
+      outOf: Number(fit.outOf),
+      topPct: pct,
+      sets: Object.entries(r.artifactSets || {})
+        .filter(([, info]) => Number(info?.count || 0) >= 2)
+        .sort((a, b) => Number(b[1].count) - Number(a[1].count))
+        .map(([sn, info]) => `${info.count >= 4 ? '4pc' : '2pc'} ${sn}`)
+        .join(' / ') || 'Mixed',
+      isNiche: r.label === 'niche'
+    };
+    const prev = bestByChar.get(r.characterId);
+    if (!prev || (prev.isNiche && !entry.isNiche) || (!entry.isNiche && entry.topPct < prev.topPct)) {
+      bestByChar.set(r.characterId, entry);
+    }
+  }
+  return [...bestByChar.values()]
+    .map(({ isNiche, ...clean }) => clean)
+    .sort((a, b) => a.topPct - b.topPct);
+}
+
+export function buildAkashaBlock(rankings) {
+  const safeJson = JSON.stringify(rankings || [], null, 2)
+    .replace(/<\//g, '<\\/')
+    .replace(/<!--/g, '<\\!--')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029')
+    .split('\n')
+    .map((line, i) => (i === 0 ? line : '  ' + line))
+    .join('\n');
+  return [
+    `  ${AKASHA_START}`,
+    `  akashaRankings: ${safeJson},`,
+    `  ${AKASHA_END}`
   ].join('\n');
 }
 
@@ -699,6 +808,9 @@ export function replaceEnkaBlock(html, stats, opts = {}) {
 }
 export function replaceShowcaseBlock(html, avatars, opts = {}) {
   return replaceMarkerBlock(html, SHOWCASE_START, SHOWCASE_END, buildShowcaseBlock(avatars), opts);
+}
+export function replaceAkashaBlock(html, rankings, opts = {}) {
+  return replaceMarkerBlock(html, AKASHA_START, AKASHA_END, buildAkashaBlock(rankings), opts);
 }
 export function replaceBannerBlock(html, data, opts = {}) {
   return replaceMarkerBlock(html, BANNER_START, BANNER_END, buildBannerBlock(data), opts);
@@ -1437,6 +1549,21 @@ async function main() {
           if (sr.updated) { html = sr.html; changed.push('index.html:SHOWCASE'); }
         }
       }
+    }
+  }
+
+  // ── 1b. Akasha.cv Leaderboard Rankings (best-effort auto-sync) ──
+  if (!opts.skipEnka && !opts.mockFile && html.includes(AKASHA_START)) {
+    try {
+      const akData = await fetchJsonSafe(`${AKASHA_API_BASE}/${uid}`);
+      const rankings = normalizeAkashaRankings(akData);
+      if (rankings.length) {
+        const ar = replaceAkashaBlock(html, rankings, { force: opts.force });
+        console.log(`Akasha OK: ${rankings.length} ranked builds (best: ${rankings[0].name} Top ${rankings[0].topPct}%)`);
+        if (ar.updated) { html = ar.html; changed.push('index.html:AKASHA'); }
+      }
+    } catch (err) {
+      console.warn(`Akasha sync skipped (${err.message}).`);
     }
   }
 

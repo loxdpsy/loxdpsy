@@ -2020,6 +2020,403 @@ html.js.is-loading .paimon-loader,.paimon-loader.is-leaving{display:flex}
 @media (max-width:640px){.gi-cs__hint{display:none}}
 .gi-cs__foot-btns{display:flex;align-items:center;gap:10px;margin-left:auto}
 
+
+/* ==========================================================================
+   PR #7 Visual Polish, Responsive Header, Real Artifacts, Akasha & Genshin UI
+   ========================================================================== */
+
+/* 1. Header / Navbar — ZERO overlap at every width + phone/tablet polish (image-22.png) */
+.nav__inner{
+  gap:clamp(8px, 1vw, 16px) !important;
+  padding-inline:0;
+}
+.brand{
+  flex:0 0 auto !important;
+  gap:8px;
+  font-size:12px;
+  letter-spacing:.1em;
+}
+.nav__links{
+  flex:1 1 auto !important;
+  min-width:0 !important;
+  justify-content:center !important;
+  gap:clamp(0px, 0.35vw, 6px) !important;
+  overflow:hidden;
+}
+.nav__links a{
+  padding:0 clamp(6px, 0.72vw, 11px) !important;
+  font-size:clamp(11.6px, 0.88vw, 12.8px) !important;
+  letter-spacing:.01em !important;
+  white-space:nowrap !important;
+  flex-shrink:0;
+}
+.nav__links a::after{
+  background:linear-gradient(90deg, transparent, #d3bc8e 25%, #ece5d8 50%, #d3bc8e 75%, transparent) !important;
+  height:2.5px !important;
+}
+.nav__utils{
+  flex:0 0 auto !important;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.nav__icon-btn{
+  height:30px;padding:0 9px;font-size:10.2px;
+}
+@media (max-width:1200px){
+  .brand__sep,.brand__sub{display:none !important}
+  .nav__icon-btn span{display:none !important}
+  .nav__icon-btn{width:32px;padding:0 !important}
+}
+@media (max-width:980px){
+  .nav__links{display:none !important}
+  .burger{display:inline-flex !important;align-items:center;justify-content:center;flex:0 0 auto;border-color:rgba(211,188,142,.48);background:rgba(28,36,54,.9)}
+  .nav__utils{margin-left:auto}
+  .mobile-menu{
+    background:radial-gradient(circle at 80% 10%, rgba(211,188,142,.12), transparent 50%), rgba(18,24,39,.97) !important;
+    backdrop-filter:blur(14px);
+    padding:18px var(--gutter) 28px !important;
+    overflow-y:auto;
+    justify-content:flex-start !important;
+  }
+  .mobile-menu a{
+    border:1px solid rgba(211,188,142,.32) !important;
+    background:linear-gradient(90deg, rgba(38,47,68,.92), rgba(24,31,48,.92)) !important;
+    border-radius:12px !important;
+    padding:13px 16px !important;
+    font-size:16.5px !important;
+    color:#ece5d8 !important;
+  }
+  .mobile-menu a:hover,.mobile-menu a:active{
+    border-color:#ece5d8 !important;
+    background:linear-gradient(90deg, rgba(236,229,216,.2), rgba(45,56,82,.95)) !important;
+  }
+}
+
+/* 2. Hero Round GitHub PFP centered in rotating Genshin Astrolabe (image-23.png) */
+.hero__crest{
+  position:relative !important;
+  display:grid !important;
+  place-items:center !important;
+  width:280px;height:280px;
+  margin-inline:auto;
+}
+.hero__astrolabe{
+  position:absolute;inset:0;width:100%;height:100%;
+  animation:giAstroSpin 68s linear infinite;
+  pointer-events:none;
+}
+@keyframes giAstroSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.hero__pfp-ring{
+  position:relative;z-index:2;
+  width:146px;height:146px;border-radius:50%;padding:5px;
+  background:conic-gradient(from 0deg, #ece5d8, #d3bc8e, #9cc6f8, #d3bc8e, #ece5d8);
+  box-shadow:0 0 0 4px rgba(17,24,40,.92), 0 0 0 6px rgba(211,188,142,.45), 0 18px 42px rgba(4,8,18,.72), 0 0 36px rgba(154,216,255,.22);
+  display:block;transition:transform .24s var(--ease), box-shadow .24s var(--ease);
+}
+.hero__pfp-ring:hover{
+  transform:scale(1.045);
+  box-shadow:0 0 0 4px rgba(17,24,40,.92), 0 0 0 7px rgba(236,229,216,.75), 0 22px 48px rgba(4,8,18,.82), 0 0 44px rgba(211,188,142,.38);
+}
+.hero__pfp-ring img{
+  width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;
+  border:2px solid #131c30;background:#131c30;
+}
+.hero__pfp-gem{
+  position:absolute;left:50%;width:10px;height:10px;
+  background:#ece5d8;border:1.5px solid #d3bc8e;transform:translateX(-50%) rotate(45deg);
+  box-shadow:0 0 10px rgba(211,188,142,.85);
+}
+.hero__pfp-gem--t{top:-6px}
+.hero__pfp-gem--b{bottom:-6px}
+.hero__pfp-tag{
+  position:absolute;bottom:14px;z-index:3;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:3px 12px;border-radius:999px;
+  background:rgba(20,27,43,.92);border:1px solid rgba(211,188,142,.62);
+  font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;
+  color:#ece5d8;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.45);
+  transition:background .15s ease, color .15s ease;
+}
+.hero__pfp-tag:hover{background:#ece5d8;color:#2c3242}
+.hero__pfp-tag i{width:4px;height:4px;transform:rotate(45deg);background:#d3bc8e;display:inline-block}
+@media (max-width:860px){
+  .hero__crest{width:210px;height:210px;margin-top:16px}
+  .hero__pfp-ring{width:116px;height:116px}
+  .hero__pfp-tag{bottom:4px;font-size:9.8px}
+}
+
+/* 3. Event Calendar Gantt — ALWAYS ONE LINE labels & rewards (image-16.png) */
+.gantt{min-width:780px}
+.gantt-axis,.gantt-row{
+  grid-template-columns:292px minmax(0, 1fr) 130px !important;
+}
+.gantt-label{
+  white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;
+  font-size:12.1px !important;
+}
+.gantt-reward{white-space:nowrap !important}
+
+/* 4. Showcase Action Buttons — ALL ON ONE LINE (image-17.png) */
+.sc-actions-row{
+  display:flex !important;flex-wrap:nowrap !important;align-items:center !important;
+  gap:8px !important;margin-top:14px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;
+}
+.sc-actions-row::-webkit-scrollbar{display:none}
+.sc-actions-row .btn{
+  flex:0 0 auto !important;white-space:nowrap !important;
+  min-height:36px !important;padding:0 13px !important;font-size:12px !important;
+}
+#sc-ext-link{
+  border-color:rgba(211,188,142,.48) !important;
+  background:linear-gradient(180deg, rgba(44,54,78,.92), rgba(28,36,54,.95)) !important;
+  color:#ece5d8 !important;
+  box-shadow:inset 0 0 0 1px rgba(211,188,142,.18);
+}
+#sc-ext-link:hover{border-color:#ece5d8 !important;background:rgba(58,72,102,.96) !important}
+
+/* 5. Full Uncropped Weapon Thumbnails & Stage Art (image-24.png & image-25.png) */
+.sc-thumb--weapon{
+  padding:4px !important;
+  background:radial-gradient(circle at 50% 42%, #243352 0%, #101726 100%) !important;
+}
+.sc-thumb--weapon img.sc-thumb__weap-img{
+  width:100% !important;height:100% !important;
+  object-fit:contain !important;
+  border-radius:0 !important;
+  padding:2px !important;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.72));
+}
+.sc-visual__img--weapon{
+  max-height:360px !important;max-width:96% !important;
+  width:auto !important;height:auto !important;
+  padding:8px !important;object-fit:contain !important;
+  border:0 !important;box-shadow:none !important;
+  filter:drop-shadow(0 18px 30px rgba(4,8,18,.72)) !important;
+}
+
+/* 6. ACTIVE RESONANCES KPI Box — ZERO overflow (image-18.png) */
+.dps-kpi{overflow:hidden !important;min-width:0 !important}
+.dps-kpi__val{font-size:clamp(19px, 2.2vw, 29px) !important;overflow:hidden;text-overflow:ellipsis}
+.dps-kpi__res{
+  display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;min-width:0;max-width:100%;
+}
+.dps-res-chip{
+  display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;
+  border:1px solid rgba(211,188,142,.48);
+  background:rgba(211,188,142,.14);color:#f5efe3;
+  font-family:var(--mono);font-size:10.3px;font-weight:700;line-height:1.25;
+  white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;
+}
+.dps-field--wide{grid-column:span 3}
+@media (max-width:560px){.dps-field--wide{grid-column:span 2}}
+.dps-fx-ledger{display:flex;flex-wrap:wrap;gap:6px;font-size:11px;color:#cbd5e6}
+.dps-fx-chip{
+  display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:6px;
+  border:1px solid rgba(211,188,142,.28);background:rgba(28,37,56,.82);
+  font-family:var(--mono);font-size:10.2px;color:#d6e0f0;white-space:nowrap;
+}
+.dps-fx-chip strong{color:#f3d997;font-weight:700}
+.dps-rot-row--typed{
+  display:grid !important;
+  grid-template-columns:108px minmax(110px,1.4fr) 68px 66px 52px 58px 94px 30px !important;
+  gap:6px !important;align-items:center;
+}
+@media (max-width:760px){
+  .dps-rot-rows{overflow-x:auto;padding-bottom:6px}
+  .dps-rot-row--typed{min-width:650px}
+}
+
+/* 7. In-Game Character Screen — DEAD-CENTER top roster bar (image-20.png) + REAL Artifact Images (image-19.png) */
+.gi-cs__top{
+  display:grid !important;
+  grid-template-columns:minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  align-items:center !important;
+  gap:12px !important;
+}
+.gi-cs__crumb{justify-self:start;min-width:0}
+.gi-cs__roster{
+  justify-self:center !important;
+  justify-content:center !important;
+  padding:10px 14px !important;
+  margin:-4px 0 !important;
+  gap:9px !important;
+  max-width:min(620px, 56vw) !important;
+  overflow-x:auto !important;
+  overflow-y:visible !important;
+}
+.gi-cs__roster-sep{
+  width:1px;height:24px;flex:none;margin:0 3px;
+  background:linear-gradient(180deg, transparent, rgba(211,188,142,.65), transparent);
+}
+.gi-cs__ava-btn.is-v73{border-style:dashed;border-color:rgba(154,216,255,.48)}
+.gi-cs__ava-btn.is-v73[aria-selected="true"]{border-style:solid}
+.gi-cs__close{justify-self:end}
+@media (max-width:780px){
+  .gi-cs__top{
+    grid-template-columns:minmax(0,1fr) auto !important;
+    grid-template-rows:auto auto;
+    row-gap:6px !important;
+  }
+  .gi-cs__roster{
+    grid-column:1 / -1;grid-row:2;
+    max-width:100% !important;width:100%;
+    justify-content:flex-start !important;
+    padding:8px 12px !important;
+  }
+}
+
+/* Real Genshin Artifact Images in Orbiting Bubbles (image-19.png) */
+.gi-cs__art-bubble{
+  background:radial-gradient(circle at 50% 38%, rgba(211,188,142,.26) 0%, rgba(28,39,62,.84) 68%, rgba(16,24,40,.92) 100%) !important;
+  padding:4px !important;
+}
+.gi-cs__art-bubble.is-offpiece::after{
+  content:'OFF';position:absolute;top:-5px;right:-4px;
+  padding:1px 4px;border-radius:4px;font-family:var(--mono);font-size:7.5px;font-weight:700;
+  background:#23334f;color:#9ad8ff;border:1px solid #9ad8ff;letter-spacing:.04em;
+}
+.gi-cs__art-real-img{
+  width:50px;height:50px;object-fit:contain;display:block;
+  filter:drop-shadow(0 3px 8px rgba(0,0,0,.62));
+  transition:transform .2s var(--ease);
+}
+.gi-cs__art-bubble:hover .gi-cs__art-real-img,
+.gi-cs__art-bubble[aria-selected="true"] .gi-cs__art-real-img{
+  transform:scale(1.1);
+}
+.gi-cs__art-hdr{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.gi-cs__art-hdr-img{
+  width:56px;height:56px;object-fit:contain;flex:none;border-radius:10px;padding:4px;
+  border:1.5px solid rgba(211,188,142,.62);
+  background:radial-gradient(circle, rgba(211,188,142,.26), rgba(22,30,48,.92));
+}
+.gi-cs__stat-row.is-crit .gi-cs__stat-val{color:#f6d983 !important}
+.gi-cs__kit-card{
+  padding:9px 11px;border-radius:8px;font-size:11.6px;line-height:1.48;
+  color:rgba(218,226,240,.68);background:rgba(12,18,30,.52);
+  border:1px solid rgba(211,188,142,.18);
+}
+.gi-cs__kit-card.is-unlocked{
+  color:#ece5d8;border-color:rgba(211,188,142,.5);
+  background:linear-gradient(90deg, rgba(211,188,142,.16), rgba(20,28,44,.7));
+}
+@media (max-width:600px){
+  .gi-cs__stage{height:300px !important;min-height:280px !important}
+  .gi-cs__orbit{width:272px !important;height:272px !important}
+  .gi-cs__art-bubble{width:58px !important;height:58px !important}
+  .gi-cs__art-real-img{width:38px;height:38px}
+}
+
+/* 8. Akasha.cv Top Leaderboard Rankings Card (#gi-akasha-board) */
+.akasha-board{
+  position:relative;margin-top:18px;padding:20px 22px;
+  border-radius:var(--radius-lg);border:1.25px solid rgba(211,188,142,.38);
+  background:linear-gradient(180deg, rgba(33,42,63,.92) 0%, rgba(20,27,43,.96) 100%);
+  box-shadow:var(--shadow-sm);
+}
+.akasha-board::before,.akasha-board::after{
+  content:'';position:absolute;width:12px;height:12px;border:1.4px solid rgba(211,188,142,.62);pointer-events:none;
+}
+.akasha-board::before{top:8px;left:8px;border-right:0;border-bottom:0}
+.akasha-board::after{bottom:8px;right:8px;border-left:0;border-top:0}
+.akasha-board__head{
+  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;
+  margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid rgba(211,188,142,.22);
+}
+.akasha-board__title{font-family:var(--serif);font-size:clamp(17px,1.9vw,22px);font-weight:700;color:#f5efe3}
+.akasha-board__meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.akasha-grid{display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:10px}
+@media (max-width:1020px){.akasha-grid{grid-template-columns:repeat(2, minmax(0,1fr))}}
+@media (max-width:540px){.akasha-grid{grid-template-columns:minmax(0,1fr)}}
+.ak-card{
+  display:flex;flex-direction:column;gap:8px;padding:11px 12px;border-radius:10px;
+  border:1px solid rgba(211,188,142,.26);background:rgba(15,21,35,.82);
+  color:#ece5d8;text-align:left;cursor:pointer;text-decoration:none;min-width:0;
+  transition:transform .15s var(--ease), border-color .15s var(--ease), background .15s var(--ease);
+}
+.ak-card:hover{transform:translateY(-2px);border-color:#ece5d8;background:rgba(28,38,60,.94)}
+.ak-card.is-crown{
+  border-color:#68f0df;
+  background:linear-gradient(135deg, rgba(22,62,74,.78) 0%, rgba(16,25,42,.95) 72%);
+  box-shadow:0 0 22px -6px rgba(104,240,223,.45);
+}
+.ak-card__top{display:flex;align-items:center;gap:9px;min-width:0}
+.ak-card__ava{
+  width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;
+  border:1.8px solid rgba(211,188,142,.62);background:#121a2a;
+}
+.ak-card.is-crown .ak-card__ava{border-color:#68f0df}
+.ak-card__id{min-width:0;flex:1}
+.ak-card__name{font-family:var(--serif);font-size:13.4px;font-weight:700;color:#f6f0e4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ak-card__board{font-size:10.3px;color:#9eb0cb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ak-pill{
+  display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;flex:none;
+  font-family:var(--mono);font-size:9.8px;font-weight:700;white-space:nowrap;
+  border:1px solid rgba(211,188,142,.42);background:rgba(211,188,142,.15);color:#f3d997;
+}
+.ak-pill.ak-tier--aqua{border-color:#68f0df;background:rgba(104,240,223,.18);color:#9bfcf0}
+.ak-pill.ak-tier--gold{border-color:#f3cf7a;background:rgba(243,207,122,.2);color:#fce3a0}
+.ak-pill.ak-tier--purple{border-color:#c9a6ff;background:rgba(201,166,255,.18);color:#e2cfff}
+.ak-pill.ak-tier--blue{border-color:#7eb8f7;background:rgba(126,184,247,.18);color:#cde4ff}
+.ak-pill.ak-tier--mint{border-color:#79d4bc;background:rgba(121,212,188,.16);color:#b7f2e2}
+.ak-pill.ak-tier--slate{border-color:rgba(160,178,205,.38);background:rgba(140,158,185,.12);color:#c4d0e3}
+.ak-bar{height:4px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.ak-bar i{display:block;height:100%;border-radius:999px;background:#d3bc8e}
+.ak-card.is-crown .ak-bar i{background:linear-gradient(90deg, #68f0df, #f3d997)}
+.ak-card__foot{display:flex;align-items:center;justify-content:space-between;gap:6px;font-family:var(--mono);font-size:9.6px;color:#95a6c0;white-space:nowrap}
+.ak-card__avg{color:#d3bc8e;font-weight:600}
+
+/* 9. Site-wide Authentic Genshin UI / UX Harmony (parchment tabs, gold corner filigree, diamond headers) */
+.card,.tool-card,.gantt-wrap,.wish-shell,.profile,.showcase-shell,.dps-shell{
+  border-color:rgba(211,188,142,.34) !important;
+  box-shadow:inset 0 1px 0 rgba(236,229,216,.08), 0 10px 28px rgba(4,8,18,.34);
+}
+.card,.tool-card{position:relative}
+.card::before,.tool-card::before{
+  content:'';position:absolute;top:7px;left:7px;width:9px;height:9px;
+  border-top:1.25px solid rgba(211,188,142,.55);border-left:1.25px solid rgba(211,188,142,.55);
+  pointer-events:none;
+}
+.card::after,.tool-card::after{
+  content:'';position:absolute;bottom:7px;right:7px;width:9px;height:9px;
+  border-bottom:1.25px solid rgba(211,188,142,.55);border-right:1.25px solid rgba(211,188,142,.55);
+  pointer-events:none;
+}
+.seg-pills{
+  border-color:rgba(211,188,142,.36) !important;
+  background:rgba(16,22,36,.84) !important;
+}
+.seg-pill[aria-selected="true"]{
+  background:#ece5d8 !important;color:#2c3242 !important;font-weight:700 !important;
+  box-shadow:0 2px 10px rgba(0,0,0,.28), inset 0 0 0 1px #d3bc8e !important;
+}
+.badge--gold{
+  background:rgba(211,188,142,.15) !important;border-color:rgba(211,188,142,.52) !important;color:#f3e2b8 !important;
+}
+.ev-card{
+  border-color:rgba(211,188,142,.26) !important;
+  background:linear-gradient(180deg, rgba(31,40,60,.88), rgba(20,27,42,.95)) !important;
+}
+.ev-card:hover{border-color:rgba(236,229,216,.58) !important;transform:translateY(-1px)}
+.tier-card[aria-pressed="true"]{
+  border-color:#ece5d8 !important;
+  box-shadow:0 0 0 1.5px rgba(211,188,142,.65), 0 10px 24px rgba(0,0,0,.35) !important;
+}
+
+/* Mobile & Small Phone Ergonomics */
+@media (max-width:640px){
+  .hero__cta{display:flex;flex-wrap:wrap;gap:8px}
+  .hero__cta .btn{flex:1 1 auto;justify-content:center;font-size:12.5px}
+  .profile__action-links{gap:7px}
+  .profile__action-links .btn{font-size:11.5px;padding:0 11px}
+  .dps-shell{padding:14px !important}
+  .dps-kpis{grid-template-columns:repeat(2, minmax(0,1fr)) !important;gap:8px !important}
+  .dps-kpi{padding:11px 12px !important}
+  .phase-banners{padding:14px !important}
+  .phase-banners__title{white-space:normal !important;font-size:17px !important}
+  .akasha-board{padding:14px !important}
+  .cal-toolbar{gap:10px}
+}
+
 </style>
 </head>
 <body>
@@ -2192,27 +2589,29 @@ html.js.is-loading .paimon-loader,.paimon-loader.is-leaving{display:flex}
           </div>
         </div>
 
-        <div class="hero__crest" aria-hidden="true">
-          <svg viewBox="0 0 280 280" width="280" height="280" fill="none">
-            <circle cx="140" cy="140" r="126" stroke="#9cc6f8" stroke-opacity="0.22" stroke-width="1"/>
-            <circle cx="140" cy="140" r="106" stroke="#d8c394" stroke-opacity="0.38" stroke-width="1" stroke-dasharray="3 7"/>
-            <circle cx="140" cy="140" r="78" stroke="#9cc6f8" stroke-opacity="0.32" stroke-width="1.2"/>
-            <path d="M140 16 L150 62 L140 74 L130 62 Z" fill="#cde4ff" fill-opacity="0.16" stroke="#cde4ff" stroke-opacity="0.6" stroke-width="1"/>
-            <path d="M140 264 L150 218 L140 206 L130 218 Z" fill="#cde4ff" fill-opacity="0.16" stroke="#cde4ff" stroke-opacity="0.6" stroke-width="1"/>
-            <path d="M16 140 L62 150 L74 140 L62 130 Z" fill="#cde4ff" fill-opacity="0.16" stroke="#cde4ff" stroke-opacity="0.6" stroke-width="1"/>
-            <path d="M264 140 L218 150 L206 140 L218 130 Z" fill="#cde4ff" fill-opacity="0.16" stroke="#cde4ff" stroke-opacity="0.6" stroke-width="1"/>
-            <g stroke="#d8c394" stroke-opacity="0.52" stroke-width="1.15">
-              <line x1="68" y1="68" x2="212" y2="212"/>
-              <line x1="212" y1="68" x2="68" y2="212"/>
-              <path d="M84 99 H99 V84"/>
-              <path d="M196 99 H181 V84"/>
-              <path d="M84 181 H99 V196"/>
-              <path d="M196 181 H181 V196"/>
+        <div class="hero__crest">
+          <svg class="hero__astrolabe" viewBox="0 0 280 280" width="280" height="280" fill="none" aria-hidden="true">
+            <circle cx="140" cy="140" r="132" stroke="#9cc6f8" stroke-opacity="0.24" stroke-width="1"/>
+            <circle cx="140" cy="140" r="114" stroke="#d3bc8e" stroke-opacity="0.5" stroke-width="1.2" stroke-dasharray="3 7"/>
+            <circle cx="140" cy="140" r="92" stroke="#9cc6f8" stroke-opacity="0.34" stroke-width="1.1"/>
+            <path d="M140 6 L148 40 L140 50 L132 40 Z" fill="#ece5d8" fill-opacity="0.28" stroke="#d3bc8e" stroke-opacity="0.82" stroke-width="1"/>
+            <path d="M140 274 L148 240 L140 230 L132 240 Z" fill="#ece5d8" fill-opacity="0.28" stroke="#d3bc8e" stroke-opacity="0.82" stroke-width="1"/>
+            <path d="M6 140 L40 148 L50 140 L40 132 Z" fill="#ece5d8" fill-opacity="0.28" stroke="#d3bc8e" stroke-opacity="0.82" stroke-width="1"/>
+            <path d="M274 140 L240 148 L230 140 L240 132 Z" fill="#ece5d8" fill-opacity="0.28" stroke="#d3bc8e" stroke-opacity="0.82" stroke-width="1"/>
+            <g stroke="#d3bc8e" stroke-opacity="0.48" stroke-width="1.1">
+              <line x1="56" y1="56" x2="224" y2="224"/>
+              <line x1="224" y1="56" x2="56" y2="224"/>
             </g>
-            <polygon points="140,84 196,140 140,196 84,140" fill="#16223a" fill-opacity="0.72" stroke="#d8c394" stroke-opacity="0.75" stroke-width="1.2"/>
-            <polygon points="140,104 176,140 140,176 104,140" stroke="#9cc6f8" stroke-opacity="0.7" stroke-width="1"/>
-            <path d="M140 116 L146 134 L164 140 L146 146 L140 164 L134 146 L116 140 L134 134 Z" fill="#f2ece1"/>
+            <polygon points="140,42 238,140 140,238 42,140" stroke="#d3bc8e" stroke-opacity="0.32" stroke-width="1"/>
           </svg>
+          <a class="hero__pfp-ring" href="https://github.com/loxdpsy" target="_blank" rel="noopener noreferrer" aria-label="Haytam (@loxdpsy) on GitHub">
+            <img id="hero-gh-pfp" src="https://github.com/loxdpsy.png?size=320" alt="Haytam (@loxdpsy) GitHub profile picture" width="144" height="144" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://enka.network/ui/UI_AvatarIcon_SkirkNew.png';">
+            <span class="hero__pfp-gem hero__pfp-gem--t" aria-hidden="true"></span>
+            <span class="hero__pfp-gem hero__pfp-gem--b" aria-hidden="true"></span>
+          </a>
+          <a class="hero__pfp-tag" href="https://github.com/loxdpsy" target="_blank" rel="noopener noreferrer">
+            <i aria-hidden="true"></i> @loxdpsy <i aria-hidden="true"></i>
+          </a>
         </div>
       </div>
 
@@ -2553,6 +2952,27 @@ html.js.is-loading .paimon-loader,.paimon-loader.is-leaving{display:flex}
         </div>
       </article>
 
+      <!-- Akasha.cv Top Leaderboard Rankings & Character Build CV -->
+      <article class="akasha-board reveal" id="gi-akasha-board" aria-labelledby="akasha-title">
+        <div class="akasha-board__head">
+          <div>
+            <p class="eyebrow eyebrow--gold" style="margin-bottom:4px"><i aria-hidden="true"></i> Akasha.cv &middot; Auto-Synced 2h</p>
+            <h3 class="akasha-board__title" id="akasha-title">Character Tops &amp; Global Leaderboard Rankings</h3>
+          </div>
+          <div class="akasha-board__meta">
+            <span class="badge badge--gold" id="akasha-best-badge">Best: Neuvillette Top 1.2%</span>
+            <a class="btn btn--gi-cream btn--sm" href="https://akasha.cv/profile/675891424" target="_blank" rel="noopener noreferrer">
+              <span class="btn--gi-cream__dot" aria-hidden="true"><svg viewBox="0 0 12 12"><polygon points="4,2 10,6 4,10"/></svg></span>
+              Open Akasha.cv
+            </a>
+          </div>
+        </div>
+        <div class="akasha-grid" id="akasha-grid"></div>
+        <p class="resin-note" style="margin-top:10px">
+          Ranked globally across all public builds on <strong>akasha.cv</strong> for UID 675891424. Auto-refreshed every 2 hours by GitHub Actions (note: newly upgraded pieces appear on Akasha once refreshed there). Tap any showcased character to open their in-game Character Screen.
+        </p>
+      </article>
+
       <!-- Companion Tools: Original Resin Calculator & Live Server Resets -->
       <div class="tools-grid reveal" aria-label="Traveler utility tools">
         <article class="tool-card" aria-labelledby="resin-tool-title">
@@ -2790,6 +3210,7 @@ html.js.is-loading .paimon-loader,.paimon-loader.is-leaving{display:flex}
             <button class="dps-preset-btn" type="button" data-preset="p1-anastasya" aria-pressed="false">v7.3 P1 &middot; Anastasya Freeze</button>
             <button class="dps-preset-btn" type="button" data-preset="p1-danica" aria-pressed="false">v7.3 P1 &middot; Danica Electro-Charged</button>
             <button class="dps-preset-btn" type="button" data-preset="p2-hexerei" aria-pressed="false">v7.3 P2 &middot; Varka &amp; Nicole Hexerei</button>
+            <button class="dps-preset-btn" type="button" data-preset="neuv-top1" aria-pressed="false">Neuvillette (Top 1.2% Akasha)</button>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button class="btn btn--sm" id="dps-reset-btn" type="button">Reset Preset</button>
@@ -2815,7 +3236,7 @@ html.js.is-loading .paimon-loader,.paimon-loader.is-leaving{display:flex}
           </div>
           <div class="dps-kpi">
             <div class="dps-kpi__lbl">Active Resonances</div>
-            <div class="dps-kpi__val" id="dps-out-res" style="font-size:clamp(14px,1.45vw,18px);padding-top:6px">—</div>
+            <div class="dps-kpi__res" id="dps-out-res">—</div>
             <div class="dps-kpi__sub" id="dps-out-defres">DEF &times;0.487 &middot; RES &times;1.00</div>
           </div>
         </div>
@@ -2870,8 +3291,14 @@ html.js.is-loading .paimon-loader,.paimon-loader.is-leaving{display:flex}
 
             <div class="dps-slider-row">
               <label for="dps-fanfare" style="white-space:nowrap">Furina Fanfare</label>
-              <input id="dps-fanfare" type="range" min="0" max="400" step="10" value="300">
-              <strong id="dps-fanfare-val">300 (+75% DMG)</strong>
+              <input id="dps-fanfare" type="range" min="0" max="400" step="10" value="350">
+              <strong id="dps-fanfare-val">350 (+87.5% DMG)</strong>
+            </div>
+
+            <div class="dps-slider-row" id="dps-rifts-row">
+              <label for="dps-void-rifts" style="white-space:nowrap">Skirk Void Rifts</label>
+              <input id="dps-void-rifts" type="range" min="0" max="3" step="1" value="3">
+              <strong id="dps-rifts-val">3 Rifts (+20% NA)</strong>
             </div>
 
             <div class="dps-buff-list" id="dps-buff-list" role="group" aria-label="Toggleable team buffs"></div>
@@ -2882,6 +3309,14 @@ html.js.is-loading .paimon-loader,.paimon-loader.is-leaving{display:flex}
             </div>
             <div class="dps-er-grid" id="dps-er-grid"></div>
           </div>
+        </div>
+
+        <div class="dps-panel dps-fx-panel" style="margin-top:14px">
+          <div class="dps-panel__title">
+            <span>Active Kit, Talent, Constellation, Weapon &amp; Artifact Set Effects</span>
+            <span id="dps-fx-count" style="font-family:var(--mono);font-size:10px;color:#f3d997">0 active</span>
+          </div>
+          <div class="dps-fx-ledger" id="dps-fx-ledger"></div>
         </div>
 
         <div class="dps-panel dps-timeline">
@@ -2923,6 +3358,7 @@ html.js.is-loading .paimon-loader,.paimon-loader.is-leaving{display:flex}
         </div>
 
         <div class="cal-summary">
+          <span class="badge badge--teal" title="White Today marker updates live off your local clock; README event-calendar.svg regenerates every 2h">Live Clock &middot; 2h SVG Sync</span>
           <span class="badge badge--gold" id="cal-primo-total">2,550+ Primogems</span>
           <label class="cal-toggle">
             <input type="checkbox" id="cal-hide-ended">
@@ -3894,6 +4330,169 @@ const CONFIG = {
       "em": 0,
       "elemDmg": 61.6,
       "artifactSet": "4pc Finale of the Deep Galleries",
+      "critValue": 160,
+      "artifacts": [
+        {
+          "slot": 0,
+          "slotName": "Flower of Life",
+          "setId": 15040,
+          "setName": "Finale of the Deep Galleries",
+          "rarity": 5,
+          "level": 20,
+          "icon": "UI_RelicIcon_15040_4",
+          "iconUrl": "https://enka.network/ui/UI_RelicIcon_15040_4.png",
+          "nanokaUrl": "https://static.nanoka.cc/assets/gi/UI_RelicIcon_15040_4.webp",
+          "mainStat": "HP",
+          "mainVal": "4,780",
+          "cv": 39.6,
+          "substats": [
+            {
+              "stat": "CRIT Rate",
+              "val": "12.8%"
+            },
+            {
+              "stat": "CRIT DMG",
+              "val": "14.0%"
+            },
+            {
+              "stat": "ATK",
+              "val": "16"
+            },
+            {
+              "stat": "DEF%",
+              "val": "5.8%"
+            }
+          ]
+        },
+        {
+          "slot": 1,
+          "slotName": "Plume of Death",
+          "setId": 15040,
+          "setName": "Finale of the Deep Galleries",
+          "rarity": 5,
+          "level": 20,
+          "icon": "UI_RelicIcon_15040_2",
+          "iconUrl": "https://enka.network/ui/UI_RelicIcon_15040_2.png",
+          "nanokaUrl": "https://static.nanoka.cc/assets/gi/UI_RelicIcon_15040_2.webp",
+          "mainStat": "ATK",
+          "mainVal": "311",
+          "cv": 31.8,
+          "substats": [
+            {
+              "stat": "CRIT DMG",
+              "val": "21.0%"
+            },
+            {
+              "stat": "CRIT Rate",
+              "val": "5.4%"
+            },
+            {
+              "stat": "DEF%",
+              "val": "12.4%"
+            },
+            {
+              "stat": "HP%",
+              "val": "11.1%"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "slotName": "Sands of Eon",
+          "setId": 15040,
+          "setName": "Finale of the Deep Galleries",
+          "rarity": 5,
+          "level": 20,
+          "icon": "UI_RelicIcon_15040_5",
+          "iconUrl": "https://enka.network/ui/UI_RelicIcon_15040_5.png",
+          "nanokaUrl": "https://static.nanoka.cc/assets/gi/UI_RelicIcon_15040_5.webp",
+          "mainStat": "ATK%",
+          "mainVal": "46.6%",
+          "cv": 34.2,
+          "substats": [
+            {
+              "stat": "CRIT Rate",
+              "val": "10.1%"
+            },
+            {
+              "stat": "CRIT DMG",
+              "val": "14.0%"
+            },
+            {
+              "stat": "ATK",
+              "val": "31"
+            },
+            {
+              "stat": "HP",
+              "val": "538"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "slotName": "Goblet of Eonothem",
+          "setId": 15040,
+          "setName": "Finale of the Deep Galleries",
+          "rarity": 5,
+          "level": 20,
+          "icon": "UI_RelicIcon_15040_1",
+          "iconUrl": "https://enka.network/ui/UI_RelicIcon_15040_1.png",
+          "nanokaUrl": "https://static.nanoka.cc/assets/gi/UI_RelicIcon_15040_1.webp",
+          "mainStat": "Cryo DMG%",
+          "mainVal": "46.6%",
+          "cv": 25.6,
+          "substats": [
+            {
+              "stat": "CRIT DMG",
+              "val": "20.2%"
+            },
+            {
+              "stat": "CRIT Rate",
+              "val": "2.7%"
+            },
+            {
+              "stat": "ATK%",
+              "val": "10.5%"
+            },
+            {
+              "stat": "HP",
+              "val": "508"
+            }
+          ]
+        },
+        {
+          "slot": 4,
+          "slotName": "Circlet of Logos",
+          "setId": 15040,
+          "setName": "Finale of the Deep Galleries",
+          "rarity": 5,
+          "level": 20,
+          "icon": "UI_RelicIcon_15040_3",
+          "iconUrl": "https://enka.network/ui/UI_RelicIcon_15040_3.png",
+          "nanokaUrl": "https://static.nanoka.cc/assets/gi/UI_RelicIcon_15040_3.webp",
+          "mainStat": "CRIT DMG%",
+          "mainVal": "62.2%",
+          "cv": 28.8,
+          "substats": [
+            {
+              "stat": "CRIT Rate",
+              "val": "14.4%"
+            },
+            {
+              "stat": "ATK%",
+              "val": "4.7%"
+            },
+            {
+              "stat": "HP",
+              "val": "478"
+            },
+            {
+              "stat": "DEF",
+              "val": "44"
+            }
+          ]
+        }
+      ],
       "weapon": {
         "name": "Beyond the Chrysalis",
         "type": "Sword",
@@ -3927,6 +4526,169 @@ const CONFIG = {
       "em": 0,
       "elemDmg": 0,
       "artifactSet": "4pc Golden Troupe",
+      "critValue": 102.6,
+      "artifacts": [
+        {
+          "slot": 0,
+          "slotName": "Flower of Life",
+          "setId": 15032,
+          "setName": "Golden Troupe",
+          "rarity": 5,
+          "level": 20,
+          "icon": "UI_RelicIcon_15032_4",
+          "iconUrl": "https://enka.network/ui/UI_RelicIcon_15032_4.png",
+          "nanokaUrl": "https://static.nanoka.cc/assets/gi/UI_RelicIcon_15032_4.webp",
+          "mainStat": "HP",
+          "mainVal": "4,780",
+          "cv": 28.8,
+          "substats": [
+            {
+              "stat": "CRIT Rate",
+              "val": "14.4%"
+            },
+            {
+              "stat": "HP%",
+              "val": "10.5%"
+            },
+            {
+              "stat": "Energy Recharge",
+              "val": "6.5%"
+            },
+            {
+              "stat": "ATK",
+              "val": "16"
+            }
+          ]
+        },
+        {
+          "slot": 1,
+          "slotName": "Plume of Death",
+          "setId": 15032,
+          "setName": "Golden Troupe",
+          "rarity": 5,
+          "level": 20,
+          "icon": "UI_RelicIcon_15032_2",
+          "iconUrl": "https://enka.network/ui/UI_RelicIcon_15032_2.png",
+          "nanokaUrl": "https://static.nanoka.cc/assets/gi/UI_RelicIcon_15032_2.webp",
+          "mainStat": "ATK",
+          "mainVal": "311",
+          "cv": 32.6,
+          "substats": [
+            {
+              "stat": "CRIT DMG",
+              "val": "21.0%"
+            },
+            {
+              "stat": "CRIT Rate",
+              "val": "5.8%"
+            },
+            {
+              "stat": "Energy Recharge",
+              "val": "10.4%"
+            },
+            {
+              "stat": "HP",
+              "val": "448"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "slotName": "Sands of Eon",
+          "setId": 15032,
+          "setName": "Golden Troupe",
+          "rarity": 5,
+          "level": 20,
+          "icon": "UI_RelicIcon_15032_5",
+          "iconUrl": "https://enka.network/ui/UI_RelicIcon_15032_5.png",
+          "nanokaUrl": "https://static.nanoka.cc/assets/gi/UI_RelicIcon_15032_5.webp",
+          "mainStat": "HP%",
+          "mainVal": "46.6%",
+          "cv": 13.2,
+          "substats": [
+            {
+              "stat": "Energy Recharge",
+              "val": "14.9%"
+            },
+            {
+              "stat": "CRIT DMG",
+              "val": "13.2%"
+            },
+            {
+              "stat": "DEF%",
+              "val": "12.4%"
+            },
+            {
+              "stat": "ATK",
+              "val": "18"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "slotName": "Goblet of Eonothem",
+          "setId": 15031,
+          "setName": "Marechaussee Hunter",
+          "rarity": 5,
+          "level": 20,
+          "icon": "UI_RelicIcon_15031_1",
+          "iconUrl": "https://enka.network/ui/UI_RelicIcon_15031_1.png",
+          "nanokaUrl": "https://static.nanoka.cc/assets/gi/UI_RelicIcon_15031_1.webp",
+          "mainStat": "HP%",
+          "mainVal": "46.6%",
+          "cv": 21,
+          "substats": [
+            {
+              "stat": "Energy Recharge",
+              "val": "16.8%"
+            },
+            {
+              "stat": "CRIT Rate",
+              "val": "6.6%"
+            },
+            {
+              "stat": "CRIT DMG",
+              "val": "7.8%"
+            },
+            {
+              "stat": "DEF",
+              "val": "42"
+            }
+          ]
+        },
+        {
+          "slot": 4,
+          "slotName": "Circlet of Logos",
+          "setId": 15032,
+          "setName": "Golden Troupe",
+          "rarity": 5,
+          "level": 20,
+          "icon": "UI_RelicIcon_15032_3",
+          "iconUrl": "https://enka.network/ui/UI_RelicIcon_15032_3.png",
+          "nanokaUrl": "https://static.nanoka.cc/assets/gi/UI_RelicIcon_15032_3.webp",
+          "mainStat": "CRIT DMG%",
+          "mainVal": "62.2%",
+          "cv": 7,
+          "substats": [
+            {
+              "stat": "HP%",
+              "val": "23.3%"
+            },
+            {
+              "stat": "ATK%",
+              "val": "10.5%"
+            },
+            {
+              "stat": "CRIT Rate",
+              "val": "3.5%"
+            },
+            {
+              "stat": "DEF",
+              "val": "23"
+            }
+          ]
+        }
+      ],
       "weapon": {
         "name": "Favonius Sword",
         "type": "Sword",
@@ -3960,6 +4722,169 @@ const CONFIG = {
       "em": 40,
       "elemDmg": 46.6,
       "artifactSet": "4pc Scroll of the Hero of Cinder City",
+      "critValue": 94.8,
+      "artifacts": [
+        {
+          "slot": 0,
+          "slotName": "Flower of Life",
+          "setId": 15037,
+          "setName": "Scroll of the Hero of Cinder City",
+          "rarity": 5,
+          "level": 20,
+          "icon": "UI_RelicIcon_15037_4",
+          "iconUrl": "https://enka.network/ui/UI_RelicIcon_15037_4.png",
+          "nanokaUrl": "https://static.nanoka.cc/assets/gi/UI_RelicIcon_15037_4.webp",
+          "mainStat": "HP",
+          "mainVal": "4,780",
+          "cv": 12.4,
+          "substats": [
+            {
+              "stat": "CRIT DMG",
+              "val": "12.4%"
+            },
+            {
+              "stat": "Energy Recharge",
+              "val": "11.7%"
+            },
+            {
+              "stat": "ATK%",
+              "val": "9.3%"
+            },
+            {
+              "stat": "ATK",
+              "val": "49"
+            }
+          ]
+        },
+        {
+          "slot": 1,
+          "slotName": "Plume of Death",
+          "setId": 15037,
+          "setName": "Scroll of the Hero of Cinder City",
+          "rarity": 5,
+          "level": 20,
+          "icon": "UI_RelicIcon_15037_2",
+          "iconUrl": "https://enka.network/ui/UI_RelicIcon_15037_2.png",
+          "nanokaUrl": "https://static.nanoka.cc/assets/gi/UI_RelicIcon_15037_2.webp",
+          "mainStat": "ATK",
+          "mainVal": "311",
+          "cv": 21.8,
+          "substats": [
+            {
+              "stat": "CRIT DMG",
+              "val": "21.8%"
+            },
+            {
+              "stat": "Energy Recharge",
+              "val": "5.8%"
+            },
+            {
+              "stat": "ATK%",
+              "val": "5.3%"
+            },
+            {
+              "stat": "HP",
+              "val": "777"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "slotName": "Sands of Eon",
+          "setId": 15037,
+          "setName": "Scroll of the Hero of Cinder City",
+          "rarity": 5,
+          "level": 20,
+          "icon": "UI_RelicIcon_15037_5",
+          "iconUrl": "https://enka.network/ui/UI_RelicIcon_15037_5.png",
+          "nanokaUrl": "https://static.nanoka.cc/assets/gi/UI_RelicIcon_15037_5.webp",
+          "mainStat": "ATK%",
+          "mainVal": "46.6%",
+          "cv": 18.6,
+          "substats": [
+            {
+              "stat": "CRIT Rate",
+              "val": "6.2%"
+            },
+            {
+              "stat": "CRIT DMG",
+              "val": "6.2%"
+            },
+            {
+              "stat": "ATK",
+              "val": "54"
+            },
+            {
+              "stat": "DEF",
+              "val": "42"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "slotName": "Goblet of Eonothem",
+          "setId": 15037,
+          "setName": "Scroll of the Hero of Cinder City",
+          "rarity": 5,
+          "level": 20,
+          "icon": "UI_RelicIcon_15037_1",
+          "iconUrl": "https://enka.network/ui/UI_RelicIcon_15037_1.png",
+          "nanokaUrl": "https://static.nanoka.cc/assets/gi/UI_RelicIcon_15037_1.webp",
+          "mainStat": "Cryo DMG%",
+          "mainVal": "46.6%",
+          "cv": 26.4,
+          "substats": [
+            {
+              "stat": "CRIT DMG",
+              "val": "21.0%"
+            },
+            {
+              "stat": "Energy Recharge",
+              "val": "16.2%"
+            },
+            {
+              "stat": "ATK%",
+              "val": "10.5%"
+            },
+            {
+              "stat": "CRIT Rate",
+              "val": "2.7%"
+            }
+          ]
+        },
+        {
+          "slot": 4,
+          "slotName": "Circlet of Logos",
+          "setId": 15029,
+          "setName": "Nymph's Dream",
+          "rarity": 5,
+          "level": 20,
+          "icon": "UI_RelicIcon_15029_3",
+          "iconUrl": "https://enka.network/ui/UI_RelicIcon_15029_3.png",
+          "nanokaUrl": "https://static.nanoka.cc/assets/gi/UI_RelicIcon_15029_3.webp",
+          "mainStat": "CRIT DMG%",
+          "mainVal": "62.2%",
+          "cv": 15.6,
+          "substats": [
+            {
+              "stat": "CRIT Rate",
+              "val": "7.8%"
+            },
+            {
+              "stat": "ATK%",
+              "val": "4.1%"
+            },
+            {
+              "stat": "EM",
+              "val": "40"
+            },
+            {
+              "stat": "DEF",
+              "val": "67"
+            }
+          ]
+        }
+      ],
       "weapon": {
         "name": "Deathmatch",
         "type": "Polearm",
@@ -3993,6 +4918,169 @@ const CONFIG = {
       "em": 44,
       "elemDmg": 0,
       "artifactSet": "4pc Tenacity of the Millelith",
+      "critValue": 47.4,
+      "artifacts": [
+        {
+          "slot": 0,
+          "slotName": "Flower of Life",
+          "setId": 15017,
+          "setName": "Tenacity of the Millelith",
+          "rarity": 5,
+          "level": 20,
+          "icon": "UI_RelicIcon_15017_4",
+          "iconUrl": "https://enka.network/ui/UI_RelicIcon_15017_4.png",
+          "nanokaUrl": "https://static.nanoka.cc/assets/gi/UI_RelicIcon_15017_4.webp",
+          "mainStat": "HP",
+          "mainVal": "4,780",
+          "cv": 13.2,
+          "substats": [
+            {
+              "stat": "HP%",
+              "val": "15.2%"
+            },
+            {
+              "stat": "CRIT Rate",
+              "val": "6.6%"
+            },
+            {
+              "stat": "DEF%",
+              "val": "5.1%"
+            },
+            {
+              "stat": "DEF",
+              "val": "39"
+            }
+          ]
+        },
+        {
+          "slot": 1,
+          "slotName": "Plume of Death",
+          "setId": 15017,
+          "setName": "Tenacity of the Millelith",
+          "rarity": 5,
+          "level": 20,
+          "icon": "UI_RelicIcon_15017_2",
+          "iconUrl": "https://enka.network/ui/UI_RelicIcon_15017_2.png",
+          "nanokaUrl": "https://static.nanoka.cc/assets/gi/UI_RelicIcon_15017_2.webp",
+          "mainStat": "ATK",
+          "mainVal": "311",
+          "cv": 0,
+          "substats": [
+            {
+              "stat": "HP",
+              "val": "1,016"
+            },
+            {
+              "stat": "HP%",
+              "val": "4.1%"
+            },
+            {
+              "stat": "ATK%",
+              "val": "4.1%"
+            },
+            {
+              "stat": "DEF",
+              "val": "39"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "slotName": "Sands of Eon",
+          "setId": 15017,
+          "setName": "Tenacity of the Millelith",
+          "rarity": 5,
+          "level": 20,
+          "icon": "UI_RelicIcon_15017_5",
+          "iconUrl": "https://enka.network/ui/UI_RelicIcon_15017_5.png",
+          "nanokaUrl": "https://static.nanoka.cc/assets/gi/UI_RelicIcon_15017_5.webp",
+          "mainStat": "HP%",
+          "mainVal": "46.6%",
+          "cv": 20.2,
+          "substats": [
+            {
+              "stat": "CRIT Rate",
+              "val": "10.1%"
+            },
+            {
+              "stat": "DEF%",
+              "val": "12.4%"
+            },
+            {
+              "stat": "ATK",
+              "val": "16"
+            },
+            {
+              "stat": "DEF",
+              "val": "44"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "slotName": "Goblet of Eonothem",
+          "setId": 15017,
+          "setName": "Tenacity of the Millelith",
+          "rarity": 5,
+          "level": 20,
+          "icon": "UI_RelicIcon_15017_1",
+          "iconUrl": "https://enka.network/ui/UI_RelicIcon_15017_1.png",
+          "nanokaUrl": "https://static.nanoka.cc/assets/gi/UI_RelicIcon_15017_1.webp",
+          "mainStat": "HP%",
+          "mainVal": "46.6%",
+          "cv": 14,
+          "substats": [
+            {
+              "stat": "HP",
+              "val": "747"
+            },
+            {
+              "stat": "CRIT Rate",
+              "val": "7.0%"
+            },
+            {
+              "stat": "ATK%",
+              "val": "5.8%"
+            },
+            {
+              "stat": "EM",
+              "val": "44"
+            }
+          ]
+        },
+        {
+          "slot": 4,
+          "slotName": "Circlet of Logos",
+          "setId": 15040,
+          "setName": "Finale of the Deep Galleries",
+          "rarity": 5,
+          "level": 20,
+          "icon": "UI_RelicIcon_15040_3",
+          "iconUrl": "https://enka.network/ui/UI_RelicIcon_15040_3.png",
+          "nanokaUrl": "https://static.nanoka.cc/assets/gi/UI_RelicIcon_15040_3.webp",
+          "mainStat": "HP%",
+          "mainVal": "46.6%",
+          "cv": 0,
+          "substats": [
+            {
+              "stat": "Energy Recharge",
+              "val": "22.0%"
+            },
+            {
+              "stat": "DEF%",
+              "val": "13.1%"
+            },
+            {
+              "stat": "HP",
+              "val": "478"
+            },
+            {
+              "stat": "ATK%",
+              "val": "5.8%"
+            }
+          ]
+        }
+      ],
       "weapon": {
         "name": "Hymn of the Maelstrom",
         "type": "Catalyst",
@@ -4007,6 +5095,149 @@ const CONFIG = {
     }
   ],
   /* SHOWCASE:END */
+
+  /* AKASHA:START */
+  akashaRankings: [
+    {
+      "id": "10000087",
+      "name": "Neuvillette",
+      "constellation": 1,
+      "iconUrl": "https://enka.network/ui/UI_AvatarIcon_Neuvillette.png",
+      "weapon": "Cashflow Supervision",
+      "refinement": 1,
+      "board": "EQ3CA Without Buffs",
+      "short": "COMBO",
+      "variant": "110% ER",
+      "calcWeapon": "Sacrificial Jade R5",
+      "result": 716861,
+      "ranking": 10224,
+      "outOf": 852074,
+      "topPct": 1.2,
+      "sets": "4pc Marechaussee Hunter"
+    },
+    {
+      "id": "10000089",
+      "name": "Furina",
+      "constellation": 1,
+      "iconUrl": "https://enka.network/ui/UI_AvatarIcon_Furina.png",
+      "weapon": "Favonius Sword",
+      "refinement": 5,
+      "board": "Elemental Skill Avg DMG",
+      "short": "SKILL",
+      "variant": "210% ER",
+      "calcWeapon": "Fleuve Cendre R5",
+      "result": 17771,
+      "ranking": 138103,
+      "outOf": 293242,
+      "topPct": 47.1,
+      "sets": "4pc Golden Troupe",
+      "nichePct": 29.9,
+      "nicheLabel": "Vape Top 29.9%"
+    },
+    {
+      "id": "10000114",
+      "name": "Skirk",
+      "constellation": 0,
+      "iconUrl": "https://enka.network/ui/UI_AvatarIcon_SkirkNew.png",
+      "weapon": "Beyond the Chrysalis",
+      "refinement": 1,
+      "board": "Double Hydro Combo",
+      "short": "COMBO",
+      "variant": "",
+      "calcWeapon": "Mistsplitter R1",
+      "result": 1265266,
+      "ranking": 568934,
+      "outOf": 788453,
+      "topPct": 72.2,
+      "sets": "4pc Finale of the Deep Galleries"
+    },
+    {
+      "id": "10000101",
+      "name": "Kinich",
+      "constellation": 0,
+      "iconUrl": "https://enka.network/ui/UI_AvatarIcon_Kinich.png",
+      "weapon": "Wolf's Gravestone",
+      "refinement": 1,
+      "board": "Burning Team Combo",
+      "short": "COMBO",
+      "variant": "",
+      "calcWeapon": "Wolf's Gravestone R1",
+      "result": 573043,
+      "ranking": 316225,
+      "outOf": 424278,
+      "topPct": 74.5,
+      "sets": "4pc Obsidian Codex"
+    },
+    {
+      "id": "10000016",
+      "name": "Diluc",
+      "constellation": 2,
+      "iconUrl": "https://enka.network/ui/UI_AvatarIcon_Diluc.png",
+      "weapon": "White Iron Greatsword",
+      "refinement": 2,
+      "board": "Full Combo w/ C2 Kazuha",
+      "short": "COMBO",
+      "variant": "",
+      "calcWeapon": "Serpent Spine R5",
+      "result": 153688,
+      "ranking": 440049,
+      "outOf": 562644,
+      "topPct": 78.2,
+      "sets": "Mixed"
+    },
+    {
+      "id": "10000109",
+      "name": "Yumemizuki Mizuki",
+      "constellation": 2,
+      "iconUrl": "https://enka.network/ui/UI_AvatarIcon_Mizuki.png",
+      "weapon": "Apprentice's Notes",
+      "refinement": 1,
+      "board": "Premium Stellar Swirl",
+      "short": "STELLAR",
+      "variant": "",
+      "calcWeapon": "Sunny Morning Sleep-In R1",
+      "result": 723114,
+      "ranking": 226017,
+      "outOf": 278323,
+      "topPct": 81.2,
+      "sets": "Mixed"
+    },
+    {
+      "id": "10000120",
+      "name": "Flins",
+      "constellation": 0,
+      "iconUrl": "https://enka.network/ui/UI_AvatarIcon_Flins.png",
+      "weapon": "Prospector's Shovel",
+      "refinement": 1,
+      "board": "Lunar-Charged Combo",
+      "short": "LUNAR",
+      "variant": "",
+      "calcWeapon": "Prospector's Shovel R5",
+      "result": 996129,
+      "ranking": 579699,
+      "outOf": 708166,
+      "topPct": 81.9,
+      "sets": "4pc Night of the Sky's Unveiling"
+    },
+    {
+      "id": "10000102",
+      "name": "Mualani",
+      "constellation": 0,
+      "iconUrl": "https://enka.network/ui/UI_AvatarIcon_Mualani.png",
+      "weapon": "The Widsith",
+      "refinement": 2,
+      "board": "Burnvape w/ Nahida",
+      "short": "BURNVAPE",
+      "variant": "",
+      "calcWeapon": "The Widsith R5",
+      "result": 560813,
+      "ranking": 418524,
+      "outOf": 478806,
+      "topPct": 87.4,
+      "sets": "2pc Obsidian Codex"
+    }
+  ],
+  /* AKASHA:END */
 
   /* BANNER:START */
   bannerTitle:           "Genshin Impact 7.3 Banner Countdown",
@@ -4141,18 +5372,18 @@ const CONFIG = {
       weaponType: 'Claymore',
       rarity: 5,
       region: 'Mondstadt',
-      banner: 'Phase 2 Event Wish',
-      signature: 'Gest of the Mighty Wolf',
-      lore: 'Grand Master of the Knights of Favonius returning in the second half of Version 7.3 alongside Nicole.',
+      banner: "The Northerly Wind's Song of Triumph",
+      signature: 'Gest of the Mighty Wolf (5★ Claymore)',
+      lore: 'Grand Master of the Knights of Favonius. Knight of Boreas, protector of Mondstadt — returning in Version 7.3 Phase 2 alongside Nicole.',
       stats: [
-        { k: 'Element', v: 'Anemo' },
-        { k: 'Weapon', v: 'Claymore' },
-        { k: 'Region', v: 'Mondstadt' },
-        { k: 'Rarity', v: '5-Star' },
-        { k: 'Banner', v: 'Rerun' },
-        { k: 'Wish Phase', v: '7.3 Phase 2' }
+        { k: 'Base HP (90)', v: '12,613' },
+        { k: 'Base ATK (90)', v: '353' },
+        { k: 'Ascension', v: 'CRIT DMG 38.4%' },
+        { k: 'Constellation', v: 'Lupus Majoris' },
+        { k: 'Signature', v: 'Gest of the Mighty Wolf' },
+        { k: 'Birthday', v: 'Feb 17' }
       ],
-      details: '<strong>Phase 2 schedule:</strong> Confirmed rerun for the second half of Version 7.3. Dates are based on standard 21-day half-patch cadence pending HoYoverse\'s Phase 2 notice.',
+      details: "<strong>Sturm und Drang (Hexerei DPS):</strong> Tap Skill leaps forward and enters dual-claymore Sturm und Drang mode (12s), dealing dual Anemo + party PECH Elemental DMG and unlocking Four Winds' Ascension / Azure Devour. A1 grants +10% Anemo & PECH DMG per 1,000 ATK.",
       iconUrl: 'https://enka.network/ui/UI_AvatarIcon_Varka.png',
       iconUrls: [
         'https://enka.network/ui/UI_AvatarIcon_Varka.png',
@@ -4164,9 +5395,9 @@ const CONFIG = {
         'https://enka.network/ui/UI_Gacha_AvatarImg_Varka.png',
         'https://enka.network/ui/UI_AvatarIcon_Varka.png'
       ],
-      caption: 'Full Splash Art · 7.3 Phase 2 Rerun',
-      extUrl: 'https://genshin.hoyoverse.com/en/',
-      extLabel: 'Official 7.3 Page'
+      caption: 'Full Splash Art · 7.3 Phase 2 Rerun (Jan 5 – Jan 26)',
+      extUrl: 'https://gi.nanoka.cc/character/10000128',
+      extLabel: 'View on nanoka.cc'
     },
     {
       name: 'Nicole',
@@ -4178,18 +5409,18 @@ const CONFIG = {
       weaponType: 'Catalyst',
       rarity: 5,
       region: 'Hexenzirkel',
-      banner: 'Phase 2 Event Wish',
-      signature: "Angelos' Heptades",
-      lore: 'Enigmatic Pyro Catalyst featured on the Version 7.3 Phase 2 Event Wish alongside Grand Master Varka.',
+      banner: "Angel's Reverie",
+      signature: "Angelos' Heptades (5★ Catalyst)",
+      lore: 'The Silent "Mage," the Voiceless "Angel" of the Hexenzirkel (codename "N."). Returns in Version 7.3 Phase 2 alongside Varka.',
       stats: [
-        { k: 'Element', v: 'Pyro' },
-        { k: 'Weapon', v: 'Catalyst' },
-        { k: 'Affiliation', v: 'Hexenzirkel' },
-        { k: 'Rarity', v: '5-Star' },
-        { k: 'Banner', v: 'Rerun' },
-        { k: 'Wish Phase', v: '7.3 Phase 2' }
+        { k: 'Base HP (90)', v: '10,409' },
+        { k: 'Base ATK (90)', v: '342' },
+        { k: 'Ascension', v: 'ATK 28.8%' },
+        { k: 'Constellation', v: 'Reliquiarium' },
+        { k: 'Signature', v: "Angelos' Heptades" },
+        { k: 'Birthday', v: 'Sep 29' }
       ],
-      details: '<strong>Phase 2 schedule:</strong> Shares Phase 2 Event Wish pity with Varka. Official HoYoverse Phase 2 Event Wish notice will publish exact 4-star rate-ups and server times.',
+      details: '<strong>Revelation: Uncreated Light (Hexerei Support):</strong> Creates an ATK-scaling Pyro Shield (20s) and grants Grace of Kenosis (+15% ATK, max +600; upgrades via A1 Guidance of Theosis to +900 ATK immediately for Hexerei allies). Burst summons 4 Arcane Projections dealing 180% active char ATK.',
       iconUrl: 'https://enka.network/ui/UI_AvatarIcon_Nicole.png',
       iconUrls: [
         'https://enka.network/ui/UI_AvatarIcon_Nicole.png',
@@ -4201,9 +5432,9 @@ const CONFIG = {
         'https://enka.network/ui/UI_Gacha_AvatarImg_Nicole.png',
         'https://enka.network/ui/UI_AvatarIcon_Nicole.png'
       ],
-      caption: 'Full Splash Art · 7.3 Phase 2 Rerun',
-      extUrl: 'https://genshin.hoyoverse.com/en/',
-      extLabel: 'Official 7.3 Page'
+      caption: 'Full Splash Art · 7.3 Phase 2 Rerun (Jan 5 – Jan 26)',
+      extUrl: 'https://gi.nanoka.cc/character/10000131',
+      extLabel: 'View on nanoka.cc'
     }
   ],
 
@@ -4302,17 +5533,16 @@ const CONFIG = {
         'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Claymore_NatlanEventVennessa.webp',
         'https://static.wikia.nocookie.net/gensin-impact/images/9/96/Weapon_Blazing_Lionfang.png/revision/latest?cb=20261204133036'
       ],
-      splashUrl: 'https://static.wikia.nocookie.net/gensin-impact/images/6/65/Version_7.3_Weapons_2.png/revision/latest/scale-to-width-down/960?cb=20261204125418',
+      splashUrl: 'https://static.nanoka.cc/assets/gi/UI_Gacha_EquipIcon_Claymore_NatlanEventVennessa.webp',
       splashUrls: [
-        'https://static.wikia.nocookie.net/gensin-impact/images/6/65/Version_7.3_Weapons_2.png/revision/latest/scale-to-width-down/960?cb=20261204125418',
         'https://static.nanoka.cc/assets/gi/UI_Gacha_EquipIcon_Claymore_NatlanEventVennessa.webp',
-        'https://static.wikia.nocookie.net/gensin-impact/images/9/96/Weapon_Blazing_Lionfang.png/revision/latest?cb=20261204133036'
+        'https://static.wikia.nocookie.net/gensin-impact/images/6/65/Version_7.3_Weapons_2.png/revision/latest/scale-to-width-down/960?cb=20261204125418',
+        'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Claymore_NatlanEventVennessa.webp'
       ],
-      caption: 'Full Uncropped 4★ Event Claymore Reveal · Free R5 · Click to Expand',
+      caption: 'Full 4★ Event Claymore Art · Free R5 · Click to Expand',
       extUrl: 'https://gi.nanoka.cc/weapon/12438',
       extLabel: 'View on nanoka.cc',
-      isWeapon: true,
-      isCardArt: true
+      isWeapon: true
     },
     {
       name: "Angelos' Heptades",
@@ -4649,7 +5879,7 @@ const CONFIG = {
     atlasSite: 'https://loxdpsy.github.io/AT/',
     atlasRepo: 'https://github.com/loxdpsy/AT',
     genshinProfile: 'https://enka.network/u/675891424/',
-    genshinImport: '#',
+    genshinImport: 'https://akasha.cv/profile/675891424',
     bannerTracker: 'https://genshin-countdown.gengamer.in/',
     maintTracker: 'https://genshin-countdown.gengamer.in/maintenance',
     streamRemind: 'https://www.twitch.tv/genshinimpactofficial/schedule',
@@ -5410,22 +6640,30 @@ const CONFIG = {
       row.appendChild(prev);
 
       items.forEach((it, idx) => {
+        const isW = scState.mode === 'weap' || Boolean(it.isWeapon);
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'sc-thumb';
+        b.className = isW ? 'sc-thumb sc-thumb--weapon' : 'sc-thumb';
         b.setAttribute('role', 'tab');
         b.setAttribute('aria-selected', String(idx === scState.index));
         b.setAttribute('title', `${it.name} (${it.element} · ${it.weaponType})`);
         b.setAttribute('aria-label', it.name);
-        const tUrls = [
-          ...(Array.isArray(it.iconUrls) ? it.iconUrls : []),
-          it.iconUrl
-        ].filter(Boolean);
+        const tUrls = isW
+          ? [
+              ...(Array.isArray(it.splashUrls) ? it.splashUrls.filter((u) => !/Version_7\.3_Weapons_/.test(u)) : []),
+              it.splashUrl,
+              ...(Array.isArray(it.iconUrls) ? it.iconUrls : []),
+              it.iconUrl
+            ].filter(Boolean)
+          : [
+              ...(Array.isArray(it.iconUrls) ? it.iconUrls : []),
+              it.iconUrl
+            ].filter(Boolean);
         if (tUrls.length) {
           const im = document.createElement('img');
           im.alt = it.name;
           im.loading = 'lazy';
-          if (scState.mode === 'weap' || it.isWeapon) im.className = 'sc-thumb__weap-img';
+          if (isW) im.className = 'sc-thumb__weap-img';
           loadImgWithFallbacks(im, tUrls, () => {
             im.remove();
             const sp = document.createElement('span');
@@ -7504,43 +8742,171 @@ const CONFIG = {
     'Empyrean Sojourn': { p2: 'Energy Recharge +20%.', p4: 'Increases Elemental Skill and Elemental Burst DMG by +25%.' }
   };
 
+  const ART_SET_ICONS = {
+    'Finale of the Deep Galleries': 15040,
+    'Golden Troupe': 15032,
+    'Scroll of the Hero of Cinder City': 15037,
+    'Tenacity of the Millelith': 15017,
+    'Marechaussee Hunter': 15031,
+    'Obsidian Codex': 15038,
+    "Nymph's Dream": 15029,
+    'Epochal Advent': 15049,
+    'Empyrean Sojourn': 15050,
+    'Viridescent Venerer': 15002,
+    'Noblesse Oblige': 15007
+  };
+  const SLOT_ICON_SUFFIX = [4, 2, 5, 1, 3]; // Flower, Plume, Sands, Goblet, Circlet
+
+  function getAkashaForName(name) {
+    const list = Array.isArray(CONFIG.akashaRankings) ? CONFIG.akashaRankings : [];
+    return list.find((r) => r.name.toLowerCase() === String(name || '').toLowerCase()) || null;
+  }
+
+  function getAkashaTier(pct) {
+    if (pct <= 1.5) return { cls: 'ak-tier--aqua', label: 'Top ' + pct.toFixed(1) + '%', grade: 'SS+' };
+    if (pct <= 5)   return { cls: 'ak-tier--gold', label: 'Top ' + pct.toFixed(1) + '%', grade: 'SS' };
+    if (pct <= 15)  return { cls: 'ak-tier--purple', label: 'Top ' + pct.toFixed(1) + '%', grade: 'S+' };
+    if (pct <= 35)  return { cls: 'ak-tier--blue', label: 'Top ' + pct.toFixed(1) + '%', grade: 'S' };
+    if (pct <= 60)  return { cls: 'ak-tier--mint', label: 'Top ' + pct.toFixed(1) + '%', grade: 'A' };
+    return { cls: 'ak-tier--slate', label: 'Top ' + pct.toFixed(1) + '%', grade: 'B+' };
+  }
+
+  function buildFallbackArtifactsForSet(ch) {
+    const clean = String(ch.artifactSet || '').replace(/^[24]pc\s+/i, '').split('/')[0].trim();
+    const setId = ART_SET_ICONS[clean] || 15040;
+    const isHp = ch.name === 'Furina' || ch.name === 'Vodyanitsa' || ch.name === 'Neuvillette';
+    return ART_SLOT_META.map((sm, i) => {
+      const suf = SLOT_ICON_SUFFIX[i] || 4;
+      const ic = 'UI_RelicIcon_' + setId + '_' + suf;
+      const mainStat = i === 2 ? (isHp ? 'HP%' : 'ATK%') : (i === 3 ? (isHp && ch.name !== 'Neuvillette' ? 'HP%' : ch.element + ' DMG%') : (i === 4 ? (ch.cd > 200 ? 'CRIT DMG%' : 'CRIT Rate%') : sm.main));
+      const mainVal = i === 4 && ch.cd <= 200 ? '31.1%' : sm.val;
+      return {
+        slot: i, slotName: sm.title, setId, setName: clean || 'Recommended Set',
+        rarity: 5, level: 20, icon: ic,
+        iconUrl: 'https://enka.network/ui/' + ic + '.png',
+        nanokaUrl: 'https://static.nanoka.cc/assets/gi/' + ic + '.webp',
+        mainStat, mainVal, cv: null, substats: []
+      };
+    });
+  }
+
+  const CHAR_KIT_NOTES = {
+    Skirk: {
+      talents: [
+        { k: 'NA · Havoc: Sunder', d: '5-strike sword sequence. In Seven-Phase Flash, Normal Attacks scale off Elemental Skill talent (Cryo infusion, un-overridable).' },
+        { k: 'E · Havoc: Warp', d: 'Grants 45 Serpent\'s Subtlety & enters Seven-Phase Flash (12.5s): 262.6%/236.8%/149.7%×2/159.2%×2/388.7% ATK (Lv.10).' },
+        { k: 'Q · Havoc: Ruin / Extinction', d: '0 Energy cost! Uses Serpent\'s Subtlety or inside Flash casts Extinction: absorbs up to 3 Void Rifts for +8/12/16/20% NA DMG (10 hits).' },
+        { k: 'A4 · Return to Oblivion', d: 'With 1/2/3 Hydro/Cryo allies, Death\'s Crossing boosts Flash NA to 110%/120%/170% original DMG & Burst to 105%/115%/160%. Pure Hydro/Cryo grants +1 Skill Lv to ALL allies!' }
+      ],
+      cons: ['C1: Each absorbed Void Rift summons a 500% ATK Cryo blade (CA DMG).', 'C2: +10 Subtlety on E; Extinction grants +70% ATK in Flash.', 'C3: Havoc: Ruin Lv +3.', 'C4: Death\'s Crossing adds +10/20/40% ATK.', 'C5: Havoc: Warp Lv +3.', 'C6: Havoc: Sever coordinated blades (750% Q / 3×180% NA).']
+    },
+    Furina: {
+      talents: [
+        { k: 'NA · Soloist\'s Solicitation', d: '4-strike sword combo; Charged Attack swaps Arkhe alignment (Ousia Salon vs Pneuma Singer).' },
+        { k: 'E · Salon Solitaire', d: 'Summons Gentilhomme Usher, Surintendante Chevalmarin & Mademoiselle Crabaletta (drains party HP for ×1.40 original DMG).' },
+        { k: 'Q · Let the People Rejoice', d: 'Converts party HP changes into Fanfare (up to 300 C0 / 400 C1). At Lv.10: +0.25% DMG per stack (max +100% DMG at C1!).' },
+        { k: 'A4 · Unheard Confession', d: '+0.7% Salon Member DMG per 1,000 Max HP (capped at +28% at 40,000 HP).' }
+      ],
+      cons: ['C1 (UNLOCKED): Instant 150 Fanfare on Q; max cap raised 300 -> 400 (+100% DMG).', 'C2: +250% Fanfare gain rate; excess Fanfare grants up to +140% Max HP.', 'C3: Burst Lv +3.', 'C4: Regenerates 4 Energy / 5s on Salon hit.', 'C5: Skill Lv +3.', 'C6: Center of Attention Hydro infusion + HP scaling.']
+    },
+    Escoffier: {
+      talents: [
+        { k: 'NA · Kitchen Skills', d: '3 consecutive polearm strikes.' },
+        { k: 'E · Low-Temperature Cooking', d: 'Deploys Cold Storage Cooking Mek (20s), firing Frosty Parfaits (216% ATK Lv.10) off-field + Ousia Surging Blade.' },
+        { k: 'Q · Scoring Cuts', d: 'Deals 1067% ATK AoE Cryo DMG (Lv.10) & restores party HP (309.7% ATK + 2373) + Rehab Diet HoT (9s).' },
+        { k: 'A4 · Inspiration-Immersed Seasoning', d: 'With 1/2/3/4 Hydro/Cryo party members, Skill & Burst shred Hydro & Cryo RES by 5%/10%/15%/55% for 12s!' }
+      ],
+      cons: ['C1 (UNLOCKED): In 4 Hydro/Cryo teams, grants +60% Cryo CRIT DMG to ALL party members for 15s!', 'C2: Freshly-Prepped Delicacy adds flat Cryo DMG stacks.', 'C3: Skill Lv +3.', 'C4: Extends Rehab Diet & restores Energy.', 'C5: Burst Lv +3.', 'C6: Enhanced Special-Grade Frosty Parfaits.']
+    },
+    Vodyanitsa: {
+      talents: [
+        { k: 'NA · Psyshkhwe Arietta', d: '4-strike Hydro song sequence.' },
+        { k: 'E · Rechitativ: Sonorous Dawn', d: '16s Song of Ages Past: summons Horn of Spring\'s Call (every 3s), heals active unit, grants interruption RES & shreds Hydro/Cryo RES by 30%!' },
+        { k: 'Q · Koda: Sink With Thee', d: '82.2% Max HP AoE Hydro DMG (+86.4% bonus DMG in Song of Ages Past).' },
+        { k: 'A4 · Lead Vocal & Chorus', d: 'Grants 25 on-field (Lead Vocal) & 10 off-field (Chorus) stacks adding +140 flat Hydro/Cryo DMG per 1,000 Max HP above threshold!' }
+      ],
+      cons: ['C1: Healing increases party ATK by 0.8% of Vodyanitsa\'s Max HP.', 'C2: Horn hit grants active ally +50% Hydro/Cryo CRIT DMG & extends E by 9s.', 'C3: Skill Lv +3.', 'C4: Up to +60% Max HP stacks on healing.', 'C5: Burst Lv +3.', 'C6: Two Voices applies party-wide + +60% Hydro/Cryo DMG.']
+    },
+    Anastasya: {
+      talents: [
+        { k: 'NA · Frostcrown Archery', d: 'In Blessing of Honor (Hold E), infused with Blessed Spear: Dolgomernoye.' },
+        { k: 'E · Polestar\'s Divine Judgment*', d: 'Tap: off-field Palestar Crown (Cryo + Stellar Glimmer). Hold: on-field Cryo spear infusion.' },
+        { k: 'Q · Winter Sovereign\'s Decree*', d: 'High-MV AoE Cryo burst triggering amplified Stellar Glimmer DMG.' }
+      ],
+      cons: ['*Preliminary v7.3 data from nanoka.cc v7.2.54 — subject to final release changes.']
+    },
+    Danica: {
+      talents: [
+        { k: 'NA · Palace Bladework*', d: 'Heavy claymore sequence paired with Stellar-Conduct procs.' },
+        { k: 'E · Scouring Anchor*', d: 'Deploys Storm Anchor for coordinated Electro hits every 1.5s & shreds Cryo/Electro RES.' },
+        { k: 'Q · Royal Aegis*', d: 'Builds Will to Cleanse for team shielding & Stellar-Conduct burst damage.' }
+      ],
+      cons: ['*Preliminary v7.3 data from nanoka.cc v7.2.54 — subject to final release changes.']
+    },
+    Nicole: {
+      talents: [
+        { k: 'NA · Allegoria', d: '3 primordial-tongue Pyro catalyst strikes.' },
+        { k: 'E · Revelation: Uncreated Light', d: 'Creates 20s Pyro Shield (398.1% ATK + 3051) & bestows Grace of Kenosis (+15% ATK, max +600).' },
+        { k: 'Q · Ladder of Divine Ascent', d: '570.2% AoE Pyro + 4 coordinated Arcane Projections dealing 180% active ally\'s ATK.' },
+        { k: 'A1 · Guidance of Theosis', d: 'Upgrades Grace of Kenosis by +300 flat ATK (total +900 ATK) instantly for Hexerei allies!' }
+      ],
+      cons: ['Hexenzirkel Support ("N.") · Reruns Jan 5 – Jan 26, 2027 (v7.3 Phase 2).']
+    },
+    Varka: {
+      talents: [
+        { k: 'NA · Favonius Bladework', d: '5-strike dual-claymore war-dance.' },
+        { k: 'E · Windbound Execution', d: '501.1% Anemo leap into 12s Sturm und Drang dual-element mode (Anemo + PECH) + Four Winds\' Ascension.' },
+        { k: 'Q · Northwind Avatar', d: 'Double slash: 606.5% converted PECH + 326.6% Anemo DMG.' },
+        { k: 'A1 · Boreas Vanguard', d: '+10% Anemo DMG & corresponding PECH DMG per 1,000 of Varka\'s ATK.' }
+      ],
+      cons: ['Grand Master of the Knights of Favonius · Reruns Jan 5 – Jan 26, 2027 (v7.3 Phase 2).']
+    }
+  };
+
   function getUnifiedRoster() {
-    const owned = (Array.isArray(CONFIG.enkaShowcase) ? CONFIG.enkaShowcase : []).map((c) => ({
-      source: 'enka',
-      name: c.name,
-      element: c.element || 'Cryo',
-      weaponType: c.weaponType || 'Sword',
-      rarity: c.rarity || 5,
-      level: c.level || 90,
-      constellation: Number(c.constellation || 0),
-      friendship: Number(c.friendship || 10),
-      talents: c.talents || '9 / 9 / 9',
-      iconUrl: c.iconUrl,
-      splashUrls: [c.splashUrl, c.iconUrl].filter(Boolean),
-      hp: Number(c.hp || 18000),
-      atk: Number(c.atk || 1900),
-      def: Number(c.def || 820),
-      em: Number(c.em || 0),
-      cr: Number(c.cr || 60),
-      cd: Number(c.cd || 160),
-      er: Number(c.er || 120),
-      elemDmg: Number(c.elemDmg || 46.6),
-      artifactSet: c.artifactSet || '4pc Equipped Set',
-      title: 'Owned · Live Enka Build (UID ' + CONFIG.genshinUID + ')',
-      lore: 'Synced live from Enka.Network showcase for UID ' + CONFIG.genshinUID + '. Stats reflect equipped weapon, level ' + (c.level || 90) + ' ascension, and full artifact bonuses.',
-      extUrl: CONFIG.links.genshinProfile,
-      weapon: c.weapon ? {
-        name: c.weapon.name,
-        type: c.weapon.type || c.weaponType,
-        rarity: c.weapon.rarity || 5,
-        level: c.weapon.level || 90,
-        refinement: c.weapon.refinement || 1,
-        baseAtk: c.weapon.baseAtk || 510,
-        subStat: c.weapon.subStat || 'ATK%',
-        splashUrls: deriveWeaponSplashUrls(c.weapon),
-        passive: 'Equipped R' + (c.weapon.refinement || 1) + ' Lv.' + (c.weapon.level || 90) + ' weapon synced from Enka.Network.'
-      } : null
-    }));
+    const owned = (Array.isArray(CONFIG.enkaShowcase) ? CONFIG.enkaShowcase : []).map((c) => {
+      const ak = getAkashaForName(c.name);
+      const arts = Array.isArray(c.artifacts) && c.artifacts.length ? c.artifacts : buildFallbackArtifactsForSet(c);
+      return {
+        source: 'enka',
+        name: c.name,
+        element: c.element || 'Cryo',
+        weaponType: c.weaponType || 'Sword',
+        rarity: c.rarity || 5,
+        level: c.level || 90,
+        constellation: Number(c.constellation || 0),
+        friendship: Number(c.friendship || 10),
+        talents: c.talents || '9 / 9 / 9',
+        iconUrl: c.iconUrl,
+        splashUrls: [c.splashUrl, c.iconUrl].filter(Boolean),
+        hp: Number(c.hp || 18000),
+        atk: Number(c.atk || 1900),
+        def: Number(c.def || 820),
+        em: Number(c.em || 0),
+        cr: Number(c.cr || 60),
+        cd: Number(c.cd || 160),
+        er: Number(c.er || 120),
+        elemDmg: Number(c.elemDmg ?? 0),
+        artifactSet: c.artifactSet || '4pc Equipped Set',
+        critValue: Number(c.critValue || 0),
+        artifacts: arts,
+        akasha: ak,
+        title: 'Owned · Live Enka Build (UID ' + CONFIG.genshinUID + ')',
+        lore: 'Synced live from Enka.Network showcase for UID ' + CONFIG.genshinUID + '. Displays exact equipped Lv.' + (c.level || 90) + ' stats, weapon, real artifact icons, substats, and Akasha.cv leaderboard rank.',
+        extUrl: CONFIG.links.genshinProfile,
+        weapon: c.weapon ? {
+          name: c.weapon.name,
+          type: c.weapon.type || c.weaponType,
+          rarity: c.weapon.rarity || 5,
+          level: c.weapon.level || 90,
+          refinement: c.weapon.refinement || 1,
+          baseAtk: c.weapon.baseAtk || 510,
+          subStat: c.weapon.subStat || 'ATK%',
+          splashUrls: deriveWeaponSplashUrls(c.weapon),
+          passive: WEAPON_PASSIVE_DESCS[c.weapon.name] || ('Equipped R' + (c.weapon.refinement || 1) + ' Lv.' + (c.weapon.level || 90) + ' weapon synced from Enka.Network.')
+        } : null
+      };
+    });
 
     const sigMap = {
       Anastasya: 'Silverdawn',
@@ -7549,17 +8915,17 @@ const CONFIG = {
       Varka: 'Gest of the Mighty Wolf'
     };
     const estStats = {
-      Anastasya: { hp: 16840, atk: 2240, def: 785, em: 40, cr: 72.4, cd: 238.5, er: 128, elemDmg: 61.6, set: '4pc Epochal Advent' },
+      Anastasya: { hp: 17516, atk: 2280, def: 785, em: 40, cr: 72.4, cd: 238.5, er: 128, elemDmg: 61.6, set: '4pc Epochal Advent' },
       Danica:    { hp: 18420, atk: 2410, def: 860, em: 120, cr: 68.5, cd: 196.0, er: 138, elemDmg: 46.6, set: '4pc Empyrean Sojourn' },
-      Nicole:    { hp: 17650, atk: 2560, def: 790, em: 110, cr: 64.0, cd: 162.0, er: 155, elemDmg: 46.6, set: '4pc Empyrean Sojourn' },
-      Varka:     { hp: 19850, atk: 2320, def: 910, em: 80, cr: 81.2, cd: 214.0, er: 124, elemDmg: 46.6, set: '4pc Viridescent / Hexerei' }
+      Nicole:    { hp: 15189, atk: 2980, def: 640, em: 110, cr: 62.0, cd: 156.0, er: 162, elemDmg: 46.6, set: '4pc Empyrean Sojourn' },
+      Varka:     { hp: 17393, atk: 2420, def: 850, em: 80, cr: 81.2, cd: 214.0, er: 124, elemDmg: 46.6, set: '4pc Viridescent Venerer' }
     };
 
-    const preview = (Array.isArray(CONFIG.previewChars73) ? CONFIG.previewChars73 : []).map((p) => {
+    const preview = (Array.isArray(CONFIG.previewCharacters) ? CONFIG.previewCharacters : []).map((p) => {
       const es = estStats[p.name] || { hp: 17500, atk: 2150, def: 800, em: 60, cr: 70, cd: 200, er: 130, elemDmg: 46.6, set: '4pc Epochal Advent' };
       const sigName = sigMap[p.name];
-      const sigObj = (CONFIG.previewWeapons73 || []).find((w) => w.name === sigName);
-      return {
+      const sigObj = (CONFIG.previewWeapons || []).find((w) => w.name === sigName);
+      const baseUnit = {
         source: 'v73',
         name: p.name,
         element: p.element || 'Cryo',
@@ -7568,11 +8934,14 @@ const CONFIG = {
         level: 90,
         constellation: 0,
         friendship: 1,
-        talents: '10 / 10 / 10*',
+        talents: p.ribbon === 'NEW' ? '10 / 10 / 10*' : '10 / 10 / 10',
         iconUrl: p.iconUrl,
+        iconUrls: p.iconUrls || [p.iconUrl].filter(Boolean),
         splashUrls: [...(p.splashUrls || []), p.splashUrl, p.iconUrl].filter(Boolean),
         ...es,
         artifactSet: es.set,
+        critValue: 0,
+        akasha: getAkashaForName(p.name),
         title: (p.title || '') + ' · ' + (p.phase || 'Version 7.3'),
         lore: p.lore || '',
         extUrl: p.extUrl || 'https://genshin.hoyoverse.com/en/',
@@ -7588,9 +8957,18 @@ const CONFIG = {
           passive: String(sigObj.details || '').replace(/<[^>]+>/g, '')
         } : null
       };
+      baseUnit.artifacts = buildFallbackArtifactsForSet(baseUnit);
+      return baseUnit;
     });
     return [...owned, ...preview];
   }
+
+  const WEAPON_PASSIVE_DESCS = {
+    'Beyond the Chrysalis': 'Dance of Wings Unbound (R1): On Skill/Burst cycles effects: Winds of Devotion (+56% CRIT DMG 10s), Winds of Defiance (+36% Stellar Swirl DMG 10s), Winds of Plenty (5 Energy / 4s).',
+    'Favonius Sword': 'Windfall (R5): CRIT hits have a 100% chance to generate 6 clear Elemental Energy every 6s.',
+    'Deathmatch': 'Gladiator (R1): With >=2 opponents nearby, ATK & DEF +16%. With <2 opponents nearby, ATK +24%.',
+    'Hymn of the Maelstrom': "Rondo of Slumber (R1): +4% Healing Bonus. On healing, gains up to 3 stacks (+4% Max HP & +0.4% active ATK per 1,000 HP over 40,000, max +8%/stack = +24%). Boosted ×1.75 when Frozen/Stellar Swirl triggers (+42% active ATK, +21% Max HP!)."
+  };
 
   let openCharScreen = () => {};
   function setupGenshinCharScreen() {
@@ -7615,9 +8993,9 @@ const CONFIG = {
       profile: 'Profile'
     };
 
-    function statRow(iconKey, label, value) {
+    function statRow(iconKey, label, value, highlight = false) {
       const row = document.createElement('div');
-      row.className = 'gi-cs__stat-row';
+      row.className = 'gi-cs__stat-row' + (highlight ? ' is-crit' : '');
       const lbl = document.createElement('span');
       lbl.className = 'gi-cs__stat-lbl';
       lbl.appendChild(makeStatSvg(iconKey));
@@ -7628,6 +9006,44 @@ const CONFIG = {
       row.appendChild(lbl);
       row.appendChild(val);
       return row;
+    }
+
+    function updateOrbitRealArtifactImages(ch) {
+      const arts = Array.isArray(ch.artifacts) && ch.artifacts.length ? ch.artifacts : buildFallbackArtifactsForSet(ch);
+      const mainSet = String(ch.artifactSet || '').replace(/^[24]pc\s+/i, '').split('/')[0].trim().toLowerCase();
+      slotBtns.forEach((b) => {
+        const sIdx = Number(b.dataset.slot || 0);
+        const piece = arts.find((a) => a.slot === sIdx) || arts[sIdx];
+        b.setAttribute('aria-selected', String(sIdx === cs.slot));
+        if (!piece) return;
+        const isOffPiece = mainSet && piece.setName && piece.setName.toLowerCase() !== mainSet;
+        b.classList.toggle('is-offpiece', Boolean(isOffPiece));
+        b.setAttribute('title', piece.slotName + ' · ' + piece.setName + ' (+' + piece.level + (piece.cv !== null ? ' · ' + piece.cv.toFixed(1) + ' CV' : '') + ')');
+
+        // Keep original MIT SVG cached as fallback
+        if (!b._fallbackSvg) {
+          const origSvg = b.querySelector('svg');
+          if (origSvg) b._fallbackSvg = origSvg;
+        }
+        let img = b.querySelector('img.gi-cs__art-real-img');
+        if (!img) {
+          img = document.createElement('img');
+          img.className = 'gi-cs__art-real-img';
+          img.alt = piece.slotName;
+          img.loading = 'eager';
+          b.insertBefore(img, b.firstChild);
+        }
+        img.alt = piece.setName + ' ' + piece.slotName;
+        img.hidden = false;
+        if (b._fallbackSvg) b._fallbackSvg.style.display = 'none';
+        loadImgWithFallbacks(img, [piece.iconUrl, piece.nanokaUrl].filter(Boolean), () => {
+          img.hidden = true;
+          if (b._fallbackSvg) b._fallbackSvg.style.display = '';
+        });
+
+        const lvlTag = b.querySelector('span');
+        if (lvlTag) lvlTag.textContent = '+' + (piece.level ?? 20);
+      });
     }
 
     function renderCS() {
@@ -7654,21 +9070,29 @@ const CONFIG = {
       }
 
       tabBtns.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === cs.tab)));
-      slotBtns.forEach((b) => b.setAttribute('aria-selected', String(Number(b.dataset.slot) === cs.slot)));
+      updateOrbitRealArtifactImages(ch);
 
-      // Top circular roster bar
+      // Centered top circular roster bar (with divider between Owned Enka & v7.3)
       if (rosterEl) {
         rosterEl.innerHTML = '';
+        let addedSep = false;
         list.forEach((u, i) => {
+          if (u.source === 'v73' && !addedSep && i > 0) {
+            addedSep = true;
+            const sep = document.createElement('span');
+            sep.className = 'gi-cs__roster-sep';
+            sep.setAttribute('aria-hidden', 'true');
+            rosterEl.appendChild(sep);
+          }
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'gi-cs__ava-btn';
+          btn.className = 'gi-cs__ava-btn' + (u.source === 'v73' ? ' is-v73' : '');
           btn.setAttribute('role', 'tab');
           btn.setAttribute('aria-selected', String(i === cs.idx));
-          btn.setAttribute('title', u.name + (u.source === 'enka' ? ' (Owned)' : ' (v7.3)'));
+          btn.setAttribute('title', u.name + (u.source === 'enka' ? ' (Owned · Live Enka)' : ' (Version 7.3)'));
           const im = document.createElement('img');
           im.alt = u.name;
-          loadImgWithFallbacks(im, [u.iconUrl, ...(u.splashUrls || [])], () => {});
+          loadImgWithFallbacks(im, [...(u.iconUrls || []), u.iconUrl, ...(u.splashUrls || [])].filter(Boolean), () => {});
           btn.appendChild(im);
           btn.addEventListener('click', () => {
             cs.idx = i;
@@ -7697,21 +9121,22 @@ const CONFIG = {
         const nm = document.createElement('div'); nm.className = 'gi-cs__pname'; nm.textContent = ch.name;
         const st = document.createElement('div'); st.className = 'gi-cs__pstars'; st.textContent = '★'.repeat(ch.rarity);
         const lr = document.createElement('div'); lr.className = 'gi-cs__plvl-row';
-        lr.innerHTML = '<span class="gi-cs__plvl">Lv. ' + ch.level + ' <small>/ 90</small></span><span class="badge badge--gold">C' + ch.constellation + (ch.source === 'enka' ? ' · LIVE' : ' · v7.3*') + '</span>';
+        const akBadge = ch.akasha ? '<span class="ak-pill ' + getAkashaTier(ch.akasha.topPct).cls + '">Akasha ' + getAkashaTier(ch.akasha.topPct).label + '</span>' : '';
+        lr.innerHTML = '<span class="gi-cs__plvl">Lv. ' + ch.level + ' <small>/ 90</small></span><span style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap">' + akBadge + '<span class="badge badge--gold">C' + ch.constellation + (ch.source === 'enka' ? ' · LIVE' : ' · v7.3') + '</span></span>';
         const bar = document.createElement('div'); bar.className = 'gi-cs__expbar'; bar.appendChild(document.createElement('i'));
         const sl = document.createElement('div'); sl.className = 'gi-cs__stat-list';
         sl.appendChild(statRow('hp', 'Max HP', Number(ch.hp).toLocaleString('en-US')));
         sl.appendChild(statRow('atk', 'ATK', Number(ch.atk).toLocaleString('en-US')));
         sl.appendChild(statRow('def', 'DEF', Number(ch.def).toLocaleString('en-US')));
         sl.appendChild(statRow('em', 'Elemental Mastery', String(Math.round(ch.em))));
-        sl.appendChild(statRow('cr', 'CRIT Rate', Number(ch.cr).toFixed(1) + '%'));
-        sl.appendChild(statRow('cd', 'CRIT DMG', Number(ch.cd).toFixed(1) + '%'));
+        sl.appendChild(statRow('cr', 'CRIT Rate', Number(ch.cr).toFixed(1) + '%', ch.cr >= 50));
+        sl.appendChild(statRow('cd', 'CRIT DMG', Number(ch.cd).toFixed(1) + '%', ch.cd >= 150));
         sl.appendChild(statRow('er', 'Energy Recharge', Number(ch.er).toFixed(1) + '%'));
         sl.appendChild(statRow('atk', ch.element + ' DMG Bonus', Number(ch.elemDmg).toFixed(1) + '%'));
         const note = document.createElement('p');
         note.style.cssText = 'font-size:11.5px;color:#b8c4d9;margin-top:10px;line-height:1.5';
-        const cv = ((Number(ch.cr) - 5) * 2 + (Number(ch.cd) - 50)).toFixed(1);
-        note.textContent = 'Friendship Lv.' + ch.friendship + ' · Set: ' + ch.artifactSet + ' · Build CRIT Value ~' + cv + ' CV';
+        const cvTxt = ch.critValue > 0 ? (' · Artifact Sub CV: ' + ch.critValue.toFixed(1) + ' CV') : '';
+        note.textContent = 'Friendship Lv.' + ch.friendship + ' · ' + ch.artifactSet + cvTxt;
         panelEl.append(nm, st, lr, bar, sl, note);
       } else if (cs.tab === 'weapons') {
         const w = ch.weapon;
@@ -7733,76 +9158,97 @@ const CONFIG = {
         box.append(bTitle, document.createTextNode(w ? w.passive : ''));
         panelEl.append(nm, st, lr, bar, sl, box);
       } else if (cs.tab === 'artifacts') {
-        const slotMeta = ART_SLOT_META[cs.slot] || ART_SLOT_META[0];
-        const isHpUnit = ch.name === 'Furina';
-        const mainLbl = cs.slot === 2 ? (isHpUnit ? 'HP%' : 'ATK%') : (cs.slot === 3 ? (ch.element + ' DMG%') : (cs.slot === 4 ? (ch.cd > 210 ? 'CRIT DMG%' : 'CRIT Rate%') : slotMeta.main));
-        const mainVal = cs.slot === 4 && ch.cd <= 210 ? '31.1%' : slotMeta.val;
-        const cleanSet = String(ch.artifactSet || 'Equipped Set').replace(/^4pcs+/i, '').replace(/^2pcs+/i, '');
-        const bonus = SET_BONUS_NOTES[cleanSet] || { p2: 'Active 2-Piece elemental / stat bonus from equipped set.', p4: 'Full set bonus active across this showcase build.' };
+        const arts = Array.isArray(ch.artifacts) && ch.artifacts.length ? ch.artifacts : buildFallbackArtifactsForSet(ch);
+        const piece = arts.find((a) => a.slot === cs.slot) || arts[0];
+        const cleanSet = String(ch.artifactSet || 'Equipped Set').replace(/^[24]pc\s+/i, '').trim();
+        const isOffPiece = piece.setName && cleanSet && piece.setName.toLowerCase() !== cleanSet.toLowerCase();
+        const bonus = SET_BONUS_NOTES[cleanSet] || { p2: 'Active 2-Piece elemental / stat bonus from equipped set.', p4: 'Full 4-Piece set effect active on this build.' };
 
-        const nm = document.createElement('div'); nm.className = 'gi-cs__pname'; nm.textContent = slotMeta.title;
-        const sub = document.createElement('div'); sub.style.cssText = 'font-size:12px;color:#d3bc8e;margin-top:2px'; sub.textContent = ch.artifactSet + ' · Tap orbiting bubbles to switch';
-        const st = document.createElement('div'); st.className = 'gi-cs__pstars'; st.textContent = '★★★★★  +20';
+        const hdr = document.createElement('div');
+        hdr.className = 'gi-cs__art-hdr';
+        const thumb = document.createElement('img');
+        thumb.className = 'gi-cs__art-hdr-img';
+        thumb.alt = piece.slotName;
+        loadImgWithFallbacks(thumb, [piece.iconUrl, piece.nanokaUrl].filter(Boolean), () => { thumb.style.display = 'none'; });
+        const htxt = document.createElement('div');
+        htxt.style.minWidth = '0';
+        const nm = document.createElement('div'); nm.className = 'gi-cs__pname'; nm.style.fontSize = '19px'; nm.textContent = piece.slotName;
+        const sub = document.createElement('div'); sub.style.cssText = 'font-size:11.5px;color:#d3bc8e;margin-top:2px';
+        sub.textContent = piece.setName + (isOffPiece ? ' · Off-Piece' : '');
+        const st = document.createElement('div'); st.className = 'gi-cs__pstars';
+        st.textContent = '★'.repeat(piece.rarity || 5) + '  +' + (piece.level ?? 20) + (piece.cv !== null ? ('  ·  ' + piece.cv.toFixed(1) + ' CV') : '');
+        htxt.append(nm, sub, st);
+        hdr.append(thumb, htxt);
+
         const sl = document.createElement('div'); sl.className = 'gi-cs__stat-list';
-        sl.appendChild(statRow(cs.slot === 0 ? 'hp' : (cs.slot === 4 ? 'cd' : 'atk'), 'Main: ' + mainLbl, mainVal));
-        sl.appendChild(statRow('cr', 'Total Build CRIT Rate', ch.cr.toFixed(1) + '%'));
-        sl.appendChild(statRow('cd', 'Total Build CRIT DMG', ch.cd.toFixed(1) + '%'));
-        sl.appendChild(statRow('er', 'Total Build ER', ch.er.toFixed(1) + '%'));
-        sl.appendChild(statRow('em', 'Total Build EM', String(Math.round(ch.em))));
+        const mainIcon = /HP/.test(piece.mainStat) ? 'hp' : (/CRIT DMG/.test(piece.mainStat) ? 'cd' : (/CRIT/.test(piece.mainStat) ? 'cr' : (/Energy/.test(piece.mainStat) ? 'er' : 'atk')));
+        sl.appendChild(statRow(mainIcon, 'MAIN · ' + piece.mainStat, piece.mainVal, true));
+        if (Array.isArray(piece.substats) && piece.substats.length) {
+          piece.substats.forEach((sb) => {
+            const isCrit = /CRIT/i.test(sb.stat);
+            const ik = /HP/.test(sb.stat) ? 'hp' : (/DEF/.test(sb.stat) ? 'def' : (/CRIT DMG/.test(sb.stat) ? 'cd' : (/CRIT/.test(sb.stat) ? 'cr' : (/Energy/.test(sb.stat) ? 'er' : (/EM|Mastery/.test(sb.stat) ? 'em' : 'atk')))));
+            sl.appendChild(statRow(ik, sb.stat, '+' + sb.val, isCrit));
+          });
+        } else {
+          sl.appendChild(statRow('cr', 'Target Build CRIT Rate', ch.cr.toFixed(1) + '%'));
+          sl.appendChild(statRow('cd', 'Target Build CRIT DMG', ch.cd.toFixed(1) + '%'));
+          sl.appendChild(statRow('er', 'Target Build ER', ch.er.toFixed(1) + '%'));
+        }
+        if (ch.critValue > 0) {
+          sl.appendChild(statRow('cd', 'Total 5-Piece Sub CV', ch.critValue.toFixed(1) + ' CV'));
+        }
         const box = document.createElement('div');
         box.className = 'gi-cs__set-box';
         const bt = document.createElement('strong');
-        bt.textContent = cleanSet + ' (Set Bonus)';
+        bt.textContent = ch.artifactSet + ' (Active)';
         const p2 = document.createElement('div'); p2.textContent = '2-Piece: ' + bonus.p2;
         const p4 = document.createElement('div'); p4.style.marginTop = '3px'; p4.textContent = '4-Piece: ' + bonus.p4;
         box.append(bt, p2, p4);
-        panelEl.append(nm, sub, st, sl, box);
+        panelEl.append(hdr, sl, box);
       } else if (cs.tab === 'constellation') {
-        const nm = document.createElement('div'); nm.className = 'gi-cs__pname'; nm.textContent = ch.name + ' · C' + ch.constellation;
-        const sub = document.createElement('div'); sub.style.cssText = 'font-size:12px;color:#b8c4d9;margin-top:2px';
-        sub.textContent = ch.constellation + ' / 6 Stella Fortuna activated';
-        const cg = document.createElement('div'); cg.className = 'gi-cs__cons-grid';
-        for (let c = 1; c <= 6; c++) {
-          const unlocked = c <= ch.constellation;
-          const node = document.createElement('div');
-          node.className = 'gi-cs__cons-node' + (unlocked ? ' is-unlocked' : '');
-          const b = document.createElement('span'); b.className = 'gi-cs__cons-badge'; b.textContent = 'C' + c;
-          const txt = document.createElement('div');
-          txt.innerHTML = '<strong>Constellation Lv. ' + c + '</strong><div style="font-size:11px;opacity:.82">' + (unlocked ? 'Activated · Active in live build' : 'Locked · Requires Stella Fortuna') + '</div>';
-          node.append(b, txt);
-          cg.appendChild(node);
-        }
-        panelEl.append(nm, sub, cg);
+        const nm = document.createElement('div'); nm.className = 'gi-cs__pname'; nm.textContent = 'Constellation · C' + ch.constellation;
+        const st = document.createElement('div'); st.style.cssText = 'font-size:12px;color:#d3bc8e;margin-top:2px'; st.textContent = ch.name + ' · ' + ch.constellation + ' / 6 Stella Fortuna unlocked';
+        const kit = CHAR_KIT_NOTES[ch.name];
+        const listBox = document.createElement('div'); listBox.className = 'gi-cs__stat-list'; listBox.style.marginTop = '12px';
+        (kit?.cons || ['C1–C6 constellation upgrades scale core talents and passives.']).forEach((txt, i) => {
+          const row = document.createElement('div');
+          row.className = 'gi-cs__kit-card' + (i < ch.constellation ? ' is-unlocked' : '');
+          row.textContent = txt;
+          listBox.appendChild(row);
+        });
+        panelEl.append(nm, st, listBox);
       } else if (cs.tab === 'talents') {
-        const parts = String(ch.talents || '9 / 9 / 9').split('/').map((x) => x.trim());
         const nm = document.createElement('div'); nm.className = 'gi-cs__pname'; nm.textContent = 'Combat Talents';
-        const sub = document.createElement('div'); sub.style.cssText = 'font-size:12px;color:#d3bc8e;margin-top:2px'; sub.textContent = ch.name + ' · ' + ch.element + ' ' + ch.weaponType;
-        const sl = document.createElement('div'); sl.className = 'gi-cs__stat-list'; sl.style.marginTop = '12px';
-        sl.appendChild(statRow('atk', 'Normal Attack', 'Lv. ' + (parts[0] || '9')));
-        sl.appendChild(statRow('cr', 'Elemental Skill (E)', 'Lv. ' + (parts[1] || '9')));
-        sl.appendChild(statRow('er', 'Elemental Burst (Q)', 'Lv. ' + (parts[2] || '9')));
-        sl.appendChild(statRow('cd', '1st Ascension Passive', 'Unlocked'));
-        sl.appendChild(statRow('shield', '4th Ascension Passive', 'Unlocked'));
-        sl.appendChild(statRow('heal', 'Utility Passive', 'Unlocked'));
-        panelEl.append(nm, sub, sl);
+        const st = document.createElement('div'); st.style.cssText = 'font-family:var(--mono);font-size:12.5px;color:#f3cf7a;margin-top:2px'; st.textContent = 'Current Levels: ' + ch.talents + (ch.source === 'enka' ? '  (Skirk A4: +1 Skill Lv in pure Hydro/Cryo!)' : '');
+        const kit = CHAR_KIT_NOTES[ch.name];
+        const listBox = document.createElement('div'); listBox.className = 'gi-cs__stat-list'; listBox.style.marginTop = '12px';
+        (kit?.talents || []).forEach((t) => {
+          const card = document.createElement('div'); card.className = 'gi-cs__kit-card is-unlocked';
+          const strong = document.createElement('strong'); strong.style.cssText = 'display:block;color:#f3d997;font-size:12px;margin-bottom:2px'; strong.textContent = t.k;
+          const p = document.createElement('span'); p.textContent = t.d;
+          card.append(strong, p);
+          listBox.appendChild(card);
+        });
+        panelEl.append(nm, st, listBox);
       } else {
         const nm = document.createElement('div'); nm.className = 'gi-cs__pname'; nm.textContent = ch.name;
-        const sub = document.createElement('div'); sub.style.cssText = 'font-size:12px;color:#d3bc8e;margin-top:3px'; sub.textContent = ch.title;
-        const sl = document.createElement('div'); sl.className = 'gi-cs__stat-list'; sl.style.marginTop = '10px';
-        sl.appendChild(statRow('cr', 'Vision / Element', ch.element));
-        sl.appendChild(statRow('atk', 'Weapon Type', ch.weaponType));
-        sl.appendChild(statRow('hp', 'Rarity', ch.rarity + '-Star'));
-        sl.appendChild(statRow('er', 'Source', ch.source === 'enka' ? 'Live Enka Showcase' : 'Version 7.3 Preview'));
+        const sub = document.createElement('div'); sub.style.cssText = 'font-size:12px;color:#d3bc8e;margin-top:2px'; sub.textContent = ch.title;
+        const sl = document.createElement('div'); sl.className = 'gi-cs__stat-list';
+        sl.appendChild(statRow('atk', 'Element / Vision', ch.element));
+        sl.appendChild(statRow('atk', 'Weapon Class', ch.weaponType));
+        sl.appendChild(statRow('hp', 'Friendship', 'Lv. ' + ch.friendship + ' / 10'));
+        sl.appendChild(statRow('cr', 'Talents', ch.talents));
+        if (ch.akasha) {
+          sl.appendChild(statRow('cd', 'Akasha.cv Rank', '#' + ch.akasha.ranking.toLocaleString('en-US') + ' / ' + ch.akasha.outOf.toLocaleString('en-US') + ' (Top ' + ch.akasha.topPct + '%)', true));
+        }
         const lore = document.createElement('p');
-        lore.style.cssText = 'font-size:12.5px;line-height:1.62;color:#dbe2ee;margin-top:12px;border-left:2px solid #d3bc8e;padding-left:10px';
+        lore.style.cssText = 'margin-top:12px;font-size:12.5px;line-height:1.6;color:#d6deec;padding-left:10px;border-left:2px solid var(--cs-accent,#d3bc8e)';
         lore.textContent = ch.lore;
         const ext = document.createElement('a');
         ext.className = 'btn btn--gold btn--sm';
         ext.style.marginTop = '14px';
-        ext.href = safeUrl(ch.extUrl);
-        ext.target = '_blank';
-        ext.rel = 'noopener noreferrer';
-        ext.textContent = ch.source === 'enka' ? 'Open on Enka.Network' : 'Open Database Entry';
+        ext.href = ch.extUrl; ext.target = '_blank'; ext.rel = 'noopener noreferrer';
+        ext.textContent = ch.source === 'enka' ? 'Open on Enka.Network' : 'Open on nanoka.cc';
         panelEl.append(nm, sub, sl, lore, ext);
       }
     }
@@ -7818,9 +9264,11 @@ const CONFIG = {
     openCharScreen = (charNameOrIdx = 0, tab = 'attributes') => {
       const list = getUnifiedRoster();
       let idx = 0;
-      if (typeof charNameOrIdx === 'number') idx = Math.max(0, Math.min(list.length - 1, charNameOrIdx));
-      else if (typeof charNameOrIdx === 'string') {
-        const found = list.findIndex((u) => u.name.toLowerCase() === charNameOrIdx.toLowerCase());
+      if (typeof charNameOrIdx === 'number') {
+        idx = Math.max(0, Math.min(list.length - 1, charNameOrIdx));
+      } else if (typeof charNameOrIdx === 'string') {
+        const needle = charNameOrIdx.trim().toLowerCase();
+        const found = list.findIndex((u) => u.name.trim().toLowerCase() === needle);
         idx = found >= 0 ? found : 0;
       }
       cs.idx = idx;
@@ -7835,6 +9283,7 @@ const CONFIG = {
 
     tabBtns.forEach((b) => b.addEventListener('click', () => {
       cs.tab = b.dataset.tab || 'attributes';
+      GenshinSFX.tab();
       renderCS();
     }));
     slotBtns.forEach((b) => b.addEventListener('click', () => {
@@ -7885,12 +9334,11 @@ const CONFIG = {
       }
     });
 
-    // Wire #genshin "In-Game Character View" button & #showcase "Inspect In-Game" button
     const giOpen = $('gi-open-char-screen-btn');
     if (giOpen) giOpen.addEventListener('click', () => openCharScreen(0, 'attributes'));
     const scOpen = $('sc-ingame-btn');
     if (scOpen) scOpen.addEventListener('click', () => {
-      const nameTxt = $('sc-name')?.textContent || 'Skirk';
+      const nameTxt = ($('sc-name')?.textContent || 'Skirk').trim();
       const isWeap = $('sc-mode-weap')?.getAttribute('aria-selected') === 'true';
       if (isWeap) {
         const list = getUnifiedRoster();
@@ -7909,6 +9357,7 @@ const CONFIG = {
     grid.innerHTML = '';
     party.forEach((c) => {
       const col = ELEM_COLORS[c.element] || '#9ad8ff';
+      const ak = getAkashaForName(c.name);
       const tile = document.createElement('button');
       tile.type = 'button';
       tile.className = 'gi-party-tile';
@@ -7935,7 +9384,8 @@ const CONFIG = {
       mt.textContent = 'Lv.' + (c.level || 90) + ' · ' + (c.weapon?.name || c.weaponType);
       const cta = document.createElement('div');
       cta.className = 'gi-party-tile__cta';
-      cta.textContent = 'Tap to Inspect ›';
+      const cvBit = c.critValue > 0 ? (c.critValue.toFixed(0) + ' CV') : 'Support';
+      cta.textContent = (ak ? ('Top ' + ak.topPct + '% · ') : '') + cvBit + ' · Inspect ›';
       body.append(nm, mt, cta);
 
       tile.append(ava, body);
@@ -7944,18 +9394,85 @@ const CONFIG = {
     });
   }
 
+  function renderAkashaBoard() {
+    const grid = $('akasha-grid');
+    if (!grid) return;
+    const rows = Array.isArray(CONFIG.akashaRankings) ? CONFIG.akashaRankings : [];
+    const bestBadge = $('akasha-best-badge');
+    if (bestBadge && rows.length) {
+      bestBadge.textContent = 'Best: ' + rows[0].name + ' Top ' + rows[0].topPct.toFixed(1) + '%';
+    }
+    const enkaNames = new Set((CONFIG.enkaShowcase || []).map((c) => c.name.toLowerCase()));
+    grid.innerHTML = '';
+    rows.forEach((r, idx) => {
+      const tier = getAkashaTier(r.topPct);
+      const isOwnedShown = enkaNames.has(r.name.toLowerCase());
+      const card = document.createElement(isOwnedShown ? 'button' : 'a');
+      if (isOwnedShown) {
+        card.type = 'button';
+        card.addEventListener('click', () => openCharScreen(r.name, 'attributes'));
+      } else {
+        card.href = 'https://akasha.cv/profile/' + CONFIG.genshinUID;
+        card.target = '_blank';
+        card.rel = 'noopener noreferrer';
+      }
+      card.className = 'ak-card ' + tier.cls + (idx === 0 ? ' is-crown' : '');
+
+      const top = document.createElement('div');
+      top.className = 'ak-card__top';
+      const ava = document.createElement('img');
+      ava.className = 'ak-card__ava';
+      ava.alt = r.name;
+      ava.loading = 'lazy';
+      loadImgWithFallbacks(ava, [r.iconUrl], () => {});
+
+      const idBox = document.createElement('div');
+      idBox.className = 'ak-card__id';
+      const nm = document.createElement('div');
+      nm.className = 'ak-card__name';
+      nm.textContent = r.name + ' · C' + r.constellation;
+      const bd = document.createElement('div');
+      bd.className = 'ak-card__board';
+      bd.textContent = r.board + (r.variant ? ' (' + r.variant + ')' : '');
+      idBox.append(nm, bd);
+
+      const pctBadge = document.createElement('span');
+      pctBadge.className = 'ak-pill ' + tier.cls;
+      pctBadge.textContent = tier.label;
+      top.append(ava, idBox, pctBadge);
+
+      const bar = document.createElement('div');
+      bar.className = 'ak-bar';
+      const fill = document.createElement('i');
+      fill.style.width = Math.max(4, Math.min(100, 100 - r.topPct)) + '%';
+      bar.appendChild(fill);
+
+      const foot = document.createElement('div');
+      foot.className = 'ak-card__foot';
+      const rk = document.createElement('span');
+      rk.textContent = '#' + Number(r.ranking).toLocaleString('en-US') + ' / ' + Number(r.outOf).toLocaleString('en-US');
+      const avg = document.createElement('span');
+      avg.className = 'ak-card__avg';
+      avg.textContent = r.nicheLabel ? r.nicheLabel : (Number(r.result).toLocaleString('en-US') + ' avg');
+      foot.append(rk, avg);
+
+      card.append(top, bar, foot);
+      grid.appendChild(card);
+    });
+  }
+
   function setupPhaseBanners() {
     document.querySelectorAll('[data-open-char]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const name = btn.getAttribute('data-open-char');
+        const name = (btn.getAttribute('data-open-char') || '').trim();
         if (name) openCharScreen(name, 'attributes');
       });
     });
     document.querySelectorAll('[data-open-weap]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const wName = btn.getAttribute('data-open-weap');
-        const list = CONFIG.previewWeapons73 || [];
-        const idx = list.findIndex((w) => w.name === wName);
+        const wName = (btn.getAttribute('data-open-weap') || '').trim();
+        const list = CONFIG.previewWeapons || [];
+        const idx = list.findIndex((w) => w.name.toLowerCase() === wName.toLowerCase());
         if (idx >= 0) {
           $('sc-src-v73')?.click();
           $('sc-mode-weap')?.click();
@@ -7970,18 +9487,59 @@ const CONFIG = {
     });
   }
 
-  // ── Full-Formula Expected Team DPS & Rotation Calculator (#dps) ──
-  const DPS_STORAGE_KEY = 'loxdpsy_dps_v1';
+  // ── Full-Kit Expected Team DPS & Rotation Calculator (#dps) ──
+  const DPS_STORAGE_KEY = 'loxdpsy_dps_v2';
   const LEVEL_90_REACT_BASE = 1446.853458;
 
+  // Approximate Genshin talent scaling ratio relative to Lv.10 (Lv.1..15)
+  const TALENT_RATIO_VS_10 = [0, 0.556, 0.597, 0.639, 0.694, 0.736, 0.778, 0.833, 0.889, 0.944, 1.0, 1.056, 1.111, 1.181, 1.25, 1.319];
+  function talentScale(lv) {
+    const k = Math.max(1, Math.min(15, Math.round(Number(lv ?? 10))));
+    return TALENT_RATIO_VS_10[k] || 1.0;
+  }
+
+  const ART_SET_OPTIONS = [
+    { id: 'finale',      label: '4pc Finale of the Deep Galleries', note: '+60% NA & Burst DMG (0 Energy)' },
+    { id: 'gt',          label: '4pc Golden Troupe',                note: '+70% off-field / +45% on-field Skill DMG' },
+    { id: 'scroll',      label: '4pc Scroll of Cinder City',        note: '+12% party Elem DMG (+40% Natlan)' },
+    { id: 'tenacity',    label: '4pc Tenacity of the Millelith',    note: '+20% Party ATK (off-field Skill)' },
+    { id: 'mh',          label: '4pc Marechaussee Hunter',          note: '+15% NA/CA DMG, +36% CRIT Rate' },
+    { id: 'epochal',     label: '4pc Epochal Advent (7.3)',         note: '+20% Cryo CR & Stellar Glimmer CR' },
+    { id: 'empyrean',    label: '4pc Empyrean Sojourn (7.3)',       note: '+25% Skill & Burst DMG' },
+    { id: 'vv',          label: '4pc Viridescent Venerer',          note: '-40% swirled PECH RES, +60% Swirl' },
+    { id: 'noblesse',    label: '4pc Noblesse Oblige',              note: '+20% Burst DMG, +20% Party ATK' },
+    { id: 'obsidian',    label: '4pc Obsidian Codex',               note: '+15% DMG, +40% CRIT Rate' },
+    { id: 'mixed',       label: 'Mixed / No 4pc Effect',            note: 'No additional 4pc bonus' }
+  ];
+
+  const WEAPON_PASSIVE_OPTIONS = [
+    { id: 'chrysalis',   label: 'Beyond the Chrysalis',   note: '+56%..112% CRIT DMG (Winds of Devotion)' },
+    { id: 'favonius',    label: 'Favonius Sword',         note: '+6 clear Energy particles (lowers team ER)' },
+    { id: 'deathmatch',  label: 'Deathmatch',             note: '+24/16%..+48/32% ATK (1 vs 2+ foes)' },
+    { id: 'hymn',        label: 'Hymn of the Maelstrom',  note: 'HP>40k active ATK% ×1.75 on Frozen (+42% R1!)' },
+    { id: 'silverdawn',  label: 'Silverdawn (7.3)',       note: '+40%..80% ATK & Stellar Glimmer CD' },
+    { id: 'torrents',    label: 'Torrents of Spring (7.3)', note: '+32%..64% ATK & +40%..80% Stellar-Conduct' },
+    { id: 'heptades',    label: "Angelos' Heptades",      note: '+12%..24% ATK, up to +26%..52% active DMG' },
+    { id: 'gest',        label: 'Gest of the Mighty Wolf', note: '+30%..60% DMG & Hexerei +30%..60% CD' },
+    { id: 'lionfang',    label: 'Blazing Lionfang (4★)',  note: '+20%..40% ATK + switch-in AoE proc' },
+    { id: 'cashflow',    label: 'Cashflow Supervision',   note: '+16%..32% ATK, +42%..84% CA DMG' },
+    { id: 'mistsplitter', label: 'Mistsplitter Reforged', note: '+40%..80% Elemental DMG' },
+    { id: 'none',        label: 'Generic / Already in Stats', note: 'No extra passive added' }
+  ];
+
   const DPS_BUFFS = [
-    { id: 'escoffier', label: 'Escoffier Shred (-55% Cryo/Hydro RES)', resShred: 55, elements: ['Cryo', 'Hydro'] },
-    { id: 'vv',        label: 'VV Shred (-40% PECH RES)', resShred: 40, elements: ['Pyro', 'Hydro', 'Electro', 'Cryo'] },
-    { id: 'noblesse',  label: 'Noblesse (+20% ATK)', atkPct: 20 },
-    { id: 'tenacity',  label: 'Tenacity (+20% ATK)', atkPct: 20 },
-    { id: 'ttds',      label: 'TTDS (+48% On-Field ATK)', onFieldAtkPct: 48 },
-    { id: 'scroll',    label: 'Cinder City (+40% Elem DMG)', dmgPct: 40 },
-    { id: 'quills',    label: 'Flat DMG Bonus (+2,200/hit)', flatDmg: 2200 }
+    { id: 'frozen',   label: 'Frozen / Cryo Aura Active (Cryo Res + Hymn ×1.75)' },
+    { id: 'kitAuto',  label: 'Auto Character Passives & Cons (Skirk/Escoffier/Vody/Furina/Nicole/Varka)' },
+    { id: 'artAuto',  label: 'Auto 4pc Artifact Set Effects (Finale/GT/Tenacity/Scroll/MH/VV)' },
+    { id: 'weapAuto', label: 'Auto Weapon Passives (R1–R5 scaling)' },
+    { id: 'ttds',     label: 'Extra TTDS (+48% Active ATK)', onFieldAtkPct: 48 },
+    { id: 'bennett',  label: 'Extra Bennett Q (+1,050 ATK)', onFieldFlatAtk: 1050 },
+    { id: 'kazuha',   label: 'Extra Kazuha (+40% Elem DMG)', dmgPct: 40 },
+    // Legacy compatibility keys kept for direct __calcTeamDps callers
+    { id: 'escoffier', label: 'Manual Escoffier Shred (-55% RES)', resShred: 55, elements: ['Cryo', 'Hydro'], hiddenChip: true },
+    { id: 'vv',        label: 'Manual VV Shred (-40% RES)', resShred: 40, elements: ['Pyro', 'Hydro', 'Electro', 'Cryo'], hiddenChip: true },
+    { id: 'noblesse',  label: 'Manual Noblesse (+20% ATK)', atkPct: 20, hiddenChip: true },
+    { id: 'tenacity',  label: 'Manual Tenacity (+20% ATK)', atkPct: 20, hiddenChip: true }
   ];
 
   function calcDefMult(charLv, enemyLv, defShredPct, defIgnorePct) {
@@ -7999,79 +9557,466 @@ const CONFIG = {
     return 1 / (4 * r + 1);
   }
 
+  function refineFactor(ref) {
+    return 1 + (Math.max(1, Math.min(5, Number(ref ?? 1))) - 1) * 0.25;
+  }
+
+  function detectArtSetId(setStr) {
+    const s = String(setStr || '').toLowerCase();
+    if (s.includes('finale')) return 'finale';
+    if (s.includes('golden')) return 'gt';
+    if (s.includes('scroll') || s.includes('cinder')) return 'scroll';
+    if (s.includes('tenacity')) return 'tenacity';
+    if (s.includes('marechaussee')) return 'mh';
+    if (s.includes('epochal')) return 'epochal';
+    if (s.includes('empyrean')) return 'empyrean';
+    if (s.includes('viridescent')) return 'vv';
+    if (s.includes('noblesse')) return 'noblesse';
+    if (s.includes('obsidian')) return 'obsidian';
+    return 'mixed';
+  }
+
+  function detectWeapPassiveId(wName) {
+    const s = String(wName || '').toLowerCase();
+    if (s.includes('chrysalis')) return 'chrysalis';
+    if (s.includes('favonius')) return 'favonius';
+    if (s.includes('deathmatch')) return 'deathmatch';
+    if (s.includes('hymn') || s.includes('maelstrom')) return 'hymn';
+    if (s.includes('silverdawn')) return 'silverdawn';
+    if (s.includes('torrents')) return 'torrents';
+    if (s.includes('heptades')) return 'heptades';
+    if (s.includes('gest') || s.includes('mighty wolf')) return 'gest';
+    if (s.includes('lionfang')) return 'lionfang';
+    if (s.includes('cashflow')) return 'cashflow';
+    if (s.includes('mistsplitter')) return 'mistsplitter';
+    return 'none';
+  }
+
+  function parseTalentsTriple(tStr) {
+    const parts = String(tStr || '9 / 9 / 9').replace(/[^0-9/]/g, '').split('/').map((x) => Number(x.trim()));
+    return {
+      na: Number.isFinite(parts[0]) && parts[0] > 0 ? parts[0] : 9,
+      e:  Number.isFinite(parts[1]) && parts[1] > 0 ? parts[1] : 9,
+      q:  Number.isFinite(parts[2]) && parts[2] > 0 ? parts[2] : 9
+    };
+  }
+
   function computeTeamDps(state) {
     const members = state.members || [];
     const rot = state.rotation || [];
     const buffs = state.buffs || {};
-    const enemyLv = Number(state.enemyLv || 100);
+    const enemyLv = Number(state.enemyLv ?? 100);
     const baseRes = Number(state.enemyRes ?? 10);
-    const targets = Math.max(1, Math.min(5, Number(state.targets || 1)));
-    const defShred = Number(state.defShred || 0);
-    const defIgn = Number(state.defIgn || 0);
-    const fanfare = Math.max(0, Math.min(400, Number(state.fanfare || 0)));
+    const targets = Math.max(1, Math.min(5, Number(state.targets ?? 1)));
+    const defShred = Number(state.defShred ?? 0);
+    const defIgn = Number(state.defIgn ?? 0);
+    const fanfare = Math.max(0, Math.min(400, Number(state.fanfare ?? 0)));
+    const voidRifts = Math.max(0, Math.min(3, Number(state.voidRifts ?? 3)));
+    const useKit = Boolean(buffs.kitAuto);
+    const useArt = Boolean(buffs.artAuto);
+    const useWeap = Boolean(buffs.weapAuto);
+    const isFrozen = buffs.frozen !== false && Boolean(buffs.frozen || ((members.some(m => m.element === 'Cryo')) && (members.some(m => m.element === 'Hydro'))));
 
-    // Elemental resonances
+    const activeEffects = [];
+
+    // 1. Elemental counts & resonances
     const elCounts = {};
     members.forEach((m) => { elCounts[m.element] = (elCounts[m.element] || 0) + 1; });
+    const hydroCryoCount = (elCounts.Hydro || 0) + (elCounts.Cryo || 0);
+    const pureHydroCryo = members.length === 4 && hydroCryoCount === 4 && (elCounts.Hydro || 0) >= 1 && (elCounts.Cryo || 0) >= 1;
+    const hexereiNames = new Set(['Nicole', 'Varka', 'Klee', 'Albedo', 'Mona', 'Durin', 'Prune']);
+    const hexereiActive = members.filter((m) => hexereiNames.has(m.name)).length >= 2;
+
     const resNames = [];
     let resCr = 0, resHpPct = 0, resAtkPct = 0, resDmgPct = 0, resEm = 0, resGeoShred = 0;
-    if ((elCounts.Cryo || 0) >= 2)    { resCr += 15; resNames.push('Cryo (+15% CR)'); }
-    if ((elCounts.Hydro || 0) >= 2)   { resHpPct += 25; resNames.push('Hydro (+25% HP)'); }
-    if ((elCounts.Pyro || 0) >= 2)    { resAtkPct += 25; resNames.push('Pyro (+25% ATK)'); }
-    if ((elCounts.Geo || 0) >= 2)     { resDmgPct += 15; resGeoShred += 20; resNames.push('Geo (+15% DMG)'); }
-    if ((elCounts.Dendro || 0) >= 2)  { resEm += 50; resNames.push('Dendro (+50 EM)'); }
-    if ((elCounts.Electro || 0) >= 2) { resNames.push('Electro (+ER)'); }
-    if ((elCounts.Anemo || 0) >= 2)   { resNames.push('Anemo (-5% CD)'); }
+    if ((elCounts.Cryo || 0) >= 2 && (buffs.frozen !== false)) { resCr += 15; resNames.push('Cryo +15% CR'); }
+    if ((elCounts.Hydro || 0) >= 2)   { resHpPct += 25; resNames.push('Hydro +25% HP'); }
+    if ((elCounts.Pyro || 0) >= 2)    { resAtkPct += 25; resNames.push('Pyro +25% ATK'); }
+    if ((elCounts.Geo || 0) >= 2)     { resDmgPct += 15; resGeoShred += 20; resNames.push('Geo +15% DMG'); }
+    if ((elCounts.Dendro || 0) >= 2)  { resEm += 50; resNames.push('Dendro +50 EM'); }
+    if ((elCounts.Electro || 0) >= 2) { resNames.push('Electro +ER'); }
+    if ((elCounts.Anemo || 0) >= 2)   { resNames.push('Anemo -5% CD'); }
     if (!resNames.length) resNames.push('Protective Canopy');
 
-    // Rotation duration = max(minRot, sum of on-field step durations)
+    // 2. Team-wide buffs derived from REAL character kits, 4pc sets & weapons
+    let teamAtkPct = resAtkPct;
+    let activeAtkPct = 0;
+    let teamFlatAtk = 0;
+    let activeFlatAtk = 0;
+    let teamDmgPct = resDmgPct;
+    let activeDmgPct = 0;
+    let hydroCryoDmgPct = 0;
+    let teamCryoCd = 0;
+    let activeHydroCryoCd = 0;
+    let resShredByEl = { Pyro: 0, Hydro: 0, Electro: 0, Cryo: 0, Anemo: 0, Geo: resGeoShred, Dendro: 0 };
+    let skillLvBonus = 0;
+    let leadVocalFlat = 0;
+    let leadVocalOnStacks = 0;
+    let leadVocalOffStacks = 0;
+    let skirkCrossMultNA = 1.0;
+    let skirkCrossMultQ = 1.0;
+    let hasFurina = false;
+    let furinaFanfareDmg = 0;
+
+    // Furina Fanfare scaling (respects Furina Q talent level if present!)
+    const furinaM = members.find((m) => m.name === 'Furina');
+    if (fanfare > 0) {
+      const qLv = furinaM ? Number(furinaM.tQ ?? 10) : 10;
+      const perStack = 0.0025 * (qLv >= 13 ? 1.24 : qLv === 10 ? 1.0 : qLv === 9 ? 0.92 : qLv === 8 ? 0.84 : 0.76);
+      const maxFan = furinaM && Number(furinaM.cons ?? 0) >= 1 ? 400 : 300;
+      const effFan = useKit && furinaM ? Math.min(maxFan, fanfare) : fanfare;
+      furinaFanfareDmg = +(effFan * perStack * 100).toFixed(1);
+      teamDmgPct += furinaFanfareDmg;
+      if (furinaM) {
+        hasFurina = true;
+        activeEffects.push({ tag: 'Furina Q' + (Number(furinaM.cons ?? 0) >= 1 ? ' (C1)' : ''), val: '+' + furinaFanfareDmg + '% Party DMG (' + effFan + ' Fanfare)' });
+      }
+    }
+
+    // Team-wide 4pc Artifact Sets (Tenacity, Noblesse, Scroll, VV)
+    if (useArt) {
+      let hasTotm = false, hasNo = false, hasScroll = false, hasVv = false;
+      members.forEach((m) => {
+        const sid = m.artSetId || 'mixed';
+        if (sid === 'tenacity' && !hasTotm) {
+          hasTotm = true; teamAtkPct += 20;
+          activeEffects.push({ tag: m.name + ' · 4pc Tenacity', val: '+20% Party ATK' });
+        }
+        if (sid === 'noblesse' && !hasNo) {
+          hasNo = true; teamAtkPct += 20;
+          activeEffects.push({ tag: m.name + ' · 4pc Noblesse', val: '+20% Party ATK' });
+        }
+        if (sid === 'scroll' && !hasScroll) {
+          hasScroll = true;
+          const isNatlan = ['Mualani', 'Kinich', 'Xilonen', 'Citlali', 'Iansan', 'Varesa', 'Mavuika'].includes(m.name);
+          const bonus = isNatlan ? 40 : 12;
+          hydroCryoDmgPct += bonus;
+          activeEffects.push({ tag: m.name + ' · 4pc Cinder City', val: '+' + bonus + '% Cryo/Hydro DMG' + (isNatlan ? ' (Nightsoul)' : ' (non-Natlan)') });
+        }
+        if (sid === 'vv' && !hasVv) {
+          hasVv = true;
+          ['Pyro', 'Hydro', 'Electro', 'Cryo'].forEach((e) => { resShredByEl[e] += 40; });
+          activeEffects.push({ tag: m.name + ' · 4pc VV', val: '-40% PECH RES' });
+        }
+      });
+    }
+
+    // Character kit team effects
+    if (useKit) {
+      members.forEach((m) => {
+        const cons = Number(m.cons ?? 0);
+        if (m.name === 'Skirk') {
+          if (pureHydroCryo) {
+            skillLvBonus += 1;
+            activeEffects.push({ tag: 'Skirk Passive', val: '+1 Skill Lv (all allies)' });
+          }
+          const stacks = Math.min(3, members.filter((o) => o !== m && (o.element === 'Hydro' || o.element === 'Cryo')).length);
+          skirkCrossMultNA = [1.0, 1.1, 1.2, 1.7][stacks] || 1.0;
+          skirkCrossMultQ  = [1.0, 1.05, 1.15, 1.6][stacks] || 1.0;
+          if (stacks > 0) {
+            activeEffects.push({ tag: "Skirk A4 Death's Crossing (" + stacks + ')', val: '×' + skirkCrossMultNA.toFixed(2) + ' NA / ×' + skirkCrossMultQ.toFixed(2) + ' Q' });
+          }
+        }
+        if (m.name === 'Escoffier') {
+          const shred = [0, 5, 10, 15, 55][Math.min(4, hydroCryoCount)] || 0;
+          if (shred > 0) {
+            resShredByEl.Hydro += shred;
+            resShredByEl.Cryo += shred;
+            activeEffects.push({ tag: 'Escoffier A4 (' + hydroCryoCount + ' H/C)', val: '-' + shred + '% Hydro/Cryo RES' });
+          }
+          if (cons >= 1 && hydroCryoCount === 4) {
+            teamCryoCd += 60;
+            activeEffects.push({ tag: 'Escoffier C1', val: '+60% Cryo CRIT DMG (party)' });
+          }
+        }
+        if (m.name === 'Vodyanitsa') {
+          resShredByEl.Hydro += 30;
+          resShredByEl.Cryo += 30;
+          activeEffects.push({ tag: 'Vodyanitsa Skill', val: '-30% Hydro/Cryo RES' });
+          // Real dynamic HP including Hydro Resonance + Hymn of the Maelstrom R1..R5 Max HP stacks
+          const rf = useWeap && m.weapId === 'hymn' ? refineFactor(m.weapRef) : 0;
+          const hymnHpPct = rf ? 12 * rf * (isFrozen ? 1.75 : 1) : 0;
+          const vodyEffHp = Number(m.hp ?? 62437) + Number(m.baseHp ?? 14818) * ((resHpPct + hymnHpPct) / 100);
+          // A4 Lead Vocal (25 on-field) & Chorus (10 off-field): +140 flat Cryo/Hydro DMG per 1,000 HP over 40,000 (capped at 4,200)
+          leadVocalFlat = Math.max(0, Math.min(4200, Math.round(((vodyEffHp - 40000) / 1000) * 140)));
+          leadVocalOnStacks = 25;
+          leadVocalOffStacks = 10;
+          if (leadVocalFlat > 0) {
+            activeEffects.push({ tag: 'Vodyanitsa A4 Lead Vocal', val: '+' + leadVocalFlat.toLocaleString('en-US') + ' flat DMG (25 on / 10 off)' });
+          }
+          if (cons >= 1) {
+            const c1Atk = Math.round(vodyEffHp * 0.008);
+            teamFlatAtk += c1Atk;
+            activeEffects.push({ tag: 'Vodyanitsa C1', val: '+' + c1Atk + ' flat Party ATK' });
+          }
+          if (cons >= 2) {
+            activeHydroCryoCd += 50;
+            activeEffects.push({ tag: 'Vodyanitsa C2', val: '+50% active Hydro/Cryo CD' });
+          }
+        }
+        if (m.name === 'Nicole') {
+          const nicAtk = Number(m.atk ?? 2980);
+          const kenosis = Math.min(600, Math.round(nicAtk * 0.15));
+          const theosis = 300;
+          teamFlatAtk += kenosis;
+          activeFlatAtk += theosis;
+          activeEffects.push({ tag: 'Nicole E + A1 Theosis', val: '+' + (kenosis + theosis) + ' active ATK (+' + kenosis + ' party)' });
+        }
+        if (m.name === 'Danica') {
+          resShredByEl.Cryo += 20;
+          resShredByEl.Electro += 20;
+          activeEffects.push({ tag: 'Danica Scouring Anchor*', val: '-20% Cryo/Electro RES' });
+        }
+      });
+    }
+
+    // Team-wide Weapon Passives (Hymn of the Maelstrom, Angelos' Heptades, Favonius)
+    if (useWeap) {
+      members.forEach((m) => {
+        const rf = refineFactor(m.weapRef);
+        if (m.weapId === 'hymn') {
+          const hymnHpPct = 12 * rf * (isFrozen ? 1.75 : 1);
+          const vodyEffHp = Number(m.hp ?? 62437) + Number(m.baseHp ?? 14818) * ((resHpPct + hymnHpPct) / 100);
+          const perStack = Math.min(8 * rf, Math.max(0, ((vodyEffHp - 40000) / 1000) * 0.4 * rf));
+          const totalAtkBoost = +(perStack * 3 * (isFrozen ? 1.75 : 1)).toFixed(1);
+          activeAtkPct += totalAtkBoost;
+          activeEffects.push({ tag: 'Hymn of the Maelstrom R' + (m.weapRef || 1), val: '+' + totalAtkBoost + '% active ATK' + (isFrozen ? ' (Frozen ×1.75)' : '') });
+        }
+        if (m.weapId === 'heptades') {
+          const bonus = +Math.min(26 * rf, (Number(m.atk ?? 2980) / 1000) * 10 * rf).toFixed(1);
+          activeDmgPct += bonus;
+          activeEffects.push({ tag: "Angelos' Heptades R" + (m.weapRef || 1), val: '+' + bonus + '% active DMG' });
+        }
+      });
+    }
+
+    // Manual toggleable extra buffs (and legacy direct test flags)
+    DPS_BUFFS.forEach((b) => {
+      if (!buffs[b.id]) return;
+      if (b.atkPct) teamAtkPct += b.atkPct;
+      if (b.onFieldAtkPct) { activeAtkPct += b.onFieldAtkPct; activeEffects.push({ tag: 'TTDS', val: '+' + b.onFieldAtkPct + '% active ATK' }); }
+      if (b.onFieldFlatAtk) { activeFlatAtk += b.onFieldFlatAtk; activeEffects.push({ tag: 'Bennett Q', val: '+' + b.onFieldFlatAtk + ' flat ATK' }); }
+      if (b.dmgPct) { teamDmgPct += b.dmgPct; activeEffects.push({ tag: 'Kazuha A4', val: '+' + b.dmgPct + '% Elem DMG' }); }
+      if (b.resShred && b.elements) b.elements.forEach((e) => { resShredByEl[e] = (resShredByEl[e] || 0) + b.resShred; });
+    });
+
+    if (hexereiActive && useKit) {
+      activeEffects.push({ tag: 'Hexerei: Secret Rite', val: '2+ Hexerei synergy active' });
+    }
+
+    // Rotation duration
     const fieldTimeSum = rot.reduce((s, st) => s + (st.offField ? 0 : Math.max(0, Number(st.dur || 0))), 0);
     const rotLen = Math.max(8, Number(state.minRot || 20), +fieldTimeSum.toFixed(1));
 
-    const fanfareDmgPct = fanfare * 0.25; // C0/C1 avg 0.25% DMG per fanfare stack at Q Lv.10
+    // 3. Per-member effective stats
     const perMember = members.map((m, idx) => {
       const baseAtk = Number(m.baseAtk || 920);
       const baseHp = Number(m.baseHp || 14000);
-      let extraAtkPct = resAtkPct;
-      let extraDmgPct = resDmgPct + fanfareDmgPct;
-      let extraShred = m.element === 'Geo' ? resGeoShred : 0;
-      let extraFlat = 0;
+      const cons = Number(m.cons ?? 0);
+      const sid = m.artSetId || 'mixed';
+      const wid = m.weapId || 'none';
+      const rf = refineFactor(m.weapRef);
 
-      DPS_BUFFS.forEach((b) => {
-        if (!buffs[b.id]) return;
-        if (b.atkPct) extraAtkPct += b.atkPct;
-        if (b.onFieldAtkPct && idx === 0) extraAtkPct += b.onFieldAtkPct;
-        if (b.dmgPct) extraDmgPct += b.dmgPct;
-        if (b.flatDmg && idx === 0) extraFlat += b.flatDmg;
-        if (b.resShred && (!b.elements || b.elements.includes(m.element))) extraShred += b.resShred;
-      });
+      let selfAtkPct = teamAtkPct + (idx === 0 ? activeAtkPct : 0);
+      let selfFlatAtk = teamFlatAtk + (idx === 0 ? activeFlatAtk : 0);
+      let selfHpPct = resHpPct;
+      let selfCr = resCr;
+      let selfCd = (m.element === 'Cryo' ? teamCryoCd : 0) + (idx === 0 && (m.element === 'Hydro' || m.element === 'Cryo') ? activeHydroCryoCd : 0);
+      let selfDmgAll = teamDmgPct + (idx === 0 ? activeDmgPct : 0) + ((m.element === 'Hydro' || m.element === 'Cryo') ? hydroCryoDmgPct : 0);
+      let selfDmgNA = 0, selfDmgCA = 0, selfDmgE = 0, selfDmgEOff = 0, selfDmgQ = 0;
 
-      const effHp = Number(m.hp ?? 18000) + baseHp * (resHpPct / 100);
-      const effAtk = Number(m.atk ?? 2000) + baseAtk * (extraAtkPct / 100);
+      // Personal 4pc artifact effects
+      if (useArt) {
+        if (sid === 'finale') {
+          selfDmgNA += 60; selfDmgQ += 60;
+          activeEffects.push({ tag: m.name + ' · 4pc Finale', val: '+60% NA & Burst DMG' });
+        } else if (sid === 'gt') {
+          selfDmgE += 45; selfDmgEOff += 70;
+          activeEffects.push({ tag: m.name + ' · 4pc Golden Troupe', val: '+70% off-field Skill DMG' });
+        } else if (sid === 'mh') {
+          selfDmgNA += 15; selfDmgCA += 15; selfCr += 36;
+          activeEffects.push({ tag: m.name + ' · 4pc MH', val: '+36% CR, +15% NA/CA DMG' });
+        } else if (sid === 'epochal') {
+          selfCr += 20;
+          activeEffects.push({ tag: m.name + ' · 4pc Epochal Advent', val: '+20% Cryo CRIT Rate' });
+        } else if (sid === 'empyrean') {
+          selfDmgE += 25; selfDmgEOff += 25; selfDmgQ += 25;
+          activeEffects.push({ tag: m.name + ' · 4pc Empyrean', val: '+25% Skill & Burst DMG' });
+        } else if (sid === 'noblesse') {
+          selfDmgQ += 20;
+        } else if (sid === 'obsidian') {
+          selfDmgAll += 15; selfCr += 40;
+          activeEffects.push({ tag: m.name + ' · 4pc Obsidian', val: '+40% CR, +15% DMG' });
+        }
+      }
+
+      // Personal weapon passive
+      if (useWeap) {
+        if (wid === 'chrysalis') {
+          const cdAdd = +(56 * rf).toFixed(1);
+          selfCd += cdAdd;
+          activeEffects.push({ tag: m.name + ' · Beyond the Chrysalis R' + (m.weapRef || 1), val: '+' + cdAdd + '% CRIT DMG' });
+        } else if (wid === 'deathmatch') {
+          const atkAdd = +((targets < 2 ? 24 : 16) * rf).toFixed(1);
+          selfAtkPct += atkAdd;
+          activeEffects.push({ tag: m.name + ' · Deathmatch R' + (m.weapRef || 1), val: '+' + atkAdd + '% ATK (' + (targets < 2 ? '1 foe' : '2+ foes') + ')' });
+        } else if (wid === 'hymn') {
+          selfHpPct += 12 * rf * (isFrozen ? 1.75 : 1);
+        } else if (wid === 'silverdawn') {
+          const a = +(40 * rf).toFixed(1); selfAtkPct += a;
+          activeEffects.push({ tag: m.name + ' · Silverdawn R' + (m.weapRef || 1), val: '+' + a + '% ATK' });
+        } else if (wid === 'torrents') {
+          const a = +(32 * rf).toFixed(1); selfAtkPct += a;
+          activeEffects.push({ tag: m.name + ' · Torrents R' + (m.weapRef || 1), val: '+' + a + '% ATK' });
+        } else if (wid === 'heptades') {
+          selfAtkPct += 12 * rf;
+        } else if (wid === 'gest') {
+          const d = +(30 * rf).toFixed(1); selfDmgAll += d;
+          if (hexereiActive) selfCd += d;
+          activeEffects.push({ tag: m.name + ' · Gest of Mighty Wolf R' + (m.weapRef || 1), val: '+' + d + '% DMG' + (hexereiActive ? ' & +' + d + '% CD' : '') });
+        } else if (wid === 'lionfang') {
+          selfAtkPct += 20 * rf;
+        } else if (wid === 'cashflow') {
+          selfAtkPct += 16 * rf; selfDmgCA += 42 * rf;
+          activeEffects.push({ tag: m.name + ' · Cashflow R' + (m.weapRef || 1), val: '+' + Math.round(42 * rf) + '% CA DMG' });
+        } else if (wid === 'mistsplitter') {
+          selfDmgAll += 40 * rf;
+        }
+      }
+
+      // Personal character kit passives & constellations
+      let furinaSalonMult = 1.0;
+      let neuvDraconicMult = 1.0;
+      if (useKit) {
+        if (m.name === 'Skirk') {
+          if (cons >= 2) { selfAtkPct += 70; activeEffects.push({ tag: 'Skirk C2', val: '+70% ATK in Flash' }); }
+          if (cons >= 4) { selfAtkPct += 40; activeEffects.push({ tag: 'Skirk C4', val: '+40% ATK' }); }
+        }
+        if (m.name === 'Furina') {
+          if (cons >= 2) { selfHpPct += 140; activeEffects.push({ tag: 'Furina C2', val: '+140% Max HP' }); }
+          const tmpHp = Number(m.hp ?? 39976) + baseHp * (selfHpPct / 100);
+          const a4 = +Math.min(28, (tmpHp / 1000) * 0.7).toFixed(1);
+          selfDmgE += a4; selfDmgEOff += a4;
+          furinaSalonMult = 1.4;
+          activeEffects.push({ tag: 'Furina A4 + Salon', val: '+' + a4 + '% E DMG & ×1.40 drain' });
+        }
+        if (m.name === 'Varka') {
+          const tmpAtk = Number(m.atk ?? 2420) + baseAtk * (selfAtkPct / 100) + selfFlatAtk;
+          const a1 = +Math.min(40, (tmpAtk / 1000) * 10).toFixed(1);
+          selfDmgAll += a1;
+          activeEffects.push({ tag: 'Varka A1', val: '+' + a1 + '% Anemo/Elem DMG' });
+        }
+        if (m.name === 'Neuvillette') {
+          const stacks = Math.min(3, (cons >= 1 ? 1 : 0) + new Set(members.filter(o => o.element !== 'Hydro').map(o => o.element)).size);
+          neuvDraconicMult = [1.0, 1.1, 1.25, 1.6][stacks] || 1.0;
+          selfDmgAll += 22.5; // A4 average 75% HP -> +22.5% Hydro DMG
+          activeEffects.push({ tag: 'Neuvillette A1 (' + stacks + ' stacks)', val: '×' + neuvDraconicMult.toFixed(2) + ' CA DMG' });
+        }
+      }
+
+      const effHp = Number(m.hp ?? 18000) + baseHp * (selfHpPct / 100);
+      const effAtk = Number(m.atk ?? 2000) + baseAtk * (selfAtkPct / 100) + selfFlatAtk;
       const effDef = Number(m.def ?? 850);
       const statVal = m.scale === 'HP' ? effHp : (m.scale === 'DEF' ? effDef : effAtk);
       const effEm = Number(m.em ?? 0) + resEm;
-      const effCr = Math.max(0, Math.min(1, (Number(m.cr ?? 50) + resCr) / 100));
-      const effCd = Math.max(0, Number(m.cd ?? 150) / 100);
+      const effCr = Math.max(0, Math.min(1, (Number(m.cr ?? 50) + selfCr) / 100));
+      const effCd = Math.max(0, (Number(m.cd ?? 150) + selfCd) / 100);
       const critMult = 1 + effCr * effCd;
-      const dmgMult = 1 + (Number(m.elemDmg ?? 0) + extraDmgPct) / 100;
+      const baseElemDmg = Number(m.elemDmg ?? 0) + selfDmgAll;
+      const shred = resShredByEl[m.element] || 0;
       const defM = calcDefMult(m.level ?? 90, enemyLv, defShred, defIgn);
-      const resM = calcResMult(baseRes, extraShred);
+      const resM = calcResMult(baseRes, shred);
+
+      const effTNA = Number(m.tNA ?? 10);
+      const effTE = Number(m.tE ?? 10) + skillLvBonus;
+      const effTQ = Number(m.tQ ?? 10);
 
       return {
-        name: m.name, element: m.element, scale: m.scale, statVal, effEm, effCr, effCd,
-        critMult, dmgMult, defM, resM, extraFlat, burstCost: Number(m.burstCost ?? 60),
-        er: Number(m.er ?? 100), dpr: 0, aoeDpr: 0, hits: 0
+        name: m.name, element: m.element, scale: m.scale, cons,
+        statVal, effHp, effAtk, effEm, effCr, effCd, critMult,
+        baseElemDmg, selfDmgNA, selfDmgCA, selfDmgE, selfDmgEOff, selfDmgQ,
+        furinaSalonMult, neuvDraconicMult,
+        effTNA, effTE, effTQ, shred, defM, resM,
+        burstCost: Number(m.burstCost ?? 60), er: Number(m.er ?? 100),
+        dmgMult: 1 + baseElemDmg / 100,
+        dpr: 0, aoeDpr: 0, hits: 0
       };
     });
+
+    // 4. Evaluate each rotation step with per-hit damage type, talent scaling, independent multipliers, Void Rifts & Lead Vocal stacks
+    let remOnVocal = leadVocalOnStacks;
+    let remOffVocal = leadVocalOffStacks;
+    let remSkirkExtinction = useKit ? 10 : 0;
+    const voidRiftAddPct = [8, 12, 16, 20][voidRifts] || 20;
 
     rot.forEach((st) => {
       const mIdx = Number(st.charIdx || 0);
       const pm = perMember[mIdx];
       if (!pm) return;
-      const mv = Number(st.mv || 0) / 100;
+      const rawMv = Number(st.mv || 0) / 100;
       const hits = Math.max(1, Number(st.hits || 1));
       const rx = st.react || 'none';
+      const dtype = st.dtype || 'auto';
+      const isOff = Boolean(st.offField);
+
+      // Talent level multiplier (only scales steps when useKit enabled & member has explicit talent levels)
+      let tMult = 1.0;
+      if (useKit && members[mIdx]?.tE !== undefined) {
+        if (pm.name === 'Skirk' && (dtype === 'NA' || dtype === 'CA')) {
+          tMult = talentScale(pm.effTE); // Skirk Seven-Phase Flash scales on Elemental Skill talent!
+        } else if (dtype === 'NA' || dtype === 'CA') {
+          tMult = talentScale(pm.effTNA);
+        } else if (dtype === 'E') {
+          tMult = talentScale(pm.effTE);
+        } else if (dtype === 'Q') {
+          tMult = talentScale(pm.effTQ);
+        }
+      }
+
+      // Independent original-DMG multiplier (Skirk Death's Crossing, Furina Salon, Neuvillette Draconic)
+      let indepMult = 1.0;
+      if (useKit) {
+        if (pm.name === 'Skirk' && dtype === 'NA') indepMult *= skirkCrossMultNA;
+        if (pm.name === 'Skirk' && dtype === 'Q')  indepMult *= skirkCrossMultQ;
+        if (pm.name === 'Furina' && dtype === 'E' && isOff) indepMult *= pm.furinaSalonMult;
+        if (pm.name === 'Neuvillette' && dtype === 'CA') indepMult *= pm.neuvDraconicMult;
+      }
+
+      // Type-specific DMG% bonus
+      let typeDmgPct = 0;
+      if (dtype === 'NA') typeDmgPct = pm.selfDmgNA;
+      else if (dtype === 'CA') typeDmgPct = pm.selfDmgCA;
+      else if (dtype === 'E') typeDmgPct = isOff ? pm.selfDmgEOff : pm.selfDmgE;
+      else if (dtype === 'Q') typeDmgPct = pm.selfDmgQ;
+
+      // Skirk Havoc: Extinction Void Rift additive bonus on first 10 NA hits
+      let avgExtinctionDmg = 0;
+      if (useKit && pm.name === 'Skirk' && dtype === 'NA' && remSkirkExtinction > 0) {
+        const used = Math.min(hits, remSkirkExtinction);
+        remSkirkExtinction -= used;
+        avgExtinctionDmg = (used / hits) * voidRiftAddPct;
+      }
+
+      // Vodyanitsa A4 Lead Vocal (on-field) / Chorus (off-field) flat additive DMG stacks
+      let avgVocalFlat = 0;
+      if (useKit && leadVocalFlat > 0 && (pm.element === 'Hydro' || pm.element === 'Cryo')) {
+        if (!isOff && remOnVocal > 0) {
+          const used = Math.min(hits, remOnVocal);
+          remOnVocal -= used;
+          avgVocalFlat = (used / hits) * leadVocalFlat;
+        } else if (isOff && remOffVocal > 0) {
+          const used = Math.min(hits, remOffVocal);
+          remOffVocal -= used;
+          avgVocalFlat = (used / hits) * leadVocalFlat;
+        }
+      }
+
+      // Vodyanitsa Q bonus inside Song of Ages Past (+86.4% DMG)
+      if (useKit && pm.name === 'Vodyanitsa' && dtype === 'Q') {
+        typeDmgPct += 86.4;
+      }
+
+      const stepDmgMult = 1 + (pm.baseElemDmg + typeDmgPct + avgExtinctionDmg) / 100;
       const em = pm.effEm;
 
       let reactMult = 1;
@@ -8086,14 +10031,16 @@ const CONFIG = {
       } else if (rx === 'spread') {
         addFlat = LEVEL_90_REACT_BASE * 1.25 * (1 + (5 * em) / (em + 1200));
       } else if (rx === 'swirl') {
-        transBonus = LEVEL_90_REACT_BASE * 0.6 * (1 + (16 * em) / (em + 2000)) * pm.resM;
+        const vvSwirl = useArt && members[mIdx]?.artSetId === 'vv' ? 0.6 : 0;
+        transBonus = LEVEL_90_REACT_BASE * 0.6 * (1 + (16 * em) / (em + 2000) + vvSwirl) * pm.resM;
       } else if (rx === 'ec') {
         transBonus = LEVEL_90_REACT_BASE * 2.0 * (1 + (16 * em) / (em + 2000)) * pm.resM;
       } else if (rx === 'overload') {
         transBonus = LEVEL_90_REACT_BASE * 2.75 * (1 + (16 * em) / (em + 2000)) * pm.resM;
       }
 
-      const hitAvg = ((pm.statVal * mv + pm.extraFlat + addFlat) * pm.dmgMult * pm.critMult * pm.defM * pm.resM * reactMult) + transBonus;
+      const baseHit = pm.statVal * (rawMv * tMult) * indepMult + avgVocalFlat + addFlat;
+      const hitAvg = (baseHit * stepDmgMult * pm.critMult * pm.defM * pm.resM * reactMult) + transBonus;
       const totalStep = hitAvg * hits;
       const aoeScale = st.singleTarget ? 1 : targets;
       pm.dpr += totalStep;
@@ -8101,9 +10048,31 @@ const CONFIG = {
       pm.hits += hits;
     });
 
+    // Automatic Skirk C1 bonus: 3 Void Rifts × 500% ATK Cryo CA blades!
+    if (useKit) {
+      const skIdx = perMember.findIndex((p) => p.name === 'Skirk' && p.cons >= 1);
+      if (skIdx >= 0 && voidRifts > 0) {
+        const sk = perMember[skIdx];
+        const c1Dm = (sk.statVal * 5.0 * (1 + (sk.baseElemDmg + sk.selfDmgCA) / 100) * sk.critMult * sk.defM * sk.resM) * voidRifts;
+        sk.dpr += c1Dm;
+        sk.aoeDpr += c1Dm * targets;
+        activeEffects.push({ tag: 'Skirk C1 Blades', val: voidRifts + '×500% ATK (+' + Math.round(c1Dm / rotLen).toLocaleString('en-US') + '/s)' });
+      }
+      // Automatic Nicole Burst 4 Arcane Projections (180% active ally's ATK!)
+      const nicIdx = perMember.findIndex((p) => p.name === 'Nicole');
+      if (nicIdx >= 0 && perMember[0] && perMember[0].name !== 'Nicole') {
+        const carry = perMember[0];
+        const projHit = carry.effAtk * 1.8 * (1 + carry.baseElemDmg / 100) * carry.critMult * carry.defM * carry.resM;
+        const projTot = projHit * 4;
+        carry.dpr += projTot;
+        carry.aoeDpr += projTot * targets;
+        activeEffects.push({ tag: 'Nicole Q Projections', val: '4×180% carry ATK (+' + Math.round(projTot / rotLen).toLocaleString('en-US') + '/s)' });
+      }
+    }
+
     const totalDpr = perMember.reduce((s, p) => s + p.dpr, 0);
     const totalAoeDpr = perMember.reduce((s, p) => s + p.aoeDpr, 0);
-    const favCount = members.filter((m) => /favonius/i.test(m.weapon || '')).length;
+    const favCount = members.filter((m) => m.weapId === 'favonius' || /favonius/i.test(m.weapon || '')).length;
     const electroBonus = (elCounts.Electro || 0) >= 2 ? 12 : 0;
 
     perMember.forEach((p) => {
@@ -8113,7 +10082,7 @@ const CONFIG = {
         p.reqEr = 100;
       } else {
         const sameEl = (elCounts[p.element] || 1) - 1;
-        const estRawEnergy = 18 + sameEl * 10 + favCount * 7.5 + electroBonus;
+        const estRawEnergy = 18 + sameEl * 10 + favCount * 8.5 + electroBonus;
         p.reqEr = Math.max(100, Math.round((p.burstCost / Math.max(12, estRawEnergy)) * 100));
       }
     });
@@ -8124,8 +10093,10 @@ const CONFIG = {
       teamDps: totalDpr / rotLen,
       aoeDps: totalAoeDpr / rotLen,
       resNames,
+      activeEffects,
       avgDefM: perMember[0]?.defM ?? 0.487,
       avgResM: perMember[0]?.resM ?? 1.0,
+      avgShred: perMember[0]?.shred ?? 0,
       perMember
     };
   }
@@ -8135,243 +10106,328 @@ const CONFIG = {
     const enka = Array.isArray(CONFIG.enkaShowcase) ? CONFIG.enkaShowcase : [];
     const byName = (n, fb) => {
       const f = enka.find((c) => c.name.toLowerCase() === n.toLowerCase());
-      return f ? {
+      if (!f) return fb;
+      const t = parseTalentsTriple(f.talents);
+      return {
         name: f.name, element: f.element, level: f.level || 90,
+        cons: Number(f.constellation ?? fb.cons ?? 0),
+        tNA: t.na, tE: t.e, tQ: t.q,
         hp: Number(f.hp), atk: Number(f.atk), def: Number(f.def),
         em: Number(f.em || 0), cr: Number(f.cr), cd: Number(f.cd),
-        er: Number(f.er || 100), elemDmg: Number(f.elemDmg || 46.6),
-        weapon: f.weapon?.name || '', baseAtk: Number(f.weapon?.baseAtk || 600) + 330,
+        er: Number(f.er || 100), elemDmg: Number(f.elemDmg ?? 0),
+        artSetId: detectArtSetId(f.artifactSet),
+        weapId: detectWeapPassiveId(f.weapon?.name),
+        weapRef: Number(f.weapon?.refinement || 1),
+        weapon: f.weapon?.name || fb.weapon,
+        baseAtk: fb.baseAtk,
         baseHp: fb.baseHp, scale: fb.scale, burstCost: fb.burstCost
-      } : fb;
+      };
     };
 
-    const skirk = byName('Skirk', { name: 'Skirk', element: 'Cryo', level: 90, scale: 'ATK', baseHp: 12417, baseAtk: 1033, hp: 20097, atk: 2029, def: 997, em: 0, cr: 50.5, cd: 263.9, er: 100, elemDmg: 61.6, weapon: 'Beyond the Chrysalis', burstCost: 0 });
-    const furina = byName('Furina', { name: 'Furina', element: 'Hydro', level: 90, scale: 'HP', baseHp: 15307, baseAtk: 698, hp: 39976, atk: 1116, def: 847, em: 0, cr: 54.5, cd: 124.0, er: 185, elemDmg: 70.0, weapon: 'Favonius Sword', burstCost: 60 });
-    const escoffier = byName('Escoffier', { name: 'Escoffier', element: 'Cryo', level: 90, scale: 'ATK', baseHp: 13348, baseAtk: 801, hp: 18900, atk: 1920, def: 780, em: 20, cr: 76.0, cd: 168.0, er: 145, elemDmg: 61.6, weapon: 'Deathmatch', burstCost: 60 });
-    const vodyanitsa = byName('Vodyanitsa', { name: 'Vodyanitsa', element: 'Hydro', level: 90, scale: 'HP', baseHp: 14800, baseAtk: 880, hp: 34200, atk: 1320, def: 790, em: 80, cr: 68.0, cd: 192.0, er: 138, elemDmg: 46.6, weapon: 'Hymn of the Maelstrom', burstCost: 60 });
+    const skirk = byName('Skirk', { name: 'Skirk', element: 'Cryo', level: 90, cons: 0, tNA: 2, tE: 10, tQ: 9, scale: 'ATK', baseHp: 12417, baseAtk: 1033, hp: 20097, atk: 2029, def: 997, em: 0, cr: 50.5, cd: 263.9, er: 100, elemDmg: 61.6, artSetId: 'finale', weapId: 'chrysalis', weapRef: 1, weapon: 'Beyond the Chrysalis', burstCost: 0 });
+    const furina = byName('Furina', { name: 'Furina', element: 'Hydro', level: 90, cons: 1, tNA: 1, tE: 9, tQ: 10, scale: 'HP', baseHp: 15307, baseAtk: 698, hp: 39976, atk: 1116, def: 847, em: 0, cr: 54.5, cd: 154.2, er: 209.8, elemDmg: 0, artSetId: 'gt', weapId: 'favonius', weapRef: 5, weapon: 'Favonius Sword', burstCost: 60 });
+    const escoffier = byName('Escoffier', { name: 'Escoffier', element: 'Cryo', level: 90, cons: 1, tNA: 1, tE: 10, tQ: 8, scale: 'ATK', baseHp: 13348, baseAtk: 801, hp: 18905, atk: 1822, def: 840, em: 40, cr: 77.7, cd: 173.6, er: 133.7, elemDmg: 46.6, artSetId: 'scroll', weapId: 'deathmatch', weapRef: 1, weapon: 'Deathmatch', burstCost: 60 });
+    const vodyanitsa = byName('Vodyanitsa', { name: 'Vodyanitsa', element: 'Hydro', level: 90, cons: 0, tNA: 1, tE: 9, tQ: 7, scale: 'HP', baseHp: 14818, baseAtk: 650, hp: 62437, atk: 1078, def: 755, em: 44, cr: 28.7, cd: 50.0, er: 122.0, elemDmg: 0, artSetId: 'tenacity', weapId: 'hymn', weapRef: 1, weapon: 'Hymn of the Maelstrom', burstCost: 60 });
 
-    const anastasya = { name: 'Anastasya', element: 'Cryo', level: 90, scale: 'ATK', baseHp: 11200, baseAtk: 1020, hp: 16840, atk: 2240, def: 785, em: 40, cr: 72.4, cd: 238.5, er: 128, elemDmg: 61.6, weapon: 'Silverdawn', burstCost: 70 };
-    const danica = { name: 'Danica', element: 'Electro', level: 90, scale: 'ATK', baseHp: 13100, baseAtk: 1085, hp: 18420, atk: 2410, def: 860, em: 140, cr: 68.5, cd: 196.0, er: 138, elemDmg: 46.6, weapon: 'Torrents of Spring', burstCost: 70 };
-    const varka = { name: 'Varka', element: 'Anemo', level: 90, scale: 'ATK', baseHp: 13900, baseAtk: 960, hp: 19850, atk: 2320, def: 910, em: 80, cr: 81.2, cd: 214.0, er: 124, elemDmg: 46.6, weapon: 'Gest of the Mighty Wolf', burstCost: 70 };
-    const nicole = { name: 'Nicole', element: 'Pyro', level: 90, scale: 'ATK', baseHp: 11900, baseAtk: 1070, hp: 17650, atk: 2560, def: 790, em: 160, cr: 64.0, cd: 162.0, er: 155, elemDmg: 46.6, weapon: "Angelos' Heptades", burstCost: 60 };
+    const anastasya = { name: 'Anastasya', element: 'Cryo', level: 90, cons: 0, tNA: 10, tE: 10, tQ: 10, scale: 'ATK', baseHp: 12736, baseAtk: 1030, hp: 17516, atk: 2280, def: 785, em: 40, cr: 62.4, cd: 238.5, er: 128, elemDmg: 61.6, artSetId: 'epochal', weapId: 'silverdawn', weapRef: 1, weapon: 'Silverdawn', burstCost: 70 };
+    const danica = { name: 'Danica', element: 'Electro', level: 90, cons: 0, tNA: 9, tE: 10, tQ: 10, scale: 'ATK', baseHp: 13042, baseAtk: 1078, hp: 18420, atk: 2410, def: 860, em: 140, cr: 68.5, cd: 196.0, er: 138, elemDmg: 46.6, artSetId: 'empyrean', weapId: 'torrents', weapRef: 1, weapon: 'Torrents of Spring', burstCost: 70 };
+    const varka = { name: 'Varka', element: 'Anemo', level: 90, cons: 0, tNA: 10, tE: 10, tQ: 10, scale: 'ATK', baseHp: 12613, baseAtk: 961, hp: 17393, atk: 2420, def: 850, em: 80, cr: 81.2, cd: 214.0, er: 124, elemDmg: 46.6, artSetId: 'vv', weapId: 'gest', weapRef: 1, weapon: 'Gest of the Mighty Wolf', burstCost: 60 };
+    const nicole = { name: 'Nicole', element: 'Pyro', level: 90, cons: 0, tNA: 6, tE: 10, tQ: 10, scale: 'ATK', baseHp: 10409, baseAtk: 1083, hp: 15189, atk: 2980, def: 640, em: 120, cr: 62.0, cd: 156.0, er: 162, elemDmg: 46.6, artSetId: 'empyrean', weapId: 'heptades', weapRef: 1, weapon: "Angelos' Heptades", burstCost: 60 };
+    const neuvillette = { name: 'Neuvillette', element: 'Hydro', level: 90, cons: 1, tNA: 10, tE: 8, tQ: 8, scale: 'HP', baseHp: 14695, baseAtk: 882, hp: 38800, atk: 1180, def: 640, em: 30, cr: 62.0, cd: 258.0, er: 114, elemDmg: 46.6, artSetId: 'mh', weapId: 'cashflow', weapRef: 1, weapon: 'Cashflow Supervision', burstCost: 70 };
+    const kazuha = { name: 'Kazuha', element: 'Anemo', level: 90, cons: 0, tNA: 6, tE: 9, tQ: 9, scale: 'ATK', baseHp: 18500, baseAtk: 807, hp: 18500, atk: 1320, def: 810, em: 940, cr: 28, cd: 72, er: 172, elemDmg: 15, artSetId: 'vv', weapId: 'favonius', weapRef: 5, weapon: 'Favonius Sword', burstCost: 60 };
 
     if (key === 'p1-anastasya') {
       return {
-        preset: key, enemyLv: 100, enemyRes: 10, targets: 1, defShred: 0, defIgn: 0, minRot: 20, fanfare: 300,
-        buffs: { escoffier: true, noblesse: true },
+        preset: key, enemyLv: 100, enemyRes: 10, targets: 1, defShred: 0, defIgn: 0, minRot: 20, fanfare: 340, voidRifts: 0,
+        buffs: { frozen: true, kitAuto: true, artAuto: true, weapAuto: true },
         members: [anastasya, furina, escoffier, vodyanitsa],
         rotation: [
-          { charIdx: 1, label: 'E + Q', mv: 24, hits: 1, dur: 2.5, react: 'none', offField: false },
-          { charIdx: 2, label: 'E + Q', mv: 680, hits: 1, dur: 2.4, react: 'none', offField: false },
-          { charIdx: 3, label: 'E + Q', mv: 29, hits: 2, dur: 2.6, react: 'none', offField: false },
-          { charIdx: 0, label: 'E + CA ×4', mv: 345, hits: 4, dur: 6.5, react: 'none', offField: false },
-          { charIdx: 0, label: 'Q Finale', mv: 1180, hits: 1, dur: 2.5, react: 'none', offField: false },
-          { charIdx: 1, label: 'Salon Ticks', mv: 12.8, hits: 14, dur: 0, react: 'none', offField: true },
-          { charIdx: 2, label: 'Frost Ticks', mv: 215, hits: 10, dur: 0, react: 'none', offField: true },
-          { charIdx: 3, label: 'Tide Ticks', mv: 11.5, hits: 8, dur: 0, react: 'none', offField: true }
+          { charIdx: 1, label: 'E + Q', dtype: 'Q', mv: 20.5, hits: 1, dur: 2.3, react: 'none', offField: false },
+          { charIdx: 3, label: 'E + Q', dtype: 'Q', mv: 82.2, hits: 1, dur: 2.4, react: 'none', offField: false },
+          { charIdx: 2, label: 'E + Q', dtype: 'Q', mv: 1067, hits: 1, dur: 2.2, react: 'none', offField: false },
+          { charIdx: 0, label: 'Hold E Spear ×8', dtype: 'NA', mv: 242, hits: 8, dur: 8.2, react: 'none', offField: false },
+          { charIdx: 0, label: 'Q Decree', dtype: 'Q', mv: 1240, hits: 1, dur: 2.4, react: 'none', offField: false },
+          { charIdx: 1, label: 'Salon Ticks', dtype: 'E', mv: 12.6, hits: 18, dur: 0, react: 'none', offField: true },
+          { charIdx: 2, label: 'Frosty Parfait', dtype: 'E', mv: 216, hits: 18, dur: 0, react: 'none', offField: true },
+          { charIdx: 3, label: 'Horn of Spring', dtype: 'E', mv: 5.89, hits: 5, dur: 0, react: 'none', offField: true }
         ]
       };
     }
     if (key === 'p1-danica') {
       return {
-        preset: key, enemyLv: 100, enemyRes: 10, targets: 2, defShred: 0, defIgn: 0, minRot: 20, fanfare: 280,
-        buffs: { noblesse: true, scroll: true },
+        preset: key, enemyLv: 100, enemyRes: 10, targets: 2, defShred: 0, defIgn: 0, minRot: 20, fanfare: 300, voidRifts: 0,
+        buffs: { frozen: false, kitAuto: true, artAuto: true, weapAuto: true },
         members: [danica, furina, vodyanitsa, anastasya],
         rotation: [
-          { charIdx: 1, label: 'E + Q', mv: 24, hits: 1, dur: 2.5, react: 'none', offField: false },
-          { charIdx: 2, label: 'E + Q', mv: 29, hits: 2, dur: 2.5, react: 'none', offField: false },
-          { charIdx: 3, label: 'E + Q', mv: 740, hits: 1, dur: 2.6, react: 'none', offField: false },
-          { charIdx: 0, label: 'E + N4 ×2', mv: 265, hits: 8, dur: 8.0, react: 'ec', offField: false },
-          { charIdx: 0, label: 'Q Anchor', mv: 960, hits: 1, dur: 2.2, react: 'ec', offField: false },
-          { charIdx: 1, label: 'Salon Ticks', mv: 12.8, hits: 14, dur: 0, react: 'none', offField: true },
-          { charIdx: 2, label: 'Tide Ticks', mv: 11.5, hits: 8, dur: 0, react: 'none', offField: true }
+          { charIdx: 1, label: 'E + Q', dtype: 'Q', mv: 20.5, hits: 1, dur: 2.3, react: 'none', offField: false },
+          { charIdx: 2, label: 'E + Q', dtype: 'Q', mv: 82.2, hits: 1, dur: 2.4, react: 'none', offField: false },
+          { charIdx: 3, label: 'Tap E + Q', dtype: 'Q', mv: 960, hits: 1, dur: 2.4, react: 'none', offField: false },
+          { charIdx: 0, label: 'E + N4 ×2', dtype: 'NA', mv: 255, hits: 8, dur: 8.0, react: 'ec', offField: false },
+          { charIdx: 0, label: 'Q Royal Aegis', dtype: 'Q', mv: 980, hits: 1, dur: 2.2, react: 'ec', offField: false },
+          { charIdx: 0, label: 'Storm Anchor', dtype: 'E', mv: 168, hits: 10, dur: 0, react: 'ec', offField: true },
+          { charIdx: 1, label: 'Salon Ticks', dtype: 'E', mv: 12.6, hits: 18, dur: 0, react: 'none', offField: true }
         ]
       };
     }
     if (key === 'p2-hexerei') {
       return {
-        preset: key, enemyLv: 100, enemyRes: 10, targets: 1, defShred: 0, defIgn: 0, minRot: 20, fanfare: 280,
-        buffs: { vv: true, noblesse: true },
+        preset: key, enemyLv: 100, enemyRes: 10, targets: 1, defShred: 0, defIgn: 0, minRot: 20, fanfare: 300, voidRifts: 0,
+        buffs: { frozen: false, kitAuto: true, artAuto: true, weapAuto: true },
         members: [varka, nicole, furina, escoffier],
         rotation: [
-          { charIdx: 2, label: 'E + Q', mv: 24, hits: 1, dur: 2.4, react: 'none', offField: false },
-          { charIdx: 3, label: 'E + Q', mv: 680, hits: 1, dur: 2.4, react: 'none', offField: false },
-          { charIdx: 1, label: 'Shield E + Q', mv: 480, hits: 2, dur: 2.6, react: 'melt2', offField: false },
-          { charIdx: 0, label: 'E + N5D ×2', mv: 240, hits: 10, dur: 8.6, react: 'swirl', offField: false },
-          { charIdx: 0, label: 'Q Boreas', mv: 1040, hits: 1, dur: 2.2, react: 'swirl', offField: false },
-          { charIdx: 2, label: 'Salon Ticks', mv: 12.8, hits: 14, dur: 0, react: 'vape15', offField: true },
-          { charIdx: 3, label: 'Frost Ticks', mv: 215, hits: 8, dur: 0, react: 'none', offField: true }
+          { charIdx: 2, label: 'E + Q', dtype: 'Q', mv: 20.5, hits: 1, dur: 2.2, react: 'none', offField: false },
+          { charIdx: 3, label: 'E + Q', dtype: 'Q', mv: 1067, hits: 1, dur: 2.2, react: 'none', offField: false },
+          { charIdx: 1, label: 'E + Q Shield', dtype: 'Q', mv: 819, hits: 1, dur: 2.4, react: 'melt2', offField: false },
+          { charIdx: 0, label: 'E Leap + 2×N5', dtype: 'NA', mv: 227, hits: 10, dur: 8.2, react: 'swirl', offField: false },
+          { charIdx: 0, label: '4 Winds E + CA', dtype: 'E', mv: 502, hits: 2, dur: 1.8, react: 'none', offField: false },
+          { charIdx: 0, label: 'Q Northwind', dtype: 'Q', mv: 933, hits: 1, dur: 2.0, react: 'swirl', offField: false },
+          { charIdx: 2, label: 'Salon Ticks', dtype: 'E', mv: 12.6, hits: 18, dur: 0, react: 'vape15', offField: true },
+          { charIdx: 3, label: 'Frosty Parfait', dtype: 'E', mv: 216, hits: 14, dur: 0, react: 'none', offField: true }
         ]
       };
     }
-    // Default: Live Enka Squad (Skirk / Furina / Escoffier / Vodyanitsa)
+    if (key === 'neuv-top1') {
+      return {
+        preset: key, enemyLv: 100, enemyRes: 10, targets: 1, defShred: 0, defIgn: 0, minRot: 24, fanfare: 380, voidRifts: 0,
+        buffs: { frozen: false, kitAuto: true, artAuto: true, weapAuto: true, kazuha: true },
+        members: [neuvillette, furina, kazuha, escoffier],
+        rotation: [
+          { charIdx: 1, label: 'E + Q', dtype: 'Q', mv: 20.5, hits: 1, dur: 2.3, react: 'none', offField: false },
+          { charIdx: 2, label: 'E + Q Swirl', dtype: 'E', mv: 460, hits: 2, dur: 2.8, react: 'swirl', offField: false },
+          { charIdx: 3, label: 'E + Q', dtype: 'Q', mv: 1067, hits: 1, dur: 2.2, react: 'none', offField: false },
+          { charIdx: 0, label: 'E + Q Orbs', dtype: 'Q', mv: 40.1, hits: 1, dur: 2.6, react: 'none', offField: false },
+          { charIdx: 0, label: '3× CA (24 ticks)', dtype: 'CA', mv: 14.47, hits: 24, dur: 11.2, react: 'none', offField: false },
+          { charIdx: 1, label: 'Salon Ticks', dtype: 'E', mv: 12.6, hits: 20, dur: 0, react: 'none', offField: true },
+          { charIdx: 3, label: 'Frosty Parfait', dtype: 'E', mv: 216, hits: 18, dur: 0, react: 'none', offField: true }
+        ]
+      };
+    }
+    // Default: Haytam's EXACT live Enka Skirk Freeze Squad (real nanoka Lv.10 MVs + exact talent scaling + real kits!)
+    // Skirk E -> Q(Extinction, 3 Void Rifts) -> 3×N5 (21 hits total, avg 215% MV/hit at Lv.10 = 1505.9% per N5!) + CA (264.3%)
     return {
-      preset: 'enka', enemyLv: 100, enemyRes: 10, targets: 1, defShred: 0, defIgn: 0, minRot: 20, fanfare: 300,
-      buffs: { escoffier: true },
+      preset: 'enka', enemyLv: 100, enemyRes: 10, targets: 1, defShred: 0, defIgn: 0, minRot: 20, fanfare: 350, voidRifts: 3,
+      buffs: { frozen: true, kitAuto: true, artAuto: true, weapAuto: true },
       members: [skirk, furina, escoffier, vodyanitsa],
       rotation: [
-        { charIdx: 1, label: 'E + Q', mv: 24, hits: 1, dur: 2.5, react: 'none', offField: false },
-        { charIdx: 2, label: 'E + Q', mv: 720, hits: 1, dur: 2.4, react: 'none', offField: false },
-        { charIdx: 3, label: 'E + Q', mv: 28, hits: 2, dur: 2.6, react: 'none', offField: false },
-        { charIdx: 0, label: 'Tap E + N5 ×2', mv: 265, hits: 10, dur: 8.8, react: 'none', offField: false },
-        { charIdx: 0, label: 'Rift Q Slash', mv: 310, hits: 5, dur: 2.4, react: 'none', offField: false },
-        { charIdx: 1, label: 'Salon Ticks', mv: 13.4, hits: 14, dur: 0, react: 'none', offField: true },
-        { charIdx: 2, label: 'Parfait Ticks', mv: 225, hits: 12, dur: 0, react: 'none', offField: true },
-        { charIdx: 3, label: 'Tide Ticks', mv: 11.8, hits: 8, dur: 0, react: 'none', offField: true }
+        { charIdx: 1, label: 'Furina E + Q', dtype: 'Q', mv: 20.5, hits: 1, dur: 2.2, react: 'none', offField: false },
+        { charIdx: 3, label: 'Vody E + Q', dtype: 'Q', mv: 82.2, hits: 1, dur: 2.3, react: 'none', offField: false },
+        { charIdx: 2, label: 'Escoffier E + Q', dtype: 'Q', mv: 1067, hits: 1, dur: 2.1, react: 'none', offField: false },
+        { charIdx: 0, label: 'Flash 2×N5 (14 hits)', dtype: 'NA', mv: 215.1, hits: 14, dur: 6.2, react: 'none', offField: false },
+        { charIdx: 0, label: 'Flash CA (3 hits)', dtype: 'CA', mv: 88.1, hits: 3, dur: 1.0, react: 'none', offField: false },
+        { charIdx: 0, label: 'Flash N5 (7 hits)', dtype: 'NA', mv: 215.1, hits: 7, dur: 3.1, react: 'none', offField: false },
+        { charIdx: 1, label: 'Salon Solitaire', dtype: 'E', mv: 12.6, hits: 18, dur: 0, react: 'none', offField: true },
+        { charIdx: 2, label: 'Frosty Parfaits', dtype: 'E', mv: 216, hits: 18, dur: 0, react: 'none', offField: true },
+        { charIdx: 3, label: 'Horn of Spring', dtype: 'E', mv: 5.89, hits: 5, dur: 0, react: 'none', offField: true }
       ]
     };
   }
 
   function setupTeamDpsCalculator() {
-    if (!$('dps-shell')) return;
-    let state = buildDpsPreset('enka');
+    const shell = $('dps-shell');
+    if (!shell) return;
+
+    let state;
     try {
       const saved = JSON.parse(localStorage.getItem(DPS_STORAGE_KEY) || 'null');
-      if (saved && Array.isArray(saved.members) && saved.members.length === 4 && Array.isArray(saved.rotation)) {
-        state = saved;
-      }
-    } catch {}
+      state = saved && Array.isArray(saved.members) && saved.members.length === 4 ? saved : buildDpsPreset('enka');
+    } catch {
+      state = buildDpsPreset('enka');
+    }
     let activeSlot = 0;
 
     function persist() {
       try { localStorage.setItem(DPS_STORAGE_KEY, JSON.stringify(state)); } catch {}
     }
 
-    function fmtK(n) {
-      if (!Number.isFinite(n)) return '—';
-      if (n >= 1_000_000) return (n / 1_000_000).toFixed(2) + 'M';
-      return Math.round(n).toLocaleString('en-US');
-    }
-
     function renderDps() {
       const res = computeTeamDps(state);
-      if ($('dps-out-dps')) $('dps-out-dps').textContent = fmtK(res.teamDps) + ' /s';
-      if ($('dps-out-dpr')) $('dps-out-dpr').textContent = fmtK(res.totalDpr);
-      if ($('dps-out-rot')) $('dps-out-rot').textContent = res.rotLen.toFixed(1) + 's rotation length';
-      if ($('dps-out-aoe')) $('dps-out-aoe').textContent = fmtK(res.aoeDps) + ' /s';
-      if ($('dps-out-aoe-sub')) $('dps-out-aoe-sub').textContent = state.targets + (Number(state.targets) === 1 ? ' enemy (single-target)' : ' enemies (AoE)');
-      if ($('dps-out-res')) $('dps-out-res').textContent = res.resNames.slice(0, 2).join(' · ');
-      if ($('dps-out-defres')) $('dps-out-defres').textContent = 'DEF ×' + res.avgDefM.toFixed(3) + ' · RES ×' + res.avgResM.toFixed(2);
-      if ($('dps-fanfare-val')) $('dps-fanfare-val').textContent = state.fanfare + ' (+' + (state.fanfare * 0.25).toFixed(0) + '% DMG)';
-      if ($('dps-rot-steps-count')) $('dps-rot-steps-count').textContent = String(state.rotation.length);
-
       document.querySelectorAll('.dps-preset-btn').forEach((b) => {
         b.setAttribute('aria-pressed', String(b.dataset.preset === state.preset));
       });
 
-      // Stacked DPS share bar
+      if ($('dps-out-dps')) $('dps-out-dps').textContent = Math.round(res.teamDps).toLocaleString('en-US') + ' /s';
+      if ($('dps-out-dps-sub')) $('dps-out-dps-sub').textContent = 'Single-target · All kits & sets';
+      if ($('dps-out-dpr')) $('dps-out-dpr').textContent = Math.round(res.totalDpr).toLocaleString('en-US');
+      if ($('dps-out-rot')) $('dps-out-rot').textContent = res.rotLen.toFixed(1) + 's rotation (' + state.rotation.length + ' steps)';
+      if ($('dps-out-aoe')) $('dps-out-aoe').textContent = Math.round(res.aoeDps).toLocaleString('en-US') + ' /s';
+      if ($('dps-out-aoe-sub')) $('dps-out-aoe-sub').textContent = state.targets + (state.targets === 1 ? ' enemy' : ' enemies') + ' active';
+
+      // Render resonances as crisp bounded pills (fixes image-18.png overflow!)
+      const resEl = $('dps-out-res');
+      if (resEl) {
+        resEl.innerHTML = '';
+        res.resNames.forEach((rn) => {
+          const pill = document.createElement('span');
+          pill.className = 'dps-res-chip';
+          pill.textContent = rn;
+          resEl.appendChild(pill);
+        });
+      }
+      if ($('dps-out-defres')) $('dps-out-defres').textContent = 'DEF ×' + res.avgDefM.toFixed(3) + ' · RES ×' + res.avgResM.toFixed(2) + (res.avgShred > 0 ? ' (-' + res.avgShred + '%)' : '');
+
+      const hasSkirk = state.members.some((m) => m.name === 'Skirk');
+      const riftsRow = $('dps-rifts-row');
+      if (riftsRow) riftsRow.hidden = !hasSkirk;
+      if ($('dps-void-rifts')) $('dps-void-rifts').value = String(state.voidRifts ?? 3);
+      if ($('dps-rifts-val')) {
+        const vr = Number(state.voidRifts ?? 3);
+        $('dps-rifts-val').textContent = vr + ' Rifts (+' + [8,12,16,20][vr] + '% NA)';
+      }
+
+      if ($('dps-enemy-lv')) $('dps-enemy-lv').value = String(state.enemyLv);
+      if ($('dps-enemy-res')) $('dps-enemy-res').value = String(state.enemyRes);
+      if ($('dps-targets')) $('dps-targets').value = String(state.targets);
+      if ($('dps-def-shred')) $('dps-def-shred').value = String(state.defShred);
+      if ($('dps-def-ign')) $('dps-def-ign').value = String(state.defIgn);
+      if ($('dps-rot-override')) $('dps-rot-override').value = String(state.minRot);
+      if ($('dps-fanfare')) $('dps-fanfare').value = String(state.fanfare);
+      if ($('dps-fanfare-val')) $('dps-fanfare-val').textContent = state.fanfare + ' (+' + (state.fanfare * 0.25).toFixed(1) + '% DMG)';
+
+      // Share bar
       const sBar = $('dps-share-bar');
       const sLeg = $('dps-share-legend');
       if (sBar && sLeg) {
-        sBar.innerHTML = '';
-        sLeg.innerHTML = '';
-        res.perMember.forEach((p, i) => {
+        sBar.innerHTML = ''; sLeg.innerHTML = '';
+        res.perMember.forEach((p, idx) => {
           const col = ELEM_COLORS[p.element] || '#d3bc8e';
           const seg = document.createElement('div');
           seg.className = 'dps-share-seg';
-          seg.style.width = p.share.toFixed(1) + '%';
+          seg.style.width = p.share.toFixed(2) + '%';
           seg.style.background = col;
-          seg.style.opacity = String(1 - (i % 2) * 0.14);
-          seg.title = p.name + ': ' + fmtK(p.dps) + '/s (' + p.share.toFixed(1) + '%)';
+          seg.style.opacity = idx % 2 === 1 ? '0.82' : '1';
+          seg.title = p.name + ': ' + Math.round(p.dps).toLocaleString('en-US') + '/s (' + p.share.toFixed(1) + '%)';
           sBar.appendChild(seg);
-          const lg = document.createElement('span');
-          const dot = document.createElement('i'); dot.style.background = col;
-          lg.append(dot, document.createTextNode(p.name + ' ' + p.share.toFixed(1) + '% (' + fmtK(p.dps) + '/s)'));
-          sLeg.appendChild(lg);
+          const sp = document.createElement('span');
+          const sw = document.createElement('i'); sw.style.background = col;
+          sp.append(sw, document.createTextNode(p.name + ' · ' + Math.round(p.dps).toLocaleString('en-US') + '/s (' + p.share.toFixed(1) + '%)'));
+          sLeg.appendChild(sp);
         });
       }
 
-      // Party slot tabs
+      // Active Effects Ledger
+      const fxBox = $('dps-fx-ledger');
+      if (fxBox) {
+        fxBox.innerHTML = '';
+        res.activeEffects.forEach((fx) => {
+          const chip = document.createElement('span');
+          chip.className = 'dps-fx-chip';
+          const st = document.createElement('strong'); st.textContent = fx.tag;
+          chip.append(st, document.createTextNode(' ' + fx.val));
+          fxBox.appendChild(chip);
+        });
+        if (!res.activeEffects.length) {
+          fxBox.textContent = 'Enable Auto Passives / 4pc Sets / Weapon Passives above to apply full kit mechanics.';
+        }
+      }
+      if ($('dps-fx-count')) $('dps-fx-count').textContent = res.activeEffects.length + ' active';
+
+      // Party slots
       const slotsEl = $('dps-slots');
       if (slotsEl) {
         slotsEl.innerHTML = '';
-        res.perMember.forEach((p, i) => {
-          const col = ELEM_COLORS[p.element] || '#d3bc8e';
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'dps-slot';
-          btn.setAttribute('role', 'tab');
-          btn.setAttribute('aria-selected', String(i === activeSlot));
-          btn.style.setProperty('--slot-el', col);
-          btn.innerHTML = '<div class="dps-slot__name">' + p.name + '</div><div class="dps-slot__dps">' + fmtK(p.dps) + '/s</div><div class="dps-slot__share">' + p.share.toFixed(1) + '% · ' + p.element + '</div>';
-          btn.addEventListener('click', () => { activeSlot = i; renderDps(); });
-          slotsEl.appendChild(btn);
+        res.perMember.forEach((p, idx) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'dps-slot';
+          b.setAttribute('role', 'tab');
+          b.setAttribute('aria-selected', String(idx === activeSlot));
+          b.style.setProperty('--slot-el', ELEM_COLORS[p.element] || '#d3bc8e');
+          const nm = document.createElement('div'); nm.className = 'dps-slot__name'; nm.textContent = p.name + ' C' + p.cons;
+          const dp = document.createElement('div'); dp.className = 'dps-slot__dps'; dp.textContent = Math.round(p.dps).toLocaleString('en-US') + ' /s';
+          const sh = document.createElement('div'); sh.className = 'dps-slot__share'; sh.textContent = p.share.toFixed(1) + '% · ' + p.element;
+          b.append(nm, dp, sh);
+          b.addEventListener('click', () => { activeSlot = idx; GenshinSFX.tab(); renderDps(); });
+          slotsEl.appendChild(b);
         });
       }
 
-      // Active member editable fields with official MIT Genshin stat icons
+      // Active member fields (incl. Cons, Talent NA/E/Q, 4pc Artifact Set, Weapon Passive + Refinement!)
       const fieldsEl = $('dps-fields');
       const m = state.members[activeSlot];
       const pm = res.perMember[activeSlot];
       if (fieldsEl && m) {
         fieldsEl.innerHTML = '';
-        const specs = [
-          { k: 'scale',   lbl: 'Scaling Stat', ic: 'atk', type: 'select', opts: ['ATK','HP','DEF'] },
-          { k: 'hp',      lbl: 'Max HP',       ic: 'hp',  step: 100 },
-          { k: 'atk',     lbl: 'Total ATK',    ic: 'atk', step: 10 },
-          { k: 'def',     lbl: 'DEF',          ic: 'def', step: 10 },
-          { k: 'cr',      lbl: 'CRIT Rate %',  ic: 'cr',  step: 0.5 },
-          { k: 'cd',      lbl: 'CRIT DMG %',   ic: 'cd',  step: 1 },
-          { k: 'elemDmg', lbl: 'Elem DMG %',   ic: 'atk', step: 1 },
-          { k: 'em',      lbl: 'Elem Mastery', ic: 'em',  step: 5 },
-          { k: 'er',      lbl: 'ER %',         ic: 'er',  step: 1 }
+        const defs = [
+          { k: 'hp', lbl: 'Max HP', ik: 'hp', step: 100 },
+          { k: 'atk', lbl: 'ATK', ik: 'atk', step: 10 },
+          { k: 'cr', lbl: 'CRIT Rate %', ik: 'cr', step: 0.5 },
+          { k: 'cd', lbl: 'CRIT DMG %', ik: 'cd', step: 1 },
+          { k: 'elemDmg', lbl: 'Elem DMG %', ik: 'atk', step: 0.5 },
+          { k: 'er', lbl: 'ER %', ik: 'er', step: 1 },
+          { k: 'em', lbl: 'EM', ik: 'em', step: 5 },
+          { k: 'cons', lbl: 'Const. (0–6)', ik: 'cr', step: 1, min: 0, max: 6 },
+          { k: 'weapRef', lbl: 'Refine (1–5)', ik: 'atk', step: 1, min: 1, max: 5 },
+          { k: 'tNA', lbl: 'NA Talent', ik: 'atk', step: 1, min: 1, max: 13 },
+          { k: 'tE', lbl: 'Skill Talent', ik: 'atk', step: 1, min: 1, max: 13 },
+          { k: 'tQ', lbl: 'Burst Talent', ik: 'atk', step: 1, min: 1, max: 13 }
         ];
-        specs.forEach((sp) => {
-          const wrap = document.createElement('div');
-          wrap.className = 'dps-field';
-          const lbl = document.createElement('label');
-          lbl.appendChild(makeStatSvg(sp.ic));
-          lbl.appendChild(document.createTextNode(sp.lbl));
-          let inp;
-          if (sp.type === 'select') {
-            inp = document.createElement('select');
-            sp.opts.forEach((o) => {
-              const opt = document.createElement('option');
-              opt.value = o; opt.textContent = o;
-              if (m[sp.k] === o) opt.selected = true;
-              inp.appendChild(opt);
-            });
-            inp.addEventListener('change', () => { m[sp.k] = inp.value; persist(); renderDps(); });
-          } else {
-            inp = document.createElement('input');
-            inp.type = 'number';
-            inp.step = String(sp.step || 1);
-            inp.value = String(m[sp.k] ?? 0);
-            inp.addEventListener('input', () => { m[sp.k] = Number(inp.value) || 0; persist(); renderDps(); });
-          }
-          wrap.append(lbl, inp);
+        defs.forEach((d) => {
+          const wrap = document.createElement('div'); wrap.className = 'dps-field';
+          const lb = document.createElement('label');
+          lb.appendChild(makeStatSvg(d.ik));
+          lb.appendChild(document.createTextNode(d.lbl));
+          const inp = document.createElement('input');
+          inp.type = 'number'; inp.step = String(d.step);
+          if (d.min !== undefined) inp.min = String(d.min);
+          if (d.max !== undefined) inp.max = String(d.max);
+          inp.value = String(m[d.k] ?? 0);
+          inp.addEventListener('input', () => {
+            m[d.k] = Number(inp.value) || 0;
+            persist();
+            renderDps();
+          });
+          wrap.append(lb, inp);
           fieldsEl.appendChild(wrap);
         });
+
+        // 4pc Artifact Set select
+        const aWrap = document.createElement('div'); aWrap.className = 'dps-field dps-field--wide';
+        const aLb = document.createElement('label'); aLb.textContent = '4pc Artifact Set';
+        const aSel = document.createElement('select');
+        ART_SET_OPTIONS.forEach((o) => {
+          const opt = document.createElement('option'); opt.value = o.id; opt.textContent = o.label;
+          if ((m.artSetId || 'mixed') === o.id) opt.selected = true;
+          aSel.appendChild(opt);
+        });
+        aSel.addEventListener('change', () => { m.artSetId = aSel.value; persist(); renderDps(); });
+        aWrap.append(aLb, aSel);
+
+        // Weapon Passive select
+        const wWrap = document.createElement('div'); wWrap.className = 'dps-field dps-field--wide';
+        const wLb = document.createElement('label'); wLb.textContent = 'Weapon Passive';
+        const wSel = document.createElement('select');
+        WEAPON_PASSIVE_OPTIONS.forEach((o) => {
+          const opt = document.createElement('option'); opt.value = o.id; opt.textContent = o.label;
+          if ((m.weapId || 'none') === o.id) opt.selected = true;
+          wSel.appendChild(opt);
+        });
+        wSel.addEventListener('change', () => { m.weapId = wSel.value; persist(); renderDps(); });
+        wWrap.append(wLb, wSel);
+
+        fieldsEl.append(aWrap, wWrap);
       }
+
       if ($('dps-char-formula-note') && pm) {
-        $('dps-char-formula-note').textContent = pm.name + ' effective: ' + pm.scale + ' ' + Math.round(pm.statVal).toLocaleString('en-US') +
-          ' · CR ' + (pm.effCr * 100).toFixed(1) + '% / CD ' + (pm.effCd * 100).toFixed(1) + '% (×' + pm.critMult.toFixed(2) + ')' +
-          ' · DMG ×' + pm.dmgMult.toFixed(2) + ' · RES ×' + pm.resM.toFixed(2) + ' · DPR ' + fmtK(pm.dpr);
+        $('dps-char-formula-note').textContent =
+          pm.name + ' (C' + pm.cons + ', ' + pm.effTNA + '/' + pm.effTE + '/' + pm.effTQ + '): Eff ' + pm.scale + ' ' +
+          Math.round(pm.statVal).toLocaleString('en-US') + ' · Eff CRIT ' + (pm.effCr * 100).toFixed(1) + '%/' +
+          (pm.effCd * 100).toFixed(1) + '% (×' + pm.critMult.toFixed(2) + ') · Base DMG% ×' + pm.dmgMult.toFixed(2) +
+          ' · RES ×' + pm.resM.toFixed(3) + ' (shred -' + pm.shred + '%)';
       }
 
-      // Sync global enemy inputs
-      const setVal = (id, v) => { const e = $(id); if (e && document.activeElement !== e) e.value = String(v); };
-      setVal('dps-enemy-lv', state.enemyLv);
-      setVal('dps-enemy-res', state.enemyRes);
-      setVal('dps-targets', state.targets);
-      setVal('dps-def-shred', state.defShred);
-      setVal('dps-def-ign', state.defIgn);
-      setVal('dps-rot-override', state.minRot);
-      setVal('dps-fanfare', state.fanfare);
-
-      // Buff chips
+      // Buff chips (only visible ones)
       const bList = $('dps-buff-list');
       if (bList) {
         bList.innerHTML = '';
-        DPS_BUFFS.forEach((b) => {
+        DPS_BUFFS.filter((b) => !b.hiddenChip).forEach((b) => {
           const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'dps-buff-chip';
-          btn.setAttribute('aria-pressed', String(Boolean(state.buffs[b.id])));
-          btn.innerHTML = '<i aria-hidden="true"></i>';
-          btn.appendChild(document.createTextNode(b.label));
+          btn.type = 'button'; btn.className = 'dps-buff-chip';
+          btn.setAttribute('aria-pressed', String(Boolean(state.buffs?.[b.id])));
+          const d = document.createElement('i');
+          btn.append(d, document.createTextNode(b.label));
           btn.addEventListener('click', () => {
+            state.buffs = state.buffs || {};
             state.buffs[b.id] = !state.buffs[b.id];
+            GenshinSFX.click();
             persist();
             renderDps();
           });
@@ -8379,74 +10435,85 @@ const CONFIG = {
         });
       }
 
-      // ER sufficiency check
+      // ER check grid
       const erGrid = $('dps-er-grid');
       if (erGrid) {
         erGrid.innerHTML = '';
         res.perMember.forEach((p) => {
           const ok = p.er >= p.reqEr;
           const card = document.createElement('div');
-          card.className = 'dps-er-card';
-          card.innerHTML = '<strong>' + p.name + '</strong>' +
-            '<div>' + p.er.toFixed(0) + '% / <span style="color:#a7b6ce">' + p.reqEr + '%</span></div>' +
-            '<div class="' + (ok ? 'dps-er-ok' : 'dps-er-warn') + '">' + (p.burstCost === 0 ? '0-Energy Q' : (ok ? 'ER Met' : 'Need +' + (p.reqEr - Math.round(p.er)) + '%')) + '</div>';
+          card.className = 'dps-er-card ' + (ok ? 'is-ok' : 'is-warn');
+          card.innerHTML = '<span>' + p.name + '</span><strong>' + Math.round(p.er) + '%</strong><small>' + (p.burstCost === 0 ? '0 Energy (Subtlety)' : (ok ? 'OK · need ~' + p.reqEr + '%' : 'Low · need ~' + p.reqEr + '%')) + '</small>';
           erGrid.appendChild(card);
         });
       }
 
-      // Gantt bar (on-field steps scaled by duration)
+      // Rotation Gantt bars
       const gantt = $('dps-gantt');
       if (gantt) {
         gantt.innerHTML = '';
-        const onField = state.rotation.filter((st) => !st.offField && Number(st.dur) > 0);
-        const sumDur = Math.max(1, onField.reduce((s, st) => s + Number(st.dur || 0), 0));
-        onField.forEach((st) => {
-          const mem = state.members[st.charIdx] || state.members[0];
-          const col = ELEM_COLORS[mem.element] || '#d3bc8e';
-          const blk = document.createElement('div');
-          blk.className = 'dps-gantt-block';
-          blk.style.flex = String(Math.max(0.8, Number(st.dur || 1)));
-          blk.style.background = col;
-          blk.title = mem.name + ' — ' + st.label + ' (' + st.dur + 's, ' + st.mv + '% × ' + st.hits + ')';
-          blk.innerHTML = '<span>' + mem.name.slice(0, 6) + ' ' + st.label + '</span><small>' + Number(st.dur).toFixed(1) + 's</small>';
-          blk.addEventListener('click', () => { activeSlot = Number(st.charIdx || 0); GenshinSFX.click(); renderDps(); });
-          gantt.appendChild(blk);
+        let cursor = 0;
+        state.rotation.forEach((st) => {
+          const mm = state.members[st.charIdx] || state.members[0];
+          const col = ELEM_COLORS[mm?.element] || '#d3bc8e';
+          const bar = document.createElement('div');
+          bar.className = 'dps-gantt__row';
+          const lb = document.createElement('span');
+          lb.textContent = (mm?.name || '?').slice(0, 5) + ' · ' + st.label;
+          const track = document.createElement('div');
+          track.className = 'dps-gantt__track';
+          const fill = document.createElement('i');
+          fill.style.background = col;
+          if (st.offField) {
+            fill.style.left = '8%'; fill.style.width = '84%'; fill.style.opacity = '0.42';
+          } else {
+            const left = (cursor / res.rotLen) * 100;
+            const w = Math.max(3, (Math.max(0.4, Number(st.dur || 1)) / res.rotLen) * 100);
+            fill.style.left = Math.min(96, left).toFixed(1) + '%';
+            fill.style.width = Math.min(100 - left, w).toFixed(1) + '%';
+            cursor += Math.max(0, Number(st.dur || 0));
+          }
+          track.appendChild(fill);
+          const tag = document.createElement('small');
+          tag.textContent = st.offField ? 'Off-field' : (Number(st.dur).toFixed(1) + 's');
+          bar.append(lb, track, tag);
+          gantt.appendChild(bar);
         });
-        if (res.rotLen > sumDur + 0.1) {
-          const pad = document.createElement('div');
-          pad.className = 'dps-gantt-block';
-          pad.style.flex = String((res.rotLen - sumDur).toFixed(1));
-          pad.style.background = '#283349';
-          pad.style.color = '#9fb0ca';
-          pad.innerHTML = '<span>Flex</span><small>' + (res.rotLen - sumDur).toFixed(1) + 's</small>';
-          gantt.appendChild(pad);
-        }
       }
 
-      // Editable rotation rows
+      // Editable rotation rows (with Damage Type selector NA/CA/E/Q!)
       const rRows = $('dps-rot-rows');
+      if ($('dps-rot-steps-count')) $('dps-rot-steps-count').textContent = String(state.rotation.length);
       if (rRows) {
         rRows.innerHTML = '';
         state.rotation.forEach((st, idx) => {
           const row = document.createElement('div');
-          row.className = 'dps-rot-row';
+          row.className = 'dps-rot-row dps-rot-row--typed';
 
           const cSel = document.createElement('select');
-          state.members.forEach((mem, mi) => {
-            const o = document.createElement('option');
-            o.value = String(mi); o.textContent = mem.name;
+          state.members.forEach((mm, mi) => {
+            const o = document.createElement('option'); o.value = String(mi); o.textContent = mm.name;
             if (mi === Number(st.charIdx)) o.selected = true;
             cSel.appendChild(o);
           });
           cSel.addEventListener('change', () => { st.charIdx = Number(cSel.value); persist(); renderDps(); });
 
           const lblIn = document.createElement('input');
-          lblIn.type = 'text'; lblIn.value = st.label || 'Action'; lblIn.title = 'Action label';
-          lblIn.addEventListener('change', () => { st.label = lblIn.value; persist(); renderDps(); });
+          lblIn.type = 'text'; lblIn.value = st.label || ''; lblIn.placeholder = 'Action';
+          lblIn.addEventListener('input', () => { st.label = lblIn.value; persist(); });
+
+          const dtSel = document.createElement('select');
+          dtSel.title = 'Damage Type (determines Talent & 4pc bonus)';
+          [['NA','NA'], ['CA','CA'], ['E','Skill'], ['Q','Burst']].forEach(([dv, dl]) => {
+            const o = document.createElement('option'); o.value = dv; o.textContent = dl;
+            if ((st.dtype || 'NA') === dv) o.selected = true;
+            dtSel.appendChild(o);
+          });
+          dtSel.addEventListener('change', () => { st.dtype = dtSel.value; persist(); renderDps(); });
 
           const mvIn = document.createElement('input');
-          mvIn.type = 'number'; mvIn.step = '1'; mvIn.value = String(st.mv); mvIn.title = 'Talent MV%';
-          mvIn.addEventListener('input', () => { st.mv = Number(mvIn.value) || 0; persist(); renderDps(); });
+          mvIn.type = 'number'; mvIn.min = '1'; mvIn.max = '9999'; mvIn.step = '0.5'; mvIn.value = String(st.mv); mvIn.title = 'Lv.10 MV % per hit';
+          mvIn.addEventListener('input', () => { st.mv = Math.max(0, Number(mvIn.value) || 0); persist(); renderDps(); });
 
           const hitIn = document.createElement('input');
           hitIn.type = 'number'; hitIn.min = '1'; hitIn.max = '40'; hitIn.value = String(st.hits); hitIn.title = 'Hit count';
@@ -8475,13 +10542,12 @@ const CONFIG = {
           del.type = 'button'; del.className = 'dps-rot-del'; del.textContent = '×'; del.title = 'Remove step';
           del.addEventListener('click', () => { state.rotation.splice(idx, 1); persist(); renderDps(); });
 
-          row.append(cSel, lblIn, mvIn, hitIn, durIn, rxSel, del);
+          row.append(cSel, lblIn, dtSel, mvIn, hitIn, durIn, rxSel, del);
           rRows.appendChild(row);
         });
       }
     }
 
-    // Bind global controls
     const bindNum = (id, key) => {
       const e = $(id);
       if (e) e.addEventListener('input', () => { state[key] = Number(e.value) || 0; persist(); renderDps(); });
@@ -8493,11 +10559,13 @@ const CONFIG = {
     bindNum('dps-def-ign', 'defIgn');
     bindNum('dps-rot-override', 'minRot');
     bindNum('dps-fanfare', 'fanfare');
+    bindNum('dps-void-rifts', 'voidRifts');
 
     document.querySelectorAll('.dps-preset-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         state = buildDpsPreset(btn.dataset.preset || 'enka');
         activeSlot = 0;
+        GenshinSFX.tab();
         persist();
         renderDps();
       });
@@ -8511,7 +10579,7 @@ const CONFIG = {
     });
 
     $('dps-add-step-btn')?.addEventListener('click', () => {
-      state.rotation.push({ charIdx: activeSlot, label: 'Skill / NA', mv: 240, hits: 2, dur: 1.8, react: 'none', offField: false });
+      state.rotation.push({ charIdx: activeSlot, label: 'Skill / NA', dtype: 'NA', mv: 215, hits: 2, dur: 1.5, react: 'none', offField: false });
       persist();
       renderDps();
     });
@@ -8526,7 +10594,8 @@ const CONFIG = {
       const summary = [
         'Team DPS Summary (' + state.preset + ' · ' + res.rotLen.toFixed(1) + 's rot)',
         'Expected Team DPS: ' + Math.round(res.teamDps).toLocaleString('en-US') + '/s (DPR ' + Math.round(res.totalDpr).toLocaleString('en-US') + ')',
-        'Breakdown: ' + res.perMember.map((p) => p.name + ' ' + Math.round(p.dps).toLocaleString('en-US') + '/s (' + p.share.toFixed(1) + '%)').join(' | ')
+        'Breakdown: ' + res.perMember.map((p) => p.name + ' C' + p.cons + ' ' + Math.round(p.dps).toLocaleString('en-US') + '/s (' + p.share.toFixed(1) + '%)').join(' | '),
+        'Active Effects: ' + res.activeEffects.map((f) => f.tag + ' ' + f.val).join('; ')
       ].join('\n');
       try { await navigator.clipboard.writeText(summary); } catch {}
       GenshinSFX.copy();
@@ -8542,6 +10611,7 @@ const CONFIG = {
   setupNav();
   hydrateStatic();
   renderGenshinPartyStrip();
+  renderAkashaBoard();
   setupShowcase();
   setupGenshinCharScreen();
   setupPhaseBanners();
