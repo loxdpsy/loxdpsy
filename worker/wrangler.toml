@@ -1,0 +1,24 @@
+# Cloudflare Worker config for Option B (live cached Enka.Network proxy)
+#
+# Deploy from the repo root:
+#   cd worker
+#   npx wrangler secret put GENSHIN_UID   # paste your 9- or 10-digit UID (public, or put under [vars])
+#   npx wrangler deploy
+#
+# Then paste the deployed workers.dev URL into CONFIG.enkaWorkerUrl in index.html.
+
+name = "loxdpsy-enka-proxy"
+main = "enka-proxy.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Comma-separated list of allowed browser origins for CORS
+ALLOWED_ORIGIN = "https://loxdpsy.github.io"
+# Descriptive User-Agent requested by Enka.Network
+USER_AGENT = "loxdpsy-enka-worker/1.0 (+https://loxdpsy.github.io/loxdpsy/)"
+# Keep false so your Worker cannot be abused as an open proxy for arbitrary UIDs
+ALLOW_QUERY_UID = "false"
+# Set "true" to omit the UID string from JSON responses
+HIDE_UID = "false"
+# Optional: you can also store GENSHIN_UID here instead of using `wrangler secret put`:
+# GENSHIN_UID = "700123456"
