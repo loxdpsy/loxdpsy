@@ -1,4 +1,4 @@
-name: Sync Genshin Profile, Banners & Codes
+name: Sync Genshin Profile, Banners, Maintenance & Codes
 
 on:
   schedule:
@@ -11,7 +11,7 @@ on:
         required: false
         type: string
       force:
-        description: 'Rewrite timestamps even if stats/banners/codes have not changed'
+        description: 'Rewrite timestamps even if stats/banners/maintenance/codes have not changed'
         required: false
         default: false
         type: boolean
@@ -36,7 +36,7 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Sync Enka profile, banner countdown, livestream & codes
+      - name: Sync Enka profile, showcase, banner, maintenance, livestream & codes
         env:
           GENSHIN_UID: ${{ inputs.uid || vars.GENSHIN_UID || '675891424' }}
           FORCE_SYNC: ${{ inputs.force }}
@@ -47,14 +47,14 @@ jobs:
             node scripts/sync-genshin.mjs
           fi
 
-      - name: Commit updated site & profile README if changed
+      - name: Commit updated site, README & dynamic SVG cards if changed
         run: |
-          if git diff --quiet -- index.html README.md; then
+          if git diff --quiet -- index.html README.md .github/assets/; then
             echo "No changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html README.md
-          git commit -m "chore: auto-sync Genshin stats, banner countdown & codes"
+          git add index.html README.md .github/assets/*.svg
+          git commit -m "chore: auto-sync Genshin stats, showcase, timers & SVG cards"
           git push

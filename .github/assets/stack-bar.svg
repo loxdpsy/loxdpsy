@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 112" width="960" height="112" role="img" aria-label="Technology Stack">
+  <rect x="1" y="1" width="958" height="110" rx="11" fill="#1c273e" stroke="#364a6e" stroke-width="1.2"/>
+  <rect x="24" y="1" width="96" height="2.5" fill="#d8c394"/>
+
+  <!-- Column 1: Edge & Cloud (x=24..314) -->
+  <text x="24" y="28" fill="#d8c394" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700" letter-spacing="1.3">EDGE &amp; CLOUD</text>
+  <rect x="24" y="40" width="138" height="26" rx="6" fill="#141d30" stroke="#334668" stroke-width="0.9"/>
+  <text x="93" y="57" text-anchor="middle" fill="#f2ece1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Cloudflare Workers</text>
+  <rect x="170" y="40" width="66" height="26" rx="6" fill="#141d30" stroke="#334668" stroke-width="0.9"/>
+  <text x="203" y="57" text-anchor="middle" fill="#cde4ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">D1 SQL</text>
+  <rect x="244" y="40" width="66" height="26" rx="6" fill="#141d30" stroke="#334668" stroke-width="0.9"/>
+  <text x="277" y="57" text-anchor="middle" fill="#cde4ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">R2</text>
+  <rect x="24" y="72" width="144" height="24" rx="6" fill="#141d30" stroke="#2c3d5c" stroke-width="0.9"/>
+  <text x="96" y="88" text-anchor="middle" fill="#b4c3d9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">Durable Objects</text>
+  <rect x="176" y="72" width="134" height="24" rx="6" fill="#141d30" stroke="#2c3d5c" stroke-width="0.9"/>
+  <text x="243" y="88" text-anchor="middle" fill="#b4c3d9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">GitHub Pages</text>
+
+  <line x1="330" y1="22" x2="330" y2="92" stroke="#2f4162" stroke-width="1"/>
+
+  <!-- Column 2: Languages & Clients (x=348..638) -->
+  <text x="348" y="28" fill="#7eb8f7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700" letter-spacing="1.3">LANGUAGES &amp; CLIENTS</text>
+  <rect x="348" y="40" width="96" height="26" rx="6" fill="#141d30" stroke="#334668" stroke-width="0.9"/>
+  <text x="396" y="57" text-anchor="middle" fill="#f2ece1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">TypeScript</text>
+  <rect x="452" y="40" width="90" height="26" rx="6" fill="#141d30" stroke="#334668" stroke-width="0.9"/>
+  <text x="497" y="57" text-anchor="middle" fill="#f2ece1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Kotlin</text>
+  <rect x="550" y="40" width="84" height="26" rx="6" fill="#141d30" stroke="#334668" stroke-width="0.9"/>
+  <text x="592" y="57" text-anchor="middle" fill="#f2ece1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Rust</text>
+  <rect x="348" y="72" width="104" height="24" rx="6" fill="#141d30" stroke="#2c3d5c" stroke-width="0.9"/>
+  <text x="400" y="88" text-anchor="middle" fill="#b4c3d9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">Node.js / JS</text>
+  <rect x="460" y="72" width="174" height="24" rx="6" fill="#141d30" stroke="#2c3d5c" stroke-width="0.9"/>
+  <text x="547" y="88" text-anchor="middle" fill="#b4c3d9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">Jetpack Compose · egui</text>
+
+  <line x1="654" y1="22" x2="654" y2="92" stroke="#2f4162" stroke-width="1"/>
+
+  <!-- Column 3: Web & Automation (x=672..936) -->
+  <text x="672" y="28" fill="#d8c394" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700" letter-spacing="1.3">WEB &amp; AUTOMATION</text>
+  <rect x="672" y="40" width="118" height="26" rx="6" fill="#141d30" stroke="#334668" stroke-width="0.9"/>
+  <text x="731" y="57" text-anchor="middle" fill="#f2ece1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">HTML / CSS / SVG</text>
+  <rect x="798" y="40" width="138" height="26" rx="6" fill="#141d30" stroke="#334668" stroke-width="0.9"/>
+  <text x="867" y="57" text-anchor="middle" fill="#cde4ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">GitHub Actions</text>
+  <rect x="672" y="72" width="132" height="24" rx="6" fill="#141d30" stroke="#2c3d5c" stroke-width="0.9"/>
+  <text x="738" y="88" text-anchor="middle" fill="#b4c3d9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">WebExtensions</text>
+  <rect x="812" y="72" width="124" height="24" rx="6" fill="#141d30" stroke="#2c3d5c" stroke-width="0.9"/>
+  <text x="874" y="88" text-anchor="middle" fill="#b4c3d9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">Offline-First Sync</text>
+</svg>
