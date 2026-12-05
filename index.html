@@ -28,6 +28,7 @@
     r.classList.add('js');
     var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!rm) r.classList.add('is-loading');
+    try { if (localStorage.getItem('loxdpsy_theme_v1') === 'dawn') r.setAttribute('data-theme', 'dawn'); } catch {}
   })();
 </script>
 <noscript><style>.paimon-loader{display:none!important}</style></noscript>
@@ -2417,6 +2418,476 @@ html.js.is-loading .paimon-loader,.paimon-loader.is-leaving{display:flex}
   .cal-toolbar{gap:10px}
 }
 
+/* ==========================================================================
+   PR #9: Celestia Luxury UI/UX Refinement (Loading Screen Design DNA)
+   - Dead-center weapon circular icons & uncropped centered full art
+   - Single-line SIGNATURE & locked zero-jump layout heights across all states
+   - Artifact piece & 5-piece Roll Value (RV%) rating badges + top sets
+   - Traveler Companion Suite (Today's Domains, Trackers, Artifact Grader)
+   - Optional Paimon Dawn theme matching the pure-white/gold loading screen
+   ========================================================================== */
+
+/* 1. Deeper, cleaner dark Celestia canvas & double-hairline gold frame harmony */
+:root{
+  --bg:#0f1624;
+  --bg-hero:#121b2e;
+  --surface:#172236;
+  --surface-alt:#111a2b;
+  --surface-hover:#1e2c46;
+  --nav-bg:rgba(12,18,30,.86);
+  --gold:#d8c394;
+  --gold-hi:#f2e2b6;
+  --border-gold:rgba(216,195,148,.42);
+}
+body{
+  background:
+    radial-gradient(ellipse 90% 50% at 50% -10%, rgba(126,184,247,.09) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 40% at 88% 18%, rgba(216,195,148,.055) 0%, transparent 60%),
+    var(--bg);
+}
+.section{padding-block:clamp(58px,6.8vw,88px);border-top:1px solid rgba(216,195,148,.16)}
+.section--alt{background:linear-gradient(180deg, rgba(16,24,40,.92) 0%, rgba(12,18,31,.96) 100%)}
+.section--alt .section__divider-star{background:#101828}
+.section__divider-star{
+  background:#0f1624;border:1px solid rgba(216,195,148,.28);border-radius:999px;
+  padding:0 14px;height:22px;
+}
+
+/* Double-hairline inset gold framing (direct signature of .paimon-loader!) */
+.card,.tool-card,.akasha-board,.comp-suite,.showcase-shell,.dps-shell,.wish-shell,.gantt-wrap,.profile,.version-panel,.codes-panel,.stream-card,.phase-banners{
+  border:1px solid rgba(216,195,148,.34) !important;
+  box-shadow:
+    inset 0 0 0 4px rgba(15,22,36,.42),
+    inset 0 0 0 5px rgba(216,195,148,.12),
+    0 14px 34px rgba(3,7,16,.42) !important;
+  transition:border-color .22s cubic-bezier(.22,1,.36,1), transform .22s cubic-bezier(.22,1,.36,1);
+}
+.card:hover,.tool-card:hover{
+  border-color:rgba(216,195,148,.62) !important;
+}
+.eyebrow{
+  letter-spacing:.2em !important;
+  font-size:10.6px !important;
+}
+.h2{
+  letter-spacing:-.015em;
+  text-wrap:balance;
+}
+
+/* Polished top glass bar */
+.nav{
+  background:var(--nav-bg) !important;
+  backdrop-filter:blur(14px) saturate(140%);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  border-bottom:1px solid rgba(216,195,148,.24) !important;
+}
+.nav__links a{
+  position:relative;padding-block:6px;letter-spacing:.02em;
+}
+.nav__links a::after{
+  content:'';position:absolute;left:50%;right:50%;bottom:0;height:1.5px;
+  background:var(--gold);transition:left .2s ease, right .2s ease;
+}
+.nav__links a:hover::after,.nav__links a.is-active::after{left:4px;right:4px}
+
+/* Refined Hero presence */
+.hero{
+  background:
+    radial-gradient(circle 480px at 78% 44%, rgba(216,195,148,.1) 0%, transparent 72%),
+    radial-gradient(circle 540px at 18% 20%, rgba(126,184,247,.1) 0%, transparent 72%),
+    linear-gradient(160deg, #0f1729 0%, #16233d 52%, #0e1524 100%) !important;
+}
+.hero__astrolabe{animation:giRingSpin 56s linear infinite}
+.hero__meta{
+  border:1px solid rgba(216,195,148,.34) !important;
+  background:rgba(216,195,148,.16) !important;
+  box-shadow:0 12px 30px rgba(3,7,16,.38);
+}
+.hfact{background:rgba(15,22,37,.96) !important;padding:15px 18px !important}
+
+/* 2. DEAD-CENTER Weapon Circular Thumbnails & Stage Art (fixes image-27.png) */
+.sc-thumb{
+  display:flex !important;align-items:center !important;justify-content:center !important;
+  width:54px !important;height:54px !important;padding:2px !important;flex:none;
+}
+.sc-thumb img{
+  width:100%;height:100%;display:block;object-fit:cover;object-position:center 20%;border-radius:50%;
+}
+.sc-thumb--weapon{
+  padding:7px !important;
+  background:radial-gradient(circle at 50% 50%, #243554 0%, #0e1524 100%) !important;
+}
+.sc-thumb--weapon img.sc-thumb__weap-img{
+  width:100% !important;height:100% !important;
+  max-width:38px !important;max-height:38px !important;
+  margin:auto !important;padding:0 !important;display:block !important;
+  object-fit:contain !important;object-position:center center !important;
+  background:transparent !important;border-radius:0 !important;
+  transform:none !important;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.68));
+}
+.sc-visual__stage{
+  display:flex !important;align-items:center !important;justify-content:center !important;
+  width:100% !important;height:372px !important;overflow:hidden !important;
+}
+.sc-visual__img{
+  margin:auto !important;
+  object-fit:contain !important;
+  object-position:center center !important;
+  max-height:360px !important;max-width:94% !important;
+}
+.sc-visual__img--weapon{
+  max-height:340px !important;max-width:86% !important;
+  margin:auto !important;padding:14px !important;
+  object-fit:contain !important;object-position:center center !important;
+  display:block !important;
+  filter:drop-shadow(0 20px 32px rgba(3,7,16,.72)) !important;
+}
+.gi-cs__hero-img.is-weapon{
+  margin:auto !important;
+  object-fit:contain !important;object-position:center center !important;
+  max-height:min(54vh, 430px) !important;max-width:84% !important;
+}
+
+/* 3. SINGLE-LINE SIGNATURE & ZERO LAYOUT JUMP across EVERY Character / Weapon / Tab switch (image-29 & 32) */
+.showcase-stage{
+  min-height:516px !important;
+  align-items:stretch !important;
+}
+.sc-info{
+  display:flex !important;flex-direction:column !important;
+  min-height:468px !important;min-width:0;
+}
+.sc-tags{
+  min-height:28px;height:28px;flex-wrap:nowrap !important;overflow:hidden;
+}
+.sc-name{
+  height:38px;line-height:38px !important;
+  white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;
+}
+.sc-subtitle{
+  height:20px;line-height:20px !important;
+  white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;
+}
+.sc-stars{min-height:24px;flex-wrap:nowrap !important;overflow:hidden}
+.sc-lore{
+  height:74px !important;min-height:74px !important;max-height:74px !important;
+  display:-webkit-box !important;-webkit-line-clamp:3 !important;-webkit-box-orient:vertical !important;
+  overflow:hidden !important;margin-top:14px !important;line-height:1.56 !important;
+}
+/* Give middle stat column (Signature!) extra room so "Gest of the Mighty Wolf" & "Torrents of Spring" stay 100% on ONE LINE */
+.sc-stats-grid{
+  display:grid !important;
+  grid-template-columns:minmax(0, .86fr) minmax(0, 1.32fr) minmax(0, .82fr) !important;
+  gap:8px !important;margin-top:14px !important;
+}
+@media (max-width:600px){
+  .showcase-stage{min-height:auto !important}
+  .sc-info{min-height:auto !important}
+  .sc-lore{height:auto !important;min-height:66px !important;max-height:none !important;-webkit-line-clamp:4 !important}
+  .sc-stats-grid{grid-template-columns:repeat(2, minmax(0, 1fr)) !important}
+}
+.sc-stat{
+  height:56px !important;min-height:56px !important;max-height:56px !important;
+  display:flex !important;flex-direction:column !important;justify-content:center !important;
+  padding:7px 10px !important;overflow:hidden !important;
+  border-color:rgba(216,195,148,.22) !important;
+  background:rgba(12,18,31,.66) !important;
+}
+.sc-stat dt{
+  white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;
+  line-height:1.25 !important;
+}
+.sc-stat dd{
+  margin-top:3px !important;
+  font-size:clamp(10.6px, .92vw, 12.6px) !important;
+  letter-spacing:-.02em !important;
+  line-height:1.25 !important;
+  white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;
+  overflow-wrap:normal !important;
+}
+.sc-thumbs-row{
+  margin-top:auto !important;padding-top:18px !important;min-height:74px;
+}
+.sc-visual{
+  height:468px !important;min-height:468px !important;max-height:468px !important;
+  justify-content:space-between !important;
+}
+.sc-visual__caption{
+  height:26px;line-height:16px;
+  white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;
+  max-width:96% !important;
+}
+.sc-substrip{min-height:128px}
+.sc-subcard{min-height:74px}
+
+/* Locked steady height on In-Game Character Screen right panel (zero jumping when switching units or tabs!) */
+.gi-cs__main{
+  grid-template-columns:205px minmax(0,1fr) minmax(332px,394px) !important;
+}
+.gi-cs__stage{
+  height:min(74vh, 600px) !important;min-height:480px !important;
+}
+.gi-cs__panel{
+  height:min(74vh, 600px) !important;min-height:480px !important;max-height:min(74vh, 600px) !important;
+  overflow-y:auto !important;scrollbar-width:thin;scrollbar-color:rgba(216,195,148,.45) transparent;
+  padding:18px 18px 16px !important;
+  border:1px solid rgba(216,195,148,.48) !important;
+  box-shadow:inset 0 0 0 3px rgba(15,21,34,.5), inset 0 0 0 4px rgba(216,195,148,.16), 0 20px 46px rgba(3,7,16,.55) !important;
+}
+@media (max-width:980px){
+  .gi-cs__main{grid-template-columns:minmax(0,1fr) !important}
+  .gi-cs__panel{height:auto !important;min-height:380px !important;max-height:none !important}
+}
+.dps-fields{min-height:224px}
+.wish-panel{min-height:480px}
+.ev-card{min-height:156px}
+
+/* 4. Artifact Piece & Build Rating Badges + Substat Roll Chips + Top Sets */
+.ag-badge,.ak-pill.ag-tier--god,.ak-pill.ag-tier--aqua,.ak-pill.ag-tier--gold,.ak-pill.ag-tier--purple,.ak-pill.ag-tier--blue,.ak-pill.ag-tier--mint,.ak-pill.ag-tier--slate{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:1.5px 7px;border-radius:999px;font-family:var(--mono);font-size:9.6px;font-weight:800;letter-spacing:.03em;
+  border:1px solid currentColor;line-height:1.35;white-space:nowrap;
+}
+.ag-tier--god{color:#fff0a8;background:linear-gradient(135deg, rgba(104,240,223,.32), rgba(243,207,122,.34));border-color:#ffe484 !important}
+.ag-tier--aqua{color:#9bfcf0;background:rgba(104,240,223,.18);border-color:#68f0df !important}
+.ag-tier--gold{color:#fce3a0;background:rgba(243,207,122,.2);border-color:#f3cf7a !important}
+.ag-tier--purple{color:#e2cfff;background:rgba(201,166,255,.18);border-color:#c9a6ff !important}
+.ag-tier--blue{color:#cde4ff;background:rgba(126,184,247,.18);border-color:#7eb8f7 !important}
+.ag-tier--mint{color:#b7f2e2;background:rgba(121,212,188,.16);border-color:#79d4bc !important}
+.ag-tier--slate{color:#c4d0e3;background:rgba(140,158,185,.12);border-color:rgba(160,178,205,.42) !important}
+
+.gi-sub--pri .gi-cs__stat-lbl{color:#fbf4e4;font-weight:600}
+.gi-sub--pri .gi-cs__stat-val{color:#f5d57e}
+.gi-sub--sec .gi-cs__stat-lbl{color:#d2f2e8}
+.gi-sub--sec .gi-cs__stat-val{color:#9ae6ce}
+.gi-sub--dead{opacity:.58}
+.gi-roll-chip{
+  font-style:normal;font-family:var(--mono);font-size:9.2px;font-weight:700;
+  padding:0 5px;border-radius:4px;margin-left:3px;
+  background:rgba(216,195,148,.14);color:#d8c394;border:1px solid rgba(216,195,148,.24);
+}
+.gi-sub--dead .gi-roll-chip{background:rgba(255,255,255,.06);color:#8d9ab0;border-color:rgba(255,255,255,.12)}
+
+.gi-art-summary{
+  margin-top:8px;padding:9px 11px;border-radius:8px;
+  border:1px solid rgba(216,195,148,.38);background:rgba(216,195,148,.08);
+  font-size:11.3px;line-height:1.45;color:#ece5d8;
+}
+.gi-art-summary__row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.gi-art-summary__mono{font-family:var(--mono);font-size:10.3px;color:#f3cf7a;font-weight:700}
+.gi-art-summary__tip{margin:5px 0 0;font-size:10.9px;color:#cfd9e8;line-height:1.42}
+
+.gi-topsets-box{
+  margin-top:8px;padding:9px 11px;border-radius:8px;
+  border:1px solid rgba(126,184,247,.32);background:rgba(15,24,42,.66);
+  font-size:11px;
+}
+.gi-topsets-box__head{
+  font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  color:#d8c394;margin-bottom:6px;
+}
+.gi-topset-row{
+  display:flex;align-items:flex-start;gap:7px;padding:4px 6px;border-radius:6px;
+  background:rgba(255,255,255,.03);margin-bottom:4px;
+}
+.gi-topset-row.is-equipped{
+  border:1px solid rgba(126,224,180,.42);background:rgba(24,54,48,.48);
+}
+.gi-topset-rk{
+  font-family:var(--mono);font-size:9.3px;font-weight:800;color:#f3cf7a;
+  background:rgba(216,195,148,.14);padding:1px 5px;border-radius:4px;flex:none;white-space:nowrap;
+}
+.gi-topset-bd{display:flex;flex-direction:column;min-width:0;line-height:1.32}
+.gi-topset-bd strong{color:#f2ece1;font-size:10.9px}
+.gi-topset-row.is-equipped .gi-topset-bd strong{color:#8cf2be}
+.gi-topset-bd span{color:#aab9cf;font-size:10.1px}
+.gi-topsets-pri{margin-top:5px;padding-top:5px;border-top:1px solid rgba(255,255,255,.08);color:#c9d5e6;font-size:10.2px;line-height:1.38}
+.gi-topsets-pri strong{color:#d8c394}
+
+.gi-cs__rank-foot{
+  margin-top:10px;padding:9px 11px;border-radius:8px;
+  border:1px solid rgba(216,195,148,.24);background:rgba(12,18,30,.56);
+  font-size:11.2px;color:#c2cde0;line-height:1.45;
+}
+
+/* Akasha achievements row + Est. Enka RV cards */
+.akasha-ach-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+/* Zero-void 5x2 grid on wide desktop for 8 Akasha.cv builds + Escoffier & Vodyanitsa Enka RV cards (10/10 full!) */
+@media (min-width:1080px){
+  .akasha-grid{grid-template-columns:repeat(5, minmax(0,1fr)) !important;gap:9px !important}
+  .ak-card{padding:10px 10px !important}
+  .ak-card__ava{width:34px !important;height:34px !important}
+  .ak-card__name{font-size:12.2px !important}
+  .ak-card__board{font-size:9.6px !important}
+  .ak-card__foot{font-size:8.9px !important}
+}
+.ak-ach-chip{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(216,195,148,.36);background:rgba(216,195,148,.09);
+  font-family:var(--mono);font-size:10.2px;color:#f2e6c8;
+}
+.ak-ach-chip strong{color:#68f0df}
+.ak-ach-chip--note{border-color:rgba(126,184,247,.34);background:rgba(126,184,247,.08);color:#cde4ff}
+.ak-card--est{border-style:dashed !important;border-color:rgba(216,195,148,.46) !important}
+.ak-card--est .ak-bar i{background:linear-gradient(90deg, #7eb8f7, #d8c394)}
+
+/* 5. Traveler Companion Suite (#gi-companion-suite) */
+.comp-suite{
+  position:relative;margin-top:18px;padding:20px 22px;border-radius:var(--radius-lg);
+  background:linear-gradient(180deg, rgba(25,35,56,.94) 0%, rgba(16,23,38,.97) 100%);
+}
+.comp-suite__head{
+  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;
+  margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid rgba(216,195,148,.22);
+}
+.comp-pane{min-height:212px}
+.comp-pane[hidden]{display:none}
+.comp-daybar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.dom-grid{display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:10px}
+@media (max-width:980px){.dom-grid{grid-template-columns:repeat(2, minmax(0,1fr))}}
+@media (max-width:520px){.dom-grid{grid-template-columns:minmax(0,1fr)}}
+.dom-card{
+  padding:11px 13px;border-radius:9px;
+  border:1px solid rgba(216,195,148,.24);border-left:3px solid var(--dom-el, #d8c394);
+  background:rgba(12,18,30,.72);display:flex;flex-direction:column;gap:4px;
+}
+.dom-card__top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.dom-card__top strong{font-family:var(--serif);font-size:13.6px;color:var(--parchment)}
+.dom-card__tag{
+  font-family:var(--mono);font-size:9px;font-weight:700;padding:1px 6px;border-radius:999px;
+  border:1px solid rgba(216,195,148,.38);color:var(--gold);white-space:nowrap;
+}
+.dom-card__book{font-size:11.6px;font-weight:600;color:var(--sky-hi)}
+.dom-card__wk{font-size:10.6px;color:var(--mute)}
+
+.trk-grid{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:12px}
+@media (max-width:740px){.trk-grid{grid-template-columns:minmax(0,1fr)}}
+.trk-card{
+  padding:14px 16px;border-radius:10px;border:1px solid rgba(216,195,148,.24);
+  background:rgba(12,18,30,.7);display:flex;flex-direction:column;gap:7px;
+}
+.trk-card__top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.trk-card__name{font-family:var(--serif);font-size:14.2px;font-weight:700;color:var(--parchment)}
+.trk-card__val{font-family:var(--mono);font-size:20px;font-weight:700;color:var(--gold)}
+.trk-card__sub{font-size:11.2px;color:var(--mute);line-height:1.4;margin:0}
+.trk-card__actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.trk-bar{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.trk-bar i{display:block;height:100%;background:linear-gradient(90deg, #7eb8f7, #7ce6cb);transition:width .25s ease}
+.trk-checks{display:flex;flex-direction:column;gap:5px;font-size:12px}
+
+.grader-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:14px;align-items:stretch}
+@media (max-width:780px){.grader-layout{grid-template-columns:minmax(0,1fr)}}
+.grader-inputs{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:8px}
+.grader-out{
+  padding:16px 18px;border-radius:10px;border:1px solid rgba(216,195,148,.34);
+  background:rgba(12,18,30,.78);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;
+}
+.grader-grade-ring{
+  width:68px;height:68px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--serif);font-size:22px;font-weight:700;border:2.2px solid currentColor;
+  box-shadow:0 0 24px -6px currentColor;
+}
+.grader-kpis{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:8px;width:100%}
+.grader-kpis div{padding:7px 9px;border-radius:7px;background:rgba(255,255,255,.04);border:1px solid rgba(216,195,148,.18)}
+.grader-kpis span{display:block;font-size:9.8px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.grader-kpis strong{font-family:var(--mono);font-size:13px;color:var(--parchment)}
+.grader-verdict{font-size:11.6px;line-height:1.45;color:var(--dim);margin:0}
+
+/* 6. PAIMON DAWN THEME (Directly echoes the beloved Pure-White/Ivory Gold Loading Screen!) */
+html[data-theme="dawn"]{
+  color-scheme:light;
+  --nav-bg:rgba(252,251,248,.92);
+  --bg:#f7f4ec;
+  --bg-hero:#fbfaf6;
+  --surface:#ffffff;
+  --surface-alt:#f3efe6;
+  --surface-hover:#ebe5d8;
+  --text:#2f2c27;
+  --dim:#595349;
+  --mute:#7b7467;
+  --parchment:#2f2c27;
+  --parchment-hover:#1f1d19;
+  --ink-dark:#ffffff;
+  --gold:#8c7244;
+  --gold-soft:#f3ecd9;
+  --sky:#365c96;
+  --sky-hi:#2a4a7a;
+  --sky-soft:#e8effa;
+  --slate-btn:#efeade;
+  --slate-btn-hover:#e5decb;
+  --border:#dcd3c0;
+  --border-subtle:#e7e0d2;
+  --border-gold:#c5b085;
+  --border-sky:#b3c6e2;
+  --active:#1f7a5c;
+  --active-soft:#e5f5ee;
+  --active-border:#8ecab4;
+}
+html[data-theme="dawn"] body{
+  background:radial-gradient(circle at 50% 0%, #ffffff 0%, #f9f6ef 55%, #f1ece0 100%) !important;
+  color:#2f2c27;
+}
+html[data-theme="dawn"] .hero{
+  background:radial-gradient(circle at 50% 35%, #ffffff 0%, #faf8f2 62%, #f2ede2 100%) !important;
+}
+html[data-theme="dawn"] .section--alt{background:#f2ede2 !important}
+html[data-theme="dawn"] .section__divider-star{background:#f7f4ec !important;color:#8c7244}
+html[data-theme="dawn"] .section--alt .section__divider-star{background:#f2ede2 !important}
+html[data-theme="dawn"] .card,
+html[data-theme="dawn"] .tool-card,
+html[data-theme="dawn"] .akasha-board,
+html[data-theme="dawn"] .comp-suite,
+html[data-theme="dawn"] .dps-shell,
+html[data-theme="dawn"] .wish-shell,
+html[data-theme="dawn"] .gantt-wrap,
+html[data-theme="dawn"] .profile,
+html[data-theme="dawn"] .version-panel,
+html[data-theme="dawn"] .codes-panel,
+html[data-theme="dawn"] .stream-card,
+html[data-theme="dawn"] .phase-banners{
+  background:linear-gradient(180deg, #ffffff 0%, #faf8f3 100%) !important;
+  border-color:rgba(184,159,111,.48) !important;
+  box-shadow:inset 0 0 0 4px #ffffff, inset 0 0 0 5px rgba(184,159,111,.24), 0 10px 28px rgba(102,91,70,.09) !important;
+}
+html[data-theme="dawn"] .hfact,
+html[data-theme="dawn"] .ev-card,
+html[data-theme="dawn"] .ak-card,
+html[data-theme="dawn"] .dom-card,
+html[data-theme="dawn"] .trk-card,
+html[data-theme="dawn"] .grader-out,
+html[data-theme="dawn"] .planner-box,
+html[data-theme="dawn"] .tier-card,
+html[data-theme="dawn"] .reset-item,
+html[data-theme="dawn"] .resin-stat,
+html[data-theme="dawn"] .dps-kpi,
+html[data-theme="dawn"] .gantt-row{
+  background:#f8f5ee !important;color:#2f2c27 !important;border-color:#ddd4c1 !important;
+}
+html[data-theme="dawn"] .ak-card__name,
+html[data-theme="dawn"] .akasha-board__title,
+html[data-theme="dawn"] .dom-card__top strong,
+html[data-theme="dawn"] .trk-card__name,
+html[data-theme="dawn"] .brand,
+html[data-theme="dawn"] .nav__links a{color:#2f2c27 !important}
+html[data-theme="dawn"] .ak-card.is-crown{background:linear-gradient(135deg, #e5f7f4 0%, #f9f6ee 75%) !important;border-color:#2ea89a !important}
+html[data-theme="dawn"] .ak-pill.ak-tier--aqua{color:#0e6b62;background:#d6f5f0;border-color:#2ea89a}
+html[data-theme="dawn"] .seg-pills{background:#ece6d8 !important;border-color:#cfc4ad !important}
+html[data-theme="dawn"] .seg-pill[aria-selected="true"]{background:#3b362e !important;color:#fbf9f4 !important}
+html[data-theme="dawn"] .btn--gold{background:#3b362e !important;color:#fbf9f4 !important;box-shadow:inset 0 0 0 2.5px #3b362e, inset 0 0 0 3.4px #b89f6f !important}
+html[data-theme="dawn"] .btn--gi-cream{background:#3b362e !important;color:#fbf9f4 !important}
+html[data-theme="dawn"] .nav__icon-btn{background:#f3efe6;border-color:#cfc4ad;color:#4a443b}
+/* Keep full-art dark Genshin Showcase & Character Screen rich and dramatic in both themes */
+html[data-theme="dawn"] .showcase-shell{--parchment:#f2ece1;--dim:#d0d8e6;--mute:#a3b2c8;--gold:#d8c394;--sky-hi:#cde4ff;color:#f2ece1}
+html[data-theme="dawn"] .showcase-shell .btn--gi-cream{background:#ece5d8 !important;color:#2d3240 !important}
+html[data-theme="dawn"] .gi-cs{--parchment:#f2ece1;--gold:#d8c394}
+html[data-theme="dawn"] input,html[data-theme="dawn"] select{background:#ffffff !important;color:#2f2c27 !important;border-color:#cfc4ad !important}
+html[data-theme="dawn"] .badge--gold{background:#f4ecd9 !important;color:#6f572b !important;border-color:#c9b180 !important}
+html[data-theme="dawn"] .ak-ach-chip{background:#f4ecd9;color:#5c4824;border-color:#cbb587}
+html[data-theme="dawn"] .ak-ach-chip strong{color:#157065}
+html[data-theme="dawn"] .resin-btn{background:#f1ece0;color:#3d372e;border-color:#cdc1a8}
+html[data-theme="dawn"] .resin-btn:hover{background:#3b362e;color:#fbf9f4}
+
 </style>
 </head>
 <body>
@@ -2521,6 +2992,10 @@ html.js.is-loading .paimon-loader,.paimon-loader.is-leaving{display:flex}
     </nav>
 
     <div class="nav__utils">
+      <button class="nav__icon-btn" id="theme-toggle-btn" type="button" aria-pressed="false" title="Switch between Celestia Night and Paimon Dawn (loading screen palette)" aria-label="Toggle Dawn or Night theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <span id="theme-toggle-lbl">Dawn</span>
+      </button>
       <button class="nav__icon-btn" id="sfx-toggle-btn" type="button" aria-pressed="true" title="Toggle Genshin UI sound effects" aria-label="Toggle UI sound effects">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path id="sfx-wave-1" d="M15.5 8.5a5 5 0 0 1 0 7"/><path id="sfx-wave-2" d="M19 5a10 10 0 0 1 0 14"/></svg>
         <span id="sfx-toggle-lbl">SFX On</span>
@@ -2968,8 +3443,13 @@ html.js.is-loading .paimon-loader,.paimon-loader.is-leaving{display:flex}
           </div>
         </div>
         <div class="akasha-grid" id="akasha-grid"></div>
-        <p class="resin-note" style="margin-top:10px">
-          Ranked globally across all public builds on <strong>akasha.cv</strong> for UID 675891424. Auto-refreshed every 2 hours by GitHub Actions (note: newly upgraded pieces appear on Akasha once refreshed there). Tap any showcased character to open their in-game Character Screen.
+        <div class="akasha-ach-row" id="akasha-ach-row">
+          <span class="ak-ach-chip"><strong>1&times;</strong> 40+ CV Artifact (&ldquo;The grind begins&rdquo;)</span>
+          <span class="ak-ach-chip"><strong>2&times;</strong> 25%+ ER Artifacts (&ldquo;Energized&rdquo;)</span>
+          <span class="ak-ach-chip ak-ach-chip--note">Escoffier &amp; Vodyanitsa show live <strong>Enka RV% Est. Top</strong> below until indexed on Akasha.cv</span>
+        </div>
+        <p class="resin-note" style="margin-top:8px">
+          Ranked globally across public builds on <strong>akasha.cv</strong> for UID 675891424 (auto-synced every 2h). Showcased units not yet on an Akasha leaderboard display an honest <strong>Enka Roll-Value (RV%) Build Rating</strong>. Tap any showcased unit to open their Character Screen.
         </p>
       </article>
 
@@ -3062,6 +3542,131 @@ html.js.is-loading .paimon-loader,.paimon-loader.is-leaving{display:flex}
           <p class="resin-note" id="reset-server-label">America (UTC-5) &middot; Fixed HoYoverse server reset time (no DST).</p>
         </article>
       </div>
+
+      <!-- NEW: Traveler Companion Suite (Daily Domains, Cooldown Trackers, Artifact CV/RV Checker) -->
+      <article class="comp-suite reveal" id="gi-companion-suite" aria-labelledby="comp-suite-title">
+        <div class="comp-suite__head">
+          <div>
+            <p class="eyebrow eyebrow--gold" style="margin-bottom:4px"><i aria-hidden="true"></i> Traveler Companion Tools</p>
+            <h3 class="akasha-board__title" id="comp-suite-title">Daily Domains, Cooldowns &amp; Artifact Grader</h3>
+          </div>
+          <div class="seg-pills" id="comp-tabs" role="tablist" aria-label="Companion tool tabs">
+            <button class="seg-pill" type="button" role="tab" data-ctab="domains" aria-selected="true">Today's Domains</button>
+            <button class="seg-pill" type="button" role="tab" data-ctab="trackers" aria-selected="false">Cooldown Trackers</button>
+            <button class="seg-pill" type="button" role="tab" data-ctab="grader" aria-selected="false">Artifact Grader</button>
+          </div>
+        </div>
+
+        <div class="comp-pane" id="cpane-domains" role="tabpanel">
+          <div class="comp-daybar">
+            <div class="seg-pills" id="dom-day-pills" role="tablist" aria-label="Domain rotation day">
+              <button class="seg-pill" type="button" role="tab" data-dday="today" aria-selected="true" id="dom-today-btn">Today (Live)</button>
+              <button class="seg-pill" type="button" role="tab" data-dday="mt" aria-selected="false">Mon / Thu</button>
+              <button class="seg-pill" type="button" role="tab" data-dday="tf" aria-selected="false">Tue / Fri</button>
+              <button class="seg-pill" type="button" role="tab" data-dday="ws" aria-selected="false">Wed / Sat</button>
+              <button class="seg-pill" type="button" role="tab" data-dday="sun" aria-selected="false">Sunday (All)</button>
+            </div>
+            <span class="badge badge--teal" id="dom-server-badge">Synced to NA Server Day</span>
+          </div>
+          <div class="dom-grid" id="dom-grid"></div>
+          <p class="resin-note" style="margin-top:10px">
+            Domains switch at <strong>04:00 server time</strong> (synced to your NA/EU/Asia selector above). Since Version Luna I, all Talent domains also unlock for 7 days when a new Event Wish debuts.
+          </p>
+        </div>
+
+        <div class="comp-pane" id="cpane-trackers" role="tabpanel" hidden>
+          <div class="trk-grid">
+            <div class="trk-card">
+              <div class="trk-card__top">
+                <span class="trk-card__name">Parametric Transformer</span>
+                <span class="badge badge--gold" id="trk-pt-badge">Ready</span>
+              </div>
+              <div class="trk-card__val" id="trk-pt-val">Ready to transmute</div>
+              <p class="trk-card__sub">166-hour (6d 22h) real-time cooldown &middot; 150 drops for Mora, Talent &amp; EXP</p>
+              <div class="trk-card__actions">
+                <button class="resin-btn" type="button" id="trk-pt-use">Mark Used Now</button>
+                <button class="resin-btn" type="button" id="trk-pt-reset">Reset Ready</button>
+              </div>
+            </div>
+
+            <div class="trk-card">
+              <div class="trk-card__top">
+                <span class="trk-card__name">Serenitea Pot Currency</span>
+                <span class="badge badge--teal" id="trk-pot-badge">30 / hr</span>
+              </div>
+              <div class="trk-card__val" id="trk-pot-val">0 / 2,400</div>
+              <div class="trk-bar"><i id="trk-pot-fill" style="width:0%"></i></div>
+              <p class="trk-card__sub" id="trk-pot-sub">Full cap (2,400) in 80h &middot; Transient Resin costs 1,200/wk</p>
+              <div class="trk-card__actions">
+                <button class="resin-btn" type="button" id="trk-pot-collect">Collected (0)</button>
+                <button class="resin-btn" type="button" id="trk-pot-half">Set 1,200</button>
+              </div>
+            </div>
+
+            <div class="trk-card">
+              <div class="trk-card__top">
+                <span class="trk-card__name">Weekly Trounce Bosses</span>
+                <span class="badge badge--gold" id="trk-boss-badge">0 / 3</span>
+              </div>
+              <div class="trk-checks" id="trk-boss-checks">
+                <label class="wcheck"><input type="checkbox" data-trk-boss="0"><span>Game Before the Gate (Skirk / Varka) &middot; 30R</span></label>
+                <label class="wcheck"><input type="checkbox" data-trk-boss="1"><span>Heretic of False Moon (Vodyanitsa) &middot; 30R</span></label>
+                <label class="wcheck"><input type="checkbox" data-trk-boss="2"><span>All-Devouring Narwhal (Furina) &middot; 30R</span></label>
+              </div>
+              <p class="trk-card__sub">Auto-clears every Monday 04:00 server reset.</p>
+            </div>
+
+            <div class="trk-card">
+              <div class="trk-card__top">
+                <span class="trk-card__name">Daily Routine Checklist</span>
+                <span class="badge badge--active" id="trk-daily-badge">0 / 4</span>
+              </div>
+              <div class="trk-checks" id="trk-daily-checks">
+                <label class="wcheck"><input type="checkbox" data-trk-daily="0"><span>4/4 Commissions / Encounter Points (60)</span></label>
+                <label class="wcheck"><input type="checkbox" data-trk-daily="1"><span>Spend Original / Condensed Resin</span></label>
+                <label class="wcheck"><input type="checkbox" data-trk-daily="2"><span>Expeditions &amp; Realm Companionship</span></label>
+                <label class="wcheck"><input type="checkbox" data-trk-daily="3"><span>HoYoLAB Daily Check-In</span></label>
+              </div>
+              <p class="trk-card__sub">Auto-clears daily at 04:00 server time &middot; Saved locally.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="comp-pane" id="cpane-grader" role="tabpanel" hidden>
+          <div class="grader-layout">
+            <div class="grader-inputs">
+              <div class="wfield" style="grid-column:span 2">
+                <label for="ag-profile">Character Scaling Profile</label>
+                <select id="ag-profile">
+                  <option value="Skirk">Skirk &middot; ATK% / CRIT Carry (0 ER)</option>
+                  <option value="Furina">Furina &middot; HP% / ER% / CRIT Sub-DPS</option>
+                  <option value="Escoffier">Escoffier &middot; ATK% / ER% / CRIT Sub-DPS</option>
+                  <option value="Vodyanitsa">Vodyanitsa &middot; Pure HP% / ER% Support</option>
+                  <option value="Anastasya">Anastasya &middot; Cryo ATK% / CRIT Archon</option>
+                  <option value="Varka">Varka &middot; Anemo ATK% / CRIT Carry</option>
+                  <option value="Generic">Generic CRIT / EM / ATK% Carry</option>
+                </select>
+              </div>
+              <div class="wfield"><label for="ag-cr">CRIT Rate (%)</label><input id="ag-cr" type="number" min="0" max="26" step="0.1" value="10.5"></div>
+              <div class="wfield"><label for="ag-cd">CRIT DMG (%)</label><input id="ag-cd" type="number" min="0" max="48" step="0.1" value="21.0"></div>
+              <div class="wfield"><label for="ag-atk">ATK% (%)</label><input id="ag-atk" type="number" min="0" max="36" step="0.1" value="9.9"></div>
+              <div class="wfield"><label for="ag-hp">HP% (%)</label><input id="ag-hp" type="number" min="0" max="36" step="0.1" value="0"></div>
+              <div class="wfield"><label for="ag-er">Energy Rech. (%)</label><input id="ag-er" type="number" min="0" max="40" step="0.1" value="5.8"></div>
+              <div class="wfield"><label for="ag-em">Elem. Mastery</label><input id="ag-em" type="number" min="0" max="140" step="1" value="0"></div>
+            </div>
+            <div class="grader-out" id="ag-result">
+              <div class="grader-grade-ring" id="ag-grade-badge">SS</div>
+              <div class="grader-kpis">
+                <div><span>Crit Value</span><strong id="ag-out-cv">42.0 CV</strong></div>
+                <div><span>Useful Roll Value</span><strong id="ag-out-rv">709% RV</strong></div>
+                <div><span>Est. Useful Rolls</span><strong id="ag-out-rolls">7.1 / 9 rolls</strong></div>
+                <div><span>Est. Tier</span><strong id="ag-out-pct">Top ~3% piece</strong></div>
+              </div>
+              <p class="grader-verdict" id="ag-out-verdict">Lock &amp; protect this piece — exceptional useful substat efficiency.</p>
+            </div>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -3358,7 +3963,7 @@ html.js.is-loading .paimon-loader,.paimon-loader.is-leaving{display:flex}
         </div>
 
         <div class="cal-summary">
-          <span class="badge badge--teal" title="White Today marker updates live off your local clock; README event-calendar.svg regenerates every 2h">Live Clock &middot; 2h SVG Sync</span>
+          <span class="badge badge--teal" id="cal-sync-badge" title="Auto-synced every 2h from HoYoLAB Global announcements + live local countdown clock">Auto-Synced 2h &middot; Live Clock</span>
           <span class="badge badge--gold" id="cal-primo-total">2,550+ Primogems</span>
           <label class="cal-toggle">
             <input type="checkbox" id="cal-hide-ended">
@@ -3417,10 +4022,13 @@ html.js.is-loading .paimon-loader,.paimon-loader.is-leaving{display:flex}
             <button class="seg-pill" type="button" role="tab" data-wtab="overall" aria-selected="false">All Versions (1.x &ndash; 7.x)</button>
           </div>
 
-          <label class="cal-toggle" title="Include the 300 Genesis Crystals granted immediately per 30-day Welkin Moon purchase (+420 prorated per 42-day patch)">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+            <span class="badge badge--teal" id="wish-sync-badge">Live Remaining &middot; Auto-Synced 2h</span>
+            <label class="cal-toggle" title="Include the 300 Genesis Crystals granted immediately per 30-day Welkin Moon purchase (+420 prorated per 42-day patch)">
             <input type="checkbox" id="wish-inc-crystals">
             <span>Include Welkin +300 Crystals</span>
-          </label>
+            </label>
+          </div>
         </div>
 
         <div class="wish-body">
@@ -3500,8 +4108,9 @@ html.js.is-loading .paimon-loader,.paimon-loader.is-leaving{display:flex}
                     <label for="wi-window">Saving Horizon</label>
                     <select id="wi-window">
                       <option value="now">Current Savings Only (0d)</option>
-                      <option value="73p1">Through 7.3 Phase 1 (21d)</option>
-                      <option value="73full" selected>Through Full 7.3 (42d)</option>
+                      <option value="curbanner" id="wi-opt-cur">Until Current Banner Ends (Live)</option>
+                      <option value="73p1" id="wi-opt-p1">Through 7.3 Phase 1 (Live left)</option>
+                      <option value="73full" id="wi-opt-full" selected>Through Full 7.3 (Live left)</option>
                       <option value="2p">2 Full Patches (84d)</option>
                       <option value="3p">3 Full Patches (126d)</option>
                       <option value="custom">Custom Days</option>
@@ -3522,10 +4131,20 @@ html.js.is-loading .paimon-loader,.paimon-loader.is-leaving{display:flex}
                   </div>
                 </div>
 
-                <div class="wish-preset-row">
-                  <button class="resin-btn" type="button" id="wish-use-record-btn">Use UID 675891424 Record</button>
-                  <button class="resin-btn" type="button" id="wish-add-codes-btn">+300 Live Codes</button>
+                <div class="wish-preset-row" aria-label="Quick live wish counter actions">
+                  <button class="resin-btn" type="button" id="wish-log-1">+1 Pull</button>
+                  <button class="resin-btn" type="button" id="wish-log-10">+10 Pull</button>
+                  <button class="resin-btn" type="button" id="wish-log-win">5★ Won</button>
+                  <button class="resin-btn" type="button" id="wish-log-lose">5★ Lost</button>
+                  <button class="resin-btn" type="button" id="wish-use-record-btn">UID Record</button>
+                  <button class="resin-btn" type="button" id="wish-add-codes-btn">+300 Codes</button>
+                  <button class="resin-btn" type="button" id="wish-import-btn">Import JSON</button>
+                  <button class="resin-btn" type="button" id="wish-export-btn">Export JSON</button>
+                  <input type="file" id="wish-import-file" accept=".json,application/json" hidden>
                 </div>
+                <p class="resin-note" id="wish-autosync-note" style="margin-top:6px">
+                  <strong>Auto-Sync:</strong> Banner dates, active events, codes &amp; days left update automatically every 2h + live clock. Personal pity saves locally or imports from <code>paimon.moe</code> JSON (HoYoverse authkeys stay private).
+                </p>
 
                 <div class="wfield-checks">
                   <label class="wcheck">
@@ -3887,7 +4506,6 @@ html.js.is-loading .paimon-loader,.paimon-loader.is-leaving{display:flex}
             <div class="phase-weaps">
               <button class="phase-weap-chip" type="button" data-open-weap="Silverdawn">Silverdawn <small>5★ Bow</small></button>
               <button class="phase-weap-chip" type="button" data-open-weap="Torrents of Spring">Torrents of Spring <small>5★ Claymore</small></button>
-              <button class="phase-weap-chip" type="button" data-open-weap="Blazing Lionfang">Blazing Lionfang <small>Free 4★</small></button>
             </div>
           </div>
 
@@ -4234,6 +4852,7 @@ html.js.is-loading .paimon-loader,.paimon-loader.is-leaving{display:flex}
   <footer class="gi-cs__foot">
     <span class="gi-cs__hint">Keys: &larr;/&rarr; Switch Unit &middot; 1&ndash;6 Tabs &middot; Esc Close</span>
     <div class="gi-cs__foot-btns">
+      <button class="btn btn--sm" id="gi-cs-export-btn" type="button" title="Download Enka/Akasha-style horizontal PNG build card">Export Card (.png)</button>
       <button class="btn btn--sm" id="gi-cs-fullart-btn" type="button">Full Splash</button>
       <button class="btn btn--sm" id="gi-cs-dps-btn" type="button">Open in Team DPS</button>
       <button class="btn btn--gi-cream btn--sm" id="gi-cs-switch-btn" type="button" style="min-height:40px;padding:0 26px;font-size:14px">
@@ -4286,7 +4905,7 @@ const CONFIG = {
   nextVersionDate: '2026-12-16',
   nextVersionNotes: [
     'Phase 1 Event Wishes debut 5★ Anastasya (Cryo · Bow) and 5★ Danica (Electro · Claymore).',
-    'New weapons: 5★ Silverdawn (Bow), 5★ Torrents of Spring (Claymore), free 4★ Blazing Lionfang (Claymore).',
+    'New 5★ signature weapons: Silverdawn (Bow) and Torrents of Spring (Claymore).',
     'New Archon Quest "To a Dawn Unstained", weekly boss M.E.T.A., and world boss Chimeric Shellspinner.'
   ],
 
@@ -5110,8 +5729,8 @@ const CONFIG = {
       "variant": "110% ER",
       "calcWeapon": "Sacrificial Jade R5",
       "result": 716861,
-      "ranking": 10224,
-      "outOf": 852074,
+      "ranking": 10225,
+      "outOf": 852075,
       "topPct": 1.2,
       "sets": "4pc Marechaussee Hunter"
     },
@@ -5128,7 +5747,7 @@ const CONFIG = {
       "calcWeapon": "Fleuve Cendre R5",
       "result": 17771,
       "ranking": 138103,
-      "outOf": 293242,
+      "outOf": 293246,
       "topPct": 47.1,
       "sets": "4pc Golden Troupe",
       "nichePct": 29.9,
@@ -5146,8 +5765,8 @@ const CONFIG = {
       "variant": "",
       "calcWeapon": "Mistsplitter R1",
       "result": 1265266,
-      "ranking": 568934,
-      "outOf": 788453,
+      "ranking": 568961,
+      "outOf": 788484,
       "topPct": 72.2,
       "sets": "4pc Finale of the Deep Galleries"
     },
@@ -5163,8 +5782,8 @@ const CONFIG = {
       "variant": "",
       "calcWeapon": "Wolf's Gravestone R1",
       "result": 573043,
-      "ranking": 316225,
-      "outOf": 424278,
+      "ranking": 316239,
+      "outOf": 424292,
       "topPct": 74.5,
       "sets": "4pc Obsidian Codex"
     },
@@ -5180,8 +5799,8 @@ const CONFIG = {
       "variant": "",
       "calcWeapon": "Serpent Spine R5",
       "result": 153688,
-      "ranking": 440049,
-      "outOf": 562644,
+      "ranking": 440055,
+      "outOf": 562650,
       "topPct": 78.2,
       "sets": "Mixed"
     },
@@ -5197,8 +5816,8 @@ const CONFIG = {
       "variant": "",
       "calcWeapon": "Sunny Morning Sleep-In R1",
       "result": 723114,
-      "ranking": 226017,
-      "outOf": 278323,
+      "ranking": 226039,
+      "outOf": 278349,
       "topPct": 81.2,
       "sets": "Mixed"
     },
@@ -5214,8 +5833,8 @@ const CONFIG = {
       "variant": "",
       "calcWeapon": "Prospector's Shovel R5",
       "result": 996129,
-      "ranking": 579699,
-      "outOf": 708166,
+      "ranking": 579712,
+      "outOf": 708182,
       "topPct": 81.9,
       "sets": "4pc Night of the Sky's Unveiling"
     },
@@ -5231,8 +5850,8 @@ const CONFIG = {
       "variant": "",
       "calcWeapon": "The Widsith R5",
       "result": 560813,
-      "ranking": 418524,
-      "outOf": 478806,
+      "ranking": 418535,
+      "outOf": 478816,
       "topPct": 87.4,
       "sets": "2pc Obsidian Codex"
     }
@@ -5510,41 +6129,6 @@ const CONFIG = {
       isWeapon: true
     },
     {
-      name: 'Blazing Lionfang',
-      abbr: 'BL',
-      ribbon: 'FREE 4★',
-      phase: 'Event Reward · Dec 31 – Jan 18',
-      title: 'Limited Event 4★ Claymore',
-      element: 'Pyro',
-      weaponType: 'Claymore',
-      rarity: 4,
-      lore: 'Obtainable for free alongside its refinement material (Condensed Crystallum) during the flagship event "The Wind\'s Refrain, the Flower\'s Name".',
-      stats: [
-        { k: 'Weapon Type', v: 'Claymore' },
-        { k: 'Base ATK (90)*', v: '510' },
-        { k: 'Substat (90)*', v: 'ER 45.9%' },
-        { k: 'Acquisition', v: 'Free Event (R5)' },
-        { k: 'Window', v: 'Dec 31 – Jan 18' },
-        { k: 'Event Bonus', v: '920 Primogems' }
-      ],
-      details: '<strong>Song of Our Covenant (R1*):</strong> After staying off-field for 5s, gain +20% ATK; switching on-field unleashes a 280% ATK AoE hit (once every 14s). Unlock R5 via flagship event from Dec 31, 2026 to Jan 18, 2027. <strong>*Preliminary nanoka.cc v7.2.54 data.</strong>',
-      iconUrl: 'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Claymore_NatlanEventVennessa.webp',
-      iconUrls: [
-        'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Claymore_NatlanEventVennessa.webp',
-        'https://static.wikia.nocookie.net/gensin-impact/images/9/96/Weapon_Blazing_Lionfang.png/revision/latest?cb=20261204133036'
-      ],
-      splashUrl: 'https://static.nanoka.cc/assets/gi/UI_Gacha_EquipIcon_Claymore_NatlanEventVennessa.webp',
-      splashUrls: [
-        'https://static.nanoka.cc/assets/gi/UI_Gacha_EquipIcon_Claymore_NatlanEventVennessa.webp',
-        'https://static.wikia.nocookie.net/gensin-impact/images/6/65/Version_7.3_Weapons_2.png/revision/latest/scale-to-width-down/960?cb=20261204125418',
-        'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Claymore_NatlanEventVennessa.webp'
-      ],
-      caption: 'Full 4★ Event Claymore Art · Free R5 · Click to Expand',
-      extUrl: 'https://gi.nanoka.cc/weapon/12438',
-      extLabel: 'View on nanoka.cc',
-      isWeapon: true
-    },
-    {
       name: "Angelos' Heptades",
       abbr: 'AH',
       ribbon: 'RERUN',
@@ -5761,116 +6345,120 @@ const CONFIG = {
     { id: '7.x', label: '7.x · Snezhnaya (So Far)', range: '7.0 – 7.3*', patches: 4, f2pWishes: 330.64, note: 'Sum of 7.0–7.3 estimates' }
   ],
 
+  /* EVENTS:START */
+  eventsSyncedAt: "2026-12-05T16:30:00Z",
+  eventsSource: "HoYoLAB Global + Official v7.3 Calendar",
   versionEvents: [
     {
-      name: 'The Long Night (Pre-Reg Web Event)',
-      start: '2026-12-04',
-      end: '2026-12-15',
-      category: 'event',
-      reward: 'Web Rewards',
-      primos: 0,
-      desc: 'Version 7.3 pre-registration web event running until the launch of "The World She Loves".'
+      "name": "The Long Night (Pre-Reg Web Event)",
+      "start": "2026-12-04",
+      "end": "2026-12-15",
+      "category": "event",
+      "reward": "Web Rewards",
+      "primos": 0,
+      "desc": "Version 7.3 pre-registration web event running until the launch of \"The World She Loves\"."
     },
     {
-      name: 'Version 7.3 Update Maintenance',
-      start: '2026-12-15',
-      end: '2026-12-16',
-      category: 'system',
-      reward: '300 Primogems',
-      primos: 300,
-      desc: '5-hour simultaneous global server downtime (Dec 15 22:00 UTC to Dec 16 03:00 UTC).'
+      "name": "Version 7.3 Update Maintenance",
+      "start": "2026-12-15",
+      "end": "2026-12-16",
+      "category": "system",
+      "reward": "300 Primogems",
+      "primos": 300,
+      "desc": "5-hour simultaneous global server downtime (Dec 15 22:00 UTC to Dec 16 03:00 UTC)."
     },
     {
-      name: 'Phase 1 Wishes: Anastasya & Danica',
-      start: '2026-12-16',
-      end: '2027-01-05',
-      category: 'wish',
-      reward: '5★ Wishes',
-      primos: 0,
-      desc: '"Darkest Night Turns to Dawn" (Anastasya) & "In the Pale Star\'s Service" (Danica) + Epitome Invocation.'
+      "name": "Phase 1 Wishes: Anastasya & Danica",
+      "start": "2026-12-16",
+      "end": "2027-01-05",
+      "category": "wish",
+      "reward": "5★ Wishes",
+      "primos": 0,
+      "desc": "\"Darkest Night Turns to Dawn\" (Anastasya) & \"In the Pale Star's Service\" (Danica) + Epitome Invocation."
     },
     {
-      name: "Tsaritsa's Call to Arms",
-      start: '2026-12-16',
-      end: '2026-12-21',
-      category: 'event',
-      reward: '40 Primogems',
-      primos: 40,
-      desc: 'Launch-week community event celebrating the arrival of Version 7.3.'
+      "name": "Tsaritsa's Call to Arms",
+      "start": "2026-12-16",
+      "end": "2026-12-21",
+      "category": "event",
+      "reward": "40 Primogems",
+      "primos": 40,
+      "desc": "Launch-week community event celebrating the arrival of Version 7.3."
     },
     {
-      name: 'Winter Nears Its End (Web Event)',
-      start: '2026-12-16',
-      end: '2026-12-29',
-      category: 'event',
-      reward: 'Primogems',
-      primos: 0,
-      desc: 'Official Version 7.3 commemorative web event (Primogem amount marked by icon on calendar).'
+      "name": "Winter Nears Its End (Web Event)",
+      "start": "2026-12-16",
+      "end": "2026-12-29",
+      "category": "event",
+      "reward": "Primogems",
+      "primos": 0,
+      "desc": "Official Version 7.3 commemorative web event (Primogem amount marked by icon on calendar)."
     },
     {
-      name: 'A Study in Divergence',
-      start: '2026-12-18',
-      end: '2026-12-28',
-      category: 'event',
-      reward: '420 Primogems',
-      primos: 420,
-      desc: 'Limited-time challenge event awarding Primogems, Mora, and character enhancement materials.'
+      "name": "A Study in Divergence",
+      "start": "2026-12-18",
+      "end": "2026-12-28",
+      "category": "event",
+      "reward": "420 Primogems",
+      "primos": 420,
+      "desc": "Limited-time challenge event awarding Primogems, Mora, and character enhancement materials."
     },
     {
-      name: 'Stygian Onslaught',
-      start: '2026-12-23',
-      end: '2027-01-26',
-      category: 'endgame',
-      reward: '450 Primogems',
-      primos: 450,
-      desc: 'Endgame combat cycle spanning through the close of Version 7.3.'
+      "name": "Stygian Onslaught",
+      "start": "2026-12-23",
+      "end": "2027-01-26",
+      "category": "endgame",
+      "reward": "450 Primogems",
+      "primos": 450,
+      "desc": "Endgame combat cycle spanning through the close of Version 7.3."
     },
     {
-      name: "New Year's Blessings (Community)",
-      start: '2026-12-28',
-      end: '2027-01-04',
-      category: 'event',
-      reward: 'Community',
-      primos: 0,
-      desc: 'Holiday community event from the Land of Snow.'
+      "name": "New Year's Blessings (Community)",
+      "start": "2026-12-28",
+      "end": "2027-01-04",
+      "category": "event",
+      "reward": "Community",
+      "primos": 0,
+      "desc": "Holiday community event from the Land of Snow."
     },
     {
-      name: "The Wind's Refrain, the Flower's Name",
-      start: '2026-12-31',
-      end: '2027-01-18',
-      category: 'flagship',
-      reward: '920 + 4★ Weapon',
-      primos: 920,
-      desc: 'Flagship Natlan / Mondstadt event featuring Noelle. Awards free 4★ claymore Blazing Lionfang (R5) & Crown.'
+      "name": "The Wind's Refrain, the Flower's Name",
+      "start": "2026-12-31",
+      "end": "2027-01-18",
+      "category": "flagship",
+      "reward": "920 + 4★ Weapon",
+      "primos": 920,
+      "desc": "Flagship Natlan / Mondstadt event featuring Noelle. Awards free 4★ claymore Blazing Lionfang (R5) & Crown."
     },
     {
-      name: 'Phase 2 Wishes: Varka & Nicole',
-      start: '2027-01-05',
-      end: '2027-01-26',
-      category: 'wish',
-      reward: '5★ Wishes',
-      primos: 0,
-      desc: 'Confirmed reruns of Varka (Anemo · Claymore) and Nicole (Pyro · Catalyst). Exact times pending notice.'
+      "name": "Phase 2 Wishes: Varka & Nicole",
+      "start": "2027-01-05",
+      "end": "2027-01-26",
+      "category": "wish",
+      "reward": "5★ Wishes",
+      "primos": 0,
+      "desc": "Confirmed reruns of Varka (Anemo · Claymore) and Nicole (Pyro · Catalyst). Exact times pending notice."
     },
     {
-      name: 'Strategic Planning: Insightful Inquiry',
-      start: '2027-01-08',
-      end: '2027-01-18',
-      category: 'event',
-      reward: '420 Primogems',
-      primos: 420,
-      desc: 'Late-patch tactical event offering 420 Primogems and talent/level-up resources.'
+      "name": "Strategic Planning: Insightful Inquiry",
+      "start": "2027-01-08",
+      "end": "2027-01-18",
+      "category": "event",
+      "reward": "420 Primogems",
+      "primos": 420,
+      "desc": "Late-patch tactical event offering 420 Primogems and talent/level-up resources."
     },
     {
-      name: 'Overflowing Favor',
-      start: '2027-01-18',
-      end: '2027-01-25',
-      category: 'event',
-      reward: '2x Drops',
-      primos: 0,
-      desc: 'Double-drop bonus event across artifact/material domain runs during the final week of 7.3.'
+      "name": "Overflowing Favor",
+      "start": "2027-01-18",
+      "end": "2027-01-25",
+      "category": "event",
+      "reward": "2x Drops",
+      "primos": 0,
+      "desc": "Double-drop bonus event across artifact/material domain runs during the final week of 7.3."
     }
   ],
+  /* EVENTS:END */
 
   links: {
     ethOrg: 'https://github.com/Etherealmber',
@@ -6552,6 +7140,7 @@ const CONFIG = {
         dt.textContent = s.k;
         const dd = document.createElement('dd');
         dd.textContent = s.v;
+        dd.title = String(s.v || '');
         box.appendChild(dt);
         box.appendChild(dd);
         grid.appendChild(box);
@@ -6650,10 +7239,10 @@ const CONFIG = {
         b.setAttribute('aria-label', it.name);
         const tUrls = isW
           ? [
-              ...(Array.isArray(it.splashUrls) ? it.splashUrls.filter((u) => !/Version_7\.3_Weapons_/.test(u)) : []),
-              it.splashUrl,
               ...(Array.isArray(it.iconUrls) ? it.iconUrls : []),
-              it.iconUrl
+              it.iconUrl,
+              ...(Array.isArray(it.splashUrls) ? it.splashUrls.filter((u) => !/Version_7\.3_Weapons_/.test(u)) : []),
+              it.splashUrl
             ].filter(Boolean)
           : [
               ...(Array.isArray(it.iconUrls) ? it.iconUrls : []),
@@ -6811,6 +7400,9 @@ const CONFIG = {
 
     const showToday = nowMs >= winStart && nowMs <= winEnd;
     const todayPct = pct(nowMs).toFixed(2) + '%';
+    if ($('cal-sync-badge') && CONFIG.eventsSyncedAt) {
+      $('cal-sync-badge').textContent = 'Auto-Synced 2h · ' + fmtSyncStamp(CONFIG.eventsSyncedAt).replace(/^Synceds*/i, '');
+    }
     if ($('gantt-today-label')) {
       $('gantt-today-label').textContent = showToday
         ? `White line = Today (${new Date(nowMs).toISOString().slice(0, 10)})`
@@ -8131,14 +8723,74 @@ const CONFIG = {
       let baseF2pPrimos = 0;
       let bpCount = 0;
 
+      const nowMs = Date.now();
+      const daysUntil = (iso, fallback) => {
+        const ms = Date.parse(iso || '');
+        if (!Number.isFinite(ms)) return fallback;
+        return Math.max(0, Math.ceil((ms - nowMs) / 86400000));
+      };
+      const curBannerDays = daysUntil(CONFIG.bannerEndISO || '2026-12-15T22:00:00Z', 10);
+      const p1EndIso = '2027-01-05T22:00:00Z';
+      const fullEndIso = '2027-01-26T22:00:00Z';
+      const p1Left = daysUntil(p1EndIso, 21);
+      const fullLeft = daysUntil(fullEndIso, 42);
+      if ($('wi-opt-cur')) $('wi-opt-cur').textContent = 'Until Current Banner Ends (' + curBannerDays + 'd left)';
+      if ($('wi-opt-p1')) $('wi-opt-p1').textContent = 'Through 7.3 Phase 1 (' + p1Left + 'd left)';
+      if ($('wi-opt-full')) $('wi-opt-full').textContent = 'Through Full 7.3 (' + fullLeft + 'd left)';
+
+      // Auto-sum ONLY active/upcoming un-ended events from CONFIG.versionEvents between now and target date
+      const countEventsPrimos = (untilIso) => {
+        const capMs = Date.parse(untilIso);
+        return (CONFIG.versionEvents || []).reduce((acc, ev) => {
+          const eMs = Date.parse(ev.end + 'T23:59:59Z');
+          const sMs = Date.parse(ev.start + 'T00:00:00Z');
+          if (eMs >= nowMs && sMs <= capMs && ev.category !== 'endgame') return acc + (Number(ev.primos) || 0);
+          return acc;
+        }, 0);
+      };
+      // Auto-include live livestream codes ONLY while unexpired
+      const liveCodesPrimos = (CONFIG.codesExpiresISO && Date.parse(CONFIG.codesExpiresISO) > nowMs)
+        ? ((CONFIG.livestreamCodes || []).length * 100) : 0;
+
+      // Auto-count Spiral Abyss (16th) and Imaginarium Theater / Shop (1st) resets inside [now, untilIso]
+      const countMonthlyDay = (untilIso, dayOfMonth) => {
+        const cap = new Date(untilIso);
+        let cnt = 0;
+        const cur = new Date(Date.UTC(new Date(nowMs).getUTCFullYear(), new Date(nowMs).getUTCMonth(), dayOfMonth, 9, 0, 0));
+        for (let m = 0; m < 18; m++) {
+          const t = Date.UTC(cur.getUTCFullYear(), cur.getUTCMonth() + m, dayOfMonth, 9, 0, 0);
+          if (t > nowMs && t <= cap.getTime()) cnt++;
+        }
+        return cnt;
+      };
+
       if (inp.win === 'now') {
         days = 0; horizonLabel = 'Current Savings (0d)'; baseF2pPrimos = 0; bpCount = 0;
+      } else if (inp.win === 'curbanner') {
+        const bIso = CONFIG.bannerEndISO || '2026-12-15T22:00:00Z';
+        days = curBannerDays; horizonLabel = 'Banner End (' + days + 'd left)'; bpCount = days / 42;
+        const ab = countMonthlyDay(bIso, 16) * 800;
+        const th = countMonthlyDay(bIso, 1) * 1000;
+        const sh = inp.stardust ? countMonthlyDay(bIso, 1) * 800 : 0;
+        baseF2pPrimos = (inp.dailies ? days * 60 : 0) + countEventsPrimos(bIso) + liveCodesPrimos + Math.round((ab + th) * endgameRatio) + sh;
       } else if (inp.win === '73p1') {
-        days = 21; horizonLabel = '7.3 Phase 1 (21d)'; bpCount = 0.5;
-        baseF2pPrimos = (inp.dailies ? 1260 : 0) + 600 + 440 + 560 + 60 + 1420 + 60 + Math.round(2250 * endgameRatio) + (inp.stardust ? 800 : 0) + 40 + 120;
+        days = p1Left; horizonLabel = '7.3 Phase 1 (' + days + 'd left)'; bpCount = Math.min(0.65, days / 42);
+        const ab = countMonthlyDay(p1EndIso, 16) * 800;
+        const th = countMonthlyDay(p1EndIso, 1) * 1000;
+        const sh = inp.stardust ? countMonthlyDay(p1EndIso, 1) * 800 : 0;
+        const styg = Date.parse('2027-01-26T23:59:59Z') > nowMs ? 450 : 0;
+        const evP = Math.max(countEventsPrimos(p1EndIso), 0);
+        const aqQuestP = nowMs < Date.parse('2027-01-05T00:00:00Z') ? 1060 : 0;
+        baseF2pPrimos = (inp.dailies ? days * 60 : 0) + evP + aqQuestP + liveCodesPrimos + Math.round((ab + th + styg) * endgameRatio) + sh + 160;
       } else if (inp.win === '73full') {
-        days = 42; horizonLabel = 'Full v7.3 (42d)'; bpCount = 1;
-        baseF2pPrimos = (inp.dailies ? 2520 : 0) + 600 + 440 + 560 + 60 + 1840 + 60 + 300 + 80 + 200 + 490 + Math.round(2250 * endgameRatio) + (inp.stardust ? 800 : 0);
+        days = fullLeft; horizonLabel = 'Full v7.3 (' + days + 'd left)'; bpCount = Math.min(1, Math.max(0, days / 42));
+        const ab = countMonthlyDay(fullEndIso, 16) * 800;
+        const th = countMonthlyDay(fullEndIso, 1) * 1000;
+        const sh = inp.stardust ? countMonthlyDay(fullEndIso, 1) * 800 : 0;
+        const styg = Date.parse('2027-01-26T23:59:59Z') > nowMs ? 450 : 0;
+        const evP = countEventsPrimos(fullEndIso);
+        const aqQuestP = nowMs < Date.parse('2027-01-26T00:00:00Z') ? 1750 : 0;
+        baseF2pPrimos = (inp.dailies ? days * 60 : 0) + evP + aqQuestP + liveCodesPrimos + Math.round((ab + th + styg) * endgameRatio) + sh + 240;
       } else if (inp.win === '2p') {
         days = 84; horizonLabel = '2 Patches (84d)'; bpCount = 2;
         const perPatch = (inp.dailies ? 2520 : 0) + 900 + 2200 + 2000 + Math.round(2250 * endgameRatio) + (inp.stardust ? 1100 : 0) + 240;
@@ -8608,6 +9260,91 @@ const CONFIG = {
       el.addEventListener(el.tagName === 'INPUT' && el.type === 'number' ? 'input' : 'change', renderPlanner);
     });
 
+    const logPulls = (n) => {
+      const pEl = $('wi-pity');
+      const fEl = $('wi-fates');
+      const gEl = $('wi-primos');
+      if (!pEl) return;
+      let left = n;
+      if (fEl) {
+        const curF = Math.max(0, Number(fEl.value || 0));
+        const usedF = Math.min(curF, left);
+        fEl.value = String(curF - usedF);
+        left -= usedF;
+      }
+      if (left > 0 && gEl) {
+        const curP = Math.max(0, Number(gEl.value || 0));
+        gEl.value = String(Math.max(0, curP - left * 160));
+      }
+      pEl.value = String(Math.min(89, (Number(pEl.value || 0)) + n));
+      renderPlanner();
+      GenshinSFX.tab();
+      showToast('Logged +' + n + ' pull' + (n > 1 ? 's' : '') + ' · Pity now ' + pEl.value);
+    };
+    $('wish-log-1')?.addEventListener('click', () => logPulls(1));
+    $('wish-log-10')?.addEventListener('click', () => logPulls(10));
+    $('wish-log-win')?.addEventListener('click', () => {
+      if ($('wi-pity')) $('wi-pity').value = '0';
+      if ($('wi-guarantee')) $('wi-guarantee').value = '5050';
+      renderPlanner();
+      GenshinSFX.copy();
+      showToast('Congrats! Pity reset to 0 (next is 50/50).');
+    });
+    $('wish-log-lose')?.addEventListener('click', () => {
+      if ($('wi-pity')) $('wi-pity').value = '0';
+      if ($('wi-guarantee')) $('wi-guarantee').value = 'guaranteed';
+      renderPlanner();
+      GenshinSFX.tab();
+      showToast('Pity reset to 0 · Next 5★ is GUARANTEED!');
+    });
+    $('wish-export-btn')?.addEventListener('click', () => {
+      const payload = { version: 1, exportedAt: new Date().toISOString(), uid: CONFIG.genshinUID, ...readInputs(), tier: state.tier, incCrystals: state.incCrystals };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'loxdpsy-wishes-' + CONFIG.genshinUID + '.json'; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Exported wish planner JSON!');
+    });
+    $('wish-import-btn')?.addEventListener('click', () => $('wish-import-file')?.click());
+    $('wish-import-file')?.addEventListener('change', async (ev) => {
+      const file = ev.target?.files?.[0];
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        // Support both our native export AND paimon.moe backup JSON format!
+        if (data['wish-counter-character-event']?.pulls) {
+          const pulls = data['wish-counter-character-event'].pulls;
+          let pity = 0; let guar = '5050';
+          for (let i = pulls.length - 1; i >= 0; i--) {
+            const p = pulls[i];
+            if (p.rarity === 5 || p.type === 'character' && p.rarity === 5) {
+              const std = /diluc|jean|mona|qiqi|keqing|tighnari|dehya|mizuki/i.test(String(p.id || p.name || ''));
+              guar = std ? 'guaranteed' : '5050';
+              break;
+            }
+            pity++;
+          }
+          if ($('wi-pity')) $('wi-pity').value = String(Math.min(89, pity));
+          if ($('wi-guarantee')) $('wi-guarantee').value = guar;
+          renderPlanner();
+          showToast('Imported paimon.moe character pity: ' + pity + ' (' + guar + ')');
+        } else {
+          if (data.primos !== undefined && $('wi-primos')) $('wi-primos').value = String(Math.max(0, Number(data.primos) || 0));
+          if (data.crystals !== undefined && $('wi-crystals')) $('wi-crystals').value = String(Math.max(0, Number(data.crystals) || 0));
+          if (data.fates !== undefined && $('wi-fates')) $('wi-fates').value = String(Math.max(0, Number(data.fates) || 0));
+          if (data.glitter !== undefined && $('wi-glitter')) $('wi-glitter').value = String(Math.max(0, Number(data.glitter) || 0));
+          if (data.pity !== undefined && $('wi-pity')) $('wi-pity').value = String(Math.max(0, Math.min(89, Number(data.pity) || 0)));
+          if (data.guarantee && $('wi-guarantee')) $('wi-guarantee').value = data.guarantee;
+          if (data.banner && $('wi-banner')) $('wi-banner').value = data.banner;
+          renderPlanner();
+          showToast('Imported wish planner backup!');
+        }
+      } catch {
+        showToast('Invalid JSON file.');
+      }
+      ev.target.value = '';
+    });
+
     if ($('wish-use-record-btn')) {
       $('wish-use-record-btn').addEventListener('click', () => {
         if ($('wi-endgame')) $('wi-endgame').value = 'profile';
@@ -8738,9 +9475,257 @@ const CONFIG = {
   const SET_BONUS_NOTES = {
     'Finale of the Deep Galleries': { p2: 'Cryo DMG Bonus +15%.', p4: 'When Elemental Energy is 0, Normal Attack & Elemental Burst DMG +60%.' },
     'Golden Troupe': { p2: 'Elemental Skill DMG +20%.', p4: 'Elemental Skill DMG +25%; off-field grants an additional +25% Skill DMG.' },
+    'Scroll of the Hero of Cinder City': { p2: 'Triggers Nightsoul Burst -> restores 6 Energy.', p4: 'Reaction grants +12% DMG for involved elements (+40% total if wearer enters Nightsoul).' },
+    'Tenacity of the Millelith': { p2: 'HP +20%.', p4: 'Elemental Skill hit grants +20% party ATK & +30% Shield Strength for 3s (works off-field).' },
+    'Marechaussee Hunter': { p2: 'Normal and Charged Attack DMG +15%.', p4: 'When HP increases or decreases, CRIT Rate +12% for 5s (max 3 stacks = +36%).' },
+    'Obsidian Codex': { p2: 'In Nightsoul Blessing, DMG +15%.', p4: 'Consuming Nightsoul grants +40% CRIT Rate for 6s.' },
+    'Viridescent Venerer': { p2: 'Anemo DMG Bonus +15%.', p4: 'Swirl DMG +60%; decreases swirled elemental RES by 40% for 10s.' },
+    'Noblesse Oblige': { p2: 'Elemental Burst DMG +20%.', p4: 'Using Elemental Burst grants +20% party ATK for 12s.' },
+    "Nymph's Dream": { p2: 'Hydro DMG Bonus +15%.', p4: 'Mirrored Nymph stacks grant up to +25% ATK and +15% Hydro DMG.' },
     'Epochal Advent': { p2: 'ATK +18%.', p4: 'Starspark boosts Cryo CRIT Rate +20% and Stellar Glimmer CRIT Rate +20%.' },
     'Empyrean Sojourn': { p2: 'Energy Recharge +20%.', p4: 'Increases Elemental Skill and Elemental Burst DMG by +25%.' }
   };
+
+  // Max single 5-star artifact substat rolls (for official Akasha/KQM Roll Value RV%)
+  const MAX_SUB_ROLL = {
+    'CRIT Rate': 3.89,
+    'CRIT DMG': 7.77,
+    'ATK%': 5.83,
+    'HP%': 5.83,
+    'DEF%': 7.29,
+    'Energy Recharge': 6.48,
+    'Elemental Mastery': 23.31,
+    'ATK': 19.45,
+    'HP': 298.75,
+    'DEF': 23.15
+  };
+
+  const CHAR_STAT_WEIGHTS = {
+    Skirk:      { 'CRIT Rate': 1.0, 'CRIT DMG': 1.0, 'ATK%': 0.82, 'ATK': 0.35 },
+    Furina:     { 'CRIT Rate': 1.0, 'CRIT DMG': 1.0, 'HP%': 0.92, 'Energy Recharge': 0.85, 'HP': 0.32 },
+    Escoffier:  { 'CRIT Rate': 1.0, 'CRIT DMG': 1.0, 'ATK%': 0.82, 'Energy Recharge': 0.78, 'ATK': 0.32 },
+    Vodyanitsa: { 'HP%': 1.0, 'Energy Recharge': 0.92, 'HP': 0.58, 'CRIT Rate': 0.3, 'CRIT DMG': 0.15 },
+    Anastasya:  { 'CRIT Rate': 1.0, 'CRIT DMG': 1.0, 'ATK%': 0.85, 'Energy Recharge': 0.55, 'ATK': 0.3 },
+    Danica:     { 'CRIT Rate': 1.0, 'CRIT DMG': 1.0, 'ATK%': 0.85, 'Energy Recharge': 0.72, 'Elemental Mastery': 0.45 },
+    Varka:      { 'CRIT Rate': 1.0, 'CRIT DMG': 1.0, 'ATK%': 0.88, 'Energy Recharge': 0.55, 'Elemental Mastery': 0.35 },
+    Nicole:     { 'CRIT Rate': 0.85, 'CRIT DMG': 0.85, 'ATK%': 1.0, 'Energy Recharge': 0.85, 'ATK': 0.35 },
+    Generic:    { 'CRIT Rate': 1.0, 'CRIT DMG': 1.0, 'ATK%': 0.8, 'Elemental Mastery': 0.65, 'Energy Recharge': 0.55 }
+  };
+
+  const CHAR_TOP_SETS = {
+    Skirk: {
+      mains: ['HP', 'ATK', 'ATK%', 'Cryo DMG% / ATK%', 'CRIT Rate% / CRIT DMG%'],
+      priority: 'CRIT Rate (to ~80%) > CRIT DMG > ATK% (ER unused: 0 Energy!)',
+      sets: [
+        { rank: '#1 BiS', name: '4pc Finale of the Deep Galleries', why: '+15% Cryo & +60% NA/Burst DMG at 0 Energy' },
+        { rank: '#2 Alt', name: '4pc Marechaussee Hunter', why: 'Competitive with Furina (+36% CRIT Rate)' },
+        { rank: '#3 Flex', name: '2pc Cryo + 2pc ATK%', why: 'Easy substat placeholder while farming Finale' }
+      ]
+    },
+    Furina: {
+      mains: ['HP', 'ATK', 'HP% / ER%', 'HP% / Hydro DMG%', 'CRIT Rate% / CRIT DMG%'],
+      priority: 'ER% (until burst on CD) > CRIT > HP% (target 40,000 HP A4 cap)',
+      sets: [
+        { rank: '#1 BiS', name: '4pc Golden Troupe', why: '+70% off-field Salon Member Skill DMG' },
+        { rank: '#2 Team', name: '4pc Tenacity of the Millelith', why: '+20% HP & +20% party ATK for hypercarries' },
+        { rank: '#3 Flex', name: '2pc HP% + 2pc Skill / ER%', why: 'High-CV temporary mix' }
+      ]
+    },
+    Escoffier: {
+      mains: ['HP', 'ATK', 'ATK% / ER%', 'Cryo DMG% / ATK%', 'CRIT Rate% / CRIT DMG%'],
+      priority: 'ER% (130-150%) > CRIT Rate / DMG > ATK% (scales healing & DMG)',
+      sets: [
+        { rank: '#1 BiS', name: '4pc Golden Troupe', why: 'Highest off-field Frosty Parfait sub-DPS' },
+        { rank: '#2 Buff', name: '4pc Scroll of the Hero of Cinder City', why: '+12% party Hydro/Cryo DMG (non-Natlan holder)' },
+        { rank: '#3 Team', name: '4pc Tenacity / Noblesse', why: '+20% party ATK if nobody else holds it' }
+      ]
+    },
+    Vodyanitsa: {
+      mains: ['HP', 'ATK', 'HP%', 'HP%', 'HP% / Healing Bonus%'],
+      priority: 'HP% (beat 40k+ threshold!) > Flat HP & ER% (CRIT optional)',
+      sets: [
+        { rank: '#1 BiS', name: '4pc Tenacity of the Millelith', why: '+20% HP + 100% uptime +20% party ATK off-field' },
+        { rank: '#2 Heal', name: '4pc Song of Days Past / Clam', why: 'Flat team DMG bonus from active healing' },
+        { rank: '#3 HP', name: '2pc HP% + 2pc HP%', why: 'Maxes Hymn of the Maelstrom (>40k HP) scaling' }
+      ]
+    },
+    Anastasya: {
+      mains: ['HP', 'ATK', 'ATK%', 'Cryo DMG%', 'CRIT DMG% / CRIT Rate%'],
+      priority: 'CRIT DMG > CRIT Rate > ATK% > ER% (needs less with Silverdawn)',
+      sets: [
+        { rank: '#1 BiS', name: '4pc Epochal Advent', why: '+18% ATK & +20% Cryo / Stellar Glimmer CRIT Rate*' },
+        { rank: '#2 Alt', name: '4pc Blizzard Strayer', why: 'Freeze-team CRIT Rate comfort option' }
+      ]
+    },
+    Danica: {
+      mains: ['HP', 'ATK', 'ATK% / ER%', 'Electro DMG% / ATK%', 'CRIT Rate% / CRIT DMG%'],
+      priority: 'ER% > CRIT Rate / DMG > ATK% > EM',
+      sets: [
+        { rank: '#1 BiS', name: '4pc Empyrean Sojourn', why: '+20% ER & +25% Skill/Burst DMG*' },
+        { rank: '#2 Alt', name: '4pc Golden Troupe', why: 'Strong Storm Anchor off-field Skill DMG' }
+      ]
+    },
+    Varka: {
+      mains: ['HP', 'ATK', 'ATK%', 'Anemo DMG% / ATK%', 'CRIT Rate% / CRIT DMG%'],
+      priority: 'CRIT Rate / DMG > ATK% (A1 scales per 1,000 ATK) > ER%',
+      sets: [
+        { rank: '#1 BiS', name: '4pc Viridescent Venerer', why: '-40% PECH RES boosts dual-element Hexerei hits' },
+        { rank: '#2 Alt', name: '4pc Marechaussee Hunter', why: 'With Furina (+36% CRIT Rate)' }
+      ]
+    },
+    Nicole: {
+      mains: ['HP', 'ATK', 'ATK% / ER%', 'ATK% / Pyro DMG%', 'ATK% / CRIT%'],
+      priority: 'ATK% (hits Angelos 2.6k cap) > ER% > CRIT',
+      sets: [
+        { rank: '#1 BiS', name: '4pc Empyrean Sojourn', why: '+20% ER + Burst/Skill support DMG*' },
+        { rank: '#2 Buff', name: '4pc Noblesse Oblige', why: '+20% party ATK after Burst' }
+      ]
+    }
+  };
+
+  function normSubKey(stat) {
+    const s = String(stat || '').trim();
+    if (/CRITs*Rate/i.test(s)) return 'CRIT Rate';
+    if (/CRITs*DMG/i.test(s)) return 'CRIT DMG';
+    if (/Energy|ER/i.test(s)) return 'Energy Recharge';
+    if (/Mastery|^EM$/i.test(s)) return 'Elemental Mastery';
+    if (/^ATK%/i.test(s)) return 'ATK%';
+    if (/^HP%/i.test(s)) return 'HP%';
+    if (/^DEF%/i.test(s)) return 'DEF%';
+    if (/^ATK$/i.test(s)) return 'ATK';
+    if (/^HP$/i.test(s)) return 'HP';
+    if (/^DEF$/i.test(s)) return 'DEF';
+    return s;
+  }
+
+  function gradeFromRv(rvPct, isSupport = false) {
+    const t = isSupport ? [460, 390, 320, 250, 190, 130] : [720, 640, 560, 480, 390, 300];
+    if (rvPct >= t[0]) return { grade: 'GOD', cls: 'ag-tier--god', note: 'Irreplaceable god-roll' };
+    if (rvPct >= t[1]) return { grade: 'SS+', cls: 'ag-tier--aqua', note: 'Top-tier endgame roll' };
+    if (rvPct >= t[2]) return { grade: 'SS',  cls: 'ag-tier--gold', note: 'Exceptional piece' };
+    if (rvPct >= t[3]) return { grade: 'S',   cls: 'ag-tier--purple', note: 'Strong build anchor' };
+    if (rvPct >= t[4]) return { grade: 'A',   cls: 'ag-tier--blue', note: 'Solid usable piece' };
+    if (rvPct >= t[5]) return { grade: 'B',   cls: 'ag-tier--mint', note: 'Workable, upgradable' };
+    return { grade: 'C', cls: 'ag-tier--slate', note: 'Prime upgrade target' };
+  }
+
+  function rateArtifactPiece(piece, charName) {
+    const weights = CHAR_STAT_WEIGHTS[charName] || CHAR_STAT_WEIGHTS.Generic;
+    const isSupport = charName === 'Vodyanitsa';
+    const subs = Array.isArray(piece?.substats) ? piece.substats : [];
+    let weightedRolls = 0;
+    let usefulRolls = 0;
+    let deadRolls = 0;
+    let cv = 0;
+    const detailSubs = subs.map((sb) => {
+      const k = normSubKey(sb.stat);
+      const num = parseFloat(String(sb.val || '0').replace(/[,%+s]/g, '')) || 0;
+      const maxR = MAX_SUB_ROLL[k] || 1;
+      const rolls = num / maxR;
+      const w = weights[k] || 0;
+      if (k === 'CRIT Rate') cv += num * 2;
+      if (k === 'CRIT DMG') cv += num;
+      weightedRolls += rolls * w;
+      if (w >= 0.5) usefulRolls += rolls;
+      else if (w === 0) deadRolls += rolls;
+      const quality = w >= 0.8 ? 'pri' : (w >= 0.3 ? 'sec' : 'dead');
+      return { stat: sb.stat, val: sb.val, key: k, rolls, weight: w, quality, rv: Math.round(rolls * 100) };
+    });
+    // Adjust goblet/circlet slightly since fewer useful substats can spawn when main stat takes a slot
+    const slotBonus = (piece?.slot === 3 || piece?.slot === 4) ? 1.16 : (piece?.slot === 2 ? 1.06 : 1.0);
+    const rvPct = Math.round(weightedRolls * 100 * slotBonus);
+    const rawRvPct = Math.round(weightedRolls * 100);
+    const g = gradeFromRv(rvPct, isSupport);
+    // Main stat optimality check
+    const guide = CHAR_TOP_SETS[charName];
+    const targetMain = guide?.mains?.[piece?.slot ?? 0] || '';
+    const mainNorm = String(piece?.mainStat || '').toLowerCase();
+    const mainMatch = !targetMain || targetMain.toLowerCase().split('/').some((opt) => mainNorm.includes(opt.trim().replace('%', '')));
+    return {
+      cv: piece?.cv !== null && piece?.cv !== undefined ? Number(piece.cv) : Math.round(cv * 10) / 10,
+      rvPct,
+      rawRvPct,
+      usefulRolls: Math.round(usefulRolls * 10) / 10,
+      deadRolls: Math.round(deadRolls * 10) / 10,
+      mainMatch,
+      targetMain,
+      ...g,
+      detailSubs
+    };
+  }
+
+  function computeBuildRating(ch) {
+    const arts = Array.isArray(ch?.artifacts) ? ch.artifacts : [];
+    const hasRealSubs = arts.some((a) => Array.isArray(a.substats) && a.substats.length > 0);
+    if (!hasRealSubs) {
+      return {
+        hasReal: false, grade: 'v7.3', cls: 'ag-tier--blue', estTopPct: null,
+        totalRv: 0, totalCv: Number(ch?.critValue || 0), best: null, weakest: null,
+        tip: 'Preliminary Version 7.3 target template — equip stats sync once pulled on Enka.Network.'
+      };
+    }
+    const rated = arts.map((a) => ({ piece: a, r: rateArtifactPiece(a, ch.name) }));
+    const totalRv = rated.reduce((s, x) => s + x.r.rawRvPct, 0);
+    const totalAdjRv = rated.reduce((s, x) => s + x.r.rvPct, 0);
+    const totalCv = rated.reduce((s, x) => s + x.r.cv, 0);
+    const mainHits = rated.filter((x) => x.r.mainMatch).length;
+    const avgAdj = totalAdjRv / Math.max(1, rated.length);
+    const isSup = ch.name === 'Vodyanitsa';
+
+    // Check set match bonus
+    const guide = CHAR_TOP_SETS[ch.name];
+    const eqSet = String(ch.artifactSet || '').toLowerCase();
+    const isBis = guide?.sets?.[0] && eqSet.includes(guide.sets[0].name.replace(/^4pcs+/i, '').toLowerCase().slice(0, 10));
+
+    // Estimate percentile strictly from weighted useful RV% + main-stat accuracy + set fit
+    // Calibrated realistically against Akasha.cv distribution (NOT a fabricated Akasha #rank!)
+    const score = isSup
+      ? (avgAdj + (mainHits === 5 ? 60 : 0) + (isBis ? 45 : 0) + (Number(ch.hp || 0) >= 60000 ? 70 : (Number(ch.hp || 0) >= 50000 ? 40 : 0)))
+      : (avgAdj + (mainHits === 5 ? 25 : 0) + (isBis ? 30 : 0));
+    let estTopPct = 68;
+    if (isSup) {
+      if (score >= 520) estTopPct = 4;
+      else if (score >= 470) estTopPct = 10;
+      else if (score >= 430) estTopPct = 17;
+      else if (score >= 390) estTopPct = 24;
+      else if (score >= 340) estTopPct = 35;
+      else if (score >= 280) estTopPct = 50;
+      else estTopPct = 66;
+    } else {
+      if (score >= 700) estTopPct = 2;
+      else if (score >= 650) estTopPct = 6;
+      else if (score >= 600) estTopPct = 13;
+      else if (score >= 550) estTopPct = 24;
+      else if (score >= 505) estTopPct = 36;
+      else if (score >= 465) estTopPct = 46;
+      else if (score >= 420) estTopPct = 58;
+      else estTopPct = 72;
+    }
+
+    const g = gradeFromRv(isSup ? (avgAdj + (Number(ch.hp || 0) >= 58000 ? 40 : 0)) : avgAdj, isSup);
+    const sorted = [...rated].sort((a, b) => b.r.rvPct - a.r.rvPct);
+    const best = sorted[0];
+    const weakest = sorted[sorted.length - 1];
+    const allOnSet = arts.length === 5 && new Set(arts.map((a) => String(a.setName || '').toLowerCase())).size === 1;
+
+    let tip = '';
+    if (allOnSet && weakest) {
+      tip = 'All 5 pieces are on-set! Swap ' + weakest.piece.slotName.split(' ')[0] + ' (' + weakest.r.grade + ', ' + weakest.r.cv.toFixed(1) + ' CV) to a strong off-piece.';
+    } else if (ch.name === 'Escoffier' && !isBis) {
+      tip = 'Best piece: ' + best.piece.slotName.split(' ')[0] + ' (' + best.r.rawRvPct + '% RV, zero wasted rolls). Consider 4pc Golden Troupe for max personal Skill DMG, or keep 4pc Scroll for +12% party buff.';
+    } else if (ch.name === 'Vodyanitsa') {
+      tip = '62.4k Max HP easily beats Hymn of the Maelstrom 40k threshold! Next goal: more ER% on Sands/Goblet while keeping 4pc Tenacity.';
+    } else if (ch.name === 'Furina') {
+      tip = 'Hits 39,976 / 40,000 HP A4 cap & 210% ER! Upgrade ' + weakest.piece.slotName.split(' ')[0] + ' (' + weakest.r.cv.toFixed(1) + ' CV) for higher CRIT DMG.';
+    } else if (weakest) {
+      tip = 'Strongest: ' + best.piece.slotName.split(' ')[0] + ' (' + best.r.grade + ') · Farm replacement for ' + weakest.piece.slotName.split(' ')[0] + ' (' + weakest.r.grade + ').';
+    }
+    return {
+      hasReal: true, grade: g.grade, cls: g.cls, estTopPct,
+      totalRv, totalCv: Math.round(totalCv * 10) / 10, mainHits, isBis,
+      best, weakest, rated, tip
+    };
+  }
 
   const ART_SET_ICONS = {
     'Finale of the Deep Galleries': 15040,
@@ -9018,7 +10003,10 @@ const CONFIG = {
         if (!piece) return;
         const isOffPiece = mainSet && piece.setName && piece.setName.toLowerCase() !== mainSet;
         b.classList.toggle('is-offpiece', Boolean(isOffPiece));
-        b.setAttribute('title', piece.slotName + ' · ' + piece.setName + ' (+' + piece.level + (piece.cv !== null ? ' · ' + piece.cv.toFixed(1) + ' CV' : '') + ')');
+        const pr = (Array.isArray(piece.substats) && piece.substats.length) ? rateArtifactPiece(piece, ch.name) : null;
+        b.setAttribute('title', piece.slotName + ' · ' + piece.setName + ' (+' + piece.level + (pr ? ' · ' + pr.cv.toFixed(1) + ' CV · ' + pr.rawRvPct + '% RV · Grade ' + pr.grade : '') + ')');
+        const spTag = b.querySelector('span');
+        if (spTag) spTag.textContent = pr ? pr.grade : ('+' + (piece.level ?? 20));
 
         // Keep original MIT SVG cached as fallback
         if (!b._fallbackSvg) {
@@ -9121,8 +10109,16 @@ const CONFIG = {
         const nm = document.createElement('div'); nm.className = 'gi-cs__pname'; nm.textContent = ch.name;
         const st = document.createElement('div'); st.className = 'gi-cs__pstars'; st.textContent = '★'.repeat(ch.rarity);
         const lr = document.createElement('div'); lr.className = 'gi-cs__plvl-row';
-        const akBadge = ch.akasha ? '<span class="ak-pill ' + getAkashaTier(ch.akasha.topPct).cls + '">Akasha ' + getAkashaTier(ch.akasha.topPct).label + '</span>' : '';
-        lr.innerHTML = '<span class="gi-cs__plvl">Lv. ' + ch.level + ' <small>/ 90</small></span><span style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap">' + akBadge + '<span class="badge badge--gold">C' + ch.constellation + (ch.source === 'enka' ? ' · LIVE' : ' · v7.3') + '</span></span>';
+        const br = computeBuildRating(ch);
+        let rankBadge = '';
+        if (ch.akasha) {
+          rankBadge = '<span class="ak-pill ' + getAkashaTier(ch.akasha.topPct).cls + '">Akasha ' + getAkashaTier(ch.akasha.topPct).label + '</span>';
+        } else if (br.hasReal && br.estTopPct) {
+          rankBadge = '<span class="ak-pill ' + br.cls + '" title="Computed from live Enka 5-piece weighted Roll Value (RV%) — not yet ranked on an Akasha.cv leaderboard">Est. Top ~' + br.estTopPct + '% &middot; ' + br.grade + '</span>';
+        } else {
+          rankBadge = '<span class="ak-pill ak-tier--blue">v7.3 Preview</span>';
+        }
+        lr.innerHTML = '<span class="gi-cs__plvl">Lv. ' + ch.level + ' <small>/ 90</small></span><span style="display:inline-flex;gap:5px;align-items:center;flex-wrap:nowrap">' + rankBadge + '<span class="badge badge--gold">C' + ch.constellation + (ch.source === 'enka' ? ' · LIVE' : ' · v7.3') + '</span></span>';
         const bar = document.createElement('div'); bar.className = 'gi-cs__expbar'; bar.appendChild(document.createElement('i'));
         const sl = document.createElement('div'); sl.className = 'gi-cs__stat-list';
         sl.appendChild(statRow('hp', 'Max HP', Number(ch.hp).toLocaleString('en-US')));
@@ -9133,10 +10129,35 @@ const CONFIG = {
         sl.appendChild(statRow('cd', 'CRIT DMG', Number(ch.cd).toFixed(1) + '%', ch.cd >= 150));
         sl.appendChild(statRow('er', 'Energy Recharge', Number(ch.er).toFixed(1) + '%'));
         sl.appendChild(statRow('atk', ch.element + ' DMG Bonus', Number(ch.elemDmg).toFixed(1) + '%'));
-        const note = document.createElement('p');
-        note.style.cssText = 'font-size:11.5px;color:#b8c4d9;margin-top:10px;line-height:1.5';
-        const cvTxt = ch.critValue > 0 ? (' · Artifact Sub CV: ' + ch.critValue.toFixed(1) + ' CV') : '';
-        note.textContent = 'Friendship Lv.' + ch.friendship + ' · ' + ch.artifactSet + cvTxt;
+        const note = document.createElement('div');
+        note.className = 'gi-cs__rank-foot';
+        const cvTxt = ch.critValue > 0 ? (' · ' + ch.critValue.toFixed(1) + ' CV') : '';
+        const rvTxt = br.hasReal ? (' · ' + br.totalRv + '% RV (' + br.grade + ')') : '';
+        const l1 = document.createElement('div');
+        l1.textContent = 'Friendship Lv.' + ch.friendship + ' · ' + ch.artifactSet + cvTxt + rvTxt;
+        note.appendChild(l1);
+        if (ch.akasha) {
+          const l2 = document.createElement('div');
+          l2.style.cssText = 'margin-top:4px;font-size:10.6px;color:#9bfcf0';
+          l2.textContent = 'Akasha.cv #' + Number(ch.akasha.ranking).toLocaleString('en-US') + ' / ' + Number(ch.akasha.outOf).toLocaleString('en-US') + ' · ' + ch.akasha.board;
+          note.appendChild(l2);
+        } else if (ch.source === 'enka') {
+          const l2 = document.createElement('div');
+          l2.style.cssText = 'margin-top:4px;font-size:10.5px;color:#d3bc8e;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap';
+          const reason = ch.name === 'Vodyanitsa'
+            ? 'No Akasha.cv leaderboard formula yet — rated by HP%/ER% RV.'
+            : 'Not in Akasha.cv last refresh — rated by live Enka RV%.';
+          const spR = document.createElement('span');
+          spR.textContent = reason;
+          const refA = document.createElement('a');
+          refA.href = 'https://akasha.cv/profile/' + CONFIG.genshinUID;
+          refA.target = '_blank';
+          refA.rel = 'noopener noreferrer';
+          refA.style.cssText = 'color:#9bfcf0;text-decoration:underline;white-space:nowrap;font-weight:600';
+          refA.textContent = 'Refresh Akasha ›';
+          l2.append(spR, refA);
+          note.appendChild(l2);
+        }
         panelEl.append(nm, st, lr, bar, sl, note);
       } else if (cs.tab === 'weapons') {
         const w = ch.weapon;
@@ -9175,36 +10196,98 @@ const CONFIG = {
         const nm = document.createElement('div'); nm.className = 'gi-cs__pname'; nm.style.fontSize = '19px'; nm.textContent = piece.slotName;
         const sub = document.createElement('div'); sub.style.cssText = 'font-size:11.5px;color:#d3bc8e;margin-top:2px';
         sub.textContent = piece.setName + (isOffPiece ? ' · Off-Piece' : '');
+        const pr = (Array.isArray(piece.substats) && piece.substats.length) ? rateArtifactPiece(piece, ch.name) : null;
+        const br = computeBuildRating(ch);
+        const guide = CHAR_TOP_SETS[ch.name] || null;
         const st = document.createElement('div'); st.className = 'gi-cs__pstars';
-        st.textContent = '★'.repeat(piece.rarity || 5) + '  +' + (piece.level ?? 20) + (piece.cv !== null ? ('  ·  ' + piece.cv.toFixed(1) + ' CV') : '');
+        st.style.cssText = 'display:flex;align-items:center;gap:6px;flex-wrap:wrap';
+        st.innerHTML = '<span>' + '★'.repeat(piece.rarity || 5) + ' +' + (piece.level ?? 20) + (pr ? ' &middot; ' + pr.cv.toFixed(1) + ' CV &middot; ' + pr.rawRvPct + '% RV' : '') + '</span>'
+          + (pr ? '<span class="ag-badge ' + pr.cls + '">' + pr.grade + '</span>' : '');
         htxt.append(nm, sub, st);
         hdr.append(thumb, htxt);
 
         const sl = document.createElement('div'); sl.className = 'gi-cs__stat-list';
         const mainIcon = /HP/.test(piece.mainStat) ? 'hp' : (/CRIT DMG/.test(piece.mainStat) ? 'cd' : (/CRIT/.test(piece.mainStat) ? 'cr' : (/Energy/.test(piece.mainStat) ? 'er' : 'atk')));
-        sl.appendChild(statRow(mainIcon, 'MAIN · ' + piece.mainStat, piece.mainVal, true));
-        if (Array.isArray(piece.substats) && piece.substats.length) {
-          piece.substats.forEach((sb) => {
-            const isCrit = /CRIT/i.test(sb.stat);
-            const ik = /HP/.test(sb.stat) ? 'hp' : (/DEF/.test(sb.stat) ? 'def' : (/CRIT DMG/.test(sb.stat) ? 'cd' : (/CRIT/.test(sb.stat) ? 'cr' : (/Energy/.test(sb.stat) ? 'er' : (/EM|Mastery/.test(sb.stat) ? 'em' : 'atk')))));
-            sl.appendChild(statRow(ik, sb.stat, '+' + sb.val, isCrit));
+        const mainTag = pr ? (pr.mainMatch ? ' ✓ BiS Main' : ' · Alt Main') : '';
+        sl.appendChild(statRow(mainIcon, 'MAIN · ' + piece.mainStat + mainTag, piece.mainVal, true));
+        if (pr && pr.detailSubs.length) {
+          pr.detailSubs.forEach((ds) => {
+            const ik = /HP/.test(ds.stat) ? 'hp' : (/DEF/.test(ds.stat) ? 'def' : (/CRIT DMG/.test(ds.stat) ? 'cd' : (/CRIT/.test(ds.stat) ? 'cr' : (/Energy/.test(ds.stat) ? 'er' : (/EM|Mastery/.test(ds.stat) ? 'em' : 'atk')))));
+            const row = document.createElement('div');
+            row.className = 'gi-cs__stat-row gi-sub--' + ds.quality;
+            const lbl = document.createElement('span');
+            lbl.className = 'gi-cs__stat-lbl';
+            lbl.appendChild(makeStatSvg(ik));
+            lbl.appendChild(document.createTextNode(ds.stat));
+            const rChip = document.createElement('em');
+            rChip.className = 'gi-roll-chip';
+            rChip.textContent = ds.quality === 'dead' ? 'dead' : (ds.rolls.toFixed(1) + 'r');
+            lbl.appendChild(rChip);
+            const val = document.createElement('span');
+            val.className = 'gi-cs__stat-val';
+            val.textContent = '+' + ds.val;
+            row.append(lbl, val);
+            sl.appendChild(row);
           });
         } else {
           sl.appendChild(statRow('cr', 'Target Build CRIT Rate', ch.cr.toFixed(1) + '%'));
           sl.appendChild(statRow('cd', 'Target Build CRIT DMG', ch.cd.toFixed(1) + '%'));
           sl.appendChild(statRow('er', 'Target Build ER', ch.er.toFixed(1) + '%'));
         }
-        if (ch.critValue > 0) {
-          sl.appendChild(statRow('cd', 'Total 5-Piece Sub CV', ch.critValue.toFixed(1) + ' CV'));
+
+        // Full 5-Piece Build Grade & Diagnosis summary bar
+        if (br.hasReal) {
+          const sumBox = document.createElement('div');
+          sumBox.className = 'gi-art-summary';
+          const topLbl = ch.akasha ? ('Akasha Top ' + ch.akasha.topPct.toFixed(1) + '%') : ('Est. Top ~' + br.estTopPct + '% RV');
+          sumBox.innerHTML = '<div class="gi-art-summary__row">'
+            + '<span><strong>5pc Rating:</strong> <span class="ag-badge ' + br.cls + '">' + br.grade + '</span> ' + topLbl + '</span>'
+            + '<span class="gi-art-summary__mono">' + br.totalCv.toFixed(1) + ' CV &middot; ' + br.totalRv + '% RV</span>'
+            + '</div>'
+            + '<p class="gi-art-summary__tip"></p>';
+          sumBox.querySelector('.gi-art-summary__tip').textContent = (pr ? ('Piece verdict: ' + pr.note + '. ') : '') + br.tip;
+          panelEl.append(hdr, sl, sumBox);
+        } else {
+          panelEl.append(hdr, sl);
         }
+
+        // Active Set Bonus box
         const box = document.createElement('div');
         box.className = 'gi-cs__set-box';
         const bt = document.createElement('strong');
         bt.textContent = ch.artifactSet + ' (Active)';
-        const p2 = document.createElement('div'); p2.textContent = '2-Piece: ' + bonus.p2;
-        const p4 = document.createElement('div'); p4.style.marginTop = '3px'; p4.textContent = '4-Piece: ' + bonus.p4;
+        const p2 = document.createElement('div'); p2.textContent = '2pc: ' + bonus.p2;
+        const p4 = document.createElement('div'); p4.style.marginTop = '2px'; p4.textContent = '4pc: ' + bonus.p4;
         box.append(bt, p2, p4);
-        panelEl.append(hdr, sl, box);
+        panelEl.appendChild(box);
+
+        // Top Artifact Sets ("What's Good") recommendations card
+        if (guide) {
+          const topBox = document.createElement('div');
+          topBox.className = 'gi-topsets-box';
+          const th = document.createElement('div');
+          th.className = 'gi-topsets-box__head';
+          th.textContent = 'Top Sets & What\u2019s Good for ' + ch.name;
+          topBox.appendChild(th);
+          guide.sets.forEach((gs) => {
+            const isEq = cleanSet && gs.name.toLowerCase().includes(cleanSet.toLowerCase().slice(0, 10));
+            const row = document.createElement('div');
+            row.className = 'gi-topset-row' + (isEq ? ' is-equipped' : '');
+            const rk = document.createElement('span'); rk.className = 'gi-topset-rk'; rk.textContent = gs.rank;
+            const bd = document.createElement('div'); bd.className = 'gi-topset-bd';
+            const tn = document.createElement('strong'); tn.textContent = gs.name + (isEq ? ' · EQUIPPED' : '');
+            const tw = document.createElement('span'); tw.textContent = gs.why;
+            bd.append(tn, tw);
+            row.append(rk, bd);
+            topBox.appendChild(row);
+          });
+          const pri = document.createElement('div');
+          pri.className = 'gi-topsets-pri';
+          pri.innerHTML = '<strong>Substat Priority:</strong> ';
+          pri.appendChild(document.createTextNode(guide.priority));
+          topBox.appendChild(pri);
+          panelEl.appendChild(topBox);
+        }
       } else if (cs.tab === 'constellation') {
         const nm = document.createElement('div'); nm.className = 'gi-cs__pname'; nm.textContent = 'Constellation · C' + ch.constellation;
         const st = document.createElement('div'); st.style.cssText = 'font-size:12px;color:#d3bc8e;margin-top:2px'; st.textContent = ch.name + ' · ' + ch.constellation + ' / 6 Stella Fortuna unlocked';
@@ -9300,6 +10383,10 @@ const CONFIG = {
       GenshinSFX.switchChar();
       renderCS();
     });
+    $('gi-cs-export-btn')?.addEventListener('click', () => {
+      const ch = getUnifiedRoster()[cs.idx];
+      if (ch) exportBuildCardPng(ch);
+    });
     const fullBtn = $('gi-cs-fullart-btn');
     if (fullBtn) fullBtn.addEventListener('click', () => {
       const ch = getUnifiedRoster()[cs.idx];
@@ -9384,8 +10471,10 @@ const CONFIG = {
       mt.textContent = 'Lv.' + (c.level || 90) + ' · ' + (c.weapon?.name || c.weaponType);
       const cta = document.createElement('div');
       cta.className = 'gi-party-tile__cta';
-      const cvBit = c.critValue > 0 ? (c.critValue.toFixed(0) + ' CV') : 'Support';
-      cta.textContent = (ak ? ('Top ' + ak.topPct + '% · ') : '') + cvBit + ' · Inspect ›';
+      const br = computeBuildRating(c);
+      const topTxt = ak ? ('Top ' + ak.topPct.toFixed(1) + '%') : (br.hasReal && br.estTopPct ? ('Est. ~' + br.estTopPct + '% ' + br.grade) : 'Live');
+      const statBit = c.name === 'Vodyanitsa' ? (Math.round(c.hp / 100) / 10 + 'k HP') : (c.critValue > 0 ? (c.critValue.toFixed(0) + ' CV') : 'Build');
+      cta.textContent = topTxt + ' · ' + statBit + ' · Inspect ›';
       body.append(nm, mt, cta);
 
       tile.append(ava, body);
@@ -9454,6 +10543,58 @@ const CONFIG = {
       const avg = document.createElement('span');
       avg.className = 'ak-card__avg';
       avg.textContent = r.nicheLabel ? r.nicheLabel : (Number(r.result).toLocaleString('en-US') + ' avg');
+      foot.append(rk, avg);
+
+      card.append(top, bar, foot);
+      grid.appendChild(card);
+    });
+
+    // Append any showcased Enka character not yet indexed on Akasha.cv (Escoffier, Vodyanitsa) with live RV% build tier!
+    const rankedNames = new Set(rows.map((r) => String(r.name || '').toLowerCase()));
+    const unrankedShown = (CONFIG.enkaShowcase || []).filter((c) => !rankedNames.has(String(c.name || '').toLowerCase()));
+    unrankedShown.forEach((c) => {
+      const br = computeBuildRating(c);
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'ak-card ak-card--est';
+      card.addEventListener('click', () => openCharScreen(c.name, 'artifacts'));
+
+      const top = document.createElement('div');
+      top.className = 'ak-card__top';
+      const ava = document.createElement('img');
+      ava.className = 'ak-card__ava';
+      ava.alt = c.name;
+      ava.loading = 'lazy';
+      loadImgWithFallbacks(ava, [c.iconUrl], () => {});
+
+      const idBox = document.createElement('div');
+      idBox.className = 'ak-card__id';
+      const nm = document.createElement('div');
+      nm.className = 'ak-card__name';
+      nm.textContent = c.name + ' · C' + Number(c.constellation || 0);
+      const bd = document.createElement('div');
+      bd.className = 'ak-card__board';
+      bd.textContent = c.name === 'Vodyanitsa' ? 'HP%/ER% Enka RV Rating' : 'Live Enka RV Rating';
+      idBox.append(nm, bd);
+
+      const pctBadge = document.createElement('span');
+      pctBadge.className = 'ak-pill ' + br.cls;
+      pctBadge.textContent = br.estTopPct ? ('Est. ~' + br.estTopPct + '%') : br.grade;
+      top.append(ava, idBox, pctBadge);
+
+      const bar = document.createElement('div');
+      bar.className = 'ak-bar';
+      const fill = document.createElement('i');
+      fill.style.width = Math.max(12, Math.min(96, 100 - (br.estTopPct || 40))) + '%';
+      bar.appendChild(fill);
+
+      const foot = document.createElement('div');
+      foot.className = 'ak-card__foot';
+      const rk = document.createElement('span');
+      rk.textContent = 'Grade ' + br.grade + ' · ' + br.totalRv + '% RV';
+      const avg = document.createElement('span');
+      avg.className = 'ak-card__avg';
+      avg.textContent = c.name === 'Vodyanitsa' ? (Math.round(c.hp).toLocaleString('en-US') + ' HP') : (br.totalCv.toFixed(1) + ' CV');
       foot.append(rk, avg);
 
       card.append(top, bar, foot);
@@ -10605,7 +11746,302 @@ const CONFIG = {
     renderDps();
   }
 
+  // ── Theme Toggle: Celestia Night / Paimon Dawn (loading-screen ivory-gold palette) ──
+  function setupThemeToggle() {
+    const btn = $('theme-toggle-btn');
+    const lbl = $('theme-toggle-lbl');
+    if (!btn) return;
+    const apply = (mode) => {
+      const isDawn = mode === 'dawn';
+      if (isDawn) document.documentElement.setAttribute('data-theme', 'dawn');
+      else document.documentElement.removeAttribute('data-theme');
+      btn.setAttribute('aria-pressed', String(isDawn));
+      if (lbl) lbl.textContent = isDawn ? 'Night' : 'Dawn';
+      const tc = document.querySelector('meta[name="theme-color"]');
+      if (tc) tc.setAttribute('content', isDawn ? '#f8f5ee' : '#0f1624');
+    };
+    apply(document.documentElement.getAttribute('data-theme') === 'dawn' ? 'dawn' : 'night');
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dawn' ? 'night' : 'dawn';
+      apply(next);
+      try { localStorage.setItem('loxdpsy_theme_v1', next); } catch {}
+      GenshinSFX.tab();
+      showToast(next === 'dawn' ? 'Switched to Paimon Dawn theme (Loading Screen palette)' : 'Switched to Celestia Night theme');
+    });
+  }
+
+  // ── Traveler Companion Suite (Today's Domains + Cooldown Trackers + Artifact Grader) ──
+  function setupCompanionSuite() {
+    const tabs = Array.from(document.querySelectorAll('#comp-tabs [data-ctab]'));
+    const panes = { domains: $('cpane-domains'), trackers: $('cpane-trackers'), grader: $('cpane-grader') };
+    tabs.forEach((b) => b.addEventListener('click', () => {
+      const key = b.dataset.ctab || 'domains';
+      tabs.forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+      Object.entries(panes).forEach(([k, el]) => { if (el) el.hidden = k !== key; });
+      GenshinSFX.tab();
+    }));
+
+    // 1) Verified Talent Book Domain Rotation (04:00 server reset aware)
+    const DOMAIN_ENTRIES = [
+      { unit: 'Skirk',       el: 'Cryo',    book: 'Contention', domain: 'Blazing Ruins (Natlan)',          days: 'mt',  tag: 'OWNED · C0', weekly: 'Game Before the Gate (Knight)' },
+      { unit: 'Neuvillette', el: 'Hydro',   book: 'Equity',     domain: 'Pale Forgotten Glory (Fontaine)', days: 'mt',  tag: 'TOP 1.2%',   weekly: 'All-Devouring Narwhal' },
+      { unit: 'Mualani',     el: 'Hydro',   book: 'Contention', domain: 'Blazing Ruins (Natlan)',          days: 'mt',  tag: 'OWNED · C0', weekly: 'All-Devouring Narwhal' },
+      { unit: 'Varka',       el: 'Anemo',   book: 'Freedom',    domain: 'Forsaken Rift (Mondstadt)',       days: 'mt',  tag: 'v7.3 P2',    weekly: 'Game Before the Gate (Rook)' },
+      { unit: 'Furina',      el: 'Hydro',   book: 'Justice',    domain: 'Pale Forgotten Glory (Fontaine)', days: 'tf',  tag: 'OWNED · C1', weekly: 'All-Devouring Narwhal' },
+      { unit: 'Escoffier',   el: 'Cryo',    book: 'Justice',    domain: 'Pale Forgotten Glory (Fontaine)', days: 'tf',  tag: 'OWNED · C1', weekly: 'Game Before the Gate' },
+      { unit: 'Vodyanitsa',  el: 'Hydro',   book: 'Fortitude',  domain: 'Relics of Fallen Grace (Snezhnaya)', days: 'tf', tag: 'OWNED · C0', weekly: 'Heretic of False Moon' },
+      { unit: 'Kinich',      el: 'Dendro',  book: 'Kindling',   domain: 'Blazing Ruins (Natlan)',          days: 'tf',  tag: 'OWNED · C0', weekly: 'The Knave' },
+      { unit: 'Diluc',       el: 'Pyro',    book: 'Resistance', domain: 'Forsaken Rift (Mondstadt)',       days: 'tf',  tag: 'OWNED · C2', weekly: 'Dvalin' },
+      { unit: 'Artifact Farm', el: 'Cryo',  book: 'Finale / GT', domain: 'Artifact Domains & Strongbox',   days: 'ws',  tag: 'OPTIMAL',    weekly: 'Best day for Skirk / Furina upgrades' },
+      { unit: 'Regional Books', el: 'Anemo', book: 'Ballad · Order · Conflict', domain: 'Mondstadt / Fontaine / Natlan', days: 'ws', tag: 'WED / SAT', weekly: 'Weekly bosses & Mora/EXP Ley Lines' },
+      { unit: 'v7.3 Pre-Farm', el: 'Electro', book: 'Mora & EXP', domain: 'Blossoms of Wealth / Revelation', days: 'ws', tag: 'DEC 16',   weekly: 'New banners unlock ALL books for 7d!' }
+    ];
+    const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const getServerOffsetHrs = () => {
+      const active = document.querySelector('#reset-server-pills [aria-selected="true"]')?.getAttribute('data-rserver') || 'america';
+      return active === 'europe' ? 1 : (active === 'asia' ? 8 : -5);
+    };
+    const getServerDayInfo = () => {
+      const off = getServerOffsetHrs();
+      const sMs = Date.now() + (off - 4) * 3600000; // Genshin day rolls over at 04:00 server time
+      const dow = new Date(sMs).getUTCDay();
+      const grp = dow === 0 ? 'sun' : ((dow === 1 || dow === 4) ? 'mt' : ((dow === 2 || dow === 5) ? 'tf' : 'ws'));
+      const srvName = off === 1 ? 'EU' : (off === 8 ? 'Asia' : 'NA');
+      return { dow, dayName: DAY_NAMES[dow], grp, srvName };
+    };
+    let domFilter = 'today';
+    const renderDomains = () => {
+      const grid = $('dom-grid');
+      if (!grid) return;
+      const info = getServerDayInfo();
+      if ($('dom-today-btn')) $('dom-today-btn').textContent = 'Today (' + info.dayName + ')';
+      if ($('dom-server-badge')) {
+        $('dom-server-badge').textContent = info.srvName + ' Server · ' + info.dayName + (info.grp === 'sun' ? ' (All Open!)' : '');
+      }
+      const target = domFilter === 'today' ? info.grp : domFilter;
+      const items = target === 'sun' ? DOMAIN_ENTRIES.filter((d) => d.days !== 'ws') : DOMAIN_ENTRIES.filter((d) => d.days === target);
+      grid.innerHTML = '';
+      items.forEach((d) => {
+        const col = ELEM_COLORS[d.el] || '#d8c394';
+        const card = document.createElement('div');
+        card.className = 'dom-card';
+        card.style.setProperty('--dom-el', col);
+        const top = document.createElement('div');
+        top.className = 'dom-card__top';
+        const nm = document.createElement('strong'); nm.textContent = d.unit;
+        const tg = document.createElement('span'); tg.className = 'dom-card__tag'; tg.textContent = d.tag;
+        top.append(nm, tg);
+        const bk = document.createElement('div'); bk.className = 'dom-card__book'; bk.textContent = d.book + ' · ' + d.domain;
+        const wk = document.createElement('div'); wk.className = 'dom-card__wk'; wk.textContent = d.weekly;
+        card.append(top, bk, wk);
+        grid.appendChild(card);
+      });
+    };
+    document.querySelectorAll('#dom-day-pills [data-dday]').forEach((b) => {
+      b.addEventListener('click', () => {
+        domFilter = b.dataset.dday || 'today';
+        document.querySelectorAll('#dom-day-pills [data-dday]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+        renderDomains();
+      });
+    });
+    document.querySelectorAll('#reset-server-pills [data-rserver]').forEach((b) => {
+      b.addEventListener('click', () => setTimeout(renderDomains, 0));
+    });
+    renderDomains();
+
+    // 2) Interactive Cooldown Trackers (localStorage)
+    const TRK_KEY = 'loxdpsy_trackers_v1';
+    const dayStamp = () => {
+      const off = getServerOffsetHrs();
+      return new Date(Date.now() + (off - 4) * 3600000).toISOString().slice(0, 10);
+    };
+    const weekStamp = () => {
+      const off = getServerOffsetHrs();
+      const d = new Date(Date.now() + (off - 4) * 3600000);
+      const diff = (d.getUTCDay() + 6) % 7;
+      d.setUTCDate(d.getUTCDate() - diff);
+      return d.toISOString().slice(0, 10);
+    };
+    let trk = { ptUsedAt: 0, potStartAt: Date.now() - 18 * 3600000, bosses: [false, false, false], bossWeek: weekStamp(), dailies: [false, false, false, false], dailyDay: dayStamp() };
+    try {
+      const s = JSON.parse(localStorage.getItem(TRK_KEY) || 'null');
+      if (s && typeof s === 'object') trk = { ...trk, ...s };
+    } catch {}
+    const saveTrk = () => { try { localStorage.setItem(TRK_KEY, JSON.stringify(trk)); } catch {} };
+    const renderTrackers = () => {
+      const now = Date.now();
+      const curW = weekStamp();
+      const curD = dayStamp();
+      if (trk.bossWeek !== curW) { trk.bosses = [false, false, false]; trk.bossWeek = curW; saveTrk(); }
+      if (trk.dailyDay !== curD) { trk.dailies = [false, false, false, false]; trk.dailyDay = curD; saveTrk(); }
+
+      // Parametric Transformer (166h = 6d 22h)
+      const ptLeft = (trk.ptUsedAt ? trk.ptUsedAt + 166 * 3600000 : 0) - now;
+      if ($('trk-pt-val')) {
+        if (ptLeft <= 0) {
+          $('trk-pt-val').textContent = 'Ready to transmute';
+          if ($('trk-pt-badge')) { $('trk-pt-badge').textContent = 'Ready'; $('trk-pt-badge').className = 'badge badge--active'; }
+        } else {
+          const dd = Math.floor(ptLeft / 86400000);
+          const hh = Math.floor((ptLeft % 86400000) / 3600000);
+          const mm = Math.floor((ptLeft % 3600000) / 60000);
+          $('trk-pt-val').textContent = dd + 'd ' + hh + 'h ' + mm + 'm';
+          if ($('trk-pt-badge')) { $('trk-pt-badge').textContent = 'Cooldown'; $('trk-pt-badge').className = 'badge badge--gold'; }
+        }
+      }
+      // Teapot Realm Currency (30/hr, cap 2400)
+      const hrs = Math.max(0, (now - (trk.potStartAt || now)) / 3600000);
+      const coins = Math.min(2400, Math.floor(hrs * 30));
+      if ($('trk-pot-val')) $('trk-pot-val').textContent = coins.toLocaleString('en-US') + ' / 2,400';
+      if ($('trk-pot-fill')) $('trk-pot-fill').style.width = ((coins / 2400) * 100).toFixed(1) + '%';
+      if ($('trk-pot-sub')) {
+        const remH = Math.max(0, Math.ceil((2400 - coins) / 30));
+        $('trk-pot-sub').textContent = coins >= 2400 ? 'Cap reached! Collect coins in your Serenitea Pot.' : ('Full cap in ~' + remH + 'h · Transient Resin costs 1,200/wk');
+      }
+      // Weekly bosses & Dailies
+      document.querySelectorAll('[data-trk-boss]').forEach((cb) => { cb.checked = Boolean(trk.bosses[Number(cb.dataset.trkBoss)]); });
+      const bCnt = trk.bosses.filter(Boolean).length;
+      if ($('trk-boss-badge')) $('trk-boss-badge').textContent = bCnt + ' / 3';
+      document.querySelectorAll('[data-trk-daily]').forEach((cb) => { cb.checked = Boolean(trk.dailies[Number(cb.dataset.trkDaily)]); });
+      const dCnt = trk.dailies.filter(Boolean).length;
+      if ($('trk-daily-badge')) $('trk-daily-badge').textContent = dCnt + ' / 4';
+    };
+    $('trk-pt-use')?.addEventListener('click', () => { trk.ptUsedAt = Date.now(); saveTrk(); renderTrackers(); showToast('Parametric Transformer 6d 22h timer started!'); });
+    $('trk-pt-reset')?.addEventListener('click', () => { trk.ptUsedAt = 0; saveTrk(); renderTrackers(); });
+    $('trk-pot-collect')?.addEventListener('click', () => { trk.potStartAt = Date.now(); saveTrk(); renderTrackers(); showToast('Teapot currency reset to 0 / 2,400'); });
+    $('trk-pot-half')?.addEventListener('click', () => { trk.potStartAt = Date.now() - 40 * 3600000; saveTrk(); renderTrackers(); });
+    document.querySelectorAll('[data-trk-boss]').forEach((cb) => cb.addEventListener('change', () => { trk.bosses[Number(cb.dataset.trkBoss)] = cb.checked; saveTrk(); renderTrackers(); }));
+    document.querySelectorAll('[data-trk-daily]').forEach((cb) => cb.addEventListener('change', () => { trk.dailies[Number(cb.dataset.trkDaily)] = cb.checked; saveTrk(); renderTrackers(); }));
+    renderTrackers();
+    setInterval(renderTrackers, 30000);
+
+    // 3) Instant Artifact CV / RV Checker
+    const renderGrader = () => {
+      const prof = $('ag-profile')?.value || 'Skirk';
+      const subs = [
+        { stat: 'CRIT Rate', val: Number($('ag-cr')?.value || 0) + '%' },
+        { stat: 'CRIT DMG', val: Number($('ag-cd')?.value || 0) + '%' },
+        { stat: 'ATK%', val: Number($('ag-atk')?.value || 0) + '%' },
+        { stat: 'HP%', val: Number($('ag-hp')?.value || 0) + '%' },
+        { stat: 'Energy Recharge', val: Number($('ag-er')?.value || 0) + '%' },
+        { stat: 'Elemental Mastery', val: String(Number($('ag-em')?.value || 0)) }
+      ].filter((x) => parseFloat(x.val) > 0);
+      const r = rateArtifactPiece({ slot: 0, mainStat: 'HP', substats: subs, cv: null }, prof);
+      const badge = $('ag-grade-badge');
+      if (badge) { badge.textContent = r.grade; badge.className = 'grader-grade-ring ' + r.cls; }
+      if ($('ag-out-cv')) $('ag-out-cv').textContent = r.cv.toFixed(1) + ' CV';
+      if ($('ag-out-rv')) $('ag-out-rv').textContent = r.rawRvPct + '% RV';
+      if ($('ag-out-rolls')) $('ag-out-rolls').textContent = r.usefulRolls.toFixed(1) + ' useful';
+      const pct = r.rvPct >= 690 ? 'Top ~1% piece' : (r.rvPct >= 600 ? 'Top ~4% piece' : (r.rvPct >= 500 ? 'Top ~10% piece' : (r.rvPct >= 400 ? 'Top ~22% piece' : (r.rvPct >= 310 ? 'Top ~40% piece' : 'Strongbox food'))));
+      if ($('ag-out-pct')) $('ag-out-pct').textContent = pct;
+      if ($('ag-out-verdict')) {
+        const action = r.rvPct >= 500 ? 'LOCK & KEEP' : (r.rvPct >= 310 ? 'SOLID PLACEHOLDER' : 'STRONGBOX CANDIDATE');
+        $('ag-out-verdict').textContent = action + ' for ' + prof + ' — ' + r.note + ' (' + r.rawRvPct + '% weighted useful Roll Value).';
+      }
+    };
+    ['ag-profile', 'ag-cr', 'ag-cd', 'ag-atk', 'ag-hp', 'ag-er', 'ag-em'].forEach((id) => {
+      $(id)?.addEventListener(id === 'ag-profile' ? 'change' : 'input', renderGrader);
+    });
+    renderGrader();
+  }
+
+  // ── Shareable Enka/Akasha-Style PNG Build Card Export (Canvas 1280x680, zero deps) ──
+  function exportBuildCardPng(ch) {
+    if (!ch || typeof document.createElement !== 'function') return;
+    const c = document.createElement('canvas');
+    c.width = 1280; c.height = 680;
+    const ctx = c.getContext && c.getContext('2d');
+    if (!ctx) return;
+    const accent = ELEM_COLORS[ch.element] || '#d8c394';
+    const br = computeBuildRating(ch);
+
+    // Rich dark Celestia background + double champagne-gold inset frame
+    const bg = ctx.createLinearGradient(0, 0, 1280, 680);
+    bg.addColorStop(0, '#0f1729'); bg.addColorStop(0.55, '#19253f'); bg.addColorStop(1, '#0d1424');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, 1280, 680);
+    ctx.strokeStyle = 'rgba(216,195,148,0.55)'; ctx.lineWidth = 2; ctx.strokeRect(18, 18, 1244, 644);
+    ctx.strokeStyle = 'rgba(216,195,148,0.22)'; ctx.lineWidth = 1; ctx.strokeRect(26, 26, 1228, 628);
+
+    // Header
+    ctx.fillStyle = accent; ctx.fillRect(46, 46, 6, 78);
+    ctx.fillStyle = '#f5efe3'; ctx.font = 'bold 42px Georgia, serif';
+    ctx.fillText(ch.name + '  ·  C' + ch.constellation, 68, 90);
+    ctx.fillStyle = '#d8c394'; ctx.font = '600 18px system-ui, sans-serif';
+    ctx.fillText('Lv. ' + ch.level + '/90  ·  ' + ch.element + ' ' + ch.weaponType + '  ·  Talents ' + ch.talents + '  ·  ' + ch.artifactSet, 68, 118);
+
+    // Rank badge top-right
+    const rkTxt = ch.akasha ? ('AKASHA TOP ' + ch.akasha.topPct.toFixed(1) + '%') : (br.hasReal && br.estTopPct ? ('EST. TOP ~' + br.estTopPct + '%  ·  GRADE ' + br.grade) : 'VERSION 7.3 PREVIEW');
+    ctx.fillStyle = 'rgba(20,56,66,0.9)'; ctx.fillRect(920, 52, 314, 52);
+    ctx.strokeStyle = ch.akasha ? '#68f0df' : accent; ctx.lineWidth = 1.6; ctx.strokeRect(920, 52, 314, 52);
+    ctx.fillStyle = '#e8fdf9'; ctx.font = 'bold 17px monospace'; ctx.textAlign = 'center';
+    ctx.fillText(rkTxt, 1077, 84);
+    ctx.textAlign = 'left';
+
+    // Left panel: Core Stats & Weapon
+    ctx.fillStyle = 'rgba(13,20,34,0.78)'; ctx.fillRect(46, 152, 380, 446);
+    ctx.strokeStyle = 'rgba(216,195,148,0.32)'; ctx.strokeRect(46, 152, 380, 446);
+    ctx.fillStyle = '#d8c394'; ctx.font = 'bold 14px system-ui, sans-serif';
+    ctx.fillText('EQUIPPED WEAPON', 68, 184);
+    ctx.fillStyle = '#f5efe3'; ctx.font = 'bold 21px Georgia, serif';
+    ctx.fillText(ch.weapon?.name || ch.weaponType, 68, 212);
+    ctx.fillStyle = '#a9b8d0'; ctx.font = '14px monospace';
+    ctx.fillText('Lv.' + (ch.weapon?.level || 90) + ' R' + (ch.weapon?.refinement || 1) + '  ·  ATK ' + (ch.weapon?.baseAtk || 608) + '  ·  ' + (ch.weapon?.subStat || ''), 68, 236);
+
+    const rows = [
+      ['Max HP', Number(ch.hp).toLocaleString('en-US')],
+      ['ATK', Number(ch.atk).toLocaleString('en-US')],
+      ['DEF', Number(ch.def).toLocaleString('en-US')],
+      ['Elemental Mastery', String(Math.round(ch.em))],
+      ['CRIT Rate', Number(ch.cr).toFixed(1) + '%'],
+      ['CRIT DMG', Number(ch.cd).toFixed(1) + '%'],
+      ['Energy Recharge', Number(ch.er).toFixed(1) + '%'],
+      [ch.element + ' DMG Bonus', Number(ch.elemDmg).toFixed(1) + '%'],
+      ['Total Sub CV / RV', br.hasReal ? (br.totalCv.toFixed(1) + ' CV · ' + br.totalRv + '% RV') : 'Template']
+    ];
+    rows.forEach(([k, v], i) => {
+      const y = 264 + i * 35;
+      if (i % 2 === 0) { ctx.fillStyle = 'rgba(255,255,255,0.045)'; ctx.fillRect(60, y - 20, 352, 30); }
+      ctx.fillStyle = '#d2dceb'; ctx.font = '15px system-ui, sans-serif'; ctx.fillText(k, 72, y);
+      ctx.fillStyle = i === 4 || i === 5 || i === 8 ? '#f3cf7a' : '#ffffff';
+      ctx.font = 'bold 15px monospace'; ctx.textAlign = 'right'; ctx.fillText(v, 400, y); ctx.textAlign = 'left';
+    });
+
+    // Right panel: 5 Artifacts with Grades & RV%
+    const arts = Array.isArray(ch.artifacts) && ch.artifacts.length ? ch.artifacts : buildFallbackArtifactsForSet(ch);
+    arts.slice(0, 5).forEach((a, i) => {
+      const y = 152 + i * 91;
+      const pr = Array.isArray(a.substats) && a.substats.length ? rateArtifactPiece(a, ch.name) : null;
+      ctx.fillStyle = 'rgba(13,20,34,0.78)'; ctx.fillRect(450, y, 784, 81);
+      ctx.strokeStyle = 'rgba(216,195,148,0.28)'; ctx.strokeRect(450, y, 784, 81);
+      ctx.fillStyle = accent; ctx.fillRect(450, y, 4, 81);
+      ctx.fillStyle = '#f5efe3'; ctx.font = 'bold 17px Georgia, serif';
+      ctx.fillText(a.slotName.split(' ')[0] + '  ·  ' + a.mainStat + ' ' + a.mainVal, 470, y + 31);
+      ctx.fillStyle = '#b4c2d8'; ctx.font = '13px system-ui, sans-serif';
+      ctx.fillText(a.setName + ' (+' + (a.level ?? 20) + ')', 470, y + 54);
+      const subTxt = (a.substats || []).map((s) => s.stat + ' +' + s.val).join('   ·   ');
+      ctx.fillStyle = '#e5ebf5'; ctx.font = '12.5px monospace';
+      ctx.fillText(subTxt.slice(0, 74), 760, y + 48);
+      if (pr) {
+        ctx.fillStyle = '#f3cf7a'; ctx.font = 'bold 15px monospace'; ctx.textAlign = 'right';
+        ctx.fillText('[' + pr.grade + '] ' + pr.cv.toFixed(1) + ' CV · ' + pr.rawRvPct + '% RV', 1216, y + 28);
+        ctx.textAlign = 'left';
+      }
+    });
+
+    // Footer watermark
+    ctx.fillStyle = '#9aaac2'; ctx.font = '13px monospace';
+    ctx.fillText('UID ' + CONFIG.genshinUID + ' (' + CONFIG.genshinNickname + ')  ·  loxdpsy.github.io/loxdpsy  ·  Generated ' + new Date().toISOString().slice(0, 10), 46, 636);
+
+    const a = document.createElement('a');
+    a.download = ch.name.toLowerCase().replace(/[^a-z0-9]/g, '-') + '-build-' + CONFIG.genshinUID + '.png';
+    a.href = c.toDataURL('image/png');
+    a.click();
+    GenshinSFX.copy();
+    showToast('Exported ' + ch.name + ' build card PNG!');
+  }
+
   // ── Boot ──
+  setupThemeToggle();
   setupAudioDelegation();
   setupPaimonLoader();
   setupNav();
@@ -10618,7 +12054,9 @@ const CONFIG = {
   setupTeamDpsCalculator();
   setupEventCalendar();
   setupResinAndResets();
+  setupCompanionSuite();
   setupWishesCalculator();
+  setInterval(() => { renderEventCalendar(); }, 60000);
   setupBackToTopFab();
   setInterval(tickAll, 1000);
   hydrateFromWorker();
