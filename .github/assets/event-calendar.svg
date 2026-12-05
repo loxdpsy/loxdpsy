@@ -1,5 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" role="img" aria-label="Version 7.3 Event Calendar Timeline">
-  <rect x="1" y="1" width="958" height="318" rx="11" fill="#1c273e" stroke="#3c5278" stroke-width="1.2"/>
+  <rect x="1" y="1" width="958" height="318" rx="12" fill="#232b3e" stroke="#8c7a5b" stroke-width="1.3"/>
+  <rect x="5" y="5" width="950" height="310" rx="9" fill="none" stroke="#d3bc8e" stroke-opacity="0.2" stroke-width="0.8"/>
+  <path d="M9,21 L9,9 L21,9" fill="none" stroke="#d3bc8e" stroke-width="1.2" stroke-opacity="0.78"/>
+  <path d="M939,9 L951,9 L951,21" fill="none" stroke="#d3bc8e" stroke-width="1.2" stroke-opacity="0.78"/>
+  <path d="M9,299 L9,311 L21,311" fill="none" stroke="#d3bc8e" stroke-width="1.2" stroke-opacity="0.78"/>
+  <path d="M939,311 L951,311 L951,299" fill="none" stroke="#d3bc8e" stroke-width="1.2" stroke-opacity="0.78"/>
   <rect x="26" y="1" width="136" height="2.5" fill="#7eb8f7"/>
   <polygon points="26,23 30,19 34,23 30,27" fill="#7eb8f7"/>
   <text x="42" y="26.8" fill="#cde4ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" letter-spacing="1.4">VERSION 7.3 EVENT CALENDAR · DEC 2026 - JAN 2027</text>
@@ -59,8 +64,8 @@
   <text x="745.3" y="48" text-anchor="middle" fill="#8898b2" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8">Jan 18</text>
   <line x1="827.7" y1="54" x2="827.7" y2="284" stroke="#283856" stroke-width="0.9" stroke-dasharray="2 3"/>
   <text x="827.7" y="48" text-anchor="middle" fill="#8898b2" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8">Jan 26</text>
-  <line x1="298.1" y1="53" x2="298.1" y2="286" stroke="#f2ece1" stroke-width="1.4"/>
-  <polygon points="294.1,52 302.1,52 298.1,57" fill="#f2ece1"/>
+  <line x1="299.2" y1="53" x2="299.2" y2="286" stroke="#f2ece1" stroke-width="1.4"/>
+  <polygon points="295.2,52 303.2,52 299.2,57" fill="#f2ece1"/>
 
   <!-- Legend row (generously spaced fixed centers) -->
   <rect x="28" y="299" width="12" height="7" rx="3.5" fill="#d8c394"/>

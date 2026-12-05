@@ -4,7 +4,7 @@
       <rect x="1" y="1" width="468" height="280" rx="11"/>
     </clipPath>
   </defs>
-  <rect x="1" y="1" width="468" height="280" rx="11" fill="#1c273e" stroke="#5e5647" stroke-width="1.3"/>
+  <rect x="1" y="1" width="468" height="280" rx="11" fill="#232b3e" stroke="#8c7a5b" stroke-width="1.3"/>
   <g clip-path="url(#eth-clip)">
     <rect x="1" y="1" width="468" height="3.5" fill="#d8c394"/>
     <polygon points="365,1 469,1 469,105" fill="#d8c394" fill-opacity="0.05"/>
@@ -45,4 +45,5 @@
   <line x1="24" y1="255" x2="446" y2="255" stroke="#2d3e5e" stroke-width="0.9"/>
   <text x="24" y="271" fill="#8e9eb8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8">2,154 commits · 439 PRs · 8 releases</text>
   <text x="446" y="271" text-anchor="end" fill="#d8c394" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700">Open Organization &gt;</text>
+  <path d="M9,21 L9,9 L21,9 M449,9 L461,9 L461,21 M9,261 L9,273 L21,273 M449,273 L461,273 L461,261" fill="none" stroke="#d3bc8e" stroke-width="1.15" stroke-opacity="0.72"/>
 </svg>

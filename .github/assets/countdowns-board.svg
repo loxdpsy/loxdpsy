@@ -1,5 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 218" width="960" height="218" role="img" aria-label="Genshin Impact Version 7.3 Countdowns Board">
-  <rect x="1" y="1" width="958" height="216" rx="11" fill="#1c273e" stroke="#5e5647" stroke-width="1.2"/>
+  <rect x="1" y="1" width="958" height="216" rx="12" fill="#232b3e" stroke="#8c7a5b" stroke-width="1.3"/>
+  <rect x="5" y="5" width="950" height="208" rx="9" fill="none" stroke="#d3bc8e" stroke-opacity="0.2" stroke-width="0.8"/>
+  <path d="M9,21 L9,9 L21,9" fill="none" stroke="#d3bc8e" stroke-width="1.2" stroke-opacity="0.78"/>
+  <path d="M939,9 L951,9 L951,21" fill="none" stroke="#d3bc8e" stroke-width="1.2" stroke-opacity="0.78"/>
+  <path d="M9,197 L9,209 L21,209" fill="none" stroke="#d3bc8e" stroke-width="1.2" stroke-opacity="0.78"/>
+  <path d="M939,209 L951,209 L951,197" fill="none" stroke="#d3bc8e" stroke-width="1.2" stroke-opacity="0.78"/>
   <rect x="26" y="1" width="144" height="2.5" fill="#d8c394"/>
   <polygon points="26,24 30,20 34,24 30,28" fill="#d8c394"/>
   <text x="42" y="27.8" fill="#d8c394" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" letter-spacing="1.4">BANNERS, MAINTENANCE &amp; LIVESTREAM TIMERS</text>
@@ -23,7 +28,7 @@
     <rect x="270" y="77" width="76" height="19" rx="4" fill="#2c2a29" stroke="#7d7058" stroke-width="0.8"/>
     <text x="308" y="89.8" text-anchor="middle" fill="#d8c394" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="700" letter-spacing="0.9">UPCOMING</text>
     <text x="270" y="122" fill="#f2ece1" font-family="Georgia, 'Times New Roman', serif" font-size="15.5" font-weight="700">Anastasya and Danica</text>
-    <text x="270" y="142" fill="#aebed6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Global simultaneous</text>
+    <text x="270" y="142" fill="#aebed6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">P2: Nicole &amp; Varka · J...</text>
     <line x1="270" y1="157" x2="460" y2="157" stroke="#253552" stroke-width="0.9"/>
     <text x="270" y="175" fill="#9bc5f7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5">2026-12-16 03:00 UTC</text>
   </g>
