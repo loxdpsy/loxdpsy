@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 112" width="960" height="112" role="img" aria-label="Technology Stack">
-  <rect x="1" y="1" width="958" height="110" rx="11" fill="#1c273e" stroke="#364a6e" stroke-width="1.2"/>
+  <rect x="1" y="1" width="958" height="110" rx="11" fill="#232b3e" stroke="#8c7a5b" stroke-width="1.2"/>
   <rect x="24" y="1" width="96" height="2.5" fill="#d8c394"/>
 
   <!-- Column 1: Edge & Cloud (x=24..314) -->
@@ -42,4 +42,5 @@
   <text x="738" y="88" text-anchor="middle" fill="#b4c3d9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">WebExtensions</text>
   <rect x="812" y="72" width="124" height="24" rx="6" fill="#141d30" stroke="#2c3d5c" stroke-width="0.9"/>
   <text x="874" y="88" text-anchor="middle" fill="#b4c3d9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">Offline-First Sync</text>
+  <path d="M9,21 L9,9 L21,9 M939,9 L951,9 L951,21 M9,91 L9,103 L21,103 M939,103 L951,103 L951,91" fill="none" stroke="#d3bc8e" stroke-width="1.15" stroke-opacity="0.72"/>
 </svg>
