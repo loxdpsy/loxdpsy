@@ -15659,6 +15659,532 @@ html.is-theme-anim .nat-chip{
   html[data-theme="dawn"] .mob-desktop-card__list{ color:#5e4f38 !important; }
 }
 
+
+
+/* ==========================================================================
+   PR #29 — Locked Equal-Height 4x4 Profile Book (image-174),
+   Heroic Character Modal Splash (image-175), Full Uncut Gacha Weapon Art (image-176),
+   Single Phone Hamburger Menu (image-177), Clean Dawn Clock Halo (image-178),
+   Genshin Impact UI/UX Controls + Discord RPC Polish & Skirk Custom Cursor
+   ========================================================================== */
+
+/* 1. RIGIDLY LOCKED EQUAL-LEVEL 4x4 PROFILE BOOK — ZERO SHRINK, ZERO SCROLL (image-174.png) */
+@media (min-width: 901px){
+  .gi-pbook{
+    height:618px !important;
+    min-height:618px !important;
+    max-height:618px !important;
+    overflow:hidden !important;
+    align-items:stretch !important;
+  }
+  .gi-pbook__left,
+  .gi-pbook__right{
+    height:618px !important;
+    min-height:618px !important;
+    max-height:618px !important;
+    overflow:hidden !important;
+    box-sizing:border-box !important;
+  }
+  .gi-pbook__right{
+    padding:16px 22px 16px 24px !important;
+  }
+  .gi-pbook__cgrid,
+  .gi-pbook__wgrid,
+  .gi-pbook__ncgrid{
+    display:grid !important;
+    grid-template-columns:repeat(4, minmax(0, 1fr)) !important;
+    grid-template-rows:repeat(4, minmax(0, 1fr)) !important;
+    gap:9px !important;
+    height:422px !important;
+    min-height:422px !important;
+    max-height:422px !important;
+    overflow:hidden !important;
+    margin:0 0 12px 0 !important;
+    flex:0 0 422px !important;
+    align-content:stretch !important;
+  }
+  .gi-pcard,
+  .gi-wcard,
+  .gi-nc-item{
+    display:flex !important;
+    flex-direction:column !important;
+    height:100% !important;
+    min-height:0 !important;
+    overflow:hidden !important;
+    border-radius:9px !important;
+    box-sizing:border-box !important;
+  }
+  .gi-pcard[hidden],
+  .gi-wcard[hidden],
+  .gi-nc-item[hidden]{
+    display:none !important;
+  }
+  .gi-pcard__top,
+  .gi-wcard__top{
+    flex:1 1 auto !important;
+    height:0 !important;
+    min-height:0 !important;
+    aspect-ratio:auto !important;
+    width:100% !important;
+    overflow:hidden !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+  }
+  .gi-pcard__top img{
+    width:100% !important;
+    height:100% !important;
+    object-fit:contain !important;
+    object-position:center bottom !important;
+    display:block !important;
+  }
+  .gi-wcard__top img{
+    width:100% !important;
+    height:100% !important;
+    object-fit:contain !important;
+    padding:3px !important;
+    box-sizing:border-box !important;
+    display:block !important;
+  }
+  .gi-nc-item img{
+    flex:1 1 auto !important;
+    height:0 !important;
+    min-height:0 !important;
+    aspect-ratio:auto !important;
+    width:100% !important;
+    object-fit:cover !important;
+    object-position:center !important;
+    display:block !important;
+  }
+  .gi-pcard__name,
+  .gi-wcard__name,
+  .gi-nc-item span{
+    flex:0 0 22px !important;
+    height:22px !important;
+    line-height:22px !important;
+    padding:0 6px !important;
+    font-size:10.4px !important;
+    font-weight:700 !important;
+    background:#faf7f0 !important;
+    color:#3a3126 !important;
+    border-top:1px solid rgba(182,160,122,.28) !important;
+    white-space:nowrap !important;
+    overflow:hidden !important;
+    text-overflow:ellipsis !important;
+    box-sizing:border-box !important;
+  }
+}
+.gi-pbook__capbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  height:24px;
+  margin:0 0 9px;
+  flex-shrink:0;
+}
+.gi-pbook__capbar .gi-pbook__roster-cap{
+  margin:0 !important;
+  min-height:0 !important;
+  flex:1 1 auto;
+  min-width:0;
+}
+.gi-pbook__pager{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  padding:2px;
+  border-radius:999px;
+  background:#e2d8c3;
+  border:1px solid #cbbba0;
+  flex-shrink:0;
+}
+.gi-pbook__pager button{
+  min-width:22px;
+  height:18px;
+  padding:0 7px;
+  border:0;
+  border-radius:999px;
+  background:transparent;
+  color:#5f513d;
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:800;
+  cursor:pointer;
+  transition:background .16s ease, color .16s ease;
+}
+.gi-pbook__pager button[aria-pressed="true"]{
+  background:#3b4354;
+  color:#faf5e8;
+}
+.gi-pbook__pager-tag{
+  font-family:var(--mono);
+  font-size:9.8px;
+  font-weight:700;
+  color:#6c5c44;
+  background:#e9e0cc;
+  border:1px solid #cbbba0;
+  padding:2px 8px;
+  border-radius:999px;
+  flex-shrink:0;
+}
+/* Disable flip scale jitter on Profile Book tab switch so border stays rock-solid */
+.gi-pbook__pane.is-flip{
+  animation:giPbookFade .18s ease both !important;
+}
+@keyframes giPbookFade{
+  from{ opacity:.72; }
+  to{ opacity:1; }
+}
+
+/* 2. HEROIC CHARACTER SPLASH & FULL UNCUT WEAPON ART IN BUILD MODAL (image-175 & image-176) */
+@media (min-width: 720px){
+  .gi-bm-grid{
+    grid-template-columns:284px minmax(0, 1fr) !important;
+    gap:20px !important;
+    align-items:stretch !important;
+  }
+}
+.gi-bm-art{
+  justify-content:space-between !important;
+  padding:14px 14px 14px !important;
+  min-height:372px;
+}
+.gi-bm-stage{
+  position:relative;
+  width:100%;
+  flex:1 1 auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  border-radius:9px;
+}
+.gi-bm-stage--char{
+  height:296px;
+  min-height:270px;
+  background:radial-gradient(circle at 50% 42%, rgba(255,255,255,.07), transparent 68%);
+}
+.gi-bm-stage--char img{
+  width:100% !important;
+  height:100% !important;
+  max-height:none !important;
+  object-fit:cover !important;
+  object-position:center 20% !important;
+  transform:scale(1.24);
+  transform-origin:center 32%;
+  display:block;
+}
+.gi-bm-stage--weap{
+  height:304px;
+  min-height:280px;
+  padding:8px 10px;
+  box-sizing:border-box;
+  overflow:visible;
+}
+.gi-bm-stage--weap img{
+  max-width:100% !important;
+  max-height:288px !important;
+  width:auto !important;
+  height:auto !important;
+  object-fit:contain !important;
+  object-position:center center !important;
+  display:block;
+}
+
+/* 3. FIX DOUBLE HAMBURGER MENU ON PHONE — SINGLE CLEAN TOP HAMBURGER (image-177.png) */
+.mobile-menu__grp{
+  display:block;
+  margin:12px 0 4px;
+  padding:0 4px;
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#c8b282;
+}
+.mobile-menu__grp:first-child{
+  margin-top:0;
+}
+.mobile-menu__desk-note{
+  margin:14px 0 0;
+  padding:10px 12px;
+  border-radius:10px;
+  background:rgba(216,195,148,.09);
+  border:1px solid rgba(216,195,148,.24);
+  font-size:11.5px;
+  line-height:1.45;
+  color:#b6c6de;
+  text-align:center;
+}
+html[data-theme="dawn"] .mobile-menu__grp{ color:#7a5616 !important; }
+html[data-theme="dawn"] .mobile-menu__desk-note{
+  background:#efe7d6 !important;
+  border-color:#cbb68a !important;
+  color:#544530 !important;
+}
+@media (max-width: 768px){
+  /* Completely remove second subnav bar so phone has ONLY ONE hamburger menu! */
+  .gi-subnav,
+  #gi-subnav{
+    display:none !important;
+  }
+  /* Also hide desktop-only handbook CTA on phone */
+  #hero-cta-countdowns,
+  .hero a[href="#calendar"]{
+    display:none !important;
+  }
+  .hero{
+    padding-top:calc(var(--nav-h) + var(--safe-t) + 28px) !important;
+  }
+  #skirk{
+    padding-top:calc(var(--nav-h) + var(--safe-t) + 36px) !important;
+  }
+  #atlas,
+  #etherealmber{
+    padding-top:calc(var(--nav-h) + var(--safe-t) + 32px) !important;
+  }
+  .section,
+  #gi-rpc-card,
+  #gi-profile-book,
+  #enka-showcase-wrap{
+    scroll-margin-top:calc(var(--nav-h) + var(--safe-t) + 18px) !important;
+  }
+}
+
+/* 4. REMOVE DARK SMUDGE BEHIND TEYVAT CLOCK IN DAWN LIGHT MODE (image-178.png) */
+html[data-theme="dawn"] .tclock__outer-halo{
+  fill:url(#tc-outer-bg-dawn) !important;
+}
+html[data-theme="dawn"] .tclock__outer-filigree{
+  stroke:#8d6c2c !important;
+}
+html[data-theme="dawn"] .tclock__outer-filigree path[fill]{
+  fill:#8d6c2c !important;
+}
+html[data-theme="dawn"] .tclock__med-bg{
+  fill:#f8f3e7 !important;
+  stroke:#b59656 !important;
+  stroke-opacity:.92 !important;
+}
+html[data-theme="dawn"] .tclock__med-ico{
+  fill:#78684e !important;
+}
+html[data-theme="dawn"] .tclock__med:hover .tclock__med-bg{
+  fill:#ffffff !important;
+  stroke:#7c5816 !important;
+}
+html[data-theme="dawn"] .tclock[data-tod="day"] #tclock-med-day .tclock__med-bg,
+html[data-theme="dawn"] .tclock[data-cur-tod="day"] #tclock-med-day .tclock__med-bg{
+  fill:#fff5cc !important;
+  stroke:#b98a22 !important;
+}
+html[data-theme="dawn"] .tclock[data-tod="day"] #tclock-med-day .tclock__med-ico,
+html[data-theme="dawn"] .tclock[data-cur-tod="day"] #tclock-med-day .tclock__med-ico{
+  fill:#b87f0e !important;
+}
+html[data-theme="dawn"] .tclock[data-tod="dawn"] #tclock-med-dawn .tclock__med-bg,
+html[data-theme="dawn"] .tclock[data-cur-tod="dawn"] #tclock-med-dawn .tclock__med-bg{
+  fill:#fff1d6 !important;
+  stroke:#c48422 !important;
+}
+html[data-theme="dawn"] .tclock[data-tod="dawn"] #tclock-med-dawn .tclock__med-ico,
+html[data-theme="dawn"] .tclock[data-cur-tod="dawn"] #tclock-med-dawn .tclock__med-ico{
+  fill:#c47a14 !important;
+}
+html[data-theme="dawn"] .tclock[data-tod="dusk"] #tclock-med-dusk .tclock__med-bg,
+html[data-theme="dawn"] .tclock[data-cur-tod="dusk"] #tclock-med-dusk .tclock__med-bg{
+  fill:#fde6de !important;
+  stroke:#c46648 !important;
+}
+html[data-theme="dawn"] .tclock[data-tod="dusk"] #tclock-med-dusk .tclock__med-ico,
+html[data-theme="dawn"] .tclock[data-cur-tod="dusk"] #tclock-med-dusk .tclock__med-ico{
+  fill:#b94e30 !important;
+}
+html[data-theme="dawn"] .tclock[data-tod="night"] #tclock-med-night .tclock__med-bg,
+html[data-theme="dawn"] .tclock[data-cur-tod="night"] #tclock-med-night .tclock__med-bg{
+  fill:#1c2c44 !important;
+  stroke:#5daee0 !important;
+}
+html[data-theme="dawn"] .tclock[data-tod="night"] #tclock-med-night .tclock__med-ico,
+html[data-theme="dawn"] .tclock[data-cur-tod="night"] #tclock-med-night .tclock__med-ico{
+  fill:#78dcff !important;
+}
+
+/* 5. AUTHENTIC GENSHIN IMPACT UI/UX CHECKBOXES, SELECTORS, SLIDERS & DISCORD RPC POLISH */
+input[type="checkbox"]:not(.gi-switch-raw){
+  -webkit-appearance:none;
+  appearance:none;
+  width:17px;
+  height:17px;
+  min-width:17px;
+  border-radius:4px;
+  border:1.5px solid #bfa670;
+  background:rgba(18,26,42,.82);
+  display:inline-grid;
+  place-items:center;
+  vertical-align:middle;
+  cursor:pointer;
+  transition:background .16s ease, border-color .16s ease, box-shadow .16s ease, transform .12s ease;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.35);
+}
+input[type="checkbox"]:not(.gi-switch-raw):hover{
+  border-color:#ead6a4;
+  box-shadow:0 0 0 3px rgba(216,195,148,.16);
+}
+input[type="checkbox"]:not(.gi-switch-raw):checked{
+  background:#e6d19e url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2014%2014%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M2.6%207.3%20L5.6%2010.3%20L11.4%203.7%22%20stroke%3D%22%23182032%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center / 12px 12px no-repeat;
+  border-color:#f4e5be;
+  box-shadow:0 0 0 2px rgba(216,195,148,.22);
+}
+input[type="checkbox"]:not(.gi-switch-raw):focus-visible{
+  outline:none;
+  box-shadow:0 0 0 3px rgba(130,224,255,.42);
+}
+/* Warm parchment checkbox styling inside light theme & light handbook paper */
+html[data-theme="dawn"] input[type="checkbox"]:not(.gi-switch-raw),
+.gi-advbook-outer:not(.is-dark-paper) input[type="checkbox"]:not(.gi-switch-raw){
+  background:#faf6ec;
+  border-color:#b29456;
+  box-shadow:inset 0 1px 2px rgba(72,52,18,.12);
+}
+html[data-theme="dawn"] input[type="checkbox"]:not(.gi-switch-raw):checked,
+.gi-advbook-outer:not(.is-dark-paper) input[type="checkbox"]:not(.gi-switch-raw):checked{
+  background:#8f6920 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2014%2014%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M2.6%207.3%20L5.6%2010.3%20L11.4%203.7%22%20stroke%3D%22%23faf5e8%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center / 12px 12px no-repeat;
+  border-color:#785514;
+}
+
+/* Authentic Genshin antique-gold <select> dropdowns */
+select{
+  -webkit-appearance:none;
+  appearance:none;
+  padding-right:30px !important;
+  border:1.5px solid rgba(216,195,148,.42);
+  border-radius:8px;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2014%2014%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M3.5%205.2%20L7%208.8%20L10.5%205.2%22%20stroke%3D%22%23d8c394%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat:no-repeat;
+  background-position:right 9px center;
+  background-size:13px 13px;
+  transition:border-color .18s ease, box-shadow .18s ease;
+}
+select:hover{
+  border-color:rgba(232,212,166,.75);
+}
+select:focus-visible{
+  outline:none;
+  border-color:#ead6a4;
+  box-shadow:0 0 0 3px rgba(216,195,148,.24);
+}
+html[data-theme="dawn"] select,
+.gi-advbook-outer:not(.is-dark-paper) select{
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2014%2014%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M3.5%205.2%20L7%208.8%20L10.5%205.2%22%20stroke%3D%22%237a5616%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+  border-color:#bfa46d;
+}
+
+/* Authentic Genshin gilded diamond thumb on range sliders */
+input[type="range"]{
+  -webkit-appearance:none;
+  appearance:none;
+  height:5px;
+  border-radius:999px;
+  background:rgba(216,195,148,.28);
+  outline:none;
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  appearance:none;
+  width:15px;
+  height:15px;
+  border-radius:3px;
+  transform:rotate(45deg);
+  background:#f4ecdb;
+  border:2px solid #b5924d;
+  box-shadow:0 1px 6px rgba(0,0,0,.35);
+  cursor:pointer;
+}
+input[type="range"]::-moz-range-thumb{
+  width:14px;
+  height:14px;
+  border-radius:3px;
+  transform:rotate(45deg);
+  background:#f4ecdb;
+  border:2px solid #b5924d;
+  box-shadow:0 1px 6px rgba(0,0,0,.35);
+  cursor:pointer;
+}
+
+/* Authentic Genshin gilded corner bevel frame on Discord Live RPC card */
+.gi-rpc{
+  position:relative;
+  border:1.5px solid rgba(216,195,148,.42) !important;
+  box-shadow:inset 0 0 0 1px rgba(255,248,228,.06), 0 12px 30px rgba(4,9,20,.30) !important;
+}
+.gi-rpc::before,
+.gi-rpc::after{
+  content:'';
+  position:absolute;
+  width:8px;
+  height:8px;
+  transform:rotate(45deg);
+  background:#d8c394;
+  opacity:.72;
+  pointer-events:none;
+  z-index:3;
+}
+.gi-rpc::before{ top:-4px; left:24px; }
+.gi-rpc::after{ bottom:-4px; right:24px; }
+html[data-theme="dawn"] .gi-rpc{
+  border-color:#c6ae7d !important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.78), 0 8px 22px rgba(68,50,18,.09) !important;
+}
+html[data-theme="dawn"] .gi-rpc::before,
+html[data-theme="dawn"] .gi-rpc::after{
+  background:#9c752b;
+  opacity:.75;
+}
+.gi-rpc__social{
+  border:1px solid rgba(216,195,148,.34) !important;
+  transition:transform .16s ease, border-color .18s ease, background .18s ease !important;
+}
+.gi-rpc__social:hover{
+  transform:translateY(-1px);
+  border-color:rgba(242,226,184,.82) !important;
+}
+
+/* 6. SKIRK-INSPIRED ABYSSAL CRYO STARLIGHT CUSTOM CURSOR (Desktop fine pointers only!) */
+@media (hover: hover) and (pointer: fine){
+  html,
+  body{
+    cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M3%202.5%20L21.5%2013.8%20L13.2%2015.4%20L16.2%2022.8%20L13.1%2024.1%20L10.2%2016.8%20L5.2%2021.8%20Z%22%20fill%3D%22%23091126%22%20stroke%3D%22%2385ecff%22%20stroke-width%3D%221.55%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M5.4%205.8%20L17.4%2013.2%20L11.4%2014.3%20L7.0%2018.6%20Z%22%20fill%3D%22%23214678%22%20fill-opacity%3D%22.65%22%2F%3E%3Cpath%20d%3D%22M4.2%203.9%20L12.4%2014.4%22%20stroke%3D%22%23d0b2ff%22%20stroke-width%3D%221.05%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M21%205%20L21.9%207.1%20L24%208%20L21.9%208.9%20L21%2011%20L20.1%208.9%20L18%208%20L20.1%207.1%20Z%22%20fill%3D%22%23b4f5ff%22%2F%3E%3C%2Fsvg%3E") 3 3, auto;
+  }
+  a,
+  button,
+  [role="button"],
+  [role="tab"],
+  label,
+  select,
+  summary,
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="range"],
+  .tclock__wheel,
+  .tclock__med,
+  .gi-advtab__pip,
+  .gi-pcard,
+  .gi-wcard,
+  .gi-nc-item,
+  .nat-chip{
+    cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M4%203%20L19.5%2011.5%20L14.0%2014.2%20L20.5%2020.5%20L18.2%2022.8%20L12.0%2016.2%20L9.5%2021.8%20Z%22%20fill%3D%22%2313254a%22%20stroke%3D%22%23b6f6ff%22%20stroke-width%3D%221.65%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M4.5%203.6%20L13.2%2013.4%22%20stroke%3D%22%23f0d9ff%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M12.5%2012.5%20L15.5%209.5%20L18.5%2012.5%20L15.5%2015.5%20Z%22%20fill%3D%22%2382ecff%22%20fill-opacity%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M21.5%203.5%20L22.4%205.6%20L24.5%206.5%20L22.4%207.4%20L21.5%209.5%20L20.6%207.4%20L18.5%206.5%20L20.6%205.6%20Z%22%20fill%3D%22%23e0c3ff%22%2F%3E%3Ccircle%20cx%3D%224.4%22%20cy%3D%223.6%22%20r%3D%221.4%22%20fill%3D%22%23ffffff%22%2F%3E%3C%2Fsvg%3E") 4 3, pointer !important;
+  }
+  input[type="text"],
+  input[type="number"],
+  input[type="search"],
+  textarea{
+    cursor:text !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -16021,17 +16547,20 @@ html.is-theme-anim .nat-chip{
 </header>
 
 <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu" hidden>
-  <a href="#genshin" data-go-page="genshin">Genshin Impact <small>PAGE 01</small></a>
-  <a href="#skirk" data-go-page="skirk">Skirk &middot; My Main <small>PAGE 02</small></a>
+  <span class="mobile-menu__grp">Pages</span>
+  <a href="#top" data-go-page="genshin">Overview &amp; Clock <small>HOME</small></a>
+  <a href="#skirk" data-go-page="skirk">Why Skirk &middot; My Main <small>PAGE 02</small></a>
   <a href="#atlas-translation" data-go-page="atlas">Atlas Translation <small>PAGE 03</small></a>
   <a href="#etherealember" data-go-page="etherealmber">Etherealmber <small>PAGE 04</small></a>
-  <a href="#gi-rpc-card" data-go-page="genshin">Discord Status <small>LIVE</small></a>
+  <span class="mobile-menu__grp">Quick Jump</span>
+  <a href="#gi-rpc-card" data-go-page="genshin">Discord Live RPC <small>STATUS</small></a>
   <a href="#gi-profile-book" data-go-page="genshin">Profile Card &amp; Stats <small>UID</small></a>
-  <a href="#enka-showcase-wrap" data-go-page="genshin">Live Enka Showcase <small>ENKA</small></a>
+  <a href="#enka-showcase-wrap" data-go-page="genshin">Enka Live Party <small>4 UNITS</small></a>
   <a class="gi-desktop-only-link" href="#calendar" data-go-page="genshin">Adventurer Handbook <small>BOOK</small></a>
   <a class="gi-desktop-only-link" href="#showcase" data-go-page="genshin">Showcase &amp; Archive <small>7.3</small></a>
   <a class="gi-desktop-only-link" href="#dps" data-go-page="genshin">Team DPS Calculator <small>DPR</small></a>
-  <a class="gi-desktop-only-link" href="#livestream" data-go-page="genshin">Countdowns &amp; Codes <small>LIVE</small></a>
+  <a class="gi-desktop-only-link" href="#calendar" data-go-page="genshin" data-open-book="4">Countdowns &amp; Codes <small>LIVE</small></a>
+  <p class="mobile-menu__desk-note">3D Handbook, Wish Planner, Showcase &amp; DPS Calculator are available on Desktop / PC.</p>
 </div>
 
 <main id="main">
@@ -16109,7 +16638,7 @@ html.is-theme-anim .nat-chip{
           <div class="hero__cta">
             <a class="btn btn--gold btn--lg" href="#etherealmber">Explore Etherealmber</a>
             <a class="btn btn--teal btn--lg" href="#showcase">Character &middot; Weapon</a>
-            <a class="btn btn--lg" href="#livestream">Live Countdowns</a>
+            <a class="btn btn--lg" href="#calendar" data-open-book="4" id="hero-cta-countdowns">Live Countdowns</a>
           </div>
         </div>
 
@@ -16127,6 +16656,12 @@ html.is-theme-anim .nat-chip{
                     <stop offset="0%" stop-color="#0a1424" stop-opacity=".86"/>
                     <stop offset="70%" stop-color="#07101d" stop-opacity=".62"/>
                     <stop offset="100%" stop-color="#040811" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="tc-outer-bg-dawn" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fffdf8" stop-opacity=".88"/>
+                    <stop offset="68%" stop-color="#f3ead5" stop-opacity=".55"/>
+                    <stop offset="88%" stop-color="#e5d4ae" stop-opacity=".20"/>
+                    <stop offset="100%" stop-color="#f6efe0" stop-opacity="0"/>
                   </radialGradient>
                   <linearGradient id="tc-gold" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stop-color="#e8d6a8"/>
@@ -16162,11 +16697,11 @@ html.is-theme-anim .nat-chip{
                   </mask>
                 </defs>
 
-                <!-- Subtle dark cosmic halo (no heavy CSS/SVG blur filters!) -->
-                <circle cx="180" cy="180" r="168" fill="url(#tc-outer-bg)" aria-hidden="true"/>
+                <!-- Subtle dark cosmic halo (automatically switches to soft pearl-gold in Dawn mode!) -->
+                <circle class="tclock__outer-halo" cx="180" cy="180" r="168" fill="url(#tc-outer-bg)" aria-hidden="true"/>
 
                 <!-- Delicate gilded outer astrolabe rings & stepped diamond arches (exact image-159.png) -->
-                <g stroke="url(#tc-gold)" fill="none" aria-hidden="true">
+                <g class="tclock__outer-filigree" stroke="url(#tc-gold)" fill="none" aria-hidden="true">
                   <circle cx="180" cy="180" r="154" stroke-opacity=".30" stroke-width=".85"/>
                   <circle cx="180" cy="180" r="136" stroke-opacity=".56" stroke-width="1.2"/>
                   <circle cx="180" cy="180" r="131" stroke-opacity=".28" stroke-width=".7"/>
@@ -17098,17 +17633,32 @@ html.is-theme-anim .nat-chip{
                   </div>
 
                   <div class="gi-pbook__pane" id="pbook-pane-chars" role="tabpanel" aria-labelledby="pbook-tab-chars">
-                    <p class="gi-pbook__roster-cap" id="gi-pbook-roster-cap">All <strong>19</strong> verified characters &middot; Tap any card to inspect build &amp; weapon</p>
+                    <div class="gi-pbook__capbar">
+                      <p class="gi-pbook__roster-cap" id="gi-pbook-roster-cap">Showing <strong>1&ndash;16</strong> of 19 characters &middot; Tap to inspect build</p>
+                      <div class="gi-pbook__pager" id="pbook-pager-chars" role="group" aria-label="Characters page">
+                        <button type="button" data-pbp="0" aria-pressed="true">1</button>
+                        <button type="button" data-pbp="1" aria-pressed="false">2</button>
+                      </div>
+                    </div>
                     <div class="gi-pbook__cgrid" id="gi-pbook-cgrid"></div>
                   </div>
 
                   <div class="gi-pbook__pane" id="pbook-pane-weaps" role="tabpanel" aria-labelledby="pbook-tab-weaps" hidden>
-                    <p class="gi-pbook__roster-cap">All <strong>19</strong> equipped weapons &middot; Tap any card to inspect stats &amp; passive</p>
+                    <div class="gi-pbook__capbar">
+                      <p class="gi-pbook__roster-cap" id="gi-pbook-weap-cap">Showing <strong>1&ndash;16</strong> of 19 weapons &middot; Tap to inspect full art</p>
+                      <div class="gi-pbook__pager" id="pbook-pager-weaps" role="group" aria-label="Weapons page">
+                        <button type="button" data-pbp="0" aria-pressed="true">1</button>
+                        <button type="button" data-pbp="1" aria-pressed="false">2</button>
+                      </div>
+                    </div>
                     <div class="gi-pbook__wgrid" id="gi-pbook-wgrid"></div>
                   </div>
 
                   <div class="gi-pbook__pane" id="pbook-pane-cards" role="tabpanel" aria-labelledby="pbook-tab-cards" hidden>
-                    <p class="gi-pbook__roster-cap">All <strong>16</strong> showcase namecards &middot; Tap any card to equip on your banner</p>
+                    <div class="gi-pbook__capbar">
+                      <p class="gi-pbook__roster-cap">Showing <strong>1&ndash;16</strong> of 16 namecards &middot; Tap to equip banner</p>
+                      <span class="gi-pbook__pager-tag">16 max</span>
+                    </div>
                     <div class="gi-pbook__ncgrid" id="gi-pbook-ncgrid"></div>
                   </div>
 
@@ -31082,18 +31632,30 @@ const CONFIG = {
 
           const artBox = document.createElement('div');
           artBox.className = 'gi-bm-art gi-bm-art--weap is-r' + wi.r;
+          const wStage = document.createElement('div');
+          wStage.className = 'gi-bm-stage gi-bm-stage--weap';
           const wimg = document.createElement('img');
           wimg.alt = b.wName || '';
           wimg.setAttribute('referrerpolicy', 'no-referrer');
+          const gachaKey = (b.wIcon && b.wIcon.startsWith('UI_EquipIcon_'))
+            ? b.wIcon.replace('UI_EquipIcon_', 'UI_Gacha_EquipIcon_')
+            : '';
           const awak = b.wIcon ? (b.wIcon + '_Awaken') : '';
-          loadImgWithFallbacks(wimg, awak ? [...giAssetUrls(awak), ...giAssetUrls(b.wIcon)] : giAssetUrls(b.wIcon), () => {});
+          const weapUrls = [
+            ...(liveC && liveC.weapon && liveC.weapon.gachaUrl ? [liveC.weapon.gachaUrl] : []),
+            ...(gachaKey ? giAssetUrls(gachaKey) : []),
+            ...(awak ? giAssetUrls(awak) : []),
+            ...giAssetUrls(b.wIcon)
+          ];
+          loadImgWithFallbacks(wimg, weapUrls, () => {});
+          wStage.appendChild(wimg);
           const stars = document.createElement('div');
           stars.className = 'gi-bm-stars';
           stars.textContent = '★'.repeat(Math.max(1, Math.min(5, wi.r)));
           const rPill = document.createElement('span');
           rPill.className = 'gi-bm-pill';
           rPill.textContent = 'Refinement Rank ' + Number(b.ref || 1) + (liveC && liveC.weapon ? ' · Lv.' + liveC.weapon.level : '');
-          artBox.append(wimg, stars, rPill);
+          artBox.append(wStage, stars, rPill);
 
           const info = document.createElement('div');
           info.className = 'gi-bm-info';
@@ -31148,7 +31710,9 @@ const CONFIG = {
         grid.className = 'gi-bm-grid';
 
         const artBox = document.createElement('div');
-        artBox.className = 'gi-bm-art is-r' + (ch.r || 5);
+        artBox.className = 'gi-bm-art gi-bm-art--char is-r' + (ch.r || 5);
+        const cStage = document.createElement('div');
+        cStage.className = 'gi-bm-stage gi-bm-stage--char';
         const cimg = document.createElement('img');
         cimg.alt = ch.name;
         cimg.setAttribute('referrerpolicy', 'no-referrer');
@@ -31156,10 +31720,11 @@ const CONFIG = {
           ? [...giAssetUrls(ch.altIcon), ...giAssetUrls(ch.splash || ch.icon), ...giAssetUrls(ch.icon)]
           : [...giAssetUrls(ch.splash || ch.icon), ...giAssetUrls(ch.icon)];
         loadImgWithFallbacks(cimg, cUrls, () => {});
+        cStage.appendChild(cimg);
         const cBadge = document.createElement('span');
         cBadge.className = 'gi-bm-pill';
         cBadge.textContent = ch.el + ' · C' + ch.con + ' · Lv.' + (liveC ? liveC.level : ch.lv) + (liveC && liveC.talents ? ' · ' + liveC.talents : '');
-        artBox.append(cimg, cBadge);
+        artBox.append(cStage, cBadge);
 
         if (rankEntry) {
           const rb = document.createElement('div');
@@ -33838,12 +34403,147 @@ const CONFIG = {
     });
   }
 
+  function setupProfileBookMaxLock() {
+    const MAX_PER_VIEW = 16;
+    const bindGridPager = (gridId, pagerId, capId, noun) => {
+      const grid = $(gridId);
+      const pager = $(pagerId);
+      const cap = $(capId);
+      if (!grid) return;
+      const items = Array.from(grid.children || []);
+      const total = items.length;
+      if (total <= MAX_PER_VIEW) {
+        if (pager) pager.hidden = true;
+        return;
+      }
+      const applySlice = (pageIdx) => {
+        const start = pageIdx * MAX_PER_VIEW;
+        const end = Math.min(total, start + MAX_PER_VIEW);
+        items.forEach((el, idx) => {
+          el.hidden = idx < start || idx >= end;
+        });
+        if (pager) {
+          Array.from(pager.querySelectorAll('button[data-pbp]')).forEach((b) => {
+            b.setAttribute('aria-pressed', String(Number(b.dataset.pbp) === pageIdx));
+          });
+        }
+        if (cap) {
+          cap.innerHTML = 'Showing <strong>' + (start + 1) + '&ndash;' + end + '</strong> of ' + total + ' ' + noun + ' &middot; Tap to inspect';
+        }
+      };
+      if (pager) {
+        Array.from(pager.querySelectorAll('button[data-pbp]')).forEach((b) => {
+          b.addEventListener('click', () => {
+            applySlice(Number(b.dataset.pbp) || 0);
+            if (typeof GenshinSFX !== 'undefined' && GenshinSFX.click) GenshinSFX.click();
+          });
+        });
+      }
+      applySlice(0);
+    };
+    bindGridPager('gi-pbook-cgrid', 'pbook-pager-chars', 'gi-pbook-roster-cap', 'characters');
+    bindGridPager('gi-pbook-wgrid', 'pbook-pager-weaps', 'gi-pbook-weap-cap', 'weapons');
+  }
+
+  function setupSmartAnchorScroll() {
+    const getHeaderOffset = () => {
+      let off = 0;
+      const nav = document.querySelector && document.querySelector('header.nav, .nav');
+      if (nav && nav.offsetHeight) off += nav.offsetHeight;
+      const sub = $('gi-subnav');
+      if (sub && sub.offsetHeight) {
+        const cs = typeof window.getComputedStyle === 'function' ? window.getComputedStyle(sub) : null;
+        if (!cs || cs.display !== 'none') off += sub.offsetHeight;
+      }
+      return off || 72;
+    };
+
+    const scrollToTargetCentered = (el, instant) => {
+      if (!el || typeof el.getBoundingClientRect !== 'function') return;
+      const rect = el.getBoundingClientRect();
+      if (!rect.height && !rect.width) return;
+      const headerOff = getHeaderOffset();
+      const vh = window.innerHeight || 800;
+      const availH = Math.max(240, vh - headerOff);
+      const docTop = rect.top + (window.scrollY || window.pageYOffset || 0);
+      // Center vertically in visible window below sticky bars if it fits; else frame cleanly from its top + 20px safe space!
+      const destY = rect.height <= availH * 0.96
+        ? docTop - headerOff - Math.max(14, (availH - rect.height) / 2)
+        : docTop - headerOff - 20;
+      const reduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const targetTop = Math.max(0, Math.round(destY));
+      if (typeof window.scrollTo === 'function') {
+        try {
+          window.scrollTo({ top: targetTop, behavior: (instant || reduced) ? 'auto' : 'smooth' });
+        } catch {
+          window.scrollTo(0, targetTop);
+        }
+      }
+    };
+
+    window.__giScrollToElement = scrollToTargetCentered;
+
+    document.addEventListener('click', (e) => {
+      const link = e && e.target && typeof e.target.closest === 'function'
+        ? e.target.closest('.hero__cta a[href^="#"], .gi-subnav__link[href^="#"], #mobile-menu a[href^="#"]')
+        : null;
+      if (!link) return;
+      const href = link.getAttribute('href') || '';
+      if (!href || href === '#') return;
+      const targetId = href.slice(1);
+      const closeMobMenu = () => {
+        const mobMenu = $('mobile-menu');
+        if (mobMenu && !mobMenu.hidden && typeof mobMenu.contains === 'function' && mobMenu.contains(link)) {
+          mobMenu.hidden = true;
+          mobMenu.classList.remove('is-open');
+          if (document.documentElement && document.documentElement.classList) {
+            document.documentElement.classList.remove('menu-open');
+          }
+          const nb = $('burger-btn') || (document.querySelector && document.querySelector('.nav__burger, #nav-burger'));
+          if (nb) nb.setAttribute('aria-expanded', 'false');
+        }
+      };
+      // Let top-level SPA page switches (#skirk, #atlas, #etherealmber) be handled natively by setupPageRouter()
+      if (/^(skirk|why-skirk|atlas|atlas-translation|etherealmber|etherealember)$/i.test(targetId)) {
+        closeMobMenu();
+        return;
+      }
+      const bookPg = link.getAttribute('data-open-book');
+      if (bookPg !== null) {
+        const pgNum = Number(bookPg);
+        if (typeof window.__giSetAdvPage === 'function') window.__giSetAdvPage(pgNum, { animate: true });
+        else if (typeof window.__setAdvBookPage === 'function') window.__setAdvBookPage(pgNum, { sound: true });
+      }
+
+      // Close mobile drawer if clicked from inside #mobile-menu
+      closeMobMenu();
+
+      // Focus exact primary frame element (e.g. centered book or showcase shell)
+      const pickFocusEl = () => {
+        if (targetId === 'calendar') return $('gi-advbook-scene') || $('calendar');
+        if (targetId === 'showcase') return (document.querySelector && document.querySelector('#showcase .showcase-shell')) || $('showcase');
+        return $(targetId);
+      };
+      const el = pickFocusEl();
+      if (!el) return;
+      if (e.preventDefault) e.preventDefault();
+      // Let any route unhide complete before measuring rect
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(() => requestAnimationFrame(() => scrollToTargetCentered(pickFocusEl(), false)));
+      } else {
+        scrollToTargetCentered(el, false);
+      }
+    });
+  }
+
   function bootPr14() {
     setupPageRouter();
     setupMobileSubnavDrawer();
     setupDiscordRpc();
     setupUnifiedHandbook();
     setupProfileBook();
+    setupProfileBookMaxLock();
+    setupSmartAnchorScroll();
     setupShowcaseArchive();
     setupDpsEditorReset();
     setupLegalModal();
