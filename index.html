@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>loxdpsy | Etherealmber Founder's Station</title>
 <meta name="description" content="Personal founder's station for Haytam (loxdpsy): Etherealmber, standalone Atlas Translation, Genshin Impact Traveler record, Character &amp; Weapon viewer, Event Calendar, Maintenance, Banner &amp; Livestream timers.">
 <meta name="theme-color" content="#151e30">
@@ -14996,9 +14996,673 @@ html.js.is-loading .skirk-art-rings{
   }
 }
 
+
+
+/* ==========================================================================
+   PR #28 — Light Mode Icon & Showcase Contrast (image-168/169/170/171),
+   Live Teyvat Hour Sky Shift & Celestial Theme-Switch Animation,
+   Mobile Hamburger Sub-Nav (image-172), Ultra-Minimal Phone Mode,
+   Phone Loading Notice & Safe-Area Spacing (Desktop + Phone)
+   ========================================================================== */
+
+/* 1. LIGHT / DAWN MODE REGION ICONS CRISP CONTRAST (image-168.png) */
+html[data-theme="dawn"] .nat-chip__crest::before{
+  background:radial-gradient(circle at 50% 38%, #fffdf8 0%, color-mix(in srgb, var(--nat-col, #c7a662) 20%, #efe5cf) 100%) !important;
+  border:1.5px solid color-mix(in srgb, var(--nat-col, #a4813c) 58%, #b99a5d) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85), 0 2px 6px rgba(62,46,18,.12) !important;
+}
+html[data-theme="dawn"] .nat-chip[aria-pressed="true"] .nat-chip__crest::before{
+  background:radial-gradient(circle at 50% 38%, #ffffff 0%, color-mix(in srgb, var(--nat-col, #c7a662) 32%, #e6d7b4) 100%) !important;
+  border-color:#8a641d !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.92), 0 3px 10px rgba(122,88,24,.22) !important;
+}
+html[data-theme="dawn"] .nat-chip__crest--webp .nat-chip__img:not(.is-color-icon){
+  filter:brightness(0) saturate(100%) invert(20%) sepia(38%) saturate(820%) hue-rotate(12deg) brightness(92%) contrast(108%) !important;
+  opacity:.95 !important;
+}
+html[data-theme="dawn"] .nat-chip[aria-pressed="true"] .nat-chip__crest--webp .nat-chip__img:not(.is-color-icon){
+  filter:brightness(0) saturate(100%) invert(14%) sepia(55%) saturate(1100%) hue-rotate(10deg) brightness(86%) contrast(115%) !important;
+  opacity:1 !important;
+}
+html[data-theme="dawn"] .nat-chip__crest--webp .nat-chip__img.is-color-icon{
+  filter:contrast(1.06) saturate(1.08) !important;
+}
+
+/* 2. LIGHT / DAWN MODE SHOWCASE HEADER, ARTIFACT SETS & FOOTER (image-169 & image-170) */
+html[data-theme="dawn"] .showcase-bar{
+  background:linear-gradient(180deg, #efe7d6 0%, #e7dcc4 100%) !important;
+  border-bottom:1.5px solid #cbb68b !important;
+  color:#231a0d !important;
+}
+html[data-theme="dawn"] .showcase-heading__crest{
+  color:#8f6820 !important;
+}
+html[data-theme="dawn"] .showcase-mode-tab{
+  color:#6c5c44 !important;
+}
+html[data-theme="dawn"] .showcase-mode-tab:hover{
+  color:#261c0d !important;
+}
+html[data-theme="dawn"] .showcase-mode-tab[aria-selected="true"]{
+  color:#1a1308 !important;
+  border-bottom-color:#265b9e !important;
+}
+html[data-theme="dawn"] .showcase-heading__dot{
+  color:#9c8353 !important;
+}
+html[data-theme="dawn"] .sc-substrip{
+  background:linear-gradient(180deg, #efe7d6 0%, #ebe1cc 100%) !important;
+  border-top:1.5px solid #cbb68b !important;
+  color:#2c2214 !important;
+}
+html[data-theme="dawn"] .sc-substrip__head{
+  color:#7a5616 !important;
+}
+html[data-theme="dawn"] .sc-substrip__head small{
+  color:#5f4f37 !important;
+}
+html[data-theme="dawn"] .sc-subcard{
+  background:#fbf7ee !important;
+  border:1.5px solid #cdb88d !important;
+  box-shadow:0 2px 8px rgba(68,50,20,.08) !important;
+}
+html[data-theme="dawn"] .sc-subcard__icon{
+  background:#f0e7d4 !important;
+}
+html[data-theme="dawn"] .sc-subcard__title{
+  color:#1d150a !important;
+}
+html[data-theme="dawn"] .sc-subcard__body,
+html[data-theme="dawn"] .sc-subcard__body p,
+html[data-theme="dawn"] .sc-subcard p{
+  color:#433625 !important;
+}
+html[data-theme="dawn"] .sc-subcard__tag,
+html[data-theme="dawn"] .sc-subcard__title span{
+  background:rgba(34,88,150,.10) !important;
+  color:#1b4b82 !important;
+  border-color:rgba(34,88,150,.42) !important;
+  font-weight:700 !important;
+}
+html[data-theme="dawn"] .showcase-foot{
+  background:#e5d9bf !important;
+  border-top:1.5px solid #c7b183 !important;
+  color:#463927 !important;
+}
+html[data-theme="dawn"] .showcase-foot span{
+  color:#463927 !important;
+}
+html[data-theme="dawn"] .showcase-foot a{
+  color:#184980 !important;
+  font-weight:700 !important;
+}
+html[data-theme="dawn"] .showcase-foot a:hover{
+  color:#0e2f56 !important;
+}
+
+/* 3. DAWN CLOCK PHASE PILL CONTRAST + DRAMATIC LIVE HOUR SKY AMBIANCE (image-171.png) */
+html[data-theme="dawn"] .tclock__phase{
+  background:#e7eff9 !important;
+  color:#173d6b !important;
+  border:1px solid #96b7de !important;
+  font-weight:800 !important;
+}
+html[data-theme="dawn"] .tclock[data-tod="day"] .tclock__phase{
+  background:#fdf2cf !important;
+  color:#6c4b0b !important;
+  border-color:#d4b15d !important;
+}
+html[data-theme="dawn"] .tclock[data-tod="dawn"] .tclock__phase{
+  background:#fdebd8 !important;
+  color:#7a3e10 !important;
+  border-color:#dba270 !important;
+}
+html[data-theme="dawn"] .tclock[data-tod="dusk"] .tclock__phase{
+  background:#f8e2e6 !important;
+  color:#6e2436 !important;
+  border-color:#d491a0 !important;
+}
+html[data-theme="dawn"] .tclock__btn{
+  background:#f1e9d8 !important;
+  color:#2b2113 !important;
+  border-color:#c6b084 !important;
+}
+html[data-theme="dawn"] .tclock__btn:hover{
+  background:#e6d9be !important;
+  color:#171007 !important;
+}
+html[data-theme="dawn"] .tclock.has-pending #paimon-clock-confirm{
+  background:#22385c !important;
+  color:#faf5ea !important;
+  border-color:#22385c !important;
+}
+
+/* Smooth animated live sky transformation inside .hero whenever Teyvat Clock hours change! */
+.hero{
+  position:relative;
+  transition:background .7s ease;
+}
+.hero__sky-layer{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:0;
+  transition:opacity .7s cubic-bezier(.22,1,.36,1), background .7s ease;
+}
+.hero > .wrap{
+  position:relative;
+  z-index:2;
+}
+/* Dark Night theme sky reactions */
+.hero[data-tod="dawn"] .hero__sky-layer{
+  opacity:1;
+  background:
+    radial-gradient(ellipse 68% 72% at 78% 36%, rgba(255,198,128,.40) 0%, rgba(242,146,120,.16) 44%, transparent 74%),
+    radial-gradient(ellipse 56% 52% at 14% 82%, rgba(244,174,116,.18) 0%, transparent 70%),
+    linear-gradient(155deg, rgba(64,46,68,.55) 0%, rgba(110,72,62,.36) 55%, rgba(30,40,68,.42) 100%);
+}
+.hero[data-tod="day"] .hero__sky-layer{
+  opacity:1;
+  background:
+    radial-gradient(ellipse 70% 74% at 78% 28%, rgba(146,214,255,.42) 0%, rgba(255,238,176,.22) 42%, transparent 74%),
+    radial-gradient(ellipse 52% 48% at 18% 14%, rgba(255,244,200,.18) 0%, transparent 66%),
+    linear-gradient(155deg, rgba(36,86,144,.52) 0%, rgba(56,118,178,.34) 54%, rgba(26,54,96,.38) 100%);
+}
+.hero[data-tod="dusk"] .hero__sky-layer{
+  opacity:1;
+  background:
+    radial-gradient(ellipse 68% 74% at 78% 42%, rgba(252,138,108,.40) 0%, rgba(178,102,198,.20) 46%, transparent 74%),
+    radial-gradient(ellipse 54% 50% at 12% 84%, rgba(164,88,180,.20) 0%, transparent 68%),
+    linear-gradient(155deg, rgba(66,34,76,.54) 0%, rgba(114,52,66,.34) 54%, rgba(28,28,56,.44) 100%);
+}
+.hero[data-tod="night"] .hero__sky-layer{
+  opacity:1;
+  background:
+    radial-gradient(ellipse 66% 72% at 78% 44%, rgba(86,182,255,.26) 0%, rgba(62,102,196,.12) 45%, transparent 74%),
+    linear-gradient(155deg, rgba(8,14,28,.52) 0%, rgba(14,24,46,.32) 55%, rgba(6,10,22,.56) 100%);
+}
+/* Light Dawn theme sky reactions (clearly visible even over parchment!) */
+html[data-theme="dawn"] .hero[data-tod="dawn"] .hero__sky-layer{
+  opacity:1;
+  background:
+    radial-gradient(ellipse 66% 76% at 80% 38%, rgba(255,186,108,.36) 0%, rgba(248,148,118,.14) 48%, transparent 74%),
+    linear-gradient(145deg, rgba(255,244,226,.55) 0%, rgba(255,224,188,.32) 100%);
+}
+html[data-theme="dawn"] .hero[data-tod="day"] .hero__sky-layer{
+  opacity:1;
+  background:
+    radial-gradient(ellipse 68% 76% at 80% 30%, rgba(132,202,255,.32) 0%, rgba(255,232,148,.22) 45%, transparent 74%),
+    linear-gradient(145deg, rgba(252,254,255,.45) 0%, rgba(226,242,255,.35) 100%);
+}
+html[data-theme="dawn"] .hero[data-tod="dusk"] .hero__sky-layer{
+  opacity:1;
+  background:
+    radial-gradient(ellipse 68% 76% at 80% 42%, rgba(242,134,116,.34) 0%, rgba(188,128,214,.20) 48%, transparent 74%),
+    linear-gradient(145deg, rgba(252,238,232,.48) 0%, rgba(242,216,228,.36) 100%);
+}
+html[data-theme="dawn"] .hero[data-tod="night"] .hero__sky-layer{
+  opacity:1;
+  background:
+    radial-gradient(ellipse 66% 78% at 80% 44%, rgba(72,126,198,.26) 0%, rgba(52,78,136,.14) 48%, transparent 74%),
+    linear-gradient(145deg, rgba(232,238,248,.48) 0%, rgba(208,220,240,.38) 100%);
+}
+
+/* 4. SILKY GENSHIN CELESTIAL THEME-SWITCH ANIMATION */
+.gi-theme-veil{
+  position:fixed;
+  inset:0;
+  z-index:999;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .42s cubic-bezier(.22,1,.36,1);
+}
+.gi-theme-veil.is-to-dawn{
+  background:radial-gradient(circle at var(--tv-x, 82%) var(--tv-y, 8%), rgba(255,248,226,.78) 0%, rgba(244,228,188,.48) 45%, rgba(250,246,236,.18) 100%);
+  opacity:1;
+}
+.gi-theme-veil.is-to-night{
+  background:radial-gradient(circle at var(--tv-x, 82%) var(--tv-y, 8%), rgba(68,142,226,.46) 0%, rgba(16,26,48,.74) 48%, rgba(8,14,28,.40) 100%);
+  opacity:1;
+}
+html.is-theme-anim body,
+html.is-theme-anim .nav,
+html.is-theme-anim .gi-subnav,
+html.is-theme-anim .hero,
+html.is-theme-anim .section,
+html.is-theme-anim .card,
+html.is-theme-anim .gi-rpc,
+html.is-theme-anim .showcase-bar,
+html.is-theme-anim .sc-substrip,
+html.is-theme-anim .sc-subcard,
+html.is-theme-anim .showcase-foot,
+html.is-theme-anim .nations-ribbon,
+html.is-theme-anim .nat-chip{
+  transition:background-color .42s ease, background .42s ease, color .32s ease, border-color .36s ease !important;
+}
+#theme-toggle-btn svg{
+  transition:transform .48s cubic-bezier(.22,1.15,.36,1);
+}
+#theme-toggle-btn.is-spin svg{
+  transform:rotate(360deg) scale(1.16);
+}
+::view-transition-old(root),
+::view-transition-new(root){
+  animation:none;
+  mix-blend-mode:normal;
+}
+::view-transition-new(root){
+  z-index:1000;
+}
+@media (prefers-reduced-motion: reduce){
+  .gi-theme-veil{ display:none !important; }
+  html.is-theme-anim *{ transition:none !important; }
+}
+
+/* 5. SUB-NAV MOBILE HAMBURGER BAR & DRAWER (image-172.png) */
+.gi-subnav__mobbar,
+.gi-subnav__drawer{
+  display:none;
+}
+.paimon-loader__mobnote{
+  display:none;
+}
+.mob-desktop-card{
+  display:none;
+}
+
+/* 6. GENEROUS SAFE SPACE — DESKTOP MODE */
+:root{
+  --safe-t:env(safe-area-inset-top, 0px);
+  --safe-r:env(safe-area-inset-right, 0px);
+  --safe-b:env(safe-area-inset-bottom, 0px);
+  --safe-l:env(safe-area-inset-left, 0px);
+}
+@media (min-width: 769px){
+  .wrap{
+    width:min(100% - clamp(48px, 6vw, 96px), var(--maxw)) !important;
+    margin-inline:auto !important;
+  }
+  .section{
+    padding-top:clamp(46px, 5vw, 72px);
+    padding-bottom:clamp(46px, 5vw, 72px);
+    scroll-margin-top:118px;
+  }
+  #gi-profile-book,
+  #enka-showcase-wrap,
+  #gi-rpc-card,
+  #calendar,
+  #showcase,
+  #dps,
+  #skirk,
+  #atlas,
+  #etherealmber{
+    scroll-margin-top:122px;
+  }
+  #gi-rpc-card{
+    margin-top:clamp(18px, 2.4vw, 30px);
+    margin-bottom:clamp(18px, 2.4vw, 30px);
+  }
+  .hero{
+    padding-top:calc(var(--nav-h) + clamp(42px, 5vw, 66px)) !important;
+    padding-bottom:clamp(46px, 5.2vw, 70px) !important;
+  }
+  #skirk{
+    padding-top:calc(var(--nav-h) + 64px) !important;
+  }
+  #atlas,
+  #etherealmber{
+    padding-top:calc(var(--nav-h) + 54px) !important;
+  }
+}
+
+/* 7. ULTRA-MINIMAL PHONE MODE + HAMBURGER SUB-NAV + LOADING NOTICE + SAFE SPACE (<= 768px) */
+@media (max-width: 768px){
+  /* Safe-area notch / Dynamic Island / Home Indicator padding */
+  .nav{
+    padding-top:var(--safe-t) !important;
+    padding-left:max(14px, var(--safe-l)) !important;
+    padding-right:max(14px, var(--safe-r)) !important;
+  }
+  .wrap{
+    width:100% !important;
+    max-width:100% !important;
+    padding-left:max(20px, var(--safe-l)) !important;
+    padding-right:max(20px, var(--safe-r)) !important;
+    box-sizing:border-box !important;
+  }
+  .mobile-menu{
+    padding-top:calc(var(--nav-h) + var(--safe-t) + 18px) !important;
+    padding-bottom:calc(28px + var(--safe-b)) !important;
+    padding-left:max(20px, var(--safe-l)) !important;
+    padding-right:max(20px, var(--safe-r)) !important;
+  }
+  .gi-desktop-only-link{
+    display:none !important;
+  }
+
+  /* Hide crowded 13-pill horizontal subnav on phone -> clean Hamburger Quick Menu! (image-172.png) */
+  .gi-subnav{
+    top:calc(var(--nav-h) + var(--safe-t)) !important;
+    padding:0 !important;
+  }
+  .gi-subnav__inner{
+    display:none !important;
+  }
+  .gi-subnav__mobbar{
+    display:flex !important;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:9px max(18px, var(--safe-r)) 9px max(18px, var(--safe-l));
+    min-height:46px;
+  }
+  .gi-subnav__moblabel{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:var(--serif);
+    font-size:13px;
+    font-weight:700;
+    color:#f3ebdc;
+    letter-spacing:.03em;
+  }
+  .gi-subnav__mobdot{
+    width:7px;
+    height:7px;
+    transform:rotate(45deg);
+    background:#d8c394;
+    display:inline-block;
+    flex-shrink:0;
+  }
+  .gi-subnav__burger{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    min-height:36px;
+    padding:0 13px;
+    border-radius:999px;
+    border:1px solid rgba(216,195,148,.42);
+    background:rgba(255,255,255,.06);
+    color:#f5ede0;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.04em;
+    cursor:pointer;
+  }
+  .gi-subnav__burger[aria-expanded="true"]{
+    background:#d8c394;
+    color:#161e2e;
+    border-color:#d8c394;
+  }
+  .gi-subnav__drawer:not([hidden]){
+    display:flex !important;
+    flex-direction:column;
+    gap:6px;
+    padding:10px max(18px, var(--safe-r)) 14px max(18px, var(--safe-l));
+    background:#131b2c;
+    border-top:1px solid rgba(216,195,148,.22);
+    border-bottom:1.5px solid rgba(216,195,148,.32);
+    box-shadow:0 12px 28px rgba(0,0,0,.42);
+  }
+  .gi-subnav__dlink{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:10px 14px;
+    border-radius:10px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(216,195,148,.14);
+    color:#f2ece0;
+    text-decoration:none;
+    font-size:13.5px;
+    font-weight:600;
+    min-height:42px;
+    box-sizing:border-box;
+  }
+  .gi-subnav__dlink small{
+    font-family:var(--mono);
+    font-size:10px;
+    color:#9fb2cf;
+    letter-spacing:.08em;
+  }
+  .gi-subnav__dlink.is-active{
+    background:rgba(216,195,148,.16);
+    border-color:rgba(216,195,148,.52);
+    color:#fff4d4;
+  }
+  .gi-subnav__dlink--skirk{
+    color:#96dcff;
+    border-color:rgba(126,208,255,.28);
+  }
+  .gi-subnav__dnote{
+    margin-top:4px;
+    padding:6px 4px 2px;
+    font-size:11px;
+    line-height:1.4;
+    color:#9fb0c9;
+    text-align:center;
+  }
+  /* Dawn light mode for mobile subnav bar & drawer */
+  html[data-theme="dawn"] .gi-subnav{
+    background:rgba(247,242,232,.98) !important;
+    border-bottom:1px solid #cbb78e !important;
+  }
+  html[data-theme="dawn"] .gi-subnav__moblabel{ color:#261d10 !important; }
+  html[data-theme="dawn"] .gi-subnav__mobdot{ background:#8f6920 !important; }
+  html[data-theme="dawn"] .gi-subnav__burger{
+    background:#efe7d6 !important;
+    border-color:#c4ae81 !important;
+    color:#281e10 !important;
+  }
+  html[data-theme="dawn"] .gi-subnav__burger[aria-expanded="true"]{
+    background:#263754 !important;
+    color:#faf5ea !important;
+    border-color:#263754 !important;
+  }
+  html[data-theme="dawn"] .gi-subnav__drawer:not([hidden]){
+    background:#f6f0e4 !important;
+    border-color:#cbb68a !important;
+    box-shadow:0 10px 24px rgba(62,46,18,.14) !important;
+  }
+  html[data-theme="dawn"] .gi-subnav__dlink{
+    background:#ffffff !important;
+    border-color:#d8c8a9 !important;
+    color:#261d10 !important;
+  }
+  html[data-theme="dawn"] .gi-subnav__dlink small{ color:#7a6950 !important; }
+  html[data-theme="dawn"] .gi-subnav__dlink.is-active{
+    background:#efe3c6 !important;
+    border-color:#9b7428 !important;
+    color:#1c1306 !important;
+  }
+  html[data-theme="dawn"] .gi-subnav__dlink--skirk{
+    color:#155387 !important;
+    border-color:#9dc4e4 !important;
+  }
+  html[data-theme="dawn"] .gi-subnav__dnote{ color:#6a5a42 !important; }
+
+  /* Phone-Only Loading Screen Minimal Notice inside #paimon-loader */
+  .paimon-loader{
+    padding:calc(24px + var(--safe-t)) max(20px, var(--safe-r)) calc(32px + var(--safe-b)) max(20px, var(--safe-l)) !important;
+    gap:12px !important;
+  }
+  .paimon-loader__mobnote{
+    display:flex !important;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+    max-width:min(340px, 88vw);
+    padding:10px 14px;
+    border-radius:10px;
+    background:#f4ede0;
+    border:1px solid #cdb88e;
+    text-align:center;
+    color:#4c4132;
+    margin-top:2px;
+  }
+  .paimon-loader__mobnote-title{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:var(--serif);
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:#785719;
+  }
+  .paimon-loader__mobnote p{
+    margin:0;
+    font-size:11.2px;
+    line-height:1.45;
+    color:#5b4f3d;
+  }
+  .paimon-loader__mobnote strong{
+    color:#2b2113;
+  }
+  .paimon-loader__lore{
+    display:none !important;
+  }
+
+  /* HIDE HEAVY DESKTOP-ONLY SECTIONS ON PHONE (NO BOOK, NO DPS, NO FULL SHOWCASE, NO AKASHA TABLE, NO NATIONS SPRAWL!) */
+  #calendar,
+  #gi-advbook-scene,
+  #wishes,
+  #versions,
+  #livestream,
+  #codes-panel,
+  #gi-companion-suite,
+  #dps,
+  #showcase,
+  #gi-akasha-board,
+  #nations-ribbon,
+  .gi-pbook__right,
+  .hero a[href="#showcase"],
+  .hero a[href="#livestream"]{
+    display:none !important;
+  }
+
+  /* Clean single-column compact Traveler Profile Card on phone */
+  #gi-profile-book .gi-pbook__grid,
+  #gi-profile-book .gi-pbook{
+    grid-template-columns:minmax(0, 1fr) !important;
+  }
+  #gi-profile-book .gi-pbook__left{
+    border-right:none !important;
+    border-radius:12px !important;
+  }
+
+  /* Generous airy vertical safe space on Phone mode */
+  .hero{
+    padding-top:calc(var(--nav-h) + var(--safe-t) + 34px) !important;
+    padding-bottom:38px !important;
+  }
+  .section{
+    padding-top:30px !important;
+    padding-bottom:30px !important;
+    scroll-margin-top:calc(var(--nav-h) + var(--safe-t) + 56px) !important;
+  }
+  #gi-rpc-card{
+    margin-top:20px !important;
+    margin-bottom:20px !important;
+    scroll-margin-top:calc(var(--nav-h) + var(--safe-t) + 56px) !important;
+  }
+  #gi-profile-book,
+  #enka-showcase-wrap{
+    margin-top:22px !important;
+    margin-bottom:22px !important;
+    scroll-margin-top:calc(var(--nav-h) + var(--safe-t) + 56px) !important;
+  }
+  #skirk{
+    padding-top:calc(var(--nav-h) + var(--safe-t) + 64px) !important;
+    padding-bottom:44px !important;
+  }
+  #atlas,
+  #etherealmber{
+    padding-top:calc(var(--nav-h) + var(--safe-t) + 52px) !important;
+    padding-bottom:44px !important;
+  }
+  .site-footer,
+  footer.footer{
+    padding-bottom:calc(32px + var(--safe-b)) !important;
+  }
+
+  /* Sleek minimal "Desktop Full Version" card shown at bottom of Genshin page on phone */
+  .mob-desktop-card{
+    display:flex !important;
+    align-items:flex-start;
+    gap:14px;
+    margin-top:26px;
+    margin-bottom:8px;
+    padding:18px 18px;
+    border-radius:14px;
+    background:rgba(22,32,52,.92);
+    border:1.5px solid rgba(216,195,148,.34);
+    color:#e6eefb;
+  }
+  .mob-desktop-card__ico{
+    flex:0 0 auto;
+    width:40px;
+    height:40px;
+    border-radius:10px;
+    display:grid;
+    place-items:center;
+    background:rgba(216,195,148,.14);
+    border:1px solid rgba(216,195,148,.36);
+    color:#ead6a6;
+  }
+  .mob-desktop-card__body strong{
+    display:block;
+    font-family:var(--serif);
+    font-size:14px;
+    color:#f5e7c2;
+    margin-bottom:5px;
+  }
+  .mob-desktop-card__body p{
+    margin:0 0 9px;
+    font-size:12.4px;
+    line-height:1.5;
+    color:#c6d3e8;
+  }
+  .mob-desktop-card__body code{
+    font-family:var(--mono);
+    font-size:11px;
+    padding:1px 5px;
+    border-radius:4px;
+    background:rgba(255,255,255,.08);
+    color:#f6ead0;
+  }
+  .mob-desktop-card__list{
+    margin:0;
+    padding-left:16px;
+    font-size:11.8px;
+    line-height:1.65;
+    color:#aebfd9;
+  }
+  html[data-theme="dawn"] .mob-desktop-card{
+    background:#faf6ed !important;
+    border-color:#cbb68a !important;
+    color:#2b2113 !important;
+  }
+  html[data-theme="dawn"] .mob-desktop-card__ico{
+    background:#efe5ce !important;
+    border-color:#c3aa77 !important;
+    color:#7a5616 !important;
+  }
+  html[data-theme="dawn"] .mob-desktop-card__body strong{ color:#22180a !important; }
+  html[data-theme="dawn"] .mob-desktop-card__body p{ color:#4c3f2c !important; }
+  html[data-theme="dawn"] .mob-desktop-card__body code{
+    background:#ebe0c8 !important;
+    color:#2b2010 !important;
+  }
+  html[data-theme="dawn"] .mob-desktop-card__list{ color:#5e4f38 !important; }
+}
+
 </style>
 </head>
 <body>
+<div class="gi-theme-veil" id="gi-theme-veil" aria-hidden="true"></div>
 <div class="paimon-loader" id="paimon-loader" role="dialog" aria-modal="true" aria-live="polite" aria-label="Genshin Impact Loading Screen - Etherealmber Founder's Station">
   <span class="paimon-loader__ver">VER 7.3 &middot; UID 675891424</span>
   <button class="paimon-loader__skip" id="paimon-skip-btn" type="button">Quick Enter</button>
@@ -15057,6 +15721,14 @@ html.js.is-loading .skirk-art-rings{
   <div class="paimon-loader__meta">
     <span class="paimon-loader__tip" id="paimon-tip">Resonating with Statues of The Seven</span>
     <span class="paimon-loader__pct" id="paimon-pct">0%</span>
+  </div>
+
+  <div class="paimon-loader__mobnote" id="paimon-loader-mob-note" role="note" aria-label="Mobile screen notice">
+    <strong class="paimon-loader__mobnote-title">
+      <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="2"/><path d="M7 17h6M10 14v3"/></svg>
+      Minimal Phone View
+    </strong>
+    <p>This phone screen is too small to show everything smoothly. Some heavy features are hidden here &mdash; open on a <strong>desktop / PC</strong> to view the full version for the best experience.</p>
   </div>
 
   <div class="paimon-tap" id="paimon-tap">
@@ -15353,15 +16025,37 @@ html.js.is-loading .skirk-art-rings{
   <a href="#skirk" data-go-page="skirk">Skirk &middot; My Main <small>PAGE 02</small></a>
   <a href="#atlas-translation" data-go-page="atlas">Atlas Translation <small>PAGE 03</small></a>
   <a href="#etherealember" data-go-page="etherealmber">Etherealmber <small>PAGE 04</small></a>
-  <a href="#gi-profile-book" data-go-page="genshin">Profile Book &amp; Enka <small>UID</small></a>
-  <a href="#calendar" data-go-page="genshin">Adventurer Handbook <small>BOOK</small></a>
-  <a href="#showcase" data-go-page="genshin">Showcase &amp; Archive <small>7.3</small></a>
-  <a href="#dps" data-go-page="genshin">Team DPS Calculator <small>DPR</small></a>
-  <a href="#livestream" data-go-page="genshin">Countdowns &amp; Codes <small>LIVE</small></a>
+  <a href="#gi-rpc-card" data-go-page="genshin">Discord Status <small>LIVE</small></a>
+  <a href="#gi-profile-book" data-go-page="genshin">Profile Card &amp; Stats <small>UID</small></a>
+  <a href="#enka-showcase-wrap" data-go-page="genshin">Live Enka Showcase <small>ENKA</small></a>
+  <a class="gi-desktop-only-link" href="#calendar" data-go-page="genshin">Adventurer Handbook <small>BOOK</small></a>
+  <a class="gi-desktop-only-link" href="#showcase" data-go-page="genshin">Showcase &amp; Archive <small>7.3</small></a>
+  <a class="gi-desktop-only-link" href="#dps" data-go-page="genshin">Team DPS Calculator <small>DPR</small></a>
+  <a class="gi-desktop-only-link" href="#livestream" data-go-page="genshin">Countdowns &amp; Codes <small>LIVE</small></a>
 </div>
 
 <main id="main">
   <nav class="gi-subnav" id="gi-subnav" aria-label="Genshin page sections">
+    <div class="gi-subnav__mobbar">
+      <span class="gi-subnav__moblabel">
+        <i class="gi-subnav__mobdot" aria-hidden="true"></i>
+        <span id="gi-subnav-current">Overview</span>
+      </span>
+      <button class="gi-subnav__burger" id="gi-subnav-burger" type="button" aria-expanded="false" aria-controls="gi-subnav-drawer" aria-label="Toggle quick section menu">
+        <span>Menu</span>
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>
+      </button>
+    </div>
+    <div class="gi-subnav__drawer" id="gi-subnav-drawer" hidden>
+      <a class="gi-subnav__dlink is-active" href="#top" data-go-page="genshin">Overview <small>HERO</small></a>
+      <a class="gi-subnav__dlink" href="#gi-rpc-card" data-go-page="genshin">Discord Live RPC <small>STATUS</small></a>
+      <a class="gi-subnav__dlink gi-subnav__dlink--skirk" href="#skirk" data-go-page="skirk">Why Skirk <small>MAIN</small></a>
+      <a class="gi-subnav__dlink" href="#gi-profile-book" data-go-page="genshin">Profile Card <small>UID</small></a>
+      <a class="gi-subnav__dlink" href="#enka-showcase-wrap" data-go-page="genshin">Enka Live Party <small>4 UNITS</small></a>
+      <a class="gi-subnav__dlink" href="#etherealmber" data-go-page="etherealmber">Etherealmber <small>BRAND</small></a>
+      <a class="gi-subnav__dlink" href="#atlas" data-go-page="atlas">Atlas Translation <small>TOOL</small></a>
+      <span class="gi-subnav__dnote">3D Handbook, Wishes, Showcase &amp; DPS Calculator are available on Desktop.</span>
+    </div>
     <div class="gi-subnav__inner">
       <a class="gi-subnav__link is-active" href="#top">Overview</a>
       <a class="gi-subnav__link gi-subnav__link--skirk" href="#skirk" data-go-page="skirk">Why Skirk</a>
@@ -15374,12 +16068,13 @@ html.js.is-loading .skirk-art-rings{
       <a class="gi-subnav__link" href="#calendar" data-open-book="7">Codes</a>
       <a class="gi-subnav__link" href="#calendar" data-open-book="8">Wishes</a>
       <a class="gi-subnav__link" href="#calendar" data-open-book="11">Domains</a>
-      <a class="gi-subnav__link" href="#calendar" data-open-book="12">Notes</a>
+      <a class="gi-subnav__link" href="#calendar" data-open-book="14">Notes</a>
       <a class="gi-subnav__link" href="#showcase">Showcase</a>
       <a class="gi-subnav__link" href="#dps">Team DPS</a>
     </div>
   </nav>
   <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero__sky-layer" id="hero-sky-layer" aria-hidden="true"></div>
     <svg class="hero__facet" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <polygon points="940,0 1440,0 1440,620 790,620" fill="#7eb8f7" fill-opacity="0.045"/>
       <polygon points="1120,0 1440,0 1440,340" fill="#cde4ff" fill-opacity="0.04"/>
@@ -16798,6 +17493,22 @@ html.js.is-loading .skirk-art-rings{
           </div>
         </div>
       </article>
+
+      <aside class="mob-desktop-card" id="mob-desktop-banner" aria-label="Full desktop version notice">
+        <div class="mob-desktop-card__ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2.2"/><path d="M8 20.5h8M12 17v3.5"/></svg>
+        </div>
+        <div class="mob-desktop-card__body">
+          <strong>Viewing Minimal Phone Mode</strong>
+          <p>The phone screen is too small to comfortably display every tool. Open <code>loxdpsy.github.io</code> on a <strong>desktop or PC</strong> for the full experience:</p>
+          <ul class="mob-desktop-card__list">
+            <li>15-Page 3D Adventurer's Handbook &amp; Live Timers</li>
+            <li>Wish Planner, Patch Primogem Tables &amp; Codes</li>
+            <li>Daily Domains, Cooldown Trackers &amp; Artifact Grader</li>
+            <li>Full Character / Weapon Showcase &amp; Team DPS Calculator</li>
+          </ul>
+        </div>
+      </aside>
     </div>
   </section>
 
@@ -26587,23 +27298,108 @@ const CONFIG = {
   function setupThemeToggle() {
     const btn = $('theme-toggle-btn');
     const lbl = $('theme-toggle-lbl');
-    if (!btn) return;
+    const veil = $('gi-theme-veil');
+    const root = document.documentElement;
+    let animTimer = null;
+
     const apply = (mode) => {
       const isDawn = mode === 'dawn';
-      if (isDawn) document.documentElement.setAttribute('data-theme', 'dawn');
-      else document.documentElement.removeAttribute('data-theme');
-      btn.setAttribute('aria-pressed', String(isDawn));
+      if (isDawn) root.setAttribute('data-theme', 'dawn');
+      else root.removeAttribute('data-theme');
+      if (btn) btn.setAttribute('aria-pressed', String(isDawn));
       if (lbl) lbl.textContent = isDawn ? 'Night' : 'Dawn';
-      const tc = document.querySelector('meta[name="theme-color"]');
+      const tc = document.querySelector && document.querySelector('meta[name="theme-color"]');
       if (tc) tc.setAttribute('content', isDawn ? '#f8f5ee' : '#0f1624');
     };
-    apply(document.documentElement.getAttribute('data-theme') === 'dawn' ? 'dawn' : 'night');
+
+    const switchThemeAnimated = (next, originEl, opts = {}) => {
+      const cur = root.getAttribute('data-theme') === 'dawn' ? 'dawn' : 'night';
+      const target = next === 'dawn' ? 'dawn' : 'night';
+      if (target === cur && !opts.force) return false;
+
+      const reduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isPhone = typeof window.innerWidth === 'number' && window.innerWidth > 0 && window.innerWidth <= 768;
+
+      // Spin theme button icon smoothly
+      if (btn && btn.classList && !reduced) {
+        btn.classList.remove('is-spin');
+        void btn.offsetWidth;
+        btn.classList.add('is-spin');
+        setTimeout(() => btn.classList.remove('is-spin'), 520);
+      }
+
+      // Compute radial origin point from clicked control or Teyvat clock wheel
+      let cx = (typeof window.innerWidth === 'number' ? window.innerWidth : 1200) * 0.85;
+      let cy = 36;
+      const srcEl = originEl || btn;
+      if (srcEl && typeof srcEl.getBoundingClientRect === 'function') {
+        const r = srcEl.getBoundingClientRect();
+        if (r && (r.width || r.height)) {
+          cx = r.left + r.width / 2;
+          cy = r.top + r.height / 2;
+        }
+      }
+
+      const persist = () => {
+        apply(target);
+        try { localStorage.setItem('loxdpsy_theme_v1', target); } catch {}
+      };
+
+      // Use native expanding circular View Transition on desktop for dramatic Genshin eclipse feel!
+      if (!reduced && !isPhone && typeof document.startViewTransition === 'function') {
+        try {
+          const vw = window.innerWidth || 1280;
+          const vh = window.innerHeight || 720;
+          const maxR = Math.hypot(Math.max(cx, vw - cx), Math.max(cy, vh - cy));
+          const vt = document.startViewTransition(persist);
+          if (vt && vt.ready && typeof vt.ready.then === 'function') {
+            vt.ready.then(() => {
+              if (typeof root.animate === 'function') {
+                root.animate(
+                  { clipPath: ['circle(0px at ' + cx.toFixed(0) + 'px ' + cy.toFixed(0) + 'px)', 'circle(' + maxR.toFixed(0) + 'px at ' + cx.toFixed(0) + 'px ' + cy.toFixed(0) + 'px)'] },
+                  { duration: 480, easing: 'cubic-bezier(.22, 1, .36, 1)', pseudoElement: '::view-transition-new(root)' }
+                );
+              }
+            }).catch(() => {});
+          }
+        } catch {
+          persist();
+        }
+      } else if (!reduced) {
+        // Lightweight GPU opacity veil crossfade (100% smooth & crash-safe on phones & Safari/Firefox!)
+        if (animTimer) clearTimeout(animTimer);
+        if (root.classList) root.classList.add('is-theme-anim');
+        if (veil && veil.style && veil.classList) {
+          veil.style.setProperty('--tv-x', cx.toFixed(0) + 'px');
+          veil.style.setProperty('--tv-y', cy.toFixed(0) + 'px');
+          veil.classList.remove('is-to-dawn', 'is-to-night');
+          veil.classList.add(target === 'dawn' ? 'is-to-dawn' : 'is-to-night');
+          setTimeout(() => veil.classList.remove('is-to-dawn', 'is-to-night'), 140);
+        }
+        persist();
+        animTimer = setTimeout(() => {
+          if (root.classList) root.classList.remove('is-theme-anim');
+          animTimer = null;
+        }, 480);
+      } else {
+        persist();
+      }
+
+      if (!opts.silent) {
+        if (typeof GenshinSFX !== 'undefined' && GenshinSFX.tab) GenshinSFX.tab();
+        if (typeof showToast === 'function') {
+          showToast(target === 'dawn' ? 'Switched to Paimon Dawn theme' : 'Switched to Celestia Night theme');
+        }
+      }
+      return true;
+    };
+
+    window.__giSwitchTheme = switchThemeAnimated;
+    apply(root.getAttribute('data-theme') === 'dawn' ? 'dawn' : 'night');
+    if (!btn) return;
     btn.addEventListener('click', () => {
-      const next = document.documentElement.getAttribute('data-theme') === 'dawn' ? 'night' : 'dawn';
-      apply(next);
-      try { localStorage.setItem('loxdpsy_theme_v1', next); } catch {}
-      GenshinSFX.tab();
-      showToast(next === 'dawn' ? 'Switched to Paimon Dawn theme (Loading Screen palette)' : 'Switched to Celestia Night theme');
+      const next = root.getAttribute('data-theme') === 'dawn' ? 'night' : 'dawn';
+      switchThemeAnimated(next, btn);
     });
   }
 
@@ -27174,24 +27970,50 @@ const CONFIG = {
 
     function advanceWaitMinutes(deltaMins) {
       manualMode = true;
+      const prevTotal = normMod(getRealTotalMins() + waitOffsetMins, 1440);
+      const nextTotal = normMod(prevTotal + deltaMins, 1440);
       const dur = Math.abs(deltaMins) >= 300 ? 780 : 380;
-      animateClock({ waitDelta: deltaMins, durationMs: dur });
+      animateClock({
+        waitDelta: deltaMins,
+        durationMs: dur,
+        onDone: () => {
+          const prevDay = Math.floor(prevTotal / 60) >= 6 && Math.floor(prevTotal / 60) < 18;
+          const nextDay = Math.floor(nextTotal / 60) >= 6 && Math.floor(nextTotal / 60) < 18;
+          if (prevDay !== nextDay) syncThemeToHour(nextTotal, true);
+        }
+      });
       if (typeof GenshinSFX !== 'undefined' && GenshinSFX.tab) GenshinSFX.tab();
+    }
+
+    function syncThemeToHour(totalMins, announce) {
+      const norm = normMod(totalMins, 1440);
+      const hr = Math.floor(norm / 60);
+      const isDaytime = hr >= 6 && hr < 18;
+      const desiredTheme = isDaytime ? 'dawn' : 'night';
+      const [, label] = todForMins(norm);
+      if (typeof window.__giSwitchTheme === 'function') {
+        window.__giSwitchTheme(desiredTheme, wheel, { silent: true });
+      }
+      if (announce && typeof showToast === 'function') {
+        showToast('Teyvat time set to ' + fmtHHMM(norm) + ' (' + label + ') · ' + (isDaytime ? 'Dawn' : 'Night') + ' sky active');
+      }
     }
 
     function confirmFastForward() {
       const diff = normMod(waitOffsetMins - curOffsetMins, 1440);
       if (diff < 2 || diff > 1438) {
-        // Already aligned: give a subtle +1h advance cue
+        // Already aligned: sync theme to selected hour and advance +1h preview
         advanceWaitMinutes(60);
         return;
       }
       manualMode = true;
+      const targetTotal = normMod(getRealTotalMins() + waitOffsetMins, 1440);
       animateClock({
         curDelta: diff,
         waitDelta: 0,
         durationMs: Math.min(1180, 480 + (diff / 1440) * 680),
-        gearBoost: 2.4
+        gearBoost: 2.4,
+        onDone: () => syncThemeToHour(targetTotal, true)
       });
       if (typeof GenshinSFX !== 'undefined' && GenshinSFX.click) GenshinSFX.click();
     }
@@ -27219,7 +28041,7 @@ const CONFIG = {
           curDelta: cCur > 720 ? (1440 - cCur) : -cCur,
           waitDelta: cWait > 720 ? (1440 - cWait) : -cWait,
           durationMs: 480,
-          onDone: () => { curOffsetMins = 0; waitOffsetMins = 0; manualMode = false; }
+          onDone: () => { curOffsetMins = 0; waitOffsetMins = 0; manualMode = false; if (typeof showToast === 'function') showToast('Clock returned to real local time'); }
         });
         if (typeof GenshinSFX !== 'undefined' && GenshinSFX.click) GenshinSFX.click();
       });
@@ -27238,6 +28060,7 @@ const CONFIG = {
       med.addEventListener('click', (e) => {
         if (e && e.stopPropagation) e.stopPropagation();
         setWaitTotalMins(hr * 60, true);
+        syncThemeToHour(hr * 60, true);
         if (typeof GenshinSFX !== 'undefined' && GenshinSFX.tab) GenshinSFX.tab();
       });
     });
@@ -32919,8 +33742,51 @@ const CONFIG = {
     }
   }
 
+  function setupMobileSubnavDrawer() {
+    const burger = $('gi-subnav-burger');
+    const drawer = $('gi-subnav-drawer');
+    const curLbl = $('gi-subnav-current');
+    if (!burger || !drawer) return;
+    const links = Array.from(drawer.querySelectorAll('.gi-subnav__dlink'));
+
+    const closeDrawer = () => {
+      drawer.hidden = true;
+      burger.setAttribute('aria-expanded', 'false');
+    };
+    const toggleDrawer = (e) => {
+      if (e && e.stopPropagation) e.stopPropagation();
+      const willOpen = drawer.hidden;
+      drawer.hidden = !willOpen;
+      burger.setAttribute('aria-expanded', String(willOpen));
+      if (typeof GenshinSFX !== 'undefined' && GenshinSFX.click) GenshinSFX.click();
+    };
+
+    burger.addEventListener('click', toggleDrawer);
+    links.forEach((lnk) => {
+      lnk.addEventListener('click', () => {
+        links.forEach((x) => x.classList.toggle('is-active', x === lnk));
+        if (curLbl) {
+          const cloneTxt = (lnk.childNodes && lnk.childNodes[0] && lnk.childNodes[0].textContent)
+            ? lnk.childNodes[0].textContent.trim()
+            : lnk.textContent.trim();
+          if (cloneTxt) curLbl.textContent = cloneTxt;
+        }
+        closeDrawer();
+      });
+    });
+    document.addEventListener('click', (e) => {
+      if (drawer.hidden) return;
+      if (e && e.target && (burger.contains(e.target) || drawer.contains(e.target))) return;
+      closeDrawer();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e && e.key === 'Escape' && !drawer.hidden) closeDrawer();
+    });
+  }
+
   function bootPr14() {
     setupPageRouter();
+    setupMobileSubnavDrawer();
     setupDiscordRpc();
     setupUnifiedHandbook();
     setupProfileBook();
