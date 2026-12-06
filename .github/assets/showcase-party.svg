@@ -19,7 +19,7 @@
     <text x="66" y="66.5" fill="#f5efe3" font-family="Georgia, 'Times New Roman', serif" font-size="14.2" font-weight="700">Skirk</text>
     <rect x="202" y="52.5" width="30" height="17" rx="4" fill="#1e2d48" stroke="#9ad8ff" stroke-opacity="0.65" stroke-width="0.8"/>
     <text x="217" y="64" text-anchor="middle" fill="#9ad8ff" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700">C0</text>
-    <text x="39" y="82.5" fill="#9fb0ca" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6">Cryo · Sword · Lv.90 · 2 / 10 / 9</text>
+    <text x="39" y="82.5" fill="#9fb0ca" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6">Cryo · Sword · Lv.90 · 2 / 11 / 9</text>
     <line x1="38" y1="89.5" x2="232" y2="89.5" stroke="#253552" stroke-width="0.85"/>
     <!-- Image-42 Build Sheet horizontal gold stat bars -->
     <text x="39" y="103" fill="#8e9fb8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" font-weight="700">CV</text>
@@ -49,7 +49,7 @@
     <text x="296" y="66.5" fill="#f5efe3" font-family="Georgia, 'Times New Roman', serif" font-size="14.2" font-weight="700">Furina</text>
     <rect x="432" y="52.5" width="30" height="17" rx="4" fill="#1e2d48" stroke="#6eb5ff" stroke-opacity="0.65" stroke-width="0.8"/>
     <text x="447" y="64" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700">C1</text>
-    <text x="269" y="82.5" fill="#9fb0ca" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6">Hydro · Sword · Lv.90 · 1 / 9 / 10</text>
+    <text x="269" y="82.5" fill="#9fb0ca" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6">Hydro · Sword · Lv.90 · 1 / 10 / 10</text>
     <line x1="268" y1="89.5" x2="462" y2="89.5" stroke="#253552" stroke-width="0.85"/>
     <!-- Image-42 Build Sheet horizontal gold stat bars -->
     <text x="269" y="103" fill="#8e9fb8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" font-weight="700">CV</text>
@@ -79,7 +79,7 @@
     <text x="526" y="66.5" fill="#f5efe3" font-family="Georgia, 'Times New Roman', serif" font-size="14.2" font-weight="700">Escoffier</text>
     <rect x="662" y="52.5" width="30" height="17" rx="4" fill="#1e2d48" stroke="#9ad8ff" stroke-opacity="0.65" stroke-width="0.8"/>
     <text x="677" y="64" text-anchor="middle" fill="#9ad8ff" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700">C1</text>
-    <text x="499" y="82.5" fill="#9fb0ca" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6">Cryo · Polearm · Lv.90 · 1 / 10 / 8</text>
+    <text x="499" y="82.5" fill="#9fb0ca" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6">Cryo · Polearm · Lv.90 · 1 / 11 / 8</text>
     <line x1="498" y1="89.5" x2="692" y2="89.5" stroke="#253552" stroke-width="0.85"/>
     <!-- Image-42 Build Sheet horizontal gold stat bars -->
     <text x="499" y="103" fill="#8e9fb8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" font-weight="700">CV</text>
@@ -109,7 +109,7 @@
     <text x="756" y="66.5" fill="#f5efe3" font-family="Georgia, 'Times New Roman', serif" font-size="14.2" font-weight="700">Vodyanitsa</text>
     <rect x="892" y="52.5" width="30" height="17" rx="4" fill="#1e2d48" stroke="#6eb5ff" stroke-opacity="0.65" stroke-width="0.8"/>
     <text x="907" y="64" text-anchor="middle" fill="#6eb5ff" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700">C0</text>
-    <text x="729" y="82.5" fill="#9fb0ca" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6">Hydro · Catalyst · Lv.90 · 1 / 9 / 7</text>
+    <text x="729" y="82.5" fill="#9fb0ca" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6">Hydro · Catalyst · Lv.90 · 1 / 10 / 7</text>
     <line x1="728" y1="89.5" x2="922" y2="89.5" stroke="#253552" stroke-width="0.85"/>
     <!-- Image-42 Build Sheet horizontal gold stat bars -->
     <text x="729" y="103" fill="#8e9fb8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" font-weight="700">HP</text>

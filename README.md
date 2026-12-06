@@ -39,7 +39,7 @@
 <div align="center">
   <a href="https://loxdpsy.github.io/loxdpsy/#codes-panel"><img src=".github/assets/livestream-codes-header.svg" alt="Version 7.3 Livestream Codes" width="100%" /></a>
   <a href="https://genshin.hoyoverse.com/en/gift?code=THEWORLDSHELOVES"><img src=".github/assets/code-row-0.svg" alt="THEWORLDSHELOVES - ×100 Primogems, ×10 Mystic Enhancement Ore" width="100%" /></a>
-  <a href="https://genshin.hoyoverse.com/en/gift?code=CRYOARCHONAFS"><img src=".github/assets/code-row-1.svg" alt="CRYOARCHONAFS - ×100 Primogems, ×5 Hero&amp;#039;s Wit" width="100%" /></a>
+  <a href="https://genshin.hoyoverse.com/en/gift?code=CRYOARCHONAFS"><img src=".github/assets/code-row-1.svg" alt="CRYOARCHONAFS - ×100 Primogems, ×5 Hero&#39;s Wit" width="100%" /></a>
   <a href="https://genshin.hoyoverse.com/en/gift?code=THEHEADMAID"><img src=".github/assets/code-row-2.svg" alt="THEHEADMAID - ×100 Primogems, ×50,000 Mora" width="100%" /></a>
 </div>
 <!-- GENSHIN-COUNTDOWNS:END -->

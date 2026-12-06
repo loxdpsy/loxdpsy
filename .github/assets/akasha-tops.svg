@@ -20,56 +20,56 @@
     <text x="28" y="68.5" fill="#9eb0cb" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.4">EQ3CA Without Buffs, Av...</text>
     <rect x="27" y="74" width="204" height="3.2" rx="1.6" fill="#26334c"/>
     <rect x="27" y="74" width="202" height="3.2" rx="1.6" fill="#68f0df"/>
-    <text x="28" y="87" fill="#8e9fb8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.7">#10,225 / 852,188</text>
+    <text x="28" y="87" fill="#8e9fb8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.7">#10,231 / 852,241</text>
     <text x="232" y="87" text-anchor="end" fill="#d3bc8e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.7" font-weight="600">716,861 avg</text>
   </g>
   <g>
-    <rect x="251" y="38" width="224" height="54" rx="7" fill="#162035" stroke="#f3cf7a" stroke-opacity="0.52" stroke-width="0.95"/>
-    <rect x="251" y="38" width="3.2" height="54" rx="1.6" fill="#f3cf7a"/>
-    <text x="262" y="55.5" fill="#f5efe3" font-family="Georgia, 'Times New Roman', serif" font-size="11.2" font-weight="700">Escoffier · C1</text>
-    <rect x="411" y="44.5" width="56" height="16" rx="8" fill="#3b321d" stroke="#f3cf7a" stroke-width="0.8"/>
-    <text x="439" y="55.4" text-anchor="middle" fill="#fce3a0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="700">Top 2.4%</text>
-    <text x="262" y="68.5" fill="#9eb0cb" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.4">Skill + Burst Combo, Av...</text>
+    <rect x="251" y="38" width="224" height="54" rx="7" fill="#162035" stroke="#7eb8f7" stroke-opacity="0.52" stroke-width="0.95"/>
+    <rect x="251" y="38" width="3.2" height="54" rx="1.6" fill="#7eb8f7"/>
+    <text x="262" y="55.5" fill="#f5efe3" font-family="Georgia, 'Times New Roman', serif" font-size="11.2" font-weight="700">Furina · C1</text>
+    <rect x="411" y="44.5" width="56" height="16" rx="8" fill="#1b2f4d" stroke="#7eb8f7" stroke-width="0.8"/>
+    <text x="439" y="55.4" text-anchor="middle" fill="#cde4ff" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="700">Top 29.9%</text>
+    <text x="262" y="68.5" fill="#9eb0cb" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.4">Forward Vaporize Combo,...</text>
     <rect x="261" y="74" width="204" height="3.2" rx="1.6" fill="#26334c"/>
-    <rect x="261" y="74" width="199" height="3.2" rx="1.6" fill="#f3cf7a"/>
-    <text x="262" y="87" fill="#8e9fb8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.7">#617 / 25,667</text>
-    <text x="466" y="87" text-anchor="end" fill="#d3bc8e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.7" font-weight="600">499,462 avg</text>
+    <rect x="261" y="74" width="143" height="3.2" rx="1.6" fill="#7eb8f7"/>
+    <text x="262" y="87" fill="#8e9fb8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.7">#87,656 / 293,339</text>
+    <text x="466" y="87" text-anchor="end" fill="#d3bc8e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.7" font-weight="600">379,081 avg</text>
   </g>
   <g>
-    <rect x="485" y="38" width="224" height="54" rx="7" fill="#162035" stroke="#7eb8f7" stroke-opacity="0.52" stroke-width="0.95"/>
-    <rect x="485" y="38" width="3.2" height="54" rx="1.6" fill="#7eb8f7"/>
-    <text x="496" y="55.5" fill="#f5efe3" font-family="Georgia, 'Times New Roman', serif" font-size="11.2" font-weight="700">Furina · C1</text>
-    <rect x="645" y="44.5" width="56" height="16" rx="8" fill="#1b2f4d" stroke="#7eb8f7" stroke-width="0.8"/>
-    <text x="673" y="55.4" text-anchor="middle" fill="#cde4ff" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="700">Top 15.5%</text>
-    <text x="496" y="68.5" fill="#9eb0cb" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.4">Elemental Skill, Avg DM...</text>
+    <rect x="485" y="38" width="224" height="54" rx="7" fill="#141d30" stroke="#4a5a75" stroke-opacity="0.52" stroke-width="0.95"/>
+    <rect x="485" y="38" width="3.2" height="54" rx="1.6" fill="#8e9eb8"/>
+    <text x="496" y="55.5" fill="#f5efe3" font-family="Georgia, 'Times New Roman', serif" font-size="11.2" font-weight="700">Skirk · C0</text>
+    <rect x="645" y="44.5" width="56" height="16" rx="8" fill="#1d2638" stroke="#4a5a75" stroke-width="0.8"/>
+    <text x="673" y="55.4" text-anchor="middle" fill="#c4d0e3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="700">Top 72.2%</text>
+    <text x="496" y="68.5" fill="#9eb0cb" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.4">Double Hydro, Avg DMG</text>
     <rect x="495" y="74" width="204" height="3.2" rx="1.6" fill="#26334c"/>
-    <rect x="495" y="74" width="172" height="3.2" rx="1.6" fill="#7eb8f7"/>
-    <text x="496" y="87" fill="#8e9fb8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.7">#94,332 / 609,635</text>
-    <text x="700" y="87" text-anchor="end" fill="#d3bc8e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.7" font-weight="600">21,313 avg</text>
+    <rect x="495" y="74" width="57" height="3.2" rx="1.6" fill="#8e9eb8"/>
+    <text x="496" y="87" fill="#8e9fb8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.7">#569,292 / 788,953</text>
+    <text x="700" y="87" text-anchor="end" fill="#d3bc8e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.7" font-weight="600">1,265,266 avg</text>
   </g>
   <g>
-    <rect x="719" y="38" width="224" height="54" rx="7" fill="#162035" stroke="#79d4bc" stroke-opacity="0.52" stroke-width="0.95"/>
-    <rect x="719" y="38" width="3.2" height="54" rx="1.6" fill="#79d4bc"/>
-    <text x="730" y="55.5" fill="#f5efe3" font-family="Georgia, 'Times New Roman', serif" font-size="11.2" font-weight="700">Skirk · C0</text>
-    <rect x="879" y="44.5" width="56" height="16" rx="8" fill="#193734" stroke="#79d4bc" stroke-width="0.8"/>
-    <text x="907" y="55.4" text-anchor="middle" fill="#b7f2e2" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="700">Top 47.9%</text>
-    <text x="730" y="68.5" fill="#9eb0cb" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.4">Triple Cryo, Avg DMG</text>
+    <rect x="719" y="38" width="224" height="54" rx="7" fill="#141d30" stroke="#4a5a75" stroke-opacity="0.52" stroke-width="0.95"/>
+    <rect x="719" y="38" width="3.2" height="54" rx="1.6" fill="#8e9eb8"/>
+    <text x="730" y="55.5" fill="#f5efe3" font-family="Georgia, 'Times New Roman', serif" font-size="11.2" font-weight="700">Kinich · C0</text>
+    <rect x="879" y="44.5" width="56" height="16" rx="8" fill="#1d2638" stroke="#4a5a75" stroke-width="0.8"/>
+    <text x="907" y="55.4" text-anchor="middle" fill="#c4d0e3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="700">Top 74.5%</text>
+    <text x="730" y="68.5" fill="#9eb0cb" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.4">Burning Team Combo, Avg...</text>
     <rect x="729" y="74" width="204" height="3.2" rx="1.6" fill="#26334c"/>
-    <rect x="729" y="74" width="106" height="3.2" rx="1.6" fill="#79d4bc"/>
-    <text x="730" y="87" fill="#8e9fb8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.7">#378,082 / 788,779</text>
-    <text x="934" y="87" text-anchor="end" fill="#d3bc8e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.7" font-weight="600">2,071,494 avg</text>
+    <rect x="729" y="74" width="52" height="3.2" rx="1.6" fill="#8e9eb8"/>
+    <text x="730" y="87" fill="#8e9fb8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.7">#316,531 / 424,639</text>
+    <text x="934" y="87" text-anchor="end" fill="#d3bc8e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.7" font-weight="600">573,043 avg</text>
   </g>
   <g>
     <rect x="17" y="100" width="224" height="54" rx="7" fill="#141d30" stroke="#4a5a75" stroke-opacity="0.52" stroke-width="0.95"/>
     <rect x="17" y="100" width="3.2" height="54" rx="1.6" fill="#8e9eb8"/>
-    <text x="28" y="117.5" fill="#f5efe3" font-family="Georgia, 'Times New Roman', serif" font-size="11.2" font-weight="700">Kinich · C0</text>
+    <text x="28" y="117.5" fill="#f5efe3" font-family="Georgia, 'Times New Roman', serif" font-size="11.2" font-weight="700">Diluc · C2</text>
     <rect x="177" y="106.5" width="56" height="16" rx="8" fill="#1d2638" stroke="#4a5a75" stroke-width="0.8"/>
-    <text x="205" y="117.4" text-anchor="middle" fill="#c4d0e3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="700">Top 74.5%</text>
-    <text x="28" y="130.5" fill="#9eb0cb" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.4">Burning Team Combo, Avg...</text>
+    <text x="205" y="117.4" text-anchor="middle" fill="#c4d0e3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="700">Top 78.2%</text>
+    <text x="28" y="130.5" fill="#9eb0cb" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.4">Full Combo with C2 Kazu...</text>
     <rect x="27" y="136" width="204" height="3.2" rx="1.6" fill="#26334c"/>
-    <rect x="27" y="136" width="52" height="3.2" rx="1.6" fill="#8e9eb8"/>
-    <text x="28" y="149" fill="#8e9fb8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.7">#316,439 / 424,529</text>
-    <text x="232" y="149" text-anchor="end" fill="#d3bc8e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.7" font-weight="600">573,043 avg</text>
+    <rect x="27" y="136" width="44" height="3.2" rx="1.6" fill="#8e9eb8"/>
+    <text x="28" y="149" fill="#8e9fb8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.7">#440,147 / 562,776</text>
+    <text x="232" y="149" text-anchor="end" fill="#d3bc8e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.7" font-weight="600">153,688 avg</text>
   </g>
   <g>
     <rect x="251" y="100" width="224" height="54" rx="7" fill="#141d30" stroke="#4a5a75" stroke-opacity="0.52" stroke-width="0.95"/>
@@ -80,7 +80,7 @@
     <text x="262" y="130.5" fill="#9eb0cb" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.4">Premium Stellar, Avg DMG</text>
     <rect x="261" y="136" width="204" height="3.2" rx="1.6" fill="#26334c"/>
     <rect x="261" y="136" width="38" height="3.2" rx="1.6" fill="#8e9eb8"/>
-    <text x="262" y="149" fill="#8e9fb8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.7">#226,365 / 278,710</text>
+    <text x="262" y="149" fill="#8e9fb8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.7">#226,574 / 278,928</text>
     <text x="466" y="149" text-anchor="end" fill="#d3bc8e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.7" font-weight="600">723,114 avg</text>
   </g>
   <g>
@@ -92,7 +92,19 @@
     <text x="496" y="130.5" fill="#9eb0cb" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.4">Basic Lunar-Charged Tea...</text>
     <rect x="495" y="136" width="204" height="3.2" rx="1.6" fill="#26334c"/>
     <rect x="495" y="136" width="37" height="3.2" rx="1.6" fill="#8e9eb8"/>
-    <text x="496" y="149" fill="#8e9fb8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.7">#579,952 / 708,456</text>
+    <text x="496" y="149" fill="#8e9fb8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.7">#580,065 / 708,597</text>
     <text x="700" y="149" text-anchor="end" fill="#d3bc8e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.7" font-weight="600">996,129 avg</text>
+  </g>
+  <g>
+    <rect x="719" y="100" width="224" height="54" rx="7" fill="#141d30" stroke="#4a5a75" stroke-opacity="0.52" stroke-width="0.95"/>
+    <rect x="719" y="100" width="3.2" height="54" rx="1.6" fill="#8e9eb8"/>
+    <text x="730" y="117.5" fill="#f5efe3" font-family="Georgia, 'Times New Roman', serif" font-size="11.2" font-weight="700">Mualani · C0</text>
+    <rect x="879" y="106.5" width="56" height="16" rx="8" fill="#1d2638" stroke="#4a5a75" stroke-width="0.8"/>
+    <text x="907" y="117.4" text-anchor="middle" fill="#c4d0e3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="700">Top 87.4%</text>
+    <text x="730" y="130.5" fill="#9eb0cb" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.4">Burnvape with Nahida, A...</text>
+    <rect x="729" y="136" width="204" height="3.2" rx="1.6" fill="#26334c"/>
+    <rect x="729" y="136" width="26" height="3.2" rx="1.6" fill="#8e9eb8"/>
+    <text x="730" y="149" fill="#8e9fb8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.7">#418,742 / 479,080</text>
+    <text x="934" y="149" text-anchor="end" fill="#d3bc8e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.7" font-weight="600">560,813 avg</text>
   </g>
 </svg>
