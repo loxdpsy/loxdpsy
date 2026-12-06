@@ -18922,6 +18922,127 @@ html[data-theme="dawn"] .at-loader-veil__sub { color: #205cb8; }
   }
 }
 
+
+/* ══ PR #34: Profile Views Counter, Honest Idle RPC, Distinct Eth/AT Canvas VFX & Paimon Voices ══ */
+.gi-rpc__views-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 2px 8px; border-radius: 999px;
+  background: rgba(216, 195, 148, 0.10); border: 1px solid rgba(216, 195, 148, 0.28);
+  color: #ebd7ab; font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-size: 10.6px; font-weight: 600; letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums; line-height: 1.35; cursor: default;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+.gi-rpc__views-pill svg { color: #e6c989; flex-shrink: 0; opacity: 0.92; }
+.gi-rpc__views-pill:hover { background: rgba(216, 195, 148, 0.16); border-color: rgba(235, 215, 171, 0.48); }
+.gi-rpc__views-pill.is-synced { animation: giViewsPop 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes giViewsPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.07); border-color: rgba(246, 224, 166, 0.72); }
+  100% { transform: scale(1); }
+}
+.gi-rpc__views-lbl { opacity: 0.72; font-weight: 500; font-family: var(--font-ui, 'Noto Sans', system-ui, sans-serif); font-size: 10.2px; }
+html[data-theme="dawn"] .gi-rpc__views-pill { background: rgba(164, 126, 48, 0.11); border-color: rgba(164, 126, 48, 0.32); color: #6b4e16; }
+html[data-theme="dawn"] .gi-rpc__views-pill svg { color: #9e7420; }
+
+/* Honest idle RPC state ("currently doing nothing", matching guns.lol) */
+.gi-rpc.is-idle .gi-rpc__act-title { color: #9fb1cc; font-weight: 500; font-style: italic; letter-spacing: 0.005em; }
+.gi-rpc.is-idle .gi-rpc__act-sub { opacity: 0.72; }
+html[data-theme="dawn"] .gi-rpc.is-idle .gi-rpc__act-title { color: #5b697c; }
+.gi-rpc__art-wrap[hidden] { display: none !important; }
+
+/* Distinct Full-Screen Desktop Canvas VFX layers for Etherealmber & Atlas Translation */
+.eth-vfx-canvas, .at-vfx-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 1; display: block;
+}
+.atlas-loader-veil__inner, .at-loader-veil__card { position: relative; z-index: 2; }
+
+/* Paimon Loading Screen Voice Subtitle Badge */
+.paimon-loader__quote {
+  margin-top: 10px; max-width: min(460px, 86vw); padding: 6px 14px; border-radius: 999px;
+  background: rgba(18, 24, 39, 0.68); border: 1px solid rgba(232, 206, 146, 0.34);
+  color: #f3e4bd; font-size: 12.2px; line-height: 1.4; letter-spacing: 0.012em; text-align: center;
+  opacity: 0; transform: translateY(6px);
+  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.paimon-loader__quote.is-visible { opacity: 1; transform: translateY(0); }
+.paimon-loader__quote-tag { color: #f5d68a; font-weight: 700; text-transform: uppercase; font-size: 10px; letter-spacing: 0.12em; margin-right: 7px; }
+html[data-theme="dawn"] .paimon-loader__quote { background: rgba(252, 248, 238, 0.86); border-color: rgba(176, 134, 52, 0.35); color: #3f2f12; }
+html[data-theme="dawn"] .paimon-loader__quote-tag { color: #966b18; }
+
+/* Genshin Hero "Talk to Paimon" Interactive Voice Button */
+.btn--paimon {
+  background: linear-gradient(135deg, rgba(242, 212, 142, 0.18), rgba(141, 188, 255, 0.16));
+  border: 1px solid rgba(242, 212, 142, 0.44); color: #f6e7c1;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn--paimon:hover {
+  background: linear-gradient(135deg, rgba(242, 212, 142, 0.28), rgba(141, 188, 255, 0.24));
+  border-color: rgba(247, 224, 166, 0.72); color: #fff6de; transform: translateY(-1px);
+}
+.btn--paimon.is-speaking { border-color: #f5d484; box-shadow: 0 0 0 1px rgba(245, 212, 132, 0.25), 0 8px 24px rgba(235, 198, 112, 0.18); }
+html[data-theme="dawn"] .btn--paimon {
+  background: linear-gradient(135deg, rgba(196, 150, 56, 0.14), rgba(74, 128, 208, 0.12));
+  border-color: rgba(168, 124, 38, 0.44); color: #4b3610;
+}
+html[data-theme="dawn"] .btn--paimon:hover {
+  background: linear-gradient(135deg, rgba(196, 150, 56, 0.24), rgba(74, 128, 208, 0.18)); color: #2f2108;
+}
+.paimon-vo-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; width: 11px; }
+.paimon-vo-eq i { display: block; width: 2.2px; height: 3px; border-radius: 2px; background: currentColor; opacity: 0.7; transition: height 0.18s ease; }
+.btn--paimon.is-speaking .paimon-vo-eq i,
+.paimon-vo-toast.is-speaking .paimon-vo-eq i { opacity: 1; animation: paimonEqBounce 0.62s ease-in-out infinite alternate; }
+.btn--paimon.is-speaking .paimon-vo-eq i:nth-child(2),
+.paimon-vo-toast.is-speaking .paimon-vo-eq i:nth-child(2) { animation-delay: 0.16s; }
+.btn--paimon.is-speaking .paimon-vo-eq i:nth-child(3),
+.paimon-vo-toast.is-speaking .paimon-vo-eq i:nth-child(3) { animation-delay: 0.31s; }
+@keyframes paimonEqBounce { 0% { height: 2.5px; } 100% { height: 11px; } }
+
+/* Floating Unobtrusive Paimon Voice Speech Pill */
+.paimon-vo-toast {
+  position: fixed; left: 20px; bottom: 22px; z-index: 9980;
+  max-width: min(390px, calc(100vw - 40px));
+  display: flex; align-items: center; gap: 11px; padding: 10px 12px 10px 14px; border-radius: 16px;
+  background: rgba(15, 20, 34, 0.90); border: 1px solid rgba(236, 207, 141, 0.42);
+  box-shadow: 0 14px 36px rgba(4, 8, 18, 0.46), inset 0 1px 0 rgba(255, 244, 214, 0.12);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #f4ebd6;
+  opacity: 0; transform: translateY(14px) scale(0.97);
+  transition: opacity 0.26s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.paimon-vo-toast[hidden] { display: none !important; }
+.paimon-vo-toast.is-open { opacity: 1; transform: translateY(0) scale(1); }
+html[data-theme="dawn"] .paimon-vo-toast {
+  background: rgba(253, 249, 240, 0.94); border-color: rgba(176, 134, 52, 0.42);
+  color: #2f2412; box-shadow: 0 12px 30px rgba(60, 42, 12, 0.16);
+}
+.paimon-vo-toast__badge {
+  width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0;
+  background: linear-gradient(135deg, rgba(242, 211, 136, 0.25), rgba(132, 184, 255, 0.22));
+  border: 1px solid rgba(242, 211, 136, 0.52); color: #f6dc98;
+}
+html[data-theme="dawn"] .paimon-vo-toast__badge { color: #8f6314; }
+.paimon-vo-toast__body { min-width: 0; flex: 1; }
+.paimon-vo-toast__head {
+  display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.11em; color: #efd188; margin-bottom: 2px;
+}
+html[data-theme="dawn"] .paimon-vo-toast__head { color: #8f6415; }
+.paimon-vo-toast__line { font-size: 12.2px; line-height: 1.38; color: inherit; word-wrap: break-word; }
+.paimon-vo-toast__actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.paimon-vo-toast__btn {
+  appearance: none; border: 1px solid rgba(236, 207, 141, 0.30); background: rgba(236, 207, 141, 0.10);
+  color: inherit; border-radius: 9px; padding: 5px 8px; font-size: 10.6px; font-weight: 600;
+  cursor: pointer; line-height: 1; transition: background 0.18s ease, border-color 0.18s ease;
+}
+.paimon-vo-toast__btn:hover { background: rgba(236, 207, 141, 0.22); border-color: rgba(236, 207, 141, 0.60); }
+.paimon-vo-toast__close { padding: 5px 7px; opacity: 0.72; }
+.paimon-vo-toast__close:hover { opacity: 1; }
+@media (max-width: 720px) {
+  .paimon-vo-toast { left: 12px; right: 12px; bottom: 16px; max-width: none; }
+}
+
 </style>
 </head>
 <body>
@@ -19000,7 +19121,10 @@ html[data-theme="dawn"] .at-loader-veil__sub { color: #205cb8; }
       <span>Tap to Continue</span>
       <span class="paimon-tap__diamond" aria-hidden="true"></span>
     </button>
-    <span class="paimon-tap__hint">Click anywhere or press Enter &middot; Audio chime enabled</span>
+    <span class="paimon-tap__hint">Click anywhere or press Enter &middot; Celestia chime &amp; Paimon voice</span>
+    <div class="paimon-loader__quote" id="paimon-loader-quote" aria-live="polite">
+      <span class="paimon-loader__quote-tag">Paimon</span><span id="paimon-loader-quote-text">Traveler, you&rsquo;re here!</span>
+    </div>
   </div>
 
   <div class="paimon-loader__lore" aria-hidden="true">
@@ -19008,6 +19132,23 @@ html[data-theme="dawn"] .at-loader-veil__sub { color: #205cb8; }
     <span class="paimon-loader__lore-text" id="paimon-lore-text">In the pale starlight of Zapolyarny Palace, seven elements answer the call of every Traveler.</span>
   </div>
 </div>
+
+<aside class="paimon-vo-toast" id="paimon-vo-toast" role="status" aria-live="polite" aria-label="Paimon voice line" hidden>
+  <span class="paimon-vo-toast__badge" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2l2.15 6.85L21 11l-6.85 2.15L12 20l-2.15-6.85L3 11l6.85-2.15L12 2Z"/></svg>
+  </span>
+  <div class="paimon-vo-toast__body">
+    <div class="paimon-vo-toast__head">
+      <span>Paimon &middot; VO</span>
+      <span class="paimon-vo-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
+    <div class="paimon-vo-toast__line" id="paimon-vo-toast-line">Traveler, you&rsquo;re here!</div>
+  </div>
+  <div class="paimon-vo-toast__actions">
+    <button class="paimon-vo-toast__btn" id="paimon-vo-toast-next" type="button" title="Play another official Paimon voice line">Next</button>
+    <button class="paimon-vo-toast__btn paimon-vo-toast__close" id="paimon-vo-toast-close" type="button" aria-label="Dismiss Paimon voice line">&times;</button>
+  </div>
+</aside>
 
 <svg id="gi-sprites" xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
   <defs>
@@ -19250,6 +19391,7 @@ html[data-theme="dawn"] .at-loader-veil__sub { color: #205cb8; }
 </div>
 <!-- Official Etherealmber / Atlas Commerce monochrome sunburst loader (ONLY for Etherealmber!) -->
 <div id="atlas-loader-veil" class="atlas-loader-veil" aria-hidden="true" hidden>
+  <canvas id="eth-vfx-canvas" class="eth-vfx-canvas" aria-hidden="true"></canvas>
   <div class="atlas-loader-veil__inner">
     <svg class="atlas-lockup-svg atlas-lockup-svg--splash" viewBox="0 0 735 252" fill="none" role="img" aria-label="Atlas loading logo">
     <g stroke="currentColor" stroke-linecap="butt"><line class="atlas-tick" style="--ti:0" x1="198.99" y1="156.23" x2="241.48" y2="173.84" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:1" x1="181.86" y1="181.86" x2="214.39" y2="214.39" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:2" x1="156.23" y1="198.99" x2="173.84" y2="241.48" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:3" x1="126.00" y1="205.00" x2="126.00" y2="251.00" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:4" x1="95.77" y1="198.99" x2="78.16" y2="241.48" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:5" x1="70.14" y1="181.86" x2="37.61" y2="214.39" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:6" x1="53.01" y1="156.23" x2="10.52" y2="173.84" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:7" x1="47.00" y1="126.00" x2="1.00" y2="126.00" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:8" x1="53.01" y1="95.77" x2="10.52" y2="78.16" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:9" x1="70.14" y1="70.14" x2="37.61" y2="37.61" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:10" x1="95.77" y1="53.01" x2="78.16" y2="10.52" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:11" x1="126.00" y1="47.00" x2="126.00" y2="1.00" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:12" x1="156.23" y1="53.01" x2="173.84" y2="10.52" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:13" x1="181.86" y1="70.14" x2="214.39" y2="37.61" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:14" x1="198.99" y1="95.77" x2="241.48" y2="78.16" stroke-width="9" pathLength="1"/><line class="atlas-beam" x1="126" y1="126" x2="251" y2="126" stroke-width="9" pathLength="1"/></g>
@@ -19262,6 +19404,7 @@ html[data-theme="dawn"] .at-loader-veil__sub { color: #205cb8; }
 </div>
 <!-- Distinct Atlas Translation independent browser-extension loader (NOT Atlas Commerce!) -->
 <div id="at-loader-veil" class="at-loader-veil" aria-hidden="true" hidden>
+  <canvas id="at-vfx-canvas" class="at-vfx-canvas" aria-hidden="true"></canvas>
   <div class="at-loader-veil__card">
     <div class="at-loader-veil__orbit">
       <span class="at-loader-veil__ring at-loader-veil__ring--outer" aria-hidden="true"></span>
@@ -19424,6 +19567,10 @@ html[data-theme="dawn"] .at-loader-veil__sub { color: #205cb8; }
             <a class="btn btn--gold btn--lg" href="#etherealmber">Explore Etherealmber</a>
             <a class="btn btn--teal btn--lg" href="#showcase">Character &middot; Weapon</a>
             <a class="btn btn--lg" href="#calendar" data-open-book="4" id="hero-cta-countdowns">Live Countdowns</a>
+            <button class="btn btn--paimon btn--lg" type="button" id="paimon-voice-btn" title="Play a random official Paimon voice line" aria-label="Talk to Paimon — play a random official Paimon voice line">
+              <span class="paimon-vo-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span id="paimon-voice-btn-lbl">Talk to Paimon</span>
+            </button>
           </div>
         </div>
 
@@ -19771,6 +19918,12 @@ html[data-theme="dawn"] .at-loader-veil__sub { color: #205cb8; }
                 <span id="gi-rpc-location">El Jadida</span>
               </span>
               <span class="gi-rpc__sep" aria-hidden="true">&middot;</span>
+              <span class="gi-rpc__views-pill" id="gi-rpc-views-pill" title="Profile Views · synced with guns.lol/loxdpsy baseline (27) + live visits" aria-label="Profile views">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span id="gi-rpc-views-count">27</span>
+                <span class="gi-rpc__views-lbl">views</span>
+              </span>
+              <span class="gi-rpc__sep" aria-hidden="true">&middot;</span>
               <a class="gi-rpc__guns-link" href="https://guns.lol/loxdpsy" target="_blank" rel="noopener noreferrer">guns.lol/loxdpsy &rarr;</a>
             </div>
             <div class="gi-rpc__socials" id="gi-rpc-socials" role="list" aria-label="Verified profile links">
@@ -19862,21 +20015,21 @@ html[data-theme="dawn"] .at-loader-veil__sub { color: #205cb8; }
               </div>
 
               <div class="gi-rpc__act-eyebrow">
-                <span class="gi-rpc__eq" id="gi-rpc-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                <span id="gi-rpc-act-type">Listening to Apple Music</span>
+                <span class="gi-rpc__eq" id="gi-rpc-eq" aria-hidden="true" hidden><i></i><i></i><i></i><i></i></span>
+                <span id="gi-rpc-act-type">Discord Status &middot; Do Not Disturb</span>
               </div>
-              <div class="gi-rpc__act-title" id="gi-rpc-act-title">Leave This Moment (feat. Malcolm Todd)</div>
-              <div class="gi-rpc__act-sub" id="gi-rpc-act-sub">Apple Music</div>
+              <div class="gi-rpc__act-title" id="gi-rpc-act-title">currently doing nothing</div>
+              <div class="gi-rpc__act-sub" id="gi-rpc-act-sub">No active game or music</div>
             </div>
 
-            <div class="gi-rpc__art-wrap" id="gi-rpc-art-wrap">
+            <div class="gi-rpc__art-wrap" id="gi-rpc-art-wrap" hidden>
               <img
                 id="gi-rpc-art"
-                src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a3/87/aa/a387aaf2-367f-5445-1196-5ae316b7eba4/075679547279.jpg/1024x1024bb.jpg"
-                alt="Leave This Moment album cover"
+                src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                alt="Discord activity artwork"
                 width="62"
                 height="62"
-                loading="eager"
+                loading="lazy"
                 decoding="async"
                 referrerpolicy="no-referrer"
               >
@@ -23386,6 +23539,7 @@ html[data-theme="dawn"] .at-loader-veil__sub { color: #205cb8; }
         <p>Interactive tools and display settings stay strictly on your own device. Nothing is transmitted to a personal database. Keys used:</p>
         <ul>
           <li><code>loxdpsy_theme_v1</code>, <code>loxdpsy_sfx_v1</code> &amp; <code>loxdpsy_skirk_vo_v1</code> &mdash; Night/Dawn theme preference, SFX mute toggle, and Skirk voice language (EN/JP).</li>
+          <li><code>loxdpsy_views_cache_v1</code> &amp; <code>sessionStorage: loxdpsy_view_counted_v1</code> &mdash; Caches the anonymous global profile view total locally and deduplicates reloads within the same browser tab session.</li>
           <li><code>loxdpsy_adv_paper_v1</code> &amp; <code>loxdpsy_fav_chars_v1</code> &mdash; Adventurer&rsquo;s Handbook parchment tone and favorited characters.</li>
           <li><code>loxdpsy_resin_v1</code>, <code>loxdpsy_wishes_v1</code>, <code>loxdpsy_dps_v2</code> &mdash; Resin timer, wish/pity calculator, and Team DPS preset overrides.</li>
           <li><code>loxdpsy_trackers_v1</code>, <code>loxdpsy_reset_chk_v1</code>, <code>loxdpsy_folio_v1</code> &mdash; Domain/cooldown trackers, weekly reset checklist, and field notes.</li>
@@ -23397,7 +23551,8 @@ html[data-theme="dawn"] .at-loader-veil__sub { color: #205cb8; }
           <li><strong>Lanyard WebSocket</strong> (<code>wss://api.lanyard.rest/socket</code>) &mdash; Displays the publisher&rsquo;s live public Discord presence (read-only; never reads visitor Discord accounts).</li>
           <li><strong>GitHub &amp; GitHub CDN</strong> (<code>avatars.githubusercontent.com</code>, <code>github.com</code>) &mdash; Serves the official Etherealmber organization avatar and repository links.</li>
           <li><strong>Game Data &amp; Art Endpoints</strong> (<code>enka.network</code>, <code>akasha.cv</code>, <code>static.nanoka.cc</code>, <code>gi.yatta.moe</code>) &mdash; Serves character portraits, weapons, namecards, and public showcase stats for UID <code>675891424</code>.</li>
-          <li><strong>Genshin Impact Wiki &amp; Freesound Media CDNs</strong> (<code>static.wikia.nocookie.net</code>, <code>cdn.freesound.org</code>) &mdash; Serves public wiki artwork, and on desktop transitions streams Skirk&rsquo;s EN/JP combat voice lines plus CC0 glass-shatter/sub-bass SFX (sent with <code>no-referrer</code>; muteable via the SFX button).</li>
+          <li><strong>Abacus Counting API</strong> (<code>abacus.jasoncameron.dev</code>) &mdash; Anonymous numeric profile-view counter seeded from the public <code>guns.lol/loxdpsy</code> view baseline (no personal data or tracking cookies; increments once per browser tab session with <code>no-referrer</code>).</li>
+          <li><strong>Genshin Impact Wiki &amp; Freesound Media CDNs</strong> (<code>static.wikia.nocookie.net</code>, <code>cdn.freesound.org</code>) &mdash; Serves public wiki artwork, streams official Paimon EN companion voice lines on the Genshin loading screen &amp; page, and on desktop transitions streams Skirk&rsquo;s EN/JP combat voice lines plus CC0 glass-shatter/sub-bass SFX (sent with <code>no-referrer</code>; muteable anytime via the SFX button).</li>
           <li><strong>Google Fonts</strong> (<code>fonts.googleapis.com</code> / <code>fonts.gstatic.com</code>) &mdash; Loads display and Cyrillic typography (including <em>Cinzel</em>, <em>Philosopher</em>, <em>Marcellus</em>, <em>Noto Sans</em>, <em>JetBrains Mono</em>).</li>
         </ul>
       </div>
@@ -23405,7 +23560,7 @@ html[data-theme="dawn"] .at-loader-veil__sub { color: #205cb8; }
         <h4>Non-Affiliation &amp; HoYoverse IP Notice</h4>
         <p>This website is an unofficial, non-commercial fan project and is <strong>not affiliated with, endorsed by, sponsored by, or approved by HoYoverse / COGNOSPHERE PTE. LTD. / miHoYo</strong>. <em>Genshin Impact</em>, Paimon motifs, character names, emblems, splash artwork, weapons, namecards, game skill terminology (including <em>Havoc: Ruin</em>, <em>Havoc: Extinction</em>, <em>Seven-Phase Flash</em>, and <em>Void Rifts</em>), and Teyvat lore remain the sole intellectual property of HoYoverse / COGNOSPHERE PTE. LTD.</p>
         <h4>Character Voice Lines &amp; Transition Audio</h4>
-        <p>The desktop-only Skirk <em>Havoc: Ruin</em> transition displays brief English and Japanese combat quote excerpts and streams Skirk&rsquo;s corresponding official combat voice-over clips directly from the public <em>Genshin Impact Wiki</em> media CDN (<code>static.wikia.nocookie.net</code>; EN voice: Cat Protano, JP voice: Noto Mamiko) strictly for non-commercial fan appreciation. <strong>No copyrighted HoYoverse audio files are stored or redistributed inside this repository</strong>, and all character voice rights remain with HoYoverse / COGNOSPHERE PTE. LTD. The layered glass-shatter and sub-bass impact recordings are Creative Commons 0 (CC0 / Public Domain) samples streamed from Freesound with a local Web Audio fallback.</p>
+        <p>The Genshin loading screen / hub and desktop-only Skirk <em>Havoc: Ruin</em> transition display brief quote excerpts and stream official voice-over clips directly from the public <em>Genshin Impact Wiki</em> media CDN (<code>static.wikia.nocookie.net</code>; Paimon EN companion &amp; dialogue voice-overs; Skirk EN: Cat Protano, JP: Noto Mamiko) strictly for non-commercial fan appreciation &mdash; zero AI-synthesized voices are used. <strong>No copyrighted HoYoverse audio files are stored or redistributed inside this repository</strong>, and all character voice rights remain with HoYoverse / COGNOSPHERE PTE. LTD. The layered glass-shatter and sub-bass impact recordings are Creative Commons 0 (CC0 / Public Domain) samples streamed from Freesound with a local Web Audio fallback.</p>
         <h4>Strict Brand Separation: Atlas Commerce vs. Atlas Translation</h4>
         <p>Despite sharing the word &ldquo;Atlas,&rdquo; <strong>Atlas Translation</strong> (<a href="https://github.com/loxdpsy/AT" target="_blank" rel="noopener noreferrer">loxdpsy/AT</a>, MPL-2.0) and <strong>Atlas Commerce</strong> (<a href="https://github.com/Etherealmber/atlas-commerce" target="_blank" rel="noopener noreferrer">Etherealmber/atlas-commerce</a>, MIT) are <strong>completely separate projects</strong> with distinct logos, repositories, licenses, loading screens, and scopes.</p>
         <h4>Accuracy, Preview Info &amp; Community Credits</h4>
@@ -27131,8 +27286,9 @@ const CONFIG = {
       isEnabled: () => enabled,
       setEnabled(val) {
         enabled = Boolean(val);
-        if (!enabled && typeof window.__giStopSkirkAudio === 'function') {
-          try { window.__giStopSkirkAudio(); } catch {}
+        if (!enabled) {
+          if (typeof window.__giStopSkirkAudio === 'function') { try { window.__giStopSkirkAudio(); } catch {} }
+          if (typeof window.__giStopPaimonAudio === 'function') { try { window.__giStopPaimonAudio(); } catch {} }
         }
         try { localStorage.setItem(SFX_KEY, enabled ? '1' : '0'); } catch {}
         const btn = $('sfx-toggle-btn');
@@ -27381,22 +27537,28 @@ const CONFIG = {
         } catch {}
       },
       // PR #31: Crisp subtle monochrome chime for Etherealmber / Atlas Commerce loader
+      // PR #34: Distinct Swiss-monolith solar-aperture chime for Etherealmber / Atlas Commerce
       atlasBoot() {
         const c = ensureCtx();
         if (!c) return;
         try {
-          tone(660, 0.14, 0.02, 0.022, 'sine', 660);
-          tone(990, 0.24, 0.16, 0.026, 'sine', 990);
-          tone(1320, 0.28, 0.30, 0.016, 'triangle', 1320);
+          tone(190, 0.00, 0.14, 0.030, 'triangle', 92);
+          tone(293.66, 0.04, 0.62, 0.028, 'sine');
+          tone(440.00, 0.11, 0.58, 0.026, 'sine');
+          tone(659.25, 0.19, 0.52, 0.022, 'triangle');
+          tone(880.00, 0.28, 0.44, 0.016, 'sine');
         } catch {}
       },
-      // PR #32: Distinct bright linguistic chime for independent Atlas Translation loader
+      // PR #34: Distinct airy digital prism-scan arpeggio for independent Atlas Translation extension
       atTranslateBoot() {
         const c = ensureCtx();
         if (!c) return;
         try {
-          tone(523.25, 0.13, 0.01, 0.020, 'sine', 587.33);
-          tone(783.99, 0.20, 0.12, 0.022, 'sine', 1046.5);
+          const notes = [523.25, 659.25, 783.99, 987.77, 1174.66];
+          notes.forEach((f, i) => {
+            tone(f, i * 0.055, 0.32 - i * 0.02, 0.022, 'sine');
+            tone(f * 2, i * 0.055 + 0.012, 0.16, 0.008, 'triangle');
+          });
         } catch {}
       }
     };
@@ -27486,23 +27648,185 @@ const CONFIG = {
       if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
       setProgress(100);
       overlay.classList.add('is-ready');
+      const lq = $('paimon-loader-quote');
+      const lqt = $('paimon-loader-quote-text');
+      if (lq && lqt && !lq.classList.contains('is-visible')) {
+        lqt.textContent = "Traveler, you're here!";
+        lq.classList.add('is-visible');
+      }
       if (tapBtn && typeof tapBtn.focus === 'function') {
         try { tapBtn.focus({ preventScroll: true }); } catch {}
       }
     }
 
-    function dismiss(playChord = true) {
+    // PR #34: Real Official Paimon EN Voice-Overs (Genshin Impact Wiki CDN — ZERO AI TTS!)
+    const PAIMON_CDN = 'https://static.wikia.nocookie.net/gensin-impact/images/';
+    const PAIMON_VOICE_CLIPS = [
+      { id: 'hello-1',   tag: 'boot',    line: "Traveler, you're here!",                                                        url: PAIMON_CDN + 'b/b6/Vo_paimon_mimitomo_hello_01.ogg/revision/latest?cb=20260110121117' },
+      { id: 'hello-2',   tag: 'greet',   line: 'Anything interesting you wanna talk about today?',                              url: PAIMON_CDN + 'd/d1/Vo_paimon_mimitomo_hello_02.ogg/revision/latest?cb=20260110121119' },
+      { id: 'vol-a',     tag: 'classic', line: 'Paimon coming in, Paimon coming in! Is this level okay? Can you hear Paimon?',  url: PAIMON_CDN + 'a/a4/Vo_vol_paimon_01_a.ogg/revision/latest?cb=20260103064353' },
+      { id: 'vol-b',     tag: 'classic', line: 'Hey! Are you just messing with Paimon?',                                        url: PAIMON_CDN + '4/4d/Vo_vol_paimon_01_b.ogg/revision/latest?cb=20260103064355' },
+      { id: 'oob',       tag: 'classic', line: 'How about we explore the area ahead of us later?',                              url: PAIMON_CDN + 'c/c2/Vo_tips_paimon_10.ogg/revision/latest?cb=20260117130954' },
+      { id: 'gift-1',    tag: 'food',    line: "Whooaa! That was the tastiest food in the whole wide world! You're the best!",  url: PAIMON_CDN + '1/1e/VO_Paimon_Receiving_a_Gift_-_01.ogg/revision/latest?cb=20230402164554' },
+      { id: 'gift-2',    tag: 'food',    line: "Mmm, tastes really good! Come and have some! Let's eat together.",              url: PAIMON_CDN + '0/02/VO_Paimon_Receiving_a_Gift_-_02.ogg/revision/latest?cb=20230402164556' },
+      { id: 'cider-4',   tag: 'chat',    line: 'Tee-hee!',                                                                      url: PAIMON_CDN + 'f/fc/Vo_paimon_mimitomo_ciderlake_04.ogg/revision/latest?cb=20260110120912' },
+      { id: 'cider-5',   tag: 'chat',    line: 'Paimon always has room for tasty drinks.',                                      url: PAIMON_CDN + '6/6c/Vo_paimon_mimitomo_ciderlake_05.ogg/revision/latest?cb=20260110120914' },
+      { id: 'morning-1', tag: 'morning', line: 'Morning! Are we going out for some tasty food today?',                          url: PAIMON_CDN + '2/2a/Vo_paimon_mimitomo_morning_01.ogg/revision/latest' },
+      { id: 'morning-2', tag: 'morning', line: "Paimon's ready to go anytime!",                                                 url: PAIMON_CDN + 'b/b4/Vo_paimon_mimitomo_morning_02.ogg/revision/latest' },
+      { id: 'night-1',   tag: 'night',   line: 'Nighty night, Traveler, and sweet dreams!',                                     url: PAIMON_CDN + '5/56/Vo_paimon_mimitomo_night_01.ogg/revision/latest' },
+      { id: 'night-2',   tag: 'night',   line: "And don't you worry, Paimon'll be with you all the way!",                       url: PAIMON_CDN + 'b/b7/Vo_paimon_mimitomo_night_02.ogg/revision/latest' }
+    ];
+
+    let activePaimonAudio = null;
+    let paimonToastTimer = null;
+    let paimonDeck = [];
+    let lastPaimonId = '';
+    let hasPlayedBootGreeting = false;
+
+    const paimonBtn = $('paimon-voice-btn');
+    const paimonToast = $('paimon-vo-toast');
+    const paimonToastLine = $('paimon-vo-toast-line');
+    const paimonToastNext = $('paimon-vo-toast-next');
+    const paimonToastClose = $('paimon-vo-toast-close');
+    const loaderQuote = $('paimon-loader-quote');
+    const loaderQuoteText = $('paimon-loader-quote-text');
+
+    function setPaimonSpeaking(on) {
+      if (paimonBtn) paimonBtn.classList.toggle('is-speaking', Boolean(on));
+      if (paimonToast) paimonToast.classList.toggle('is-speaking', Boolean(on));
+    }
+    function hidePaimonToast() {
+      if (paimonToastTimer) { clearTimeout(paimonToastTimer); paimonToastTimer = null; }
+      if (!paimonToast) return;
+      paimonToast.classList.remove('is-open', 'is-speaking');
+      setTimeout(() => {
+        if (paimonToast && !paimonToast.classList.contains('is-open')) paimonToast.hidden = true;
+      }, 270);
+    }
+    function showPaimonToast(line, holdMs = 4800) {
+      if (paimonToastTimer) { clearTimeout(paimonToastTimer); paimonToastTimer = null; }
+      if (!paimonToast) return;
+      if (paimonToastLine) paimonToastLine.textContent = line;
+      paimonToast.hidden = false;
+      void paimonToast.offsetWidth;
+      paimonToast.classList.add('is-open');
+      paimonToastTimer = setTimeout(hidePaimonToast, holdMs);
+    }
+    function stopPaimonAudio(alsoHideToast = false) {
+      if (activePaimonAudio) {
+        try {
+          activePaimonAudio.onended = null;
+          activePaimonAudio.onerror = null;
+          activePaimonAudio.pause();
+          activePaimonAudio.currentTime = 0;
+        } catch {}
+        activePaimonAudio = null;
+      }
+      setPaimonSpeaking(false);
+      if (alsoHideToast) hidePaimonToast();
+    }
+    window.__giStopPaimonAudio = stopPaimonAudio;
+    window.__giGetPaimonClips = () => PAIMON_VOICE_CLIPS.slice();
+
+    function refillPaimonDeck() {
+      const hr = new Date().getHours();
+      const isNight = hr < 6 || hr >= 19;
+      const arr = PAIMON_VOICE_CLIPS.filter((c) => (isNight ? c.tag !== 'morning' : c.tag !== 'night')).slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+      }
+      if (arr.length > 1 && arr[0].id === lastPaimonId) {
+        const swap = arr[0]; arr[0] = arr[arr.length - 1]; arr[arr.length - 1] = swap;
+      }
+      paimonDeck = arr;
+    }
+    function pickPaimonClip(mode) {
+      if (mode === 'boot') {
+        lastPaimonId = PAIMON_VOICE_CLIPS[0].id;
+        return PAIMON_VOICE_CLIPS[0];
+      }
+      if (!paimonDeck.length) refillPaimonDeck();
+      const next = paimonDeck.shift() || PAIMON_VOICE_CLIPS[0];
+      lastPaimonId = next.id;
+      return next;
+    }
+    function playPaimonVoice(mode = 'random', opts = {}) {
+      const clip = pickPaimonClip(mode);
+      if (loaderQuote && loaderQuoteText && opts.inLoader) {
+        loaderQuoteText.textContent = clip.line;
+        loaderQuote.classList.add('is-visible');
+      }
+      const sfxOn = typeof GenshinSFX !== 'undefined' && typeof GenshinSFX.isEnabled === 'function' ? GenshinSFX.isEnabled() : true;
+      if (!sfxOn) {
+        if (opts.forceToast) showPaimonToast(clip.line + ' (SFX muted)', 3200);
+        return clip;
+      }
+      if (typeof window.__giStopSkirkAudio === 'function') { try { window.__giStopSkirkAudio(); } catch {} }
+      stopPaimonAudio(false);
+      if (opts.showToast !== false) showPaimonToast(clip.line, 6200);
+      if (typeof Audio !== 'function') return clip;
+      const startStream = (targetClip, allowRetry) => {
+        try {
+          const a = new Audio();
+          try { a.referrerPolicy = 'no-referrer'; } catch {}
+          a.preload = 'auto';
+          a.volume = mode === 'boot' ? 0.68 : 0.72;
+          a.src = targetClip.url;
+          activePaimonAudio = a;
+          setPaimonSpeaking(true);
+          a.onended = () => {
+            if (activePaimonAudio === a) {
+              activePaimonAudio = null;
+              setPaimonSpeaking(false);
+              if (paimonToastTimer) clearTimeout(paimonToastTimer);
+              paimonToastTimer = setTimeout(hidePaimonToast, 1900);
+            }
+          };
+          a.onerror = () => {
+            if (activePaimonAudio === a) { activePaimonAudio = null; setPaimonSpeaking(false); }
+            if (allowRetry) {
+              const alt = PAIMON_VOICE_CLIPS.find((c) => c.id !== targetClip.id && c.url.includes('?cb='));
+              if (alt) startStream(alt, false);
+            }
+          };
+          const p = a.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => {
+              if (activePaimonAudio === a) { activePaimonAudio = null; setPaimonSpeaking(false); }
+            });
+          }
+        } catch { setPaimonSpeaking(false); }
+      };
+      startStream(clip, true);
+      return clip;
+    }
+    window.__giPlayPaimonVoice = playPaimonVoice;
+
+    if (paimonBtn) paimonBtn.addEventListener('click', () => playPaimonVoice('random', { showToast: true, forceToast: true }));
+    if (paimonToastNext) paimonToastNext.addEventListener('click', () => playPaimonVoice('random', { showToast: true, forceToast: true }));
+    if (paimonToastClose) paimonToastClose.addEventListener('click', () => stopPaimonAudio(true));
+
+    function dismiss(playChord = true, voiceMode = 'auto') {
       if (state === 'done') return;
       state = 'done';
       if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
       document.removeEventListener('keydown', onKey);
       setProgress(100);
       if (playChord) GenshinSFX.enter();
+      if (playChord && voiceMode !== 'none') {
+        const chosenMode = voiceMode === 'auto' ? (hasPlayedBootGreeting ? 'random' : 'boot') : voiceMode;
+        hasPlayedBootGreeting = true;
+        playPaimonVoice(chosenMode, { showToast: true, inLoader: true });
+      }
       overlay.classList.remove('is-ready');
       overlay.classList.add('is-leaving');
       overlay.setAttribute('aria-hidden', 'true');
       root.classList.remove('is-loading');
-      setTimeout(() => overlay.classList.remove('is-leaving'), 540);
+      setTimeout(() => {
+        overlay.classList.remove('is-leaving');
+        if (loaderQuote) loaderQuote.classList.remove('is-visible');
+      }, 540);
     }
 
     function onKey(e) {
@@ -27551,8 +27875,10 @@ const CONFIG = {
     const replayBtn = $('replay-loader-btn');
     if (replayBtn) {
       replayBtn.addEventListener('click', () => {
-        GenshinSFX.tab();
+        stopPaimonAudio(true);
+        GenshinSFX.enter();
         startLoader();
+        playPaimonVoice('boot', { inLoader: true, showToast: false });
       });
     }
 
@@ -27585,7 +27911,7 @@ const CONFIG = {
         if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
         doSwap();
         overlay.classList.remove('is-quick-switch');
-        dismiss(false);
+        dismiss(false, 'none');
       };
 
       state = 'loading';
@@ -27616,13 +27942,16 @@ const CONFIG = {
         }
       }, 28);
 
-      if (typeof GenshinSFX !== 'undefined' && GenshinSFX.tab) GenshinSFX.tab();
-      quickTimers.push(setTimeout(doSwap, 340));
+      // Same iconic Celestia hop-on startup chime + fresh random official Paimon voice when entering Genshin!
+      if (typeof GenshinSFX !== 'undefined' && typeof GenshinSFX.enter === 'function') GenshinSFX.enter();
+      hasPlayedBootGreeting = true;
+      playPaimonVoice('random', { inLoader: true, showToast: true });
+      quickTimers.push(setTimeout(doSwap, 360));
       quickTimers.push(setTimeout(() => {
         overlay.removeEventListener('click', onQuickSkip);
         if (skipBtn) skipBtn.removeEventListener('click', onQuickSkip);
         finishQuick();
-      }, 860));
+      }, 920));
       return true;
     };
 
@@ -34627,6 +34956,12 @@ const CONFIG = {
           }
         });
         if (subnav) subnav.classList.toggle('spa-hidden', target !== 'genshin');
+        if (target !== 'genshin' && typeof window.__giStopPaimonAudio === 'function') {
+          try { window.__giStopPaimonAudio(true); } catch {}
+        }
+        if (target !== 'skirk' && typeof window.__giStopSkirkAudio === 'function') {
+          try { window.__giStopSkirkAudio(); } catch {}
+        }
         const subZoneEl = $('subnav-hover-zone');
         if (subZoneEl) subZoneEl.classList.toggle('spa-hidden', target !== 'genshin');
         tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pageTab === target)));
@@ -37452,13 +37787,19 @@ const CONFIG = {
     clanBadge: 'https://cdn.discordapp.com/clan-badges/843954443845238864/ec60c5e6d1f14d3bbff586e2e0b9e54e.png',
     wsUrl: 'wss://api.lanyard.rest/socket',
     restUrl: 'https://api.lanyard.rest/v1/users/760881589944057866',
+    gunsUsername: 'loxdpsy',
+    gunsViewsBase: /*GUNS_VIEWS_START*/27/*GUNS_VIEWS_END*/,
+    gunsViewsSyncedAt: '2026-12-06',
+    abacusBase: 'https://abacus.jasoncameron.dev',
+    abacusNamespace: 'loxdpsy.github.io',
+    abacusKey: 'profile-views',
     fallback: {
       status: 'dnd',
-      eyebrow: 'Listening to Apple Music',
-      title: 'Leave This Moment (feat. Malcolm Todd)',
-      sub: 'Apple Music',
-      artUrl: 'https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a3/87/aa/a387aaf2-367f-5445-1196-5ae316b7eba4/075679547279.jpg/1024x1024bb.jpg',
-      isMusic: true
+      eyebrow: 'Discord Status · Do Not Disturb',
+      title: 'currently doing nothing',
+      sub: 'No active game or music',
+      artUrl: '',
+      isMusic: false
     },
     // Update any entry with a direct profile URL when desired; defaults cleanly to verified guns.lol/loxdpsy
     socials: {
@@ -37697,7 +38038,10 @@ const CONFIG = {
         artImg.src = safeUrl(fb.artUrl);
         artImg.alt = fb.title + ' cover art';
         artWrap.hidden = false;
+      } else if (artWrap) {
+        artWrap.hidden = true;
       }
+      card.classList.toggle('is-idle', !fb.isMusic && fb.title === 'currently doing nothing');
       activeTimestamps = null;
       updateTimeDisplay();
       setWsState('fallback', reasonLabel || 'Synced · guns.lol');
@@ -37791,17 +38135,19 @@ const CONFIG = {
           ? { start: Number(a.timestamps.start), end: 0, mode: 'elapsed' }
           : null;
       } else {
-        // Connected live on Discord with no current Rich Presence activity
+        // Connected live on Discord with NO current Rich Presence activity (truthful idle state)
         if (eqEl) eqEl.hidden = true;
         const stLabel = (STATUS_MAP[d.discord_status] || STATUS_MAP.offline).label;
+        const hasCustom = Boolean(customAct && customAct.state && String(customAct.state).trim());
         if (actTypeEl) actTypeEl.textContent = 'Discord Status · ' + stLabel;
-        if (actTitleEl) actTitleEl.textContent = (customAct && customAct.state) ? customAct.state : (d.discord_status === 'offline' ? 'Currently away from Teyvat' : 'No active game or music');
-        if (actSubEl) actSubEl.textContent = 'Last profile track: ' + cfg.fallback.title;
-        if (artWrap && artImg && cfg.fallback.artUrl) {
-          artImg.src = safeUrl(cfg.fallback.artUrl);
-          artWrap.hidden = false;
-        }
+        if (actTitleEl) actTitleEl.textContent = hasCustom ? String(customAct.state).trim() : 'currently doing nothing';
+        if (actSubEl) actSubEl.textContent = d.discord_status === 'offline' ? 'Offline on Discord' : 'No active game or music';
+        if (artWrap) artWrap.hidden = true;
+        card.classList.toggle('is-idle', !hasCustom);
         activeTimestamps = null;
+      }
+      if (activeTimestamps || (artWrap && !artWrap.hidden) || (eqEl && !eqEl.hidden)) {
+        card.classList.remove('is-idle');
       }
 
       updateTimeDisplay();
@@ -37905,19 +38251,144 @@ const CONFIG = {
     renderFallback('Connecting WS');
     if (typeof fetch === 'function') {
       fetch(cfg.restUrl, { mode: 'cors' })
-        .then((r) => (r && r.ok ? r.json() : null))
+        .then((r) => (r ? r.json().catch(() => null) : null))
         .then((j) => {
           if (j && j.success && j.data && j.data.discord_user) {
             gotLivePayload = true;
             renderLanyardPresence(j.data);
           } else if (!gotLivePayload) {
-            renderFallback('Synced · guns.lol');
+            const unmonitored = j && j.error && j.error.code === 'user_not_monitored';
+            renderFallback(unmonitored ? 'guns.lol · idle' : 'Synced · guns.lol');
           }
         })
         .catch(() => {
           if (!gotLivePayload) renderFallback('Synced · guns.lol');
         });
     }
+
+    // PR #34: Global Live Profile Views Counter (guns.lol/loxdpsy real 27 baseline + Abacus live counter)
+    const viewsPill = $('gi-rpc-views-pill');
+    const viewsCountEl = $('gi-rpc-views-count');
+    const VIEWS_CACHE_KEY = 'loxdpsy_views_cache_v1';
+    const VIEWS_SESS_KEY = 'loxdpsy_view_counted_v1';
+    const baseGunsViews = Math.max(0, Number(cfg.gunsViewsBase) || 27);
+    let liveGunsViews = baseGunsViews;
+    let siteVisits = 0;
+
+    function formatViewsNum(n) {
+      const num = Math.max(0, Math.floor(Number(n) || 0));
+      try { return num.toLocaleString('en-US'); } catch { return String(num); }
+    }
+    function paintViews(animatePop) {
+      const gNum = Math.max(baseGunsViews, liveGunsViews);
+      const total = gNum + Math.max(0, siteVisits);
+      if (viewsCountEl) viewsCountEl.textContent = formatViewsNum(total);
+      if (viewsPill) {
+        viewsPill.title = siteVisits > 0
+          ? 'Profile Views · guns.lol (' + formatViewsNum(gNum) + ') + site visits (' + formatViewsNum(siteVisits) + ')'
+          : 'Profile Views · synced with guns.lol/loxdpsy (' + formatViewsNum(gNum) + ')';
+        viewsPill.setAttribute('aria-label', formatViewsNum(total) + ' profile views');
+        if (animatePop) {
+          viewsPill.classList.remove('is-synced');
+          void viewsPill.offsetWidth;
+          viewsPill.classList.add('is-synced');
+        }
+      }
+    }
+    function readCachedViews() {
+      try {
+        const raw = localStorage.getItem(VIEWS_CACHE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.guns === 'number' && parsed.guns > liveGunsViews) liveGunsViews = Math.floor(parsed.guns);
+        if (parsed && typeof parsed.site === 'number' && parsed.site > siteVisits) siteVisits = Math.floor(parsed.site);
+      } catch {}
+    }
+    function writeCachedViews() {
+      try {
+        localStorage.setItem(VIEWS_CACHE_KEY, JSON.stringify({ guns: liveGunsViews, site: siteVisits, ts: Date.now() }));
+      } catch {}
+    }
+    function abacusJsonp(url) {
+      return new Promise((resolve, reject) => {
+        if (typeof document === 'undefined' || !document.head) { reject(new Error('no-dom')); return; }
+        const cbName = '__giAbacusCb' + Math.floor(Math.random() * 1e9);
+        const sc = document.createElement('script');
+        let settled = false;
+        const cleanup = () => {
+          try { delete window[cbName]; } catch { window[cbName] = undefined; }
+          if (sc.parentNode) sc.parentNode.removeChild(sc);
+        };
+        const timer = setTimeout(() => { if (!settled) { settled = true; cleanup(); reject(new Error('timeout')); } }, 6500);
+        window[cbName] = (data) => { if (!settled) { settled = true; clearTimeout(timer); cleanup(); resolve(data); } };
+        sc.onerror = () => { if (!settled) { settled = true; clearTimeout(timer); cleanup(); reject(new Error('jsonp-error')); } };
+        sc.async = true;
+        sc.referrerPolicy = 'no-referrer';
+        sc.src = url + (url.includes('?') ? '&' : '?') + 'callback=' + cbName;
+        document.head.appendChild(sc);
+      });
+    }
+    function syncProfileViews(forceReadOnly) {
+      if (!viewsCountEl) return Promise.resolve(null);
+      let alreadyCounted = false;
+      try { alreadyCounted = sessionStorage.getItem(VIEWS_SESS_KEY) === '1'; } catch {}
+      const op = (forceReadOnly || alreadyCounted) ? 'get' : 'hit';
+      const endpoint = cfg.abacusBase + '/' + op + '/' + encodeURIComponent(cfg.abacusNamespace) + '/' + encodeURIComponent(cfg.abacusKey);
+
+      const applyVal = (val) => {
+        const n = Number(val);
+        if (!Number.isFinite(n) || n < 0) return;
+        siteVisits = Math.max(siteVisits, Math.floor(n));
+        if (op === 'hit') { try { sessionStorage.setItem(VIEWS_SESS_KEY, '1'); } catch {} }
+        writeCachedViews();
+        paintViews(true);
+      };
+
+      const workerBase = (typeof CONFIG !== 'undefined' && CONFIG.enkaWorkerUrl) ? String(CONFIG.enkaWorkerUrl).replace(/\/+$/, '') : '';
+      if (workerBase && typeof fetch === 'function') {
+        fetch(workerBase + '/api/guns?user=' + encodeURIComponent(cfg.gunsUsername), { mode: 'cors' })
+          .then((r) => (r && r.ok ? r.json() : null))
+          .then((g) => {
+            if (!g || !g.ok) return;
+            if (typeof g.views === 'number' && Number.isFinite(g.views) && g.views >= baseGunsViews) {
+              liveGunsViews = Math.floor(g.views);
+              writeCachedViews();
+              paintViews(true);
+            }
+            if (!gotLivePayload && g.activity && g.activity.title) {
+              if (actTypeEl && g.activity.eyebrow) actTypeEl.textContent = g.activity.eyebrow;
+              if (actTitleEl) actTitleEl.textContent = g.activity.title;
+              if (actSubEl && g.activity.sub) actSubEl.textContent = g.activity.sub;
+              const isIdleAct = /doing nothing/i.test(g.activity.title);
+              if (eqEl) eqEl.hidden = isIdleAct;
+              if (artWrap && isIdleAct) artWrap.hidden = true;
+              card.classList.toggle('is-idle', isIdleAct);
+              setWsState('fallback', 'Live · guns.lol');
+            }
+          })
+          .catch(() => {});
+      }
+
+      const tryFetch = typeof fetch === 'function'
+        ? fetch(endpoint, { mode: 'cors', referrerPolicy: 'no-referrer' })
+            .then((r) => (r && r.ok ? r.json() : Promise.reject(new Error('http-' + (r && r.status)))))
+        : Promise.reject(new Error('no-fetch'));
+
+      return tryFetch
+        .then((d) => {
+          if (d && typeof d.value === 'number') { applyVal(d.value); return d.value; }
+          return abacusJsonp(endpoint).then((jd) => (jd && typeof jd.value === 'number' ? (applyVal(jd.value), jd.value) : null));
+        })
+        .catch(() => abacusJsonp(endpoint)
+          .then((jd) => (jd && typeof jd.value === 'number' ? (applyVal(jd.value), jd.value) : null))
+          .catch(() => null));
+    }
+
+    readCachedViews();
+    paintViews(false);
+    syncProfileViews(false);
+    window.__giRefreshProfileViews = () => syncProfileViews(true);
+    window.__giGetProfileViewsState = () => ({ base: baseGunsViews, liveGuns: liveGunsViews, site: siteVisits, total: Math.max(baseGunsViews, liveGunsViews) + siteVisits });
 
     connectWs();
     tickTimer = setInterval(updateTimeDisplay, 1000);
@@ -38860,6 +39331,145 @@ const CONFIG = {
       atlasVeilTimers.forEach((t) => clearTimeout(t));
       atlasVeilTimers = [];
     }
+    // PR #34: Swiss-Minimalist Monochrome Solar-Aperture Canvas VFX (ONLY for #etherealmber)
+    let ethVfxRaf = 0;
+    function stopEthSolarVfx() {
+      if (ethVfxRaf) { try { cancelAnimationFrame(ethVfxRaf); } catch {} ethVfxRaf = 0; }
+      const c = document.getElementById('eth-vfx-canvas');
+      if (c && typeof c.getContext === 'function') {
+        const ctx = c.getContext('2d');
+        if (ctx) ctx.clearRect(0, 0, c.width, c.height);
+      }
+    }
+    function startEthSolarVfx() {
+      stopEthSolarVfx();
+      const canvas = document.getElementById('eth-vfx-canvas');
+      if (!canvas || typeof canvas.getContext !== 'function') return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(1, window.innerWidth || 1280);
+      const h = Math.max(1, window.innerHeight || 720);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const isDawn = document.documentElement.getAttribute('data-theme') === 'dawn';
+      const ink = isDawn ? '15,17,21' : '244,246,250';
+      const accent = isDawn ? '52,58,68' : '255,255,255';
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      const baseR = Math.min(w, h) * 0.31;
+      const motes = Array.from({ length: 38 }, (_, i) => ({
+        ang: (i / 38) * Math.PI * 2 + (i % 3) * 0.21,
+        dist: baseR * (0.45 + (((i * 37) % 100) / 100) * 1.15),
+        speed: 0.42 + (i % 5) * 0.14,
+        size: 1.1 + (i % 3) * 0.75,
+        alpha: 0.22 + (i % 4) * 0.12
+      }));
+      const dur = 1120;
+      const t0 = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+
+      function frame(now) {
+        const p = Math.min(1, Math.max(0, (now - t0) / dur));
+        const easeOut = 1 - Math.pow(1 - p, 3);
+        const env = p < 0.14 ? p / 0.14 : (p > 0.76 ? Math.max(0, (1 - p) / 0.24) : 1);
+        ctx.clearRect(0, 0, w, h);
+
+        // 1. Swiss drafting grid + expanding precision crosshair
+        const step = 64;
+        ctx.strokeStyle = 'rgba(' + ink + ',' + (0.045 * env).toFixed(4) + ')';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let gx = (cx % step); gx < w; gx += step) { ctx.moveTo(gx, 0); ctx.lineTo(gx, h); }
+        for (let gy = (cy % step); gy < h; gy += step) { ctx.moveTo(0, gy); ctx.lineTo(w, gy); }
+        ctx.stroke();
+
+        const arm = Math.max(w, h) * 0.52 * easeOut;
+        ctx.strokeStyle = 'rgba(' + ink + ',' + (0.13 * env).toFixed(4) + ')';
+        ctx.beginPath();
+        ctx.moveTo(cx - arm, cy); ctx.lineTo(cx + arm, cy);
+        ctx.moveTo(cx, cy - arm * 0.6); ctx.lineTo(cx, cy + arm * 0.6);
+        ctx.stroke();
+
+        // 2. Counter-rotating caliper dial rings + 16 sunburst shutter ticks
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(p * 0.65);
+        ctx.strokeStyle = 'rgba(' + ink + ',' + (0.19 * env).toFixed(4) + ')';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(0, 0, baseR * (0.78 + 0.24 * easeOut), 0, Math.PI * 2);
+        ctx.stroke();
+        const rIn = baseR * (1.28 - 0.34 * easeOut);
+        const rOut = rIn + 18 + 20 * (1 - easeOut);
+        ctx.strokeStyle = 'rgba(' + accent + ',' + (0.36 * env).toFixed(4) + ')';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        for (let i = 0; i < 16; i++) {
+          const a = (i / 16) * Math.PI * 2;
+          ctx.moveTo(Math.cos(a) * rIn, Math.sin(a) * rIn);
+          ctx.lineTo(Math.cos(a) * rOut, Math.sin(a) * rOut);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(-p * 0.92);
+        ctx.setLineDash([6, 12]);
+        ctx.strokeStyle = 'rgba(' + ink + ',' + (0.21 * env).toFixed(4) + ')';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.arc(0, 0, baseR * (0.56 + 0.14 * easeOut), 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+
+        // 3. Geometric diamond iris-shutter frame
+        const dRad = baseR * (1.35 - 0.28 * easeOut);
+        ctx.strokeStyle = 'rgba(' + accent + ',' + (0.15 * env).toFixed(4) + ')';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - dRad * 0.68); ctx.lineTo(cx + dRad * 1.12, cy);
+        ctx.lineTo(cx, cy + dRad * 0.68); ctx.lineTo(cx - dRad * 1.12, cy);
+        ctx.closePath();
+        ctx.stroke();
+
+        // 4. Sweeping 3 o'clock platinum light beam + aperture flare
+        const bp = Math.max(0, Math.min(1, (p - 0.16) / 0.56));
+        if (bp > 0 && bp < 1) {
+          const bx = -w * 0.18 + (w * 1.36) * bp;
+          const be = Math.sin(bp * Math.PI);
+          const g = ctx.createLinearGradient(bx - 160, cy, bx + 40, cy);
+          g.addColorStop(0, 'rgba(' + accent + ',0)');
+          g.addColorStop(0.75, 'rgba(' + accent + ',' + (0.26 * be * env).toFixed(4) + ')');
+          g.addColorStop(1, 'rgba(' + accent + ',0)');
+          ctx.fillStyle = g;
+          ctx.fillRect(bx - 160, cy - 2.2, 200, 4.4);
+          const fg = ctx.createRadialGradient(bx - 12, cy, 2, bx - 12, cy, 88);
+          fg.addColorStop(0, 'rgba(' + accent + ',' + (0.28 * be * env).toFixed(4) + ')');
+          fg.addColorStop(1, 'rgba(' + accent + ',0)');
+          ctx.fillStyle = fg;
+          ctx.beginPath();
+          ctx.arc(bx - 12, cy, 88, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 5. Monochrome square drafting motes
+        for (let i = 0; i < motes.length; i++) {
+          const m = motes[i];
+          const rad = m.dist + easeOut * 48 * m.speed;
+          const mx = cx + Math.cos(m.ang + p * 0.18) * rad;
+          const my = cy + Math.sin(m.ang + p * 0.18) * rad * 0.78;
+          ctx.fillStyle = 'rgba(' + accent + ',' + (m.alpha * env).toFixed(4) + ')';
+          ctx.fillRect(mx - m.size * 0.5, my - m.size * 0.5, m.size, m.size);
+        }
+        ethVfxRaf = p < 1 ? requestAnimationFrame(frame) : 0;
+      }
+      if (typeof requestAnimationFrame === 'function') ethVfxRaf = requestAnimationFrame(frame);
+    }
+
     function playAtlasLoader(label, onMidpoint) {
       if (!isDesktopRichFX()) {
         if (typeof onMidpoint === 'function') onMidpoint();
@@ -38872,14 +39482,12 @@ const CONFIG = {
         return false;
       }
       clearAtlasVeilTimers();
+      stopEthSolarVfx();
       let swapped = false;
-      const doSwap = () => {
-        if (swapped) return;
-        swapped = true;
-        if (typeof onMidpoint === 'function') onMidpoint();
-      };
+      const doSwap = () => { if (!swapped) { swapped = true; if (typeof onMidpoint === 'function') onMidpoint(); } };
       const finish = () => {
         clearAtlasVeilTimers();
+        stopEthSolarVfx();
         doSwap();
         veil.classList.remove('is-open', 'is-playing');
         veil.hidden = true;
@@ -38890,12 +39498,11 @@ const CONFIG = {
       veil.classList.remove('is-playing', 'is-open');
       void veil.offsetWidth;
       veil.classList.add('is-open', 'is-playing');
-      if (window.GenshinSFX && typeof window.GenshinSFX.atlasBoot === 'function') {
-        window.GenshinSFX.atlasBoot();
-      }
-      atlasVeilTimers.push(setTimeout(doSwap, 340));
-      atlasVeilTimers.push(setTimeout(() => veil.classList.remove('is-open'), 860));
-      atlasVeilTimers.push(setTimeout(finish, 1120));
+      startEthSolarVfx();
+      if (window.GenshinSFX && typeof window.GenshinSFX.atlasBoot === 'function') window.GenshinSFX.atlasBoot();
+      atlasVeilTimers.push(setTimeout(doSwap, 350));
+      atlasVeilTimers.push(setTimeout(() => veil.classList.remove('is-open'), 880));
+      atlasVeilTimers.push(setTimeout(finish, 1140));
       return true;
     }
     window.__giPlayAtlasLoader = playAtlasLoader;
@@ -38915,6 +39522,136 @@ const CONFIG = {
       atVeilTimers = [];
       if (atGlyphInterval) { clearInterval(atGlyphInterval); atGlyphInterval = null; }
     }
+    // PR #34: Royal-Blue Linguistic Prism & Live DOM Scanner Canvas VFX (ONLY for #atlas — Atlas Translation)
+    let atVfxRaf = 0;
+    function stopAtPrismVfx() {
+      if (atVfxRaf) { try { cancelAnimationFrame(atVfxRaf); } catch {} atVfxRaf = 0; }
+      const c = document.getElementById('at-vfx-canvas');
+      if (c && typeof c.getContext === 'function') {
+        const ctx = c.getContext('2d');
+        if (ctx) ctx.clearRect(0, 0, c.width, c.height);
+      }
+    }
+    function startAtPrismVfx() {
+      stopAtPrismVfx();
+      const canvas = document.getElementById('at-vfx-canvas');
+      if (!canvas || typeof canvas.getContext !== 'function') return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(1, window.innerWidth || 1280);
+      const h = Math.max(1, window.innerHeight || 720);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const isDawn = document.documentElement.getAttribute('data-theme') === 'dawn';
+      const pairs = [
+        ['文','TXT'],['あ','EN'],['漢','LOG'],['Д','DOM'],
+        ['ع','RTL'],['한','KO'],['α','REF'],['Ω','END'],
+        ['語','LANG'],['ñ','ES'],['é','FR'],['Ж','RU'],
+        ['中','ZH'],['日','JA'],['ش','AR'],['λ','API']
+      ];
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      const tokens = Array.from({ length: 48 }, (_, i) => {
+        const pair = pairs[i % pairs.length];
+        return {
+          x: (((i % 8) + 0.5) / 8) * w + ((i * 53) % 70) - 35,
+          y: ((Math.floor(i / 8) + 0.5) / 6) * h + ((i * 29) % 52) - 26,
+          vx: (((i % 3) - 1) * 14) + (i % 2 ? 4 : -4),
+          src: pair[0], dst: pair[1], size: 13 + (i % 3) * 3, flashedAt: -1
+        };
+      });
+      const dur = 1140;
+      const t0 = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+
+      function frame(now) {
+        const p = Math.min(1, Math.max(0, (now - t0) / dur));
+        const env = p < 0.12 ? p / 0.12 : (p > 0.78 ? Math.max(0, (1 - p) / 0.22) : 1);
+        const scanY = -40 + (h + 80) * Math.min(1, p * 1.18);
+        ctx.clearRect(0, 0, w, h);
+
+        // 1. Expanding cobalt radar ripples
+        for (let r = 0; r < 3; r++) {
+          const rp = (p * 1.55 + r * 0.33) % 1;
+          const rad = 52 + rp * Math.min(w, h) * 0.44;
+          const ra = (1 - rp) * 0.24 * env;
+          ctx.strokeStyle = isDawn ? 'rgba(30,102,214,' + ra.toFixed(4) + ')' : 'rgba(82,182,255,' + ra.toFixed(4) + ')';
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // 2. Neural spline links between nearby tokens
+        ctx.lineWidth = 0.85;
+        for (let i = 0; i < tokens.length; i++) {
+          const a = tokens[i];
+          const ax = a.x + a.vx * p;
+          for (let j = i + 1; j < tokens.length; j++) {
+            const b = tokens[j];
+            const bx = b.x + b.vx * p;
+            const d2 = (ax - bx) * (ax - bx) + (a.y - b.y) * (a.y - b.y);
+            if (d2 < 30000) {
+              const done = a.y < scanY && b.y < scanY;
+              const la = (1 - d2 / 30000) * (done ? 0.16 : 0.08) * env;
+              ctx.strokeStyle = done
+                ? (isDawn ? 'rgba(14,138,178,' + la.toFixed(4) + ')' : 'rgba(90,232,255,' + la.toFixed(4) + ')')
+                : (isDawn ? 'rgba(36,98,204,' + la.toFixed(4) + ')' : 'rgba(104,164,255,' + la.toFixed(4) + ')');
+              ctx.beginPath();
+              ctx.moveTo(ax, a.y); ctx.lineTo(bx, b.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // 3. Multi-script glyphs translating mid-air into English tags as scanner beam crosses
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        for (let i = 0; i < tokens.length; i++) {
+          const tk = tokens[i];
+          const tx = tk.x + tk.vx * p;
+          if (Math.abs(tx - cx) < 165 && Math.abs(tk.y - cy) < 120) continue;
+          const crossed = tk.y <= scanY;
+          if (crossed && tk.flashedAt < 0) tk.flashedAt = p;
+          const fAge = tk.flashedAt >= 0 ? Math.min(1, (p - tk.flashedAt) / 0.24) : 1;
+          const boost = crossed ? (1 - fAge) : 0;
+          if (crossed && boost > 0.04) {
+            ctx.strokeStyle = isDawn ? 'rgba(14,146,186,' + (0.48 * boost * env).toFixed(4) + ')' : 'rgba(116,240,255,' + (0.58 * boost * env).toFixed(4) + ')';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.arc(tx, tk.y, 10 + fAge * 18, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          if (crossed) {
+            ctx.font = '700 ' + (tk.size - 1) + 'px "JetBrains Mono", ui-monospace, monospace';
+            const al = (0.36 + boost * 0.56) * env;
+            ctx.fillStyle = isDawn ? 'rgba(12,114,168,' + al.toFixed(4) + ')' : 'rgba(130,238,255,' + al.toFixed(4) + ')';
+            ctx.fillText(tk.dst, tx, tk.y);
+          } else {
+            ctx.font = '600 ' + tk.size + 'px "Noto Sans", system-ui, sans-serif';
+            ctx.fillStyle = isDawn ? 'rgba(34,82,166,' + (0.26 * env).toFixed(4) + ')' : 'rgba(148,194,255,' + (0.26 * env).toFixed(4) + ')';
+            ctx.fillText(tk.src, tx, tk.y);
+          }
+        }
+
+        // 4. Glowing horizontal cyan DOM scanner beam
+        if (scanY > -36 && scanY < h + 36) {
+          const bg = ctx.createLinearGradient(0, scanY - 58, 0, scanY + 14);
+          bg.addColorStop(0, isDawn ? 'rgba(20,136,216,0)' : 'rgba(66,196,255,0)');
+          bg.addColorStop(0.82, isDawn ? 'rgba(20,136,216,' + (0.18 * env).toFixed(4) + ')' : 'rgba(72,214,255,' + (0.24 * env).toFixed(4) + ')');
+          bg.addColorStop(1, isDawn ? 'rgba(20,136,216,0)' : 'rgba(72,214,255,0)');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, scanY - 58, w, 72);
+          ctx.fillStyle = isDawn ? 'rgba(18,146,224,' + (0.62 * env).toFixed(4) + ')' : 'rgba(136,240,255,' + (0.76 * env).toFixed(4) + ')';
+          ctx.fillRect(0, scanY - 1, w, 2);
+        }
+        atVfxRaf = p < 1 ? requestAnimationFrame(frame) : 0;
+      }
+      if (typeof requestAnimationFrame === 'function') atVfxRaf = requestAnimationFrame(frame);
+    }
+
     function playAtTranslationLoader(onMidpoint) {
       if (!isDesktopRichFX()) {
         if (typeof onMidpoint === 'function') onMidpoint();
@@ -38927,6 +39664,7 @@ const CONFIG = {
         return false;
       }
       clearAtVeilTimers();
+      stopAtPrismVfx();
       const scripts = ['文', 'A', 'Д', 'ع', 'あ', '한', 'α'];
       let gi = 0;
       if (glyphEl) glyphEl.textContent = scripts[0];
@@ -38936,13 +39674,10 @@ const CONFIG = {
       }, 130);
 
       let swapped = false;
-      const doSwap = () => {
-        if (swapped) return;
-        swapped = true;
-        if (typeof onMidpoint === 'function') onMidpoint();
-      };
+      const doSwap = () => { if (!swapped) { swapped = true; if (typeof onMidpoint === 'function') onMidpoint(); } };
       const finish = () => {
         clearAtVeilTimers();
+        stopAtPrismVfx();
         doSwap();
         veil.classList.remove('is-open', 'is-playing');
         veil.hidden = true;
@@ -38952,12 +39687,11 @@ const CONFIG = {
       veil.classList.remove('is-playing', 'is-open');
       void veil.offsetWidth;
       veil.classList.add('is-open', 'is-playing');
-      if (window.GenshinSFX && typeof window.GenshinSFX.atTranslateBoot === 'function') {
-        window.GenshinSFX.atTranslateBoot();
-      }
-      atVeilTimers.push(setTimeout(doSwap, 340));
-      atVeilTimers.push(setTimeout(() => veil.classList.remove('is-open'), 860));
-      atVeilTimers.push(setTimeout(finish, 1120));
+      startAtPrismVfx();
+      if (window.GenshinSFX && typeof window.GenshinSFX.atTranslateBoot === 'function') window.GenshinSFX.atTranslateBoot();
+      atVeilTimers.push(setTimeout(doSwap, 350));
+      atVeilTimers.push(setTimeout(() => veil.classList.remove('is-open'), 880));
+      atVeilTimers.push(setTimeout(finish, 1140));
       return true;
     }
     window.__giPlayAtTranslationLoader = playAtTranslationLoader;

@@ -360,6 +360,76 @@ async function handleCountdowns(origin, env, cache, ctx) {
   return response;
 }
 
+
+async function handleGunsProfile(url, origin, env, cache, ctx) {
+  const defaultUser = String(env.GUNS_USERNAME || 'loxdpsy').trim();
+  const rawUser = String(url.searchParams.get('user') || defaultUser).trim();
+  if (!/^[A-Za-z0-9_.-]{2,32}$/.test(rawUser)) {
+    return jsonResponse({ ok: false, error: 'Invalid guns.lol username.' }, { status: 400, origin });
+  }
+  const cacheKey = new Request(`https://enka-cache.internal/v1/guns/${encodeURIComponent(rawUser.toLowerCase())}`);
+  if (cache) {
+    const cached = await cache.match(cacheKey);
+    if (cached) {
+      const cloned = new Response(cached.body, cached);
+      Object.entries(corsHeaders(origin)).forEach(([k, v]) => cloned.headers.set(k, v));
+      cloned.headers.set('X-Cache', 'HIT');
+      return cloned;
+    }
+  }
+  let res;
+  try {
+    res = await fetch(`https://guns.lol/${encodeURIComponent(rawUser)}`, {
+      headers: {
+        'User-Agent': env.USER_AGENT || DEFAULT_UA,
+        Accept: 'text/html,application/xhtml+xml'
+      },
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS)
+    });
+  } catch {
+    return jsonResponse({ ok: false, error: 'Upstream timeout contacting guns.lol.' }, { status: 504, origin });
+  }
+  if (!res.ok) {
+    return jsonResponse({ ok: false, error: `guns.lol returned HTTP ${res.status}.`, username: rawUser }, { status: 502, origin });
+  }
+  const body = await res.text();
+  let views = null;
+  const viewPatterns = [
+    /"views"\s*:\s*(\d{1,10})/i,
+    /"profileViews"\s*:\s*(\d{1,10})/i,
+    /aria-label="Profile Views"[^>]*>\s*([\d,]{1,12})/i,
+    /([\d,]{1,12})\s*(?:Profile\s*Views)/i
+  ];
+  for (const re of viewPatterns) {
+    const m = body.match(re);
+    if (m && m[1]) {
+      const n = Number(m[1].replace(/,/g, ''));
+      if (Number.isFinite(n) && n >= 0) { views = Math.floor(n); break; }
+    }
+  }
+  const isIdle = /currently doing nothing/i.test(body);
+  const payload = {
+    ok: true,
+    username: rawUser,
+    views,
+    activity: isIdle
+      ? { eyebrow: 'Discord Status · Do Not Disturb', title: 'currently doing nothing', sub: 'No active game or music' }
+      : null,
+    source: `https://guns.lol/${rawUser}`,
+    fetchedAt: new Date().toISOString()
+  };
+  const response = jsonResponse(payload, {
+    status: 200,
+    origin,
+    cacheControl: 'public, max-age=120, stale-while-revalidate=300',
+    extra: { 'X-Cache': 'MISS' }
+  });
+  if (cache && ctx && typeof ctx.waitUntil === 'function') {
+    ctx.waitUntil(cache.put(cacheKey, response.clone()));
+  }
+  return response;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const origin = pickCorsOrigin(request, env);
@@ -383,6 +453,10 @@ export default {
 
     if (url.pathname === '/api/countdowns') {
       return handleCountdowns(origin, env, cache, ctx);
+    }
+
+    if (url.pathname === '/api/guns') {
+      return handleGunsProfile(url, origin, env, cache, ctx);
     }
 
     if (url.pathname === '/api/akasha') {
