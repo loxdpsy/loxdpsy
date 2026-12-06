@@ -25633,6 +25633,37 @@ input, textarea, select, [contenteditable="true"] {
   user-select: text !important;
   -webkit-touch-callout: default !important;
 }
+
+/* PR #49: Page-aware toast styling (zero Genshin gold border on unrelated pages) */
+html[data-page="dontoliver"] .toast {
+  background: rgba(20, 21, 22, .94) !important;
+  color: #f4f4f2 !important;
+  border: 1px solid rgba(255, 255, 255, .18) !important;
+  font-family: 'NitrousNewsCycle', 'News Cycle', sans-serif !important;
+  letter-spacing: .06em !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .28) !important;
+}
+html[data-page="etherealmber"] .toast {
+  background: #09090b !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, .28) !important;
+  border-radius: 6px !important;
+}
+html[data-page="etherealmber"][data-theme="dawn"] .toast {
+  background: #ffffff !important;
+  color: #09090b !important;
+  border: 1px solid #09090b !important;
+}
+html[data-page="asta"] .toast {
+  background: rgba(16, 10, 14, .95) !important;
+  color: #f8f4f4 !important;
+  border: 1px solid rgba(220, 38, 38, .62) !important;
+}
+html[data-page="skirk"] .toast {
+  background: rgba(10, 14, 34, .95) !important;
+  color: #e4f2ff !important;
+  border: 1px solid rgba(125, 211, 252, .45) !important;
+}
 </style>
 </head>
 <body>
@@ -27297,7 +27328,7 @@ input, textarea, select, [contenteditable="true"] {
         <div class="dt-ed-cyclorama" id="dt-ed-cyclorama" data-cyclorama="concrete">
           <div class="dt-ed-grid" id="dt-ed-grid"></div>
           <div class="dt-cyclorama-bar">
-            <span>NON-COMMERCIAL FAN REFERENCE &mdash; ALL PRICES &amp; TRANSPARENT PNGS REFERENCED FROM OFFICIAL DONTOLIVER.COM. CLICK ANY EDITION TO INSPECT MULTI-ANGLE SLEEVES OR VISIT OFFICIAL STORE.</span>
+            <span>NITROUS &mdash; CACTUS JACK / ATLANTIC RECORDS &middot; CLICK ANY EDITION TO INSPECT MULTI-ANGLE SLEEVES.</span>
             <a href="https://dontoliver.com/collections/music" target="_blank" rel="noopener noreferrer" style="color:inherit;font-weight:900;text-decoration:underline">OPEN OFFICIAL STORE &nearr;</a>
           </div>
         </div>
@@ -30483,7 +30514,7 @@ input, textarea, select, [contenteditable="true"] {
   </section>
 
   <!-- Black Clover — Asta Dedication Page (Official bclover.jp & Black Clover Anime/Manga Visuals, 100% Real Assets) -->
-  <section class="section bc-page spa-hidden" id="asta" data-form="wizard-king" data-vo-lang="en" aria-labelledby="bc-hero-title">
+  <section class="section bc-page spa-hidden" id="asta" data-form="wizard-king" data-vo-lang="jp" aria-labelledby="bc-hero-title">
     <div class="bc-page__bg" aria-hidden="true"></div>
     <div class="bc-page__marquee" aria-hidden="true"><span></span></div>
 
@@ -30538,9 +30569,6 @@ input, textarea, select, [contenteditable="true"] {
             </button>
             <button class="bc-btn bc-btn--gold" id="bc-replay-loader-btn" type="button">
               Liebe Loader
-            </button>
-            <button class="bc-btn bc-vo-pill" id="bc-vo-lang-btn" type="button" aria-label="Toggle voice display language between English and Japanese" title="Switch preferred voice mode (EN / JP)">
-              VO: EN
             </button>
             <a class="bc-btn" href="https://bclover.jp/en/" target="_blank" rel="noopener noreferrer">
               bclover.jp &rarr;
@@ -30712,98 +30740,112 @@ input, textarea, select, [contenteditable="true"] {
           <!-- Left Card: Real Asta & Liebe Voice Lines (EN + JP + Unite!) -->
           <div class="bc-card">
             <div class="bc-card__head">
-              <h3>Asta &amp; Unite Voice Clips</h3>
-              <div class="bc-seg" role="tablist" aria-label="Filter voice clips by language">
-                <button type="button" role="tab" data-bc-vofilter="all" aria-selected="true" class="is-active">ALL</button>
-                <button type="button" role="tab" data-bc-vofilter="en" aria-selected="false">EN DUB</button>
-                <button type="button" role="tab" data-bc-vofilter="jp" aria-selected="false">JP</button>
-              </div>
+              <h3>Asta Voice Lines</h3>
+              <span class="bc-vo-item__tag" style="letter-spacing:.12em;">JP &middot; CV: GAKUTO KAJIWARA</span>
             </div>
 
             <p class="bc-vo-note">
-              <strong>Pure Spoken Voices Only (Zero Songs &middot; Zero AI):</strong> Instant buttons play real studio/anime voice lines of <strong>Asta</strong> &amp; <strong>Liebe</strong> with pure metallic sword foley &mdash; no theme songs or overlapping audio. Every new trigger immediately stops the previous line.
+              <strong>Original Japanese Cast Audio (Gakuto Kajiwara):</strong> Every button below is matched directly to its spoken Japanese studio line with metallic Anti-Magic sword foley &mdash; triggering a new line immediately stops the previous one.
             </p>
 
             <div class="bc-vo-list" id="bc-vo-list">
-              <button class="bc-vo-item is-featured" type="button" data-bc-vo="asta-unite" data-bc-lang-cat="jp en">
+              <button class="bc-vo-item is-featured" type="button" data-bc-vo="asta-meteorite" data-bc-lang-cat="jp">
                 <span class="bc-vo-item__ico" aria-hidden="true">&#9654;</span>
                 <span>
-                  <span class="bc-vo-item__title">&ldquo;UNITE!! &mdash; Devil Union Activation!&rdquo;</span>
-                  <span class="bc-vo-item__sub">Spoken Asta voice + real sword &amp; Devil Union splash (no song)</span>
+                  <span class="bc-vo-item__title">&ldquo;Black Meteorite!!&rdquo; &mdash; ブラック・メテオライト!!</span>
+                  <span class="bc-vo-item__sub">Black Asta &middot; Exact JP skill calls + Black Hurricane</span>
                 </span>
-                <span class="bc-vo-item__tag">UNITE + VO</span>
+                <span class="bc-vo-item__tag">BLACK ASTA &middot; JP</span>
               </button>
 
-              <button class="bc-vo-item is-featured" type="button" data-bc-vo="asta-true-union" data-bc-lang-cat="jp en">
+              <button class="bc-vo-item is-featured" type="button" data-bc-vo="asta-unite" data-bc-lang-cat="jp">
                 <span class="bc-vo-item__ico" aria-hidden="true">&#9654;</span>
                 <span>
-                  <span class="bc-vo-item__title">&ldquo;True Devil Union &mdash; 5-Horned Full Sync!&rdquo;</span>
-                  <span class="bc-vo-item__sub">Ch. 327 sakuga/monochrome impact frame + spoken speech cut (never Black Meteorite)</span>
+                  <span class="bc-vo-item__title">&ldquo;Right here, right now &mdash; I&rsquo;ll surpass my limits!!&rdquo;</span>
+                  <span class="bc-vo-item__sub">今ここで限界を超える!! &middot; Devil Union activation + sword splash</span>
                 </span>
-                <span class="bc-vo-item__tag">5-HORN &middot; VO</span>
+                <span class="bc-vo-item__tag">UNITE &middot; JP</span>
               </button>
 
-              <button class="bc-vo-item is-featured" type="button" data-bc-vo="liebe-fifth" data-bc-lang-cat="jp en">
+              <button class="bc-vo-item is-featured" type="button" data-bc-vo="asta-true-union" data-bc-lang-cat="jp">
                 <span class="bc-vo-item__ico" aria-hidden="true">&#9654;</span>
                 <span>
-                  <span class="bc-vo-item__title">&ldquo;Within a fifth leaf resides a devil&hellip;&rdquo;</span>
-                  <span class="bc-vo-item__sub">Liebe &middot; JP: Nobuhiko Okamoto / EN: Bryce Papenbrook (custom .mp3 slot ready)</span>
+                  <span class="bc-vo-item__title">&ldquo;Let&rsquo;s show them our power!!&rdquo; &mdash; 5-Horn Full Sync</span>
+                  <span class="bc-vo-item__sub">俺たちの力を見せてやろうぜ!! / 全部跳ね除けてやる!!</span>
                 </span>
-                <span class="bc-vo-item__tag bc-vo-item__tag--en">LIEBE VO</span>
+                <span class="bc-vo-item__tag">5-HORN &middot; JP</span>
               </button>
 
-              <button class="bc-vo-item" type="button" data-bc-vo="asta-madada" data-bc-lang-cat="jp en">
+              <button class="bc-vo-item is-featured" type="button" data-bc-vo="asta-wizard-king" data-bc-lang-cat="jp">
                 <span class="bc-vo-item__ico" aria-hidden="true">&#9654;</span>
                 <span>
-                  <span class="bc-vo-item__title">&ldquo;Not yet!! I&rsquo;m not done yet!!&rdquo; (Mada mada madada!!)</span>
-                  <span class="bc-vo-item__sub">Asta &middot; CV: Gakuto Kajiwara &middot; Direct spoken anime MP3</span>
+                  <span class="bc-vo-item__title">&ldquo;I will become the Wizard King!!&rdquo; &mdash; 俺は魔法帝になる!!</span>
+                  <span class="bc-vo-item__sub">みんなを守るために俺は魔法帝になる!! &middot; 29th Wizard King oath</span>
                 </span>
-                <span class="bc-vo-item__tag">SPOKEN &middot; JP</span>
+                <span class="bc-vo-item__tag">WIZARD KING &middot; JP</span>
               </button>
 
-              <button class="bc-vo-item" type="button" data-bc-vo="asta-cut1" data-bc-lang-cat="jp">
+              <button class="bc-vo-item" type="button" data-bc-vo="asta-madada" data-bc-lang-cat="jp">
                 <span class="bc-vo-item__ico" aria-hidden="true">&#9654;</span>
                 <span>
-                  <span class="bc-vo-item__title">&ldquo;Black Meteorite!!&rdquo; (Black Asta)</span>
-                  <span class="bc-vo-item__sub">Asta &middot; CV: Gakuto Kajiwara &middot; Raw spoken anime cut #1 (Black Asta only)</span>
+                  <span class="bc-vo-item__title">&ldquo;Never giving up is my magic!! / Not yet!!&rdquo;</span>
+                  <span class="bc-vo-item__sub">諦めないのが俺の魔法だー!! / まだだー!!</span>
                 </span>
-                <span class="bc-vo-item__tag">CUT #1 &middot; JP</span>
-              </button>
-
-              <button class="bc-vo-item" type="button" data-bc-vo="asta-cut2" data-bc-lang-cat="jp">
-                <span class="bc-vo-item__ico" aria-hidden="true">&#9654;</span>
-                <span>
-                  <span class="bc-vo-item__title">&ldquo;My magic is never giving up!!&rdquo;</span>
-                  <span class="bc-vo-item__sub">Asta &middot; CV: Gakuto Kajiwara &middot; Raw spoken anime cut #2</span>
-                </span>
-                <span class="bc-vo-item__tag">CUT #2 &middot; JP</span>
+                <span class="bc-vo-item__tag">RESOLVE &middot; JP</span>
               </button>
 
               <button class="bc-vo-item" type="button" data-bc-vo="asta-cut3" data-bc-lang-cat="jp">
                 <span class="bc-vo-item__ico" aria-hidden="true">&#9654;</span>
                 <span>
-                  <span class="bc-vo-item__title">&ldquo;Even without magic, I&rsquo;ll become the Wizard King!!&rdquo;</span>
-                  <span class="bc-vo-item__sub">Asta &middot; CV: Gakuto Kajiwara &middot; Raw spoken anime cut #3</span>
+                  <span class="bc-vo-item__title">&ldquo;Demon-Slayer Sword!!&rdquo; &mdash; 断魔の剣!!</span>
+                  <span class="bc-vo-item__sub">Base Asta &middot; 断魔の剣!! / 黒の暴牛、アスタ! / 俺の剣で突き進む!</span>
                 </span>
-                <span class="bc-vo-item__tag">CUT #3 &middot; JP</span>
+                <span class="bc-vo-item__tag">BASE &middot; JP</span>
               </button>
 
-              <button class="bc-vo-item" type="button" data-bc-vo="asta-cut4" data-bc-lang-cat="jp">
+              <button class="bc-vo-item" type="button" data-bc-vo="asta-cut1" data-bc-lang-cat="jp">
                 <span class="bc-vo-item__ico" aria-hidden="true">&#9654;</span>
                 <span>
-                  <span class="bc-vo-item__title">&ldquo;Black Divider &mdash; cut through it all!!&rdquo;</span>
-                  <span class="bc-vo-item__sub">Asta &middot; CV: Gakuto Kajiwara &middot; Raw spoken anime cut #4 + sword splash</span>
+                  <span class="bc-vo-item__title">&ldquo;I&rsquo;ll sever that magic!!&rdquo; &mdash; その魔法を絶つ!!</span>
+                  <span class="bc-vo-item__sub">Black Divider &middot; その魔法を絶つ!! / ブルスラスト!! / 貫く!!</span>
                 </span>
-                <span class="bc-vo-item__tag">CUT #4 &middot; JP</span>
+                <span class="bc-vo-item__tag">DIVIDER &middot; JP</span>
               </button>
 
               <button class="bc-vo-item" type="button" data-bc-vo="asta-cut5" data-bc-lang-cat="jp">
                 <span class="bc-vo-item__ico" aria-hidden="true">&#9654;</span>
                 <span>
-                  <span class="bc-vo-item__title">&ldquo;Zetten &mdash; this ends right now!!&rdquo;</span>
-                  <span class="bc-vo-item__sub">Asta &middot; CV: Gakuto Kajiwara &middot; Raw spoken anime cut #5 + iaido splash</span>
+                  <span class="bc-vo-item__title">&ldquo;Demon-Dweller Sword!!&rdquo; &mdash; 宿魔の剣!!</span>
+                  <span class="bc-vo-item__sub">Deflect &amp; Counter &middot; 宿魔の剣!! / 何度でも跳ね返してやる!!</span>
                 </span>
-                <span class="bc-vo-item__tag">CUT #5 &middot; JP</span>
+                <span class="bc-vo-item__tag">DWELLER &middot; JP</span>
+              </button>
+
+              <button class="bc-vo-item" type="button" data-bc-vo="asta-cut2" data-bc-lang-cat="jp">
+                <span class="bc-vo-item__ico" aria-hidden="true">&#9654;</span>
+                <span>
+                  <span class="bc-vo-item__title">&ldquo;Reading their Ki &mdash; finishing strike!!&rdquo;</span>
+                  <span class="bc-vo-item__sub">Zetten &middot; 気を読んで!! / とどめだー!!</span>
+                </span>
+                <span class="bc-vo-item__tag">ZETTEN &middot; JP</span>
+              </button>
+
+              <button class="bc-vo-item" type="button" data-bc-vo="asta-cut4" data-bc-lang-cat="jp">
+                <span class="bc-vo-item__ico" aria-hidden="true">&#9654;</span>
+                <span>
+                  <span class="bc-vo-item__title">&ldquo;I&rsquo;m the one who&rsquo;ll surpass you!!&rdquo; &mdash; Equinox</span>
+                  <span class="bc-vo-item__sub">お前を超えるのは俺だ!! / お前の負けだー!! / ブラックハリケーン!!</span>
+                </span>
+                <span class="bc-vo-item__tag">EQUINOX &middot; JP</span>
+              </button>
+
+              <button class="bc-vo-item" type="button" data-bc-vo="liebe-fifth" data-bc-lang-cat="jp">
+                <span class="bc-vo-item__ico" aria-hidden="true">&#9654;</span>
+                <span>
+                  <span class="bc-vo-item__title">&ldquo;Within a fifth leaf resides a devil&hellip;&rdquo;</span>
+                  <span class="bc-vo-item__sub">Liebe &middot; CV: Nobuhiko Okamoto (JP custom .mp3 slot)</span>
+                </span>
+                <span class="bc-vo-item__tag">LIEBE &middot; JP</span>
               </button>
             </div>
 
@@ -30835,8 +30877,7 @@ input, textarea, select, [contenteditable="true"] {
               <div class="bc-vo-custom__refs">
                 Dry studio voice archives (zero music):
                 <a href="https://www.101soundboards.com/boards/1617668-jump-force-pc-asta-voice" target="_blank" rel="noopener noreferrer">Jump Force: Asta Voice (210 JP lines)</a> &middot;
-                <a href="https://www.101soundboards.com/boards/1694408-black-clover-sword-of-the-wizard-king-2023-japanese" target="_blank" rel="noopener noreferrer">Wizard King Movie (JP)</a> &middot;
-                <a href="https://www.101soundboards.com/boards/1370606-black-clover-sword-of-the-wizard-king-2023" target="_blank" rel="noopener noreferrer">Wizard King Movie (EN)</a>
+                <a href="https://www.101soundboards.com/boards/1694408-black-clover-sword-of-the-wizard-king-2023-japanese" target="_blank" rel="noopener noreferrer">Wizard King Movie (JP)</a>
                 <a href="#bc-vault" title="Audition and pin any of the 323 local studio Asta .wav clips">Browse 323 Studio .wav Clips &darr;</a>
               </div>
               <input id="bc-liebe-file-input" type="file" accept="audio/*" hidden />
@@ -35407,7 +35448,10 @@ const CONFIG = {
         const next = !GenshinSFX.isEnabled();
         GenshinSFX.setEnabled(next);
         if (next) GenshinSFX.tab();
-        showToast(next ? 'Genshin UI sound effects enabled.' : 'Sound effects muted.');
+        (() => {
+          const pg = (document.documentElement && document.documentElement.getAttribute('data-page')) || 'genshin';
+          showToast(next ? (pg === 'genshin' ? 'Genshin UI sound effects enabled.' : 'Sound effects enabled.') : 'Sound effects muted.');
+        })();
       });
     }
     document.addEventListener('click', (e) => {
@@ -49060,222 +49104,199 @@ const CONFIG = {
     // Curated Real Studio Gakuto Kajiwara Asta .wav Voice Pools (323 local files in assets/audio/asta/)
     // Pure relative URLs — 100% repo-rename-safe, zero AI/TTS, zero songs!
     const BC_ASTA_POOLS = {
-      'asta-unite': [
-        aw('bt_Voice_235-049-Asta_bt_13_02.wav'), // 3.55s Awakening/Skill declaration
-        aw('bt_Voice_235-050-Asta_bt_13_03.wav'), // 4.29s Awakening/Skill declaration
-        aw('bt_Voice_235-056-Asta_bt_14_04.wav'), // 6.92s Full Ultimate declaration (loudest bt_14)
-        aw('0089.wav'),                           // 1.51s Peak-RMS battle cry
-        aw('0019.wav')                            // 1.58s Sharp studio cry
-      ],
-      'asta-true-union': [
-        aw('bt_Voice_235-053-Asta_bt_14_01.wav'), // 7.31s True Awakening speech
-        aw('bt_Voice_235-055-Asta_bt_14_03.wav'), // 6.01s Power release
-        aw('bt_Voice_235-070-Asta_bt_20_03.wav'), // 8.53s Climactic intro speech
-        aw('0006.wav')                            // 5.87s Full line
-      ],
-      'asta-meteorite': [
-        aw('bt_Voice_235-048-Asta_bt_13_01.wav'), // 2.29s Peak-RMS skill call
-        aw('bt_Voice_235-051-Asta_bt_13_04.wav'), // 2.18s Fast rush call
-        aw('0142.wav'),                           // 2.47s Intense attack shout
-        aw('0137.wav')                            // 2.47s Rush shout
-      ],
-      'asta-madada': [
-        aw('bt_Voice_235-069-Asta_bt_20_02.wav'), // 4.71s Loudest resolve speech
-        aw('bt_Voice_235-094-Asta_bt_32_02.wav'), // 2.90s Resolve taunt
-        aw('0003.wav'),                           // 1.92s Crisp resolve line
-        aw('0004.wav')                            // 3.50s Determined line
-      ],
-      'asta-cut1': [
-        aw('bt_Voice_235-087-Asta_bt_27_01.wav'), // 1.49s Peak-RMS (0.25) razor slash shout
-        aw('bt_Voice_235-013-Asta_bt_05_02.wav'), // 1.97s Heavy strike cry
-        aw('0082.wav')                            // 1.60s Heavy strike
-      ],
-      'asta-cut2': [
-        aw('bt_Voice_235-079-Asta_bt_23_04.wav'), // 1.72s Zetten peak kiai (0.23)
-        aw('0176.wav'),                           // 1.22s Loudest numeric iaido shout (0.21)
-        aw('0071.wav'),                           // 1.37s Sharp iaido snap
-        aw('0083.wav')                            // 1.26s Crisp cut cry
-      ],
+      // Stage 01 · Base & Five-Leaf Grimoire / Demon-Slayer Sword (verified JP Whisper transcripts)
       'asta-cut3': [
-        aw('bt_Voice_235-074-Asta_bt_21_02.wav'), // 3.55s Grimoire / entry line
-        aw('bt_Voice_235-091-Asta_bt_31_01.wav'), // 1.88s Ready call
-        aw('0001.wav'),                           // 3.09s Intro quote
-        aw('0002.wav')                            // 2.82s Entry quote
+        aw('bt_Voice_235-064-Asta_bt_18_07.wav'), // 1.10s 「断魔の剣!!」(Demon-Slayer Sword!)
+        aw('bt_Voice_235-091-Asta_bt_31_01.wav'), // 1.88s 「俺の剣で突き進む!」(Push forward with my blade!)
+        aw('0002.wav'),                           // 2.82s 「諦めないのが俺の唯一の武器だ!」(Never giving up is my only weapon!)
+        aw('bt_Voice_235-074-Asta_bt_21_02.wav')  // 3.55s 「黒の暴牛、アスタ! よろしくお願いします!」(Black Bulls, Asta!)
       ],
+      // Stage 02 · Black Asta / Black Meteorite (exact literal JP calls!)
+      'asta-meteorite': [
+        aw('0112.wav'),                           // 3.29s 「ブラック・メテオライト!!」(Black Meteorite!)
+        aw('bt_Voice_235-039-Asta_bt_10_05.wav'), // 1.55s 「ブラック! メテオライト!!」(Black Meteorite!)
+        aw('bt_Voice_235-081-Asta_bt_24_01.wav'), // 7.19s 「高め合った俺の方が強い! ブラックメテオライト!!」
+        aw('0102.wav'),                           // 1.49s 「ブラックハリケーン!」(Black Hurricane!)
+        aw('0106.wav')                            // 1.49s 「ブラックハリケーン!」(Black Hurricane!)
+      ],
+      // Stage 03 · Devil Union — Surpass Your Limits!
+      'asta-unite': [
+        aw('bt_Voice_235-089-Asta_bt_28_01.wav'), // 2.80s 「今ここで限界を超える!」(Surpass my limits right here!)
+        aw('0044.wav'),                           // 3.39s 「今ここで、限界を超える!」(Surpass my limits right here!)
+        aw('0111.wav'),                           // 3.37s 「俺はここで、限界を超える!」(I surpass my limits here!)
+        aw('bt_Voice_235-067-Asta_bt_18_10.wav')  // 1.98s 「これが俺たちの力だ!」(This is our power!)
+      ],
+      // Stage 04 · True Devil Union — 5-Horn Full Sync
+      'asta-true-union': [
+        aw('bt_Voice_235-060-Asta_bt_18_03.wav'), // 2.99s 「俺たちの力を見せてやろうぜ!」(Let's show them our power!)
+        aw('0013.wav'),                           // 5.97s 「何人来ようが、何が起きようが、全部跳ね除けてやる!」(Deflect everything!)
+        aw('0200.wav'),                           // 9.15s 「俺には負けられない奴がいるんだ! 俺たちの誓いに、お前は邪魔だ!」
+        aw('bt_Voice_235-010-Asta_bt_03_02.wav')  // 1.68s 「俺は本気出すぞ!」(I'm going all out!)
+      ],
+      // Signature Resolve — "Never giving up is my magic!" / "Not yet!"
+      'asta-madada': [
+        aw('0135.wav'),                           // 2.58s 「諦めないのが俺の魔法だー!」(Never giving up is my magic!)
+        aw('bt_Voice_235-037-Asta_bt_10_03.wav'), // 1.91s 「諦めないのが俺の魔法だ!」(Never giving up is my magic!)
+        aw('bt_Voice_235-073-Asta_bt_21_01.wav'), // 5.12s 「いつだってどこだって諦めねぇ! 諦めないのが俺の魔法だ!」
+        aw('0071.wav'),                           // 1.37s 「まだだー!」(Not yet!)
+        aw('bt_Voice_235-108-Asta_bt_34_06.wav'), // 0.96s 「まだだ!」(Not yet!)
+        aw('0022.wav')                            // 2.97s 「くそー! まだまだ!」(Not done yet!)
+      ],
+      // Black Divider — Heavy Anti-Magic Sword Slash
+      'asta-cut1': [
+        aw('bt_Voice_235-066-Asta_bt_18_09.wav'), // 1.75s 「その魔法を絶つ!」(I'll sever that magic!)
+        aw('bt_Voice_235-034-Asta_bt_09_11.wav'), // 1.49s 「ブルスラスト! この野郎!」(Bull Thrust!)
+        aw('bt_Voice_235-023-Asta_bt_09_01.wav'), // 0.97s 「貫く!」(Pierce through!)
+        aw('0087.wav')                            // 1.62s 「これで終わりだ!」(This ends it!)
+      ],
+      // Stage 05 · Partial + Zetten — Ki Reading & Instant Strike
+      'asta-cut2': [
+        aw('bt_Voice_235-019-Asta_bt_07_02.wav'), // 1.10s 「気を読んで!」(Read their Ki!)
+        aw('0107.wav'),                           // 0.83s 「とどめだ!」(Finishing blow!)
+        aw('0086.wav'),                           // 1.60s 「とどめだー!」(Finishing strike!)
+        aw('bt_Voice_235-028-Asta_bt_09_06.wav')  // 1.16s 「せぇい!」(Razor iaido kiai!)
+      ],
+      // Stage 06 · Infinite Slash: Equinox — Climax Finisher
       'asta-cut4': [
-        aw('bt_Voice_235-057-Asta_bt_14_05.wav'), // 8.11s Infinite Slash: Equinox ultimate
-        aw('bt_Voice_235-081-Asta_bt_24_01.wav'), // 7.19s Grand finisher speech
-        aw('bt_Voice_235-052-Asta_bt_13_05.wav'), // 3.36s Equinox call
-        aw('0013.wav')                            // 5.97s Full climax line
+        aw('bt_Voice_235-013-Asta_bt_05_02.wav'), // 1.97s 「お前を超えるのは俺だ!」(I'm the one who'll surpass you!)
+        aw('0137.wav'),                           // 2.47s 「お前の負けだー!」(You lose!)
+        aw('0108.wav'),                           // 1.49s 「ブラックハリケーン!」(Black Hurricane!)
+        aw('0199.wav')                            // 6.83s 「石ころは石ころでも俺は! ダイヤモンドを砕く石ころだ!」
       ],
+      // Demon-Dweller & Demon-Destroyer — Deflect & Counter
       'asta-cut5': [
-        aw('bt_Voice_235-063-Asta_bt_18_06.wav'), // 1.58s Causality counter cry
-        aw('bt_Voice_235-047-Asta_bt_11_08.wav'), // 1.66s Deflect/guard break shout
-        aw('bt_Voice_235-096-Asta_bt_32_04.wav'), // 2.43s Counter declaration
-        aw('0085.wav')                            // 1.56s High-energy shout
+        aw('bt_Voice_235-065-Asta_bt_18_08.wav'), // 1.23s 「宿魔の剣!!」(Demon-Dweller Sword!)
+        aw('0018.wav'),                           // 3.78s 「何度でも来やがれ! 何度でも跳ね返してやる!」(Deflect every spell!)
+        aw('bt_Voice_235-018-Asta_bt_07_01.wav'), // 1.21s 「させるか!」(As if I'll let you!)
+        aw('0052.wav')                            // 1.45s 「そうはさせるか!」(I won't let that happen!)
       ],
+      // Stage 07 · 29th Wizard King — Literal Wizard King Oath!
       'asta-wizard-king': [
-        aw('bt_Voice_235-076-Asta_bt_23_01.wav'), // 5.61s Victory / Wizard King speech
-        aw('bt_Voice_235-077-Asta_bt_23_02.wav'), // 4.97s Victory declaration
-        aw('bt_Voice_235-072-Asta_bt_20_05.wav'), // 6.97s Dream declaration
-        aw('0203.wav'),                           // 5.57s Story finale quote
-        aw('0198.wav')                            // 5.46s Determined oath
+        aw('0196.wav'),                           // 4.16s 「みんなを守るために俺は魔法帝になる!」(To protect everyone, I'll become Wizard King!)
+        aw('bt_Voice_235-016-Asta_bt_06_03.wav'), // 2.86s 「俺は魔法帝になる!」(I will become the Wizard King!)
+        aw('0017.wav'),                           // 3.58s 「魔法帝になるまで死んでたまるか!」(Never die before becoming Wizard King!)
+        aw('0011.wav'),                           // 5.06s 「魔法帝に必要なのは、実績! 積ませてもらうぜ!」
+        aw('0193.wav')                            // 9.98s 「魔力がなくても俺は魔法帝になる! 諦めないのが俺の魔法だ!」
       ]
     };
-    const BC_ASTA_SHORT_KIAI = [
-      aw('bt_Voice_235-002-Asta_bt_01_02.wav'),
-      aw('bt_Voice_235-003-Asta_bt_01_03.wav'),
-      aw('bt_Voice_235-005-Asta_bt_02_02.wav'),
-      aw('bt_Voice_235-006-Asta_bt_02_03.wav'),
-      aw('bt_Voice_235-011-Asta_bt_04_01.wav'),
-      aw('bt_Voice_235-031-Asta_bt_09_09.wav'),
-      aw('bt_Voice_235-099-Asta_bt_33_03.wav'),
-      aw('bt_Voice_235-107-Asta_bt_34_05.wav')
-    ];
-    const bcPoolIdx = {};
-    function getPinnedAstaClip(slotId) {
-      try {
-        const pins = JSON.parse(localStorage.getItem('loxdpsy_asta_pins_v1') || '{}');
-        if (pins && typeof pins[slotId] === 'string' && /^assets\/audio\/asta\/[A-Za-z0-9_.-]+\.wav$/.test(pins[slotId])) {
-          return pins[slotId];
-        }
-      } catch {}
-      return null;
-    }
-    function pickFromAstaPool(slotId) {
-      const pinned = getPinnedAstaClip(slotId);
-      if (pinned) return [pinned];
-      const pool = BC_ASTA_POOLS[slotId];
-      if (!pool || !pool.length) return [];
-      const cur = (bcPoolIdx[slotId] || 0) % pool.length;
-      bcPoolIdx[slotId] = cur + 1;
-      return [...pool.slice(cur), ...pool.slice(0, cur)];
-    }
-    window.__bcAstaLibrary = {
-      base: BC_ASTA_BASE,
-      pools: BC_ASTA_POOLS,
-      kiai: BC_ASTA_SHORT_KIAI,
-      bt: [["001-Asta_bt_01_01",0.3],["002-Asta_bt_01_02",0.6],["003-Asta_bt_01_03",1],["004-Asta_bt_02_01",0.3],["005-Asta_bt_02_02",0.4],["006-Asta_bt_02_03",0.8],["007-Asta_bt_02_04",2.3],["008-Asta_bt_02_05",2.6],["009-Asta_bt_03_01",1.3],["010-Asta_bt_03_02",1.7],["011-Asta_bt_04_01",1],["012-Asta_bt_05_01",1.7],["013-Asta_bt_05_02",2],["014-Asta_bt_06_01",1.3],["015-Asta_bt_06_02",2.8],["016-Asta_bt_06_03",2.9],["017-Asta_bt_06_04",1.6],["018-Asta_bt_07_01",1.2],["019-Asta_bt_07_02",1.1],["020-Asta_bt_07_03",0.6],["021-Asta_bt_07_04",1.9],["022-Asta_bt_07_05",2],["023-Asta_bt_09_01",1],["024-Asta_bt_09_02",1.8],["025-Asta_bt_09_03",0.8],["026-Asta_bt_09_04",0.4],["027-Asta_bt_09_05",0.9],["028-Asta_bt_09_06",1.2],["029-Asta_bt_09_07",0.9],["030-Asta_bt_09_08",1.3],["031-Asta_bt_09_09",0.8],["032-Asta_bt_09_10",1.6],["033-Asta_bt_09_10_b",1],["034-Asta_bt_09_11",1.5],["035-Asta_bt_10_01",1.4],["036-Asta_bt_10_02",1.4],["037-Asta_bt_10_03",1.9],["038-Asta_bt_10_04",1],["039-Asta_bt_10_05",1.6],["040-Asta_bt_11_01",1.3],["041-Asta_bt_11_02",1.3],["042-Asta_bt_11_03",1.2],["043-Asta_bt_11_04",1.4],["044-Asta_bt_11_05",1.3],["045-Asta_bt_11_06",1.1],["046-Asta_bt_11_07",1.1],["047-Asta_bt_11_08",1.7],["048-Asta_bt_13_01",2.3],["049-Asta_bt_13_02",3.6],["050-Asta_bt_13_03",4.3],["051-Asta_bt_13_04",2.2],["052-Asta_bt_13_05",3.4],["053-Asta_bt_14_01",7.3],["054-Asta_bt_14_02",6.4],["055-Asta_bt_14_03",6],["056-Asta_bt_14_04",6.9],["057-Asta_bt_14_05",8.1],["058-Asta_bt_18_01",1.4],["059-Asta_bt_18_02",1.1],["060-Asta_bt_18_03",3],["061-Asta_bt_18_04",1.9],["062-Asta_bt_18_05",2.2],["063-Asta_bt_18_06",1.6],["064-Asta_bt_18_07",1.1],["065-Asta_bt_18_08",1.2],["066-Asta_bt_18_09",1.8],["067-Asta_bt_18_10",2],["068-Asta_bt_20_01",6.4],["069-Asta_bt_20_02",4.7],["070-Asta_bt_20_03",8.5],["071-Asta_bt_20_04",4.9],["072-Asta_bt_20_05",7],["073-Asta_bt_21_01",5.1],["074-Asta_bt_21_02",3.6],["075-Asta_bt_22_01",1.7],["076-Asta_bt_23_01",5.6],["077-Asta_bt_23_02",5],["078-Asta_bt_23_03",1.6],["079-Asta_bt_23_04",1.7],["080-Asta_bt_23_06",1.4],["081-Asta_bt_24_01",7.2],["082-Asta_bt_25_01",1.9],["083-Asta_bt_25_02",0.9],["084-Asta_bt_25_03",0.8],["085-Asta_bt_26_01",1.7],["086-Asta_bt_26_02",1.6],["087-Asta_bt_27_01",1.5],["088-Asta_bt_27_02",1.8],["089-Asta_bt_28_01",2.8],["090-Asta_bt_29_01",0.8],["091-Asta_bt_31_01",1.9],["092-Asta_bt_31_02",2.3],["093-Asta_bt_32_01",3.4],["094-Asta_bt_32_02",2.9],["095-Asta_bt_32_03",3.6],["096-Asta_bt_32_04",2.4],["097-Asta_bt_33_01",0.6],["098-Asta_bt_33_02",1],["099-Asta_bt_33_03",0.9],["100-Asta_bt_33_04",1.7],["101-Asta_bt_33_05",2],["102-Asta_bt_33_06",1.7],["103-Asta_bt_34_01",1.9],["104-Asta_bt_34_02",1.5],["105-Asta_bt_34_03",1.6],["106-Asta_bt_34_04",2.7],["107-Asta_bt_34_05",0.9],["108-Asta_bt_34_06",1],["109-Asta_bt_34_07",1.5],["110-Asta_bt_34_08",2.4],["111-Asta_bt_34_09",2.9],["112-Asta_bt_34_10",3.1]],
-      numDurs: [4.9,3.1,2.8,1.9,3.5,5.2,5.9,3.3,2.2,2.7,3.6,5.1,3,6,3.4,3.5,3.1,3.6,3.8,1.6,2.2,1.8,3,1.3,3.4,3.5,3.7,2.1,0.7,1.2,2.1,1.2,1.1,1,0.6,1.8,1.1,0.9,0.5,0.6,1.4,0.9,1.9,0.6,3.4,0.2,0.5,0.5,0.3,1,0.9,0.6,1.5,0.3,0.5,0.5,0.5,0.4,0.2,0.5,0.8,0.5,0.6,1,0.8,1.3,1.1,0.7,0.8,0.7,0.8,1.4,1.3,0.9,1.3,0.5,0.9,0.7,0.9,0.4,0.3,1.3,1.6,1.3,1.4,1.6,1.6,1.6,1.3,1.5,1,1.9,0.9,1,2,1,1.2,1.6,1.3,1.9,0.8,1.5,1.5,0.9,1.5,2.1,1.5,0.8,1.5,2.6,2.4,3.4,3.3,2.9,2.9,2.6,1.1,0.2,0.4,0.4,0.4,0.6,0.5,0.8,0.5,1,0.9,0.9,1,1.2,1.4,0.6,1.6,1.3,1.1,2.6,1.7,2.5,1.3,1.6,1.5,1.7,2.5,1.8,0.4,0.3,0.3,0.4,0.4,0.4,0.6,0.5,0.7,0.6,0.7,0.7,0.4,1.2,0.5,0.7,0.9,1.5,0.8,1.5,1,1.7,1.7,1.5,0.5,0.5,0.8,0.7,0.4,0.5,0.8,0.5,1.2,1.6,1.7,2,3.5,2.4,0.6,1,0.4,1.1,1.1,1.7,0.7,0.5,0.8,4.8,3.3,10,3.9,8.7,4.2,5.1,5.5,6.8,9.2,6.6,3.6,5.6,1.1,1.1,1.2,1,1.1,1.3,0]
-    };
 
-    // Pure Spoken Studio Asta & Liebe Voice Lines ONLY — ZERO songs, ZERO theme music, ZERO AI TTS!
     const BC_VOICES = {
       'asta-unite': {
-        speaker: 'ASTA × LIEBE · DEVIL UNION (CV: GAKUTO KAJIWARA)',
+        speaker: 'ASTA × LIEBE · DEVIL UNION (JP · CV: GAKUTO KAJIWARA)',
         ava: 'https://bclover.jp/assets/img/character/thum/main/asta.png',
-        line: '“Devil Union — not yet, we’re just getting started!!”',
-        sub: '悪魔同化（ユナイト） · Rotates 5 studio JP .wav clips from assets/audio/asta/ (pin any of 323 below)',
-        urls: [...BC_ASTA_POOLS['asta-unite'], BC_SPOKEN_MADADA],
+        line: '“Right here, right now — I’ll surpass my limits!!”',
+        sub: '今ここで限界を超える!! · これが俺たちの力だ!!',
+        urls: [...BC_ASTA_POOLS['asta-unite']],
         poolId: 'asta-unite',
         localKey: 'unite',
         localPath: 'assets/audio/asta-unite.mp3',
         fx: 'unite'
       },
       'asta-true-union': {
-        speaker: 'ASTA × LIEBE · 5-HORNED TRUE UNION',
+        speaker: 'ASTA × LIEBE · 5-HORN TRUE UNION (JP · CV: GAKUTO KAJIWARA)',
         ava: 'https://bclover.jp/assets/img/character/thum/main/asta.png',
-        line: '“True Devil Union — full synchronization!!”',
-        sub: '真・悪魔同化（5本角） · Rotates 4 studio JP awakening .wav clips',
-        urls: [...BC_ASTA_POOLS['asta-true-union'], BC_SPOKEN_MADADA],
+        line: '“Let’s show them our power — I’ll deflect everything!!”',
+        sub: '俺たちの力を見せてやろうぜ!! · 全部跳ね除けてやる!!',
+        urls: [...BC_ASTA_POOLS['asta-true-union']],
         poolId: 'asta-true-union',
         localKey: 'true-union',
         localPath: 'assets/audio/asta-true-union.mp3',
         fx: 'true-union'
       },
       'asta-meteorite': {
-        speaker: 'ASTA · BLACK ASTA (CV: GAKUTO KAJIWARA)',
+        speaker: 'ASTA · BLACK ASTA (JP · CV: GAKUTO KAJIWARA)',
         ava: 'https://bclover.jp/assets/img/character/thum/main/asta.png',
         line: '“Black Meteorite!!”',
-        sub: 'ブラックメテオライト!! · Rotates 4 studio JP skill-call .wav clips',
-        urls: [...BC_ASTA_POOLS['asta-meteorite'], BC_SPOKEN_MADADA],
+        sub: 'ブラック・メテオライト!! · ブラックハリケーン!!',
+        urls: [...BC_ASTA_POOLS['asta-meteorite']],
         poolId: 'asta-meteorite',
         fx: 'meteorite'
       },
       'asta-madada': {
-        speaker: 'ASTA · BLACK BULLS (CV: GAKUTO KAJIWARA)',
+        speaker: 'ASTA · BLACK BULLS (JP · CV: GAKUTO KAJIWARA)',
         ava: 'https://bclover.jp/assets/img/character/thum/main/asta.png',
-        line: '“Not yet! My magic is never giving up!!”',
-        sub: 'まだまだァ!! · Rotates 4 studio JP resolve .wav clips',
+        line: '“Not yet! Never giving up is my magic!!”',
+        sub: '諦めないのが俺の魔法だー!! · まだだー!!',
         urls: [...BC_ASTA_POOLS['asta-madada'], BC_SPOKEN_MADADA],
         poolId: 'asta-madada',
         fx: 'divider'
       },
       'asta-cut1': {
-        speaker: 'ASTA · BLACK DIVIDER',
+        speaker: 'ASTA · BLACK DIVIDER (JP · CV: GAKUTO KAJIWARA)',
         ava: 'https://bclover.jp/assets/img/character/thum/main/asta.png',
-        line: '“I’ll cut right through your magic!!”',
-        sub: 'ブラックディバイダー · Rotates 3 peak-energy sword strike .wav clips',
-        urls: [...BC_ASTA_POOLS['asta-cut1'], BC_SPOKEN_MADADA],
+        line: '“I’ll sever that magic!!”',
+        sub: 'その魔法を絶つ!! · ブルスラスト!! · 貫く!!',
+        urls: [...BC_ASTA_POOLS['asta-cut1']],
         poolId: 'asta-cut1',
         fx: 'divider'
       },
       'asta-cut2': {
-        speaker: 'ASTA · ZETTEN (HINO COUNTRY)',
+        speaker: 'ASTA · ZETTEN / KI READING (JP · CV: GAKUTO KAJIWARA)',
         ava: 'https://bclover.jp/assets/img/character/thum/main/asta.png',
-        line: '“Zetten — instant Anti-Magic release!!”',
-        sub: '絶天（ゼッテン） · Rotates 4 razor-sharp iaido kiai .wav clips',
-        urls: [...BC_ASTA_POOLS['asta-cut2'], BC_SPOKEN_MADADA],
+        line: '“Reading their Ki — finishing strike!!”',
+        sub: '気を読んで!! · とどめだー!!',
+        urls: [...BC_ASTA_POOLS['asta-cut2']],
         poolId: 'asta-cut2',
         localKey: 'zetten',
         localPath: 'assets/audio/asta-zetten.mp3',
         fx: 'zetten'
       },
       'asta-cut3': {
-        speaker: 'ASTA · FIVE-LEAF GRIMOIRE',
+        speaker: 'ASTA · BASE & DEMON-SLAYER SWORD (JP · CV: GAKUTO KAJIWARA)',
         ava: 'https://bclover.jp/assets/img/character/thum/main/asta.png',
-        line: '“Even without magic, I’ll stand up as many times as it takes!”',
-        sub: '五つ葉の魔導書 · Rotates 4 studio JP entry & story .wav clips',
-        urls: [...BC_ASTA_POOLS['asta-cut3'], BC_SPOKEN_MADADA],
+        line: '“Demon-Slayer Sword — I’ll push forward with my blade!!”',
+        sub: '断魔の剣!! · 黒の暴牛、アスタ! · 俺の剣で突き進む!',
+        urls: [...BC_ASTA_POOLS['asta-cut3']],
         poolId: 'asta-cut3',
         fx: 'grimoire'
       },
       'asta-cut4': {
-        speaker: 'ASTA · INFINITE SLASH: EQUINOX',
+        speaker: 'ASTA · INFINITE SLASH: EQUINOX (JP · CV: GAKUTO KAJIWARA)',
         ava: 'https://bclover.jp/assets/img/character/thum/main/asta.png',
-        line: '“Infinite Slash — Equinox!!”',
-        sub: '無限斬り・彼岸 · Rotates 4 studio JP ultimate finisher .wav clips',
-        urls: [...BC_ASTA_POOLS['asta-cut4'], BC_SPOKEN_MADADA],
+        line: '“I’m the one who’ll surpass you — it’s over!!”',
+        sub: 'お前を超えるのは俺だ!! · お前の負けだー!!',
+        urls: [...BC_ASTA_POOLS['asta-cut4']],
         poolId: 'asta-cut4',
         localKey: 'equinox',
         localPath: 'assets/audio/asta-equinox.mp3',
         fx: 'equinox'
       },
       'asta-cut5': {
-        speaker: 'ASTA · DEMON-DESTROYER',
+        speaker: 'ASTA · DEMON-DWELLER SWORD (JP · CV: GAKUTO KAJIWARA)',
         ava: 'https://bclover.jp/assets/img/character/thum/main/asta.png',
-        line: '“Causality Break — sever every spell!!”',
-        sub: '宿魔・滅魔の剣 · Rotates 4 studio JP counter & deflect .wav clips',
-        urls: [...BC_ASTA_POOLS['asta-cut5'], BC_SPOKEN_MADADA],
+        line: '“Demon-Dweller Sword — I’ll deflect it every time!!”',
+        sub: '宿魔の剣!! · 何度でも跳ね返してやる!!',
+        urls: [...BC_ASTA_POOLS['asta-cut5']],
         poolId: 'asta-cut5',
         fx: 'causality'
       },
       'asta-wizard-king': {
-        speaker: 'ASTA · 29TH WIZARD KING (CH. 392)',
+        speaker: 'ASTA · 29TH WIZARD KING (JP · CV: GAKUTO KAJIWARA)',
         ava: 'https://bclover.jp/assets/img/character/thum/main/asta.png',
-        line: '“I will become the Wizard King!!”',
-        sub: '魔法帝になる!! · Rotates 5 studio JP victory & oath .wav clips',
-        urls: [...BC_ASTA_POOLS['asta-wizard-king'], BC_SPOKEN_MADADA],
+        line: '“To protect everyone — I will become the Wizard King!!”',
+        sub: 'みんなを守るために俺は魔法帝になる!! · 俺は魔法帝になる!!',
+        urls: [...BC_ASTA_POOLS['asta-wizard-king']],
         poolId: 'asta-wizard-king',
         localKey: 'wizard-king',
         localPath: 'assets/audio/asta-wizard-king.mp3',
         fx: 'wizard-king'
       },
       'liebe-fifth': {
-        speaker: 'LIEBE · ANTI-MAGIC DEVIL',
+        speaker: 'LIEBE · ANTI-MAGIC DEVIL (JP · CV: NOBUHIKO OKAMOTO)',
         ava: 'https://bclover.jp/assets/img/character/thum/main/asta.png',
         line: '“In the fifth leaf resides a devil — let’s tear ’em apart, Asta.”',
-        sub: '五つ葉のクローバーには、悪魔が棲む――。 · Spoken Liebe slot',
+        sub: '五つ葉のクローバーには、悪魔が棲む――。',
         isLiebe: true,
         localKey: 'liebe',
         localPath: 'assets/audio/liebe-voice.mp3'
       }
     };
+
     const BC_SLASH_VOICE_MAP = {
       grimoire:      'asta-cut3',       // Stage 01: Base & Five-Leaf Grimoire (local studio .wav)
       meteorite:     'asta-meteorite',  // Stage 02: Black Asta / Black Meteorite (local studio .wav)
       divider:       'asta-cut1',       // Black Divider heavy slash
-      dweller:       'asta-madada',     // Demon-Dweller resolve slash
+      dweller:       'asta-cut5',       // Literal 「宿魔の剣!!」(Demon-Dweller Sword!)
       causality:     'asta-cut5',       // Demon-Destroyer Causality Break
       unite:         'asta-unite',      // Stage 03: Devil Union (Unite!)
       'true-union':  'asta-true-union', // Stage 04: True Devil Union (5-Horn)
@@ -49305,7 +49326,7 @@ const CONFIG = {
     let voSafetyTimer = null;
     let warmedOnce = false;
     let probedLocalOnce = false;
-    let voLangPref = 'en';
+    let voLangPref = 'jp';
     try {
       const savedVo = localStorage.getItem(ASTA_VO_LANG_KEY);
       if (savedVo === 'en' || savedVo === 'jp') voLangPref = savedVo;
@@ -50106,7 +50127,7 @@ const CONFIG = {
           astaTag: 'ASTA · CV: GAKUTO KAJIWARA',
           astaLine: '“My magic is never giving up!!”',
           astaSub: '諦めないのが俺の魔法だ!!',
-          voId: 'asta-cut2',
+          voId: 'asta-madada',
           swordL: BC_SWORD_ART.slayer,
           swordR: BC_SWORD_ART.dweller,
           splash: BC_SWORD_ART.dividerLarge
@@ -50130,7 +50151,7 @@ const CONFIG = {
           astaTag: 'ASTA × LIEBE · WIZARD KING',
           astaLine: '“Even without magic, I’ll become the Wizard King!!”',
           astaSub: '魔力がなくても俺は魔法帝になる!!',
-          voId: 'asta-cut3',
+          voId: 'asta-wizard-king',
           swordL: BC_SWORD_ART.slasherUnite,
           swordR: BC_SWORD_ART.dwellerUnite,
           splash: BC_SWORD_ART.trueUnion
@@ -51012,8 +51033,8 @@ const CONFIG = {
     }
 
     function setVoLang(lang) {
-      voLangPref = lang === 'jp' ? 'jp' : 'en';
-      pageEl.setAttribute('data-vo-lang', voLangPref);
+      voLangPref = 'jp';
+      pageEl.setAttribute('data-vo-lang', 'jp');
       const btn = byId('bc-vo-lang-btn'); if (btn) btn.textContent = 'VO: ' + voLangPref.toUpperCase();
       try { localStorage.setItem(ASTA_VO_LANG_KEY, voLangPref); } catch {}
     }
@@ -52092,7 +52113,7 @@ const CONFIG = {
       const swBox = byId('dt-inspect-swatches');
       byId('dt-inspect-flag').textContent = ed.flag;
       byId('dt-inspect-title').textContent = ed.title + (v.variantName ? ' (' + v.variantName + ')' : '');
-      byId('dt-inspect-price').textContent = ed.price + ' USD · Official dontoliver.com Reference';
+      byId('dt-inspect-price').textContent = ed.price + ' USD';
       byId('dt-inspect-desc').textContent = ed.desc;
       byId('dt-inspect-sku').textContent = 'CATALOG SKU: ' + (v.sku || 'NITROUS-2026');
       byId('dt-inspect-buy').setAttribute('href', 'https://dontoliver.com/products/' + v.handle);
@@ -53127,6 +53148,9 @@ const CONFIG = {
     let ambWisps = [];
     let sprayRaf = 0;
     let hasSprayedOnce = false;
+    let lastSprayX = (typeof window !== 'undefined' ? window.innerWidth : 1280) * 0.36;
+    let lastSprayY = (typeof window !== 'undefined' ? window.innerHeight : 720) * 0.36;
+    let sprayedOnHaz = false;
 
     if (manHorn) manHorn.style.setProperty('--dt-horn-deg', hornDeg + 'deg');
 
@@ -53143,7 +53167,6 @@ const CONFIG = {
       let diff = ((curAng - baseAng) * 180) / Math.PI;
       while (diff > 180) diff -= 360;
       while (diff < -180) diff += 360;
-      // Full natural sweep: low-left (-18deg) up across visor to straight up-left (+92deg)
       targetHornDeg = Math.max(-18, Math.min(92, diff));
       if (immediate) {
         hornDeg = targetHornDeg;
@@ -53168,38 +53191,110 @@ const CONFIG = {
       return { x: mx, y: my, ang: Math.atan2(my - py, mx - px) };
     }
 
+    // Spawn pressurized N2O from nozzle (full-viewport reach!), around the pressed spot,
+    // AND billowing inward from ALL 4 screen edges!
     function spawnSprayJet(count, power) {
+      const W = window.innerWidth || 1280, H = window.innerHeight || 720;
+      const isMob = W < 769;
       const nz = getNozzleMouth();
       const isDark = document.documentElement.getAttribute('data-theme') === 'dawn';
+
+      // Direct vector from nozzle toward exact cursor/tap position across entire screen
+      const tx = sprayedOnHaz ? (W * (0.12 + Math.random() * 0.55)) : lastSprayX;
+      const ty = sprayedOnHaz ? (H * (0.12 + Math.random() * 0.60)) : lastSprayY;
+      const directAng = Math.atan2(ty - nz.y, tx - nz.x);
+      const dist = Math.hypot(tx - nz.x, ty - nz.y);
+      const reachBoost = Math.max(1.0, Math.min(2.65, dist / (isMob ? 260 : 420)));
+
+      // 1) High-velocity main stream from horn mouth reaching all the way across screen
       for (let k = 0; k < count; k++) {
-        const sp = (power || 1) * (8 + Math.random() * 14);
-        const spread = (Math.random() - 0.5) * 0.36;
-        const a = nz.ang + spread;
+        const sp = (power || 1) * reachBoost * (12 + Math.random() * 19);
+        const spread = (Math.random() - 0.5) * 0.44;
+        const a = (sprayedOnHaz ? nz.ang : directAng) + spread;
         sprayPuffs.push({
-          x: nz.x + (Math.random() - 0.5) * 8,
-          y: nz.y + (Math.random() - 0.5) * 8,
+          x: nz.x + (Math.random() - 0.5) * 10,
+          y: nz.y + (Math.random() - 0.5) * 10,
           vx: Math.cos(a) * sp,
-          vy: Math.sin(a) * sp - 0.35,
-          r: 18 + Math.random() * 24,
-          grow: 2.3 + Math.random() * 1.9,
+          vy: Math.sin(a) * sp - 0.25,
+          r: (isMob ? 20 : 24) + Math.random() * 28,
+          grow: (isMob ? 2.4 : 3.2) + Math.random() * 2.4,
+          drag: 0.976,
           life: 1,
-          decay: 0.0085 + Math.random() * 0.0075,
+          decay: 0.0056 + Math.random() * 0.0055,
           wobble: Math.random() * Math.PI * 2,
+          alphaMul: 0.68,
           dark: isDark
         });
       }
-      if (sprayPuffs.length > 260) sprayPuffs.splice(0, sprayPuffs.length - 260);
+
+      // 2) Full-screen pressurized mist billowing inward from ALL 4 SCREEN EDGES!
+      const edgeCount = Math.max(2, Math.round(count * (isMob ? 0.45 : 0.65)));
+      for (let e = 0; e < edgeCount; e++) {
+        const side = Math.floor(Math.random() * 4); // 0=left, 1=right, 2=top, 3=bottom
+        let ex, ey, evx, evy;
+        const esp = (power || 1) * (isMob ? 5.5 : 8.5) * (0.65 + Math.random() * 0.95);
+        if (side === 0) {
+          ex = -36; ey = Math.random() * H;
+          evx = esp; evy = (Math.random() - 0.5) * esp * 0.55;
+        } else if (side === 1) {
+          ex = W + 36; ey = Math.random() * H;
+          evx = -esp; evy = (Math.random() - 0.5) * esp * 0.55;
+        } else if (side === 2) {
+          ex = Math.random() * W; ey = -36;
+          evx = (Math.random() - 0.5) * esp * 0.55; evy = esp * 0.9;
+        } else {
+          ex = Math.random() * W; ey = H + 36;
+          evx = (Math.random() - 0.5) * esp * 0.55; evy = -esp * 0.95;
+        }
+        sprayPuffs.push({
+          x: ex, y: ey, vx: evx, vy: evy,
+          r: (isMob ? 52 : 76) + Math.random() * (isMob ? 54 : 88),
+          grow: (isMob ? 2.2 : 3.1) + Math.random() * 2.2,
+          drag: 0.972,
+          life: 1,
+          decay: 0.0062 + Math.random() * 0.0052,
+          wobble: Math.random() * Math.PI * 2,
+          alphaMul: 0.52,
+          dark: isDark
+        });
+      }
+
+      // 3) Soft local cloud burst around the exact pressed spot (covers top-left/far edges immediately!)
+      if (!sprayedOnHaz && dist > 140) {
+        const hitN = isMob ? 1 : 2;
+        for (let m = 0; m < hitN; m++) {
+          const ha = Math.random() * Math.PI * 2;
+          const hsp = 2.4 + Math.random() * 5.2;
+          sprayPuffs.push({
+            x: lastSprayX + (Math.random() - 0.5) * 44,
+            y: lastSprayY + (Math.random() - 0.5) * 44,
+            vx: Math.cos(ha) * hsp + Math.cos(directAng) * 2.6,
+            vy: Math.sin(ha) * hsp + Math.sin(directAng) * 2.6,
+            r: (isMob ? 30 : 42) + Math.random() * 44,
+            grow: (isMob ? 2.6 : 3.4) + Math.random() * 2.2,
+            drag: 0.968,
+            life: 1,
+            decay: 0.0072 + Math.random() * 0.0058,
+            wobble: Math.random() * Math.PI * 2,
+            alphaMul: 0.48,
+            dark: isDark
+          });
+        }
+      }
+
+      const maxPuffs = isMob ? 150 : 340;
+      if (sprayPuffs.length > maxPuffs) sprayPuffs.splice(0, sprayPuffs.length - maxPuffs);
     }
 
     function ensureAmbWisps(W, H) {
       if (ambWisps.length || isRm()) return;
-      for (let i = 0; i < 8; i++) {
+      for (let i = 0; i < 10; i++) {
         ambWisps.push({
           x: Math.random() * W,
-          y: H * (0.22 + Math.random() * 0.72),
-          r: 140 + Math.random() * 170,
-          vx: -0.22 - Math.random() * 0.26,
-          vy: (Math.random() - 0.5) * 0.12,
+          y: i < 4 ? (i % 2 === 0 ? H * 0.08 : H * 0.92) : H * (0.15 + Math.random() * 0.72),
+          r: 150 + Math.random() * 190,
+          vx: (i % 3 === 0 ? 1 : -1) * (0.20 + Math.random() * 0.28),
+          vy: (Math.random() - 0.5) * 0.14,
           a: 0.09 + Math.random() * 0.08
         });
       }
@@ -53210,7 +53305,6 @@ const CONFIG = {
       const onDt = document.documentElement.getAttribute('data-page') === 'dontoliver';
       if (!onDt) { sprayPuffs = []; return; }
 
-      // Smooth spring follow for horn rotation
       if (manHorn && Math.abs(targetHornDeg - hornDeg) > 0.08) {
         hornDeg += (targetHornDeg - hornDeg) * 0.24;
         manHorn.style.setProperty('--dt-horn-deg', hornDeg.toFixed(1) + 'deg');
@@ -53218,8 +53312,8 @@ const CONFIG = {
 
       const cvs = byId('dt-smoke-canvas');
       if (!cvs || !cvs.getContext) { sprayPuffs = []; return; }
-      const isMob = (window.innerWidth || 1280) < 769;
       const W = window.innerWidth || 1280, H = window.innerHeight || 720;
+      const isMob = W < 769;
       if (cvs.width !== W || cvs.height !== H) { cvs.width = W; cvs.height = H; }
       const ctx = cvs.getContext('2d');
       ctx.clearRect(0, 0, W, H);
@@ -53228,19 +53322,20 @@ const CONFIG = {
       const now = Date.now();
       const activelySpraying = sprayHeld || now < tapTailUntil;
       if (activelySpraying && fxOk) {
-        spawnSprayJet(isMob ? 3 : 6, isMob ? 0.85 : 1.08);
+        spawnSprayJet(isMob ? 3 : 6, isMob ? 0.92 : 1.12);
       }
 
-      // Soft ambient studio concrete wisps (like official dontoliver.com)
+      // Soft ambient concrete wisps drifting across all screen edges
       if (fxOk && !isRm()) {
         ensureAmbWisps(W, H);
         const isDark = document.documentElement.getAttribute('data-theme') === 'dawn';
         ambWisps.forEach((w) => {
           w.x += w.vx; w.y += w.vy;
-          if (w.x + w.r < -40) w.x = W + w.r + 20;
+          if (w.x + w.r < -50) w.x = W + w.r + 20;
+          if (w.x - w.r > W + 50) w.x = -w.r - 20;
           const g = ctx.createRadialGradient(w.x, w.y, 0, w.x, w.y, w.r);
           const c = isDark ? '186,214,255' : '255,255,255';
-          g.addColorStop(0, 'rgba(' + c + ',' + (isDark ? w.a * 0.35 : w.a).toFixed(3) + ')');
+          g.addColorStop(0, 'rgba(' + c + ',' + (isDark ? w.a * 0.36 : w.a).toFixed(3) + ')');
           g.addColorStop(1, 'rgba(' + c + ',0)');
           ctx.fillStyle = g;
           ctx.beginPath(); ctx.arc(w.x, w.y, w.r, 0, Math.PI * 2); ctx.fill();
@@ -53249,25 +53344,25 @@ const CONFIG = {
 
       // Dense volumetric N2O smoke puffs (#fff lit core + cool rgb(198,200,203) shadow rim)
       sprayPuffs = sprayPuffs.filter((p) => {
-        p.wobble += 0.08;
-        p.x += p.vx + Math.sin(p.wobble) * 0.35;
-        p.y += p.vy + Math.cos(p.wobble * 0.7) * 0.25;
-        p.vx *= 0.962;
-        p.vy *= 0.962;
-        p.vy -= 0.08;
+        p.wobble += 0.075;
+        p.x += p.vx + Math.sin(p.wobble) * 0.42;
+        p.y += p.vy + Math.cos(p.wobble * 0.7) * 0.30;
+        const dg = p.drag || 0.974;
+        p.vx *= dg;
+        p.vy *= dg;
         p.r += p.grow;
         p.life -= p.decay;
         if (p.life <= 0) return false;
         const fade = Math.min(1, p.life * 1.45);
-        const al = Math.min(0.76, fade * 0.60);
-        const g = ctx.createRadialGradient(p.x - p.r * 0.18, p.y - p.r * 0.18, 0, p.x, p.y, p.r);
+        const al = Math.min(0.80, fade * (p.alphaMul || 0.62));
+        const g = ctx.createRadialGradient(p.x - p.r * 0.16, p.y - p.r * 0.16, 0, p.x, p.y, p.r);
         if (p.dark) {
-          g.addColorStop(0, 'rgba(225,240,255,' + (al * 0.58).toFixed(3) + ')');
+          g.addColorStop(0, 'rgba(225,240,255,' + (al * 0.56).toFixed(3) + ')');
           g.addColorStop(0.55, 'rgba(148,185,230,' + (al * 0.26).toFixed(3) + ')');
           g.addColorStop(1, 'rgba(100,130,180,0)');
         } else {
           g.addColorStop(0, 'rgba(255,255,255,' + al.toFixed(3) + ')');
-          g.addColorStop(0.52, 'rgba(236,238,240,' + (al * 0.78).toFixed(3) + ')');
+          g.addColorStop(0.50, 'rgba(236,238,240,' + (al * 0.78).toFixed(3) + ')');
           g.addColorStop(0.82, 'rgba(198,200,203,' + (al * 0.34).toFixed(3) + ')');
           g.addColorStop(1, 'rgba(198,200,203,0)');
         }
@@ -53282,18 +53377,22 @@ const CONFIG = {
       }
     }
 
-    function startSpray(clientX, clientY) {
-      if (typeof clientX === 'number' && typeof clientY === 'number') aimToward(clientX, clientY, false);
+    function startSpray(clientX, clientY, onHaz) {
+      sprayedOnHaz = Boolean(onHaz);
+      if (typeof clientX === 'number' && typeof clientY === 'number') {
+        lastSprayX = clientX;
+        lastSprayY = clientY;
+        aimToward(clientX, clientY, false);
+      }
       if (!hasSprayedOnce) {
         hasSprayedOnce = true;
         hazBtn && hazBtn.classList.add('has-sprayed');
       }
-      // Guarantee visible pressurized blast even on a fast tap/click!
-      tapTailUntil = Math.max(tapTailUntil, Date.now() + 460);
+      tapTailUntil = Math.max(tapTailUntil, Date.now() + 560);
       if (sprayHeld) return;
       sprayHeld = true;
       hazBtn && hazBtn.classList.add('is-spraying');
-      if (isFxOn()) spawnSprayJet(16, 1.15);
+      if (isFxOn()) spawnSprayJet(18, 1.25);
       NitrousSFX.blastStart();
       if (!sprayRaf && typeof requestAnimationFrame === 'function') sprayRaf = requestAnimationFrame(runSprayCanvas);
     }
@@ -53305,8 +53404,9 @@ const CONFIG = {
     }
     function quickBurstSpray() {
       if (!isFxOn()) return;
-      tapTailUntil = Math.max(tapTailUntil, Date.now() + 520);
-      spawnSprayJet(28, 1.25);
+      sprayedOnHaz = true;
+      tapTailUntil = Math.max(tapTailUntil, Date.now() + 620);
+      spawnSprayJet(28, 1.32);
       if (!sprayRaf && typeof requestAnimationFrame === 'function') sprayRaf = requestAnimationFrame(runSprayCanvas);
     }
 
@@ -53333,7 +53433,7 @@ const CONFIG = {
       const target = e.target;
       const onHaz = Boolean(target && target.closest && target.closest('#dt-corner-hazmat'));
       if (!onHaz && target && target.closest && target.closest(INTERACTIVE_BLOCK_SEL)) return;
-      startSpray(e.clientX, e.clientY);
+      startSpray(e.clientX, e.clientY, onHaz);
     }, { passive: true });
 
     if (hazBtn) {
@@ -53355,8 +53455,9 @@ const CONFIG = {
         const dy = Math.max(dr.top - e.clientY, 0, e.clientY - dr.bottom);
         dockEl.classList.toggle('is-near', Math.hypot(dx, dy) <= 96);
       }
-      if (!isRm() && typeof e.clientX === 'number' && typeof e.clientY === 'number') {
-        aimToward(e.clientX, e.clientY, false);
+      if (typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+        if (sprayHeld) { lastSprayX = e.clientX; lastSprayY = e.clientY; sprayedOnHaz = false; }
+        if (!isRm()) aimToward(e.clientX, e.clientY, false);
       }
     };
     document.addEventListener('pointermove', onMoveAim, { passive: true });
