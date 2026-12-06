@@ -19747,9 +19747,9 @@ html[data-theme="dawn"] .paimon-vo-toast__head { color: #8f6415; }
                 <!-- Day-2 (24h-48h) outer golden secondary revolution arc (Genshin v2.2+ 2-day skip) -->
                 <circle id="tclock-day2-arc" cx="180" cy="180" r="102.6" fill="none" stroke="#f7e3a8" stroke-opacity="0" stroke-width="2.4" stroke-linecap="butt" stroke-dasharray="0 644.65" transform="rotate(-90 180 180)" aria-hidden="true"/>
 
-                <!-- Current Time hairline golden start tick (visible ONLY when Wait Until != Current Time, never collides with hand!) -->
+                <!-- Current Time subtle start pip along rainbow ring (visible ONLY when Wait Until != Current Time, never overlaps hands or moon discs!) -->
                 <g id="tclock-cur-marker" class="tclock__cur-marker" aria-hidden="true">
-                  <line x1="180" y1="88.0" x2="180" y2="96.6" stroke="#fff6d8" stroke-width="2.1" stroke-linecap="round"/>
+                  <circle cx="180" cy="92.2" r="2.2" fill="#fff6d8" stroke="#0b1526" stroke-width="0.9"/>
                 </g>
 
                 <!-- 4 Exact Moon-Phase Discs pinned directly onto the 24h track (12h Full, 6h/18h Half, 0h New) -->
@@ -19810,26 +19810,40 @@ html[data-theme="dawn"] .paimon-vo-toast__head { color: #8f6415; }
                   </g>
                 </g>
 
-                <!-- Authentic In-Game Genshin Celestial Key-Rune Hand (exact image-159.png, single unified pointer!) -->
-                <g class="tclock__hand-wrap" id="paimon-clock-needle">
-                  <!-- Soft ivory rim halo behind pointer -->
-                  <g fill="none" stroke="#fff6db" stroke-opacity=".22" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round">
-                    <path d="M180 93 L188.6 114.5 L180 124 L171.4 114.5 Z"/>
-                    <path d="M180 124 V164.4"/>
-                    <circle cx="180" cy="180" r="16.4"/>
+                <!-- PR #35: Two Distinct Symmetrical Celestial Clock Hands (strictly inside open face, r <= 77.8, ZERO overlap on rainbow dial r>=83.1 or moon discs r>=88!) -->
+                <!-- Short Hand (Antique Gold, tip r=55.5): 24h Hour hand at rest, anchors Current Time when selecting Wait Until -->
+                <g class="tclock__hand-wrap tclock__hand-wrap--hour" id="paimon-clock-hour-needle" transform="rotate(180 180 180)">
+                  <title>Hour / Current Time hand</title>
+                  <g fill="none" stroke="#f5dfa6" stroke-opacity=".16" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+                    <path d="M180 124.5 L186.8 136.5 L180 142.8 L173.2 136.5 Z"/>
+                    <path d="M180 142.8 V166"/>
                   </g>
-                  <!-- Sculpted lower asymmetrical scroll lattice & straight stem (image-159.png) -->
-                  <path d="M177.9 164.4 L177.9 144.2 C173.2 142.0 171.6 136.8 175.2 132.8 C177.0 130.8 178.4 128.4 178.4 123.2 L181.6 123.2 C181.6 127.8 183.0 130.6 185.0 132.8 C188.4 136.6 186.6 142.2 182.1 144.2 L182.1 164.4 Z" fill="#fcf9f0"/>
-                  <path d="M180 131.6 L183.1 137.4 L180 142.0 L176.9 137.4 Z" fill="#060c17"/>
-                  <!-- Delicate asymmetric golden side-rune wing matching image-159.png -->
-                  <path d="M170.2 117.6 L180 112.4 L191.2 121.0 M184.4 124.2 L190.4 129.4 L184.8 134.2" fill="none" stroke="#f0e2be" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
-                  <!-- Crisp hollow spearhead arrow pointing cleanly to the inner rainbow track -->
-                  <path d="M180 92.6 L189.2 114.6 L180 125.2 L170.8 114.6 Z M180 100.6 L175.1 113.8 L180 119.6 L184.9 113.8 Z" fill="#fcf9f0" fill-rule="evenodd"/>
-                  <line x1="173.6" y1="113.6" x2="186.4" y2="113.6" stroke="#fcf9f0" stroke-width="1.7" stroke-linecap="round"/>
-                  <!-- Exact image-159 concentric double white pivot hub -->
-                  <circle cx="180" cy="180" r="15.6" fill="#060c17" stroke="#fcf9f0" stroke-width="4.1"/>
-                  <circle cx="180" cy="180" r="9.4" fill="none" stroke="#f0e2be" stroke-opacity=".92" stroke-width="1.35"/>
-                  <circle cx="180" cy="180" r="4.0" fill="#fcf9f0"/>
+                  <path d="M178.4 166 L178.4 141.5 L181.6 141.5 L181.6 166 Z" fill="#e9d095"/>
+                  <line x1="174.6" y1="141.2" x2="185.4" y2="141.2" stroke="#f3e1b4" stroke-width="1.45" stroke-linecap="round"/>
+                  <path d="M180 124.5 L186.8 136.5 L180 142.8 L173.2 136.5 Z M180 130.0 L176.6 136.1 L180 139.2 L183.4 136.1 Z" fill="#ecd59b" fill-rule="evenodd"/>
+                  <circle cx="180" cy="153.5" r="1.35" fill="#060c17"/>
+                </g>
+
+                <!-- Long Hand (Luminous Ivory, tip r=76.5; arrowhead sits r=56.8..76.5 — disjoint from gold arrowhead r=37.2..55.5!): Minute hand at rest, Wait Until pointer when adjusting -->
+                <g class="tclock__hand-wrap tclock__hand-wrap--main" id="paimon-clock-needle" transform="rotate(0 180 180)">
+                  <title>Minute / Wait Until hand</title>
+                  <g fill="none" stroke="#fff6db" stroke-opacity=".18" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+                    <path d="M180 103.5 L187.4 116.4 L180 123.2 L172.6 116.4 Z"/>
+                    <path d="M180 123.2 V166"/>
+                  </g>
+                  <path d="M178.85 166 L178.85 122.0 L181.15 122.0 L181.15 166 Z" fill="#fcf9f0"/>
+                  <path d="M180 145.0 L182.8 148.6 L180 152.2 L177.2 148.6 Z" fill="#fcf9f0"/>
+                  <circle cx="180" cy="148.6" r="1.05" fill="#060c17"/>
+                  <line x1="173.8" y1="115.6" x2="186.2" y2="115.6" stroke="#fcf9f0" stroke-width="1.35" stroke-linecap="round"/>
+                  <path d="M180 103.5 L187.4 116.4 L180 123.2 L172.6 116.4 Z M180 109.6 L176.1 116.0 L180 119.4 L183.9 116.0 Z" fill="#fcf9f0" fill-rule="evenodd"/>
+                </g>
+
+                <!-- Shared Center Concentric Pivot Cap (stationary on top of both hands so both stems meet cleanly) -->
+                <g id="tclock-pivot-hub" aria-hidden="true">
+                  <circle cx="180" cy="180" r="14.2" fill="none" stroke="#fff6db" stroke-opacity=".18" stroke-width="2.6"/>
+                  <circle cx="180" cy="180" r="13.8" fill="#060c17" stroke="#fcf9f0" stroke-width="3.2"/>
+                  <circle cx="180" cy="180" r="8.2" fill="none" stroke="#ecd59b" stroke-opacity=".92" stroke-width="1.25"/>
+                  <circle cx="180" cy="180" r="3.4" fill="#fcf9f0"/>
                 </g>
               </svg>
             </div>
@@ -31888,6 +31902,7 @@ const CONFIG = {
     const wrap = $('tclock-wrap');
     const wheel = $('paimon-time-wheel');
     const needle = $('paimon-clock-needle');
+    const hourNeedle = $('paimon-clock-hour-needle');
     const curMarker = $('tclock-cur-marker');
     const timeEl = $('paimon-clock-time');
     const waitLblEl = $('tclock-wait-lbl');
@@ -31915,6 +31930,9 @@ const CONFIG = {
     let manualMode = false;
     let lastRawDeg = null;
     let continuousDeg = 0;
+    let lastHourRawDeg = null;
+    let hourContinuousDeg = 0;
+    let prevPendingMode = false;
     let gearDeg = 0;
     let clockRaf = null;
     const reduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -31991,12 +32009,29 @@ const CONFIG = {
       const hasPending = pendingDiff >= 2;
 
       // 12:00 Noon = 0 deg (top), 18:00 Dusk = 90 deg (right), 00:00 Midnight = 180 deg (bottom), 06:00 Dawn = 270 deg (left)
-      const rawDeg = (waitTotal / 1440 * 360 + 180) % 360;
-      if (lastRawDeg === null) {
-        continuousDeg = rawDeg;
-        gearDeg = rawDeg;
+      // Short gold hand: always points to 24h Current Time (hour angle at rest, anchored start while adjusting Wait Until)
+      const hourRawDeg = (curTotal / 1440 * 360 + 180) % 360;
+      // Long ivory hand: points to Wait Until when selecting a skip; points to live Minute hand (:00 = top) when at rest so both arrows are clearly visible & distinct!
+      const liveSecFrac = (!manualMode && !hasPending) ? (new Date().getSeconds() / 60) : 0;
+      const minRawDeg = (((curTotal % 60) + liveSecFrac) / 60) * 360;
+      const waitRawDeg = (waitTotal / 1440 * 360 + 180) % 360;
+      const mainRawDeg = hasPending ? waitRawDeg : normMod(minRawDeg, 360);
+
+      if (lastHourRawDeg === null) {
+        hourContinuousDeg = hourRawDeg;
       } else {
-        let delta = rawDeg - lastRawDeg;
+        let hDelta = hourRawDeg - lastHourRawDeg;
+        if (hDelta > 180) hDelta -= 360;
+        if (hDelta < -180) hDelta += 360;
+        hourContinuousDeg += hDelta;
+      }
+      lastHourRawDeg = hourRawDeg;
+
+      if (lastRawDeg === null) {
+        continuousDeg = mainRawDeg;
+        gearDeg = hourRawDeg;
+      } else {
+        let delta = mainRawDeg - lastRawDeg;
         if (forceShortPath !== false) {
           if (delta > 180) delta -= 360;
           if (delta < -180) delta += 360;
@@ -32004,11 +32039,21 @@ const CONFIG = {
           delta += 360;
         }
         continuousDeg += delta;
-        gearDeg += delta;
+        if (hasPending && prevPendingMode) gearDeg += delta;
       }
-      lastRawDeg = rawDeg;
+      prevPendingMode = hasPending;
+      lastRawDeg = mainRawDeg;
 
-      needle.style.transform = 'rotate(' + continuousDeg.toFixed(2) + 'deg)';
+      // Native SVG rotate(deg 180 180) guarantees pixel-exact center pivot across Chrome, Firefox, Edge & Safari/iOS!
+      if (needle.style && needle.style.transform) needle.style.transform = '';
+      needle.setAttribute('transform', 'rotate(' + continuousDeg.toFixed(2) + ' 180 180)');
+      if (hourNeedle) {
+        if (hourNeedle.style && hourNeedle.style.transform) hourNeedle.style.transform = '';
+        hourNeedle.setAttribute('transform', 'rotate(' + hourContinuousDeg.toFixed(2) + ' 180 180)');
+      }
+      if (curMarker) {
+        curMarker.style.opacity = hasPending ? '0.92' : '0';
+      }
       applyGearTransforms(gearDeg);
       updateSweepArc(curTotal, pendingDiff);
 
