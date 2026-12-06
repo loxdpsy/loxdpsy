@@ -38,6 +38,8 @@ const ENKA_START = '/* ENKA:START */';
 const ENKA_END = '/* ENKA:END */';
 const SHOWCASE_START = '/* SHOWCASE:START */';
 const SHOWCASE_END = '/* SHOWCASE:END */';
+const BUILD_HISTORY_START = '/* BUILD_HISTORY:START */';
+const BUILD_HISTORY_END = '/* BUILD_HISTORY:END */';
 const AKASHA_START = '/* AKASHA:START */';
 const AKASHA_END = '/* AKASHA:END */';
 const AKASHA_API_BASE = 'https://akasha.cv/api/getCalculationsForUser';
@@ -835,6 +837,109 @@ export function replaceEnkaBlock(html, stats, opts = {}) {
 export function replaceShowcaseBlock(html, avatars, opts = {}) {
   return replaceMarkerBlock(html, SHOWCASE_START, SHOWCASE_END, buildShowcaseBlock(avatars), opts);
 }
+function buildAvatarSignature(av) {
+  if (!av) return '';
+  const w = String(av.weapon || av.weaponName || '');
+  const arts = Array.isArray(av.artifacts)
+    ? av.artifacts.map((a) => [a.slot || '', a.set || '', a.mainStat || a.main || '', a.mainVal || '', a.cv || ''].join(':')).join('|')
+    : '';
+  return w + '##' + arts;
+}
+
+function inferArchiveSubtitle(av) {
+  const arts = Array.isArray(av && av.artifacts) ? av.artifacts : [];
+  const circ = arts.find((a) => /circlet|crown|hat/i.test(String(a.slot || a.name || ''))) || arts[4];
+  const ms = circ ? String(circ.mainStat || circ.main || '').trim() : '';
+  if (ms) {
+    return ms
+      .replace(/CRIT DMG/i, 'CD')
+      .replace(/CRIT Rate/i, 'CR')
+      .replace(/Healing Bonus/i, 'HB')
+      .replace(/Elemental Mastery/i, 'EM') + ' Circlet';
+  }
+  return String((av && av.weapon) || 'Saved Build').split(/[:—-]/)[0].trim();
+}
+
+export function archivePreviousBuildsBlock(html, incomingAvatars, opts = {}) {
+  if (!html.includes(BUILD_HISTORY_START) || !html.includes(BUILD_HISTORY_END)) {
+    return { html, updated: false };
+  }
+  const sIdx = html.indexOf(SHOWCASE_START);
+  const eIdx = html.indexOf(SHOWCASE_END);
+  if (sIdx === -1 || eIdx === -1 || eIdx <= sIdx) return { html, updated: false };
+
+  let prevList = [];
+  try {
+    const rawSlice = html.slice(sIdx + SHOWCASE_START.length, eIdx);
+    const m = rawSlice.match(/enkaShowcase\s*:\s*(\[[\s\S]*\])/);
+    if (m) prevList = JSON.parse(m[1]);
+  } catch {
+    return { html, updated: false };
+  }
+
+  const hsIdx = html.indexOf(BUILD_HISTORY_START);
+  const heIdx = html.indexOf(BUILD_HISTORY_END);
+  let history = {};
+  try {
+    const rawH = html.slice(hsIdx + BUILD_HISTORY_START.length, heIdx);
+    const hm = rawH.match(/enkaBuildHistory\s*:\s*(\{[\s\S]*\})/);
+    if (hm) history = JSON.parse(hm[1]);
+  } catch {
+    history = {};
+  }
+
+  const prevByName = new Map(prevList.map((a) => [String(a.name || ''), a]));
+  const stamp = new Date().toISOString().slice(0, 10);
+  let dirty = false;
+
+  for (const cur of (incomingAvatars || [])) {
+    const name = String((cur && cur.name) || '');
+    const prev = prevByName.get(name);
+    if (!name || !prev) continue;
+    const prevSig = buildAvatarSignature(prev);
+    const curSig = buildAvatarSignature(cur);
+    if (!prevSig || !curSig || prevSig === curSig) continue;
+
+    if (!Array.isArray(history[name])) history[name] = [];
+    if (history[name].some((e) => e && e.sig === prevSig)) continue;
+
+    const wIcon = String(prev.weaponIcon || prev.weaponIconUrl || 'UI_EquipIcon_Sword_Blunt')
+      .replace(/^.*\/ui\//, '')
+      .replace(/\.png$/i, '');
+    history[name].unshift({
+      sig: prevSig,
+      label: `${stamp} Build (${inferArchiveSubtitle(prev)})`,
+      weaponIcon: wIcon,
+      override: {
+        weapon: prev.weapon,
+        weaponIcon: prev.weaponIcon,
+        weaponLevel: prev.weaponLevel,
+        weaponRefine: prev.weaponRefine,
+        weaponAtk: prev.weaponAtk,
+        weaponSub: prev.weaponSub,
+        stats: prev.stats,
+        cv: prev.cv,
+        sets: prev.sets,
+        artifacts: prev.artifacts
+      }
+    });
+    history[name] = history[name].slice(0, 6);
+    dirty = true;
+  }
+
+  if (!dirty && !opts.force) return { html, updated: false };
+  const safeHist = JSON.stringify(history, null, 2)
+    .split('\n')
+    .map((line, i) => (i === 0 ? line : '  ' + line))
+    .join('\n');
+  const block = [
+    `  ${BUILD_HISTORY_START}`,
+    `  enkaBuildHistory: ${safeHist},`,
+    `  ${BUILD_HISTORY_END}`
+  ].join('\n');
+  return replaceMarkerBlock(html, BUILD_HISTORY_START, BUILD_HISTORY_END, block, opts);
+}
+
 export function replaceAkashaBlock(html, rankings, opts = {}) {
   return replaceMarkerBlock(html, AKASHA_START, AKASHA_END, buildAkashaBlock(rankings), opts);
 }
@@ -1771,6 +1876,8 @@ async function main() {
         const normalized = normalizeShowcaseAvatars(response.data, avatarsMeta || {}, locs?.en || {});
         if (normalized.length) {
           latestShowcase = normalized;
+          const hr = archivePreviousBuildsBlock(html, normalized, { force: opts.force });
+          if (hr.updated) { html = hr.html; changed.push('index.html:BUILD_HISTORY'); }
           const sr = replaceShowcaseBlock(html, normalized, { force: opts.force });
           if (sr.updated) { html = sr.html; changed.push('index.html:SHOWCASE'); }
         }
