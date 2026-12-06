@@ -7890,7 +7890,7 @@ html[data-theme="dawn"] #sc-weap-thumbs-row .wsg-pill[aria-selected="true"]{
 /* 8. WAY BETTER REAL-CONTENT MULTI-LAYER 3D BOOK PAGE-FLIP ENGINE */
 .gi-advbook__flipstage{
   position:absolute !important;
-  top:64px !important;left:22px !important;right:22px !important;bottom:60px !important;
+  top:64px;left:22px;right:22px;bottom:60px;
   z-index:35 !important;pointer-events:none !important;
   perspective:2000px !important;perspective-origin:50% 46% !important;
   transform-style:preserve-3d !important;
@@ -8204,7 +8204,7 @@ html[data-theme="dawn"] .gi-advbook-desk-shadow{
   margin-bottom:8px !important;padding:6px 10px !important;gap:6px !important;
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
 }
-#wpanel-planner{display:flex;flex-direction:column;gap:7px;flex:1 1 auto;min-height:0}
+#wpanel-planner:not([hidden]){display:flex;flex-direction:column;gap:7px;flex:1 1 auto;min-height:0}
 #wpanel-planner .tier-grid{
   display:grid !important;grid-template-columns:repeat(4, minmax(0, 1fr)) !important;
   gap:8px !important;margin:0 !important;
@@ -8243,8 +8243,8 @@ html[data-theme="dawn"] .gi-advbook-desk-shadow{
 }
 
 /* Split P9 (By Patch) & P10 (All Eras) across Left page (table) & Right page (chart)! */
-#wpanel-patch,
-#wpanel-overall{
+#wpanel-patch:not([hidden]),
+#wpanel-overall:not([hidden]){
   display:grid !important;
   grid-template-columns:minmax(0, 1.12fr) minmax(0, .88fr) !important;
   grid-auto-rows:min-content;
@@ -8305,7 +8305,7 @@ html[data-theme="dawn"] .gi-advbook-desk-shadow{
 /* 3. Compound-Hinge Flexible Curved 3D Turning Leaf + Riffles + Drag Edge Zones */
 .gi-advbook__flipstage{
   position:absolute !important;
-  top:58px !important;left:22px !important;right:22px !important;bottom:52px !important;
+  top:58px;left:22px;right:22px;bottom:52px;
   z-index:40 !important;pointer-events:none !important;
   perspective:2100px !important;perspective-origin:50% 46% !important;
   transform-style:preserve-3d !important;
@@ -8434,7 +8434,8 @@ html[data-theme="dawn"] .gi-advbook-desk-shadow{
 }
 @media (max-width:640px){
   .gi-cal-pagegrid{grid-template-columns:1fr !important}
-  .gi-subpills{display:none !important}
+  .gi-subpills{flex-wrap:wrap;gap:2px;max-width:100%}
+  .gi-subpill{padding:3px 7px;font-size:9px;min-height:26px !important}
   #wpanel-planner .tier-grid,
   #wpanel-patch .tier-grid, #wpanel-overall .tier-grid{grid-template-columns:repeat(2, minmax(0, 1fr)) !important}
   #wpanel-planner .field-grid{grid-template-columns:1fr !important}
@@ -8477,7 +8478,8 @@ html[data-theme="dawn"] .gi-advbook-desk-shadow{
   will-change:auto !important;
 }
 .gi-advbook-scene.is-turning .gi-advbook-outer,
-.gi-advbook-scene.is-turning .gi-advbook__cover{
+.gi-advbook-scene.is-turning .gi-advbook__cover,
+.gi-advbook-scene.is-turning .gi-advbook__sheet{
   transform-style:preserve-3d !important;
   will-change:transform !important;
 }
@@ -10130,7 +10132,7 @@ html[data-theme="dawn"] .skirk-manifesto::after{ color:rgba(130,96,36,.09); }
 #advpane-8 .wchart-bar-track{ height:7px !important; }
 
 /* 3. FIX OVERLAP ON #advpane-11 (Domains / Trackers / Artifact Grader, image-122/123) */
-#advpane-11{
+#advpane-11:not([hidden]){
   display:flex !important;
   flex-direction:column !important;
   justify-content:space-between !important;
@@ -10519,6 +10521,169 @@ html[data-theme="dawn"] .skirk-manifesto::after{ color:rgba(130,96,36,.09); }
   #advpane-11 .gi-dom-extra{
     grid-template-columns:1fr !important;
     gap:10px !important;
+  }
+}
+
+/* ==========================================================================
+   PR #22 — Hardened [hidden] Pane Isolation, Sub-Pill Hit-Testing & 3D Snap Fidelity
+   ========================================================================== */
+#gi-advbook-body > [hidden],
+.gi-advbook__pane[hidden],
+#advpane-0[hidden], #advpane-1[hidden], #advpane-2[hidden], #advpane-3[hidden],
+#advpane-4[hidden], #advpane-5[hidden], #advpane-6[hidden], #advpane-7[hidden],
+#advpane-8[hidden], #advpane-9[hidden], #advpane-10[hidden], #advpane-11[hidden],
+#advpane-12[hidden],
+#wpanel-planner[hidden], #wpanel-patch[hidden], #wpanel-overall[hidden],
+#cpane-domains[hidden], #cpane-trackers[hidden], #cpane-grader[hidden],
+#bh-pane-v73[hidden], #bh-pane-live[hidden], #bh-pane-chron[hidden],
+#pbook-pane-chars[hidden], #pbook-pane-cards[hidden],
+#csg-pane-build[hidden], #csg-pane-teams[hidden],
+#gi-riffle-1[hidden], #gi-riffle-2[hidden], #gi-riffle-3[hidden],
+#adv-subpills[hidden], #adv-curl-prev[hidden], #adv-curl-next[hidden],
+#adv-edge-prev[hidden], #adv-edge-next[hidden]{
+  display:none !important;
+}
+
+/* Keep topbar sub-pills cleanly interactive above drag edge zones (z18) while
+   preserving pointer-events:none 3D spine valley/stitch/endband overlays (z22-26) */
+.gi-advbook__topbar{
+  z-index:20 !important;
+  pointer-events:auto !important;
+}
+.gi-advbook__toptools,
+#adv-subpills:not([hidden]){
+  position:relative !important;
+  z-index:2 !important;
+  pointer-events:auto !important;
+}
+#adv-subpills .gi-subpill{
+  position:relative !important;
+  pointer-events:auto !important;
+  touch-action:manipulation !important;
+  user-select:none !important;
+  -webkit-tap-highlight-color:transparent;
+  cursor:pointer !important;
+  white-space:nowrap;
+}
+#adv-subpills .gi-subpill:focus-visible{
+  outline:2px solid #9a7736;
+  outline-offset:1px;
+}
+
+/* Guarantee spine overlays never intercept taps on any browser */
+.gi-advbook__gutter,
+.gi-advbook__stitch,
+.gi-spine-cap,
+.gi-spine-cap *,
+.gi-advbook__ribbon,
+.gi-stack-edge{
+  pointer-events:none !important;
+}
+
+/* Prevent vertical scrollbar inside full-height Events Timeline spread (P0) */
+#advpane-0:not([hidden]) .gantt-wrap{
+  overflow-y:visible !important;
+}
+
+/* Preserve exact 2-column & spread grid layouts inside cloned 3D turning leaf snapshots */
+.gi-snap-pane [data-snap-id="wpanel-planner"]{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:7px !important;
+  flex:1 1 auto !important;
+  min-height:0 !important;
+}
+.gi-snap-pane [data-snap-id="wpanel-planner"] .tier-grid,
+.gi-snap-pane [data-snap-id="wpanel-patch"] .tier-grid,
+.gi-snap-pane [data-snap-id="wpanel-overall"] .tier-grid{
+  display:grid !important;
+  grid-template-columns:repeat(4, minmax(0, 1fr)) !important;
+  gap:8px !important;
+  margin:0 !important;
+}
+.gi-snap-pane [data-snap-id="wpanel-planner"] .planner-grid{
+  display:grid !important;
+  grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+  gap:14px 44px !important;
+  flex:1 1 auto !important;
+  align-items:stretch !important;
+  margin:0 !important;
+}
+.gi-snap-pane [data-snap-id="wpanel-planner"] .field-grid,
+.gi-snap-pane [data-snap-id="wpanel-planner"] .wform-grid{
+  display:grid !important;
+  grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+  gap:5px 9px !important;
+}
+.gi-snap-pane [data-snap-id="wpanel-patch"],
+.gi-snap-pane [data-snap-id="wpanel-overall"]{
+  display:grid !important;
+  grid-template-columns:minmax(0, 1.12fr) minmax(0, .88fr) !important;
+  grid-auto-rows:min-content !important;
+  gap:8px 44px !important;
+  align-items:start !important;
+  flex:1 1 auto !important;
+}
+.gi-snap-pane [data-snap-id="wpanel-patch"] > .wish-toolbar,
+.gi-snap-pane [data-snap-id="wpanel-patch"] > .tier-grid,
+.gi-snap-pane [data-snap-id="wpanel-overall"] > .wish-toolbar,
+.gi-snap-pane [data-snap-id="wpanel-overall"] > .tier-grid,
+.gi-snap-pane [data-snap-id="wpanel-overall"] > .wish-footnote{
+  grid-column:1 / -1 !important;
+  margin:0 !important;
+}
+.gi-snap-pane[data-snap-id="advpane-11"]{
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:space-between !important;
+  gap:10px !important;
+}
+.gi-snap-pane[data-snap-id="advpane-11"] [data-snap-id="cpane-trackers"] .trk-grid{
+  display:grid !important;
+  grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+  gap:9px 40px !important;
+}
+.gi-snap-pane[data-snap-id="advpane-11"] .gi-dom-extra{
+  display:grid !important;
+  grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+  gap:42px !important;
+  margin-top:auto !important;
+}
+.gi-snap-pane [data-snap-id="bh-pane-v73"] .phase-weaps{
+  display:grid !important;
+  grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+  gap:8px !important;
+  margin-top:auto !important;
+  padding-top:8px !important;
+}
+.gi-snap-pane [data-snap-id="bh-pane-live"] .phase-weaps{
+  display:grid !important;
+  grid-template-columns:minmax(0, 1fr) !important;
+  gap:8px !important;
+}
+.gi-snap-pane[data-snap-id="advpane-0"] .gantt-wrap{
+  padding:10px 14px !important;
+  margin:0 !important;
+  flex:1 1 auto !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:space-between !important;
+  overflow:hidden !important;
+}
+.gi-snap-pane[data-snap-id="advpane-0"] .gantt-row{
+  min-height:28px !important;
+  padding:3px 8px !important;
+  font-size:11.2px !important;
+}
+
+@media (max-width:640px){
+  .gi-advbook__topbar{
+    flex-wrap:wrap !important;
+    gap:6px 10px !important;
+  }
+  .gi-advbook__toptools{
+    flex-wrap:wrap !important;
+    gap:6px !important;
   }
 }
 
@@ -25023,9 +25188,20 @@ const CONFIG = {
       }
       const cl = src.cloneNode(true);
       cl.hidden = false;
+      if (typeof cl.removeAttribute === 'function') cl.removeAttribute('aria-hidden');
+      const rootId = typeof src.getAttribute === 'function' ? src.getAttribute('id') : src.id;
+      if (rootId && typeof cl.setAttribute === 'function') cl.setAttribute('data-snap-id', rootId);
       cl.removeAttribute('id');
       if (typeof cl.querySelectorAll === 'function') {
-        cl.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+        cl.querySelectorAll('[hidden]').forEach((n) => {
+          if (typeof n.remove === 'function') n.remove();
+          else if (n.parentNode) n.parentNode.removeChild(n);
+        });
+        cl.querySelectorAll('[id]').forEach((n) => {
+          const nid = typeof n.getAttribute === 'function' ? n.getAttribute('id') : n.id;
+          if (nid && typeof n.setAttribute === 'function') n.setAttribute('data-snap-id', nid);
+          n.removeAttribute('id');
+        });
       }
       cl.className = 'gi-snap-pane';
       return cl;
@@ -25054,20 +25230,56 @@ const CONFIG = {
       }
     }
 
+    let renderedSubChap = -1;
     function renderSubPills(pg) {
       if (!subPillsWrap) return;
       const siblings = PAGES.filter((x) => x.chap === pg.chap);
-      subPillsWrap.innerHTML = '';
-      if (siblings.length <= 1) { subPillsWrap.hidden = true; return; }
+      if (siblings.length <= 1) {
+        renderedSubChap = -1;
+        subPillsWrap.hidden = true;
+        subPillsWrap.innerHTML = '';
+        return;
+      }
       subPillsWrap.hidden = false;
+      const existing = typeof subPillsWrap.querySelectorAll === 'function'
+        ? Array.from(subPillsWrap.querySelectorAll('.gi-subpill'))
+        : [];
+      // Reuse buttons in place when staying inside the same chapter so animation finish()
+      // never destroys a button mid-tap and drops the user's click event!
+      if (renderedSubChap === pg.chap && existing.length === siblings.length) {
+        existing.forEach((b, i) => {
+          const s = siblings[i];
+          const active = s.idx === pg.idx;
+          b.setAttribute('aria-pressed', String(active));
+          b.setAttribute('data-sub-page', String(s.idx));
+          b.textContent = s.sub;
+        });
+        return;
+      }
+      renderedSubChap = pg.chap;
+      subPillsWrap.innerHTML = '';
       siblings.forEach((s) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'gi-subpill';
         b.textContent = s.sub;
+        b.setAttribute('data-sub-page', String(s.idx));
         b.setAttribute('aria-pressed', String(s.idx === pg.idx));
-        b.addEventListener('click', () => setPage(s.idx, { sound: true }));
         subPillsWrap.appendChild(b);
+      });
+    }
+
+    if (subPillsWrap) {
+      subPillsWrap.addEventListener('click', (e) => {
+        const t = e && e.target;
+        const btn = t && typeof t.closest === 'function'
+          ? t.closest('button.gi-subpill[data-sub-page]')
+          : (t && t.getAttribute && t.getAttribute('data-sub-page') !== null ? t : null);
+        if (!btn) return;
+        const targetPage = Number(btn.getAttribute('data-sub-page'));
+        if (!Number.isFinite(targetPage) || targetPage === current) return;
+        e.stopPropagation();
+        setPage(targetPage, { animate: true, sound: true });
       });
     }
 
@@ -25077,7 +25289,15 @@ const CONFIG = {
         b.setAttribute('aria-selected', String(Number(b.dataset.advChap) === pg.chap));
       });
       dotBtns.forEach((d, i) => d.setAttribute('aria-current', i === targetIdx ? 'page' : 'false'));
-      panes.forEach((p, i) => { if (p) p.hidden = i !== targetIdx; });
+      panes.forEach((p, i) => {
+        if (!p) return;
+        const hide = i !== targetIdx;
+        p.hidden = hide;
+        if (typeof p.setAttribute === 'function' && typeof p.removeAttribute === 'function') {
+          if (hide) p.setAttribute('aria-hidden', 'true');
+          else p.removeAttribute('aria-hidden');
+        }
+      });
       if (heading) heading.innerHTML = STAR_SVG + '<span>' + pg.title + '</span>';
       if (chapBadge) chapBadge.textContent = pg.badge;
       renderSubPills(pg);
@@ -25127,12 +25347,19 @@ const CONFIG = {
       const bw = bodyEl.offsetWidth || 0;
       const bh = bodyEl.offsetHeight || 0;
       if (bw > 0 && bh > 0) {
-        flipStage.style.top = (bodyEl.offsetTop || 58) + 'px';
-        flipStage.style.left = (bodyEl.offsetLeft || 24) + 'px';
-        flipStage.style.width = bw + 'px';
-        flipStage.style.height = bh + 'px';
-        flipStage.style.right = 'auto';
-        flipStage.style.bottom = 'auto';
+        const setImp = (prop, val) => {
+          if (typeof flipStage.style.setProperty === 'function') {
+            flipStage.style.setProperty(prop, val, 'important');
+          } else {
+            flipStage.style[prop] = val;
+          }
+        };
+        setImp('top', (bodyEl.offsetTop || 58) + 'px');
+        setImp('left', (bodyEl.offsetLeft || 24) + 'px');
+        setImp('width', bw + 'px');
+        setImp('height', bh + 'px');
+        setImp('right', 'auto');
+        setImp('bottom', 'auto');
       }
     }
 
@@ -25419,7 +25646,8 @@ const CONFIG = {
     let swipeStart = null;
     sheet.addEventListener('touchstart', (e) => {
       if (dragCtx || !e.touches || e.touches.length !== 1) return;
-      if (e.target && /^(INPUT|TEXTAREA|SELECT|BUTTON)$/i.test(e.target.tagName)) return;
+      if (e.target && (/^(INPUT|TEXTAREA|SELECT|BUTTON|A|LABEL)$/i.test(e.target.tagName) ||
+        (typeof e.target.closest === 'function' && e.target.closest('button, a, input, select, textarea, label, .gi-subpills')))) return;
       swipeStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
     }, { passive: true });
     sheet.addEventListener('touchend', (e) => {
