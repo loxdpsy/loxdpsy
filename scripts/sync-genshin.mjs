@@ -166,7 +166,7 @@ function stripTags(htmlFragment) {
     .replace(/<\/(?:p|div|h[1-6]|li|tr)>/gi, '\n')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&amp;/g, '&')
-    .replace(/&#x27;|&#39;|&apos;|&#8217;/g, "'")
+    .replace(/&#x0*27;|&#0*39;|&apos;|&#8217;/gi, "'")
     .replace(/&quot;|&#8220;|&#8221;/g, '"')
     .replace(/&nbsp;/g, ' ')
     .replace(/&bull;|&#8226;/g, '•')
