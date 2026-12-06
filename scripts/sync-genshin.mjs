@@ -1946,8 +1946,7 @@ async function main() {
             html = html
               .replace(/\/\*GUNS_VIEWS_START\*\/\d+\/\*GUNS_VIEWS_END\*\//, `/*GUNS_VIEWS_START*/${gViews}/*GUNS_VIEWS_END*/`)
               .replace(/gunsViewsSyncedAt:\s*'[^']*'/, `gunsViewsSyncedAt: '${dateStr}'`)
-              .replace(/<!--GUNS_VIEWS_TEXT_START-->[^<]*<!--GUNS_VIEWS_TEXT_END-->/, `<!--GUNS_VIEWS_TEXT_START-->${fmtViews}<!--GUNS_VIEWS_TEXT_END-->`)
-              .replace(/<!--GUNS_VIEWS_FOOT_START-->[^<]*<!--GUNS_VIEWS_FOOT_END-->/, `<!--GUNS_VIEWS_FOOT_START-->${fmtViews}<!--GUNS_VIEWS_FOOT_END-->`);
+              .replace(/<!--GUNS_VIEWS_TEXT_START-->[^<]*<!--GUNS_VIEWS_TEXT_END-->/, `<!--GUNS_VIEWS_TEXT_START-->${fmtViews}<!--GUNS_VIEWS_TEXT_END-->`);
             changed.push('index.html:GUNS_VIEWS');
           }
           console.log(`guns.lol OK: @${gunsUser} = ${gViews} views`);
