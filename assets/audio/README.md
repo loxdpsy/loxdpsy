@@ -1,0 +1,14 @@
+# `assets/audio/` — Real Cast Voice Drop-In Slots (`#asta`)
+
+Zero AI-generated or TTS voices are used on this site. All filenames below are automatically probed (`HEAD`) and played directly by the `#asta` page when committed to this repository (or loaded offline in your browser via **LOAD .MP3** inside `#bc-voice`, saved locally in `IndexedDB: loxdpsy_bc_audio_v1`).
+
+| Filename | Slot | Triggered On |
+| :--- | :--- | :--- |
+| `asta-unite.mp3` | Devil Union (`unite`) | Devil Union (4-Horn) stage, Unite button, `#asta` loader VO |
+| `asta-true-union.mp3` | True Devil Union (`true-union`) | 5-Horned True Union (Ch. 327) stage & voice button |
+| `asta-equinox.mp3` | Infinite Slash: Equinox (`equinox`) | Complete Fusion / Demon-Slasher Equinox slash |
+| `asta-zetten.mp3` | Zetten (`zetten`) | Partial + Zetten iaido slash |
+| `asta-wizard-king.mp3` | 29th Wizard King (`wizard-king`) | Final Ch. 392 Wizard King stage |
+| `liebe-voice.mp3` | Liebe (`liebe`) | Liebe voice button (JP: Nobuhiko Okamoto / EN: Bryce Papenbrook) |
+
+> **Note:** External soundboards such as `101soundboards.com` gate audio files behind Cloudflare and expiring `?md5=&expires=` signed tokens and cannot be hotlinked or fetched automatically from automated build sandboxes. Commit only short, real human cast clips you have downloaded directly, or load them locally in your browser without committing copyrighted audio to Git.
