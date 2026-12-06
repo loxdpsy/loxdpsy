@@ -8040,6 +8040,412 @@ html[data-theme="dawn"] #sc-weap-thumbs-row .wsg-pill[aria-selected="true"]{
   }
 }
 
+
+/* ==========================================================================
+   PR #18 POLISH — ZERO-SCROLL 13-Page Open Book + Moving Hardcover 3D Physics
+   ========================================================================== */
+
+/* 1. 3D Desk Scene + Live Shifting Drop Shadow + Moving Leather Hardcover */
+.gi-advbook-scene{
+  position:relative;
+  perspective:2600px;
+  perspective-origin:50% 42%;
+  padding:8px 0 18px;
+}
+.gi-advbook-desk-shadow{
+  position:absolute;left:8%;right:2%;bottom:4px;height:36px;border-radius:50%;
+  background:radial-gradient(ellipse at center, rgba(2,6,14,.72) 0%, rgba(2,6,14,.32) 48%, transparent 76%);
+  filter:blur(10px);opacity:.54;pointer-events:none;z-index:0;
+  transition:transform .25s ease-out, opacity .25s ease-out;
+}
+html[data-theme="dawn"] .gi-advbook-desk-shadow{
+  background:radial-gradient(ellipse at center, rgba(58,40,16,.38) 0%, rgba(58,40,16,.14) 52%, transparent 78%);
+}
+.gi-advbook-outer{position:relative;z-index:2;transform-style:preserve-3d}
+.gi-advbook__cover{
+  transform-style:preserve-3d;
+  will-change:transform;
+  transition:transform .38s cubic-bezier(.22,1,.36,1);
+}
+.gi-advbook__ribbon{
+  transform-origin:50% 0%;
+  will-change:transform;
+  transition:transform .28s ease-out;
+}
+
+/* Tiny page-count hint on multi-page bookmark tabs (Events 3p, Banners 2p, Wishes 3p) */
+.gi-advtab__cnt{
+  margin-left:auto;font-style:normal;font-family:var(--mono);font-size:8.6px;font-weight:700;
+  padding:1px 5px;border-radius:999px;background:rgba(0,0,0,.22);color:inherit;opacity:.85;
+}
+.gi-advtab[aria-selected="true"] .gi-advtab__cnt{
+  background:rgba(122,88,25,.16);color:#5e4210;
+}
+.gi-advbook-outer.is-dark-paper .gi-advtab[aria-selected="true"] .gi-advtab__cnt{
+  background:rgba(211,188,142,.2);color:#f2da9c;
+}
+
+/* Compact chapter sub-page jump pills inside top bar (only shown for multi-page chapters) */
+.gi-subpills{
+  display:inline-flex;align-items:center;gap:3px;padding:2px;border-radius:999px;
+  background:rgba(154,119,54,.12);border:1px solid rgba(154,119,54,.28);
+}
+.gi-subpills[hidden]{display:none !important}
+.gi-subpill{
+  appearance:none;border:0;background:transparent;cursor:pointer;
+  padding:3px 9px;min-height:24px !important;border-radius:999px;
+  font-family:var(--mono);font-size:9.6px;font-weight:700;color:#624923;
+  transition:background .16s ease, color .16s ease;
+}
+.gi-subpill:hover{color:#2a1d0b;background:rgba(154,119,54,.16)}
+.gi-subpill[aria-pressed="true"]{background:#2f2418;color:#fff8ea}
+.gi-advbook-outer.is-dark-paper .gi-subpills{
+  background:rgba(211,188,142,.1);border-color:rgba(211,188,142,.28);
+}
+.gi-advbook-outer.is-dark-paper .gi-subpill{color:#c9d4e6}
+.gi-advbook-outer.is-dark-paper .gi-subpill[aria-pressed="true"]{background:#ecd39c;color:#1b150c}
+
+/* 2. ZERO SCROLLING inside desktop open-book spreads! */
+.gi-advbook__sheet{
+  height:820px !important;min-height:820px !important;max-height:820px !important;
+  padding:16px 24px 14px !important;
+}
+.gi-advbook__topbar{
+  padding-bottom:10px !important;margin-bottom:12px !important;
+}
+.gi-advbook__pane{
+  overflow:hidden !important; /* ZERO inner scrollbars on desktop! */
+  padding-right:0 !important;
+  display:flex !important;flex-direction:column !important;
+}
+.gi-advbook__pane[hidden]{display:none !important}
+.gi-book-stack--tight{display:flex;flex-direction:column;gap:10px;flex:1 1 auto;min-height:0}
+.gi-advbook__footer{
+  margin-top:10px !important;padding:10px 26px 0 !important;
+}
+.gi-pdot-sep{
+  width:1px;height:10px;background:rgba(122,90,27,.26);margin:0 2px;
+}
+.gi-advbook-outer.is-dark-paper .gi-pdot-sep{background:rgba(211,188,142,.24)}
+.gi-drag-hint{
+  font-family:var(--mono);font-size:9.8px;letter-spacing:.03em;color:#7a664c;opacity:.82;
+}
+.gi-advbook-outer.is-dark-paper .gi-drag-hint{color:#8fa1be}
+
+/* Compact Timeline rows (P0) so all 12 events fit with zero scroll */
+#advpane-0 .cal-toolbar{margin-bottom:8px !important;gap:8px !important}
+#advpane-0 .gantt-wrap{padding:10px 14px !important;margin:0 !important;flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between}
+#advpane-0 .gantt-rows{display:flex;flex-direction:column;gap:5px !important}
+#advpane-0 .gantt-row{min-height:28px !important;padding:3px 8px !important;font-size:11.2px !important}
+#advpane-0 .gantt-legend{margin-top:8px !important;padding-top:7px !important;font-size:10.5px !important}
+.gi-inline-cta{
+  margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  font-size:11.6px;color:#5f4d36;
+}
+.gi-advbook-outer.is-dark-paper .gi-inline-cta{color:#aab9cf}
+
+/* Split Event Card Pages (P1 & P2): crisp 3x2 balanced grid, zero scroll! */
+.gi-evpage-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:12px;padding:7px 12px;border-radius:8px;
+  background:#efe6d3;border:1px solid #d1be99;
+}
+.gi-advbook-outer.is-dark-paper .gi-evpage-bar{
+  background:rgba(255,255,255,.04);border-color:rgba(211,188,142,.22);
+}
+.gi-evpage-lbl{font-family:var(--mono);font-size:11px;font-weight:700;color:#4a371c}
+.gi-advbook-outer.is-dark-paper .gi-evpage-lbl{color:#eedcb4}
+.gi-evpage-acts{display:inline-flex;align-items:center;gap:6px}
+.gi-evpage-acts .gi-page-btn{padding:4px 10px !important;font-size:10.6px !important;min-height:28px !important}
+.gi-cal-pagegrid{
+  display:grid !important;
+  grid-template-columns:repeat(3, minmax(0, 1fr)) !important;
+  grid-template-rows:repeat(2, minmax(0, 1fr)) !important;
+  gap:12px !important;flex:1 1 auto !important;margin:0 !important;
+}
+.gi-cal-pagegrid .ev-card{
+  display:flex !important;flex-direction:column !important;height:100% !important;
+  padding:13px 14px !important;box-sizing:border-box !important;margin:0 !important;
+}
+.gi-cal-pagegrid .ev-card__title{font-size:13.8px !important;line-height:1.26 !important;margin:6px 0 4px !important}
+.gi-cal-pagegrid .ev-card__desc{
+  font-size:11.4px !important;line-height:1.42 !important;margin:0 0 8px !important;
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;
+}
+.gi-cal-pagegrid .ev-card__foot{margin-top:auto !important;padding-top:8px !important;font-size:10.5px !important}
+.gi-ev-empty{
+  flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:10px;padding:36px;border-radius:12px;
+  border:1.5px dashed rgba(154,119,54,.4);color:#5c4a32;
+}
+.gi-ev-empty[hidden]{display:none !important}
+.gi-advbook-outer.is-dark-paper .gi-ev-empty{color:#aab9cf;border-color:rgba(211,188,142,.3)}
+
+/* Compact Banners Lineup (P3) so Phase 1/2 fits with zero scroll */
+#advpane-3 .phase-banners{padding:14px 16px !important;margin:0 !important;flex:1 1 auto;display:flex;flex-direction:column}
+#advpane-3 .phase-banners__top{margin-bottom:8px !important}
+#advpane-3 .phase-banners__title{font-size:17px !important;margin:0 !important}
+#advpane-3 .phase-banners__sub{font-size:11.4px !important;margin:2px 0 0 !important}
+#advpane-3 .banner-hub-tabs{margin-bottom:10px !important}
+#advpane-3 .phase-banners__grid{gap:12px !important;flex:1 1 auto}
+#advpane-3 .phase-col{padding:11px 12px !important}
+#advpane-3 .phase-unit__banner{height:76px !important;min-height:76px !important}
+#advpane-3 .phase-unit__body{padding:7px 9px !important}
+#advpane-3 .phase-unit__name{font-size:13px !important}
+#advpane-3 .phase-weaps{margin-top:7px !important;gap:6px !important}
+#advpane-3 .phase-weap-chip{padding:4px 8px !important;font-size:10.5px !important}
+#advpane-3 .chron-box{padding:12px !important}
+#advpane-3 .chron-grid{gap:7px !important}
+
+/* Compact Wish Planner (P8) & True 2-Column Open-Book Patch (P9) & Era (P10) Spreads — ZERO SCROLL! */
+.gi-advpane--compact .wish-topbar{
+  margin-bottom:8px !important;padding:6px 10px !important;gap:6px !important;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+}
+#wpanel-planner{display:flex;flex-direction:column;gap:7px;flex:1 1 auto;min-height:0}
+#wpanel-planner .tier-grid{
+  display:grid !important;grid-template-columns:repeat(4, minmax(0, 1fr)) !important;
+  gap:8px !important;margin:0 !important;
+}
+#wpanel-planner .tier-card{padding:6px 10px !important}
+#wpanel-planner .tier-card__val{font-size:15.5px !important}
+#wpanel-planner .tier-card__sub, #wpanel-planner .tier-card__delta{font-size:9.6px !important;line-height:1.15 !important}
+#wpanel-planner .planner-grid{
+  display:grid !important;grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+  gap:14px !important;flex:1 1 auto !important;align-items:stretch !important;margin:0 !important;
+}
+#wpanel-planner .planner-box{
+  padding:9px 12px !important;display:flex;flex-direction:column;gap:5px !important;
+  font-size:11px !important;margin:0 !important;
+}
+#wpanel-planner .planner-box__title{font-size:12px !important;margin:0 0 2px !important}
+#wpanel-planner .wfield{gap:2px !important;margin:0 !important}
+#wpanel-planner .wfield label{font-size:10.2px !important}
+#wpanel-planner .wfield-hint{font-size:9px !important;line-height:1.15 !important;margin:0 !important}
+#wpanel-planner .wish-preset-row{gap:5px !important;margin:2px 0 !important}
+#wpanel-planner .wfield-checks{gap:8px !important;margin:2px 0 !important;font-size:10.5px !important}
+#wpanel-planner .resin-note{font-size:9.6px !important;padding:4px 8px !important;margin:0 !important}
+#wpanel-planner .planner-hero-kpi{gap:6px !important;margin:0 !important}
+#wpanel-planner .pkpi{padding:5px 8px !important}
+#wpanel-planner .pkpi__v{font-size:16px !important}
+#wpanel-planner .pity-meter{margin:2px 0 !important}
+#wpanel-planner .prob-grid{gap:6px !important;margin:0 !important}
+#wpanel-planner .prob-box{padding:5px 7px !important}
+#wpanel-planner .prob-box__v{font-size:clamp(14px, 1.4vw, 18px) !important}
+#wpanel-planner .wchart{max-height:146px !important;min-height:104px !important;margin-top:auto !important}
+#wpanel-planner .wish-footnote{font-size:9.8px !important;padding:4px 8px !important;margin-top:auto !important}
+#wpanel-planner input, #wpanel-planner select{padding:3.5px 7px !important;font-size:11.2px !important;min-height:26px !important}
+#wpanel-planner .btn, #wpanel-planner .resin-btn{padding:3px 7px !important;font-size:10px !important;min-height:24px !important}
+#wpanel-planner .field-grid, #wpanel-planner .wform-grid{
+  display:grid !important;grid-template-columns:repeat(2, minmax(0, 1fr)) !important;gap:5px 9px !important;
+}
+
+/* Split P9 (By Patch) & P10 (All Eras) across Left page (table) & Right page (chart)! */
+#wpanel-patch,
+#wpanel-overall{
+  display:grid !important;
+  grid-template-columns:minmax(0, 1.12fr) minmax(0, .88fr) !important;
+  grid-auto-rows:min-content;
+  gap:8px 18px !important;
+  align-items:start;
+  flex:1 1 auto;
+}
+#wpanel-patch > .wish-toolbar,
+#wpanel-patch > .tier-grid,
+#wpanel-overall > .wish-toolbar,
+#wpanel-overall > .tier-grid,
+#wpanel-overall > .wish-footnote{
+  grid-column:1 / -1 !important;
+  margin:0 !important;
+}
+#wpanel-patch .tier-grid,
+#wpanel-overall .tier-grid{
+  display:grid !important;grid-template-columns:repeat(4, minmax(0, 1fr)) !important;gap:8px !important;
+}
+#wpanel-patch .tier-card,
+#wpanel-overall .tier-card{padding:6px 10px !important}
+#wpanel-patch .tier-card__val,
+#wpanel-overall .tier-card__val{font-size:15.5px !important}
+#wpanel-patch .wish-src-table-wrap,
+#wpanel-overall .wish-src-table-wrap{
+  grid-column:1 !important;overflow:hidden !important;max-height:none !important;margin:0 !important;
+}
+#wpanel-patch .wish-table,
+#wpanel-overall .wish-table{table-layout:auto;width:100%}
+#wpanel-patch .wish-table th, #wpanel-patch .wish-table td{
+  padding:2.3px 5px !important;font-size:9.8px !important;line-height:1.18 !important;white-space:nowrap !important;
+}
+#wpanel-patch .wish-table td:nth-child(2){
+  max-width:210px;overflow:hidden;text-overflow:ellipsis;
+}
+#wpanel-overall .wish-table th, #wpanel-overall .wish-table td{
+  padding:5px 6px !important;font-size:10.6px !important;line-height:1.25 !important;white-space:nowrap !important;
+}
+#wpanel-patch > .planner-box,
+#wpanel-overall > .planner-box{
+  grid-column:2 !important;padding:10px 12px !important;margin:0 !important;height:100%;box-sizing:border-box;
+}
+#wpanel-patch .wchart,
+#wpanel-overall .wchart{max-height:310px !important}
+#wpanel-overall .wish-footnote{font-size:10.2px !important;padding:5px 9px !important}
+
+/* Compact Domains (P11) including Trackers & Artifact Grader sub-tabs */
+#advpane-11 #gi-companion-suite{padding:12px 15px !important;margin:0 !important}
+#advpane-11 .dom-card{padding:10px 12px !important}
+#advpane-11 #cpane-trackers .trk-card,
+#advpane-11 #cpane-grader .grd-card{padding:9px 11px !important}
+#advpane-11 .gi-dom-extra{margin-top:10px !important;gap:14px !important}
+#advpane-11 .gi-folio-box--sm{padding:9px 12px !important}
+#advpane-11 .gi-reset-item{padding:6px 9px !important}
+#advpane-11 .gi-reset-item strong{font-size:13px !important}
+#advpane-11 .gi-reset-item small{font-size:10px !important}
+
+/* 3. Compound-Hinge Flexible Curved 3D Turning Leaf + Riffles + Drag Edge Zones */
+.gi-advbook__flipstage{
+  position:absolute !important;
+  top:58px !important;left:22px !important;right:22px !important;bottom:52px !important;
+  z-index:40 !important;pointer-events:none !important;
+  perspective:2100px !important;perspective-origin:50% 46% !important;
+  transform-style:preserve-3d !important;
+  opacity:0 !important;visibility:hidden !important;
+  animation:none !important;
+}
+.gi-advbook__flipstage.is-active{
+  opacity:1 !important;visibility:visible !important;
+}
+.gi-snap-pane{
+  background:#f5efe1;color:#2a2015;overflow:hidden;box-sizing:border-box;
+  display:flex;flex-direction:column;
+}
+.gi-advbook-outer.is-dark-paper .gi-snap-pane{background:#1b2232;color:#f4ecdc}
+.gi-snap-fallback{
+  display:flex;align-items:center;justify-content:center;height:100%;
+  font-family:var(--gi-display);font-size:18px;font-weight:700;
+}
+
+.gi-flip-cast{
+  position:absolute;top:0;bottom:0;width:50%;z-index:4;pointer-events:none;opacity:0;
+}
+.gi-flip-cast--l{
+  left:0;border-radius:6px 0 0 6px;
+  background:linear-gradient(270deg, rgba(26,16,5,.48) 0%, rgba(26,16,5,.16) 42%, transparent 88%);
+}
+.gi-flip-cast--r{
+  right:0;border-radius:0 6px 6px 0;
+  background:linear-gradient(90deg, rgba(26,16,5,.48) 0%, rgba(26,16,5,.16) 42%, transparent 88%);
+}
+
+/* Inner spine segment (25% of full spread width = inner half of turning page) */
+.gi-leaf-inner{
+  position:absolute;top:0;bottom:0;width:25%;z-index:10;
+  transform-style:preserve-3d;will-change:transform;
+}
+.gi-advbook__flipstage.is-dir-next .gi-leaf-inner{
+  left:50%;transform-origin:left center;
+}
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-inner{
+  left:25%;transform-origin:right center;
+}
+
+/* Nested outer flexible curled flap (attached directly to outer edge of inner segment!) */
+.gi-leaf-outer{
+  position:absolute;top:0;bottom:0;width:100%;
+  transform-style:preserve-3d;will-change:transform;
+}
+.gi-advbook__flipstage.is-dir-next .gi-leaf-outer{
+  left:100%;transform-origin:left center;
+}
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-outer{
+  right:100%;transform-origin:right center;
+}
+
+.gi-lface{
+  position:absolute;inset:0;overflow:hidden;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:#f5efe1;
+}
+.gi-advbook-outer.is-dark-paper .gi-lface{background:#1b2232}
+.gi-lface--front{transform:translateZ(0.2px)}
+.gi-lface--back{transform:rotateY(180deg) translateZ(0.2px)}
+
+/* Paper edges & moving curved specular lighting */
+.gi-advbook__flipstage.is-dir-next .gi-leaf-outer .gi-lface--front{
+  border-right:1px solid #c6b089;border-radius:0 6px 6px 0;
+  box-shadow:6px 8px 20px rgba(24,15,5,.18);
+}
+.gi-advbook__flipstage.is-dir-next .gi-leaf-outer .gi-lface--back{
+  border-left:1px solid #c6b089;border-radius:6px 0 0 6px;
+  box-shadow:-6px 8px 20px rgba(24,15,5,.18);
+}
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-outer .gi-lface--front{
+  border-left:1px solid #c6b089;border-radius:6px 0 0 6px;
+}
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-outer .gi-lface--back{
+  border-right:1px solid #c6b089;border-radius:0 6px 6px 0;
+}
+.gi-lsheen{
+  position:absolute;inset:0;pointer-events:none;z-index:5;opacity:0;
+  transform:translateZ(0.6px);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:linear-gradient(90deg, rgba(46,30,10,.26) 0%, rgba(255,253,245,.42) 48%, rgba(46,30,10,.2) 100%);
+}
+.gi-advbook-outer.is-dark-paper .gi-lsheen{
+  background:linear-gradient(90deg, rgba(0,0,0,.42) 0%, rgba(180,205,245,.16) 50%, rgba(0,0,0,.38) 100%);
+}
+
+/* Lightweight cascading riffle parchment sheets on multi-chapter jumps */
+.gi-riffle{
+  position:absolute;top:2px;bottom:2px;width:50%;z-index:7;pointer-events:none;
+  border:1px solid #ccb893;opacity:0;will-change:transform, opacity;
+  background:linear-gradient(90deg, #e2d5bc 0%, #f7f2e5 24%, #fbf7ed 76%, #e4d8bf 100%);
+  box-shadow:0 8px 22px rgba(24,15,5,.2);
+}
+.gi-riffle[hidden]{display:none !important}
+.gi-riffle.is-next{left:50%;transform-origin:left center;border-radius:0 6px 6px 0}
+.gi-riffle.is-prev{left:0;transform-origin:right center;border-radius:6px 0 0 6px}
+.gi-advbook-outer.is-dark-paper .gi-riffle{
+  border-color:rgba(211,188,142,.35);
+  background:linear-gradient(90deg, #161d2b 0%, #242e44 26%, #29354d 74%, #151c2a 100%);
+}
+
+/* Subtle interactive grab edges for real mouse/touch drag-to-turn */
+.gi-edge-zone{
+  position:absolute;top:64px;bottom:44px;width:24px;z-index:12;
+  cursor:grab;touch-action:pan-y;
+}
+.gi-edge-zone:active{cursor:grabbing}
+.gi-edge-zone--prev{left:0}
+.gi-edge-zone--next{right:0}
+.gi-edge-zone[hidden]{display:none !important}
+.gi-page-curl{cursor:grab;touch-action:none}
+.gi-page-curl:active{cursor:grabbing}
+
+/* Tablet & Phone natural responsive stack (never clips on small screens or high zoom!) */
+@media (max-width:1020px){
+  .gi-advbook__sheet{height:auto !important;min-height:560px !important;max-height:none !important}
+  .gi-advbook__pane{overflow:visible !important}
+  .gi-cal-pagegrid{grid-template-columns:repeat(2, minmax(0, 1fr)) !important;grid-template-rows:auto !important}
+  #wpanel-planner .planner-grid,
+  #wpanel-patch, #wpanel-overall{grid-template-columns:1fr !important}
+  #wpanel-patch > .planner-box, #wpanel-overall > .planner-box,
+  #wpanel-patch .wish-src-table-wrap, #wpanel-overall .wish-src-table-wrap{grid-column:1 !important}
+  .gi-drag-hint{display:none}
+}
+@media (max-width:640px){
+  .gi-cal-pagegrid{grid-template-columns:1fr !important}
+  .gi-subpills{display:none !important}
+  #wpanel-planner .tier-grid,
+  #wpanel-patch .tier-grid, #wpanel-overall .tier-grid{grid-template-columns:repeat(2, minmax(0, 1fr)) !important}
+  #wpanel-planner .field-grid{grid-template-columns:1fr !important}
+  #wpanel-planner input, #wpanel-planner select{font-size:16px !important;min-height:44px !important;padding:8px 10px !important}
+  #wpanel-patch .wish-src-table-wrap, #wpanel-overall .wish-src-table-wrap{overflow-x:auto !important}
+  .gi-edge-zone{display:none !important}
+}
+@media (prefers-reduced-motion: reduce){
+  .gi-advbook__cover, .gi-advbook__ribbon, .gi-advbook-desk-shadow{
+    transition:none !important;transform:none !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -8407,13 +8813,13 @@ html[data-theme="dawn"] #sc-weap-thumbs-row .wsg-pill[aria-selected="true"]{
       <a class="gi-subnav__link" href="#gi-profile-book">Profile Book</a>
       <a class="gi-subnav__link" href="#enka-showcase-wrap">Enka &amp; Akasha</a>
       <a class="gi-subnav__link" href="#calendar" data-open-book="0">Events</a>
-      <a class="gi-subnav__link" href="#calendar" data-open-book="1">Banners</a>
-      <a class="gi-subnav__link" href="#calendar" data-open-book="2">Maint</a>
-      <a class="gi-subnav__link" href="#calendar" data-open-book="3">Stream</a>
-      <a class="gi-subnav__link" href="#calendar" data-open-book="4">Codes</a>
-      <a class="gi-subnav__link" href="#calendar" data-open-book="5">Wishes</a>
-      <a class="gi-subnav__link" href="#calendar" data-open-book="6">Domains</a>
-      <a class="gi-subnav__link" href="#calendar" data-open-book="7">Notes</a>
+      <a class="gi-subnav__link" href="#calendar" data-open-book="3">Banners</a>
+      <a class="gi-subnav__link" href="#calendar" data-open-book="5">Maint</a>
+      <a class="gi-subnav__link" href="#calendar" data-open-book="6">Stream</a>
+      <a class="gi-subnav__link" href="#calendar" data-open-book="7">Codes</a>
+      <a class="gi-subnav__link" href="#calendar" data-open-book="8">Wishes</a>
+      <a class="gi-subnav__link" href="#calendar" data-open-book="11">Domains</a>
+      <a class="gi-subnav__link" href="#calendar" data-open-book="12">Notes</a>
       <a class="gi-subnav__link" href="#showcase">Showcase</a>
       <a class="gi-subnav__link" href="#dps">Team DPS</a>
     </div>
@@ -9913,45 +10319,50 @@ html[data-theme="dawn"] #sc-weap-thumbs-row .wsg-pill[aria-selected="true"]{
         </p>
       </header>
 
-      <div class="gi-advbook-outer reveal" id="gi-advbook-outer" tabindex="0" aria-label="Unified Genshin Adventurer Handbook" style="--stack-left:2px;--stack-right:10px">
-        <!-- 8 Colored Left-Edge Bookmark Tabs (Authentic In-Game Adventurer Handbook) -->
+      <div class="gi-advbook-scene" id="gi-advbook-scene">
+      <div class="gi-advbook-desk-shadow" id="gi-advbook-desk-shadow" aria-hidden="true"></div>
+      <div class="gi-advbook-outer reveal" id="gi-advbook-outer" tabindex="0" aria-label="Unified Genshin Adventurer Handbook" style="--stack-left:2px;--stack-right:12px">
+        <!-- 8 Colored Left-Edge Bookmark Tabs indexed to all 13 zero-scroll pages -->
         <div class="gi-advbook__tabs" role="tablist" aria-label="Handbook chapters">
-          <button class="gi-advtab gi-advtab--events" id="advtab-0" type="button" role="tab" data-adv-page="0" aria-selected="true">
+          <button class="gi-advtab gi-advtab--events" id="advtab-0" type="button" role="tab" data-adv-chap="0" data-adv-page="0" aria-selected="true">
             <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M6 2v2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H8V2H6zm-2 6h12v8H4V8zm2 2v2h4v-2H6z"/></svg>
             <span>Events</span>
+            <em class="gi-advtab__cnt">3p</em>
           </button>
-          <button class="gi-advtab gi-advtab--banners" id="advtab-1" type="button" role="tab" data-adv-page="1" aria-selected="false">
+          <button class="gi-advtab gi-advtab--banners" id="advtab-1" type="button" role="tab" data-adv-chap="1" data-adv-page="3" aria-selected="false">
             <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M4 2.5h12v15.5l-6-3.8-6 3.8V2.5zm6 3.1L8.8 8.3 6 8.6l2.1 1.9-.6 2.7 2.5-1.4 2.5 1.4-.6-2.7L14 8.6l-2.8-.3L10 5.6z"/></svg>
             <span>Banners</span>
+            <em class="gi-advtab__cnt">2p</em>
           </button>
-          <button class="gi-advtab gi-advtab--maint" id="advtab-2" type="button" role="tab" data-adv-page="2" aria-selected="false">
+          <button class="gi-advtab gi-advtab--maint" id="advtab-2" type="button" role="tab" data-adv-chap="2" data-adv-page="5" aria-selected="false">
             <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M11.6 2.1l.4 2a5.8 5.8 0 0 1 1.8.8l1.7-1.1 1.7 1.7-1.1 1.7c.3.6.6 1.2.8 1.8l2 .4v2.4l-2 .4a5.8 5.8 0 0 1-.8 1.8l1.1 1.7-1.7 1.7-1.7-1.1a5.8 5.8 0 0 1-1.8.8l-.4 2H9.2l-.4-2a5.8 5.8 0 0 1-1.8-.8l-1.7 1.1-1.7-1.7 1.1-1.7a5.8 5.8 0 0 1-.8-1.8l-2-.4V8.8l2-.4c.2-.6.5-1.2.8-1.8L3.6 4.9 5.3 3.2 7 4.3c.6-.3 1.2-.6 1.8-.8l.4-2h2.4zM10 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
             <span>Maint</span>
           </button>
-          <button class="gi-advtab gi-advtab--stream" id="advtab-3" type="button" role="tab" data-adv-page="3" aria-selected="false">
+          <button class="gi-advtab gi-advtab--stream" id="advtab-3" type="button" role="tab" data-adv-chap="3" data-adv-page="6" aria-selected="false">
             <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h11A1.5 1.5 0 0 1 17 4.5v8a1.5 1.5 0 0 1-1.5 1.5H4.5A1.5 1.5 0 0 1 3 12.5v-8zm5.3 1.9v4.2L12.6 8.5 8.3 6.4zM6.5 15.8h7V17h-7v-1.2z"/></svg>
             <span>Stream</span>
           </button>
-          <button class="gi-advtab gi-advtab--codes" id="advtab-4" type="button" role="tab" data-adv-page="4" aria-selected="false">
+          <button class="gi-advtab gi-advtab--codes" id="advtab-4" type="button" role="tab" data-adv-chap="4" data-adv-page="7" aria-selected="false">
             <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2.4a2 2 0 0 0 0 5.2V15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.4a2 2 0 0 0 0-5.2V5zm5.2 2.5L5.7 10l2.5 2.5 1.1-1.1L7.9 10l1.4-1.4-1.1-1.1zm3.6 0l-1.1 1.1L12.1 10l-1.4 1.4 1.1 1.1L14.3 10l-2.5-2.5z"/></svg>
             <span>Codes</span>
           </button>
-          <button class="gi-advtab gi-advtab--wishes" id="advtab-5" type="button" role="tab" data-adv-page="5" aria-selected="false">
+          <button class="gi-advtab gi-advtab--wishes" id="advtab-5" type="button" role="tab" data-adv-chap="5" data-adv-page="8" aria-selected="false">
             <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M10 1.5L12.3 7.7 18.5 10l-6.2 2.3L10 18.5l-2.3-6.2L1.5 10l6.2-2.3L10 1.5z"/></svg>
             <span>Wishes</span>
+            <em class="gi-advtab__cnt">3p</em>
           </button>
-          <button class="gi-advtab gi-advtab--domains" id="advtab-6" type="button" role="tab" data-adv-page="6" aria-selected="false">
+          <button class="gi-advtab gi-advtab--domains" id="advtab-6" type="button" role="tab" data-adv-chap="6" data-adv-page="11" aria-selected="false">
             <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M10 2L3 9v9h14V9l-7-7zm0 3.2L14.5 9.7V16H12v-4.2a2 2 0 1 0-4 0V16H5.5V9.7L10 5.2z"/></svg>
             <span>Domains</span>
           </button>
-          <button class="gi-advtab gi-advtab--parchment" id="advtab-7" type="button" role="tab" data-adv-page="7" aria-selected="false">
+          <button class="gi-advtab gi-advtab--parchment" id="advtab-7" type="button" role="tab" data-adv-chap="7" data-adv-page="12" aria-selected="false">
             <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M15.8 2.7a1.8 1.8 0 0 1 2.5 2.5l-9.6 9.6-3.7 1.1 1.1-3.7 9.7-9.5zM3 17h14v1.5H3V17z"/></svg>
             <span>Parchment</span>
           </button>
         </div>
 
-        <!-- Walnut Leather Hardcover + Dynamic Stacked Paper Edges + Constant-Height Open Spread -->
-        <div class="gi-advbook__cover">
+        <!-- Moving Leather Hardcover Tome + Dynamic Stacked Page Thickness -->
+        <div class="gi-advbook__cover" id="gi-advbook-cover">
           <div class="gi-advbook__stack gi-advbook__stack--l" aria-hidden="true"></div>
           <div class="gi-advbook__stack gi-advbook__stack--r" aria-hidden="true"></div>
 
@@ -9965,72 +10376,163 @@ html[data-theme="dawn"] #sc-weap-thumbs-row .wsg-pill[aria-selected="true"]{
             <path d="M58 6 L28 36" stroke="#d9c698" stroke-width="1.2" stroke-opacity=".7"/>
           </svg>
 
-          <div class="gi-advbook__ribbon" aria-hidden="true"></div>
+          <div class="gi-advbook__ribbon" id="gi-advbook-ribbon" aria-hidden="true"></div>
 
           <div class="gi-advbook__sheet" id="gi-advbook-sheet">
             <div class="gi-advbook__gutter" aria-hidden="true"></div>
 
-            <!-- Real-Content Multi-Layer 3D Physical Book Flip Stage -->
+            <!-- Interactive rAF Compound-Hinge Flexible 3D Book Flip Stage -->
             <div class="gi-advbook__flipstage" id="gi-advbook-flipstage" aria-hidden="true">
               <div class="gi-flip-underlay gi-flip-underlay--l" id="gi-flip-under-l"></div>
               <div class="gi-flip-underlay gi-flip-underlay--r" id="gi-flip-under-r"></div>
-              <div class="gi-flip-shadow" id="gi-flip-shadow"></div>
-              <div class="gi-flip-ghost gi-flip-ghost--1" id="gi-flip-ghost-1"></div>
-              <div class="gi-flip-ghost gi-flip-ghost--2" id="gi-flip-ghost-2"></div>
-              <div class="gi-flip-leaf" id="gi-flip-leaf">
-                <div class="gi-flip-face gi-flip-face--front" id="gi-flip-front"></div>
-                <div class="gi-flip-face gi-flip-face--back" id="gi-flip-back"></div>
+              <div class="gi-flip-cast gi-flip-cast--l" id="gi-flip-cast-l"></div>
+              <div class="gi-flip-cast gi-flip-cast--r" id="gi-flip-cast-r"></div>
+              <!-- Lightweight parchment riffle leaves for multi-page chapter jumps -->
+              <div class="gi-riffle" id="gi-riffle-1" hidden></div>
+              <div class="gi-riffle" id="gi-riffle-2" hidden></div>
+              <div class="gi-riffle" id="gi-riffle-3" hidden></div>
+              <!-- Compound-hinged flexible 2-segment real-content curved page leaf -->
+              <div class="gi-leaf-inner" id="gi-leaf-inner">
+                <div class="gi-lface gi-lface--front" id="gi-lf-in-f"></div>
+                <div class="gi-lface gi-lface--back" id="gi-lf-in-b"></div>
+                <div class="gi-lsheen" id="gi-lsheen-in"></div>
+                <div class="gi-leaf-outer" id="gi-leaf-outer">
+                  <div class="gi-lface gi-lface--front" id="gi-lf-out-f"></div>
+                  <div class="gi-lface gi-lface--back" id="gi-lf-out-b"></div>
+                  <div class="gi-lsheen" id="gi-lsheen-out"></div>
+                </div>
               </div>
             </div>
 
-            <!-- Clean Minimal Top Header (NO duplicate Prev/Next pager at top!) -->
+            <!-- Clean Minimal Top Bar (Zero top Prev/Next pager!) -->
             <div class="gi-advbook__topbar">
               <div class="gi-advbook__title" id="gi-advbook-heading">
                 <span class="gi-advbook__star" aria-hidden="true"><svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor"><path d="M10 1.2l2.1 6.7L18.8 10l-6.7 2.1L10 18.8l-2.1-6.7L1.2 10l6.7-2.1L10 1.2z"/></svg></span>
                 <span>Chapter I &middot; Event Chronicle</span>
               </div>
               <div class="gi-advbook__toptools">
-                <span class="gi-advbook__chapbadge" id="adv-chap-badge">Teyvat Chronicle</span>
+                <div class="gi-subpills" id="adv-subpills" role="group" aria-label="Chapter sub-pages"></div>
+                <span class="gi-advbook__chapbadge" id="adv-chap-badge">Timeline</span>
                 <button class="gi-page-btn gi-page-btn--ink" id="adv-paper-toggle" type="button" title="Toggle warm parchment paper or dark night folio ink">Dark Ink</button>
               </div>
             </div>
 
-            <!-- Constant-height scrollable chapter body container -->
+            <!-- ZERO-SCROLL Constant-Height Open-Book Body (13 self-contained spreads!) -->
             <div class="gi-advbook__body" id="gi-advbook-body">
-              <div class="gi-advbook__pane" id="advpane-0" role="tabpanel" aria-labelledby="advtab-0"></div>
-              <div class="gi-advbook__pane" id="advpane-1" role="tabpanel" aria-labelledby="advtab-1" hidden>
-                <div class="gi-book-stack" id="adv-banners-slot"></div>
+              <!-- P0: Chapter I · Events (1/3) — Timeline Gantt -->
+              <div class="gi-advbook__pane" id="advpane-0" role="tabpanel" aria-labelledby="advtab-0">
+                <div class="gi-book-stack gi-book-stack--tight" id="adv-ev-timeline-slot"></div>
+                <div class="gi-inline-cta">
+                  <span>All <strong>v7.3</strong> timelines shown without scrolling &middot; Flip forward or drag the corner to inspect detailed event reward cards.</span>
+                  <button class="gi-page-btn" type="button" data-jump-book="1">Event Cards (1&ndash;6) &rarr;</button>
+                </div>
               </div>
-              <div class="gi-advbook__pane" id="advpane-2" role="tabpanel" aria-labelledby="advtab-2" hidden>
-                <div class="gi-book-spread" id="adv-maint-spread">
-                  <div class="gi-book-half" id="adv-maint-slot"></div>
+
+              <!-- P1: Chapter I · Events (2/3) — Event Cards 1-6 -->
+              <div class="gi-advbook__pane" id="advpane-1" role="tabpanel" aria-labelledby="advtab-0" hidden>
+                <div class="gi-evpage-bar">
+                  <span class="gi-evpage-lbl" id="adv-ev-lbl-a">Showing Events 1&ndash;6</span>
+                  <div class="gi-evpage-acts">
+                    <button class="gi-page-btn" type="button" data-jump-book="0">&larr; Back to Filters &amp; Timeline</button>
+                    <button class="gi-page-btn" type="button" data-jump-book="2">More Events (7+) &rarr;</button>
+                  </div>
+                </div>
+                <div class="cal-grid gi-cal-pagegrid" id="adv-cal-grid-a"></div>
+              </div>
+
+              <!-- P2: Chapter I · Events (3/3) — Event Cards 7-12 -->
+              <div class="gi-advbook__pane" id="advpane-2" role="tabpanel" aria-labelledby="advtab-0" hidden>
+                <div class="gi-evpage-bar">
+                  <span class="gi-evpage-lbl" id="adv-ev-lbl-b">Showing Events 7&ndash;12</span>
+                  <div class="gi-evpage-acts">
+                    <button class="gi-page-btn" type="button" data-jump-book="1">&larr; Events 1&ndash;6</button>
+                    <button class="gi-page-btn" type="button" data-jump-book="0">Timeline</button>
+                  </div>
+                </div>
+                <div class="cal-grid gi-cal-pagegrid" id="adv-cal-grid-b"></div>
+                <div class="gi-ev-empty" id="adv-ev-empty-b" hidden>
+                  <strong>All matching events fit on the previous page</strong>
+                  <p>Your active filter currently matches 6 or fewer events. Clear filters on the Timeline page to view every v7.3 event.</p>
+                  <button class="gi-page-btn" type="button" data-jump-book="0">&larr; Open Timeline &amp; Filters</button>
+                </div>
+              </div>
+
+              <!-- P3: Chapter II · Banners (1/2) — Phase 1/2, Live & Chronicled Wish -->
+              <div class="gi-advbook__pane" id="advpane-3" role="tabpanel" aria-labelledby="advtab-1" hidden>
+                <div class="gi-book-stack gi-book-stack--tight" id="adv-banners-slot"></div>
+              </div>
+
+              <!-- P4: Chapter II · Banners (2/2) — Live Banner Timer + Wish Rules -->
+              <div class="gi-advbook__pane" id="advpane-4" role="tabpanel" aria-labelledby="advtab-1" hidden>
+                <div class="gi-book-spread">
+                  <div class="gi-book-half" id="adv-banner-timer-slot"></div>
                   <div class="gi-book-half">
                     <div class="gi-folio-box gi-folio-box--stretch">
-                      <h4><span>Pre-Maintenance Prep Guide</span><span class="gi-mini-tag">5 Hours Avg</span></h4>
-                      <p class="gi-folio-lead">Standard HoYoverse version update downtime grants <strong>300 Primogems</strong> for maintenance plus <strong>300 Primogems</strong> for bug fixes (600 total) sent to in-game mail once servers reopen.</p>
-                      <ul class="gi-prep-list">
-                        <li><strong>Drain Original Resin below 160</strong><span>5h downtime regenerates ~38 Resin; craft Condensed Resin before servers close.</span></li>
-                        <li><strong>Claim Serenitea Pot Realm Currency</strong><span>Tubby fills passively during maintenance &mdash; also collect Companionship EXP.</span></li>
-                        <li><strong>Pre-Install Update Files</strong><span>Open HoYoPlay launcher or mobile resource menu 48h early to jump right in at launch.</span></li>
-                        <li><strong>Dispatch 20h Expeditions</strong><span>Sync Mora / Ore timers so they finish cleanly right after the patch opens.</span></li>
-                        <li><strong>Check Event &amp; BP Deadlines</strong><span>Battle Pass closes before maintenance begins; claim all remaining tiers &amp; limited weapons.</span></li>
-                        <li><strong>Claim Compensation Mail within 30d</strong><span>Requires Adventure Rank 5+ before maintenance begins; delivered within ~5h of launch.</span></li>
-                      </ul>
+                      <h4><span>Event Wish Pity &amp; Rate-Up Rules</span><span class="gi-mini-tag">v5.0+ Rules</span></h4>
+                      <p class="gi-folio-lead">Shared pity carries across all Character Event Wishes and separate pity carries across Weapon Event Wishes. Chronicled Wish uses its own independent counter.</p>
+                      <div class="gi-brief-grid">
+                        <div class="gi-brief-tile">
+                          <span>Character Hard Pity</span>
+                          <strong>90 Pulls</strong>
+                          <small>Soft pity begins at pull 74 (+6% per wish)</small>
+                        </div>
+                        <div class="gi-brief-tile">
+                          <span>Capturing Radiance</span>
+                          <strong>55 / 45 Eff.</strong>
+                          <small>Consolidated 55% win rate; prevents 3+ straight losses</small>
+                        </div>
+                        <div class="gi-brief-tile">
+                          <span>Weapon Hard Pity</span>
+                          <strong>80 Pulls</strong>
+                          <small>Soft pity starts at 63 &middot; Epitomized Path max 1 Fate Point</small>
+                        </div>
+                        <div class="gi-brief-tile">
+                          <span>4&starf; Guarantee</span>
+                          <strong>Every 10 Pulls</strong>
+                          <small>50% featured on Character &middot; 75% featured on Weapon</small>
+                        </div>
+                      </div>
                       <div class="gi-prep-foot">
-                        <span>Server Sync</span>
-                        <strong>Auto-synced every 2h &middot; UTC / Local clock</strong>
+                        <span>Calculate your exact odds</span>
+                        <button class="gi-page-btn" type="button" data-jump-book="8">Open Wish Planner &rarr;</button>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
-              <div class="gi-advbook__pane" id="advpane-3" role="tabpanel" aria-labelledby="advtab-3" hidden>
-                <div class="gi-book-spread" id="adv-stream-spread">
+
+              <!-- P5: Chapter III · Version Maintenance -->
+              <div class="gi-advbook__pane" id="advpane-5" role="tabpanel" aria-labelledby="advtab-2" hidden>
+                <div class="gi-book-spread">
+                  <div class="gi-book-half" id="adv-maint-slot"></div>
+                  <div class="gi-book-half">
+                    <div class="gi-folio-box gi-folio-box--stretch">
+                      <h4><span>Pre-Maintenance Prep Guide</span><span class="gi-mini-tag">600 Primos</span></h4>
+                      <p class="gi-folio-lead">Standard HoYoverse downtime lasts ~5 hours and grants <strong>300 + 300 Primogems</strong> in-game mail once servers reopen (AR 5+).</p>
+                      <ul class="gi-prep-list">
+                        <li><strong>Drain Original Resin below 160</strong><span>5h downtime regenerates ~38 Resin; craft Condensed Resin beforehand.</span></li>
+                        <li><strong>Claim Serenitea Pot Currency</strong><span>Collect Realm Currency &amp; Companionship EXP before Tubby caps.</span></li>
+                        <li><strong>Pre-Install Patch Package</strong><span>Download 48h early via HoYoPlay or mobile resource menu.</span></li>
+                        <li><strong>Dispatch 20h Expeditions</strong><span>Sync Mora &amp; Ore runs to finish cleanly right after launch.</span></li>
+                        <li><strong>Claim Battle Pass &amp; Limited Events</strong><span>BP closes shortly before maintenance starts &mdash; pick your tier rewards.</span></li>
+                      </ul>
+                      <div class="gi-prep-foot">
+                        <span>Server Sync</span>
+                        <strong>Auto-synced every 2h &middot; UTC / Local</strong>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- P6: Chapter IV · Special Program Livestream -->
+              <div class="gi-advbook__pane" id="advpane-6" role="tabpanel" aria-labelledby="advtab-3" hidden>
+                <div class="gi-book-spread">
                   <div class="gi-book-half" id="adv-stream-slot"></div>
                   <div class="gi-book-half">
                     <div class="gi-folio-box gi-folio-box--stretch">
                       <h4><span>Special Program Briefing</span><span class="gi-mini-tag">300 Primos</span></h4>
-                      <p class="gi-folio-lead">Each major Genshin Impact version broadcasts a Special Program roughly <strong>10&ndash;12 days before patch launch</strong> on official Twitch &amp; YouTube channels, dropping <strong>3 redemption codes</strong> (100 Primogems each).</p>
+                      <p class="gi-folio-lead">Official Special Programs air roughly <strong>10&ndash;12 days before patch launch</strong> on Twitch &amp; YouTube, revealing new kits, banners, and <strong>3 time-limited codes</strong>.</p>
                       <div class="gi-brief-grid">
                         <div class="gi-brief-tile">
                           <span>Code Drops</span>
@@ -10040,77 +10542,97 @@ html[data-theme="dawn"] #sc-weap-thumbs-row .wsg-pill[aria-selected="true"]{
                         <div class="gi-brief-tile">
                           <span>Redeem Window</span>
                           <strong>~64 Hours</strong>
-                          <small>Expires Monday 04:00 UTC (auto-purged here)</small>
+                          <small>Expires Monday 04:00 UTC (auto-hidden here)</small>
                         </div>
                         <div class="gi-brief-tile">
-                          <span>Typical Format</span>
+                          <span>Runtime</span>
                           <strong>45&ndash;60 Mins</strong>
-                          <small>Trailer, new kits, banners, events &amp; QoL preview</small>
+                          <small>PV trailer, abilities, events &amp; system QoL notes</small>
                         </div>
                         <div class="gi-brief-tile">
                           <span>Replay Archive</span>
                           <strong>YouTube VOD</strong>
-                          <small>Premieres right after the live Twitch broadcast</small>
+                          <small>Premieres right after the live Twitch stream</small>
                         </div>
                       </div>
                       <div class="gi-prep-foot">
-                        <span>Need active codes?</span>
-                        <button class="gi-page-btn" type="button" data-jump-book="4">Open Chapter V &middot; Codes &rarr;</button>
+                        <span>Ready to claim codes?</span>
+                        <button class="gi-page-btn" type="button" data-jump-book="7">Open Chapter V &middot; Codes &rarr;</button>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
-              <div class="gi-advbook__pane" id="advpane-4" role="tabpanel" aria-labelledby="advtab-4" hidden>
-                <div class="gi-book-spread" id="adv-codes-spread">
+
+              <!-- P7: Chapter V · Redemption Codes -->
+              <div class="gi-advbook__pane" id="advpane-7" role="tabpanel" aria-labelledby="advtab-4" hidden>
+                <div class="gi-book-spread">
                   <div class="gi-book-half" id="adv-codes-slot"></div>
                   <div class="gi-book-half">
                     <div class="gi-folio-box gi-folio-box--stretch">
                       <h4><span>How to Redeem Codes</span><span class="gi-mini-tag">AR 10+</span></h4>
-                      <p class="gi-folio-lead">Expired livestream codes are automatically detected against your UTC system clock and hidden so you never waste time copying dead codes.</p>
-                      <ol class="gi-prep-list gi-prep-list--num">
-                        <li><strong>Web Portal (Fastest)</strong><span>Open the official HoYoverse Gift Portal, sign in, pick your server (America / Europe / Asia), paste, and click Redeem.</span></li>
-                        <li><strong>In-Game Settings</strong><span>Press <code>Esc</code> &rarr; <strong>Settings</strong> &rarr; <strong>Account</strong> &rarr; <strong>Redeem Code</strong> (works on PC, Android, PlayStation &amp; Xbox).</span></li>
-                        <li><strong>Collect From Mail</strong><span>Rewards land directly in your in-game mailbox within seconds and remain claimable for 30 days.</span></li>
-                        <li><strong>Standing Evergreen Code</strong><span><code>GENSHINGIFT</code> grants 50 Primogems &amp; 3 Hero's Wit once per account if never redeemed.</span></li>
+                      <p class="gi-folio-lead">Expired livestream codes are automatically checked against your UTC clock and hidden so only valid active rewards appear.</p>
+                      <ol class="gi-prep-list">
+                        <li><strong>Web Portal (Fastest)</strong><span>Open HoYoverse Gift Portal, sign in, select America / Europe / Asia, paste, and hit Redeem.</span></li>
+                        <li><strong>In-Game Menu</strong><span><code>Esc</code> &rarr; <strong>Settings</strong> &rarr; <strong>Account</strong> &rarr; <strong>Redeem Code</strong> (PC, Android, PS5 &amp; Xbox).</span></li>
+                        <li><strong>Claim From Mailbox</strong><span>Rewards arrive in seconds and remain claimable for 30 days.</span></li>
+                        <li><strong>Evergreen Starter Code</strong><span><code>GENSHINGIFT</code> grants 50 Primogems &amp; 3 Hero's Wit once per account.</span></li>
                       </ol>
                       <div class="gi-prep-foot">
                         <a class="gi-page-btn" href="https://genshin.hoyoverse.com/en/gift" target="_blank" rel="noopener noreferrer">Official Redeem Portal &rarr;</a>
-                        <button class="gi-page-btn" type="button" data-jump-book="5">Add to Wish Planner &rarr;</button>
+                        <button class="gi-page-btn" type="button" data-jump-book="8">Wish Planner &rarr;</button>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
-              <div class="gi-advbook__pane" id="advpane-5" role="tabpanel" aria-labelledby="advtab-5" hidden></div>
-              <div class="gi-advbook__pane" id="advpane-6" role="tabpanel" aria-labelledby="advtab-6" hidden>
-                <div class="gi-book-stack" id="adv-domains-slot"></div>
+
+              <!-- P8: Chapter VI · Wishes (1/3) — Personal Planner & Pity Odds -->
+              <div class="gi-advbook__pane gi-advpane--compact" id="advpane-8" role="tabpanel" aria-labelledby="advtab-5" hidden>
+                <div class="gi-book-stack gi-book-stack--tight" id="adv-wish-planner-slot"></div>
+              </div>
+
+              <!-- P9: Chapter VI · Wishes (2/3) — By Patch Income (2-col no-scroll spread!) -->
+              <div class="gi-advbook__pane gi-advpane--compact" id="advpane-9" role="tabpanel" aria-labelledby="advtab-5" hidden>
+                <div class="gi-book-stack gi-book-stack--tight" id="adv-wish-patch-slot"></div>
+              </div>
+
+              <!-- P10: Chapter VI · Wishes (3/3) — All Versions Era Archive (2-col no-scroll spread!) -->
+              <div class="gi-advbook__pane gi-advpane--compact" id="advpane-10" role="tabpanel" aria-labelledby="advtab-5" hidden>
+                <div class="gi-book-stack gi-book-stack--tight" id="adv-wish-overall-slot"></div>
+              </div>
+
+              <!-- P11: Chapter VII · Daily Domains & Companion Tools -->
+              <div class="gi-advbook__pane gi-advpane--compact" id="advpane-11" role="tabpanel" aria-labelledby="advtab-6" hidden>
+                <div class="gi-book-stack gi-book-stack--tight" id="adv-domains-slot"></div>
                 <div class="gi-dom-extra">
-                  <div class="gi-folio-box">
-                    <h4><span>Weekly &amp; Daily Reset Schedule</span><span class="gi-mini-tag">04:00 Server</span></h4>
+                  <div class="gi-folio-box gi-folio-box--sm">
+                    <h4><span>Weekly &amp; Daily Resets</span><span class="gi-mini-tag">04:00 Server</span></h4>
                     <div class="gi-reset-grid">
-                      <div class="gi-reset-item"><span>Daily Reset</span><strong>04:00 AM</strong><small>Commissions, Domains, Check-In &amp; Expeditions</small></div>
-                      <div class="gi-reset-item"><span>Weekly Reset</span><strong>Monday 04:00</strong><small>3&times; half-resin Trounce Domains, Bounties &amp; Requests</small></div>
-                      <div class="gi-reset-item"><span>Resin Cap &amp; Rate</span><strong>200 / 8 min</strong><small>180 Resin/day &middot; Full 0&rarr;200 in 26h 40m</small></div>
-                      <div class="gi-reset-item"><span>Parametric / Pot</span><strong>7d / 72h</strong><small>150 materials &rarr; books/ores &middot; Transient Resin Mon</small></div>
+                      <div class="gi-reset-item"><span>Daily Reset</span><strong>04:00 AM</strong><small>Commissions, Domains &amp; Expeditions</small></div>
+                      <div class="gi-reset-item"><span>Weekly Reset</span><strong>Mon 04:00</strong><small>3&times; half-resin Trounce Domains</small></div>
+                      <div class="gi-reset-item"><span>Resin Rate</span><strong>200 / 8m</strong><small>180/day &middot; Full in 26h 40m</small></div>
+                      <div class="gi-reset-item"><span>Parametric / Pot</span><strong>7d / 72h</strong><small>Transient Resin every Monday</small></div>
                     </div>
                   </div>
-                  <div class="gi-folio-box">
-                    <h4><span>Endgame &amp; Shop Cadence</span><span class="gi-mini-tag">Monthly Cycle</span></h4>
+                  <div class="gi-folio-box gi-folio-box--sm">
+                    <h4><span>Endgame &amp; Shop Cadence</span><span class="gi-mini-tag">Monthly</span></h4>
                     <div class="gi-reset-grid">
-                      <div class="gi-reset-item"><span>Imaginarium Theater</span><strong>1st of Month</strong><small>Up to 800 Primogems + Echo keys</small></div>
-                      <div class="gi-reset-item"><span>Paimon's Bargains</span><strong>1st of Month</strong><small>5 Intertwined + 5 Acquaint Fates (750 Stardust)</small></div>
-                      <div class="gi-reset-item"><span>Spiral Abyss</span><strong>16th of Month</strong><small>Floors 9&ndash;12 &middot; 800 Primogems total</small></div>
-                      <div class="gi-reset-item"><span>Banner Launch Unlock</span><strong>First 7 Days</strong><small>All Talent &amp; Weapon domains open daily</small></div>
+                      <div class="gi-reset-item"><span>Theater</span><strong>1st of Month</strong><small>Up to 800 Primogems + Echoes</small></div>
+                      <div class="gi-reset-item"><span>Stardust Shop</span><strong>1st of Month</strong><small>5 Intertwined + 5 Acquaint Fates</small></div>
+                      <div class="gi-reset-item"><span>Spiral Abyss</span><strong>16th of Month</strong><small>Floors 9&ndash;12 &middot; 800 Primogems</small></div>
+                      <div class="gi-reset-item"><span>New Banner</span><strong>First 7 Days</strong><small>All Talent &amp; Weapon domains open</small></div>
                     </div>
                   </div>
                 </div>
               </div>
-              <div class="gi-advbook__pane" id="advpane-7" role="tabpanel" aria-labelledby="advtab-7" hidden>
+
+              <!-- P12: Chapter VIII · Parchment Notes & Commissions -->
+              <div class="gi-advbook__pane" id="advpane-12" role="tabpanel" aria-labelledby="advtab-7" hidden>
                 <div class="gi-folio-grid gi-folio-grid--full">
                   <div class="gi-folio-box gi-folio-box--stretch">
                     <h4><span>Daily Commissions &amp; Checklists</span><button class="gi-page-btn" id="folio-reset-chk" type="button" style="padding:4px 11px;font-size:10.5px;min-height:28px !important">Reset</button></h4>
-                    <p class="gi-folio-lead">Saved automatically in your browser. Soft parchment SFX plays when turning pages.</p>
+                    <p class="gi-folio-lead">Saved automatically in your browser. Soft paper SFX plays on every turn.</p>
                     <div id="folio-chk-list"></div>
                     <div class="gi-prep-foot" id="folio-chk-summary">
                       <span>Daily Progress</span>
@@ -10119,7 +10641,7 @@ html[data-theme="dawn"] #sc-weap-thumbs-row .wsg-pill[aria-selected="true"]{
                   </div>
                   <div class="gi-folio-box gi-folio-box--stretch">
                     <h4><span>Parchment Field Notes</span><span class="gi-mini-tag" id="folio-save-ind">Saved</span></h4>
-                    <p class="gi-folio-lead">Track banner plans, resin spend goals, boss drops, or artifact strongbox targets.</p>
+                    <p class="gi-folio-lead">Track banner plans, resin spend goals, boss drops, or strongbox targets.</p>
                     <textarea class="gi-folio-notes gi-folio-notes--lined" id="folio-notes-area" placeholder="Example:&#10;- Save pulls for v7.3 Anastasya C0R1&#10;- Farm Finale of the Deep Galleries &amp; Golden Troupe&#10;- Tuesday/Friday: Talent books for Furina, Escoffier &amp; Vodyanitsa&#10;- Monday: 3x half-resin weekly bosses + buy Transient Resin"></textarea>
                     <div class="gi-prep-foot">
                       <span>Auto-saved locally</span>
@@ -10130,20 +10652,25 @@ html[data-theme="dawn"] #sc-weap-thumbs-row .wsg-pill[aria-selected="true"]{
               </div>
             </div>
 
-            <!-- Single Unified Bottom Pager (IDENTICAL across all 8 chapters!) -->
+            <!-- Single Unified Bottom Pager (IDENTICAL level across all 13 pages!) -->
             <div class="gi-advbook__footer" id="gi-advbook-footer">
               <div class="gi-advbook__dots" id="adv-pager-dots" role="group" aria-label="Jump to handbook page"></div>
+              <span class="gi-drag-hint" aria-hidden="true">Drag corners or swipe to turn</span>
               <div class="gi-advbook__pager gi-advbook__pager--unified" aria-label="Page navigation">
                 <button class="gi-page-btn" id="adv-prev-btn-b" type="button" aria-label="Previous handbook page">&larr; Prev</button>
-                <span class="gi-page-folio" id="adv-folio-lbl-b">Page 1 / 8</span>
+                <span class="gi-page-folio" id="adv-folio-lbl-b">Page 1 / 13</span>
                 <button class="gi-page-btn" id="adv-next-btn-b" type="button" aria-label="Next handbook page">Next &rarr;</button>
               </div>
             </div>
 
-            <button class="gi-page-curl gi-page-curl--prev" id="adv-curl-prev" type="button" aria-label="Turn to previous page" title="Turn to previous page"></button>
-            <button class="gi-page-curl gi-page-curl--next" id="adv-curl-next" type="button" aria-label="Turn to next page" title="Turn to next page"></button>
+            <!-- Interactive edge drag strips + bottom peeled dog-ear corner curls -->
+            <div class="gi-edge-zone gi-edge-zone--prev" id="adv-edge-prev" aria-hidden="true" title="Drag right to turn previous page"></div>
+            <div class="gi-edge-zone gi-edge-zone--next" id="adv-edge-next" aria-hidden="true" title="Drag left to turn next page"></div>
+            <button class="gi-page-curl gi-page-curl--prev" id="adv-curl-prev" type="button" aria-label="Turn to previous page" title="Click or drag right to turn previous page"></button>
+            <button class="gi-page-curl gi-page-curl--next" id="adv-curl-next" type="button" aria-label="Turn to next page" title="Click or drag left to turn next page"></button>
           </div>
         </div>
+      </div>
       </div>
 
       <div class="gi-handbook" id="cal-handbook">
@@ -14308,6 +14835,7 @@ const CONFIG = {
         gridEl.appendChild(card);
       }
     });
+    if (typeof window.__syncAdvEventPages === 'function') window.__syncAdvEventPages();
   }
 
   function setupEventCalendar() {
@@ -16069,10 +16597,19 @@ const CONFIG = {
         document.querySelectorAll('#wish-mode-tabs [data-wtab]').forEach((b) => {
           b.setAttribute('aria-selected', String(b === btn));
         });
-        ['planner', 'patch', 'overall'].forEach((t) => {
-          const p = $(`wpanel-${t}`);
-          if (p) p.hidden = t !== state.tab;
-        });
+        const wBookIdx = { planner: 8, patch: 9, overall: 10 };
+        if (typeof window.__setAdvBookPage === 'function' && $('wpanel-planner') && $('wpanel-planner').dataset && $('wpanel-planner').dataset.splitBook === '1') {
+          ['planner', 'patch', 'overall'].forEach((t) => {
+            const p = $(`wpanel-${t}`);
+            if (p) p.hidden = false;
+          });
+          window.__setAdvBookPage(wBookIdx[state.tab] ?? 8, { sound: true });
+        } else {
+          ['planner', 'patch', 'overall'].forEach((t) => {
+            const p = $(`wpanel-${t}`);
+            if (p) p.hidden = t !== state.tab;
+          });
+        }
       });
     });
 
@@ -21521,11 +22058,11 @@ const CONFIG = {
       const h = (typeof location !== 'undefined' ? location.hash : '') || '';
       const mapped = HASH_TO_PAGE[h] || 'genshin';
       const BOOK_HASH_MAP = {
-        '#events': 0, '#banners': 1, '#v73-phase-banners': 1, '#banner-card': 1,
-        '#maintenance': 2, '#maintenance-card': 2,
-        '#livestream': 3, '#stream-card': 3,
-        '#codes': 4, '#codes-panel': 4,
-        '#wishes': 5, '#domains': 6, '#parchment': 7
+        '#events': 0, '#banners': 3, '#v73-phase-banners': 3, '#banner-card': 4,
+        '#maintenance': 5, '#maintenance-card': 5,
+        '#livestream': 6, '#stream-card': 6,
+        '#codes': 7, '#codes-panel': 7,
+        '#wishes': 8, '#domains': 11, '#parchment': 12
       };
       if (h in BOOK_HASH_MAP && typeof window.__setAdvBookPage === 'function') {
         switchPage('genshin', { updateHash: false, instant, scrollToTop: false });
@@ -21543,11 +22080,11 @@ const CONFIG = {
       if (!a || a.hasAttribute('data-go-page')) return;
       const href = a.getAttribute('href') || '';
       const BOOK_LINK_MAP = {
-        '#events': 0, '#banners': 1, '#v73-phase-banners': 1, '#banner-card': 1,
-        '#maintenance': 2, '#maintenance-card': 2,
-        '#livestream': 3, '#stream-card': 3,
-        '#codes': 4, '#codes-panel': 4,
-        '#wishes': 5, '#domains': 6, '#parchment': 7
+        '#events': 0, '#banners': 3, '#v73-phase-banners': 3, '#banner-card': 4,
+        '#maintenance': 5, '#maintenance-card': 5,
+        '#livestream': 6, '#stream-card': 6,
+        '#codes': 7, '#codes-panel': 7,
+        '#wishes': 8, '#domains': 11, '#parchment': 12
       };
       if (href in BOOK_LINK_MAP && typeof window.__setAdvBookPage === 'function') {
         e.preventDefault();
@@ -21759,86 +22296,124 @@ const CONFIG = {
 
   function setupUnifiedHandbook() {
     const outer = $('gi-advbook-outer');
+    const cover = $('gi-advbook-cover');
+    const ribbon = $('gi-advbook-ribbon');
+    const deskShadow = $('gi-advbook-desk-shadow');
     const sheet = $('gi-advbook-sheet');
     if (!outer || !sheet) return;
 
-    const CHAPTERS = [
-      { idx: 0, short: 'Events',      roman: 'I',    badge: 'v7.3 Timeline',      title: 'Chapter I · Event Chronicle' },
-      { idx: 1, short: 'Banners',     roman: 'II',   badge: 'Event Wishes',       title: 'Chapter II · Event Wish Banners' },
-      { idx: 2, short: 'Maintenance', roman: 'III',  badge: 'Update Downtime',    title: 'Chapter III · Version Maintenance' },
-      { idx: 3, short: 'Livestream',  roman: 'IV',   badge: 'Special Program',    title: 'Chapter IV · Special Program' },
-      { idx: 4, short: 'Codes',       roman: 'V',    badge: 'Auto-Synced 2h',     title: 'Chapter V · Redemption Codes' },
-      { idx: 5, short: 'Wishes',      roman: 'VI',   badge: 'Pity & Odds',        title: 'Chapter VI · Wishes & Pity Planner' },
-      { idx: 6, short: 'Domains',     roman: 'VII',  badge: 'Daily Companion',    title: 'Chapter VII · Daily Domains & Trackers' },
-      { idx: 7, short: 'Parchment',   roman: 'VIII', badge: 'Local Journal',      title: 'Chapter VIII · Parchment Notes & Commissions' }
+    // 13 self-contained ZERO-SCROLL spreads grouped cleanly under 8 left-edge bookmark tabs
+    const PAGES = [
+      { idx: 0,  chap: 0, sub: 'Timeline',      badge: 'Events · 1/3',     title: 'Chapter I · Event Chronicle' },
+      { idx: 1,  chap: 0, sub: 'Cards 1–6',     badge: 'Events · 2/3',     title: 'Chapter I · Event Cards (I)' },
+      { idx: 2,  chap: 0, sub: 'Cards 7+',      badge: 'Events · 3/3',     title: 'Chapter I · Event Cards (II)' },
+      { idx: 3,  chap: 1, sub: 'Lineup',        badge: 'Banners · 1/2',    title: 'Chapter II · Event Wish Banners' },
+      { idx: 4,  chap: 1, sub: 'Countdown',     badge: 'Banners · 2/2',    title: 'Chapter II · Banner Countdown & Rules' },
+      { idx: 5,  chap: 2, sub: 'Downtime',      badge: 'Update Timer',     title: 'Chapter III · Version Maintenance' },
+      { idx: 6,  chap: 3, sub: 'Broadcast',     badge: 'Special Program',  title: 'Chapter IV · Special Program' },
+      { idx: 7,  chap: 4, sub: 'Active Codes',  badge: 'Auto-Synced 2h',   title: 'Chapter V · Redemption Codes' },
+      { idx: 8,  chap: 5, sub: 'Planner',       badge: 'Wishes · 1/3',     title: 'Chapter VI · Personal Wish Planner' },
+      { idx: 9,  chap: 5, sub: 'By Patch',      badge: 'Wishes · 2/3',     title: 'Chapter VI · Patch Primogem Income' },
+      { idx: 10, chap: 5, sub: 'All Eras',      badge: 'Wishes · 3/3',     title: 'Chapter VI · All Versions Archive' },
+      { idx: 11, chap: 6, sub: 'Domains',       badge: 'Daily Companion',  title: 'Chapter VII · Daily Domains & Trackers' },
+      { idx: 12, chap: 7, sub: 'Journal',       badge: 'Local Notes',      title: 'Chapter VIII · Parchment Notes & Commissions' }
     ];
 
-    // Mount Chapter I: Events
+    // Mount Chapter I: Split Gantt Timeline (P0) vs Event Cards (P1: 1-6, P2: 7+)
     const oldCalBook = $('cal-handbook');
-    const pane0 = $('advpane-0');
-    if (oldCalBook && pane0) {
+    const evTimeSlot = $('adv-ev-timeline-slot');
+    const calGridSrc = $('cal-grid');
+    if (oldCalBook && evTimeSlot) {
       const pagesWrap = oldCalBook.querySelector('.gi-handbook__pages') || oldCalBook;
       Array.from(pagesWrap.children).forEach((ch) => {
+        if (ch.id === 'cal-grid') return;
         if (!ch.classList.contains('gi-handbook__header') && !ch.classList.contains('gi-handbook__tabs') && !ch.classList.contains('gi-handbook__corner') && !ch.classList.contains('gi-handbook__key')) {
-          pane0.appendChild(ch);
+          evTimeSlot.appendChild(ch);
         }
       });
+      if (calGridSrc) calGridSrc.hidden = true;
       oldCalBook.hidden = true;
       oldCalBook.style.display = 'none';
     }
 
-    // Mount Chapter II: Banners (#v73-phase-banners + #banner-card)
-    const bannerSlot = $('adv-banners-slot');
-    if (bannerSlot) {
-      if ($('v73-phase-banners')) bannerSlot.appendChild($('v73-phase-banners'));
-      if ($('banner-card')) bannerSlot.appendChild($('banner-card'));
+    function syncSplitEventCards() {
+      const src = $('cal-grid');
+      const gA = $('adv-cal-grid-a');
+      const gB = $('adv-cal-grid-b');
+      const lblA = $('adv-ev-lbl-a');
+      const lblB = $('adv-ev-lbl-b');
+      const emptyB = $('adv-ev-empty-b');
+      if (!src || !gA || !gB) return;
+      const cards = Array.from(src.children);
+      gA.innerHTML = '';
+      gB.innerHTML = '';
+      const perPage = 6;
+      cards.slice(0, perPage).forEach((c) => {
+        const cl = typeof c.cloneNode === 'function' ? c.cloneNode(true) : c;
+        if (cl.removeAttribute) cl.removeAttribute('id');
+        gA.appendChild(cl);
+      });
+      const rest = cards.slice(perPage, perPage * 2);
+      rest.forEach((c) => {
+        const cl = typeof c.cloneNode === 'function' ? c.cloneNode(true) : c;
+        if (cl.removeAttribute) cl.removeAttribute('id');
+        gB.appendChild(cl);
+      });
+      if (lblA) lblA.textContent = cards.length ? ('Events 1–' + Math.min(perPage, cards.length) + ' of ' + cards.length) : 'No matching events';
+      if (lblB) lblB.textContent = rest.length ? ('Events ' + (perPage + 1) + '–' + (perPage + rest.length) + ' of ' + cards.length) : 'No additional events';
+      if (emptyB) emptyB.hidden = rest.length > 0;
     }
+    window.__syncAdvEventPages = syncSplitEventCards;
+    syncSplitEventCards();
 
-    // Mount Chapter III: Maintenance (#maintenance-card)
-    const maintSlot = $('adv-maint-slot');
-    if (maintSlot && $('maintenance-card')) maintSlot.appendChild($('maintenance-card'));
+    // Mount Chapter II: Split Banners Lineup (P3) & Live Banner Countdown (P4)
+    if ($('adv-banners-slot') && $('v73-phase-banners')) $('adv-banners-slot').appendChild($('v73-phase-banners'));
+    if ($('adv-banner-timer-slot') && $('banner-card')) $('adv-banner-timer-slot').appendChild($('banner-card'));
 
-    // Mount Chapter IV: Livestream (#stream-card)
-    const streamSlot = $('adv-stream-slot');
-    if (streamSlot && $('stream-card')) streamSlot.appendChild($('stream-card'));
-
-    // Mount Chapter V: Redemption Codes (#codes-panel)
-    const codesSlot = $('adv-codes-slot');
-    if (codesSlot && $('codes-panel')) codesSlot.appendChild($('codes-panel'));
-
-    // Hide the emptied #livestream section shell so nothing duplicates below the book
+    // Mount Chapters III, IV, V (Maintenance P5, Livestream P6, Codes P7)
+    if ($('adv-maint-slot') && $('maintenance-card')) $('adv-maint-slot').appendChild($('maintenance-card'));
+    if ($('adv-stream-slot') && $('stream-card')) $('adv-stream-slot').appendChild($('stream-card'));
+    if ($('adv-codes-slot') && $('codes-panel')) $('adv-codes-slot').appendChild($('codes-panel'));
     const liveSec = $('livestream');
     if (liveSec) {
       if (liveSec.dataset) liveSec.dataset.embeddedInBook = '1';
       liveSec.classList.add('spa-hidden');
     }
 
-    // Mount Chapter VI: Wishes & Pity Planner
-    const oldWishBook = $('wish-handbook');
-    const pane5 = $('advpane-5');
+    // Mount Chapter VI: Split Wishes across 3 dedicated ZERO-SCROLL pages (P8 Planner, P9 Patch, P10 All Eras)
+    const wishShell = $('wish-shell');
+    const wpPlan = $('wpanel-planner');
+    const wpPatch = $('wpanel-patch');
+    const wpOverall = $('wpanel-overall');
+    if ($('adv-wish-planner-slot') && wishShell) {
+      const topbar = wishShell.querySelector('.wish-topbar');
+      if (topbar) $('adv-wish-planner-slot').appendChild(topbar);
+      if (wpPlan) { wpPlan.hidden = false; if (wpPlan.dataset) wpPlan.dataset.splitBook = '1'; $('adv-wish-planner-slot').appendChild(wpPlan); }
+    }
+    if ($('adv-wish-patch-slot') && wpPatch) {
+      wpPatch.hidden = false;
+      if (wpPatch.dataset) wpPatch.dataset.splitBook = '1';
+      $('adv-wish-patch-slot').appendChild(wpPatch);
+    }
+    if ($('adv-wish-overall-slot') && wpOverall) {
+      wpOverall.hidden = false;
+      if (wpOverall.dataset) wpOverall.dataset.splitBook = '1';
+      $('adv-wish-overall-slot').appendChild(wpOverall);
+    }
     const wishSec = $('wishes');
-    if (oldWishBook && pane5) {
-      const wPages = oldWishBook.querySelector('.gi-handbook__pages') || oldWishBook;
-      Array.from(wPages.children).forEach((ch) => {
-        if (!ch.classList.contains('gi-handbook__header') && !ch.classList.contains('gi-handbook__tabs') && !ch.classList.contains('gi-handbook__corner') && !ch.classList.contains('gi-handbook__key')) {
-          pane5.appendChild(ch);
-        }
-      });
-      if (wishSec) {
-        if (wishSec.dataset) wishSec.dataset.embeddedInBook = '1';
-        wishSec.classList.add('spa-hidden');
-      }
+    if (wishSec) {
+      if (wishSec.dataset) wishSec.dataset.embeddedInBook = '1';
+      wishSec.classList.add('spa-hidden');
     }
 
-    // Mount Chapter VII: Daily Domains & Trackers
-    const domSlot = $('adv-domains-slot');
-    const compSuite = $('gi-companion-suite');
-    if (compSuite && domSlot) domSlot.appendChild(compSuite);
+    // Mount Chapter VII: Daily Domains & Companion Tools (P11)
+    if ($('adv-domains-slot') && $('gi-companion-suite')) $('adv-domains-slot').appendChild($('gi-companion-suite'));
 
     let current = 0;
-    const tabs = CHAPTERS.map((c) => $('advtab-' + c.idx)).filter(Boolean);
-    const panes = CHAPTERS.map((c) => $('advpane-' + c.idx));
+    const chapTabs = [0,1,2,3,4,5,6,7].map((i) => $('advtab-' + i)).filter(Boolean);
+    const panes = PAGES.map((p) => $('advpane-' + p.idx));
     const heading = $('gi-advbook-heading');
+    const subPillsWrap = $('adv-subpills');
     const chapBadge = $('adv-chap-badge');
     const lblB = $('adv-folio-lbl-b');
     const prevBtn = $('adv-prev-btn-b');
@@ -21846,152 +22421,329 @@ const CONFIG = {
     const dotsWrap = $('adv-pager-dots');
     const bodyEl = $('gi-advbook-body');
     const flipStage = $('gi-advbook-flipstage');
-    const flipUnderL = $('gi-flip-under-l');
-    const flipUnderR = $('gi-flip-under-r');
-    const flipFront = $('gi-flip-front');
-    const flipBack = $('gi-flip-back');
-    const ghost1 = $('gi-flip-ghost-1');
-    const ghost2 = $('gi-flip-ghost-2');
+    const underL = $('gi-flip-under-l');
+    const underR = $('gi-flip-under-r');
+    const castL = $('gi-flip-cast-l');
+    const castR = $('gi-flip-cast-r');
+    const leafInner = $('gi-leaf-inner');
+    const leafOuter = $('gi-leaf-outer');
+    const lfInF = $('gi-lf-in-f');
+    const lfInB = $('gi-lf-in-b');
+    const lfOutF = $('gi-lf-out-f');
+    const lfOutB = $('gi-lf-out-b');
+    const sheenIn = $('gi-lsheen-in');
+    const sheenOut = $('gi-lsheen-out');
+    const riffles = [$('gi-riffle-1'), $('gi-riffle-2'), $('gi-riffle-3')].filter(Boolean);
     const curlPrev = $('adv-curl-prev');
     const curlNext = $('adv-curl-next');
+    const edgePrev = $('adv-edge-prev');
+    const edgeNext = $('adv-edge-next');
     const STAR_SVG = '<span class="gi-advbook__star" aria-hidden="true"><svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor"><path d="M10 1.2l2.1 6.7L18.8 10l-6.7 2.1L10 18.8l-2.1-6.7L1.2 10l6.7-2.1L10 1.2z"/></svg></span>';
 
-    // Build clickable chapter dot indicators inside the unified bottom pager
+    // Unified bottom pager dots (grouped with tiny divider gap between chapters)
     const dotBtns = [];
     if (dotsWrap) {
       dotsWrap.innerHTML = '';
-      CHAPTERS.forEach((c) => {
+      PAGES.forEach((pg, i) => {
+        if (i > 0 && pg.chap !== PAGES[i - 1].chap) {
+          const gap = document.createElement('span');
+          gap.className = 'gi-pdot-sep';
+          gap.setAttribute('aria-hidden', 'true');
+          dotsWrap.appendChild(gap);
+        }
         const d = document.createElement('button');
         d.type = 'button';
         d.className = 'gi-pdot';
-        d.setAttribute('aria-label', 'Go to ' + c.short + ' (Page ' + (c.idx + 1) + ' of ' + CHAPTERS.length + ')');
-        d.title = (c.idx + 1) + '. ' + c.short;
-        d.setAttribute('aria-current', c.idx === 0 ? 'page' : 'false');
-        d.addEventListener('click', () => setPage(c.idx, { sound: true }));
+        d.setAttribute('aria-label', 'Go to Page ' + (i + 1) + ': ' + pg.sub);
+        d.title = (i + 1) + '. ' + pg.badge + ' · ' + pg.sub;
+        d.setAttribute('aria-current', i === 0 ? 'page' : 'false');
+        d.addEventListener('click', () => setPage(i, { sound: true }));
         dotsWrap.appendChild(d);
         dotBtns.push(d);
       });
     }
 
-    // Clone real chapter DOM half cleanly (stripping id attrs so zero duplicate DOM IDs ever exist!)
-    function makeHalfSnapshot(chIdx, side) {
-      const wrap = document.createElement('div');
-      wrap.className = 'gi-snap-clip gi-snap-clip--' + side;
-      const src = panes[chIdx];
-      if (src && typeof src.cloneNode === 'function') {
-        const clone = src.cloneNode(true);
-        clone.hidden = false;
-        clone.removeAttribute('id');
-        if (typeof clone.querySelectorAll === 'function') {
-          clone.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
-        }
-        clone.className = 'gi-snap-full';
-        const scrollTop = src.scrollTop || 0;
-        if (scrollTop > 0 && clone.style) clone.style.marginTop = (-scrollTop) + 'px';
-        wrap.appendChild(clone);
-      } else {
-        const ch = CHAPTERS[chIdx] || CHAPTERS[0];
-        const fallback = document.createElement('div');
-        fallback.className = 'gi-leaf-folio';
-        fallback.innerHTML = '<span class="gi-leaf-roman">CHAPTER ' + ch.roman + '</span><strong class="gi-leaf-title">' + ch.short + '</strong>';
-        wrap.appendChild(fallback);
+    // Clone real chapter DOM cleanly with all id attributes stripped (zero duplicate DOM IDs!)
+    function clonePaneClean(pgIdx) {
+      const src = panes[pgIdx];
+      if (!src || typeof src.cloneNode !== 'function') {
+        const fb = document.createElement('div');
+        fb.className = 'gi-snap-fallback';
+        fb.textContent = (PAGES[pgIdx] && PAGES[pgIdx].title) || '';
+        return fb;
       }
-      const tag = document.createElement('span');
-      tag.className = 'gi-snap-folio';
-      tag.textContent = 'Ch. ' + CHAPTERS[chIdx].roman + ' · ' + CHAPTERS[chIdx].short;
-      wrap.appendChild(tag);
-      return wrap;
+      const cl = src.cloneNode(true);
+      cl.hidden = false;
+      cl.removeAttribute('id');
+      if (typeof cl.querySelectorAll === 'function') {
+        cl.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+      }
+      cl.className = 'gi-snap-pane';
+      return cl;
+    }
+
+    function fillSlice(host, pgIdx, offsetPct, widthPct) {
+      if (!host) return;
+      host.innerHTML = '';
+      const cl = clonePaneClean(pgIdx);
+      cl.style.position = 'absolute';
+      cl.style.top = '0';
+      cl.style.left = offsetPct + '%';
+      cl.style.width = widthPct + '%';
+      cl.style.height = '100%';
+      cl.style.pointerEvents = 'none';
+      host.appendChild(cl);
     }
 
     function updateStackThickness(targetIdx) {
-      const ratio = CHAPTERS.length > 1 ? targetIdx / (CHAPTERS.length - 1) : 0;
-      const leftPx = Math.round(2 + ratio * 10);
-      const rightPx = Math.round(12 - ratio * 10);
+      const ratio = PAGES.length > 1 ? targetIdx / (PAGES.length - 1) : 0;
+      const leftPx = Math.round(2 + ratio * 12);
+      const rightPx = Math.round(14 - ratio * 12);
       if (outer.style && typeof outer.style.setProperty === 'function') {
         outer.style.setProperty('--stack-left', leftPx + 'px');
         outer.style.setProperty('--stack-right', rightPx + 'px');
       }
     }
 
-    function applyPageDOM(targetIdx) {
-      tabs.forEach((b, i) => b.setAttribute('aria-selected', String(i === targetIdx)));
-      dotBtns.forEach((d, i) => d.setAttribute('aria-current', i === targetIdx ? 'page' : 'false'));
-      panes.forEach((p, i) => {
-        if (!p) return;
-        p.hidden = i !== targetIdx;
-        if (i === targetIdx && typeof p.scrollTop === 'number') p.scrollTop = 0;
+    function renderSubPills(pg) {
+      if (!subPillsWrap) return;
+      const siblings = PAGES.filter((x) => x.chap === pg.chap);
+      subPillsWrap.innerHTML = '';
+      if (siblings.length <= 1) { subPillsWrap.hidden = true; return; }
+      subPillsWrap.hidden = false;
+      siblings.forEach((s) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'gi-subpill';
+        b.textContent = s.sub;
+        b.setAttribute('aria-pressed', String(s.idx === pg.idx));
+        b.addEventListener('click', () => setPage(s.idx, { sound: true }));
+        subPillsWrap.appendChild(b);
       });
-      const ch = CHAPTERS[targetIdx] || CHAPTERS[0];
-      if (heading) heading.innerHTML = STAR_SVG + '<span>' + ch.title + '</span>';
-      if (chapBadge) chapBadge.textContent = ch.badge;
-      if (lblB) lblB.textContent = 'Page ' + (targetIdx + 1) + ' / ' + CHAPTERS.length;
+    }
+
+    function applyPageDOM(targetIdx) {
+      const pg = PAGES[targetIdx] || PAGES[0];
+      chapTabs.forEach((b) => {
+        b.setAttribute('aria-selected', String(Number(b.dataset.advChap) === pg.chap));
+      });
+      dotBtns.forEach((d, i) => d.setAttribute('aria-current', i === targetIdx ? 'page' : 'false'));
+      panes.forEach((p, i) => { if (p) p.hidden = i !== targetIdx; });
+      if (heading) heading.innerHTML = STAR_SVG + '<span>' + pg.title + '</span>';
+      if (chapBadge) chapBadge.textContent = pg.badge;
+      renderSubPills(pg);
+      if (lblB) lblB.textContent = 'Page ' + (targetIdx + 1) + ' / ' + PAGES.length;
       if (prevBtn) prevBtn.disabled = targetIdx === 0;
-      if (nextBtn) nextBtn.disabled = targetIdx === CHAPTERS.length - 1;
+      if (nextBtn) nextBtn.disabled = targetIdx === PAGES.length - 1;
       if (curlPrev) curlPrev.hidden = targetIdx === 0;
-      if (curlNext) curlNext.hidden = targetIdx === CHAPTERS.length - 1;
+      if (curlNext) curlNext.hidden = targetIdx === PAGES.length - 1;
+      if (edgePrev) edgePrev.hidden = targetIdx === 0;
+      if (edgeNext) edgeNext.hidden = targetIdx === PAGES.length - 1;
+      // Sync Wish top mode pills visually when navigating pages 8/9/10
+      const wTabName = targetIdx === 8 ? 'planner' : (targetIdx === 9 ? 'patch' : (targetIdx === 10 ? 'overall' : ''));
+      if (wTabName) {
+        document.querySelectorAll('#wish-mode-tabs [data-wtab]').forEach((b) => {
+          b.setAttribute('aria-selected', String(b.getAttribute('data-wtab') === wTabName));
+        });
+      }
       updateStackThickness(targetIdx);
     }
 
-    let flipEndTimer = null;
+    // ---- Compound-Hinge Curved 3D Book Physics Engine (rAF + Live Drag!) ----
+    const hasRAF = typeof requestAnimationFrame === 'function';
+    const easeBook = (t) => {
+      // Smooth S-curve with gentle cushioned landing like real cotton paper
+      return t < 0.5
+        ? 4 * t * t * t
+        : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    };
+
+    let animState = null; // { dir, fromIdx, toIdx, p, targetP, dragging, startTs, dur, rafId, riffleCount, fallbackTimer }
+
+    function clearMovingTransforms() {
+      if (cover && cover.style) cover.style.transform = '';
+      if (ribbon && ribbon.style) ribbon.style.transform = '';
+      if (deskShadow && deskShadow.style) { deskShadow.style.transform = ''; deskShadow.style.opacity = ''; }
+      if (leafInner && leafInner.style) leafInner.style.transform = '';
+      if (leafOuter && leafOuter.style) leafOuter.style.transform = '';
+      riffles.forEach((r) => { r.hidden = true; if (r.style) r.style.transform = ''; });
+    }
+
+    function teardownStage() {
+      if (flipStage) flipStage.classList.remove('is-active', 'is-dir-next', 'is-dir-prev');
+      if (bodyEl) bodyEl.classList.remove('is-flipping');
+      [underL, underR, lfInF, lfInB, lfOutF, lfOutB].forEach((el) => { if (el) el.innerHTML = ''; });
+      clearMovingTransforms();
+    }
+
+    function prepareStage(dir, fromIdx, toIdx, riffleCount) {
+      if (!flipStage || !leafInner || !leafOuter) return false;
+      flipStage.classList.remove('is-dir-next', 'is-dir-prev');
+      flipStage.classList.add('is-active', dir === 'next' ? 'is-dir-next' : 'is-dir-prev');
+      if (bodyEl) bodyEl.classList.add('is-flipping');
+
+      if (dir === 'next') {
+        // Stationary left = outgoing left half; stationary right = incoming right half (revealed underneath!)
+        fillSlice(underL, fromIdx, 0, 200);
+        fillSlice(underR, toIdx, -100, 200);
+        // Inner segment (50%..75% of full spread): 25% total width -> pane width = 400%
+        fillSlice(lfInF, fromIdx, -200, 400);
+        fillSlice(lfInB, toIdx, -100, 400);
+        // Outer curled flap (75%..100% of full spread)
+        fillSlice(lfOutF, fromIdx, -300, 400);
+        fillSlice(lfOutB, toIdx, 0, 400);
+      } else {
+        // Reverse turn (Left -> Right): stationary left = incoming left half; right = outgoing right half
+        fillSlice(underL, toIdx, 0, 200);
+        fillSlice(underR, fromIdx, -100, 200);
+        // Inner segment (25%..50% of full spread)
+        fillSlice(lfInF, fromIdx, -100, 400);
+        fillSlice(lfInB, toIdx, -200, 400);
+        // Outer curled flap (0%..25% of full spread)
+        fillSlice(lfOutF, fromIdx, 0, 400);
+        fillSlice(lfOutB, toIdx, -300, 400);
+      }
+
+      riffles.forEach((r, i) => {
+        r.hidden = i >= riffleCount;
+        r.classList.toggle('is-next', dir === 'next');
+        r.classList.toggle('is-prev', dir === 'prev');
+      });
+      return true;
+    }
+
+    function renderFlipFrame(dir, p, riffleCount) {
+      const clamped = Math.max(0, Math.min(1, p));
+      const sign = dir === 'next' ? -1 : 1;
+      const arch = Math.sin(Math.PI * clamped);          // 0 -> 1 -> 0 smoothly
+      const dragBend = Math.sin(Math.PI * clamped * 1.45) * Math.sin(Math.PI * clamped); // trails lifting edge, then kisses down!
+
+      const mainDeg = sign * 180 * clamped;
+      const outerBendDeg = -sign * (dragBend * 28 + arch * 10); // authentic supple paper bend!
+      const liftZ = arch * 26;
+      const pitchX = arch * 2.2;
+
+      if (leafInner && leafInner.style) {
+        leafInner.style.transform = 'translateZ(' + liftZ.toFixed(1) + 'px) rotateX(' + pitchX.toFixed(2) + 'deg) rotateY(' + mainDeg.toFixed(2) + 'deg)';
+      }
+      if (leafOuter && leafOuter.style) {
+        leafOuter.style.transform = 'rotateY(' + outerBendDeg.toFixed(2) + 'deg)';
+      }
+
+      // Dynamic curvature sheen across inner & outer flexible halves
+      const sheenAlpha = (arch * 0.44).toFixed(3);
+      if (sheenIn && sheenIn.style) sheenIn.style.opacity = sheenAlpha;
+      if (sheenOut && sheenOut.style) sheenOut.style.opacity = (arch * 0.62).toFixed(3);
+
+      // Dynamic cast shadows sweeping across left & right base pages
+      const shadowL = dir === 'next' ? Math.max(0, (clamped - 0.18) * arch * 0.85) : Math.max(0, (1 - clamped) * arch * 0.9);
+      const shadowR = dir === 'next' ? Math.max(0, (1 - clamped) * arch * 0.9) : Math.max(0, (clamped - 0.18) * arch * 0.85);
+      if (castL && castL.style) castL.style.opacity = shadowL.toFixed(3);
+      if (castR && castR.style) castR.style.opacity = shadowR.toFixed(3);
+
+      // MOVING BOOK: Whole leather hardcover breathes, tilts & shifts weight across the desk!
+      const bookTiltY = sign * arch * 2.1 * (clamped < 0.5 ? 1 : -0.55);
+      const bookTiltX = arch * 2.2;
+      const bookLiftY = -arch * 4;
+      const bookScale = 1 + arch * 0.005;
+      if (cover && cover.style) {
+        cover.style.transform = 'translateY(' + bookLiftY.toFixed(2) + 'px) rotateX(' + bookTiltX.toFixed(2) + 'deg) rotateY(' + bookTiltY.toFixed(2) + 'deg) scale(' + bookScale.toFixed(4) + ')';
+      }
+      if (deskShadow && deskShadow.style) {
+        const dx = -sign * arch * 16;
+        deskShadow.style.transform = 'translateX(' + dx.toFixed(1) + 'px) scale(' + (1 + arch * 0.025).toFixed(4) + ')';
+        deskShadow.style.opacity = (0.52 + arch * 0.28).toFixed(3);
+      }
+      // Subtle silk ribbon breeze sway!
+      if (ribbon && ribbon.style) {
+        const sway = sign * Math.sin(Math.PI * clamped * 1.6) * 7.5;
+        ribbon.style.transform = 'translateX(-50%) rotate(' + sway.toFixed(2) + 'deg)';
+      }
+
+      // Lightweight trailing riffle sheets on multi-page jumps
+      for (let i = 0; i < riffles.length; i++) {
+        const r = riffles[i];
+        if (i >= riffleCount) continue;
+        const offset = (i + 1) * 0.11;
+        const rp = Math.max(0, Math.min(1, (clamped - offset) / (1 - offset)));
+        const rArch = Math.sin(Math.PI * rp);
+        if (r.style) {
+          r.style.opacity = (rArch * 0.88).toFixed(3);
+          r.style.transform = 'translateZ(' + (rArch * 14).toFixed(1) + 'px) rotateY(' + (sign * 180 * rp).toFixed(1) + 'deg)';
+        }
+      }
+    }
+
+    function cancelActiveAnim(commitTarget) {
+      if (!animState) return;
+      if (animState.fallbackTimer) clearTimeout(animState.fallbackTimer);
+      const st = animState;
+      animState = null;
+      if (commitTarget) {
+        current = st.toIdx;
+        applyPageDOM(current);
+      }
+      teardownStage();
+    }
+
+    function runTurnAnimation(dir, fromIdx, toIdx, startP, targetP, durMs, riffleCount) {
+      const startTime = Date.now();
+      animState = { dir, fromIdx, toIdx, p: startP, targetP, dragging: false, riffleCount, fallbackTimer: null };
+      renderFlipFrame(dir, startP, riffleCount);
+
+      const finish = () => {
+        if (!animState || animState.fromIdx !== fromIdx || animState.toIdx !== toIdx) return;
+        const commit = targetP >= 0.5;
+        animState = null;
+        if (commit) {
+          current = toIdx;
+          applyPageDOM(current);
+        } else {
+          current = fromIdx;
+          applyPageDOM(current);
+        }
+        teardownStage();
+      };
+
+      // Safety fallback ensures completion even in headless/background tabs
+      animState.fallbackTimer = setTimeout(finish, durMs + 60);
+
+      if (hasRAF) {
+        const step = () => {
+          if (!animState || animState.dragging) return;
+          const raw = Math.min(1, (Date.now() - startTime) / durMs);
+          const curP = startP + (targetP - startP) * easeBook(raw);
+          animState.p = curP;
+          renderFlipFrame(dir, curP, riffleCount);
+          if (raw < 1) {
+            requestAnimationFrame(step);
+          } else {
+            if (animState.fallbackTimer) clearTimeout(animState.fallbackTimer);
+            finish();
+          }
+        };
+        requestAnimationFrame(step);
+      }
+    }
+
     function setPage(nextIdx, opts = {}) {
-      const clamped = Math.max(0, Math.min(CHAPTERS.length - 1, Number(nextIdx)));
+      const clamped = Math.max(0, Math.min(PAGES.length - 1, Number(nextIdx)));
+      if (animState) cancelActiveAnim(true);
       const prevIdx = current;
       const delta = Math.abs(clamped - prevIdx);
       const dir = clamped > prevIdx ? 'next' : (clamped < prevIdx ? 'prev' : '');
       current = clamped;
 
-      if (flipEndTimer) { clearTimeout(flipEndTimer); flipEndTimer = null; }
-
       const reduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const canFlip = Boolean(dir && opts.animate !== false && !reduced && flipStage && flipFront && flipBack && flipUnderL && flipUnderR);
+      const shouldFlip = Boolean(dir && opts.animate !== false && !reduced && flipStage && leafInner && leafOuter);
 
-      if (canFlip) {
-        flipFront.innerHTML = '';
-        flipBack.innerHTML = '';
-        flipUnderL.innerHTML = '';
-        flipUnderR.innerHTML = '';
-
-        if (dir === 'next') {
-          // True physical open-book turn (Right -> Left):
-          // Left base = outgoing left half; Right base = incoming right half (already revealed beneath lifting sheet!)
-          // Turning leaf front = outgoing right half; back = incoming left half!
-          flipUnderL.appendChild(makeHalfSnapshot(prevIdx, 'left'));
-          flipUnderR.appendChild(makeHalfSnapshot(current, 'right'));
-          flipFront.appendChild(makeHalfSnapshot(prevIdx, 'right'));
-          flipBack.appendChild(makeHalfSnapshot(current, 'left'));
-        } else {
-          // Reverse physical turn (Left -> Right):
-          flipUnderL.appendChild(makeHalfSnapshot(current, 'left'));
-          flipUnderR.appendChild(makeHalfSnapshot(prevIdx, 'right'));
-          flipFront.appendChild(makeHalfSnapshot(prevIdx, 'left'));
-          flipBack.appendChild(makeHalfSnapshot(current, 'right'));
-        }
-
-        // Swap live DOM immediately underneath the opaque flipstage so state & timers are crisp
+      if (shouldFlip) {
+        const riffleCount = delta >= 4 ? 3 : (delta >= 2 ? 2 : 0);
+        prepareStage(dir, prevIdx, current, riffleCount);
         applyPageDOM(current);
-
-        // Multi-leaf cascade flutter when jumping multiple chapters
-        const multi = delta >= 2;
-        if (ghost1) ghost1.hidden = !multi;
-        if (ghost2) ghost2.hidden = delta < 3;
-
-        flipStage.classList.remove('is-turning-next', 'is-turning-prev', 'is-multi');
-        if (bodyEl) bodyEl.classList.add('is-flipping');
-        void flipStage.offsetWidth;
-        flipStage.classList.add(dir === 'next' ? 'is-turning-next' : 'is-turning-prev');
-        if (multi) flipStage.classList.add('is-multi');
-
-        flipEndTimer = setTimeout(() => {
-          flipStage.classList.remove('is-turning-next', 'is-turning-prev', 'is-multi');
-          if (bodyEl) bodyEl.classList.remove('is-flipping');
-          flipFront.innerHTML = '';
-          flipBack.innerHTML = '';
-          flipUnderL.innerHTML = '';
-          flipUnderR.innerHTML = '';
-        }, multi ? 860 : 760);
+        runTurnAnimation(dir, prevIdx, current, 0, 1, riffleCount ? 780 : 660, riffleCount);
       } else {
-        if (flipStage) flipStage.classList.remove('is-turning-next', 'is-turning-prev', 'is-multi');
-        if (bodyEl) bodyEl.classList.remove('is-flipping');
+        teardownStage();
         applyPageDOM(current);
       }
 
@@ -22000,17 +22752,118 @@ const CONFIG = {
       }
     }
 
-    tabs.forEach((b) => b.addEventListener('click', () => setPage(Number(b.dataset.advPage), { sound: true })));
+    // ---- Interactive Pointer / Touch Drag-to-Turn on Book Corners & Edges ----
+    let dragCtx = null;
+    let lastDragTs = 0;
+    function beginDrag(dir, clientX) {
+      const target = dir === 'next' ? current + 1 : current - 1;
+      if (target < 0 || target >= PAGES.length) return;
+      lastDragTs = Date.now();
+      const reduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) { setPage(target, { sound: true }); return; }
+      if (animState) cancelActiveAnim(true);
+      const rect = sheet.getBoundingClientRect ? sheet.getBoundingClientRect() : { width: 900 };
+      const span = Math.max(240, (rect.width || 900) * 0.65);
+      prepareStage(dir, current, target, 0);
+      animState = { dir, fromIdx: current, toIdx: target, p: 0.04, targetP: 1, dragging: true, riffleCount: 0, fallbackTimer: null };
+      dragCtx = { dir, fromIdx: current, toIdx: target, startX: clientX, lastX: clientX, startTs: Date.now(), span, moved: false };
+      renderFlipFrame(dir, 0.04, 0);
+    }
+
+    function moveDrag(clientX) {
+      if (!dragCtx || !animState || !animState.dragging) return;
+      const dx = dragCtx.dir === 'next' ? (dragCtx.startX - clientX) : (clientX - dragCtx.startX);
+      if (Math.abs(dx) > 6) dragCtx.moved = true;
+      dragCtx.lastX = clientX;
+      const p = Math.max(0.02, Math.min(0.98, dx / dragCtx.span));
+      animState.p = p;
+      renderFlipFrame(dragCtx.dir, p, 0);
+    }
+
+    function endDrag() {
+      if (!dragCtx || !animState) { dragCtx = null; return; }
+      const ctx = dragCtx;
+      const curP = animState.p;
+      dragCtx = null;
+      animState.dragging = false;
+      const elapsed = Math.max(1, Date.now() - ctx.startTs);
+      const vel = curP / (elapsed / 1000);
+      // Plain click (not dragged) OR dragged past 28% OR quick flick completes the turn!
+      const complete = !ctx.moved || curP >= 0.28 || vel > 0.9;
+      if (complete) {
+        current = ctx.toIdx;
+        applyPageDOM(current);
+        if (typeof GenshinSFX !== 'undefined' && GenshinSFX.pageTurn) GenshinSFX.pageTurn();
+        runTurnAnimation(ctx.dir, ctx.fromIdx, ctx.toIdx, curP, 1, Math.max(240, Math.round((1 - curP) * 560)), 0);
+      } else {
+        runTurnAnimation(ctx.dir, ctx.fromIdx, ctx.toIdx, curP, 0, Math.max(200, Math.round(curP * 420)), 0);
+      }
+    }
+
+    [curlNext, edgeNext].filter(Boolean).forEach((el) => {
+      el.addEventListener('pointerdown', (e) => {
+        if (e.button !== undefined && e.button !== 0) return;
+        e.preventDefault();
+        beginDrag('next', e.clientX || 0);
+      });
+    });
+    [curlPrev, edgePrev].filter(Boolean).forEach((el) => {
+      el.addEventListener('pointerdown', (e) => {
+        if (e.button !== undefined && e.button !== 0) return;
+        e.preventDefault();
+        beginDrag('prev', e.clientX || 0);
+      });
+    });
+    window.addEventListener('pointermove', (e) => { if (dragCtx) moveDrag(e.clientX || 0); });
+    window.addEventListener('pointerup', () => { if (dragCtx) endDrag(); });
+    window.addEventListener('pointercancel', () => { if (dragCtx) endDrag(); });
+
+    // Subtle click handler fallback for keyboard / programmatic .click() on corner curls
+    if (curlPrev) curlPrev.addEventListener('click', () => { if (!dragCtx && !animState && (Date.now() - lastDragTs) > 350) setPage(current - 1, { sound: true }); });
+    if (curlNext) curlNext.addEventListener('click', () => { if (!dragCtx && !animState && (Date.now() - lastDragTs) > 350) setPage(current + 1, { sound: true }); });
+
+    // Gentle touch swipe left/right anywhere on the open book (mobile & tablets)
+    let swipeStart = null;
+    sheet.addEventListener('touchstart', (e) => {
+      if (dragCtx || !e.touches || e.touches.length !== 1) return;
+      if (e.target && /^(INPUT|TEXTAREA|SELECT|BUTTON)$/i.test(e.target.tagName)) return;
+      swipeStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    }, { passive: true });
+    sheet.addEventListener('touchend', (e) => {
+      if (!swipeStart || !e.changedTouches || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - swipeStart.x;
+      const dy = e.changedTouches[0].clientY - swipeStart.y;
+      swipeStart = null;
+      if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0 && current < PAGES.length - 1) setPage(current + 1, { sound: true });
+        if (dx > 0 && current > 0) setPage(current - 1, { sound: true });
+      }
+    }, { passive: true });
+
+    // Subtle ambient 3D desk parallax when resting mouse softly on the open tome
+    outer.addEventListener('pointermove', (e) => {
+      if (animState || dragCtx || !cover || !cover.style || !outer.getBoundingClientRect) return;
+      const reduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced || e.pointerType === 'touch') return;
+      const r = outer.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      cover.style.transform = 'rotateX(' + (-ny * 0.65).toFixed(2) + 'deg) rotateY(' + (nx * 0.75).toFixed(2) + 'deg)';
+    });
+    outer.addEventListener('pointerleave', () => {
+      if (!animState && !dragCtx && cover && cover.style) cover.style.transform = '';
+    });
+
+    chapTabs.forEach((b) => b.addEventListener('click', () => setPage(Number(b.dataset.advPage), { sound: true })));
     if (prevBtn) prevBtn.addEventListener('click', () => setPage(current - 1, { sound: true }));
     if (nextBtn) nextBtn.addEventListener('click', () => setPage(current + 1, { sound: true }));
-    if (curlPrev) curlPrev.addEventListener('click', () => setPage(current - 1, { sound: true }));
-    if (curlNext) curlNext.addEventListener('click', () => setPage(current + 1, { sound: true }));
     outer.querySelectorAll('[data-jump-book]').forEach((btn) => {
       btn.addEventListener('click', () => setPage(Number(btn.dataset.jumpBook), { sound: true }));
     });
     outer.addEventListener('keydown', (e) => {
       if (e.target && /^(INPUT|TEXTAREA|SELECT)$/i.test(e.target.tagName)) return;
-      if (e.key === 'ArrowRight' && current < CHAPTERS.length - 1) { e.preventDefault(); setPage(current + 1, { sound: true }); }
+      if (e.key === 'ArrowRight' && current < PAGES.length - 1) { e.preventDefault(); setPage(current + 1, { sound: true }); }
       if (e.key === 'ArrowLeft' && current > 0) { e.preventDefault(); setPage(current - 1, { sound: true }); }
     });
 
@@ -22048,8 +22901,7 @@ const CONFIG = {
     } catch {}
     const saveFolio = () => {
       try { localStorage.setItem(FOLIO_KEY, JSON.stringify(savedFolio)); } catch {}
-      const ind = $('folio-save-ind');
-      if (ind) { ind.textContent = 'Saved'; }
+      if ($('folio-save-ind')) $('folio-save-ind').textContent = 'Saved';
     };
     const chkWrap = $('folio-chk-list');
     function renderChecks() {
