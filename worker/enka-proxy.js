@@ -395,10 +395,12 @@ async function handleGunsProfile(url, origin, env, cache, ctx) {
   const body = await res.text();
   let views = null;
   const viewPatterns = [
+    /\\"views\\"\s*:\s*(\d{1,10})/i,
     /"views"\s*:\s*(\d{1,10})/i,
+    /\\"profileViews\\"\s*:\s*(\d{1,10})/i,
     /"profileViews"\s*:\s*(\d{1,10})/i,
     /aria-label="Profile Views"[^>]*>\s*([\d,]{1,12})/i,
-    /([\d,]{1,12})\s*(?:Profile\s*Views)/i
+    /([\d,]{1,12})\s*(?:<[^>]+>\s*)*Profile\s*Views/i
   ];
   for (const re of viewPatterns) {
     const m = body.match(re);
