@@ -18479,44 +18479,78 @@ html[data-theme="dawn"] .sc-smart-pager__info {
     transform: translateX(-50%) translateY(0) scale(1) !important;
   }
 
-  /* Sidebar matching scroll-down minimize / scroll-up reveal / left-edge hover expand */
+  /* PR #33: Keep already-minimized 52px icon rail geometry crisp & centered (never double-shrink/clip) */
   nav.gi-subnav#gi-subnav:not(.spa-hidden):not([hidden]) {
+    left: 14px !important;
+    width: 52px !important;
+    padding: 7px 6px !important;
+    border-radius: 18px !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    opacity: 1 !important;
+    transform: translateY(-50%) !important;
     transition:
-      width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-      left 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-      padding 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.26s ease,
-      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.26s ease,
-      border-color 0.24s ease,
-      background 0.26s ease !important;
+      width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+      left 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.24s ease,
+      box-shadow 0.24s ease,
+      border-color 0.22s ease,
+      background 0.24s ease !important;
   }
-  nav.gi-subnav#gi-subnav.is-compact:not(.is-peek):not(:hover):not(:focus-within):not(.spa-hidden) {
-    left: 6px !important;
-    width: 40px !important;
-    padding: 6px 3px !important;
-    opacity: 0.50 !important;
-    border-radius: 14px !important;
-    border-color: rgba(216, 195, 148, 0.20) !important;
-    transform: translateY(-50%) scale(0.95) !important;
-    box-shadow: 0 8px 20px rgba(2, 6, 16, 0.32) !important;
+  nav.gi-subnav#gi-subnav:not(.spa-hidden):not([hidden]) .gi-subnav__inner {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
   }
-  nav.gi-subnav#gi-subnav.is-compact:not(.is-peek):not(:hover):not(:focus-within):not(.spa-hidden) .gi-subnav__link {
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-    justify-content: center !important;
+  /* Collapsed 52px rail: 52 - 2(border) - 12(pad) = 38px link; 38 - 2(border) = 36px content; 10px + 16px + 10px = dead center */
+  nav.gi-subnav#gi-subnav:not(.spa-hidden):not([hidden]) .gi-subnav__link {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 10px !important;
+    gap: 0 !important;
+    justify-content: flex-start !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
   }
-  nav.gi-subnav#gi-subnav.is-compact:not(.is-peek):not(:hover):not(:focus-within):not(.spa-hidden) .gi-subnav__lbl {
+  nav.gi-subnav#gi-subnav:not(.spa-hidden):not([hidden]) .gi-subnav__link::before {
+    left: 2px !important;
+    width: 2px !important;
+  }
+  nav.gi-subnav#gi-subnav:not(.spa-hidden):not([hidden]) .gi-subnav__link.is-active::before {
+    height: 14px !important;
+    opacity: 1 !important;
+  }
+  nav.gi-subnav#gi-subnav:not(.spa-hidden):not([hidden]) .gi-subnav__lbl {
     opacity: 0 !important;
+    width: 0 !important;
     max-width: 0 !important;
+    flex: 0 0 0 !important;
+    margin: 0 !important;
+    pointer-events: none !important;
+    transform: translateX(-4px) !important;
   }
+  /* Scroll-down quiet state: NEVER squeeze below 52px — just dim softly & tuck 4px toward the edge */
+  nav.gi-subnav#gi-subnav.is-compact:not(.is-peek):not(:hover):not(:focus-within):not(.spa-hidden) {
+    left: 10px !important;
+    width: 52px !important;
+    padding: 7px 6px !important;
+    border-radius: 18px !important;
+    opacity: 0.62 !important;
+    border-color: rgba(216, 195, 148, 0.22) !important;
+    transform: translateY(-50%) !important;
+    box-shadow: 0 10px 26px rgba(2, 6, 16, 0.34) !important;
+  }
+  /* Hover / focus / left-edge cursor: smoothly glide open to labeled 192px rail with ZERO horizontal icon jump */
   nav.gi-subnav#gi-subnav.is-peek:not(.spa-hidden),
   nav.gi-subnav#gi-subnav:hover:not(.spa-hidden),
   nav.gi-subnav#gi-subnav:focus-within:not(.spa-hidden) {
     left: 14px !important;
     width: 192px !important;
     opacity: 1 !important;
-    transform: translateY(-50%) scale(1) !important;
+    transform: translateY(-50%) !important;
     border-color: rgba(226, 202, 148, 0.54) !important;
     background: rgba(12, 18, 31, 0.95) !important;
     box-shadow:
@@ -18524,11 +18558,21 @@ html[data-theme="dawn"] .sc-smart-pager__info {
       0 0 0 1px rgba(226, 202, 148, 0.14),
       inset 0 1px 0 rgba(255, 248, 224, 0.16) !important;
   }
+  nav.gi-subnav#gi-subnav.is-peek:not(.spa-hidden) .gi-subnav__link,
+  nav.gi-subnav#gi-subnav:hover:not(.spa-hidden) .gi-subnav__link,
+  nav.gi-subnav#gi-subnav:focus-within:not(.spa-hidden) .gi-subnav__link {
+    padding: 0 10px !important;
+    gap: 11px !important;
+  }
   nav.gi-subnav#gi-subnav.is-peek:not(.spa-hidden) .gi-subnav__lbl,
   nav.gi-subnav#gi-subnav:hover:not(.spa-hidden) .gi-subnav__lbl,
   nav.gi-subnav#gi-subnav:focus-within:not(.spa-hidden) .gi-subnav__lbl {
     opacity: 1 !important;
-    max-width: 140px !important;
+    width: auto !important;
+    max-width: 136px !important;
+    flex: 1 1 auto !important;
+    pointer-events: auto !important;
+    transform: translateX(0) !important;
   }
   html[data-theme="dawn"] nav.gi-subnav#gi-subnav.is-peek:not(.spa-hidden),
   html[data-theme="dawn"] nav.gi-subnav#gi-subnav:hover:not(.spa-hidden),
@@ -18538,7 +18582,15 @@ html[data-theme="dawn"] .sc-smart-pager__info {
     box-shadow: 0 18px 42px rgba(62, 46, 20, 0.18) !important;
   }
   html[data-theme="dawn"] nav.gi-subnav#gi-subnav.is-compact:not(.is-peek):not(:hover):not(:focus-within):not(.spa-hidden) {
-    opacity: 0.56 !important;
+    opacity: 0.68 !important;
+  }
+  .skirk-vo-btn {
+    min-width: 72px;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    font-family: var(--mono);
+    font-size: 11.5px !important;
+    letter-spacing: 0.08em;
   }
 }
 
@@ -22988,9 +23040,12 @@ html[data-theme="dawn"] .at-loader-veil__sub { color: #205cb8; }
               <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M3 15.5h14V17H3v-1.5zm1.5-4.5h2.5v3.5H4.5V11zm4.25-4h2.5v7.5h-2.5V7zm4.25-3.5h2.5v11H13v-11z"/></svg>
               Akasha Leaderboard &rarr;
             </a>
-            <button class="skirk-btn skirk-btn--rift gi-desktop-only-link" id="skirk-replay-rift-btn" type="button" title="Replay Havoc: Ruin void-shatter entrance (Desktop)">
+            <button class="skirk-btn skirk-btn--rift gi-desktop-only-link" id="skirk-replay-rift-btn" type="button" title="Replay Havoc: Ruin void-shatter entrance with voice (Desktop)">
               <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 1.8l2 5.4 6.2 2.8-6.2 2.8-2 5.4-2-5.4L1.8 10 8 7.2z"/></svg>
               Shatter Void Rift
+            </button>
+            <button class="skirk-btn skirk-btn--ghost gi-desktop-only-link skirk-vo-btn" id="skirk-vo-lang-btn" type="button" title="Toggle Skirk real voice-over language (English / Japanese)" aria-label="Toggle Skirk voice language">
+              VO: EN
             </button>
             <button class="skirk-btn skirk-btn--ghost" type="button" data-go-page="genshin">
               &larr; Back to Genshin Hub
@@ -23326,11 +23381,11 @@ html[data-theme="dawn"] .at-loader-veil__sub { color: #205cb8; }
       </div>
       <div id="legal-pane-privacy" role="tabpanel" hidden>
         <h4>Cookies, Trackers &amp; Audio</h4>
-        <p>This site sets <strong>zero tracking cookies</strong>, runs zero advertising pixels, and includes zero third-party behavioral analytics scripts. All interactive UI sounds &mdash; including page flips, clock ticks, and the desktop Skirk Void Rift effect &mdash; are <strong>synthesized locally in your browser via the Web Audio API</strong> (no external audio downloads, no microphone access, and muteable anytime).</p>
+        <p>This site sets <strong>zero tracking cookies</strong>, runs zero advertising pixels, and includes zero third-party behavioral analytics scripts. General UI sounds (page flips, clock ticks, loader chimes) are synthesized locally via the Web Audio API. On desktop (unless muted), the Skirk <em>Havoc: Ruin</em> transition streams official Skirk voice-over clips and CC0 glass-shatter/bass-impact recordings directly in your browser (no microphone access, muteable anytime).</p>
         <h4>Local Browser Storage (<code>localStorage</code>)</h4>
         <p>Interactive tools and display settings stay strictly on your own device. Nothing is transmitted to a personal database. Keys used:</p>
         <ul>
-          <li><code>loxdpsy_theme_v1</code> &amp; <code>loxdpsy_sfx_v1</code> &mdash; Night/Dawn theme preference and SFX mute toggle.</li>
+          <li><code>loxdpsy_theme_v1</code>, <code>loxdpsy_sfx_v1</code> &amp; <code>loxdpsy_skirk_vo_v1</code> &mdash; Night/Dawn theme preference, SFX mute toggle, and Skirk voice language (EN/JP).</li>
           <li><code>loxdpsy_adv_paper_v1</code> &amp; <code>loxdpsy_fav_chars_v1</code> &mdash; Adventurer&rsquo;s Handbook parchment tone and favorited characters.</li>
           <li><code>loxdpsy_resin_v1</code>, <code>loxdpsy_wishes_v1</code>, <code>loxdpsy_dps_v2</code> &mdash; Resin timer, wish/pity calculator, and Team DPS preset overrides.</li>
           <li><code>loxdpsy_trackers_v1</code>, <code>loxdpsy_reset_chk_v1</code>, <code>loxdpsy_folio_v1</code> &mdash; Domain/cooldown trackers, weekly reset checklist, and field notes.</li>
@@ -23342,14 +23397,15 @@ html[data-theme="dawn"] .at-loader-veil__sub { color: #205cb8; }
           <li><strong>Lanyard WebSocket</strong> (<code>wss://api.lanyard.rest/socket</code>) &mdash; Displays the publisher&rsquo;s live public Discord presence (read-only; never reads visitor Discord accounts).</li>
           <li><strong>GitHub &amp; GitHub CDN</strong> (<code>avatars.githubusercontent.com</code>, <code>github.com</code>) &mdash; Serves the official Etherealmber organization avatar and repository links.</li>
           <li><strong>Game Data &amp; Art Endpoints</strong> (<code>enka.network</code>, <code>akasha.cv</code>, <code>static.nanoka.cc</code>, <code>gi.yatta.moe</code>) &mdash; Serves character portraits, weapons, namecards, and public showcase stats for UID <code>675891424</code>.</li>
+          <li><strong>Genshin Impact Wiki &amp; Freesound Media CDNs</strong> (<code>static.wikia.nocookie.net</code>, <code>cdn.freesound.org</code>) &mdash; Serves public wiki artwork, and on desktop transitions streams Skirk&rsquo;s EN/JP combat voice lines plus CC0 glass-shatter/sub-bass SFX (sent with <code>no-referrer</code>; muteable via the SFX button).</li>
           <li><strong>Google Fonts</strong> (<code>fonts.googleapis.com</code> / <code>fonts.gstatic.com</code>) &mdash; Loads display and Cyrillic typography (including <em>Cinzel</em>, <em>Philosopher</em>, <em>Marcellus</em>, <em>Noto Sans</em>, <em>JetBrains Mono</em>).</li>
         </ul>
       </div>
       <div id="legal-pane-disclaimer" role="tabpanel" hidden>
         <h4>Non-Affiliation &amp; HoYoverse IP Notice</h4>
         <p>This website is an unofficial, non-commercial fan project and is <strong>not affiliated with, endorsed by, sponsored by, or approved by HoYoverse / COGNOSPHERE PTE. LTD. / miHoYo</strong>. <em>Genshin Impact</em>, Paimon motifs, character names, emblems, splash artwork, weapons, namecards, game skill terminology (including <em>Havoc: Ruin</em>, <em>Havoc: Extinction</em>, <em>Seven-Phase Flash</em>, and <em>Void Rifts</em>), and Teyvat lore remain the sole intellectual property of HoYoverse / COGNOSPHERE PTE. LTD.</p>
-        <h4>Quoted Character Voice Lines</h4>
-        <p>The desktop-only Skirk Void Rift transition displays brief English and Japanese combat quote excerpts attributed to Skirk (e.g., <em>&ldquo;Into the void.&rdquo;</em>, <em>&ldquo;Another star goes out.&rdquo;</em>, <em>&ldquo;Paradigm shift.&rdquo;</em>, <em>&ldquo;Annihilated.&rdquo;</em>) referenced from the community <em>Genshin Impact Wiki</em> strictly for non-commercial fan appreciation. No original copyrighted voice audio files are redistributed; sound effects are procedurally generated waveforms.</p>
+        <h4>Character Voice Lines &amp; Transition Audio</h4>
+        <p>The desktop-only Skirk <em>Havoc: Ruin</em> transition displays brief English and Japanese combat quote excerpts and streams Skirk&rsquo;s corresponding official combat voice-over clips directly from the public <em>Genshin Impact Wiki</em> media CDN (<code>static.wikia.nocookie.net</code>; EN voice: Cat Protano, JP voice: Noto Mamiko) strictly for non-commercial fan appreciation. <strong>No copyrighted HoYoverse audio files are stored or redistributed inside this repository</strong>, and all character voice rights remain with HoYoverse / COGNOSPHERE PTE. LTD. The layered glass-shatter and sub-bass impact recordings are Creative Commons 0 (CC0 / Public Domain) samples streamed from Freesound with a local Web Audio fallback.</p>
         <h4>Strict Brand Separation: Atlas Commerce vs. Atlas Translation</h4>
         <p>Despite sharing the word &ldquo;Atlas,&rdquo; <strong>Atlas Translation</strong> (<a href="https://github.com/loxdpsy/AT" target="_blank" rel="noopener noreferrer">loxdpsy/AT</a>, MPL-2.0) and <strong>Atlas Commerce</strong> (<a href="https://github.com/Etherealmber/atlas-commerce" target="_blank" rel="noopener noreferrer">Etherealmber/atlas-commerce</a>, MIT) are <strong>completely separate projects</strong> with distinct logos, repositories, licenses, loading screens, and scopes.</p>
         <h4>Accuracy, Preview Info &amp; Community Credits</h4>
@@ -23357,7 +23413,8 @@ html[data-theme="dawn"] .at-loader-veil__sub { color: #205cb8; }
         <ul>
           <li>Public showcase &amp; artifact sync: <a href="https://enka.network/u/675891424/" target="_blank" rel="noopener noreferrer">Enka.Network</a> (UID <code>675891424</code>).</li>
           <li>Leaderboard rankings &amp; CV math: <a href="https://akasha.cv/profile/675891424" target="_blank" rel="noopener noreferrer">Akasha System</a> (<code>loxd_psy</code>).</li>
-          <li>Voice-line &amp; lore reference: <a href="https://genshin-impact.fandom.com/wiki/Skirk/Voice-Overs" target="_blank" rel="noopener noreferrer">Genshin Impact Wiki (Fandom)</a>.</li>
+          <li>Voice-line clips &amp; lore reference: <a href="https://genshin-impact.fandom.com/wiki/Skirk/Voice-Overs" target="_blank" rel="noopener noreferrer">Genshin Impact Wiki (Fandom)</a> (CC-BY-SA text; game assets &copy; HoYoverse).</li>
+          <li>CC0 shatter &amp; impact SFX (<a href="https://freesound.org/" target="_blank" rel="noopener noreferrer">Freesound</a>, Public Domain): <code>Greg_Surr</code> (Glass Shatter 1), <code>bevibeldesign</code> (Slow Motion Glass Shatter), <code>AlexLane</code> (Synth Bass Drop Impact), <code>C_Rogers</code> (Glass Shattering Hit).</li>
           <li><em>Atlas Translation</em> upstream base: <strong>TWP &ndash; Translate Web Pages</strong> by <a href="https://github.com/FilipePS" target="_blank" rel="noopener noreferrer">FilipePS</a> (MPL-2.0).</li>
           <li>Elemental &amp; stat SVG icons: <code>frzyc/genshin-optimizer</code> (MIT).</li>
           <li>Social hub &amp; Discord status mirror: <a href="https://guns.lol/loxdpsy" target="_blank" rel="noopener noreferrer">guns.lol/loxdpsy</a> &amp; Lanyard API.</li>
@@ -26997,6 +27054,9 @@ const CONFIG = {
       isEnabled: () => enabled,
       setEnabled(val) {
         enabled = Boolean(val);
+        if (!enabled && typeof window.__giStopSkirkAudio === 'function') {
+          try { window.__giStopSkirkAudio(); } catch {}
+        }
         try { localStorage.setItem(SFX_KEY, enabled ? '1' : '0'); } catch {}
         const btn = $('sfx-toggle-btn');
         const lbl = $('sfx-toggle-lbl');
@@ -27083,70 +27143,164 @@ const CONFIG = {
         } catch {}
       },
       // PR #31: Skirk Havoc: Ruin void-rift slash + glass-shatter Web Audio SFX (desktop-only visual partner)
-      skirkRift() {
+      skirkRift(opts) {
         const c = ensureCtx();
         if (!c) return;
+        const riserOnly = Boolean(opts && opts.riserOnly);
+        const immediateHit = Boolean(opts && opts.immediateHit);
         try {
           const now = c.currentTime;
-          // 1) Filtered noise burst helper
-          const noiseBurst = (startOff, dur, fStart, fEnd, q, peak, mode) => {
-            const len = Math.max(1, Math.floor(c.sampleRate * dur));
-            const buf = c.createBuffer(1, len, c.sampleRate);
-            const data = buf.getChannelData(0);
-            for (let i = 0; i < len; i++) {
-              const t = i / len;
-              const env = mode === 'rev' ? Math.pow(t, 2.1) * (1 - Math.pow(t, 8)) : Math.sin(Math.PI * Math.pow(t, 0.52));
-              data[i] = (Math.random() * 2 - 1) * env;
+          const sr = c.sampleRate;
+
+          // Build stereo dark-hall impulse response for deep abyssal acoustics (cached on ctx)
+          if (!c.__giVoidIR && typeof c.createConvolver === 'function') {
+            const irLen = Math.floor(sr * 1.45);
+            const ir = c.createBuffer(2, irLen, sr);
+            for (let ch = 0; ch < 2; ch++) {
+              const d = ir.getChannelData(ch);
+              let lp = 0;
+              for (let i = 0; i < irLen; i++) {
+                const t = i / irLen;
+                const white = Math.random() * 2 - 1;
+                lp = lp * 0.72 + white * 0.28;
+                d[i] = lp * Math.pow(1 - t, 2.75) * (0.45 + 0.55 * Math.exp(-t * 9));
+              }
             }
-            const src = c.createBufferSource();
-            src.buffer = buf;
-            const flt = c.createBiquadFilter();
-            flt.type = mode === 'hp' ? 'highpass' : 'bandpass';
-            flt.frequency.setValueAtTime(fStart, now + startOff);
-            flt.frequency.exponentialRampToValueAtTime(Math.max(40, fEnd), now + startOff + dur);
-            flt.Q.value = q;
-            const g = c.createGain();
-            g.gain.setValueAtTime(0.0001, now + startOff);
-            g.gain.linearRampToValueAtTime(peak, now + startOff + Math.min(0.025, dur * 0.25));
-            g.gain.exponentialRampToValueAtTime(0.0001, now + startOff + dur);
-            src.connect(flt);
-            flt.connect(g);
-            g.connect(c.destination);
-            src.start(now + startOff);
-            src.stop(now + startOff + dur + 0.04);
+            c.__giVoidIR = ir;
+          }
+
+          // Soft-clip saturation curve for heavy cinema void sub-drop
+          const makeClip = (amt) => {
+            const curve = new Float32Array(256);
+            for (let i = 0; i < 256; i++) {
+              const x = (i / 127.5) - 1;
+              curve[i] = Math.tanh(x * amt);
+            }
+            const ws = c.createWaveShaper();
+            ws.curve = curve;
+            return ws;
           };
 
-          // Phase 1: Primary diagonal blade tear across reality (0.00s - 0.26s)
-          noiseBurst(0.0, 0.24, 4200, 560, 1.4, 0.14, 'bp');
-          tone(1280, 0.22, 0.01, 0.048, 'triangle', 520);
-          tone(1920, 0.19, 0.015, 0.036, 'sine', 780);
-          tone(72, 0.44, 0.0, 0.095, 'sine', 28);
+          const sendWet = (node, wetGain) => {
+            if (c.__giVoidIR && typeof c.createConvolver === 'function') {
+              const conv = c.createConvolver();
+              conv.buffer = c.__giVoidIR;
+              const wg = c.createGain();
+              wg.gain.value = wetGain;
+              node.connect(conv);
+              conv.connect(wg);
+              wg.connect(c.destination);
+            }
+          };
 
-          // Micro dual-blade spatial cuts echoing Havoc: Ruin (0.11s, 0.20s, 0.29s)
-          noiseBurst(0.11, 0.12, 5200, 1400, 2.2, 0.075, 'bp');
-          tone(2180, 0.10, 0.11, 0.026, 'sine', 1320);
-          noiseBurst(0.20, 0.11, 4800, 1150, 2.4, 0.072, 'bp');
-          tone(2540, 0.10, 0.20, 0.024, 'triangle', 1520);
+          // Phase 1: Vacuum reverse-suction riser leading into the spatial snap (0.00s - 0.50s)
+          if (!immediateHit) {
+            const rLen = Math.max(1, Math.floor(sr * 0.50));
+            const rBuf = c.createBuffer(2, rLen, sr);
+            for (let ch = 0; ch < 2; ch++) {
+              const d = rBuf.getChannelData(ch);
+              for (let i = 0; i < rLen; i++) {
+                const t = i / rLen;
+                const env = Math.pow(t, 2.6) * (t > 0.94 ? (1 - t) / 0.06 : 1);
+                d[i] = (Math.random() * 2 - 1) * env;
+              }
+            }
+            const rSrc = c.createBufferSource();
+            rSrc.buffer = rBuf;
+            const rFlt = c.createBiquadFilter();
+            rFlt.type = 'bandpass';
+            rFlt.frequency.setValueAtTime(110, now);
+            rFlt.frequency.exponentialRampToValueAtTime(1650, now + 0.48);
+            rFlt.Q.value = 1.6;
+            const rGain = c.createGain();
+            rGain.gain.setValueAtTime(0.0001, now);
+            rGain.gain.exponentialRampToValueAtTime(riserOnly ? 0.14 : 0.20, now + 0.46);
+            rGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.50);
+            rSrc.connect(rFlt);
+            rFlt.connect(rGain);
+            rGain.connect(c.destination);
+            sendWet(rGain, 0.35);
+            rSrc.start(now);
+            rSrc.stop(now + 0.52);
 
-          // Phase 2: Vacuum pull into the void star singularity (0.14s - 0.45s)
-          noiseBurst(0.14, 0.31, 240, 2800, 1.7, 0.085, 'rev');
-          tone(96, 0.30, 0.15, 0.055, 'sine', 188);
-
-          // Phase 3: Reality glass shatter blast (0.45s - 1.24s)
-          tone(132, 0.42, 0.45, 0.13, 'sine', 30);
-          noiseBurst(0.45, 0.34, 2400, 6200, 0.9, 0.135, 'hp');
-          const shardFreqs = [1980, 2340, 2760, 3120, 3490, 3880, 4260, 4690, 5120, 2610, 3310, 4050, 4920, 5480];
-          for (let i = 0; i < shardFreqs.length; i++) {
-            const off = 0.455 + i * 0.024 + (i % 3) * 0.008;
-            const d = 0.18 + (i % 4) * 0.09;
-            const f = shardFreqs[i];
-            const pk = Math.max(0.011, 0.032 - i * 0.0014);
-            tone(f, d, off, pk, i % 2 === 0 ? 'sine' : 'triangle', f * (i % 2 === 0 ? 1.03 : 0.96));
+            // Low gravity pull rumble underneath the tear
+            const pull = c.createOscillator();
+            pull.type = 'sawtooth';
+            pull.frequency.setValueAtTime(58, now);
+            pull.frequency.exponentialRampToValueAtTime(34, now + 0.46);
+            const pullLp = c.createBiquadFilter();
+            pullLp.type = 'lowpass';
+            pullLp.frequency.setValueAtTime(140, now);
+            const pullG = c.createGain();
+            pullG.gain.setValueAtTime(0.0001, now);
+            pullG.gain.linearRampToValueAtTime(riserOnly ? 0.08 : 0.13, now + 0.36);
+            pullG.gain.exponentialRampToValueAtTime(0.0001, now + 0.50);
+            pull.connect(pullLp);
+            pullLp.connect(pullG);
+            pullG.connect(c.destination);
+            pull.start(now);
+            pull.stop(now + 0.52);
           }
-          // Ethereal glassy Abyssal-Cryo harmonic tail (D5 - A5 - E6)
-          tone(587.33, 0.72, 0.48, 0.024, 'sine', 587.33);
-          tone(880.0, 0.78, 0.50, 0.020, 'sine', 880.0);
-          tone(1318.5, 0.85, 0.53, 0.014, 'triangle', 1312.0);
+
+          if (riserOnly) return;
+
+          // Offline fallback shatter (only runs if online CC0 Freesound MP3s fail/blocked)
+          const tHit = immediateHit ? now : now + 0.49;
+
+          // Saturated LFE abyss implosion drop (118Hz -> 24Hz)
+          const sub = c.createOscillator();
+          sub.type = 'sine';
+          sub.frequency.setValueAtTime(118, tHit);
+          sub.frequency.exponentialRampToValueAtTime(24, tHit + 0.72);
+          const subG = c.createGain();
+          subG.gain.setValueAtTime(0.0001, tHit);
+          subG.gain.linearRampToValueAtTime(0.42, tHit + 0.012);
+          subG.gain.exponentialRampToValueAtTime(0.0001, tHit + 0.85);
+          const clip = makeClip(2.8);
+          sub.connect(clip);
+          clip.connect(subG);
+          subG.connect(c.destination);
+          sub.start(tHit);
+          sub.stop(tHit + 0.88);
+
+          // Granular fractured glass sheet impact + cascading shard debris impulses (zero musical sine beeps)
+          const gDur = 1.55;
+          const gLen = Math.floor(sr * gDur);
+          const gBuf = c.createBuffer(2, gLen, sr);
+          for (let ch = 0; ch < 2; ch++) {
+            const d = gBuf.getChannelData(ch);
+            for (let i = 0; i < Math.floor(sr * 0.22); i++) {
+              const t = i / (sr * 0.22);
+              const snap = Math.random() < 0.12 ? 2.4 : 1.0;
+              d[i] += (Math.random() * 2 - 1) * Math.pow(1 - t, 2.2) * snap * 0.65;
+            }
+            for (let k = 0; k < 95; k++) {
+              const frac = Math.pow(Math.random(), 1.55);
+              const pos = Math.floor(frac * sr * 1.28);
+              const len = Math.floor(sr * (0.004 + Math.random() * 0.022));
+              const amp = (1 - frac * 0.78) * (0.14 + Math.random() * 0.42);
+              const freq = 2400 + Math.random() * 7600;
+              const phase = Math.random() * Math.PI * 2;
+              for (let j = 0; j < len && pos + j < gLen; j++) {
+                const env = Math.exp(-j / (len * 0.26));
+                const ring = Math.sin(phase + (2 * Math.PI * freq * j) / sr);
+                d[pos + j] += (ring * 0.55 + (Math.random() * 2 - 1) * 0.45) * env * amp;
+              }
+            }
+          }
+          const gSrc = c.createBufferSource();
+          gSrc.buffer = gBuf;
+          const gHp = c.createBiquadFilter();
+          gHp.type = 'highpass';
+          gHp.frequency.value = 1150;
+          const gGain = c.createGain();
+          gGain.gain.value = 0.42;
+          gSrc.connect(gHp);
+          gHp.connect(gGain);
+          gGain.connect(c.destination);
+          sendWet(gGain, 0.52);
+          gSrc.start(tHit);
+          gSrc.stop(tHit + gDur + 0.05);
         } catch {}
       },
       // PR #31: Crisp subtle monochrome chime for Etherealmber / Atlas Commerce loader
@@ -38328,16 +38482,240 @@ const CONFIG = {
     }
     window.__giIsDesktopRichFX = isDesktopRichFX;
 
-    // Verified Skirk combat voice-over quotes (Genshin Impact v5.7 — Havoc: Ruin / Extinction / Skill)
+    // PR #33: Official Skirk combat voice-over lines streamed online from Genshin Impact Wiki CDN (zero AI-generated audio, zero files copied into repo)
+    const WIKI_VO = 'https://static.wikia.nocookie.net/gensin-impact/images/';
     const SKIRK_VOICELINES = [
-      { tag: 'SKIRK · HAVOC: RUIN',        en: 'Into the void.',         sub: '淵海に沈め。' },
-      { tag: 'SKIRK · HAVOC: RUIN',        en: 'Another star goes out.', sub: '星々よ、静かに眠れ。' },
-      { tag: 'SKIRK · HAVOC: RUIN',        en: 'Paradigm shift.',        sub: '万象よ、巡れ。' },
-      { tag: 'SKIRK · HAVOC: EXTINCTION',  en: 'Power... Mine to wield.',sub: '力よ… この手に。' },
-      { tag: 'SKIRK · SEVEN-PHASE FLASH',  en: 'Annihilated.',           sub: 'HAVOC: WARP' },
-      { tag: 'SKIRK · SEVEN-PHASE FLASH',  en: 'Merciless.',             sub: 'HAVOC: WARP' },
-      { tag: 'SKIRK · SEVEN-PHASE FLASH',  en: 'Fearless.',              sub: 'HAVOC: WARP' }
+      {
+        tag: 'SKIRK · HAVOC: RUIN',
+        en: 'Into the void.',
+        sub: '淵海に沈め。',
+        enUrls: [WIKI_VO + 'a/a7/VO_Skirk_Elemental_Burst_01.ogg/revision/latest?cb=20250620131700'],
+        jpUrls: [WIKI_VO + '2/2e/VO_JA_Skirk_Elemental_Burst_01.ogg/revision/latest?cb=20250620132046']
+      },
+      {
+        tag: 'SKIRK · HAVOC: RUIN',
+        en: 'Another star goes out.',
+        sub: '星々よ、静かに眠れ。',
+        enUrls: [WIKI_VO + '4/41/VO_Skirk_Elemental_Burst_02.ogg/revision/latest?cb=20250620131702'],
+        jpUrls: [WIKI_VO + '9/90/VO_JA_Skirk_Elemental_Burst_02.ogg/revision/latest?cb=20250620132048']
+      },
+      {
+        tag: 'SKIRK · HAVOC: RUIN',
+        en: 'Paradigm shift.',
+        sub: '万象よ、巡れ。',
+        enUrls: [WIKI_VO + 'e/e4/VO_Skirk_Elemental_Burst_03.ogg/revision/latest?cb=20250620131704'],
+        jpUrls: [WIKI_VO + '0/07/VO_JA_Skirk_Elemental_Burst_03.ogg/revision/latest?cb=20250620132050']
+      },
+      {
+        tag: 'SKIRK · HAVOC: EXTINCTION',
+        en: 'Power... Mine to wield.',
+        sub: '力よ… この手に。',
+        enUrls: [
+          WIKI_VO + '2/26/VO_Skirk_Elemental_Burst_04.ogg/revision/latest?cb=20250620131705',
+          WIKI_VO + 'f/fe/VO_Skirk_Elemental_Burst_05.ogg/revision/latest?cb=20250620131707'
+        ],
+        jpUrls: [
+          WIKI_VO + 'a/a7/VO_JA_Skirk_Elemental_Burst_04.ogg/revision/latest?cb=20250620132052',
+          WIKI_VO + 'b/b8/VO_JA_Skirk_Elemental_Burst_05.ogg/revision/latest?cb=20250620132053'
+        ]
+      },
+      {
+        tag: 'SKIRK · SEVEN-PHASE FLASH',
+        en: 'Annihilated.',
+        sub: '無に帰せ。',
+        enUrls: [WIKI_VO + '1/11/VO_Skirk_Elemental_Skill_1_01.ogg/revision/latest?cb=20250620131709'],
+        jpUrls: [WIKI_VO + 'b/ba/VO_JA_Skirk_Elemental_Skill_1_01.ogg/revision/latest?cb=20250620132055']
+      },
+      {
+        tag: 'SKIRK · SEVEN-PHASE FLASH',
+        en: 'Merciless.',
+        sub: '裂空。',
+        enUrls: [WIKI_VO + '9/92/VO_Skirk_Elemental_Skill_1_04.ogg/revision/latest?cb=20250620131715'],
+        jpUrls: [WIKI_VO + '2/2a/VO_JA_Skirk_Elemental_Skill_1_04.ogg/revision/latest?cb=20250620132101']
+      },
+      {
+        tag: 'SKIRK · SEVEN-PHASE FLASH',
+        en: 'Fearless.',
+        sub: '刃舞。',
+        enUrls: [WIKI_VO + '1/1f/VO_Skirk_Elemental_Skill_1_05.ogg/revision/latest?cb=20250620131717'],
+        jpUrls: [WIKI_VO + '4/49/VO_JA_Skirk_Elemental_Skill_1_05.ogg/revision/latest?cb=20250620132103']
+      }
     ];
+
+    // Real CC0 (Public Domain) Freesound glass-shatter & analog Moog sub-drop recordings (MP3 works in all browsers)
+    const REAL_SHATTER_SFX = {
+      crack:   'https://cdn.freesound.org/previews/203/203368_3569783-hq.mp3',
+      shatter: 'https://cdn.freesound.org/previews/554/554565_8198141-hq.mp3',
+      tail:    'https://cdn.freesound.org/previews/349/349905_4557960-hq.mp3',
+      subDrop: 'https://cdn.freesound.org/previews/475/475005_2617886-hq.mp3'
+    };
+
+    const SKIRK_VO_LANG_KEY = 'loxdpsy_skirk_vo_v1';
+    let skirkVoLang = 'en';
+    try {
+      const savedLang = localStorage.getItem(SKIRK_VO_LANG_KEY);
+      if (savedLang === 'jp' || savedLang === 'en') skirkVoLang = savedLang;
+    } catch {}
+
+    const activeSkirkAudios = new Set();
+    const activeSkirkTimers = new Set();
+    const sfxPreloadCache = new Map();
+    let sfxWarmed = false;
+
+    function stopAllSkirkAudio() {
+      activeSkirkTimers.forEach((id) => { try { clearTimeout(id); } catch {} });
+      activeSkirkTimers.clear();
+      activeSkirkAudios.forEach((a) => {
+        try {
+          a.onended = null;
+          a.onerror = null;
+          a.pause();
+          a.currentTime = 0;
+        } catch {}
+      });
+      activeSkirkAudios.clear();
+    }
+    window.__giStopSkirkAudio = stopAllSkirkAudio;
+
+    function createOnlineAudio(url, vol, rate) {
+      if (typeof Audio !== 'function') return null;
+      try {
+        const a = new Audio();
+        try { a.referrerPolicy = 'no-referrer'; } catch {}
+        a.preload = 'auto';
+        a.volume = Math.max(0, Math.min(1, vol));
+        if (rate && rate !== 1) {
+          try { a.preservesPitch = false; } catch {}
+          a.playbackRate = rate;
+        }
+        a.src = url;
+        return a;
+      } catch { return null; }
+    }
+
+    function warmSkirkSfx() {
+      if (sfxWarmed || !isDesktopRichFX() || typeof Audio !== 'function') return;
+      sfxWarmed = true;
+      Object.keys(REAL_SHATTER_SFX).forEach((key) => {
+        const a = createOnlineAudio(REAL_SHATTER_SFX[key], 0.01, 1);
+        if (a) sfxPreloadCache.set(key, a);
+      });
+    }
+
+    function playSkirkVoiceChain(urls, idx) {
+      if (!urls || idx >= urls.length) return;
+      if (window.GenshinSFX && typeof window.GenshinSFX.isEnabled === 'function' && !window.GenshinSFX.isEnabled()) return;
+      const url = urls[idx];
+      const a = createOnlineAudio(url, 0.94, 1);
+      if (!a) return;
+      let retried = false;
+      activeSkirkAudios.add(a);
+      a.onended = () => {
+        activeSkirkAudios.delete(a);
+        if (idx + 1 < urls.length) {
+          const tid = setTimeout(() => {
+            activeSkirkTimers.delete(tid);
+            playSkirkVoiceChain(urls, idx + 1);
+          }, 90);
+          activeSkirkTimers.add(tid);
+        }
+      };
+      a.onerror = () => {
+        if (!retried && url.includes('?cb=')) {
+          retried = true;
+          a.src = url.split('?cb=')[0];
+          const pr = a.play();
+          if (pr && typeof pr.catch === 'function') pr.catch(() => activeSkirkAudios.delete(a));
+        } else {
+          activeSkirkAudios.delete(a);
+        }
+      };
+      const p = a.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => activeSkirkAudios.delete(a));
+      }
+    }
+
+    function playRealVoidShatterAndVoice(vo) {
+      stopAllSkirkAudio();
+      if (window.GenshinSFX && typeof window.GenshinSFX.isEnabled === 'function' && !window.GenshinSFX.isEnabled()) {
+        return;
+      }
+      warmSkirkSfx();
+
+      // 1) Play Skirk's real official online voice line right as the tear opens
+      const voiceUrls = skirkVoLang === 'jp' ? vo.jpUrls : vo.enUrls;
+      playSkirkVoiceChain(voiceUrls, 0);
+
+      // 2) Play subtle dark vacuum-suction riser immediately via Web Audio
+      let fallbackFired = false;
+      const triggerFallback = (immediate) => {
+        if (fallbackFired) return;
+        fallbackFired = true;
+        if (window.GenshinSFX && typeof window.GenshinSFX.skirkRift === 'function') {
+          window.GenshinSFX.skirkRift({ riserOnly: false, immediateHit: Boolean(immediate) });
+        }
+      };
+      if (typeof Audio !== 'function') {
+        triggerFallback(false);
+        return;
+      }
+      if (window.GenshinSFX && typeof window.GenshinSFX.skirkRift === 'function') {
+        window.GenshinSFX.skirkRift({ riserOnly: true });
+      }
+
+      const fireSample = (url, delayMs, vol, rate, fadeOutStartMs, onFail) => {
+        const tid = setTimeout(() => {
+          activeSkirkTimers.delete(tid);
+          const a = createOnlineAudio(url, vol, rate);
+          if (!a) { if (onFail) onFail(); return; }
+          activeSkirkAudios.add(a);
+          a.onended = () => activeSkirkAudios.delete(a);
+          a.onerror = () => {
+            activeSkirkAudios.delete(a);
+            if (onFail) onFail();
+          };
+          const pr = a.play();
+          if (pr && typeof pr.catch === 'function') {
+            pr.catch(() => {
+              activeSkirkAudios.delete(a);
+              if (onFail) onFail();
+            });
+          }
+          if (fadeOutStartMs) {
+            const ftid = setTimeout(() => {
+              activeSkirkTimers.delete(ftid);
+              const steps = 10;
+              let s = 0;
+              const startV = a.volume;
+              const stepFade = () => {
+                s++;
+                if (!activeSkirkAudios.has(a)) return;
+                if (s >= steps) {
+                  try { a.pause(); a.currentTime = 0; } catch {}
+                  activeSkirkAudios.delete(a);
+                  return;
+                }
+                a.volume = Math.max(0, startV * (1 - s / steps));
+                const ntid = setTimeout(() => { activeSkirkTimers.delete(ntid); stepFade(); }, 65);
+                activeSkirkTimers.add(ntid);
+              };
+              stepFade();
+            }, fadeOutStartMs);
+            activeSkirkTimers.add(ftid);
+          }
+        }, delayMs);
+        activeSkirkTimers.add(tid);
+      };
+
+      // Initial sharp obsidian glass stress crack on the diagonal slash (110ms)
+      fireSample(REAL_SHATTER_SFX.crack, 110, 0.30, 0.72, 0, null);
+      // Exact Havoc: Ruin SPLIT shatter impact (490ms): real Moog Sub 37 drop + concrete-hall glass shatter + slow-mo crystal debris tail
+      fireSample(REAL_SHATTER_SFX.subDrop, 490, 0.76, 0.92, 1650, null);
+      fireSample(REAL_SHATTER_SFX.shatter, 490, 0.88, 0.85, 0, () => triggerFallback(true));
+      fireSample(REAL_SHATTER_SFX.tail, 530, 0.38, 1.18, 1450, null);
+    }
+
     let lastVoiceIdx = -1;
     function pickRandomSkirkVoice() {
       if (SKIRK_VOICELINES.length <= 1) return SKIRK_VOICELINES[0];
@@ -38347,6 +38725,13 @@ const CONFIG = {
       return SKIRK_VOICELINES[idx];
     }
     window.__giPickSkirkVoice = pickRandomSkirkVoice;
+    window.__giGetSkirkVoLang = () => skirkVoLang;
+    window.__giSetSkirkVoLang = (lang) => {
+      skirkVoLang = lang === 'jp' ? 'jp' : 'en';
+      try { localStorage.setItem(SKIRK_VO_LANG_KEY, skirkVoLang); } catch {}
+      const btn = document.getElementById('skirk-vo-lang-btn');
+      if (btn) btn.textContent = skirkVoLang === 'jp' ? 'VO: JP' : 'VO: EN';
+    };
 
     // ---- Replayable Official Etherealmber / Atlas Commerce Sunburst Lockup (ONLY on #etherealmber) ----
     const lockupTimers = new Map();
@@ -38661,9 +39046,7 @@ const CONFIG = {
         });
       }
 
-      if (window.GenshinSFX && typeof window.GenshinSFX.skirkRift === 'function') {
-        window.GenshinSFX.skirkRift();
-      }
+      playRealVoidShatterAndVoice(vo);
 
       let midpointFired = false;
       let shakeFired = false;
@@ -39073,7 +39456,21 @@ const CONFIG = {
 
     const replayRiftBtn = document.getElementById('skirk-replay-rift-btn');
     if (replayRiftBtn) {
+      replayRiftBtn.addEventListener('pointerenter', warmSkirkSfx, { passive: true });
       replayRiftBtn.addEventListener('click', () => playSkirkRift(null));
+    }
+    const voLangBtn = document.getElementById('skirk-vo-lang-btn');
+    if (voLangBtn) {
+      voLangBtn.textContent = skirkVoLang === 'jp' ? 'VO: JP' : 'VO: EN';
+      voLangBtn.addEventListener('click', () => {
+        window.__giSetSkirkVoLang(skirkVoLang === 'en' ? 'jp' : 'en');
+        if (window.GenshinSFX && typeof window.GenshinSFX.click === 'function') window.GenshinSFX.click();
+      });
+    }
+    if (typeof document.querySelectorAll === 'function') {
+      document.querySelectorAll('[data-go-page="skirk"]').forEach((el) => {
+        el.addEventListener('pointerenter', warmSkirkSfx, { passive: true });
+      });
     }
   })();
 
