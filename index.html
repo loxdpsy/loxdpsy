@@ -23727,419 +23727,821 @@ html:not([data-page="dontoliver"]) #dt-menu-pop {
 }
 
 /* ============================================================================
-   PR #44: FORCE CUSTOM 32x32 BASE64 SVG CURSORS ON EVERY PAGE & EVERY ELEMENT
-   (Works on desktop & hybrid touchscreen laptops — excludes touch-only phones)
+   PR #45A: OFFICIAL DONTOLIVER.COM "NITROUS" DEFAULT CONCRETE STUDIO THEME
+   (Default = bright Porsche wind-tunnel concrete cyclorama w/ overhead white
+    softbox fade; [data-theme="dawn"] toggles Stuttgart Night Garage!)
    ============================================================================ */
-@media not all and (hover: none) and (pointer: coarse) {
-  html[data-page="genshin"], html[data-page="genshin"] body, html[data-page="genshin"] *, html[data-page="genshin"] *::before, html[data-page="genshin"] *::after { cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cGF0aCBkPSJNMyAyTDE0LjUgMjhMMTcuNCAxNy40TDI4IDE0LjVaIiBmaWxsPSIjZjVkMjc2IiBzdHJva2U9IiMxMDE4MmIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNCAzTDI1LjQgNi42TDI5IDhMMjUuNCA5LjRMMjQgMTNMMjIuNiA5LjRMMTkgOEwyMi42IDYuNloiIGZpbGw9IiNmNWQyNzYiIHN0cm9rZT0iIzEwMTgyYiIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9zdmc+") 3 2, auto !important; }
-  html[data-page="genshin"] a, html[data-page="genshin"] a *,
-html[data-page="genshin"] button, html[data-page="genshin"] button *,
-html[data-page="genshin"] [role="button"], html[data-page="genshin"] [role="button"] *,
-html[data-page="genshin"] [role="tab"], html[data-page="genshin"] [role="tab"] *,
-html[data-page="genshin"] [role="menuitem"], html[data-page="genshin"] [role="menuitem"] *,
-html[data-page="genshin"] label, html[data-page="genshin"] label *,
-html[data-page="genshin"] select, html[data-page="genshin"] select *,
-html[data-page="genshin"] summary, html[data-page="genshin"] summary *,
-html[data-page="genshin"] input[type="button"], html[data-page="genshin"] input[type="button"] *,
-html[data-page="genshin"] input[type="submit"], html[data-page="genshin"] input[type="submit"] *,
-html[data-page="genshin"] input[type="checkbox"], html[data-page="genshin"] input[type="checkbox"] *,
-html[data-page="genshin"] input[type="radio"], html[data-page="genshin"] input[type="radio"] *,
-html[data-page="genshin"] input[type="file"], html[data-page="genshin"] input[type="file"] *,
-html[data-page="genshin"] input[type="range"], html[data-page="genshin"] input[type="range"] *,
-html[data-page="genshin"] [data-go-page], html[data-page="genshin"] [data-go-page] *,
-html[data-page="genshin"] [data-page-tab], html[data-page="genshin"] [data-page-tab] *,
-html[data-page="genshin"] [data-bc-form], html[data-page="genshin"] [data-bc-form] *,
-html[data-page="genshin"] [data-bc-fx], html[data-page="genshin"] [data-bc-fx] *,
-html[data-page="genshin"] [data-bc-vo], html[data-page="genshin"] [data-bc-vo] *,
-html[data-page="genshin"] [data-bc-sfx], html[data-page="genshin"] [data-bc-sfx] *,
-html[data-page="genshin"] [data-bc-yt], html[data-page="genshin"] [data-bc-yt] *,
-html[data-page="genshin"] [data-bc-vofilter], html[data-page="genshin"] [data-bc-vofilter] *,
-html[data-page="genshin"] [data-dt-swatch], html[data-page="genshin"] [data-dt-swatch] *,
-html[data-page="genshin"] [data-dt-era], html[data-page="genshin"] [data-dt-era] *,
-html[data-page="genshin"] [data-dt-ed], html[data-page="genshin"] [data-dt-ed] *,
-html[data-page="genshin"] [data-dt-save], html[data-page="genshin"] [data-dt-save] *,
-html[data-page="genshin"] [data-dt-filter], html[data-page="genshin"] [data-dt-filter] *,
-html[data-page="genshin"] [data-dt-yt], html[data-page="genshin"] [data-dt-yt] *,
-html[data-page="genshin"] [data-legal-tab], html[data-page="genshin"] [data-legal-tab] *,
-html[data-page="genshin"] [onclick], html[data-page="genshin"] [onclick] *,
-html[data-page="genshin"] .page-tab, html[data-page="genshin"] .page-tab *,
-html[data-page="genshin"] .bc-btn, html[data-page="genshin"] .bc-btn *,
-html[data-page="genshin"] .bc-kit-card, html[data-page="genshin"] .bc-kit-card *,
-html[data-page="genshin"] .bc-form-tab, html[data-page="genshin"] .bc-form-tab *,
-html[data-page="genshin"] .bc-vo-item, html[data-page="genshin"] .bc-vo-item *,
-html[data-page="genshin"] .bc-sfx-chip, html[data-page="genshin"] .bc-sfx-chip *,
-html[data-page="genshin"] .bc-sword-card, html[data-page="genshin"] .bc-sword-card *,
-html[data-page="genshin"] .skirk-btn, html[data-page="genshin"] .skirk-btn *,
-html[data-page="genshin"] .dt-btn, html[data-page="genshin"] .dt-btn *,
-html[data-page="genshin"] .dt-ed-media, html[data-page="genshin"] .dt-ed-media *,
-html[data-page="genshin"] .dt-vid-card, html[data-page="genshin"] .dt-vid-card *,
-html[data-page="genshin"] .dt-era-tab, html[data-page="genshin"] .dt-era-tab *,
-html[data-page="genshin"] .dt-dock__btn, html[data-page="genshin"] .dt-dock__btn *,
-html[data-page="genshin"] .dt-menu-pop__item, html[data-page="genshin"] .dt-menu-pop__item *,
-html[data-page="genshin"] .theme-btn, html[data-page="genshin"] .theme-btn *,
-html[data-page="genshin"] .sfx-btn, html[data-page="genshin"] .sfx-btn *,
-html[data-page="genshin"] .nav__util-btn, html[data-page="genshin"] .nav__util-btn *,
-html[data-page="genshin"] .btt-fab, html[data-page="genshin"] .btt-fab * { cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cGF0aCBkPSJNMTYgMkwxOS44IDEyLjJMMzAgMTZMMTkuOCAxOS44TDE2IDMwTDEyLjIgMTkuOEwyIDE2TDEyLjIgMTIuMloiIGZpbGw9IiNmNWQyNzYiIHN0cm9rZT0iIzEwMTgyYiIgc3Ryb2tlLXdpZHRoPSIxLjkiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIzIiBmaWxsPSIjZmZmN2RiIi8+PC9zdmc+") 16 16, pointer !important; }
-  html[data-page="genshin"][data-theme="dawn"], html[data-page="genshin"][data-theme="dawn"] body, html[data-page="genshin"][data-theme="dawn"] * { cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cGF0aCBkPSJNMyAyTDE0LjUgMjhMMTcuNCAxNy40TDI4IDE0LjVaIiBmaWxsPSIjOGI2NTFlIiBzdHJva2U9IiNmZmZhZjAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNCAzTDI1LjQgNi42TDI5IDhMMjUuNCA5LjRMMjQgMTNMMjIuNiA5LjRMMTkgOEwyMi42IDYuNloiIGZpbGw9IiNiNDg0MjYiIHN0cm9rZT0iI2ZmZmFmMCIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9zdmc+") 3 2, auto !important; }
-  html[data-page="genshin"][data-theme="dawn"] a, html[data-page="genshin"][data-theme="dawn"] a *,
-html[data-page="genshin"][data-theme="dawn"] button, html[data-page="genshin"][data-theme="dawn"] button *,
-html[data-page="genshin"][data-theme="dawn"] [role="button"], html[data-page="genshin"][data-theme="dawn"] [role="button"] *,
-html[data-page="genshin"][data-theme="dawn"] [role="tab"], html[data-page="genshin"][data-theme="dawn"] [role="tab"] *,
-html[data-page="genshin"][data-theme="dawn"] [role="menuitem"], html[data-page="genshin"][data-theme="dawn"] [role="menuitem"] *,
-html[data-page="genshin"][data-theme="dawn"] label, html[data-page="genshin"][data-theme="dawn"] label *,
-html[data-page="genshin"][data-theme="dawn"] select, html[data-page="genshin"][data-theme="dawn"] select *,
-html[data-page="genshin"][data-theme="dawn"] summary, html[data-page="genshin"][data-theme="dawn"] summary *,
-html[data-page="genshin"][data-theme="dawn"] input[type="button"], html[data-page="genshin"][data-theme="dawn"] input[type="button"] *,
-html[data-page="genshin"][data-theme="dawn"] input[type="submit"], html[data-page="genshin"][data-theme="dawn"] input[type="submit"] *,
-html[data-page="genshin"][data-theme="dawn"] input[type="checkbox"], html[data-page="genshin"][data-theme="dawn"] input[type="checkbox"] *,
-html[data-page="genshin"][data-theme="dawn"] input[type="radio"], html[data-page="genshin"][data-theme="dawn"] input[type="radio"] *,
-html[data-page="genshin"][data-theme="dawn"] input[type="file"], html[data-page="genshin"][data-theme="dawn"] input[type="file"] *,
-html[data-page="genshin"][data-theme="dawn"] input[type="range"], html[data-page="genshin"][data-theme="dawn"] input[type="range"] *,
-html[data-page="genshin"][data-theme="dawn"] [data-go-page], html[data-page="genshin"][data-theme="dawn"] [data-go-page] *,
-html[data-page="genshin"][data-theme="dawn"] [data-page-tab], html[data-page="genshin"][data-theme="dawn"] [data-page-tab] *,
-html[data-page="genshin"][data-theme="dawn"] [data-bc-form], html[data-page="genshin"][data-theme="dawn"] [data-bc-form] *,
-html[data-page="genshin"][data-theme="dawn"] [data-bc-fx], html[data-page="genshin"][data-theme="dawn"] [data-bc-fx] *,
-html[data-page="genshin"][data-theme="dawn"] [data-bc-vo], html[data-page="genshin"][data-theme="dawn"] [data-bc-vo] *,
-html[data-page="genshin"][data-theme="dawn"] [data-bc-sfx], html[data-page="genshin"][data-theme="dawn"] [data-bc-sfx] *,
-html[data-page="genshin"][data-theme="dawn"] [data-bc-yt], html[data-page="genshin"][data-theme="dawn"] [data-bc-yt] *,
-html[data-page="genshin"][data-theme="dawn"] [data-bc-vofilter], html[data-page="genshin"][data-theme="dawn"] [data-bc-vofilter] *,
-html[data-page="genshin"][data-theme="dawn"] [data-dt-swatch], html[data-page="genshin"][data-theme="dawn"] [data-dt-swatch] *,
-html[data-page="genshin"][data-theme="dawn"] [data-dt-era], html[data-page="genshin"][data-theme="dawn"] [data-dt-era] *,
-html[data-page="genshin"][data-theme="dawn"] [data-dt-ed], html[data-page="genshin"][data-theme="dawn"] [data-dt-ed] *,
-html[data-page="genshin"][data-theme="dawn"] [data-dt-save], html[data-page="genshin"][data-theme="dawn"] [data-dt-save] *,
-html[data-page="genshin"][data-theme="dawn"] [data-dt-filter], html[data-page="genshin"][data-theme="dawn"] [data-dt-filter] *,
-html[data-page="genshin"][data-theme="dawn"] [data-dt-yt], html[data-page="genshin"][data-theme="dawn"] [data-dt-yt] *,
-html[data-page="genshin"][data-theme="dawn"] [data-legal-tab], html[data-page="genshin"][data-theme="dawn"] [data-legal-tab] *,
-html[data-page="genshin"][data-theme="dawn"] [onclick], html[data-page="genshin"][data-theme="dawn"] [onclick] *,
-html[data-page="genshin"][data-theme="dawn"] .page-tab, html[data-page="genshin"][data-theme="dawn"] .page-tab *,
-html[data-page="genshin"][data-theme="dawn"] .bc-btn, html[data-page="genshin"][data-theme="dawn"] .bc-btn *,
-html[data-page="genshin"][data-theme="dawn"] .bc-kit-card, html[data-page="genshin"][data-theme="dawn"] .bc-kit-card *,
-html[data-page="genshin"][data-theme="dawn"] .bc-form-tab, html[data-page="genshin"][data-theme="dawn"] .bc-form-tab *,
-html[data-page="genshin"][data-theme="dawn"] .bc-vo-item, html[data-page="genshin"][data-theme="dawn"] .bc-vo-item *,
-html[data-page="genshin"][data-theme="dawn"] .bc-sfx-chip, html[data-page="genshin"][data-theme="dawn"] .bc-sfx-chip *,
-html[data-page="genshin"][data-theme="dawn"] .bc-sword-card, html[data-page="genshin"][data-theme="dawn"] .bc-sword-card *,
-html[data-page="genshin"][data-theme="dawn"] .skirk-btn, html[data-page="genshin"][data-theme="dawn"] .skirk-btn *,
-html[data-page="genshin"][data-theme="dawn"] .dt-btn, html[data-page="genshin"][data-theme="dawn"] .dt-btn *,
-html[data-page="genshin"][data-theme="dawn"] .dt-ed-media, html[data-page="genshin"][data-theme="dawn"] .dt-ed-media *,
-html[data-page="genshin"][data-theme="dawn"] .dt-vid-card, html[data-page="genshin"][data-theme="dawn"] .dt-vid-card *,
-html[data-page="genshin"][data-theme="dawn"] .dt-era-tab, html[data-page="genshin"][data-theme="dawn"] .dt-era-tab *,
-html[data-page="genshin"][data-theme="dawn"] .dt-dock__btn, html[data-page="genshin"][data-theme="dawn"] .dt-dock__btn *,
-html[data-page="genshin"][data-theme="dawn"] .dt-menu-pop__item, html[data-page="genshin"][data-theme="dawn"] .dt-menu-pop__item *,
-html[data-page="genshin"][data-theme="dawn"] .theme-btn, html[data-page="genshin"][data-theme="dawn"] .theme-btn *,
-html[data-page="genshin"][data-theme="dawn"] .sfx-btn, html[data-page="genshin"][data-theme="dawn"] .sfx-btn *,
-html[data-page="genshin"][data-theme="dawn"] .nav__util-btn, html[data-page="genshin"][data-theme="dawn"] .nav__util-btn *,
-html[data-page="genshin"][data-theme="dawn"] .btt-fab, html[data-page="genshin"][data-theme="dawn"] .btt-fab * { cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cGF0aCBkPSJNMTYgMkwxOS44IDEyLjJMMzAgMTZMMTkuOCAxOS44TDE2IDMwTDEyLjIgMTkuOEwyIDE2TDEyLjIgMTIuMloiIGZpbGw9IiM4YjY1MWUiIHN0cm9rZT0iI2ZmZmFmMCIgc3Ryb2tlLXdpZHRoPSIxLjkiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIzIiBmaWxsPSIjZjVkMjc2Ii8+PC9zdmc+") 16 16, pointer !important; }
-
-  html[data-page="skirk"], html[data-page="skirk"] body, html[data-page="skirk"] *, html[data-page="skirk"] *::before, html[data-page="skirk"] *::after { cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cGF0aCBkPSJNMyAyTDEzLjUgMjhMMTcgMTdMMjggMTMuNVoiIGZpbGw9IiM2N2U4ZjkiIHN0cm9rZT0iIzA4MGQxZCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTggN0wxNi41IDE1LjVMMTMgMjJaIiBmaWxsPSIjYzA4NGZjIiBvcGFjaXR5PSIuODIiLz48cGF0aCBkPSJNMjQgM0wyNS4yIDYuOEwyOSA4TDI1LjIgOS4yTDI0IDEzTDIyLjggOS4yTDE5IDhMMjIuOCA2LjhaIiBmaWxsPSIjZTBmMmZlIiBzdHJva2U9IiMwODBkMWQiIHN0cm9rZS13aWR0aD0iLjkiLz48L3N2Zz4=") 3 2, auto !important; }
-  html[data-page="skirk"] a, html[data-page="skirk"] a *,
-html[data-page="skirk"] button, html[data-page="skirk"] button *,
-html[data-page="skirk"] [role="button"], html[data-page="skirk"] [role="button"] *,
-html[data-page="skirk"] [role="tab"], html[data-page="skirk"] [role="tab"] *,
-html[data-page="skirk"] [role="menuitem"], html[data-page="skirk"] [role="menuitem"] *,
-html[data-page="skirk"] label, html[data-page="skirk"] label *,
-html[data-page="skirk"] select, html[data-page="skirk"] select *,
-html[data-page="skirk"] summary, html[data-page="skirk"] summary *,
-html[data-page="skirk"] input[type="button"], html[data-page="skirk"] input[type="button"] *,
-html[data-page="skirk"] input[type="submit"], html[data-page="skirk"] input[type="submit"] *,
-html[data-page="skirk"] input[type="checkbox"], html[data-page="skirk"] input[type="checkbox"] *,
-html[data-page="skirk"] input[type="radio"], html[data-page="skirk"] input[type="radio"] *,
-html[data-page="skirk"] input[type="file"], html[data-page="skirk"] input[type="file"] *,
-html[data-page="skirk"] input[type="range"], html[data-page="skirk"] input[type="range"] *,
-html[data-page="skirk"] [data-go-page], html[data-page="skirk"] [data-go-page] *,
-html[data-page="skirk"] [data-page-tab], html[data-page="skirk"] [data-page-tab] *,
-html[data-page="skirk"] [data-bc-form], html[data-page="skirk"] [data-bc-form] *,
-html[data-page="skirk"] [data-bc-fx], html[data-page="skirk"] [data-bc-fx] *,
-html[data-page="skirk"] [data-bc-vo], html[data-page="skirk"] [data-bc-vo] *,
-html[data-page="skirk"] [data-bc-sfx], html[data-page="skirk"] [data-bc-sfx] *,
-html[data-page="skirk"] [data-bc-yt], html[data-page="skirk"] [data-bc-yt] *,
-html[data-page="skirk"] [data-bc-vofilter], html[data-page="skirk"] [data-bc-vofilter] *,
-html[data-page="skirk"] [data-dt-swatch], html[data-page="skirk"] [data-dt-swatch] *,
-html[data-page="skirk"] [data-dt-era], html[data-page="skirk"] [data-dt-era] *,
-html[data-page="skirk"] [data-dt-ed], html[data-page="skirk"] [data-dt-ed] *,
-html[data-page="skirk"] [data-dt-save], html[data-page="skirk"] [data-dt-save] *,
-html[data-page="skirk"] [data-dt-filter], html[data-page="skirk"] [data-dt-filter] *,
-html[data-page="skirk"] [data-dt-yt], html[data-page="skirk"] [data-dt-yt] *,
-html[data-page="skirk"] [data-legal-tab], html[data-page="skirk"] [data-legal-tab] *,
-html[data-page="skirk"] [onclick], html[data-page="skirk"] [onclick] *,
-html[data-page="skirk"] .page-tab, html[data-page="skirk"] .page-tab *,
-html[data-page="skirk"] .bc-btn, html[data-page="skirk"] .bc-btn *,
-html[data-page="skirk"] .bc-kit-card, html[data-page="skirk"] .bc-kit-card *,
-html[data-page="skirk"] .bc-form-tab, html[data-page="skirk"] .bc-form-tab *,
-html[data-page="skirk"] .bc-vo-item, html[data-page="skirk"] .bc-vo-item *,
-html[data-page="skirk"] .bc-sfx-chip, html[data-page="skirk"] .bc-sfx-chip *,
-html[data-page="skirk"] .bc-sword-card, html[data-page="skirk"] .bc-sword-card *,
-html[data-page="skirk"] .skirk-btn, html[data-page="skirk"] .skirk-btn *,
-html[data-page="skirk"] .dt-btn, html[data-page="skirk"] .dt-btn *,
-html[data-page="skirk"] .dt-ed-media, html[data-page="skirk"] .dt-ed-media *,
-html[data-page="skirk"] .dt-vid-card, html[data-page="skirk"] .dt-vid-card *,
-html[data-page="skirk"] .dt-era-tab, html[data-page="skirk"] .dt-era-tab *,
-html[data-page="skirk"] .dt-dock__btn, html[data-page="skirk"] .dt-dock__btn *,
-html[data-page="skirk"] .dt-menu-pop__item, html[data-page="skirk"] .dt-menu-pop__item *,
-html[data-page="skirk"] .theme-btn, html[data-page="skirk"] .theme-btn *,
-html[data-page="skirk"] .sfx-btn, html[data-page="skirk"] .sfx-btn *,
-html[data-page="skirk"] .nav__util-btn, html[data-page="skirk"] .nav__util-btn *,
-html[data-page="skirk"] .btt-fab, html[data-page="skirk"] .btt-fab * { cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cG9seWdvbiBwb2ludHM9IjE2LDIgMjIsMTAgMzAsMTYgMjIsMjIgMTYsMzAgMTAsMjIgMiwxNiAxMCwxMCIgZmlsbD0iI2E4NTVmNyIgZmlsbC1vcGFjaXR5PSIuODYiIHN0cm9rZT0iIzY3ZThmOSIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIzLjQiIGZpbGw9IiNlMGYyZmUiLz48L3N2Zz4=") 16 16, pointer !important; }
-
-  html[data-page="asta"], html[data-page="asta"] body, html[data-page="asta"] *, html[data-page="asta"] *::before, html[data-page="asta"] *::after { cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cGF0aCBkPSJNMyAyTDE0IDI4TDE3LjIgMTcuMkwyOCAxNFoiIGZpbGw9IiMwZDA3MDkiIHN0cm9rZT0iI2M0MDAwMiIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNNy41IDYuNUwxNiAxNUwxMy40IDIyWiIgZmlsbD0iI2Q4YjM0YyIvPjxjaXJjbGUgY3g9IjI0LjUiIGN5PSI3LjUiIHI9IjMuNCIgZmlsbD0iI2M0MDAwMiIgc3Ryb2tlPSIjZmZkODc4IiBzdHJva2Utd2lkdGg9IjEuMSIvPjwvc3ZnPg==") 3 2, auto !important; }
-  html[data-page="asta"] a, html[data-page="asta"] a *,
-html[data-page="asta"] button, html[data-page="asta"] button *,
-html[data-page="asta"] [role="button"], html[data-page="asta"] [role="button"] *,
-html[data-page="asta"] [role="tab"], html[data-page="asta"] [role="tab"] *,
-html[data-page="asta"] [role="menuitem"], html[data-page="asta"] [role="menuitem"] *,
-html[data-page="asta"] label, html[data-page="asta"] label *,
-html[data-page="asta"] select, html[data-page="asta"] select *,
-html[data-page="asta"] summary, html[data-page="asta"] summary *,
-html[data-page="asta"] input[type="button"], html[data-page="asta"] input[type="button"] *,
-html[data-page="asta"] input[type="submit"], html[data-page="asta"] input[type="submit"] *,
-html[data-page="asta"] input[type="checkbox"], html[data-page="asta"] input[type="checkbox"] *,
-html[data-page="asta"] input[type="radio"], html[data-page="asta"] input[type="radio"] *,
-html[data-page="asta"] input[type="file"], html[data-page="asta"] input[type="file"] *,
-html[data-page="asta"] input[type="range"], html[data-page="asta"] input[type="range"] *,
-html[data-page="asta"] [data-go-page], html[data-page="asta"] [data-go-page] *,
-html[data-page="asta"] [data-page-tab], html[data-page="asta"] [data-page-tab] *,
-html[data-page="asta"] [data-bc-form], html[data-page="asta"] [data-bc-form] *,
-html[data-page="asta"] [data-bc-fx], html[data-page="asta"] [data-bc-fx] *,
-html[data-page="asta"] [data-bc-vo], html[data-page="asta"] [data-bc-vo] *,
-html[data-page="asta"] [data-bc-sfx], html[data-page="asta"] [data-bc-sfx] *,
-html[data-page="asta"] [data-bc-yt], html[data-page="asta"] [data-bc-yt] *,
-html[data-page="asta"] [data-bc-vofilter], html[data-page="asta"] [data-bc-vofilter] *,
-html[data-page="asta"] [data-dt-swatch], html[data-page="asta"] [data-dt-swatch] *,
-html[data-page="asta"] [data-dt-era], html[data-page="asta"] [data-dt-era] *,
-html[data-page="asta"] [data-dt-ed], html[data-page="asta"] [data-dt-ed] *,
-html[data-page="asta"] [data-dt-save], html[data-page="asta"] [data-dt-save] *,
-html[data-page="asta"] [data-dt-filter], html[data-page="asta"] [data-dt-filter] *,
-html[data-page="asta"] [data-dt-yt], html[data-page="asta"] [data-dt-yt] *,
-html[data-page="asta"] [data-legal-tab], html[data-page="asta"] [data-legal-tab] *,
-html[data-page="asta"] [onclick], html[data-page="asta"] [onclick] *,
-html[data-page="asta"] .page-tab, html[data-page="asta"] .page-tab *,
-html[data-page="asta"] .bc-btn, html[data-page="asta"] .bc-btn *,
-html[data-page="asta"] .bc-kit-card, html[data-page="asta"] .bc-kit-card *,
-html[data-page="asta"] .bc-form-tab, html[data-page="asta"] .bc-form-tab *,
-html[data-page="asta"] .bc-vo-item, html[data-page="asta"] .bc-vo-item *,
-html[data-page="asta"] .bc-sfx-chip, html[data-page="asta"] .bc-sfx-chip *,
-html[data-page="asta"] .bc-sword-card, html[data-page="asta"] .bc-sword-card *,
-html[data-page="asta"] .skirk-btn, html[data-page="asta"] .skirk-btn *,
-html[data-page="asta"] .dt-btn, html[data-page="asta"] .dt-btn *,
-html[data-page="asta"] .dt-ed-media, html[data-page="asta"] .dt-ed-media *,
-html[data-page="asta"] .dt-vid-card, html[data-page="asta"] .dt-vid-card *,
-html[data-page="asta"] .dt-era-tab, html[data-page="asta"] .dt-era-tab *,
-html[data-page="asta"] .dt-dock__btn, html[data-page="asta"] .dt-dock__btn *,
-html[data-page="asta"] .dt-menu-pop__item, html[data-page="asta"] .dt-menu-pop__item *,
-html[data-page="asta"] .theme-btn, html[data-page="asta"] .theme-btn *,
-html[data-page="asta"] .sfx-btn, html[data-page="asta"] .sfx-btn *,
-html[data-page="asta"] .nav__util-btn, html[data-page="asta"] .nav__util-btn *,
-html[data-page="asta"] .btt-fab, html[data-page="asta"] .btt-fab * { cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxMSIgZmlsbD0iIzA5MDUwNyIgc3Ryb2tlPSIjZDhiMzRjIiBzdHJva2Utd2lkdGg9IjEuOCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2IDE2KSBzY2FsZSguNzgpIHRyYW5zbGF0ZSgtMTIgLTEyKSIgZmlsbD0iI2UxMDYwMCI+PHBhdGggZD0iTTEyIDExLjRjLTEuMS0yLjgtMy40LTUuMi0xLjgtNy40IDEtMS4zIDIuNi0xLjMgMy42IDAgMS42IDIuMi0uNyA0LjYtMS44IDcuNHptLjUuNGMyLjgtMSA1LjYtMi41IDcuNC0uMyAxIDEuMy41IDMtMSAzLjUtMi41LjgtNC4yLTItNi40LTMuMnptLS4yLjdjMiAyLjIgMy44IDUgMS44IDctMS4yIDEuMS0zIC43LTMuNC0uOS0uNi0yLjIgMS4yLTQgMS42LTYuMXptLS43IDBjLjIgMi4yLTEuNCA0LjctMy42IDQuNC0xLjYtLjItMi42LTEuOC0yLTMuMy45LTIuMiAzLjUtMS42IDUuNi0xLjF6bS0uMS0uN2MtMi42LS43LTUuOS0xLjItNi40LTMuNy0uMy0xLjYgMS0zIDIuNi0yLjggMi40LjMgMi44IDMuNiAzLjggNi41eiIvPjwvZz48L3N2Zz4=") 16 16, pointer !important; }
-
-  html[data-page="dontoliver"], html[data-page="dontoliver"] body, html[data-page="dontoliver"] *, html[data-page="dontoliver"] *::before, html[data-page="dontoliver"] *::after { cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cGF0aCBkPSJNMyAyTDE0IDI4TDE3LjQgMTcuNkwyOCAxNEwzIDJaIiBmaWxsPSIjMTExMjE0IiBzdHJva2U9IiNmNGQwM2YiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik03LjUgNi44TDE2LjUgMTUuOEwxMy42IDIyWiIgZmlsbD0iI2Y0ZDAzZiIgb3BhY2l0eT0iLjkyIi8+PGNpcmNsZSBjeD0iMjUuNSIgY3k9IjciIHI9IjMuNCIgZmlsbD0iIzFkNGVkOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEuMiIvPjwvc3ZnPg==") 3 2, auto !important; }
-  html[data-page="dontoliver"] a, html[data-page="dontoliver"] a *,
-html[data-page="dontoliver"] button, html[data-page="dontoliver"] button *,
-html[data-page="dontoliver"] [role="button"], html[data-page="dontoliver"] [role="button"] *,
-html[data-page="dontoliver"] [role="tab"], html[data-page="dontoliver"] [role="tab"] *,
-html[data-page="dontoliver"] [role="menuitem"], html[data-page="dontoliver"] [role="menuitem"] *,
-html[data-page="dontoliver"] label, html[data-page="dontoliver"] label *,
-html[data-page="dontoliver"] select, html[data-page="dontoliver"] select *,
-html[data-page="dontoliver"] summary, html[data-page="dontoliver"] summary *,
-html[data-page="dontoliver"] input[type="button"], html[data-page="dontoliver"] input[type="button"] *,
-html[data-page="dontoliver"] input[type="submit"], html[data-page="dontoliver"] input[type="submit"] *,
-html[data-page="dontoliver"] input[type="checkbox"], html[data-page="dontoliver"] input[type="checkbox"] *,
-html[data-page="dontoliver"] input[type="radio"], html[data-page="dontoliver"] input[type="radio"] *,
-html[data-page="dontoliver"] input[type="file"], html[data-page="dontoliver"] input[type="file"] *,
-html[data-page="dontoliver"] input[type="range"], html[data-page="dontoliver"] input[type="range"] *,
-html[data-page="dontoliver"] [data-go-page], html[data-page="dontoliver"] [data-go-page] *,
-html[data-page="dontoliver"] [data-page-tab], html[data-page="dontoliver"] [data-page-tab] *,
-html[data-page="dontoliver"] [data-bc-form], html[data-page="dontoliver"] [data-bc-form] *,
-html[data-page="dontoliver"] [data-bc-fx], html[data-page="dontoliver"] [data-bc-fx] *,
-html[data-page="dontoliver"] [data-bc-vo], html[data-page="dontoliver"] [data-bc-vo] *,
-html[data-page="dontoliver"] [data-bc-sfx], html[data-page="dontoliver"] [data-bc-sfx] *,
-html[data-page="dontoliver"] [data-bc-yt], html[data-page="dontoliver"] [data-bc-yt] *,
-html[data-page="dontoliver"] [data-bc-vofilter], html[data-page="dontoliver"] [data-bc-vofilter] *,
-html[data-page="dontoliver"] [data-dt-swatch], html[data-page="dontoliver"] [data-dt-swatch] *,
-html[data-page="dontoliver"] [data-dt-era], html[data-page="dontoliver"] [data-dt-era] *,
-html[data-page="dontoliver"] [data-dt-ed], html[data-page="dontoliver"] [data-dt-ed] *,
-html[data-page="dontoliver"] [data-dt-save], html[data-page="dontoliver"] [data-dt-save] *,
-html[data-page="dontoliver"] [data-dt-filter], html[data-page="dontoliver"] [data-dt-filter] *,
-html[data-page="dontoliver"] [data-dt-yt], html[data-page="dontoliver"] [data-dt-yt] *,
-html[data-page="dontoliver"] [data-legal-tab], html[data-page="dontoliver"] [data-legal-tab] *,
-html[data-page="dontoliver"] [onclick], html[data-page="dontoliver"] [onclick] *,
-html[data-page="dontoliver"] .page-tab, html[data-page="dontoliver"] .page-tab *,
-html[data-page="dontoliver"] .bc-btn, html[data-page="dontoliver"] .bc-btn *,
-html[data-page="dontoliver"] .bc-kit-card, html[data-page="dontoliver"] .bc-kit-card *,
-html[data-page="dontoliver"] .bc-form-tab, html[data-page="dontoliver"] .bc-form-tab *,
-html[data-page="dontoliver"] .bc-vo-item, html[data-page="dontoliver"] .bc-vo-item *,
-html[data-page="dontoliver"] .bc-sfx-chip, html[data-page="dontoliver"] .bc-sfx-chip *,
-html[data-page="dontoliver"] .bc-sword-card, html[data-page="dontoliver"] .bc-sword-card *,
-html[data-page="dontoliver"] .skirk-btn, html[data-page="dontoliver"] .skirk-btn *,
-html[data-page="dontoliver"] .dt-btn, html[data-page="dontoliver"] .dt-btn *,
-html[data-page="dontoliver"] .dt-ed-media, html[data-page="dontoliver"] .dt-ed-media *,
-html[data-page="dontoliver"] .dt-vid-card, html[data-page="dontoliver"] .dt-vid-card *,
-html[data-page="dontoliver"] .dt-era-tab, html[data-page="dontoliver"] .dt-era-tab *,
-html[data-page="dontoliver"] .dt-dock__btn, html[data-page="dontoliver"] .dt-dock__btn *,
-html[data-page="dontoliver"] .dt-menu-pop__item, html[data-page="dontoliver"] .dt-menu-pop__item *,
-html[data-page="dontoliver"] .theme-btn, html[data-page="dontoliver"] .theme-btn *,
-html[data-page="dontoliver"] .sfx-btn, html[data-page="dontoliver"] .sfx-btn *,
-html[data-page="dontoliver"] .nav__util-btn, html[data-page="dontoliver"] .nav__util-btn *,
-html[data-page="dontoliver"] .btt-fab, html[data-page="dontoliver"] .btt-fab * { cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxMSIgZmlsbD0iIzExMTIxNCIgZmlsbC1vcGFjaXR5PSIuODYiIHN0cm9rZT0iI2ExYTFhYSIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWRhc2hhcnJheT0iMi41IDIiLz48cGF0aCBkPSJNMjEgNi41QTExLjUgMTEuNSAwIDAgMSAyNy41IDE4TDIyLjYgMTcuMkE2LjUgNi41IDAgMCAwIDE4LjggMTAuNloiIGZpbGw9IiNmNGQwM2YiIHN0cm9rZT0iIzExMTIxNCIgc3Ryb2tlLXdpZHRoPSIxIi8+PGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMi4yIiBmaWxsPSIjZjRkMDNmIi8+PC9zdmc+") 16 16, pointer !important; }
-  html[data-page="dontoliver"] input[type="text"], html[data-page="dontoliver"] input[type="search"], html[data-page="dontoliver"] input[type="number"], html[data-page="dontoliver"] input[type="email"], html[data-page="dontoliver"] input[type="url"], html[data-page="dontoliver"] input[type="password"], html[data-page="dontoliver"] textarea, html[data-page="dontoliver"] [contenteditable="true"] { cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cGF0aCBkPSJNMTEgNEgyMU0xMSAyOEgyMU0xNiA0VjI4IiBzdHJva2U9IiNmNGQwM2YiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTMgNEgxOU0xMyAyOEgxOU0xNiA1VjI3IiBzdHJva2U9IiMxMTEyMTQiIHN0cm9rZS13aWR0aD0iMSIvPjwvc3ZnPg==") 16 16, text !important; }
-  html[data-page="dontoliver"] [disabled], html[data-page="dontoliver"] [aria-disabled="true"] { cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxMC41IiBmaWxsPSIjMTExMjE0IiBzdHJva2U9IiNmNGQwM2YiIHN0cm9rZS13aWR0aD0iMi40Ii8+PGxpbmUgeDE9IjkiIHkxPSIyMyIgeDI9IjIzIiB5Mj0iOSIgc3Ryb2tlPSIjZWY0NDQ0IiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+") 16 16, not-allowed !important; }
-
-  html[data-page="dontoliver"][data-theme="dawn"], html[data-page="dontoliver"][data-theme="dawn"] body, html[data-page="dontoliver"][data-theme="dawn"] * { cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cGF0aCBkPSJNMyAyTDE0IDI4TDE3LjQgMTcuNkwyOCAxNEwzIDJaIiBmaWxsPSIjMTExMjE0IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik03LjUgNi44TDE2LjUgMTUuOEwxMy42IDIyWiIgZmlsbD0iI2Y1ZDgwMCIvPjxjaXJjbGUgY3g9IjI1LjUiIGN5PSI3IiByPSIzLjQiIGZpbGw9IiMwYTIyODgiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48L3N2Zz4=") 3 2, auto !important; }
-  html[data-page="dontoliver"][data-theme="dawn"] a, html[data-page="dontoliver"][data-theme="dawn"] a *,
-html[data-page="dontoliver"][data-theme="dawn"] button, html[data-page="dontoliver"][data-theme="dawn"] button *,
-html[data-page="dontoliver"][data-theme="dawn"] [role="button"], html[data-page="dontoliver"][data-theme="dawn"] [role="button"] *,
-html[data-page="dontoliver"][data-theme="dawn"] [role="tab"], html[data-page="dontoliver"][data-theme="dawn"] [role="tab"] *,
-html[data-page="dontoliver"][data-theme="dawn"] [role="menuitem"], html[data-page="dontoliver"][data-theme="dawn"] [role="menuitem"] *,
-html[data-page="dontoliver"][data-theme="dawn"] label, html[data-page="dontoliver"][data-theme="dawn"] label *,
-html[data-page="dontoliver"][data-theme="dawn"] select, html[data-page="dontoliver"][data-theme="dawn"] select *,
-html[data-page="dontoliver"][data-theme="dawn"] summary, html[data-page="dontoliver"][data-theme="dawn"] summary *,
-html[data-page="dontoliver"][data-theme="dawn"] input[type="button"], html[data-page="dontoliver"][data-theme="dawn"] input[type="button"] *,
-html[data-page="dontoliver"][data-theme="dawn"] input[type="submit"], html[data-page="dontoliver"][data-theme="dawn"] input[type="submit"] *,
-html[data-page="dontoliver"][data-theme="dawn"] input[type="checkbox"], html[data-page="dontoliver"][data-theme="dawn"] input[type="checkbox"] *,
-html[data-page="dontoliver"][data-theme="dawn"] input[type="radio"], html[data-page="dontoliver"][data-theme="dawn"] input[type="radio"] *,
-html[data-page="dontoliver"][data-theme="dawn"] input[type="file"], html[data-page="dontoliver"][data-theme="dawn"] input[type="file"] *,
-html[data-page="dontoliver"][data-theme="dawn"] input[type="range"], html[data-page="dontoliver"][data-theme="dawn"] input[type="range"] *,
-html[data-page="dontoliver"][data-theme="dawn"] [data-go-page], html[data-page="dontoliver"][data-theme="dawn"] [data-go-page] *,
-html[data-page="dontoliver"][data-theme="dawn"] [data-page-tab], html[data-page="dontoliver"][data-theme="dawn"] [data-page-tab] *,
-html[data-page="dontoliver"][data-theme="dawn"] [data-bc-form], html[data-page="dontoliver"][data-theme="dawn"] [data-bc-form] *,
-html[data-page="dontoliver"][data-theme="dawn"] [data-bc-fx], html[data-page="dontoliver"][data-theme="dawn"] [data-bc-fx] *,
-html[data-page="dontoliver"][data-theme="dawn"] [data-bc-vo], html[data-page="dontoliver"][data-theme="dawn"] [data-bc-vo] *,
-html[data-page="dontoliver"][data-theme="dawn"] [data-bc-sfx], html[data-page="dontoliver"][data-theme="dawn"] [data-bc-sfx] *,
-html[data-page="dontoliver"][data-theme="dawn"] [data-bc-yt], html[data-page="dontoliver"][data-theme="dawn"] [data-bc-yt] *,
-html[data-page="dontoliver"][data-theme="dawn"] [data-bc-vofilter], html[data-page="dontoliver"][data-theme="dawn"] [data-bc-vofilter] *,
-html[data-page="dontoliver"][data-theme="dawn"] [data-dt-swatch], html[data-page="dontoliver"][data-theme="dawn"] [data-dt-swatch] *,
-html[data-page="dontoliver"][data-theme="dawn"] [data-dt-era], html[data-page="dontoliver"][data-theme="dawn"] [data-dt-era] *,
-html[data-page="dontoliver"][data-theme="dawn"] [data-dt-ed], html[data-page="dontoliver"][data-theme="dawn"] [data-dt-ed] *,
-html[data-page="dontoliver"][data-theme="dawn"] [data-dt-save], html[data-page="dontoliver"][data-theme="dawn"] [data-dt-save] *,
-html[data-page="dontoliver"][data-theme="dawn"] [data-dt-filter], html[data-page="dontoliver"][data-theme="dawn"] [data-dt-filter] *,
-html[data-page="dontoliver"][data-theme="dawn"] [data-dt-yt], html[data-page="dontoliver"][data-theme="dawn"] [data-dt-yt] *,
-html[data-page="dontoliver"][data-theme="dawn"] [data-legal-tab], html[data-page="dontoliver"][data-theme="dawn"] [data-legal-tab] *,
-html[data-page="dontoliver"][data-theme="dawn"] [onclick], html[data-page="dontoliver"][data-theme="dawn"] [onclick] *,
-html[data-page="dontoliver"][data-theme="dawn"] .page-tab, html[data-page="dontoliver"][data-theme="dawn"] .page-tab *,
-html[data-page="dontoliver"][data-theme="dawn"] .bc-btn, html[data-page="dontoliver"][data-theme="dawn"] .bc-btn *,
-html[data-page="dontoliver"][data-theme="dawn"] .bc-kit-card, html[data-page="dontoliver"][data-theme="dawn"] .bc-kit-card *,
-html[data-page="dontoliver"][data-theme="dawn"] .bc-form-tab, html[data-page="dontoliver"][data-theme="dawn"] .bc-form-tab *,
-html[data-page="dontoliver"][data-theme="dawn"] .bc-vo-item, html[data-page="dontoliver"][data-theme="dawn"] .bc-vo-item *,
-html[data-page="dontoliver"][data-theme="dawn"] .bc-sfx-chip, html[data-page="dontoliver"][data-theme="dawn"] .bc-sfx-chip *,
-html[data-page="dontoliver"][data-theme="dawn"] .bc-sword-card, html[data-page="dontoliver"][data-theme="dawn"] .bc-sword-card *,
-html[data-page="dontoliver"][data-theme="dawn"] .skirk-btn, html[data-page="dontoliver"][data-theme="dawn"] .skirk-btn *,
-html[data-page="dontoliver"][data-theme="dawn"] .dt-btn, html[data-page="dontoliver"][data-theme="dawn"] .dt-btn *,
-html[data-page="dontoliver"][data-theme="dawn"] .dt-ed-media, html[data-page="dontoliver"][data-theme="dawn"] .dt-ed-media *,
-html[data-page="dontoliver"][data-theme="dawn"] .dt-vid-card, html[data-page="dontoliver"][data-theme="dawn"] .dt-vid-card *,
-html[data-page="dontoliver"][data-theme="dawn"] .dt-era-tab, html[data-page="dontoliver"][data-theme="dawn"] .dt-era-tab *,
-html[data-page="dontoliver"][data-theme="dawn"] .dt-dock__btn, html[data-page="dontoliver"][data-theme="dawn"] .dt-dock__btn *,
-html[data-page="dontoliver"][data-theme="dawn"] .dt-menu-pop__item, html[data-page="dontoliver"][data-theme="dawn"] .dt-menu-pop__item *,
-html[data-page="dontoliver"][data-theme="dawn"] .theme-btn, html[data-page="dontoliver"][data-theme="dawn"] .theme-btn *,
-html[data-page="dontoliver"][data-theme="dawn"] .sfx-btn, html[data-page="dontoliver"][data-theme="dawn"] .sfx-btn *,
-html[data-page="dontoliver"][data-theme="dawn"] .nav__util-btn, html[data-page="dontoliver"][data-theme="dawn"] .nav__util-btn *,
-html[data-page="dontoliver"][data-theme="dawn"] .btt-fab, html[data-page="dontoliver"][data-theme="dawn"] .btt-fab * { cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxMSIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIuOTIiIHN0cm9rZT0iIzExMTIxNCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTExMjE0IiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWRhc2hhcnJheT0iMi41IDIiLz48cGF0aCBkPSJNMjEgNi41QTExLjUgMTEuNSAwIDAgMSAyNy41IDE4TDIyLjYgMTcuMkE2LjUgNi41IDAgMCAwIDE4LjggMTAuNloiIGZpbGw9IiMwYTIyODgiIHN0cm9rZT0iIzExMTIxNCIgc3Ryb2tlLXdpZHRoPSIuOSIvPjxjaXJjbGUgY3g9IjE2IiBjeT0iMTYiIHI9IjIuMiIgZmlsbD0iI2Y1ZDgwMCIgc3Ryb2tlPSIjMTExMjE0IiBzdHJva2Utd2lkdGg9Ii44Ii8+PC9zdmc+") 16 16, pointer !important; }
-  html[data-page="dontoliver"][data-theme="dawn"] input[type="text"], html[data-page="dontoliver"][data-theme="dawn"] input[type="search"], html[data-page="dontoliver"][data-theme="dawn"] input[type="number"], html[data-page="dontoliver"][data-theme="dawn"] input[type="email"], html[data-page="dontoliver"][data-theme="dawn"] input[type="url"], html[data-page="dontoliver"][data-theme="dawn"] input[type="password"], html[data-page="dontoliver"][data-theme="dawn"] textarea, html[data-page="dontoliver"][data-theme="dawn"] [contenteditable="true"] { cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cGF0aCBkPSJNMTEgNEgyMU0xMSAyOEgyMU0xNiA0VjI4IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTExIDRIMjFNMTEgMjhIMjFNMTYgNFYyOCIgc3Ryb2tlPSIjMGEyMjg4IiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+") 16 16, text !important; }
-
-  html[data-page="etherealmber"], html[data-page="etherealmber"] body, html[data-page="etherealmber"] *, html[data-page="etherealmber"] *::before, html[data-page="etherealmber"] *::after { cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cGF0aCBkPSJNNCAzTDE0IDI4TDE3LjUgMTcuNUwyOCAxNFoiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzA5MDkwYiIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48L3N2Zz4=") 4 3, auto !important; }
-  html[data-page="etherealmber"] a, html[data-page="etherealmber"] a *,
-html[data-page="etherealmber"] button, html[data-page="etherealmber"] button *,
-html[data-page="etherealmber"] [role="button"], html[data-page="etherealmber"] [role="button"] *,
-html[data-page="etherealmber"] [role="tab"], html[data-page="etherealmber"] [role="tab"] *,
-html[data-page="etherealmber"] [role="menuitem"], html[data-page="etherealmber"] [role="menuitem"] *,
-html[data-page="etherealmber"] label, html[data-page="etherealmber"] label *,
-html[data-page="etherealmber"] select, html[data-page="etherealmber"] select *,
-html[data-page="etherealmber"] summary, html[data-page="etherealmber"] summary *,
-html[data-page="etherealmber"] input[type="button"], html[data-page="etherealmber"] input[type="button"] *,
-html[data-page="etherealmber"] input[type="submit"], html[data-page="etherealmber"] input[type="submit"] *,
-html[data-page="etherealmber"] input[type="checkbox"], html[data-page="etherealmber"] input[type="checkbox"] *,
-html[data-page="etherealmber"] input[type="radio"], html[data-page="etherealmber"] input[type="radio"] *,
-html[data-page="etherealmber"] input[type="file"], html[data-page="etherealmber"] input[type="file"] *,
-html[data-page="etherealmber"] input[type="range"], html[data-page="etherealmber"] input[type="range"] *,
-html[data-page="etherealmber"] [data-go-page], html[data-page="etherealmber"] [data-go-page] *,
-html[data-page="etherealmber"] [data-page-tab], html[data-page="etherealmber"] [data-page-tab] *,
-html[data-page="etherealmber"] [data-bc-form], html[data-page="etherealmber"] [data-bc-form] *,
-html[data-page="etherealmber"] [data-bc-fx], html[data-page="etherealmber"] [data-bc-fx] *,
-html[data-page="etherealmber"] [data-bc-vo], html[data-page="etherealmber"] [data-bc-vo] *,
-html[data-page="etherealmber"] [data-bc-sfx], html[data-page="etherealmber"] [data-bc-sfx] *,
-html[data-page="etherealmber"] [data-bc-yt], html[data-page="etherealmber"] [data-bc-yt] *,
-html[data-page="etherealmber"] [data-bc-vofilter], html[data-page="etherealmber"] [data-bc-vofilter] *,
-html[data-page="etherealmber"] [data-dt-swatch], html[data-page="etherealmber"] [data-dt-swatch] *,
-html[data-page="etherealmber"] [data-dt-era], html[data-page="etherealmber"] [data-dt-era] *,
-html[data-page="etherealmber"] [data-dt-ed], html[data-page="etherealmber"] [data-dt-ed] *,
-html[data-page="etherealmber"] [data-dt-save], html[data-page="etherealmber"] [data-dt-save] *,
-html[data-page="etherealmber"] [data-dt-filter], html[data-page="etherealmber"] [data-dt-filter] *,
-html[data-page="etherealmber"] [data-dt-yt], html[data-page="etherealmber"] [data-dt-yt] *,
-html[data-page="etherealmber"] [data-legal-tab], html[data-page="etherealmber"] [data-legal-tab] *,
-html[data-page="etherealmber"] [onclick], html[data-page="etherealmber"] [onclick] *,
-html[data-page="etherealmber"] .page-tab, html[data-page="etherealmber"] .page-tab *,
-html[data-page="etherealmber"] .bc-btn, html[data-page="etherealmber"] .bc-btn *,
-html[data-page="etherealmber"] .bc-kit-card, html[data-page="etherealmber"] .bc-kit-card *,
-html[data-page="etherealmber"] .bc-form-tab, html[data-page="etherealmber"] .bc-form-tab *,
-html[data-page="etherealmber"] .bc-vo-item, html[data-page="etherealmber"] .bc-vo-item *,
-html[data-page="etherealmber"] .bc-sfx-chip, html[data-page="etherealmber"] .bc-sfx-chip *,
-html[data-page="etherealmber"] .bc-sword-card, html[data-page="etherealmber"] .bc-sword-card *,
-html[data-page="etherealmber"] .skirk-btn, html[data-page="etherealmber"] .skirk-btn *,
-html[data-page="etherealmber"] .dt-btn, html[data-page="etherealmber"] .dt-btn *,
-html[data-page="etherealmber"] .dt-ed-media, html[data-page="etherealmber"] .dt-ed-media *,
-html[data-page="etherealmber"] .dt-vid-card, html[data-page="etherealmber"] .dt-vid-card *,
-html[data-page="etherealmber"] .dt-era-tab, html[data-page="etherealmber"] .dt-era-tab *,
-html[data-page="etherealmber"] .dt-dock__btn, html[data-page="etherealmber"] .dt-dock__btn *,
-html[data-page="etherealmber"] .dt-menu-pop__item, html[data-page="etherealmber"] .dt-menu-pop__item *,
-html[data-page="etherealmber"] .theme-btn, html[data-page="etherealmber"] .theme-btn *,
-html[data-page="etherealmber"] .sfx-btn, html[data-page="etherealmber"] .sfx-btn *,
-html[data-page="etherealmber"] .nav__util-btn, html[data-page="etherealmber"] .nav__util-btn *,
-html[data-page="etherealmber"] .btt-fab, html[data-page="etherealmber"] .btt-fab * { cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cmVjdCB4PSI3IiB5PSI3IiB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIHRyYW5zZm9ybT0icm90YXRlKDQ1IDE2IDE2KSIgZmlsbD0iIzA5MDkwYiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIyLjYiIGZpbGw9IiNmZmZmZmYiLz48L3N2Zz4=") 16 16, pointer !important; }
-  html[data-page="etherealmber"][data-theme="dawn"], html[data-page="etherealmber"][data-theme="dawn"] body, html[data-page="etherealmber"][data-theme="dawn"] * { cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cGF0aCBkPSJNNCAzTDE0IDI4TDE3LjUgMTcuNUwyOCAxNFoiIGZpbGw9IiMwOTA5MGIiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48L3N2Zz4=") 4 3, auto !important; }
-  html[data-page="etherealmber"][data-theme="dawn"] a, html[data-page="etherealmber"][data-theme="dawn"] a *,
-html[data-page="etherealmber"][data-theme="dawn"] button, html[data-page="etherealmber"][data-theme="dawn"] button *,
-html[data-page="etherealmber"][data-theme="dawn"] [role="button"], html[data-page="etherealmber"][data-theme="dawn"] [role="button"] *,
-html[data-page="etherealmber"][data-theme="dawn"] [role="tab"], html[data-page="etherealmber"][data-theme="dawn"] [role="tab"] *,
-html[data-page="etherealmber"][data-theme="dawn"] [role="menuitem"], html[data-page="etherealmber"][data-theme="dawn"] [role="menuitem"] *,
-html[data-page="etherealmber"][data-theme="dawn"] label, html[data-page="etherealmber"][data-theme="dawn"] label *,
-html[data-page="etherealmber"][data-theme="dawn"] select, html[data-page="etherealmber"][data-theme="dawn"] select *,
-html[data-page="etherealmber"][data-theme="dawn"] summary, html[data-page="etherealmber"][data-theme="dawn"] summary *,
-html[data-page="etherealmber"][data-theme="dawn"] input[type="button"], html[data-page="etherealmber"][data-theme="dawn"] input[type="button"] *,
-html[data-page="etherealmber"][data-theme="dawn"] input[type="submit"], html[data-page="etherealmber"][data-theme="dawn"] input[type="submit"] *,
-html[data-page="etherealmber"][data-theme="dawn"] input[type="checkbox"], html[data-page="etherealmber"][data-theme="dawn"] input[type="checkbox"] *,
-html[data-page="etherealmber"][data-theme="dawn"] input[type="radio"], html[data-page="etherealmber"][data-theme="dawn"] input[type="radio"] *,
-html[data-page="etherealmber"][data-theme="dawn"] input[type="file"], html[data-page="etherealmber"][data-theme="dawn"] input[type="file"] *,
-html[data-page="etherealmber"][data-theme="dawn"] input[type="range"], html[data-page="etherealmber"][data-theme="dawn"] input[type="range"] *,
-html[data-page="etherealmber"][data-theme="dawn"] [data-go-page], html[data-page="etherealmber"][data-theme="dawn"] [data-go-page] *,
-html[data-page="etherealmber"][data-theme="dawn"] [data-page-tab], html[data-page="etherealmber"][data-theme="dawn"] [data-page-tab] *,
-html[data-page="etherealmber"][data-theme="dawn"] [data-bc-form], html[data-page="etherealmber"][data-theme="dawn"] [data-bc-form] *,
-html[data-page="etherealmber"][data-theme="dawn"] [data-bc-fx], html[data-page="etherealmber"][data-theme="dawn"] [data-bc-fx] *,
-html[data-page="etherealmber"][data-theme="dawn"] [data-bc-vo], html[data-page="etherealmber"][data-theme="dawn"] [data-bc-vo] *,
-html[data-page="etherealmber"][data-theme="dawn"] [data-bc-sfx], html[data-page="etherealmber"][data-theme="dawn"] [data-bc-sfx] *,
-html[data-page="etherealmber"][data-theme="dawn"] [data-bc-yt], html[data-page="etherealmber"][data-theme="dawn"] [data-bc-yt] *,
-html[data-page="etherealmber"][data-theme="dawn"] [data-bc-vofilter], html[data-page="etherealmber"][data-theme="dawn"] [data-bc-vofilter] *,
-html[data-page="etherealmber"][data-theme="dawn"] [data-dt-swatch], html[data-page="etherealmber"][data-theme="dawn"] [data-dt-swatch] *,
-html[data-page="etherealmber"][data-theme="dawn"] [data-dt-era], html[data-page="etherealmber"][data-theme="dawn"] [data-dt-era] *,
-html[data-page="etherealmber"][data-theme="dawn"] [data-dt-ed], html[data-page="etherealmber"][data-theme="dawn"] [data-dt-ed] *,
-html[data-page="etherealmber"][data-theme="dawn"] [data-dt-save], html[data-page="etherealmber"][data-theme="dawn"] [data-dt-save] *,
-html[data-page="etherealmber"][data-theme="dawn"] [data-dt-filter], html[data-page="etherealmber"][data-theme="dawn"] [data-dt-filter] *,
-html[data-page="etherealmber"][data-theme="dawn"] [data-dt-yt], html[data-page="etherealmber"][data-theme="dawn"] [data-dt-yt] *,
-html[data-page="etherealmber"][data-theme="dawn"] [data-legal-tab], html[data-page="etherealmber"][data-theme="dawn"] [data-legal-tab] *,
-html[data-page="etherealmber"][data-theme="dawn"] [onclick], html[data-page="etherealmber"][data-theme="dawn"] [onclick] *,
-html[data-page="etherealmber"][data-theme="dawn"] .page-tab, html[data-page="etherealmber"][data-theme="dawn"] .page-tab *,
-html[data-page="etherealmber"][data-theme="dawn"] .bc-btn, html[data-page="etherealmber"][data-theme="dawn"] .bc-btn *,
-html[data-page="etherealmber"][data-theme="dawn"] .bc-kit-card, html[data-page="etherealmber"][data-theme="dawn"] .bc-kit-card *,
-html[data-page="etherealmber"][data-theme="dawn"] .bc-form-tab, html[data-page="etherealmber"][data-theme="dawn"] .bc-form-tab *,
-html[data-page="etherealmber"][data-theme="dawn"] .bc-vo-item, html[data-page="etherealmber"][data-theme="dawn"] .bc-vo-item *,
-html[data-page="etherealmber"][data-theme="dawn"] .bc-sfx-chip, html[data-page="etherealmber"][data-theme="dawn"] .bc-sfx-chip *,
-html[data-page="etherealmber"][data-theme="dawn"] .bc-sword-card, html[data-page="etherealmber"][data-theme="dawn"] .bc-sword-card *,
-html[data-page="etherealmber"][data-theme="dawn"] .skirk-btn, html[data-page="etherealmber"][data-theme="dawn"] .skirk-btn *,
-html[data-page="etherealmber"][data-theme="dawn"] .dt-btn, html[data-page="etherealmber"][data-theme="dawn"] .dt-btn *,
-html[data-page="etherealmber"][data-theme="dawn"] .dt-ed-media, html[data-page="etherealmber"][data-theme="dawn"] .dt-ed-media *,
-html[data-page="etherealmber"][data-theme="dawn"] .dt-vid-card, html[data-page="etherealmber"][data-theme="dawn"] .dt-vid-card *,
-html[data-page="etherealmber"][data-theme="dawn"] .dt-era-tab, html[data-page="etherealmber"][data-theme="dawn"] .dt-era-tab *,
-html[data-page="etherealmber"][data-theme="dawn"] .dt-dock__btn, html[data-page="etherealmber"][data-theme="dawn"] .dt-dock__btn *,
-html[data-page="etherealmber"][data-theme="dawn"] .dt-menu-pop__item, html[data-page="etherealmber"][data-theme="dawn"] .dt-menu-pop__item *,
-html[data-page="etherealmber"][data-theme="dawn"] .theme-btn, html[data-page="etherealmber"][data-theme="dawn"] .theme-btn *,
-html[data-page="etherealmber"][data-theme="dawn"] .sfx-btn, html[data-page="etherealmber"][data-theme="dawn"] .sfx-btn *,
-html[data-page="etherealmber"][data-theme="dawn"] .nav__util-btn, html[data-page="etherealmber"][data-theme="dawn"] .nav__util-btn *,
-html[data-page="etherealmber"][data-theme="dawn"] .btt-fab, html[data-page="etherealmber"][data-theme="dawn"] .btt-fab * { cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cmVjdCB4PSI3IiB5PSI3IiB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIHRyYW5zZm9ybT0icm90YXRlKDQ1IDE2IDE2KSIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMDkwOTBiIiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIyLjYiIGZpbGw9IiMwOTA5MGIiLz48L3N2Zz4=") 16 16, pointer !important; }
-
-  /* Navbar tab cursor preview for every active page */
-  #ptab-genshin, #ptab-genshin * { cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cGF0aCBkPSJNMTYgMkwxOS44IDEyLjJMMzAgMTZMMTkuOCAxOS44TDE2IDMwTDEyLjIgMTkuOEwyIDE2TDEyLjIgMTIuMloiIGZpbGw9IiNmNWQyNzYiIHN0cm9rZT0iIzEwMTgyYiIgc3Ryb2tlLXdpZHRoPSIxLjkiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIzIiBmaWxsPSIjZmZmN2RiIi8+PC9zdmc+") 16 16, pointer !important; }
-  #ptab-skirk, #ptab-skirk * { cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cG9seWdvbiBwb2ludHM9IjE2LDIgMjIsMTAgMzAsMTYgMjIsMjIgMTYsMzAgMTAsMjIgMiwxNiAxMCwxMCIgZmlsbD0iI2E4NTVmNyIgZmlsbC1vcGFjaXR5PSIuODYiIHN0cm9rZT0iIzY3ZThmOSIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIzLjQiIGZpbGw9IiNlMGYyZmUiLz48L3N2Zz4=") 16 16, pointer !important; }
-  #ptab-asta, #ptab-asta * { cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxMSIgZmlsbD0iIzA5MDUwNyIgc3Ryb2tlPSIjZDhiMzRjIiBzdHJva2Utd2lkdGg9IjEuOCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2IDE2KSBzY2FsZSguNzgpIHRyYW5zbGF0ZSgtMTIgLTEyKSIgZmlsbD0iI2UxMDYwMCI+PHBhdGggZD0iTTEyIDExLjRjLTEuMS0yLjgtMy40LTUuMi0xLjgtNy40IDEtMS4zIDIuNi0xLjMgMy42IDAgMS42IDIuMi0uNyA0LjYtMS44IDcuNHptLjUuNGMyLjgtMSA1LjYtMi41IDcuNC0uMyAxIDEuMy41IDMtMSAzLjUtMi41LjgtNC4yLTItNi40LTMuMnptLS4yLjdjMiAyLjIgMy44IDUgMS44IDctMS4yIDEuMS0zIC43LTMuNC0uOS0uNi0yLjIgMS4yLTQgMS42LTYuMXptLS43IDBjLjIgMi4yLTEuNCA0LjctMy42IDQuNC0xLjYtLjItMi42LTEuOC0yLTMuMy45LTIuMiAzLjUtMS42IDUuNi0xLjF6bS0uMS0uN2MtMi42LS43LTUuOS0xLjItNi40LTMuNy0uMy0xLjYgMS0zIDIuNi0yLjggMi40LjMgMi44IDMuNiAzLjggNi41eiIvPjwvZz48L3N2Zz4=") 16 16, pointer !important; }
-  #ptab-dontoliver, #ptab-dontoliver * { cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxMSIgZmlsbD0iIzExMTIxNCIgZmlsbC1vcGFjaXR5PSIuODYiIHN0cm9rZT0iI2ExYTFhYSIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWRhc2hhcnJheT0iMi41IDIiLz48cGF0aCBkPSJNMjEgNi41QTExLjUgMTEuNSAwIDAgMSAyNy41IDE4TDIyLjYgMTcuMkE2LjUgNi41IDAgMCAwIDE4LjggMTAuNloiIGZpbGw9IiNmNGQwM2YiIHN0cm9rZT0iIzExMTIxNCIgc3Ryb2tlLXdpZHRoPSIxIi8+PGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMi4yIiBmaWxsPSIjZjRkMDNmIi8+PC9zdmc+") 16 16, pointer !important; }
-  #ptab-etherealmber, #ptab-etherealmber * { cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cmVjdCB4PSI3IiB5PSI3IiB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIHRyYW5zZm9ybT0icm90YXRlKDQ1IDE2IDE2KSIgZmlsbD0iIzA5MDkwYiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIyLjYiIGZpbGw9IiNmZmZmZmYiLz48L3N2Zz4=") 16 16, pointer !important; }
+html[data-page="dontoliver"] {
+  --dt-bg-a: #f2f3f0;
+  --dt-bg-b: #b8b9b4;
+  --dt-bg-c: #9e9f9a;
+  --dt-surface: rgba(242, 243, 240, .62);
+  --dt-surface-2: rgba(250, 250, 248, .86);
+  --dt-stage: linear-gradient(180deg, rgba(255,255,255,.94) 0%, rgba(210,211,206,.45) 14%, rgba(182,183,178,.08) 42%, rgba(148,149,144,.22) 100%);
+  --dt-border: rgba(17, 18, 20, .12);
+  --dt-border-hi: rgba(12, 31, 143, .46);
+  --dt-ink: #111214;
+  --dt-ink-dim: #313338;
+  --dt-ink-muted: #585b62;
+  --dt-yellow: #f3df6d;
+  --dt-yellow-ink: #111214;
+  --dt-cobalt: #0c1f8f;
+  --dt-cobalt-glow: rgba(12, 31, 143, .30);
+  --dt-mist: rgba(255, 255, 255, .64);
+  --dt-pill-bg: rgba(255, 255, 255, .80);
+  --dt-pill-ink: #111214;
+  --dt-badge-bg: rgba(255, 255, 255, .86);
+  --dt-badge-ink: #2b2d31;
+  --dt-shadow: 0 20px 44px rgba(17, 18, 20, .14);
+  --dt-disc-shadow: drop-shadow(0 18px 22px rgba(17, 18, 20, .34));
+  --app-accent: #0c1f8f;
+  --app-accent-2: #f3df6d;
+  scrollbar-color: #6a6c68 #b8b9b4;
+}
+html[data-page="dontoliver"][data-theme="dawn"] {
+  --dt-bg-a: #1d2027;
+  --dt-bg-b: #0d0f14;
+  --dt-bg-c: #06070a;
+  --dt-surface: rgba(18, 21, 27, .82);
+  --dt-surface-2: rgba(26, 30, 38, .92);
+  --dt-stage: radial-gradient(ellipse 92% 72% at 50% 24%, #2c3039 0%, #14171d 55%, #090b0f 100%);
+  --dt-border: rgba(255, 255, 255, .13);
+  --dt-border-hi: rgba(243, 223, 109, .55);
+  --dt-ink: #f3f4f6;
+  --dt-ink-dim: #b4b9c4;
+  --dt-ink-muted: #7c8290;
+  --dt-yellow: #f3df6d;
+  --dt-yellow-ink: #0f1012;
+  --dt-cobalt: #2563eb;
+  --dt-cobalt-glow: rgba(37, 99, 235, .44);
+  --dt-mist: rgba(196, 226, 255, .24);
+  --dt-pill-bg: rgba(18, 20, 26, .84);
+  --dt-pill-ink: #f3f4f6;
+  --dt-badge-bg: #f3f4f6;
+  --dt-badge-ink: #111214;
+  --dt-shadow: 0 24px 52px rgba(0, 0, 0, .62);
+  --dt-disc-shadow: drop-shadow(0 22px 28px rgba(0, 0, 0, .72));
+  --app-accent: #f3df6d;
+  --app-accent-2: #2563eb;
+  scrollbar-color: #f3df6d #0d0f14;
 }
 
+/* Iconic dontoliver.com overhead studio softbox bloom -> seamless cool concrete wall */
+html[data-page="dontoliver"] body {
+  background:
+    linear-gradient(180deg, #ffffff 0px, #f7f7f5 52px, rgba(235,236,232,.92) 96px, rgba(188,189,184,0) 215px),
+    radial-gradient(ellipse 130% 60% at 50% 8%, rgba(255,255,255,.32) 0%, transparent 64%),
+    linear-gradient(180deg, #b8b9b4 0%, #b0b1ac 48%, #a1a29d 100%) !important;
+  background-attachment: scroll, fixed, fixed !important;
+  color: var(--dt-ink) !important;
+}
+html[data-page="dontoliver"][data-theme="dawn"] body {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.08) 0px, transparent 190px),
+    radial-gradient(ellipse 110% 68% at 50% 0%, #20242c 0%, #0d0f14 50%, #06070a 100%) !important;
+  color: var(--dt-ink) !important;
+}
+
+/* Subtle photographic concrete cyclorama grain texture */
+html[data-page="dontoliver"] .dt-grid-bg {
+  background-image:
+    radial-gradient(rgba(17,18,20,.038) 1px, transparent 0),
+    radial-gradient(rgba(255,255,255,.045) 1px, transparent 0) !important;
+  background-size: 24px 24px, 37px 37px !important;
+  background-position: 0 0, 11px 17px !important;
+  opacity: .75 !important;
+}
+html[data-page="dontoliver"][data-theme="dawn"] .dt-grid-bg {
+  background-image:
+    linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px) !important;
+  background-size: 56px 56px !important;
+}
+
+/* Crisp white dontoliver.com studio header bar (default) */
+html[data-page="dontoliver"] header.nav#site-nav {
+  background: linear-gradient(180deg, rgba(255,255,255,.97) 0%, rgba(247,247,245,.90) 100%) !important;
+  border: 1px solid rgba(17, 18, 20, .09) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 12px 34px rgba(17, 18, 20, .08), 0 1px 0 rgba(255,255,255,.95) inset !important;
+  backdrop-filter: blur(18px) !important;
+}
+html[data-page="dontoliver"] header.nav#site-nav .brand--teyvat { color: #111214 !important; }
+html[data-page="dontoliver"] header.nav#site-nav .brand--teyvat .brand__word {
+  background: linear-gradient(135deg, #111214 0%, #3d3f44 70%, #0c1f8f 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+html[data-page="dontoliver"] header.nav#site-nav .nav__page-tabs .page-tab {
+  color: rgba(17, 18, 20, .54) !important;
+  text-shadow: none !important;
+  letter-spacing: .09em !important;
+}
+html[data-page="dontoliver"] header.nav#site-nav .nav__page-tabs .page-tab:hover {
+  color: #111214 !important;
+}
+html[data-page="dontoliver"] header.nav#site-nav .nav__page-tabs .page-tab[aria-selected="true"] {
+  color: #0c1f8f !important;
+  text-shadow: none !important;
+}
+html[data-page="dontoliver"] header.nav#site-nav .nav__btn,
+html[data-page="dontoliver"] header.nav#site-nav button.icon-btn,
+html[data-page="dontoliver"] header.nav#site-nav .theme-toggle {
+  color: #111214 !important;
+  background: rgba(17, 18, 20, .05) !important;
+  border-color: rgba(17, 18, 20, .14) !important;
+}
+
+/* Garage night header override */
+html[data-page="dontoliver"][data-theme="dawn"] header.nav#site-nav {
+  background: rgba(12, 14, 19, .92) !important;
+  border: 1px solid rgba(255, 255, 255, .14) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .62) !important;
+}
+html[data-page="dontoliver"][data-theme="dawn"] header.nav#site-nav .brand--teyvat { color: #f3df6d !important; }
+html[data-page="dontoliver"][data-theme="dawn"] header.nav#site-nav .brand--teyvat .brand__word {
+  background: linear-gradient(135deg, #ffffff 0%, #d4d7de 58%, #f3df6d 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+html[data-page="dontoliver"][data-theme="dawn"] header.nav#site-nav .nav__page-tabs .page-tab {
+  color: rgba(226, 230, 238, .62) !important;
+}
+html[data-page="dontoliver"][data-theme="dawn"] header.nav#site-nav .nav__page-tabs .page-tab:hover {
+  color: #ffffff !important;
+}
+html[data-page="dontoliver"][data-theme="dawn"] header.nav#site-nav .nav__page-tabs .page-tab[aria-selected="true"] {
+  color: #f3df6d !important;
+}
+html[data-page="dontoliver"][data-theme="dawn"] header.nav#site-nav .nav__btn,
+html[data-page="dontoliver"][data-theme="dawn"] header.nav#site-nav button.icon-btn,
+html[data-page="dontoliver"][data-theme="dawn"] header.nav#site-nav .theme-toggle {
+  color: #f3f4f6 !important;
+  background: rgba(255, 255, 255, .07) !important;
+  border-color: rgba(255, 255, 255, .18) !important;
+}
+
+/* Light concrete studio styling for #dontoliver top utility strip, hero, borderless editions & footer */
+html[data-page="dontoliver"] .dt-topbar {
+  background: rgba(255, 255, 255, .58) !important;
+  border: 1px solid rgba(17, 18, 20, .09) !important;
+  box-shadow: 0 4px 20px rgba(17, 18, 20, .05) !important;
+  backdrop-filter: blur(14px) !important;
+}
+html[data-page="dontoliver"][data-theme="dawn"] .dt-topbar {
+  background: rgba(16, 18, 24, .76) !important;
+  border-color: rgba(255, 255, 255, .12) !important;
+}
+html[data-page="dontoliver"] .dt-n-mark {
+  background: transparent !important;
+  color: #8f918d !important;
+  font-size: 22px !important;
+  font-weight: 900 !important;
+  letter-spacing: -.04em !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 0 4px 0 0 !important;
+  line-height: 1 !important;
+}
+html[data-page="dontoliver"][data-theme="dawn"] .dt-n-mark {
+  color: #f3df6d !important;
+}
+html[data-page="dontoliver"] .dt-cart-dot {
+  background: #0c1f8f !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(12, 31, 143, .38) !important;
+}
+html[data-page="dontoliver"] .dt-hero {
+  background:
+    radial-gradient(ellipse 85% 75% at 72% 48%, rgba(255,255,255,.52) 0%, rgba(196,197,192,.14) 55%, transparent 100%),
+    linear-gradient(180deg, rgba(255,255,255,.54) 0%, rgba(198,199,194,.18) 100%) !important;
+  border: 1px solid rgba(17, 18, 20, .10) !important;
+  box-shadow: 0 18px 46px rgba(17, 18, 20, .08) !important;
+}
+html[data-page="dontoliver"][data-theme="dawn"] .dt-hero {
+  background: radial-gradient(ellipse 80% 70% at 70% 44%, rgba(243,223,109,.07) 0%, rgba(18,21,28,.88) 60%, rgba(9,11,15,.94) 100%) !important;
+  border-color: rgba(255, 255, 255, .12) !important;
+}
+/* Raw floating borderless official dontoliver.com 5-column vinyl/CD cyclorama */
+html[data-page="dontoliver"] #dt-editions .dt-ed-card {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 8px 6px 14px !important;
+}
+html[data-page="dontoliver"] #dt-editions .dt-ed-card:hover {
+  background: rgba(255, 255, 255, .18) !important;
+  transform: translateY(-6px) !important;
+}
+html[data-page="dontoliver"][data-theme="dawn"] #dt-editions .dt-ed-card:hover {
+  background: rgba(255, 255, 255, .06) !important;
+}
+html[data-page="dontoliver"] .dt-ed-flag {
+  background: rgba(255, 255, 255, .74) !important;
+  color: #46484d !important;
+  border-radius: 999px !important;
+  padding: 3px 9px !important;
+  font-size: 8.2px !important;
+  letter-spacing: .12em !important;
+  backdrop-filter: blur(6px) !important;
+}
+html[data-page="dontoliver"] .dt-ed-flag--yellow,
+html[data-page="dontoliver"] .dt-pill-yellow {
+  background: #f3df6d !important;
+  color: #191a1c !important;
+  border-radius: 999px !important;
+  box-shadow: 0 2px 10px rgba(243, 223, 109, .35) !important;
+}
+html[data-page="dontoliver"] .dt-ed-title {
+  color: #202226 !important;
+  letter-spacing: .07em !important;
+  font-weight: 700 !important;
+}
+html[data-page="dontoliver"][data-theme="dawn"] .dt-ed-title {
+  color: #f3f4f6 !important;
+}
+html[data-page="dontoliver"] .dt-ed-img {
+  filter: drop-shadow(0 18px 20px rgba(17, 18, 20, .30)) !important;
+}
+html[data-page="dontoliver"] .dt-ed-card:hover .dt-ed-img {
+  filter: drop-shadow(0 26px 28px rgba(17, 18, 20, .38)) !important;
+}
+
+/* Official concrete footer blend */
+html[data-page="dontoliver"] footer.footer,
+html[data-page="dontoliver"] footer {
+  background: rgba(235, 236, 232, .56) !important;
+  border-top: 1px solid rgba(17, 18, 20, .12) !important;
+  color: #222428 !important;
+}
+html[data-page="dontoliver"] footer a,
+html[data-page="dontoliver"] footer button {
+  color: #16181c !important;
+}
+html[data-page="dontoliver"][data-theme="dawn"] footer.footer,
+html[data-page="dontoliver"][data-theme="dawn"] footer {
+  background: rgba(10, 12, 16, .92) !important;
+  border-top-color: rgba(255, 255, 255, .12) !important;
+  color: #d4d8e2 !important;
+}
+html[data-page="dontoliver"][data-theme="dawn"] footer a,
+html[data-page="dontoliver"][data-theme="dawn"] footer button {
+  color: #eef0f5 !important;
+}
+
+html[data-page="dontoliver"] .dt-hero__hazmat { display: none !important; }
+/* Pinned Bottom-Right Official Hazmat Technician (matching dontoliver.com) */
+#dt-corner-hazmat {
+  position: fixed;
+  right: max(0px, env(safe-area-inset-right));
+  bottom: 0;
+  z-index: 64;
+  display: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  width: clamp(128px, 14vw, 205px);
+  pointer-events: auto;
+  transform-origin: bottom right;
+  transition: transform .32s cubic-bezier(.22,1,.36,1), filter .25s ease;
+}
+html[data-page="dontoliver"] #dt-corner-hazmat { display: block; }
+#dt-corner-hazmat img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(-8px 10px 18px rgba(17, 18, 20, .28));
+  user-select: none;
+  -webkit-user-drag: none;
+  animation: dtHazmatBreath 5.4s ease-in-out infinite;
+}
+#dt-corner-hazmat:hover { transform: translateY(-4px) scale(1.03); }
+#dt-corner-hazmat:active { transform: translateY(1px) scale(.98); }
+#dt-corner-hazmat.is-spraying img { filter: drop-shadow(-10px 4px 26px rgba(186, 224, 255, .75)); }
+.dt-corner-hazmat__tip {
+  position: absolute;
+  top: 10px;
+  left: -6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(64, 65, 63, .86);
+  color: #f4f5f2;
+  border: 1px solid rgba(255, 255, 255, .24);
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .22s ease, transform .22s ease;
+  backdrop-filter: blur(10px);
+  white-space: nowrap;
+  pointer-events: none;
+}
+#dt-corner-hazmat:hover .dt-corner-hazmat__tip { opacity: 1; transform: translateY(0); }
+@keyframes dtHazmatBreath {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-4px) rotate(-.6deg); }
+}
+@media (max-width: 780px) {
+  #dt-corner-hazmat { width: 96px; opacity: .88; bottom: 56px; }
+}
+@media (max-width: 520px) {
+  #dt-corner-hazmat { display: none !important; }
+}
+
+html[data-page="dontoliver"] .dt-ed-stage, html[data-page="dontoliver"] .dt-sec--stage { background: transparent !important; border-color: rgba(17,18,20,.10) !important; box-shadow: none !important; }
+html[data-page="dontoliver"] #dt-menu-pop { background: rgba(62, 63, 61, .92) !important; color: #f4f5f2 !important; border: 1px solid rgba(255,255,255,.22) !important; backdrop-filter: blur(18px) !important; }
+html[data-page="dontoliver"] #dt-menu-pop .dt-menu-pop__item { color: #f4f5f2 !important; }
+html[data-page="dontoliver"] #dt-menu-pop .dt-menu-pop__item:hover { background: rgba(255,255,255,.14) !important; }
+/* Pixel-faithful dontoliver.com Bottom-Left Frosted Dark-Charcoal Segmented Dock */
+html[data-page="dontoliver"] #dt-dock {
+  background: rgba(74, 75, 73, .82) !important;
+  border: 1px solid rgba(255, 255, 255, .24) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255, 255, 255, .18) !important;
+  backdrop-filter: blur(18px) saturate(1.1) !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  overflow: hidden;
+}
+html[data-page="dontoliver"] .dt-dock__btn {
+  color: rgba(247, 248, 245, .94) !important;
+  font-family: var(--mono) !important;
+  font-size: 10.2px !important;
+  font-weight: 600 !important;
+  letter-spacing: .12em !important;
+  padding: 11px 16px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  transition: background .18s ease, color .18s ease !important;
+}
+html[data-page="dontoliver"] .dt-dock__btn:hover {
+  background: rgba(255, 255, 255, .14) !important;
+  color: #ffffff !important;
+}
+html[data-page="dontoliver"] .dt-dock__btn[aria-pressed="false"] {
+  color: rgba(247, 248, 245, .48) !important;
+}
+html[data-page="dontoliver"] .dt-dock__sep {
+  width: 1px !important;
+  height: 28px !important;
+  background: rgba(255, 255, 255, .20) !important;
+  margin: 0 !important;
+}
+.dt-dock__ico { flex: 0 0 auto; opacity: .92; }
+#dt-dock-snd[aria-pressed="true"] .dt-dock__ico--eq path {
+  animation: dtEqPulse 1.4s ease-in-out infinite;
+}
+@keyframes dtEqPulse {
+  0%, 100% { opacity: .75; }
+  50% { opacity: 1; }
+}
+
+/* ============================================================================
+   PR #45B: FULL-BLEED OFFICIAL "NITROUS" START / LOADING SCREEN
+   ============================================================================ */
+#dt-loader-veil {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9998 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: clamp(18px, 3vw, 34px) !important;
+  background:
+    linear-gradient(180deg, #ffffff 0%, #e4e5e1 22%, #b8b9b4 58%, #989994 100%) !important;
+  color: #111214 !important;
+  overflow: hidden !important;
+  opacity: 0;
+  transition: opacity .34s cubic-bezier(.22,1,.36,1) !important;
+}
+html[data-theme="dawn"] #dt-loader-veil {
+  background: radial-gradient(ellipse 95% 75% at 50% 42%, #262a33 0%, #0d0f14 58%, #050608 100%) !important;
+  color: #f3f4f6 !important;
+}
+#dt-loader-veil.is-open { opacity: 1 !important; }
+#dt-loader-veil.is-leaving { opacity: 0 !important; pointer-events: none !important; }
+#dt-loader-veil[hidden] { display: none !important; }
+
+.dt-ld-softbox {
+  position: absolute;
+  inset: -10% -10% auto -10%;
+  height: 55%;
+  background: radial-gradient(ellipse 75% 70% at 50% 0%, rgba(255,255,255,.98) 0%, rgba(255,255,255,0) 75%);
+  pointer-events: none;
+  z-index: 1;
+  opacity: .95;
+  animation: dtSoftboxFlash 1.5s ease-out forwards;
+}
+html[data-theme="dawn"] .dt-ld-softbox {
+  background: radial-gradient(ellipse 75% 70% at 50% 0%, rgba(243,223,109,.18) 0%, transparent 72%);
+}
+@keyframes dtSoftboxFlash {
+  0% { opacity: 1; transform: scaleY(1.6); }
+  30% { opacity: .95; transform: scaleY(1.05); }
+  100% { opacity: .72; transform: scaleY(1); }
+}
+
+.dt-ld-shutter {
+  position: absolute;
+  left: 0; right: 0;
+  height: 50%;
+  background: #ffffff;
+  z-index: 6;
+  pointer-events: none;
+  transition: transform .48s cubic-bezier(.77,0,.18,1);
+}
+html[data-theme="dawn"] .dt-ld-shutter { background: #07080b; }
+.dt-ld-shutter--top { top: 0; transform: translateY(0); }
+.dt-ld-shutter--bot { bottom: 0; transform: translateY(0); }
+#dt-loader-veil.is-open .dt-ld-shutter--top { transform: translateY(-102%); }
+#dt-loader-veil.is-open .dt-ld-shutter--bot { transform: translateY(102%); }
+
+#dt-loader-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+.dt-ld-chrome-top {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 1320px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  opacity: .72;
+}
+.dt-ld-mark { display: inline-flex; align-items: center; gap: 9px; }
+.dt-ld-mark i {
+  font-style: normal;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 900;
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  background: #111214;
+  color: #ffffff;
+  border-radius: 3px;
+}
+html[data-theme="dawn"] .dt-ld-mark i { background: #f3df6d; color: #0f1012; }
+
+.dt-ld-stage {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  width: 100%;
+  padding: 0 12px;
+}
+.dt-ld-porsche-wrap {
+  width: min(54vw, 290px);
+  aspect-ratio: 1 / 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin-bottom: -14px;
+  opacity: 0;
+  transform: scale(.88) translateY(14px);
+  transition: opacity .55s ease, transform .65s cubic-bezier(.22,1,.36,1);
+}
+#dt-loader-veil.is-open .dt-ld-porsche-wrap {
+  opacity: .96;
+  transform: scale(1) translateY(0);
+}
+.dt-ld-porsche {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 2px;
+  box-shadow: 0 28px 60px rgba(17, 18, 20, .28);
+}
+
+.dt-ld-monogram {
+  position: absolute;
+  font-size: clamp(7rem, 28vw, 19rem);
+  font-weight: 900;
+  line-height: .82;
+  letter-spacing: -.06em;
+  color: rgba(17, 18, 20, .09);
+  pointer-events: none;
+  transform: scale(1.38);
+  opacity: 1;
+  transition: transform .55s cubic-bezier(.22,1,.36,1), opacity .45s ease;
+}
+html[data-theme="dawn"] .dt-ld-monogram { color: rgba(255, 255, 255, .07); }
+#dt-loader-veil.is-word .dt-ld-monogram { transform: scale(.86); opacity: 0; }
+
+.dt-ld-wordmark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2px, 1.1vw, 16px);
+  font-size: clamp(3.1rem, 13.5vw, 9.6rem);
+  font-weight: 900;
+  line-height: .88;
+  letter-spacing: .04em;
+  color: #111214;
+  text-transform: uppercase;
+  text-shadow: 0 14px 36px rgba(255, 255, 255, .55);
+}
+html[data-theme="dawn"] .dt-ld-wordmark {
+  color: #ffffff;
+  text-shadow: 0 0 42px rgba(243, 223, 109, .24);
+}
+.dt-ld-wordmark span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(28px) scale(1.18);
+  filter: blur(8px);
+  transition: opacity .32s ease, transform .42s cubic-bezier(.16,1,.3,1), filter .34s ease;
+  transition-delay: calc(var(--i) * 48ms);
+}
+#dt-loader-veil.is-word .dt-ld-wordmark span {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+#dt-loader-veil.is-flash-hit .dt-ld-wordmark {
+  animation: dtWordSlam .32s cubic-bezier(.22,1,.36,1);
+}
+@keyframes dtWordSlam {
+  0% { transform: scale(1.09); letter-spacing: .16em; }
+  100% { transform: scale(1); letter-spacing: .04em; }
+}
+
+.dt-ld-say {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(17, 18, 20, .86);
+  color: #ffffff;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .20em;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .30s ease, transform .36s ease;
+}
+#dt-loader-veil.is-word .dt-ld-say { opacity: 1; transform: translateY(0); }
+.dt-ld-eq { display: inline-flex; align-items: center; gap: 2.5px; height: 12px; }
+.dt-ld-eq i {
+  display: block; width: 2.4px; height: 100%; border-radius: 2px;
+  background: #f3df6d; transform-origin: center;
+  animation: dtLdBar .55s ease-in-out infinite alternate;
+}
+.dt-ld-eq i:nth-child(2) { animation-delay: .12s; }
+.dt-ld-eq i:nth-child(3) { animation-delay: .24s; }
+.dt-ld-eq i:nth-child(4) { animation-delay: .08s; }
+.dt-ld-eq i:nth-child(5) { animation-delay: .19s; }
+@keyframes dtLdBar { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+.dt-ld-pill-yel {
+  background: #f3df6d;
+  color: #111214;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 9px;
+  letter-spacing: .12em;
+}
+.dt-ld-sub {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  opacity: .68;
+  text-transform: uppercase;
+}
+.dt-ld-hazmat {
+  position: absolute;
+  right: max(0px, 1vw);
+  bottom: 0;
+  width: clamp(130px, 18vw, 260px);
+  height: auto;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(-12px 6px 24px rgba(17,18,20,.26));
+  opacity: 0;
+  transform: translateX(36px);
+  transition: opacity .52s ease .18s, transform .62s cubic-bezier(.22,1,.36,1) .18s;
+}
+#dt-loader-veil.is-open .dt-ld-hazmat { opacity: .96; transform: translateX(0); }
+
+.dt-ld-footer {
+  position: relative;
+  z-index: 4;
+  width: min(92vw, 560px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.dt-ld-telemetry {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 10.2px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  opacity: .80;
+}
+.dt-ld-bar {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(17, 18, 20, .18);
+  overflow: hidden;
+}
+html[data-theme="dawn"] .dt-ld-bar { background: rgba(255, 255, 255, .16); }
+.dt-ld-bar i {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #0c1f8f 0%, #111214 55%, #f3df6d 100%);
+  transition: width 60ms linear;
+}
+html[data-theme="dawn"] .dt-ld-bar i {
+  background: linear-gradient(90deg, #2563eb 0%, #f3df6d 100%);
+}
+.dt-ld-hint {
+  font-family: var(--mono);
+  font-size: 9.2px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  opacity: .56;
+}
+@media (max-width: 640px) {
+  .dt-ld-tag-top, .dt-ld-hazmat { display: none; }
+  .dt-ld-porsche-wrap { width: min(56vw, 190px); }
+}
+
+/* ============================================================================
+   PR #45C: DUAL-LAYER BULLETPROOF PER-PAGE CUSTOM CURSORS
+   Layer 1: Native 4x-supersampled 32x32 RGBA PNG data URIs (100% browser compat)
+   Layer 2: Zero-lag 1:1 GPU-tracked live SVG DOM cursor rig (#gi-page-cursor)
+   ============================================================================ */
+@media not all and (hover: none) and (pointer: coarse) {
+  html[data-page="genshin"], html[data-page="genshin"] * { cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABzUlEQVR42u2XMUvFMBDH8xFuzCQd3ILYwUUeSHF5CA5PQRAHLQiCg6CgzhVXQdzcuriKH0DBzbXg5PZGx07OkSu9cua1TVvTvuUFjveGJPe7yz+XqxBCCJAKQKoAf8U8Bkj1AlJpkCoFqSJXICCVh9YGQLsCybOa5ga2yaEBwEHiRlHM7hmxfaImtIXjpWW/DKYxCIueB2LNQkwL3p6O9e3VTieQ3Hm219Z4IzO2DuoAJuTk5HCsfz6v9ffHhY7vDvTK6poVJHcc8ci/Xs8ya6wtkGpKR4AA3CwgAXeMUaNjWov/WSYIxCsDuKdJz49HMxAWEO0CwKdJ+7ubpQBtQFofQQ6R0ALUQB2EDaSVCBnAOW3wcLNnBeAgo9G6rqkn0KZ8Zgtxw6YAZHiFjfMm87u8DX/EZDOce3m6XVU/WgEUpRk3tDnGG1MRdXFNuzwm2b1GgZU5RYGiRioESGr3/vOUxnU1oSLid8yeqx4hMEszP+uSNPt9NCpFaeY1AYGY87DPTql40/Ge09kzlU/7btU8szSj8Bo3Go4gEl4TDNXDEAAhzwIX3lAdM1QUmEAMNUq65mTo74aJARCKoQdrudJ5fT2FTkvtYixGPn4Brg3B7szHpxgAAAAASUVORK5CYII=") 2 2, auto !important; }
+  html[data-page="genshin"][data-theme="dawn"], html[data-page="genshin"][data-theme="dawn"] * { cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB1klEQVR42u2XsUrEQBBA9xPyARZp7dIJVvmEux+QfICFlloFC1uLaw+CImLjiYU2B4pYnJVpDlGbOxAFQciKNm4zMks2DLlNdnMmueYGhrtid+bN7OzshDHGGAjugOA+/rJFCAh+DoIDCJ6A4GFdICC4i1oFAOoCSbOapOqYFgc5AAoSWUUxazMkdkIb2szx79erDsYahERPAzFmIVIbLntdeLjanwskdS5t/bzdSSX7nDKAjnLyMjqE/vYKHO2uwu3xJnx/PBpBUschjfz5oivVurZA8Ik6AgSgagDxqWOMGh2PT9al4n+SCQXi6gAO1KJhf2MGwgACdQB4atE0HmgBqoBUPoIUIlYbsAbKIEwglYqQAGwpA6OzHSMABfmc3kNJP3GqtE+5EQ3aAijFK/z+NNRBePO8DXC6t2btHNeOr3tF/aMSQNaa0aDJMd6YgqizazrPYyLvNRaYzikWKNZIQQGqanf/85RGZT2hIOIbzF5dM4Kfb830rDVp9poYVLLWTHsCAhHnQZOTUvam4z1XZ0+qfNL0qObmWzMWnvWgURNETHtCruqdNgACmgVaeG1NzE5Bg/FZW6KZmuO2vxs6OYCAtS1k5EoW9fUU1Npql7KUVP4AF7MxDViCYTYAAAAASUVORK5CYII=") 2 2, auto !important; }
+  html[data-page="genshin"] a, html[data-page="genshin"] a *, html[data-page="genshin"] button, html[data-page="genshin"] button *, html[data-page="genshin"] [role="button"], html[data-page="genshin"] [role="tab"], html[data-page="genshin"] select, html[data-page="genshin"] summary, html[data-page="genshin"] label { cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABIklEQVR42mNgGMpAQEK7AIQHyvIEAQnt/1CcMBAO2I/kgP30tlwByXIYVqCnA/qxOKCfng54D7JUTsUAjKEOeE/3xFeS6QPGdE2MyInvxu5cMKZbYkROfJ7udv+/XioDYxCbLokROfHN74mCOwDEpmlihPq8HznxwSyHYeTECFWrQK0Etx89yzWXBmI4ACSGJWvuJzlhovsWGYN8CbLo+bHC/79fbP3/7/t9MAaxQWIgOaSQQMaEQwWXb2EJDjnOQRb+//kMBYPEkNMEWsLEHyrQWg3Dt6A8Dspm6MEN8jW6A0Bi6OpAekFm4AiVgsHjgAGPgkGRCAdNNhxUBdGgKYoHTWU04NXxoGiQDHiTbLA0Sge2WT7gHZNB0TUb8M4ptQAAsvaLG75+p5kAAAAASUVORK5CYII=") 16 16, pointer !important; }
+
+  html[data-page="skirk"], html[data-page="skirk"] * { cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB1UlEQVR42u2XsUrEQBBAt99msBMsUmxx3YUD7cQIdnJw2N1VsRDsFEErlYCdFlqIpQEbCwtrsbDTMoUfcPgF6UXYY0I2DLlNdhOTXHMDw12xO/NmdnZ2whhjjIMADsLDX7YI4SBeOQjJQcQcRNAUCAfhoFYBkE2BpFmNUwXTYj8HQEFCqyjmbQbETmBDmzleWRvoYKxBSPQ0EGMWQrVh/+lT7pzc1QJJnSe2Bv1JomQflAGMlJON8am8+P6TZ1+x3Lt+kau9LSNI6jigkd+fTxO1ri0OYqqOAAGoGkA86hijRsfPN7+J4n+SCQXi6ABu1aLxw9schAFENgHgqkX94aEWoApI5SNIISK1AWugDMIEUqkICcCxMrB7+WgEoCDO+lCW9BOo0j6TjWjQFkApXuHe9kQH4dZ5G+TR+4+1c1y7eXBV1D8qAWStGQ2aHOONKYg6u6Z1HpPkXmOB6ZxigWKNFBSgqnbnP09pWNYTCiL+wOw1NSN4+dZMz1qTZreNQSVrzbQnIBBx7rc5KWVvOt5zdfakyqdtj2pOvjVj4VkPGg1BRLQn5KoeugDwaRZo4XU1MUNBg/FYV6KZmqOuvxtGOQCfdS1k5IoX9fXkN9pql7KUVGaXqLDSFL28tAAAAABJRU5ErkJggg==") 2 2, auto !important; }
+  html[data-page="skirk"] a, html[data-page="skirk"] a *, html[data-page="skirk"] button, html[data-page="skirk"] button *, html[data-page="skirk"] [role="button"], html[data-page="skirk"] [role="tab"], html[data-page="skirk"] select, html[data-page="skirk"] summary, html[data-page="skirk"] label { cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAA00lEQVR42mNgIBNwC6gIcAuoFECxAAM9AdTy8/q+Gf9BGMSmmyNglptFlv6vvfwHjEFsujgCm+V0cwQun9MlJAgEO22jg1Cc0zRNEGs4TRxBqqFUdQS5hlHFEZQaQpF+agUjWeaQo+nI1r8GIEyxeaRaDrX4/JGtf/9D8XlsDiHKXDJ9jmw53BFkhQSoOgXVaCQG+38cmOjogNaiBYPCAQMbBQOeCAdFNhwUBdGgKIoHRWU0KKrjQdEgGRRNskHRKB0UzfJB0TEZFF2zQdE5pXb3HACGCFbKzOkCvgAAAABJRU5ErkJggg==") 16 16, pointer !important; }
+
+  html[data-page="asta"], html[data-page="asta"] * { cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABLElEQVR42u3XsWrCYBAA4H+/wQOhoFMGwdKlujhHuL19A9OlHdUHUOwTdCoUQf5HcO7kI2TpLj7B6RNcSfkDbTRaae//HXJwSyDcx+X+5GKMMYaJIibqmBDhijMTCROtmWiWXfMJ6LjixUyZaMRE6ANhSxB5Lpko0QSga7+cyFStI8VH8TFIZH7b9Y4Y5YW2d/eymD5Lo1aXYavtFbHKC+0en8S+vgkAykPU8oNw88ChEfH3QqEQSYWoEH9FuHvsv4HORKxVunIm4kdXvDyOku9Hlqw+E+/DcWlxlY2riDiSseYucQqht8j8AhCm+Cbuy+T6xgYr3rtqfp0IAFTdI23ZtANg6gB6CPeqTQ8dNQBE34i9c+4NcSwuBREBIDvAKsj/JwBmg/liqjgQn8POmWTIgr0fAAAAAElFTkSuQmCC") 2 2, auto !important; }
+  html[data-page="asta"] a, html[data-page="asta"] a *, html[data-page="asta"] button, html[data-page="asta"] button *, html[data-page="asta"] [role="button"], html[data-page="asta"] [role="tab"], html[data-page="asta"] select, html[data-page="asta"] summary, html[data-page="asta"] label { cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAA4UlEQVR42u1XWwrCMBDs734E+iH0Ih6gQg/Q+/R29QBeof3x1yNERlyQxdSSbBhBBxZCHjMT0mY3TfOHgUgYERRekXDpQhsRaIuE1kG4tbxJh5iw9qdHHA9dsQkVB5fyPk2MmwZuw1BswoorZ9KAHoFdkGMiJa5c2Qv3mCjmKCHw2EA2kZt4DqG7+F7ieT73iCriWyau0xSXZY0KtNHnLv7OBIRSwJi7uDXxunMLjFURV+C84wdgTrVMSTVAPQLqR0j9DakXEfUqpiYjajqmFyTUkoxelNLLcvrD5CueZj+JO6FMrAvvjaU7AAAAAElFTkSuQmCC") 16 16, pointer !important; }
+
+  html[data-page="dontoliver"], html[data-page="dontoliver"] * { cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACGklEQVR42uWXO0sDQRSF9wdYRLGySURs0hg7IU0aGzGY3giLjeADxEKiafYfBGxiozYSSwtNII02sbAKJoiNECLYKJKAIoqYo3fcCcOwk8e+UnjhssMmmfvN3DNnN5qmaRqAAIAYXbVBBIBT/EUDgOE7iACAgYAA0GEdBHIEIOQ1QECs2vp+t4LxFsQswOLiPI3PRsFfEAAJXiGXO8Hh3jze6tv4eD5G6+vFHxAANZq52WwiGBzDdTGJ19oGS19AAGT4rIvJJQbxWFlpQ9A4ldpCvf6gAok4BYjw2fL5AoZHRhGdmWSF766W2ZjuUa6uratALsnUnECU+Uyh8QlWbG42zHaDFxfTdZBfCWzyGXZ205ZFVSCVatU5CC2c/5Im7BWAZzy+gFKpZAUSsWXNU5HpnovTd7PZfXaKnAK0rZkm7FaYToxi1fx02NICPQeYwKyKkkBJIwoB8odZyBVrphXKAIoVk+B0t0wpJlqz3GvXTaibNXNPoCQgIXTF01U322CY44AdAINXoXPOey+ovKYQMNPPze0TS0EXer8AIdmaSXhCGFan56x4j3D0AEPBDEsa0z3VjvVszdR7SfUBadsbVIgXltOEaPTVDtETaBdE4Vl9T1y5nPRZ37sgv64JEZP1Qv1WFedpasJw+tZcthKslwAJCUBXtcr1FsjWTNcOrXJfhNIKO1qtJ8fQJqg7RuTwj45zK/4X8QPxSUdoJZnDPwAAAABJRU5ErkJggg==") 2 2, auto !important; }
+  html[data-page="dontoliver"][data-theme="dawn"], html[data-page="dontoliver"][data-theme="dawn"] * { cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACJUlEQVR42uWXsUvDQBTGs58HORyESrGb1kG62UGwiwi6dNDBLYjQSVDB4mSzuVlxcqjorqirgvgnFEQUQagoVRepkNL1ybvk6vXM1bZJ28HAIyGk9/3u3ndfUsMwDINQZhLKUng2+nEQys4JZUAoqxDK7J6DSADQFxBCmaUAyCBHhLJYtwFMWTgSGfKD6S6IJ8DFLi+2IJed7i0IoSwtRJZXMuC8H0P5NgOFvXkYG432BoRQVuItGB4Bx/kE53UHnNIqr56AEMryYuCT0zMX4jlbh8DrQuEAxsYndCCJoAAJMeDC4hI41Ro4X08uxMu2e433qjUoHB7rQG4w1IJAFMVg5bcPV7By566GJy5X6CCEsjUxyG5+31dUBzKZnAoOgoYSP8YBWwUQdXl1DTOzc34giY6i+f7hsWVxfHZ9Y5PvoqAA9WjGAf8Sxh2jmbXYHR15Ad8D3GB+omhQ9IjGgOJlFgslmnkmKACaGaPhrLBCKdUQzUqvQw+hv6K5ngnVGgeSxC3N29Xy2mB712YnALYQwn0uei+5vKQxMPcPMeNu/fjCahcgpkYzGk+ave27ewaTMBDNwcBI3q1ojt/TrVjL0Yy9V1xvKste4eJCWCkPotJWO+RMwFWQjef3XMPM1cKVaHcV1M81qVK//GLG9eJiFVxP2EG/mou+hu0iQFoBsHStCr0FajTjuUmrwjehMsOmUduVbdghaDhBFPCPTvAo/hfHN9QS/kR1EuXPAAAAAElFTkSuQmCC") 2 2, auto !important; }
+  html[data-page="dontoliver"] a, html[data-page="dontoliver"] a *, html[data-page="dontoliver"] button, html[data-page="dontoliver"] button *, html[data-page="dontoliver"] [role="button"], html[data-page="dontoliver"] [role="tab"], html[data-page="dontoliver"] select, html[data-page="dontoliver"] summary, html[data-page="dontoliver"] label { cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABl0lEQVR42u1XPU7DMBTOAToUxN7cgHCBKgegIiMSIOUCOQCwZKQslXoAMlHGTO2aJTM5Qg7A4EhhADE8+CJbuKkTkpbKluBJT4rsZ3/f+/GzY1k7CHGxdMnfJEBENhF5X7ghfUvIx+x9AvtElBRFQcvliu6m92uKMczBBra/Cexg0zRN6eLyig4Oj1oVNrDlRJydvWaMseub2w2g8dilyeSsUnzX57EGa7eOBhYipPLmx84JLRZPItTCS2g1hjnYyCQx/vH67PcOO9jL4Mgzl0gVWp4qzFW2Yt18ek5lHrAyD5w+BBI57PCMiLIuOeVEMqx5mJ8CXGjSOfQooprnAB/2cGD49vKYSeBC/U7ei2pHPrn0rmaEXEEg+bHJoGhqoY+2PUVlHkQKEnYbAQ8NRRDg1a70fjCauYPRLObq9oiC10YgFBWME9DU5zk41bSJRJ1AqLxQhAgCaDCohwYCsYJA3EAgkQm8s9Uann4C2lNgWhHqPYbaG5ERrVj7ZWTEdaz9QWLEk8yIR6kRz3Jjfkz+/w33ReATsPdPzQ7MF6kAAAAASUVORK5CYII=") 16 16, pointer !important; }
+
+  html[data-page="etherealmber"], html[data-page="etherealmber"] * { cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABv0lEQVR42u2XIU/FMBCAay9nFhQCMUNwZIYEORKSR1AvAUuyILA8i2KeBBQS9gMQeAw/YRb3HgY7hS65pV0ue+3ajW7PvEsu74n27rvr9XoTQggBgBEApvQrNiEA+A6AEgArAMxDgQBgTNoHQIYCUVmtlEauxVkLgIMUXlGs28yZndyHtnG8u2OE8QZh0fNAnFko9IaPO5T3l8NAlPPa1mx2VivbF3UBzLWT6xOUv68of55RvtygPNhzgyjHOY98tfqu1bu2AHCpj4AAuDpAUu6YoibHWug/y4QGiU0AT3rR2+06hANEhgBI9KKLYzNAH5DeR6AgSr2BaqALwgXSqwgZwEIbeLxyA3CQo31rNirvpqbaZ72RDPoCaKUrfHpohEiGvA3y68HfOa1dnFv7Ry+ApjWTQZdjujGWqJtrOuQxqe81FZjJKRUo1YilAHW1x/95SouunmCJ+JOyF2pGSNutmZ+1Ic3JGINK05p5TyAg5jwbc1Jq3nS65/rsWZUvxx7V4nZrpsLzHjQCQZS8J7SqPpoCIONZ4IU31cQcWRpMKqYSw9RcTv3dMG8BZGJqYSNXtamvpyxoq93KVpT8Aax+ThN+30QZAAAAAElFTkSuQmCC") 2 2, auto !important; }
+  html[data-page="etherealmber"] a, html[data-page="etherealmber"] a *, html[data-page="etherealmber"] button, html[data-page="etherealmber"] button *, html[data-page="etherealmber"] [role="button"], html[data-page="etherealmber"] [role="tab"], html[data-page="etherealmber"] select, html[data-page="etherealmber"] summary, html[data-page="etherealmber"] label { cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAyklEQVR42s1Xyw2AIAzlSrg4ikevzuAGTuBErsQ0nmsa8XPQCAXKa9KEC+89WqCtMUKz1nXWuiV4ZzQtkPtpcMTOazURJ/k8OtrWw3mtIuKNXE3E18lVIvET9rrp+Mt51TsRC15FRCpoURFSsCIickGy9pcKowhHsomIevZsvFTyQOzpNv8mJApXePIn+SVCFAkup1zREsP+ZdHpCFV0gRDQNgXNLyHEM4T4iCC+YohiBFGOIRoSiJYMoimFaMshBhOI0QxiOC09nu8NB+TfEuRQaQAAAABJRU5ErkJggg==") 16 16, pointer !important; }
+
+  /* Navbar tab live PNG previews */
+  #ptab-genshin, #ptab-genshin * { cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABIklEQVR42mNgGMpAQEK7AIQHyvIEAQnt/1CcMBAO2I/kgP30tlwByXIYVqCnA/qxOKCfng54D7JUTsUAjKEOeE/3xFeS6QPGdE2MyInvxu5cMKZbYkROfJ7udv+/XioDYxCbLokROfHN74mCOwDEpmlihPq8HznxwSyHYeTECFWrQK0Etx89yzWXBmI4ACSGJWvuJzlhovsWGYN8CbLo+bHC/79fbP3/7/t9MAaxQWIgOaSQQMaEQwWXb2EJDjnOQRb+//kMBYPEkNMEWsLEHyrQWg3Dt6A8Dspm6MEN8jW6A0Bi6OpAekFm4AiVgsHjgAGPgkGRCAdNNhxUBdGgKYoHTWU04NXxoGiQDHiTbLA0Sge2WT7gHZNB0TUb8M4ptQAAsvaLG75+p5kAAAAASUVORK5CYII=") 16 16, pointer !important; }
+  #ptab-skirk, #ptab-skirk * { cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAA00lEQVR42mNgIBNwC6gIcAuoFECxAAM9AdTy8/q+Gf9BGMSmmyNglptFlv6vvfwHjEFsujgCm+V0cwQun9MlJAgEO22jg1Cc0zRNEGs4TRxBqqFUdQS5hlHFEZQaQpF+agUjWeaQo+nI1r8GIEyxeaRaDrX4/JGtf/9D8XlsDiHKXDJ9jmw53BFkhQSoOgXVaCQG+38cmOjogNaiBYPCAQMbBQOeCAdFNhwUBdGgKIoHRWU0KKrjQdEgGRRNskHRKB0UzfJB0TEZFF2zQdE5pXb3HACGCFbKzOkCvgAAAABJRU5ErkJggg==") 16 16, pointer !important; }
+  #ptab-asta, #ptab-asta * { cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAA4UlEQVR42u1XWwrCMBDs734E+iH0Ih6gQg/Q+/R29QBeof3x1yNERlyQxdSSbBhBBxZCHjMT0mY3TfOHgUgYERRekXDpQhsRaIuE1kG4tbxJh5iw9qdHHA9dsQkVB5fyPk2MmwZuw1BswoorZ9KAHoFdkGMiJa5c2Qv3mCjmKCHw2EA2kZt4DqG7+F7ieT73iCriWyau0xSXZY0KtNHnLv7OBIRSwJi7uDXxunMLjFURV+C84wdgTrVMSTVAPQLqR0j9DakXEfUqpiYjajqmFyTUkoxelNLLcvrD5CueZj+JO6FMrAvvjaU7AAAAAElFTkSuQmCC") 16 16, pointer !important; }
+  #ptab-dontoliver, #ptab-dontoliver * { cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABl0lEQVR42u1XPU7DMBTOAToUxN7cgHCBKgegIiMSIOUCOQCwZKQslXoAMlHGTO2aJTM5Qg7A4EhhADE8+CJbuKkTkpbKluBJT4rsZ3/f+/GzY1k7CHGxdMnfJEBENhF5X7ghfUvIx+x9AvtElBRFQcvliu6m92uKMczBBra/Cexg0zRN6eLyig4Oj1oVNrDlRJydvWaMseub2w2g8dilyeSsUnzX57EGa7eOBhYipPLmx84JLRZPItTCS2g1hjnYyCQx/vH67PcOO9jL4Mgzl0gVWp4qzFW2Yt18ek5lHrAyD5w+BBI57PCMiLIuOeVEMqx5mJ8CXGjSOfQooprnAB/2cGD49vKYSeBC/U7ei2pHPrn0rmaEXEEg+bHJoGhqoY+2PUVlHkQKEnYbAQ8NRRDg1a70fjCauYPRLObq9oiC10YgFBWME9DU5zk41bSJRJ1AqLxQhAgCaDCohwYCsYJA3EAgkQm8s9Uann4C2lNgWhHqPYbaG5ERrVj7ZWTEdaz9QWLEk8yIR6kRz3Jjfkz+/w33ReATsPdPzQ7MF6kAAAAASUVORK5CYII=") 16 16, pointer !important; }
+  #ptab-etherealmber, #ptab-etherealmber * { cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAyklEQVR42s1Xyw2AIAzlSrg4ikevzuAGTuBErsQ0nmsa8XPQCAXKa9KEC+89WqCtMUKz1nXWuiV4ZzQtkPtpcMTOazURJ/k8OtrWw3mtIuKNXE3E18lVIvET9rrp+Mt51TsRC15FRCpoURFSsCIickGy9pcKowhHsomIevZsvFTyQOzpNv8mJApXePIn+SVCFAkup1zREsP+ZdHpCFV0gRDQNgXNLyHEM4T4iCC+YohiBFGOIRoSiJYMoimFaMshBhOI0QxiOC09nu8NB+TfEuRQaQAAAABJRU5ErkJggg==") 16 16, pointer !important; }
+
+  /* Text selection fields always get native I-beam */
+  input[type="text"], input[type="search"], input[type="email"], input[type="url"], input[type="password"], input[type="number"], textarea, [contenteditable="true"] {
+    cursor: text !important;
+  }
+
+  /* Layer 2: Hide OS arrow ONLY while GPU DOM cursor rig is actively tracking a real mouse */
+  html.gi-ptr-live, html.gi-ptr-live * { cursor: none !important; }
+  html.gi-ptr-live iframe,
+  html.gi-ptr-live input[type="text"],
+  html.gi-ptr-live input[type="search"],
+  html.gi-ptr-live input[type="email"],
+  html.gi-ptr-live input[type="url"],
+  html.gi-ptr-live input[type="password"],
+  html.gi-ptr-live input[type="number"],
+  html.gi-ptr-live textarea,
+  html.gi-ptr-live [contenteditable="true"] { cursor: auto !important; }
+}
+
+.gi-ptr {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483647;
+  opacity: 0;
+  transition: opacity .14s ease;
+  contain: layout style;
+}
+.gi-ptr.is-visible { opacity: 1; }
+.gi-ptr.is-suppressed { opacity: 0 !important; }
+.gi-ptr__core {
+  position: fixed;
+  top: 0; left: 0;
+  width: 34px; height: 34px;
+  margin: -2px 0 0 -2px;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(-120px, -120px, 0);
+  transition: width .14s ease, height .14s ease, margin .14s ease, filter .14s ease;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .38));
+}
+.gi-ptr.is-hover .gi-ptr__core {
+  width: 38px; height: 38px;
+  margin: -19px 0 0 -19px;
+}
+.gi-ptr.is-down .gi-ptr__core svg {
+  transform: scale(.82);
+}
+.gi-ptr.is-morph .gi-ptr__core svg {
+  animation: giPtrMorph .28s cubic-bezier(.22,1,.36,1);
+}
+@keyframes giPtrMorph {
+  0% { transform: scale(1.36) rotate(-14deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+.gi-ptr__core svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform .12s cubic-bezier(.22,1,.36,1);
+}
+.gi-ptr.is-hover[data-cpage="genshin"] .gi-ptr__core svg,
+.gi-ptr.is-hover[data-cpage="skirk"] .gi-ptr__core svg {
+  animation: giPtrSpin 4.8s linear infinite;
+}
+@keyframes giPtrSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.gi-ptr__ring {
+  position: fixed;
+  top: 0; left: 0;
+  width: 28px; height: 28px;
+  margin: -14px 0 0 -14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ptr-ring, rgba(245, 210, 118, .55));
+  pointer-events: none;
+  will-change: transform, width, height;
+  transform: translate3d(-120px, -120px, 0);
+  opacity: .55;
+  transition: border-color .22s ease, opacity .18s ease, width .18s ease, height .18s ease, margin .18s ease;
+}
+.gi-ptr.is-hover .gi-ptr__ring {
+  width: 44px; height: 44px;
+  margin: -22px 0 0 -22px;
+  opacity: .85;
+}
+.gi-ptr[data-cpage="genshin"] { --ptr-ring: rgba(245, 210, 118, .72); }
+.gi-ptr[data-cpage="skirk"] { --ptr-ring: rgba(125, 211, 252, .78); }
+.gi-ptr[data-cpage="asta"] { --ptr-ring: rgba(239, 68, 68, .86); }
+.gi-ptr[data-cpage="dontoliver"] { --ptr-ring: rgba(12, 31, 143, .75); }
+html[data-page="dontoliver"][data-theme="dawn"] .gi-ptr[data-cpage="dontoliver"] { --ptr-ring: rgba(243, 223, 109, .82); }
+.gi-ptr[data-cpage="etherealmber"] { --ptr-ring: rgba(245, 158, 11, .78); }
+
+.gi-ptr__burst {
+  position: fixed;
+  top: 0; left: 0;
+  width: 14px; height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  border: 2px solid var(--ptr-ring, #f5d276);
+  opacity: 0;
+  pointer-events: none;
+}
+.gi-ptr__burst.is-pop {
+  animation: giPtrBurst .36s cubic-bezier(.16,1,.3,1) forwards;
+}
+@keyframes giPtrBurst {
+  0% { opacity: .95; transform: translate3d(var(--bx), var(--by), 0) scale(.6); }
+  100% { opacity: 0; transform: translate3d(var(--bx), var(--by), 0) scale(3.4); }
+}
+@media (hover: none) and (pointer: coarse) {
+  #gi-page-cursor { display: none !important; }
+}
 </style>
 </head>
 <body>
@@ -24501,34 +24903,56 @@ html[data-page="etherealmber"][data-theme="dawn"] .btt-fab, html[data-page="ethe
 </div>
 <!-- Don Toliver — NITROUS Pressurized Telemetry Loading Screen -->
 <div id="dt-loader-veil" role="dialog" aria-modal="true" aria-label="Don Toliver NITROUS Loading Screen" aria-hidden="true" hidden>
+  <div class="dt-ld-softbox" aria-hidden="true"></div>
   <canvas id="dt-loader-canvas" aria-hidden="true"></canvas>
-  <div class="dt-ld-card">
-    <div class="dt-ld-tach" aria-hidden="true">
-      <svg viewBox="0 0 146 146">
-        <circle cx="73" cy="73" r="64" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="5"/>
-        <circle id="dt-ld-arc" cx="73" cy="73" r="64" fill="none" stroke="#f4d03f" stroke-width="5" stroke-linecap="round" stroke-dasharray="402.12" stroke-dashoffset="402.12"/>
-      </svg>
+  <div class="dt-ld-shutter dt-ld-shutter--top" aria-hidden="true"></div>
+  <div class="dt-ld-shutter dt-ld-shutter--bot" aria-hidden="true"></div>
+
+  <div class="dt-ld-chrome-top">
+    <span class="dt-ld-mark"><i aria-hidden="true">N</i> DON TOLIVER &middot; CACTUS JACK / DONNWAY &amp; CO</span>
+    <span class="dt-ld-tag-top">STUTTGART-ZUFFENHAUSEN // 919 HYBRID</span>
+  </div>
+
+  <div class="dt-ld-stage">
+    <div class="dt-ld-porsche-wrap" aria-hidden="true">
       <img
-        class="dt-ld-cover"
-        src="https://cdn.shopify.com/s/files/1/0658/5309/6100/files/NITROUSDIGITALALBUM.png?v=1796344643&width=400"
+        class="dt-ld-porsche"
+        src="https://cdn.shopify.com/s/files/1/0658/5309/6100/files/NITROUSDIGITALALBUM.png?v=1796344643&width=760"
         data-dt-fallback="https://dontoliver.com/cdn/shop/files/nitrous_share_image.jpg?v=1794953949&width=1200"
-        alt="NITROUS Official Cover"
-        width="82"
-        height="82"
+        alt="No. 19 Porsche 919 Hybrid NITROUS Cover"
         referrerpolicy="no-referrer"
         decoding="async"
       />
     </div>
-    <span class="dt-ld-kicker">DON TOLIVER &middot; CACTUS JACK / DONNWAY &amp; CO</span>
-    <div class="dt-ld-title">NITROUS</div>
-    <div class="dt-ld-sub" id="dt-ld-sub">NO. 19 PORSCHE 919 HYBRID &middot; STUTTGART-ZUFFENHAUSEN</div>
+    <div class="dt-ld-monogram" id="dt-ld-monogram" aria-hidden="true">N</div>
+    <div class="dt-ld-wordmark" id="dt-ld-wordmark" aria-label="NITROUS">
+      <span style="--i:0">N</span><span style="--i:1">I</span><span style="--i:2">T</span><span style="--i:3">R</span><span style="--i:4">O</span><span style="--i:5">U</span><span style="--i:6">S</span>
+    </div>
+    <div class="dt-ld-say" id="dt-ld-say">
+      <span class="dt-ld-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="dt-ld-say__txt">&ldquo; N I T R O U S &rdquo;</span>
+      <span class="dt-ld-pill-yel">OUT NOW &middot; 16 TRACKS</span>
+    </div>
+    <div class="dt-ld-sub" id="dt-ld-sub">PRESSURIZING N&#8322;O MANIFOLD &middot; NO. 19 PORSCHE 919 HYBRID</div>
+  </div>
+
+  <img
+    class="dt-ld-hazmat"
+    src="https://dontoliver.com/cdn/shop/t/17/assets/f01216d4905b25d37d46bc5cb767ebc3.webp?v=3259197162718876801796010257"
+    alt=""
+    aria-hidden="true"
+    referrerpolicy="no-referrer"
+    decoding="async"
+  />
+
+  <div class="dt-ld-footer">
     <div class="dt-ld-telemetry">
       <span id="dt-ld-rpm">0 RPM</span>
       <span id="dt-ld-psi">N&#8322;O 000 PSI</span>
       <span id="dt-ld-pct">0%</span>
     </div>
     <div class="dt-ld-bar"><i id="dt-ld-bar-fill"></i></div>
-    <span class="dt-ld-hint">PRESSURIZING STAGE &middot; CLICK OR ESC TO SKIP</span>
+    <span class="dt-ld-hint">CLICK ANYWHERE OR PRESS ESC TO SKIP</span>
   </div>
 </div>
 <canvas id="dt-smoke-canvas" class="dt-smoke-canvas" aria-hidden="true"></canvas>
@@ -25948,17 +26372,31 @@ html[data-page="etherealmber"][data-theme="dawn"] .btt-fab, html[data-page="ethe
   </section>
 
   <!-- Signature dontoliver.com Bottom-Left Floating Frosted Utility Bar -->
+  <button id="dt-corner-hazmat" type="button" title="Click to purge N₂O cylinder mist" aria-label="Hazmat technician — purge nitrous mist">
+    <span class="dt-corner-hazmat__tip" aria-hidden="true">PURGE N&#8322;O</span>
+    <img
+      src="https://dontoliver.com/cdn/shop/t/17/assets/f01216d4905b25d37d46bc5cb767ebc3.webp?v=3259197162718876801796010257"
+      alt=""
+      aria-hidden="true"
+      referrerpolicy="no-referrer"
+      decoding="async"
+    />
+  </button>
+
   <div id="dt-dock" role="toolbar" aria-label="NITROUS page controls">
     <button class="dt-dock__btn" id="dt-dock-menu" type="button" aria-expanded="false" aria-controls="dt-menu-pop">
-      <span>&#9776;</span><span>MENU</span>
+      <svg class="dt-dock__ico" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>MENU</span>
     </button>
     <span class="dt-dock__sep" aria-hidden="true"></span>
     <button class="dt-dock__btn" id="dt-dock-fx" type="button" aria-pressed="true">
-      <span class="dt-dock__dot" aria-hidden="true"></span><span id="dt-dock-fx-lbl">EFFECTS ON</span>
+      <svg class="dt-dock__ico" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="5" y="5" width="6" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 5V2.8M6.2 2.8h3.6M9.8 3.2l3.4 1.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <span id="dt-dock-fx-lbl">EFFECTS ON</span>
     </button>
     <span class="dt-dock__sep" aria-hidden="true"></span>
     <button class="dt-dock__btn" id="dt-dock-snd" type="button" aria-pressed="true">
-      <span class="dt-dock__dot" aria-hidden="true"></span><span id="dt-dock-snd-lbl">SOUND ON</span>
+      <svg class="dt-dock__ico dt-dock__ico--eq" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 6v4M6.3 3.5v9M9.7 5v6M13 6.5v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span id="dt-dock-snd-lbl">SOUND ON</span>
     </button>
   </div>
 
@@ -25973,6 +26411,8 @@ html[data-page="etherealmber"][data-theme="dawn"] .btt-fab, html[data-page="ethe
     <div class="dt-menu-pop__hdr" style="margin-top:6px">ACTIONS</div>
     <button class="dt-menu-pop__item" type="button" id="dt-menu-purge" role="menuitem"><span>Purge N&#8322;O Smoke</span><small>VFX</small></button>
     <button class="dt-menu-pop__item" type="button" id="dt-menu-intro" role="menuitem"><span>Replay NITROUS Intro</span><small>LOADER</small></button>
+    <button class="dt-menu-pop__item" type="button" id="dt-menu-tag" role="menuitem"><span>Load &ldquo;NITROUS&rdquo; Tag .mp3</span><small id="dt-tag-status">OPTIONAL</small></button>
+    <input id="dt-tag-file-input" type="file" accept="audio/*" hidden />
     <a class="dt-menu-pop__item" href="https://dontoliver.com/" target="_blank" rel="noopener noreferrer" role="menuitem"><span>Official dontoliver.com</span><small>&nearr;</small></a>
   </div>
 
@@ -29287,6 +29727,7 @@ html[data-page="etherealmber"][data-theme="dawn"] .btt-fab, html[data-page="ethe
                 <a href="https://www.101soundboards.com/boards/1617668-jump-force-pc-asta-voice" target="_blank" rel="noopener noreferrer">Jump Force: Asta Voice (210 JP lines)</a> &middot;
                 <a href="https://www.101soundboards.com/boards/1694408-black-clover-sword-of-the-wizard-king-2023-japanese" target="_blank" rel="noopener noreferrer">Wizard King Movie (JP)</a> &middot;
                 <a href="https://www.101soundboards.com/boards/1370606-black-clover-sword-of-the-wizard-king-2023" target="_blank" rel="noopener noreferrer">Wizard King Movie (EN)</a>
+                <a href="https://github.com/loxdpsy/loxdpsy/upload/main/assets/audio" target="_blank" rel="noopener noreferrer" title="Upload asta-unite.mp3 directly to your GitHub repo so every visitor hears it automatically">Upload <code>asta-unite.mp3</code> to Repo &nearr;</a>
               </div>
               <input id="bc-liebe-file-input" type="file" accept="audio/*" hidden />
             </div>
@@ -29804,7 +30245,7 @@ html[data-page="etherealmber"][data-theme="dawn"] .btt-fab, html[data-page="ethe
           <li>Official <em>Black Clover</em> 2nd Season visuals, renders &amp; covers: <a href="https://bclover.jp/" target="_blank" rel="noopener noreferrer">bclover.jp</a> (&copy; Y&umacr;ki Tabata / Shueisha, TV Tokyo, Black Clover Project).</li>
           <li><em>Black Clover</em> &amp; <em>Genshin Impact</em> lore/media references: <a href="https://blackclover.fandom.com/wiki/Asta" target="_blank" rel="noopener noreferrer">Black Clover Wiki</a> &amp; <a href="https://genshin-impact.fandom.com/wiki/Skirk/Voice-Overs" target="_blank" rel="noopener noreferrer">Genshin Impact Wiki</a> (Fandom, CC-BY-SA text; official frames belong to respective copyright holders).</li>
           <li>Genshin showcase &amp; leaderboards: <a href="https://enka.network/u/675891424/" target="_blank" rel="noopener noreferrer">Enka.Network</a>, <a href="https://akasha.cv/profile/675891424" target="_blank" rel="noopener noreferrer">Akasha System</a>, &amp; Elemental SVGs via <code>frzyc/genshin-optimizer</code> (MIT).</li>
-          <li>CC0 Public Domain SFX (<a href="https://freesound.org/" target="_blank" rel="noopener noreferrer">Freesound</a>): <code>wubitog</code> (Steam/hiss, #234782 &mdash; NITROUS purge), <code>Greg_Surr</code> (Glass Shatter 1, #203368), <code>bevibeldesign</code> (Slow Motion Glass Shatter, #554565), <code>AlexLane</code> (Synth Bass Drop Impact, #475005), <code>C_Rogers</code> (Glass Shattering Hit, #349905), <code>Merrick079</code> (Sword sound 2, #568169), <code>SamsterBirdies</code> (Sword draw unsheathe, #581594), <code>Vrymaa</code> (Sword &ndash; Unsheathe, #770035), and <code>JohnBuhr</code> (Sword_Clash 53, #326861).</li>
+          <li>CC0 Public Domain SFX (<a href="https://freesound.org/" target="_blank" rel="noopener noreferrer">Freesound</a>): <code>wubitog</code> (Steam/hiss, #234782 &mdash; NITROUS purge), <code>blinkyspoogle</code> (Nitrous gas inflation, #269105), <code>florianreichelt</code> (Sports car acceleration, #457560), <code>el_boss</code> (UI Button Click Snap, #677860), <code>suntemple</code> (SFX UI Button Click, #253168), <code>golakersri23</code> (Mechanical click snap, #793444), plus non-commercial CC BY-NC 4.0 field recording <em>Porsche 911 GT3 Cup Car Leaving Pitstop</em> (#570255) by Alex Fritz (<code>FritzSounds</code>), <code>Greg_Surr</code> (Glass Shatter 1, #203368), <code>bevibeldesign</code> (Slow Motion Glass Shatter, #554565), <code>AlexLane</code> (Synth Bass Drop Impact, #475005), <code>C_Rogers</code> (Glass Shattering Hit, #349905), <code>Merrick079</code> (Sword sound 2, #568169), <code>SamsterBirdies</code> (Sword draw unsheathe, #581594), <code>Vrymaa</code> (Sword &ndash; Unsheathe, #770035), and <code>JohnBuhr</code> (Sword_Clash 53, #326861).</li>
           <li>Social profile views &amp; live status: <a href="https://guns.lol/loxdpsy" target="_blank" rel="noopener noreferrer">guns.lol/loxdpsy</a> &amp; Lanyard API.</li>
         </ul>
       </div>
@@ -49528,7 +49969,7 @@ const CONFIG = {
         genshin:      { toLight: 'Dawn',  toDark: 'Night',    lightBg: '#f6f1e4', darkBg: '#12192b' },
         skirk:        { toLight: 'Frost', toDark: 'Abyss',    lightBg: '#eaf4fc', darkBg: '#070b16' },
         asta:         { toLight: 'Manga', toDark: 'Grimoire', lightBg: '#f6f1e6', darkBg: '#070608' },
-        dontoliver:   { toLight: 'Studio', toDark: 'Garage',  lightBg: '#bcbdb8', darkBg: '#0b0d11' },
+        dontoliver:   { toLight: 'Garage', toDark: 'Studio',  lightBg: '#0b0d11', darkBg: '#c2c3be' },
         etherealmber: { toLight: 'Light', toDark: 'Noir',     lightBg: '#fafafa', darkBg: '#09090b' }
       };
       const cfg = pairs[key] || pairs.genshin;
@@ -50333,9 +50774,10 @@ const CONFIG = {
 
     // Official Videos (IDs extracted directly from dontoliver.com + official YouTube search)
     const DT_VIDEOS = [
+      { id: 'N-qwhKyLDUc', k: 'TRACK 01 · ALBUM INTRO', title: 'CENTERSTAGE [Official Visualizer]' },
+      { id: 'fPmllLdiZCQ', k: 'LEAD SINGLE · DIR. TYLER ROSS', title: 'Party With The Boys [Official Video]' },
       { id: 'BfYd7ZEszDQ', k: 'DONTOLIVER.COM FEATURED #1', title: 'NITROUS — Official Visual I' },
       { id: 'x5ECN1F3d6U', k: 'DONTOLIVER.COM FEATURED #2', title: 'NITROUS — Official Visual II' },
-      { id: 'fPmllLdiZCQ', k: 'DONTOLIVER.COM FEATURED #3', title: 'NITROUS — Official Visual III' },
       { id: 'rVD-zV6ctoM', k: 'OCTANE · 2× GRAMMY NOM', title: 'E85 [Official Video]' }
     ];
     const vidGrid = byId('dt-video-grid');
@@ -50722,8 +51164,8 @@ const CONFIG = {
     };
 
     const replayBtn = byId('dt-replay-btn'), menuIntro = byId('dt-menu-intro');
-    replayBtn && replayBtn.addEventListener('click', () => playDonToliverLoader(null));
-    menuIntro && menuIntro.addEventListener('click', () => playDonToliverLoader(null));
+    replayBtn && replayBtn.addEventListener('click', () => window.__giPlayDonToliverLoader && window.__giPlayDonToliverLoader(null));
+    menuIntro && menuIntro.addEventListener('click', () => { if (menuPop) menuPop.hidden = true; if (dockMenu) dockMenu.setAttribute('aria-expanded', 'false'); window.__giPlayDonToliverLoader && window.__giPlayDonToliverLoader(null); });
 
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
@@ -50768,6 +51210,661 @@ const CONFIG = {
     }
   })();
 
+
+  /* ==========================================================================
+     PR #45: NITROUS TACTILE SFX ENGINE + CINEMATIC "NITROUS" START LOADER
+     ========================================================================== */
+  (function initPr45NitrousExperience() {
+    if (typeof document === 'undefined' || typeof window === 'undefined') return;
+    const byId = (id) => document.getElementById(id);
+    const isRm = () => typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isSoundOn = () => {
+      try {
+        if (localStorage.getItem('loxdpsy_sfx') === 'off') return false;
+      } catch {}
+      const b = byId('dt-dock-snd');
+      if (b && b.getAttribute('aria-pressed') === 'false') return false;
+      if (window.GenshinSFX && typeof window.GenshinSFX.isEnabled === 'function') {
+        try { return Boolean(window.GenshinSFX.isEnabled()); } catch {}
+      }
+      return true;
+    };
+
+    // Verified Freesound preview URLs (CC0 + Alex Fritz CC BY-NC 4.0)
+    const SFX_URLS = {
+      hiss: 'https://cdn.freesound.org/previews/234/234782_3501487-hq.mp3',
+      nos:  'https://cdn.freesound.org/previews/269/269105_881771-hq.mp3',
+      porsche: 'https://cdn.freesound.org/previews/570/570255_6150415-hq.mp3',
+      supercar: 'https://cdn.freesound.org/previews/457/457560_6253486-hq.mp3',
+      snap: 'https://cdn.freesound.org/previews/677/677860_9129912-hq.mp3',
+      tick: 'https://cdn.freesound.org/previews/253/253168_4404552-hq.mp3',
+      latch: 'https://cdn.freesound.org/previews/793/793444_17070716-hq.mp3'
+    };
+
+    let actx = null;
+    const activeLoaderAudios = new Set();
+    let activeUiAudio = null;
+    let lastHoverTs = 0;
+    let localTagExists = false;
+    let customTagBlobUrl = null;
+
+    function getCtx() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!actx) { try { actx = new AC(); } catch { return null; } }
+      if (actx.state === 'suspended') { try { actx.resume(); } catch {} }
+      return actx;
+    }
+
+    function stopAllLoaderAudio() {
+      activeLoaderAudios.forEach((a) => {
+        try { a.pause(); a.currentTime = 0; a.src = ''; } catch {}
+      });
+      activeLoaderAudios.clear();
+    }
+
+    function playClip(url, vol, opts = {}) {
+      if (!isSoundOn() || typeof Audio === 'undefined') return null;
+      try {
+        if (opts.ui && activeUiAudio) {
+          try { activeUiAudio.pause(); activeUiAudio.currentTime = 0; } catch {}
+          activeUiAudio = null;
+        }
+        const a = new Audio(url);
+        a.crossOrigin = 'anonymous';
+        a.referrerPolicy = 'no-referrer';
+        a.volume = Math.max(0.02, Math.min(0.85, vol || 0.32));
+        if (opts.rate) { try { a.playbackRate = opts.rate; } catch {} }
+        if (opts.loader) activeLoaderAudios.add(a);
+        if (opts.ui) activeUiAudio = a;
+        const clean = () => {
+          activeLoaderAudios.delete(a);
+          if (activeUiAudio === a) activeUiAudio = null;
+        };
+        a.addEventListener && a.addEventListener('ended', clean, { once: true });
+        a.addEventListener && a.addEventListener('error', () => {
+          clean();
+          if (opts.fallback) playClip(opts.fallback, vol, { ...opts, fallback: null });
+        }, { once: true });
+        const p = a.play();
+        if (p && p.catch) p.catch(() => {
+          clean();
+          if (opts.fallback) playClip(opts.fallback, vol, { ...opts, fallback: null });
+        });
+        if (opts.maxMs) {
+          setTimeout(() => {
+            try { a.pause(); a.currentTime = 0; } catch {}
+            clean();
+          }, opts.maxMs);
+        }
+        return a;
+      } catch { return null; }
+    }
+
+    // Zero-latency Web Audio mechanical / Orchid-synth transients
+    function synthClick(freq, dur, vol, q) {
+      if (!isSoundOn()) return;
+      const ctx = getCtx();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        const f = ctx.createBiquadFilter();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(freq, now);
+        o.frequency.exponentialRampToValueAtTime(Math.max(80, freq * 0.34), now + dur);
+        f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q || 1.8;
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(vol, now + 0.004);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        o.connect(f); f.connect(g); g.connect(ctx.destination);
+        o.start(now); o.stop(now + dur + 0.01);
+      } catch {}
+    }
+
+    function synthPuff(dur, vol, hiFreq) {
+      if (!isSoundOn()) return;
+      const ctx = getCtx();
+      if (!ctx) return;
+      try {
+        const len = Math.max(256, Math.floor(ctx.sampleRate * dur));
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          const t = i / len;
+          d[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, 1.9) * (t < 0.05 ? t / 0.05 : 1);
+        }
+        const src = ctx.createBufferSource(); src.buffer = buf;
+        const bp = ctx.createBiquadFilter(); bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(hiFreq || 3800, ctx.currentTime);
+        bp.frequency.exponentialRampToValueAtTime(980, ctx.currentTime + dur);
+        bp.Q.value = 1.5;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(vol, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+        src.connect(bp); bp.connect(g); g.connect(ctx.destination);
+        src.start();
+      } catch {}
+    }
+
+    function synthOrchidChord(vol) {
+      if (!isSoundOn()) return;
+      const ctx = getCtx();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        // Warm nocturnal minor-9th synth pad nod (D2, A2, F3, C4, E4)
+        [73.42, 110.0, 174.61, 261.63, 329.63].forEach((hz, idx) => {
+          const o = ctx.createOscillator();
+          const lp = ctx.createBiquadFilter();
+          const g = ctx.createGain();
+          o.type = idx < 2 ? 'sawtooth' : 'triangle';
+          o.frequency.setValueAtTime(hz * 0.992, now);
+          o.frequency.exponentialRampToValueAtTime(hz, now + 0.22);
+          lp.type = 'lowpass';
+          lp.frequency.setValueAtTime(340, now);
+          lp.frequency.exponentialRampToValueAtTime(1450, now + 0.55);
+          lp.frequency.exponentialRampToValueAtTime(280, now + 1.55);
+          const peak = (vol || 0.08) * (idx === 0 ? 1.15 : 0.65);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(peak, now + 0.16);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 1.65);
+          o.connect(lp); lp.connect(g); g.connect(ctx.destination);
+          o.start(now); o.stop(now + 1.70);
+        });
+      } catch {}
+    }
+
+    const NitrousSFX = {
+      hover() {
+        const now = Date.now();
+        if (now - lastHoverTs < 85 || !isSoundOn()) return;
+        lastHoverTs = now;
+        synthClick(2650, 0.028, 0.045, 2.8);
+      },
+      select() {
+        if (!isSoundOn()) return;
+        synthClick(1480, 0.055, 0.11, 2.0);
+        playClip(SFX_URLS.snap, 0.26, { ui: true, rate: 1.08 });
+      },
+      swatch() {
+        if (!isSoundOn()) return;
+        synthClick(1980, 0.042, 0.12, 3.1);
+        setTimeout(() => synthClick(2920, 0.035, 0.08, 3.4), 32);
+        playClip(SFX_URLS.latch, 0.28, { ui: true, rate: 1.18, maxMs: 360 });
+      },
+      filter() {
+        if (!isSoundOn()) return;
+        synthClick(1760, 0.04, 0.095, 2.4);
+        playClip(SFX_URLS.tick, 0.22, { ui: true, rate: 1.04 });
+      },
+      era() {
+        if (!isSoundOn()) return;
+        synthClick(520, 0.085, 0.15, 1.2);
+        synthPuff(0.18, 0.06, 2600);
+        playClip(SFX_URLS.snap, 0.30, { ui: true, rate: 0.90 });
+      },
+      save(added) {
+        if (!isSoundOn()) return;
+        synthClick(added ? 1180 : 880, 0.065, 0.11, 2.2);
+        setTimeout(() => synthClick(added ? 1760 : 590, 0.09, 0.11, 2.4), 58);
+      },
+      open() {
+        if (!isSoundOn()) return;
+        synthClick(1320, 0.05, 0.11, 1.9);
+        synthPuff(0.24, 0.09, 4200);
+        playClip(SFX_URLS.snap, 0.28, { ui: true, rate: 1.0 });
+      },
+      close() {
+        if (!isSoundOn()) return;
+        synthClick(760, 0.048, 0.085, 1.6);
+        synthPuff(0.14, 0.055, 2400);
+      },
+      purge() {
+        if (!isSoundOn()) return;
+        synthPuff(0.62, 0.16, 4600);
+        playClip(SFX_URLS.hiss, 0.44, { ui: true, fallback: SFX_URLS.nos });
+      },
+      tag() {
+        if (!isSoundOn()) return;
+        if (customTagBlobUrl) {
+          playClip(customTagBlobUrl, 0.72, { loader: true, maxMs: 3200 });
+        } else if (localTagExists) {
+          playClip('assets/audio/nitrous-tag.mp3', 0.72, { loader: true, maxMs: 3200 });
+        }
+      },
+      ignition(maxMs) {
+        stopAllLoaderAudio();
+        if (!isSoundOn()) return;
+        const cap = maxMs || 2100;
+        synthPuff(0.55, 0.14, 4800);
+        synthOrchidChord(0.075);
+        playClip(SFX_URLS.hiss, 0.42, { loader: true, fallback: SFX_URLS.nos, maxMs: cap });
+        setTimeout(() => {
+          if (activeLoaderAudios.size > 0 || isSoundOn()) {
+            playClip(SFX_URLS.porsche, 0.24, { loader: true, fallback: SFX_URLS.supercar, maxMs: Math.max(900, cap - 120) });
+          }
+        }, 120);
+      },
+      stop: stopAllLoaderAudio
+    };
+    window.NitrousSFX = NitrousSFX;
+
+    // Wrap global stop hook so page switch & spam always silence everything
+    const prevStop = window.__giStopDonToliverAudio;
+    window.__giStopDonToliverAudio = function stopDonToliverAll() {
+      if (typeof prevStop === 'function') { try { prevStop(); } catch {} }
+      stopAllLoaderAudio();
+      if (activeUiAudio) { try { activeUiAudio.pause(); activeUiAudio.currentTime = 0; } catch {} activeUiAudio = null; }
+    };
+
+    // Probe optional repo drop-in assets/audio/nitrous-tag.mp3 + IndexedDB saved tag
+    if (typeof fetch === 'function' && window.location && window.location.protocol !== 'file:') {
+      fetch('assets/audio/nitrous-tag.mp3', { method: 'HEAD' }).then((r) => {
+        if (r && r.ok) {
+          localTagExists = true;
+          const st = byId('dt-tag-status');
+          if (st) st.textContent = 'REPO READY';
+        }
+      }).catch(() => {});
+    }
+    const idbReadTag = () => {
+      if (typeof indexedDB === 'undefined') return;
+      try {
+        const req = indexedDB.open('loxdpsy_bc_audio_v1', 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains('clips')) db.createObjectStore('clips');
+        };
+        req.onsuccess = () => {
+          try {
+            const db = req.result;
+            if (!db.objectStoreNames.contains('clips')) return;
+            const g = db.transaction('clips', 'readonly').objectStore('clips').get('nitrous-tag');
+            g.onsuccess = () => {
+              if (g.result && typeof URL !== 'undefined' && URL.createObjectURL) {
+                customTagBlobUrl = URL.createObjectURL(g.result);
+                const st = byId('dt-tag-status');
+                if (st) st.textContent = 'LOADED';
+              }
+            };
+          } catch {}
+        };
+      } catch {}
+    };
+    idbReadTag();
+
+    const tagBtn = byId('dt-menu-tag');
+    const tagInp = byId('dt-tag-file-input');
+    if (tagBtn && tagInp) {
+      tagBtn.addEventListener('click', () => { NitrousSFX.select(); tagInp.click(); });
+      tagInp.addEventListener('change', () => {
+        const file = tagInp.files && tagInp.files[0];
+        if (!file) return;
+        try {
+          if (customTagBlobUrl && URL.revokeObjectURL) URL.revokeObjectURL(customTagBlobUrl);
+          customTagBlobUrl = URL.createObjectURL(file);
+          const st = byId('dt-tag-status');
+          if (st) st.textContent = 'SAVED';
+          if (typeof indexedDB !== 'undefined') {
+            const req = indexedDB.open('loxdpsy_bc_audio_v1', 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains('clips')) db.createObjectStore('clips');
+            };
+            req.onsuccess = () => {
+              try {
+                const db = req.result;
+                if (db.objectStoreNames.contains('clips')) {
+                  db.transaction('clips', 'readwrite').objectStore('clips').put(file, 'nitrous-tag');
+                }
+              } catch {}
+            };
+          }
+          NitrousSFX.tag();
+        } catch {}
+      });
+    }
+
+    // Upgrade full-bleed cinematic NITROUS start loader ("N" -> "NITROUS" + vapor jets + audio)
+    let ldGen = 0;
+    let ldRaf = 0;
+    let ldTimers = [];
+    function clearLd() {
+      ldTimers.forEach((t) => clearTimeout(t));
+      ldTimers = [];
+      if (ldRaf && typeof cancelAnimationFrame === 'function') { cancelAnimationFrame(ldRaf); ldRaf = 0; }
+    }
+
+    function playNitrousStartLoader(onMidSwap) {
+      const veil = byId('dt-loader-veil');
+      if (!veil) return false;
+      clearLd();
+      stopAllLoaderAudio();
+      const myGen = ++ldGen;
+      const isPhone = typeof window.innerWidth === 'number' && window.innerWidth > 0 && window.innerWidth <= 640;
+      const DUR = isRm() ? 480 : (isPhone ? 1150 : 1850);
+      let swapped = false;
+      const runSwap = () => {
+        if (!swapped && typeof onMidSwap === 'function') {
+          swapped = true;
+          try { onMidSwap(); } catch {}
+        }
+      };
+
+      const finish = () => {
+        if (myGen !== ldGen) return;
+        clearLd();
+        runSwap();
+        veil.classList.remove('is-open', 'is-word', 'is-flash-hit');
+        veil.classList.add('is-leaving');
+        ldTimers.push(setTimeout(() => {
+          if (myGen !== ldGen) return;
+          veil.hidden = true;
+          veil.setAttribute('aria-hidden', 'true');
+          veil.classList.remove('is-leaving');
+          stopAllLoaderAudio();
+        }, 320));
+      };
+
+      veil.onclick = () => { NitrousSFX.close(); finish(); };
+      veil.hidden = false;
+      veil.setAttribute('aria-hidden', 'false');
+      veil.classList.remove('is-leaving', 'is-word', 'is-flash-hit');
+      void veil.offsetWidth;
+      veil.classList.add('is-open');
+
+      NitrousSFX.ignition(DUR + 250);
+
+      // Staggered "N" -> "NITROUS" slam + letter mechanical click + vocal tag cue
+      ldTimers.push(setTimeout(() => {
+        if (myGen !== ldGen) return;
+        veil.classList.add('is-word', 'is-flash-hit');
+        synthClick(1620, 0.06, 0.14, 1.8);
+        NitrousSFX.tag();
+      }, isRm() ? 60 : 280));
+
+      // Twin pressurized N2O mist plume jets across the studio cyclorama
+      const cvs = byId('dt-loader-canvas');
+      const ctx = cvs && cvs.getContext ? cvs.getContext('2d') : null;
+      const W = Math.min(window.innerWidth || 1280, 1600);
+      const H = Math.min(window.innerHeight || 720, 960);
+      if (cvs) { cvs.width = W; cvs.height = H; }
+      const isGarage = document.documentElement && document.documentElement.getAttribute('data-theme') === 'dawn';
+      const plumes = Array.from({ length: 34 }, (_, i) => ({
+        x: (i % 2 === 0 ? -0.04 : 1.04) * W,
+        y: (0.28 + Math.random() * 0.56) * H,
+        vx: (i % 2 === 0 ? 1 : -1) * (280 + Math.random() * 440),
+        vy: (Math.random() - 0.5) * 140,
+        r: 55 + Math.random() * 120,
+        cool: i % 3 === 0
+      }));
+
+      const t0 = Date.now();
+      const bar = byId('dt-ld-bar-fill'), rpm = byId('dt-ld-rpm'), psi = byId('dt-ld-psi'), pct = byId('dt-ld-pct'), sub = byId('dt-ld-sub');
+      const phases = [
+        'PURGING N₂O MANIFOLD · STUTTGART-ZUFFENHAUSEN',
+        'NO. 19 PORSCHE 919 HYBRID · SAY “NITROUS”',
+        'DON TOLIVER · STUDIO READY'
+      ];
+
+      const step = () => {
+        if (myGen !== ldGen) return;
+        const p = Math.min(1, (Date.now() - t0) / DUR);
+        const ease = 1 - Math.pow(1 - p, 2.35);
+        if (bar) bar.style.width = (ease * 100).toFixed(1) + '%';
+        if (rpm) rpm.textContent = Math.round(ease * 9190).toLocaleString() + ' RPM';
+        if (psi) psi.textContent = 'N₂O ' + String(Math.round(ease * 980)).padStart(3, '0') + ' PSI';
+        if (pct) pct.textContent = Math.round(ease * 100) + '%';
+        if (sub) sub.textContent = phases[p < 0.30 ? 0 : (p < 0.78 ? 1 : 2)];
+        if (ctx && cvs) {
+          ctx.clearRect(0, 0, W, H);
+          plumes.forEach((m) => {
+            m.x += m.vx * 0.016;
+            m.y += m.vy * 0.016;
+            m.vx *= 0.955;
+            m.r += 1.9;
+            const alpha = (1 - p * 0.55) * (isGarage ? 0.16 : 0.38);
+            const g = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r);
+            if (isGarage) {
+              g.addColorStop(0, m.cool ? 'rgba(186,224,255,' + alpha.toFixed(3) + ')' : 'rgba(243,223,109,' + (alpha * 0.55).toFixed(3) + ')');
+            } else {
+              g.addColorStop(0, m.cool ? 'rgba(224,238,255,' + alpha.toFixed(3) + ')' : 'rgba(255,255,255,' + alpha.toFixed(3) + ')');
+            }
+            g.addColorStop(1, 'rgba(255,255,255,0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+        if (p < 1 && typeof requestAnimationFrame === 'function') ldRaf = requestAnimationFrame(step);
+      };
+      step();
+
+      ldTimers.push(setTimeout(runSwap, Math.round(DUR * 0.48)));
+      ldTimers.push(setTimeout(finish, DUR));
+      return true;
+    }
+
+    window.__giPlayDonToliverLoader = playNitrousStartLoader;
+
+    // Pinned bottom-right hazmat click -> purge mist + real N2O hiss
+    const hazBtn = byId('dt-corner-hazmat');
+    if (hazBtn) {
+      hazBtn.addEventListener('click', () => {
+        hazBtn.classList.add('is-spraying');
+        setTimeout(() => hazBtn.classList.remove('is-spraying'), 650);
+        NitrousSFX.purge();
+        if (window.__giDonToliverApi && typeof window.__giDonToliverApi.purgeNitrousBurst === 'function') {
+          try { window.__giDonToliverApi.purgeNitrousBurst(false); } catch {}
+        }
+      });
+    }
+
+    // Delegated tactile sound effects for EVERY hover & choice on #dontoliver!
+    document.addEventListener('pointerover', (e) => {
+      if (document.documentElement.getAttribute('data-page') !== 'dontoliver') return;
+      const t = e.target && e.target.closest ? e.target.closest('#dontoliver a, #dontoliver button, .dt-ed-card, .dt-swatch, .dt-track, .dt-vid-card, .dt-era-tab, #dt-dock button, #dt-menu-pop a, #dt-menu-pop button, #dt-corner-hazmat') : null;
+      if (!t) return;
+      if (e.relatedTarget && t.contains && t.contains(e.relatedTarget)) return;
+      NitrousSFX.hover();
+    }, true);
+
+    document.addEventListener('click', (e) => {
+      if (document.documentElement.getAttribute('data-page') !== 'dontoliver') return;
+      const el = e.target && e.target.closest ? e.target.closest('button, a, .dt-swatch, .dt-ed-media, [role="tab"]') : null;
+      if (!el) return;
+      const inDt = el.closest('#dontoliver, #dt-dock, #dt-menu-pop, #dt-inspect-modal, #dt-saved-modal, #dt-vid-modal');
+      if (!inDt) return;
+      if (el.id === 'dt-dock-snd' || el.id === 'dt-corner-hazmat' || el.id === 'dt-menu-tag') return;
+      if (el.id === 'dt-menu-purge' || el.id === 'dt-purge-btn') { NitrousSFX.purge(); return; }
+      if (el.id === 'dt-replay-btn' || el.id === 'dt-menu-intro') { return; }
+      if (el.classList && el.classList.contains('dt-swatch')) { NitrousSFX.swatch(); return; }
+      if (el.classList && el.classList.contains('dt-era-tab')) { NitrousSFX.era(); return; }
+      if (el.classList && el.classList.contains('dt-filter-btn')) { NitrousSFX.filter(); return; }
+      if (el.classList && (el.classList.contains('dt-ed-save') || el.id === 'dt-inspect-save')) {
+        const saved = el.classList.contains('is-saved') || el.getAttribute('aria-pressed') === 'true';
+        NitrousSFX.save(!saved);
+        return;
+      }
+      if (el.classList && (el.classList.contains('dt-ed-media') || el.classList.contains('dt-vid-card') || el.id === 'dt-saved-btn' || el.id === 'dt-dock-menu')) {
+        NitrousSFX.open();
+        return;
+      }
+      if (el.classList && el.classList.contains('dt-modal__close')) { NitrousSFX.close(); return; }
+      NitrousSFX.select();
+    }, true);
+
+    // Expose re-bound SFX on dock sound toggle
+    const sndBtn = byId('dt-dock-snd');
+    if (sndBtn) {
+      sndBtn.addEventListener('click', () => {
+        setTimeout(() => { if (isSoundOn()) NitrousSFX.save(true); }, 20);
+      });
+    }
+  })();
+
+  /* ==========================================================================
+     PR #45: ZERO-LAG GPU-TRACKED LIVE SVG DOM CURSOR RIG (#gi-page-cursor)
+     (Unmistakable unique cursor per page + live navbar tab preview morph!)
+     ========================================================================== */
+  (function initPr45LiveCursor() {
+    if (typeof document === 'undefined' || typeof window === 'undefined') return;
+    const root = document.documentElement;
+    const wrap = document.getElementById('gi-page-cursor');
+    const core = document.getElementById('gi-ptr-core');
+    const ring = document.getElementById('gi-ptr-ring');
+    const burst = document.getElementById('gi-ptr-burst');
+    if (!wrap || !core || !ring) return;
+
+    const SVGS = {
+      genshin: {
+        def: '<svg viewBox="0 0 32 32"><path d="M3 2L12.5 27.5L16.2 16.8L26.8 13Z" fill="#f5d276" stroke="#10182b" stroke-width="2" stroke-linejoin="round"/><path d="M24 3L25.6 7L29.5 8.5L25.6 10L24 14L22.4 10L18.5 8.5L22.4 7Z" fill="#fff7db" stroke="#10182b" stroke-width="1.1"/></svg>',
+        defLight: '<svg viewBox="0 0 32 32"><path d="M3 2L12.5 27.5L16.2 16.8L26.8 13Z" fill="#9c711c" stroke="#fffaf0" stroke-width="2" stroke-linejoin="round"/><path d="M24 3L25.6 7L29.5 8.5L25.6 10L24 14L22.4 10L18.5 8.5L22.4 7Z" fill="#d4a63a" stroke="#fffaf0" stroke-width="1.1"/></svg>',
+        ptr: '<svg viewBox="0 0 32 32"><path d="M16 2L19.8 12.2L30 16L19.8 19.8L16 30L12.2 19.8L2 16L12.2 12.2Z" fill="#f5d276" stroke="#10182b" stroke-width="1.8"/><circle cx="16" cy="16" r="3" fill="#fffdf2"/></svg>'
+      },
+      skirk: {
+        def: '<svg viewBox="0 0 32 32"><path d="M2.5 2L12 28L16 16.5L27 12.5Z" fill="#7dd3fc" stroke="#090d1e" stroke-width="2" stroke-linejoin="round"/><path d="M2.5 2L16 16.5L12 28Z" fill="#a78bfa" opacity=".55"/><path d="M24 4L27.2 9L24 14L20.8 9Z" fill="#e0f2fe" stroke="#090d1e" stroke-width="1.2"/></svg>',
+        defLight: '<svg viewBox="0 0 32 32"><path d="M2.5 2L12 28L16 16.5L27 12.5Z" fill="#0369a1" stroke="#f0f9ff" stroke-width="2" stroke-linejoin="round"/><path d="M24 4L27.2 9L24 14L20.8 9Z" fill="#7c3aed" stroke="#f0f9ff" stroke-width="1.2"/></svg>',
+        ptr: '<svg viewBox="0 0 32 32"><polygon points="16,2 29,16 16,30 3,16" fill="rgba(125,211,252,.22)" stroke="#7dd3fc" stroke-width="2"/><polygon points="16,7 24,16 16,25 8,16" fill="#090d1e" stroke="#a78bfa" stroke-width="1.6"/><circle cx="16" cy="16" r="2.6" fill="#e0f2fe"/></svg>'
+      },
+      asta: {
+        // Demon-Slayer Anti-Magic Greatsword & Crimson Cross-Slash
+        def: '<svg viewBox="0 0 32 32"><path d="M2.5 2.5L11.5 5.6L23.5 17.6L17.6 23.5L5.6 11.5Z" fill="#0b0b10" stroke="#ef4444" stroke-width="2" stroke-linejoin="round"/><path d="M6 6L19 19" stroke="#f8fafc" stroke-width="1.2" opacity=".82"/><path d="M14.5 25L25 14.5L27.2 16.7L16.7 27.2Z" fill="#ef4444" stroke="#0b0b10" stroke-width="1.1"/><path d="M22.2 22.2L28.5 28.5" stroke="#0b0b10" stroke-width="3.6" stroke-linecap="round"/><path d="M22.2 22.2L28.5 28.5" stroke="#ef4444" stroke-width="1.4" stroke-linecap="round"/></svg>',
+        defLight: '<svg viewBox="0 0 32 32"><path d="M2.5 2.5L11.5 5.6L23.5 17.6L17.6 23.5L5.6 11.5Z" fill="#0b0b10" stroke="#dc2626" stroke-width="2.1" stroke-linejoin="round"/><path d="M6 6L19 19" stroke="#ffffff" stroke-width="1.2"/><path d="M14.5 25L25 14.5L27.2 16.7L16.7 27.2Z" fill="#dc2626" stroke="#ffffff" stroke-width="1.1"/><path d="M22.2 22.2L28.5 28.5" stroke="#0b0b10" stroke-width="3.4" stroke-linecap="round"/></svg>',
+        ptr: '<svg viewBox="0 0 32 32"><path d="M4 4L28 28M28 4L4 28" stroke="#09090d" stroke-width="5.2" stroke-linecap="round"/><path d="M4 4L28 28M28 4L4 28" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="16" r="4.2" fill="#09090d" stroke="#ffffff" stroke-width="1.6"/></svg>'
+      },
+      dontoliver: {
+        // Porsche NITROUS carbon arrow w/ yellow racing caliper tip & cobalt "N" pip
+        def: '<svg viewBox="0 0 32 32"><path d="M3 2L12.5 27.5L16 17L26.5 13.5Z" fill="#111214" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><path d="M3 2L10.2 11.2L14 8Z" fill="#f3df6d"/><circle cx="24" cy="24" r="6" fill="#0c1f8f" stroke="#ffffff" stroke-width="1.5"/><path d="M21.8 26.8V21.2L26.2 26.8V21.2" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>',
+        defLight: '<svg viewBox="0 0 32 32"><path d="M3 2L12.5 27.5L16 17L26.5 13.5Z" fill="#f3f4f6" stroke="#090b0f" stroke-width="2" stroke-linejoin="round"/><path d="M3 2L10.2 11.2L14 8Z" fill="#f3df6d"/><circle cx="24" cy="24" r="6" fill="#2563eb" stroke="#090b0f" stroke-width="1.5"/><path d="M21.8 26.8V21.2L26.2 26.8V21.2" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>',
+        ptr: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10.5" fill="none" stroke="#111214" stroke-width="4.2"/><circle cx="16" cy="16" r="10.5" fill="none" stroke="#ffffff" stroke-width="1.3"/><path d="M23.8 8.8A10.5 10.5 0 0 1 23.8 23.2" fill="none" stroke="#f3df6d" stroke-width="4.2" stroke-linecap="round"/><path d="M16 1.5V6M16 26V30.5M1.5 16H6M26 16H30.5" stroke="#111214" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="16" r="2.8" fill="#0c1f8f" stroke="#ffffff" stroke-width="1.2"/></svg>'
+      },
+      etherealmber: {
+        def: '<svg viewBox="0 0 32 32"><path d="M3 2L13 27.5L16.5 17L27 13.5Z" fill="#f59e0b" stroke="#09090b" stroke-width="2" stroke-linejoin="round"/><rect x="20" y="4" width="7" height="7" transform="rotate(45 23.5 7.5)" fill="#ffffff" stroke="#09090b" stroke-width="1.3"/></svg>',
+        defLight: '<svg viewBox="0 0 32 32"><path d="M3 2L13 27.5L16.5 17L27 13.5Z" fill="#b45309" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><rect x="20" y="4" width="7" height="7" transform="rotate(45 23.5 7.5)" fill="#f59e0b" stroke="#ffffff" stroke-width="1.3"/></svg>',
+        ptr: '<svg viewBox="0 0 32 32"><rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)" fill="#09090b" stroke="#f59e0b" stroke-width="2.2"/><circle cx="16" cy="16" r="3" fill="#ffffff"/></svg>'
+      }
+    };
+
+    const HOVER_SEL = 'a, button, [role="button"], [role="tab"], [role="menuitem"], label, select, summary, input[type="checkbox"], input[type="radio"], input[type="range"], input[type="submit"], input[type="button"], .dt-ed-card, .dt-swatch, .dt-track, .dt-vid-card, .dt-era-tab, .bc-vo-item, .gi-pcard, .enka-slot, .ak-card, [tabindex]';
+    const SUPPRESS_SEL = 'iframe, input[type="text"], input[type="search"], input[type="email"], input[type="url"], input[type="password"], input[type="number"], textarea, [contenteditable="true"]';
+    const TAB_PAGE_MAP = {
+      'ptab-genshin': 'genshin',
+      'ptab-skirk': 'skirk',
+      'ptab-asta': 'asta',
+      'ptab-dontoliver': 'dontoliver',
+      'ptab-etherealmber': 'etherealmber'
+    };
+
+    let curKey = '';
+    let curHover = false;
+    let previewPage = null;
+    let isLive = false;
+    let tx = -120, ty = -120, rx = -120, ry = -120, ringRaf = 0;
+
+    function getActivePage() {
+      const p = previewPage || root.getAttribute('data-page') || 'genshin';
+      return SVGS[p] ? p : 'genshin';
+    }
+    function renderGlyph(morph) {
+      const p = getActivePage();
+      const isDawn = root.getAttribute('data-theme') === 'dawn';
+      const key = p + ':' + (curHover ? 'ptr' : (isDawn ? 'dl' : 'd'));
+      if (key === curKey) return;
+      curKey = key;
+      wrap.setAttribute('data-cpage', p);
+      wrap.classList.toggle('is-hover', curHover);
+      const pack = SVGS[p];
+      core.innerHTML = curHover ? pack.ptr : (isDawn ? pack.defLight : pack.def);
+      if (morph) {
+        wrap.classList.remove('is-morph');
+        void wrap.offsetWidth;
+        wrap.classList.add('is-morph');
+      }
+    }
+
+    function tickRing() {
+      ringRaf = 0;
+      if (!isLive) return;
+      rx += (tx - rx) * 0.28;
+      ry += (ty - ry) * 0.28;
+      ring.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
+      if (Math.abs(tx - rx) > 0.35 || Math.abs(ty - ry) > 0.35) {
+        if (typeof requestAnimationFrame === 'function') ringRaf = requestAnimationFrame(tickRing);
+      }
+    }
+
+    function activateMouse(x, y) {
+      if (!isLive) {
+        isLive = true;
+        rx = x; ry = y;
+        root.classList.add('gi-ptr-live');
+        wrap.classList.add('is-visible');
+        renderGlyph(false);
+      }
+      tx = x; ty = y;
+      core.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+      if (!ringRaf && typeof requestAnimationFrame === 'function') ringRaf = requestAnimationFrame(tickRing);
+    }
+
+    function deactivateMouse() {
+      isLive = false;
+      previewPage = null;
+      root.classList.remove('gi-ptr-live');
+      wrap.classList.remove('is-visible', 'is-down', 'is-suppressed');
+      if (ringRaf && typeof cancelAnimationFrame === 'function') { cancelAnimationFrame(ringRaf); ringRaf = 0; }
+    }
+
+    document.addEventListener('pointermove', (e) => {
+      if (e.pointerType && e.pointerType !== 'mouse') {
+        if (isLive) deactivateMouse();
+        return;
+      }
+      activateMouse(e.clientX, e.clientY);
+      const t = e.target;
+      const sup = Boolean(t && t.closest && t.closest(SUPPRESS_SEL));
+      wrap.classList.toggle('is-suppressed', sup);
+      if (sup) return;
+      const tab = t && t.closest ? t.closest('#ptab-genshin, #ptab-skirk, #ptab-asta, #ptab-dontoliver, #ptab-etherealmber') : null;
+      const nextPreview = tab ? TAB_PAGE_MAP[tab.id] : null;
+      const prevChanged = nextPreview !== previewPage;
+      previewPage = nextPreview;
+      curHover = Boolean(t && t.closest && t.closest(HOVER_SEL));
+      renderGlyph(prevChanged);
+    }, { passive: true });
+
+    document.addEventListener('pointerdown', (e) => {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      if (!isLive) return;
+      wrap.classList.add('is-down');
+      if (burst && !wrap.classList.contains('is-suppressed')) {
+        burst.style.setProperty('--bx', e.clientX + 'px');
+        burst.style.setProperty('--by', e.clientY + 'px');
+        burst.classList.remove('is-pop');
+        void burst.offsetWidth;
+        burst.classList.add('is-pop');
+      }
+    }, { passive: true });
+
+    document.addEventListener('pointerup', () => { wrap.classList.remove('is-down'); }, { passive: true });
+    document.addEventListener('mouseleave', () => { wrap.classList.remove('is-visible'); }, { passive: true });
+    document.addEventListener('mouseenter', () => { if (isLive) wrap.classList.add('is-visible'); }, { passive: true });
+    window.addEventListener('blur', () => { wrap.classList.remove('is-visible', 'is-down'); }, { passive: true });
+    document.addEventListener('touchstart', deactivateMouse, { passive: true });
+
+    // Re-render cursor immediately & play pop animation on EVERY page or theme change!
+    if (typeof MutationObserver !== 'undefined') {
+      new MutationObserver(() => {
+        previewPage = null;
+        renderGlyph(true);
+      }).observe(root, { attributes: true, attributeFilter: ['data-page', 'data-theme'] });
+    }
+    window.__giCursorApi = { renderGlyph, getActivePage, pages: Object.keys(SVGS) };
+    renderGlyph(false);
+  })();
 </script>
 
 <!-- Custom Per-Page Themed Tooltip (replaces native browser OS title="" popups) -->
@@ -50787,6 +51884,12 @@ const CONFIG = {
       <button class="app-dlg__btn app-dlg__btn--primary" id="app-dlg-ok" type="button">Confirm</button>
     </div>
   </div>
+</div>
+<!-- PR #45: Zero-Lag Per-Page GPU Custom Cursor Rig (Mouse-Only, Auto-Suppressed on Touch/Inputs/Iframes) -->
+<div id="gi-page-cursor" class="gi-ptr" data-cpage="genshin" aria-hidden="true">
+  <div class="gi-ptr__ring" id="gi-ptr-ring"></div>
+  <div class="gi-ptr__core" id="gi-ptr-core"></div>
+  <div class="gi-ptr__burst" id="gi-ptr-burst"></div>
 </div>
 </body>
 </html>
