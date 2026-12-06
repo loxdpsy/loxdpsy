@@ -10,5 +10,6 @@ Zero AI-generated or TTS voices are used on this site. All filenames below are a
 | `asta-zetten.mp3` | Zetten (`zetten`) | Partial + Zetten iaido slash |
 | `asta-wizard-king.mp3` | 29th Wizard King (`wizard-king`) | Final Ch. 392 Wizard King stage |
 | `liebe-voice.mp3` | Liebe (`liebe`) | Liebe voice button (JP: Nobuhiko Okamoto / EN: Bryce Papenbrook) |
+| `nitrous-tag.mp3` | Don Toliver *NITROUS* tag (`#dontoliver`) | Fires on Phase 2 of the `#dontoliver` *NITROUS* loading screen when **`N I T R O U S`** slams in (also loadable offline via `MENU → Load "NITROUS" Tag .mp3`) |
 
 > **Note:** External soundboards such as `101soundboards.com` gate audio files behind Cloudflare and expiring `?md5=&expires=` signed tokens and cannot be hotlinked or fetched automatically from automated build sandboxes. Commit only short, real human cast clips you have downloaded directly, or load them locally in your browser without committing copyrighted audio to Git.
