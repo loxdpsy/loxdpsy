@@ -11734,6 +11734,1635 @@ html[data-theme="dawn"] .gi-bm-passive h4{ color:#7a5614; }
   .gi-bmodal__head{ flex-wrap:wrap; }
 }
 
+
+
+/* ==========================================================================
+   PR #24 — Live Discord RPC WebSocket Card, 10-Segment 3D Page Physics,
+   Idle/Flip Border Parity, Handbook Layout Fixes, Skirk Safe Clearance & Mobile
+   ========================================================================== */
+
+/* 1. GENSHIN-STYLED LIVE DISCORD RPC CARD (#gi-rpc-card) */
+.gi-rpc{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0, .92fr) auto minmax(0, 1.08fr);
+  align-items:center;
+  gap:18px 22px;
+  margin-top:26px;
+  padding:18px 22px;
+  border-radius:16px;
+  border:1px solid rgba(216,195,148,.42);
+  background:
+    radial-gradient(ellipse 68% 90% at 14% 0%, rgba(126,184,247,.14), transparent 64%),
+    radial-gradient(ellipse 60% 80% at 88% 100%, rgba(216,195,148,.13), transparent 62%),
+    linear-gradient(135deg, rgba(16,23,38,.92) 0%, rgba(21,30,49,.88) 54%, rgba(15,21,35,.94) 100%);
+  box-shadow:
+    inset 0 0 0 4px rgba(12,18,30,.58),
+    inset 0 0 0 5px rgba(216,195,148,.20),
+    0 18px 42px rgba(4,9,20,.46);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  box-sizing:border-box;
+  overflow:hidden;
+}
+.gi-rpc::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto 0;
+  height:1px;
+  background:linear-gradient(90deg, transparent 5%, rgba(244,225,180,.55) 50%, transparent 95%);
+  pointer-events:none;
+}
+.gi-rpc__corner{
+  position:absolute;
+  width:11px;
+  height:11px;
+  border-color:rgba(229,205,152,.72);
+  border-style:solid;
+  border-width:0;
+  pointer-events:none;
+}
+.gi-rpc__corner--tl{ top:7px; left:7px; border-top-width:1.5px; border-left-width:1.5px; border-top-left-radius:3px; }
+.gi-rpc__corner--tr{ top:7px; right:7px; border-top-width:1.5px; border-right-width:1.5px; border-top-right-radius:3px; }
+.gi-rpc__corner--bl{ bottom:7px; left:7px; border-bottom-width:1.5px; border-left-width:1.5px; border-bottom-left-radius:3px; }
+.gi-rpc__corner--br{ bottom:7px; right:7px; border-bottom-width:1.5px; border-right-width:1.5px; border-bottom-right-radius:3px; }
+
+.gi-rpc__profile{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  min-width:0;
+}
+.gi-rpc__crest{
+  position:relative;
+  flex:0 0 76px;
+  width:76px;
+  height:76px;
+  border-radius:50%;
+  padding:3px;
+  background:linear-gradient(145deg, #f3e2b7 0%, #9b7d42 48%, #7eb8f7 100%);
+  box-shadow:0 8px 24px rgba(0,0,0,.45), 0 0 22px rgba(216,195,148,.22);
+  display:block;
+  transition:transform .24s ease, box-shadow .24s ease;
+}
+.gi-rpc__crest:hover{
+  transform:translateY(-2px) scale(1.03);
+  box-shadow:0 12px 28px rgba(0,0,0,.55), 0 0 28px rgba(216,195,148,.38);
+}
+.gi-rpc__crest img{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  object-fit:cover;
+  display:block;
+  border:2px solid #0f1626;
+  background:#11192b;
+}
+.gi-rpc__crest-ring{
+  position:absolute;
+  inset:-5px;
+  border-radius:50%;
+  border:1px dashed rgba(216,195,148,.38);
+  pointer-events:none;
+}
+.gi-rpc__id{
+  min-width:0;
+  flex:1 1 auto;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+.gi-rpc__name-row{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.gi-rpc__name{
+  margin:0;
+  font-family:var(--serif);
+  font-size:clamp(20px, 2.05vw, 25px);
+  font-weight:700;
+  line-height:1.08;
+  letter-spacing:.01em;
+  color:#f9f2e3;
+  text-shadow:0 2px 14px rgba(216,195,148,.28);
+}
+.gi-rpc__ws-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:2.5px 9px;
+  border-radius:999px;
+  border:1px solid rgba(216,195,148,.36);
+  background:rgba(216,195,148,.11);
+  color:#e8d6ad;
+  font-family:var(--mono);
+  font-size:9.6px;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:border-color .2s ease, background .2s ease, transform .18s ease;
+}
+.gi-rpc__ws-pill:hover{
+  border-color:rgba(216,195,148,.72);
+  background:rgba(216,195,148,.20);
+  transform:translateY(-1px);
+}
+.gi-rpc__ws-dot{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#d8c394;
+  box-shadow:0 0 7px rgba(216,195,148,.75);
+}
+.gi-rpc__ws-pill.is-live{
+  border-color:rgba(76,217,149,.55);
+  background:rgba(38,148,96,.18);
+  color:#8ff2c0;
+}
+.gi-rpc__ws-pill.is-live .gi-rpc__ws-dot{
+  background:#43e396;
+  box-shadow:0 0 8px rgba(67,227,150,.9);
+  animation:giRpcPulse 2.1s ease-in-out infinite;
+}
+.gi-rpc__ws-pill.is-fallback{
+  border-color:rgba(216,195,148,.42);
+  background:rgba(216,195,148,.12);
+  color:#ebd7ab;
+}
+@keyframes giRpcPulse{
+  0%,100%{ opacity:1; transform:scale(1); }
+  50%{ opacity:.45; transform:scale(.76); }
+}
+
+.gi-rpc__bio{
+  margin:1px 0 0;
+  font-size:13px;
+  font-weight:600;
+  color:#d9e4f5;
+  letter-spacing:.01em;
+}
+.gi-rpc__meta-row{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  font-size:11.5px;
+  color:#9fb1cc;
+}
+.gi-rpc__loc{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  color:#c8d4e6;
+}
+.gi-rpc__loc svg{ color:#d8c394; flex-shrink:0; }
+.gi-rpc__sep{ opacity:.55; }
+.gi-rpc__guns-link{
+  color:#e2cca0;
+  text-decoration:none;
+  font-weight:600;
+  font-size:11.2px;
+  letter-spacing:.01em;
+}
+.gi-rpc__guns-link:hover{ text-decoration:underline; color:#f6e7c2; }
+
+.gi-rpc__socials{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:6px;
+}
+.gi-rpc__soc{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.06);
+  color:#ffffff;
+  text-decoration:none;
+  box-shadow:0 0 14px rgba(255,255,255,.10), inset 0 1px 0 rgba(255,255,255,.14);
+  transition:transform .18s ease, border-color .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.gi-rpc__soc:hover,
+.gi-rpc__soc:focus-visible{
+  transform:translateY(-2px);
+  border-color:rgba(232,208,154,.82);
+  background:rgba(216,195,148,.18);
+  color:#fff6de;
+  box-shadow:0 6px 18px rgba(0,0,0,.35), 0 0 18px rgba(232,208,154,.42);
+  outline:none;
+}
+
+.gi-rpc__divider{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:14px;
+  align-self:stretch;
+  color:rgba(216,195,148,.78);
+}
+.gi-rpc__divider::before,
+.gi-rpc__divider::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  width:1px;
+  background:linear-gradient(180deg, transparent, rgba(216,195,148,.42), transparent);
+}
+.gi-rpc__divider::before{ top:4px; bottom:calc(50% + 9px); }
+.gi-rpc__divider::after{ top:calc(50% + 9px); bottom:4px; }
+
+.gi-rpc__presence{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:12px 14px;
+  border-radius:12px;
+  border:1px solid rgba(216,195,148,.28);
+  background:linear-gradient(135deg, rgba(10,15,26,.76) 0%, rgba(16,24,40,.66) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+.gi-rpc__p-top{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
+}
+.gi-rpc__dc-ava{
+  position:relative;
+  flex:0 0 48px;
+  width:48px;
+  height:48px;
+}
+.gi-rpc__dc-ava img{
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  object-fit:cover;
+  display:block;
+  border:1.5px solid rgba(216,195,148,.52);
+  background:#111828;
+}
+.gi-rpc__status-dot{
+  position:absolute;
+  right:-1px;
+  bottom:-1px;
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  border:2.5px solid #0e1524;
+  box-sizing:border-box;
+  background:#7b8494;
+}
+.gi-rpc__status-dot.is-online{
+  background:#23a55a;
+  box-shadow:0 0 8px rgba(35,165,90,.7);
+}
+.gi-rpc__status-dot.is-idle{
+  background:#f0b232;
+  box-shadow:0 0 8px rgba(240,178,50,.65);
+}
+.gi-rpc__status-dot.is-idle::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#0e1524;
+}
+.gi-rpc__status-dot.is-dnd{
+  background:#f23f43;
+  box-shadow:0 0 8px rgba(242,63,67,.72);
+}
+.gi-rpc__status-dot.is-dnd::after{
+  content:"";
+  position:absolute;
+  left:2px;
+  right:2px;
+  top:50%;
+  height:2px;
+  margin-top:-1px;
+  border-radius:1px;
+  background:#0e1524;
+}
+.gi-rpc__status-dot.is-offline{
+  background:#80848e;
+}
+.gi-rpc__status-dot.is-offline::after{
+  content:"";
+  position:absolute;
+  inset:2.5px;
+  border-radius:50%;
+  background:#0e1524;
+}
+
+.gi-rpc__dc-info{
+  min-width:0;
+  flex:1 1 auto;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.gi-rpc__dc-row{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.gi-rpc__dc-user{
+  font-family:var(--serif);
+  font-size:14.2px;
+  font-weight:700;
+  color:#f7f0df;
+  line-height:1.15;
+}
+.gi-rpc__clan{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:1.5px 6px;
+  border-radius:6px;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.08);
+  font-family:var(--mono);
+  font-size:9.8px;
+  font-weight:700;
+  letter-spacing:.04em;
+  color:#f1f4fa;
+  line-height:1.2;
+}
+.gi-rpc__clan img{
+  width:13px;
+  height:13px;
+  border-radius:2px;
+  object-fit:contain;
+  display:block;
+}
+.gi-rpc__badge-ico{
+  width:16px;
+  height:16px;
+  object-fit:contain;
+  display:block;
+  filter:drop-shadow(0 0 4px rgba(154,132,255,.35));
+}
+.gi-rpc__status-txt{
+  font-family:var(--mono);
+  font-size:9.4px;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  padding:1px 6px;
+  border-radius:999px;
+  background:rgba(242,63,67,.16);
+  border:1px solid rgba(242,63,67,.38);
+  color:#ff9ba0;
+}
+.gi-rpc[data-status="online"] .gi-rpc__status-txt{
+  background:rgba(35,165,90,.16);
+  border-color:rgba(35,165,90,.42);
+  color:#7ef2ad;
+}
+.gi-rpc[data-status="idle"] .gi-rpc__status-txt{
+  background:rgba(240,178,50,.16);
+  border-color:rgba(240,178,50,.42);
+  color:#ffda85;
+}
+.gi-rpc[data-status="offline"] .gi-rpc__status-txt{
+  background:rgba(128,132,142,.18);
+  border-color:rgba(128,132,142,.38);
+  color:#c2c7d1;
+}
+.gi-rpc__devices{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  font-family:var(--mono);
+  font-size:9px;
+  color:#9eb3d1;
+  letter-spacing:.03em;
+}
+.gi-rpc__act-eyebrow{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-top:3px;
+  font-size:10.6px;
+  font-weight:700;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:#e2c890;
+}
+.gi-rpc__eq{
+  display:inline-flex;
+  align-items:flex-end;
+  gap:1.8px;
+  height:10px;
+}
+.gi-rpc__eq[hidden]{ display:none !important; }
+.gi-rpc__eq i{
+  display:block;
+  width:2px;
+  border-radius:2px;
+  background:#e8cf97;
+  animation:giRpcEq 1.05s ease-in-out infinite alternate;
+}
+.gi-rpc__eq i:nth-child(1){ height:45%; animation-delay:.0s; }
+.gi-rpc__eq i:nth-child(2){ height:95%; animation-delay:.22s; }
+.gi-rpc__eq i:nth-child(3){ height:62%; animation-delay:.44s; }
+.gi-rpc__eq i:nth-child(4){ height:82%; animation-delay:.16s; }
+@keyframes giRpcEq{
+  0%{ transform:scaleY(.35); opacity:.7; }
+  100%{ transform:scaleY(1); opacity:1; }
+}
+.gi-rpc__act-title{
+  font-size:13.4px;
+  font-weight:700;
+  color:#ffffff;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  line-height:1.25;
+}
+.gi-rpc__act-sub{
+  font-size:11.2px;
+  color:#9db0cc;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.gi-rpc__art-wrap{
+  flex:0 0 62px;
+  width:62px;
+  height:62px;
+  border-radius:10px;
+  padding:2px;
+  border:1px solid rgba(216,195,148,.48);
+  background:rgba(216,195,148,.08);
+  box-shadow:0 8px 18px rgba(0,0,0,.42);
+  overflow:hidden;
+}
+.gi-rpc__art-wrap[hidden]{ display:none !important; }
+.gi-rpc__art-wrap img{
+  width:100%;
+  height:100%;
+  border-radius:8px;
+  object-fit:cover;
+  display:block;
+}
+
+.gi-rpc__p-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding-top:8px;
+  border-top:1px dashed rgba(216,195,148,.22);
+  font-size:10.6px;
+  color:#98abca;
+}
+.gi-rpc__progress{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  flex:1 1 auto;
+  min-width:0;
+}
+.gi-rpc__progress[hidden]{ display:none !important; }
+.gi-rpc__time{
+  font-family:var(--mono);
+  font-size:9.8px;
+  color:#d9c69b;
+  font-variant-numeric:tabular-nums;
+  flex-shrink:0;
+}
+.gi-rpc__bar{
+  flex:1 1 auto;
+  height:4px;
+  border-radius:999px;
+  background:rgba(255,255,255,.12);
+  overflow:hidden;
+}
+.gi-rpc__bar i{
+  display:block;
+  height:100%;
+  width:0%;
+  border-radius:999px;
+  background:linear-gradient(90deg, #d8c394 0%, #9cc6f8 100%);
+  transition:width .5s linear;
+}
+.gi-rpc__elapsed{
+  font-family:var(--mono);
+  font-size:10px;
+  color:#a8cef8;
+  font-variant-numeric:tabular-nums;
+}
+.gi-rpc__elapsed[hidden]{ display:none !important; }
+.gi-rpc__rpc-note{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  min-width:0;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.gi-rpc__rpc-note[hidden]{ display:none !important; }
+.gi-rpc__rpc-note svg{ color:#9aa9ff; flex-shrink:0; }
+.gi-rpc__copy{
+  flex-shrink:0;
+  padding:3px 9px;
+  border-radius:7px;
+  border:1px solid rgba(216,195,148,.34);
+  background:rgba(216,195,148,.10);
+  color:#ebd7ac;
+  font-family:var(--mono);
+  font-size:9.8px;
+  font-weight:700;
+  cursor:pointer;
+  transition:background .18s ease, border-color .18s ease;
+}
+.gi-rpc__copy:hover{
+  background:rgba(216,195,148,.22);
+  border-color:rgba(216,195,148,.70);
+}
+
+/* Paimon Dawn Light Theme Parity for Live Discord RPC Card */
+html[data-theme="dawn"] .gi-rpc{
+  border-color:#c6b084 !important;
+  background:
+    radial-gradient(ellipse 68% 90% at 14% 0%, rgba(196,158,84,.12), transparent 64%),
+    radial-gradient(ellipse 60% 80% at 88% 100%, rgba(92,140,206,.10), transparent 62%),
+    linear-gradient(135deg, #fbf7ee 0%, #f5efe1 54%, #efe7d5 100%) !important;
+  box-shadow:
+    inset 0 0 0 4px rgba(251,247,238,.85),
+    inset 0 0 0 5px rgba(176,143,82,.28),
+    0 14px 32px rgba(62,48,26,.12) !important;
+}
+html[data-theme="dawn"] .gi-rpc__corner{ border-color:#a68545; }
+html[data-theme="dawn"] .gi-rpc__crest img{ border-color:#fbf7ee; }
+html[data-theme="dawn"] .gi-rpc__name{ color:#2a2013; text-shadow:none; }
+html[data-theme="dawn"] .gi-rpc__bio{ color:#433522; }
+html[data-theme="dawn"] .gi-rpc__meta-row,
+html[data-theme="dawn"] .gi-rpc__loc{ color:#65533a; }
+html[data-theme="dawn"] .gi-rpc__loc svg{ color:#9c752b; }
+html[data-theme="dawn"] .gi-rpc__guns-link{ color:#8a621c; }
+html[data-theme="dawn"] .gi-rpc__ws-pill{
+  background:#efe4cb; border-color:#c5aa73; color:#5e4212;
+}
+html[data-theme="dawn"] .gi-rpc__ws-pill.is-live{
+  background:#dff5e8; border-color:#53b47c; color:#145c35;
+}
+html[data-theme="dawn"] .gi-rpc__soc{
+  background:#ffffff;
+  border-color:#d4c29e;
+  color:#2d2315;
+  box-shadow:0 3px 10px rgba(74,55,24,.08);
+}
+html[data-theme="dawn"] .gi-rpc__soc:hover{
+  background:#f4e6c8;
+  border-color:#a68038;
+  color:#1f160a;
+  box-shadow:0 6px 14px rgba(120,88,30,.18);
+}
+html[data-theme="dawn"] .gi-rpc__presence{
+  background:rgba(255,252,245,.88);
+  border-color:#d4c3a0;
+  box-shadow:inset 0 1px 0 #ffffff;
+}
+html[data-theme="dawn"] .gi-rpc__status-dot{ border-color:#fffcf5; }
+html[data-theme="dawn"] .gi-rpc__dc-user,
+html[data-theme="dawn"] .gi-rpc__act-title{ color:#241b10; }
+html[data-theme="dawn"] .gi-rpc__clan{
+  background:#efe6d3; border-color:#cdb88f; color:#332615;
+}
+html[data-theme="dawn"] .gi-rpc__act-eyebrow{ color:#8c631a; }
+html[data-theme="dawn"] .gi-rpc__eq i{ background:#9a6f22; }
+html[data-theme="dawn"] .gi-rpc__act-sub,
+html[data-theme="dawn"] .gi-rpc__p-foot{ color:#6a5840; }
+html[data-theme="dawn"] .gi-rpc__p-foot{ border-top-color:rgba(160,130,72,.30); }
+html[data-theme="dawn"] .gi-rpc__bar{ background:rgba(130,104,56,.18); }
+html[data-theme="dawn"] .gi-rpc__bar i{ background:linear-gradient(90deg, #b18432, #4a7fc4); }
+html[data-theme="dawn"] .gi-rpc__time{ color:#75541a; }
+html[data-theme="dawn"] .gi-rpc__copy{
+  background:#f2e7cf; border-color:#c7ad78; color:#5a3f11;
+}
+html[data-theme="dawn"] .gi-rpc__copy:hover{ background:#e8d6b0; }
+html[data-theme="dawn"] .gi-rpc__status-txt{
+  background:#fce4e5; border-color:#e08e92; color:#8f181f;
+}
+html[data-theme="dawn"] .gi-rpc[data-status="online"] .gi-rpc__status-txt{
+  background:#dff4e7; border-color:#6bc48f; color:#145b33;
+}
+html[data-theme="dawn"] .gi-rpc[data-status="idle"] .gi-rpc__status-txt{
+  background:#fdf0d0; border-color:#d8a948; color:#6d4707;
+}
+html[data-theme="dawn"] .gi-rpc[data-status="offline"] .gi-rpc__status-txt{
+  background:#e9e6df; border-color:#bfb8aa; color:#4f493e;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .gi-rpc__ws-dot, .gi-rpc__eq i{ animation:none !important; }
+}
+
+/* 2. STUDIO-GRADE 10-SEGMENT NESTED CYLINDRICAL 3D PAGE LEAF + DECKLE EDGE RIM */
+.gi-advbook-scene{ perspective:2600px !important; }
+.gi-leaf-seg--0{ width:5% !important; z-index:12; }
+.gi-leaf-seg--1,
+.gi-leaf-seg--2,
+.gi-leaf-seg--3,
+.gi-leaf-seg--4,
+.gi-leaf-seg--5,
+.gi-leaf-seg--6,
+.gi-leaf-seg--7,
+.gi-leaf-seg--8,
+.gi-leaf-seg--9{ width:100% !important; }
+
+.gi-advbook__flipstage.is-dir-next .gi-leaf-seg--0{
+  left:50% !important;
+  transform-origin:left center !important;
+}
+.gi-advbook__flipstage.is-dir-next .gi-leaf-seg--1,
+.gi-advbook__flipstage.is-dir-next .gi-leaf-seg--2,
+.gi-advbook__flipstage.is-dir-next .gi-leaf-seg--3,
+.gi-advbook__flipstage.is-dir-next .gi-leaf-seg--4,
+.gi-advbook__flipstage.is-dir-next .gi-leaf-seg--5,
+.gi-advbook__flipstage.is-dir-next .gi-leaf-seg--6,
+.gi-advbook__flipstage.is-dir-next .gi-leaf-seg--7,
+.gi-advbook__flipstage.is-dir-next .gi-leaf-seg--8,
+.gi-advbook__flipstage.is-dir-next .gi-leaf-seg--9{
+  left:100% !important;
+  transform-origin:left center !important;
+}
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-seg--0{
+  left:45% !important;
+  transform-origin:right center !important;
+}
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-seg--1,
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-seg--2,
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-seg--3,
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-seg--4,
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-seg--5,
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-seg--6,
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-seg--7,
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-seg--8,
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-seg--9{
+  right:100% !important;
+  transform-origin:right center !important;
+}
+.gi-leaf-seg .gi-lface{
+  left:-0.55px !important;
+  right:-0.55px !important;
+  backface-visibility:hidden !important;
+  -webkit-backface-visibility:hidden !important;
+}
+/* Crisp physical cotton-paper edge bevel on outer flying edge (#gi-leaf-s9) */
+.gi-advbook__flipstage.is-dir-next .gi-leaf-seg--9 > .gi-lsheen--f{
+  box-shadow:inset -2px 0 3px rgba(255,250,235,.65), inset -1px 0 0 rgba(145,112,56,.48);
+}
+.gi-advbook__flipstage.is-dir-next .gi-leaf-seg--9 > .gi-lsheen--b{
+  box-shadow:inset 2px 0 3px rgba(255,250,235,.65), inset 1px 0 0 rgba(145,112,56,.48);
+}
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-seg--9 > .gi-lsheen--f{
+  box-shadow:inset 2px 0 3px rgba(255,250,235,.65), inset 1px 0 0 rgba(145,112,56,.48);
+}
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-seg--9 > .gi-lsheen--b{
+  box-shadow:inset -2px 0 3px rgba(255,250,235,.65), inset -1px 0 0 rgba(145,112,56,.48);
+}
+.gi-advbook-outer.is-dark-paper .gi-leaf-seg--9 > .gi-lsheen--f,
+.gi-advbook-outer.is-dark-paper .gi-leaf-seg--9 > .gi-lsheen--b{
+  box-shadow:inset -1.5px 0 2px rgba(216,195,148,.42), inset 1.5px 0 2px rgba(216,195,148,.32);
+}
+/* Subtle bound-spine crease shading on under-sheets matching resting book gutter */
+.gi-flip-under--l::after,
+.gi-flip-under--r::after{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:28px;
+  pointer-events:none;
+  z-index:3;
+}
+.gi-flip-under--l::after{
+  right:0;
+  background:linear-gradient(90deg, transparent, rgba(58,40,18,.14));
+}
+.gi-flip-under--r::after{
+  left:0;
+  background:linear-gradient(270deg, transparent, rgba(58,40,18,.14));
+}
+.gi-advbook-outer.is-dark-paper .gi-flip-under--l::after{
+  background:linear-gradient(90deg, transparent, rgba(4,7,14,.42));
+}
+.gi-advbook-outer.is-dark-paper .gi-flip-under--r::after{
+  background:linear-gradient(270deg, transparent, rgba(4,7,14,.42));
+}
+/* Soft corner dog-ear peel affordance on bottom corners */
+.gi-curl-btn{
+  transition:transform .24s cubic-bezier(.22,.9,.32,1), opacity .22s ease, box-shadow .24s ease !important;
+}
+.gi-curl-btn--next:hover{
+  transform:scale(1.18) rotate(-3deg) !important;
+  box-shadow:-4px -4px 12px rgba(62,42,16,.24) !important;
+}
+.gi-curl-btn--prev:hover{
+  transform:scale(1.18) rotate(3deg) !important;
+  box-shadow:4px -4px 12px rgba(62,42,16,.24) !important;
+}
+
+/* 3. CONSTANT DESKTOP SHEET HEIGHT + 100% IDLE <-> ANIMATION BORDER PARITY */
+@media (min-width: 981px){
+  .gi-advbook__sheet{
+    height:928px !important;
+    min-height:928px !important;
+    max-height:928px !important;
+    box-sizing:border-box !important;
+  }
+}
+.gi-advbook__body{
+  padding:0 !important;
+  box-sizing:border-box !important;
+}
+.gi-advbook__pane:not([hidden]),
+.gi-snap-pane{
+  padding:4px 4px 14px 4px !important;
+  box-sizing:border-box !important;
+  overflow:hidden !important;
+  display:flex !important;
+  flex-direction:column !important;
+  height:100% !important;
+  min-height:0 !important;
+}
+
+/* Topbar strict left/right center-spine alignment (no overlap on Ch. II Banner Countdown!) */
+.gi-advbook__topbar{
+  display:grid !important;
+  grid-template-columns:minmax(0, 1fr) minmax(0, 1fr) !important;
+  column-gap:44px !important;
+  align-items:center !important;
+  padding-bottom:10px !important;
+  margin-bottom:8px !important;
+}
+.gi-advbook__title{
+  min-width:0 !important;
+  display:flex !important;
+  align-items:center !important;
+  gap:8px !important;
+  font-size:clamp(12.6px, 1.24vw, 15.2px) !important;
+  letter-spacing:.03em !important;
+  white-space:nowrap !important;
+  overflow:hidden !important;
+}
+.gi-advbook__title > span:last-child{
+  overflow:hidden !important;
+  text-overflow:ellipsis !important;
+  white-space:nowrap !important;
+}
+.gi-advbook__toptools{
+  min-width:0 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  flex-wrap:nowrap !important;
+  gap:6px !important;
+}
+.gi-subpills{
+  display:inline-flex !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  gap:3px !important;
+  flex-shrink:0 !important;
+}
+.gi-subpill{
+  white-space:nowrap !important;
+  padding:4px 9px !important;
+  font-size:10.5px !important;
+}
+.gi-advbook__chapbadge{
+  white-space:nowrap !important;
+  font-size:10.4px !important;
+  padding:3.5px 9px !important;
+  flex-shrink:0 !important;
+}
+#adv-paper-toggle{
+  white-space:nowrap !important;
+  flex-shrink:0 !important;
+}
+
+/* Consistent crisp book spread framing on BOTH live panes and .gi-snap-pane flip clones */
+.gi-advbook__pane:not([hidden]) .gi-book-spread,
+.gi-snap-pane .gi-book-spread,
+.gi-advbook__pane:not([hidden]) .gi-folio-grid--full,
+.gi-snap-pane .gi-folio-grid--full{
+  display:grid !important;
+  grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+  column-gap:46px !important;
+  row-gap:12px !important;
+  flex:1 1 auto !important;
+  min-height:0 !important;
+  height:100% !important;
+  align-items:stretch !important;
+  box-sizing:border-box !important;
+}
+.gi-advbook__pane:not([hidden]) .gi-book-half,
+.gi-snap-pane .gi-book-half{
+  display:flex !important;
+  flex-direction:column !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  height:100% !important;
+  box-sizing:border-box !important;
+}
+.gi-advbook__pane:not([hidden]) .gi-book-half > .stream-card,
+.gi-snap-pane .gi-book-half > .stream-card,
+.gi-advbook__pane:not([hidden]) .gi-book-half > .codes-panel,
+.gi-snap-pane .gi-book-half > .codes-panel,
+.gi-advbook__pane:not([hidden]) .gi-folio-box--stretch,
+.gi-snap-pane .gi-folio-box--stretch{
+  flex:1 1 auto !important;
+  min-height:0 !important;
+  height:100% !important;
+  max-height:100% !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+  overflow:hidden !important;
+  display:flex !important;
+  flex-direction:column !important;
+  border-radius:14px !important;
+}
+
+/* Explicit consistent 4-sided borders idle & turning */
+.gi-advbook-outer:not(.is-dark-paper) .gi-book-half > .stream-card,
+.gi-advbook-outer:not(.is-dark-paper) .gi-book-half > .codes-panel,
+.gi-advbook-outer:not(.is-dark-paper) .gi-folio-box,
+.gi-advbook-outer:not(.is-dark-paper) .planner-box{
+  border:1.5px solid #c9b48a !important;
+  box-shadow:inset 0 0 0 3px #fbf7ee, inset 0 0 0 4px rgba(182,150,90,.24) !important;
+}
+.gi-advbook-outer.is-dark-paper .gi-book-half > .stream-card,
+.gi-advbook-outer.is-dark-paper .gi-book-half > .codes-panel,
+.gi-advbook-outer.is-dark-paper .gi-folio-box,
+.gi-advbook-outer.is-dark-paper .planner-box{
+  border:1.5px solid rgba(216,195,148,.42) !important;
+  box-shadow:inset 0 0 0 3px rgba(17,24,39,.72), inset 0 0 0 4px rgba(216,195,148,.16) !important;
+}
+
+/* 4. #advpane-4 (Banner Countdown), #advpane-5 (Maintenance), #advpane-6 (Stream) — ZERO OVERFLOW */
+.gi-advbook-outer .stream-card,
+.gi-snap-pane .stream-card{
+  padding:20px 18px 16px !important;
+  justify-content:center !important;
+  text-align:center !important;
+}
+.gi-advbook-outer .stream-card .stream-status-row,
+.gi-snap-pane .stream-card .stream-status-row{
+  display:flex !important;
+  justify-content:center !important;
+  margin-bottom:4px !important;
+}
+.gi-advbook-outer .stream-card .stream-title,
+.gi-snap-pane .stream-card .stream-title{
+  margin:8px auto 0 !important;
+  font-size:clamp(17.5px, 1.78vw, 22.5px) !important;
+  line-height:1.22 !important;
+  max-width:28ch !important;
+}
+.gi-advbook-outer .stream-card .stream-sub,
+.gi-snap-pane .stream-card .stream-sub{
+  margin-top:6px !important;
+  font-size:12.2px !important;
+  line-height:1.38 !important;
+}
+.gi-advbook-outer .stream-card .stream-when,
+.gi-snap-pane .stream-card .stream-when{
+  margin-top:6px !important;
+  font-size:12.4px !important;
+  line-height:1.3 !important;
+}
+.gi-advbook-outer .stream-card .stream-utc,
+.gi-snap-pane .stream-card .stream-utc{
+  margin-top:2px !important;
+  font-size:10.8px !important;
+}
+/* Single-row region switcher: America (NA) | Europe (EU) | Asia */
+.gi-advbook-outer .stream-card .server-tabs,
+.gi-snap-pane .stream-card .server-tabs{
+  display:inline-flex !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:2px !important;
+  margin:12px auto 0 !important;
+  padding:3px !important;
+  border-radius:999px !important;
+  max-width:100% !important;
+  box-sizing:border-box !important;
+}
+.gi-advbook-outer .stream-card .server-tab,
+.gi-snap-pane .stream-card .server-tab{
+  padding:5px 10px !important;
+  font-size:10.6px !important;
+  line-height:1.2 !important;
+  white-space:nowrap !important;
+  flex:0 1 auto !important;
+  min-width:0 !important;
+  border-radius:999px !important;
+}
+.gi-advbook-outer .stream-card .server-note,
+.gi-snap-pane .stream-card .server-note{
+  margin:6px auto 0 !important;
+  font-size:10.6px !important;
+  line-height:1.3 !important;
+}
+/* Perfectly centered 4-box countdown — digits & labels NEVER overflow box edges */
+.gi-advbook-outer .stream-card .countdown,
+.gi-snap-pane .stream-card .countdown{
+  display:grid !important;
+  grid-template-columns:repeat(4, minmax(0, 1fr)) !important;
+  gap:7px !important;
+  width:100% !important;
+  max-width:100% !important;
+  margin:14px auto 0 !important;
+  box-sizing:border-box !important;
+}
+.gi-advbook-outer .stream-card .cd-box,
+.gi-snap-pane .stream-card .cd-box{
+  min-width:0 !important;
+  width:100% !important;
+  padding:11px 2px 9px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  text-align:center !important;
+  overflow:hidden !important;
+  box-sizing:border-box !important;
+  border-radius:10px !important;
+}
+.gi-advbook-outer .stream-card .cd-num,
+.gi-snap-pane .stream-card .cd-num{
+  display:block !important;
+  width:100% !important;
+  font-size:clamp(19px, 1.95vw, 27px) !important;
+  line-height:1.06 !important;
+  letter-spacing:-.02em !important;
+  text-align:center !important;
+  font-variant-numeric:tabular-nums !important;
+  margin:0 !important;
+}
+.gi-advbook-outer .stream-card .cd-unit,
+.gi-snap-pane .stream-card .cd-unit{
+  display:block !important;
+  width:100% !important;
+  margin-top:4px !important;
+  font-size:8.4px !important;
+  font-weight:700 !important;
+  letter-spacing:.04em !important;
+  text-transform:uppercase !important;
+  text-align:center !important;
+  white-space:nowrap !important;
+  overflow:hidden !important;
+  text-overflow:clip !important;
+}
+/* Side-by-side paired action buttons inside handbook countdown cards */
+.gi-advbook-outer .stream-card .stream-actions,
+.gi-snap-pane .stream-card .stream-actions{
+  display:flex !important;
+  flex-wrap:wrap !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:8px !important;
+  margin-top:15px !important;
+}
+.gi-advbook-outer .stream-card .stream-actions .btn,
+.gi-snap-pane .stream-card .stream-actions .btn{
+  padding:8px 13px !important;
+  font-size:11.4px !important;
+  line-height:1.2 !important;
+  white-space:nowrap !important;
+}
+.gi-advbook-outer .stream-card .stream-ics,
+.gi-snap-pane .stream-card .stream-ics{
+  margin:10px auto 0 !important;
+  font-size:11px !important;
+  padding:4px 10px !important;
+}
+/* Right-half rules / prep boxes balanced padding so bottom footer bar never clips */
+#advpane-4:not([hidden]) .gi-folio-box,
+.gi-snap-pane[data-snap-id="advpane-4"] .gi-folio-box,
+#advpane-5:not([hidden]) .gi-folio-box,
+.gi-snap-pane[data-snap-id="advpane-5"] .gi-folio-box,
+#advpane-6:not([hidden]) .gi-folio-box,
+.gi-snap-pane[data-snap-id="advpane-6"] .gi-folio-box{
+  padding:16px 18px 15px !important;
+  gap:10px !important;
+}
+#advpane-4:not([hidden]) .gi-brief-grid,
+.gi-snap-pane[data-snap-id="advpane-4"] .gi-brief-grid{
+  gap:9px !important;
+  margin:4px 0 !important;
+}
+#advpane-4:not([hidden]) .gi-brief-tile,
+.gi-snap-pane[data-snap-id="advpane-4"] .gi-brief-tile{
+  padding:11px 12px !important;
+}
+#advpane-4:not([hidden]) .gi-prep-foot,
+.gi-snap-pane[data-snap-id="advpane-4"] .gi-prep-foot,
+#advpane-5:not([hidden]) .gi-prep-foot,
+.gi-snap-pane[data-snap-id="advpane-5"] .gi-prep-foot,
+#advpane-6:not([hidden]) .gi-prep-foot,
+.gi-snap-pane[data-snap-id="advpane-6"] .gi-prep-foot,
+#advpane-7:not([hidden]) .gi-prep-foot,
+.gi-snap-pane[data-snap-id="advpane-7"] .gi-prep-foot{
+  margin-top:auto !important;
+  padding:8px 11px !important;
+  font-size:11.2px !important;
+}
+
+/* 5. #advpane-7 (Livestream Redemption Codes) — ALL 3 CODES + FOOTER FULLY VISIBLE */
+#advpane-7:not([hidden]) .codes-panel,
+.gi-snap-pane[data-snap-id="advpane-7"] .codes-panel{
+  padding:16px 18px 14px !important;
+  gap:9px !important;
+}
+#advpane-7:not([hidden]) .codes-head,
+.gi-snap-pane[data-snap-id="advpane-7"] .codes-head{
+  gap:8px !important;
+  margin-bottom:2px !important;
+}
+#advpane-7:not([hidden]) .codes-title,
+.gi-snap-pane[data-snap-id="advpane-7"] .codes-title{
+  font-size:17px !important;
+  line-height:1.2 !important;
+}
+#advpane-7:not([hidden]) .codes-sub,
+.gi-snap-pane[data-snap-id="advpane-7"] .codes-sub{
+  font-size:11.4px !important;
+  margin-top:2px !important;
+}
+#advpane-7:not([hidden]) .codes-expiry,
+.gi-snap-pane[data-snap-id="advpane-7"] .codes-expiry{
+  padding:7px 11px !important;
+  margin:2px 0 !important;
+  font-size:11.5px !important;
+}
+#advpane-7:not([hidden]) .codes-list,
+.gi-snap-pane[data-snap-id="advpane-7"] .codes-list{
+  gap:8px !important;
+  margin:2px 0 !important;
+}
+#advpane-7:not([hidden]) .code-row,
+.gi-snap-pane[data-snap-id="advpane-7"] .code-row,
+#advpane-7:not([hidden]) .code-card,
+.gi-snap-pane[data-snap-id="advpane-7"] .code-card{
+  padding:9px 12px !important;
+  gap:6px !important;
+}
+#advpane-7:not([hidden]) .codes-foot,
+.gi-snap-pane[data-snap-id="advpane-7"] .codes-foot{
+  margin-top:auto !important;
+  padding-top:9px !important;
+  gap:8px !important;
+  align-items:center !important;
+  flex-wrap:wrap !important;
+}
+#advpane-7:not([hidden]) .codes-foot p,
+.gi-snap-pane[data-snap-id="advpane-7"] .codes-foot p{
+  font-size:10.3px !important;
+  line-height:1.34 !important;
+  margin:0 !important;
+  overflow-wrap:anywhere !important;
+  min-width:0 !important;
+}
+#advpane-7:not([hidden]) .gi-folio-box,
+.gi-snap-pane[data-snap-id="advpane-7"] .gi-folio-box{
+  padding:16px 18px 14px !important;
+  gap:9px !important;
+}
+#advpane-7:not([hidden]) .gi-prep-list,
+.gi-snap-pane[data-snap-id="advpane-7"] .gi-prep-list{
+  gap:8px !important;
+  margin:4px 0 !important;
+}
+#advpane-7:not([hidden]) .gi-prep-list li,
+.gi-snap-pane[data-snap-id="advpane-7"] .gi-prep-list li{
+  padding:8px 11px !important;
+  font-size:11.8px !important;
+  line-height:1.36 !important;
+}
+
+/* 6. #advpane-8 (Personal Wish Planner) — FULL BOTTOM BORDERS + CLEAN .wfield-checks */
+#advpane-8:not([hidden]) .tier-grid,
+.gi-snap-pane[data-snap-id="advpane-8"] .tier-grid{
+  gap:8px !important;
+  margin:6px 0 8px !important;
+}
+#advpane-8:not([hidden]) .tier-card,
+.gi-snap-pane[data-snap-id="advpane-8"] .tier-card{
+  padding:8px 10px !important;
+}
+#advpane-8:not([hidden]) .planner-grid,
+.gi-snap-pane[data-snap-id="advpane-8"] .planner-grid{
+  display:grid !important;
+  grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+  column-gap:46px !important;
+  row-gap:10px !important;
+  flex:1 1 auto !important;
+  min-height:0 !important;
+  align-items:stretch !important;
+  padding-bottom:2px !important;
+  box-sizing:border-box !important;
+}
+#advpane-8:not([hidden]) .planner-box,
+.gi-snap-pane[data-snap-id="advpane-8"] .planner-box{
+  padding:11px 14px 12px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  box-sizing:border-box !important;
+  border-radius:12px !important;
+  overflow:hidden !important;
+}
+#advpane-8:not([hidden]) .wform-grid,
+.gi-snap-pane[data-snap-id="advpane-8"] .wform-grid,
+#advpane-8:not([hidden]) .field-grid,
+.gi-snap-pane[data-snap-id="advpane-8"] .field-grid{
+  gap:7px 10px !important;
+}
+#advpane-8:not([hidden]) .wfield-checks,
+.gi-snap-pane[data-snap-id="advpane-8"] .wfield-checks{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:6px !important;
+  margin-top:auto !important;
+  padding-top:8px !important;
+  width:100% !important;
+  box-sizing:border-box !important;
+}
+#advpane-8:not([hidden]) .wcheck,
+.gi-snap-pane[data-snap-id="advpane-8"] .wcheck{
+  display:flex !important;
+  align-items:center !important;
+  gap:8px !important;
+  padding:5px 9px !important;
+  border-radius:8px !important;
+  font-size:11px !important;
+  line-height:1.25 !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+  white-space:normal !important;
+}
+#advpane-8:not([hidden]) .wpanel-note,
+.gi-snap-pane[data-snap-id="advpane-8"] .wpanel-note{
+  font-size:10.4px !important;
+  line-height:1.3 !important;
+  margin:6px 0 !important;
+}
+
+/* 7. #advpane-11 (Daily Domains + Resets/Cadence) — ZERO DILUC / BOTTOM-BORDER CLIPPING */
+#advpane-11:not([hidden]),
+.gi-snap-pane[data-snap-id="advpane-11"]{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:7px !important;
+  padding:4px 4px 14px 4px !important;
+  box-sizing:border-box !important;
+}
+#advpane-11:not([hidden]) .comp-suite,
+.gi-snap-pane[data-snap-id="advpane-11"] .comp-suite{
+  display:flex !important;
+  flex-direction:column !important;
+  flex:1 1 auto !important;
+  min-height:0 !important;
+  padding:0 !important;
+  border:none !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+#advpane-11:not([hidden]) .dom-grid,
+.gi-snap-pane[data-snap-id="advpane-11"] .dom-grid{
+  display:grid !important;
+  grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+  column-gap:46px !important;
+  row-gap:6px !important;
+  align-content:start !important;
+}
+#advpane-11:not([hidden]) .dom-card,
+.gi-snap-pane[data-snap-id="advpane-11"] .dom-card{
+  padding:6px 11px !important;
+  gap:2px !important;
+  min-height:0 !important;
+  height:auto !important;
+  border-radius:9px !important;
+  box-sizing:border-box !important;
+}
+#advpane-11:not([hidden]) .dom-card__top strong,
+.gi-snap-pane[data-snap-id="advpane-11"] .dom-card__top strong{
+  font-size:12.2px !important;
+  line-height:1.18 !important;
+}
+#advpane-11:not([hidden]) .dom-card__book,
+.gi-snap-pane[data-snap-id="advpane-11"] .dom-card__book{
+  font-size:10.6px !important;
+  line-height:1.22 !important;
+}
+#advpane-11:not([hidden]) .dom-card__wk,
+.gi-snap-pane[data-snap-id="advpane-11"] .dom-card__wk{
+  font-size:9.8px !important;
+  line-height:1.2 !important;
+}
+#advpane-11:not([hidden]) .gi-dom-extra,
+.gi-snap-pane[data-snap-id="advpane-11"] .gi-dom-extra{
+  display:grid !important;
+  grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+  column-gap:46px !important;
+  row-gap:10px !important;
+  margin-top:auto !important;
+  padding:2px 0 3px 0 !important;
+  flex-shrink:0 !important;
+  box-sizing:border-box !important;
+}
+#advpane-11:not([hidden]) .gi-folio-box--sm,
+.gi-snap-pane[data-snap-id="advpane-11"] .gi-folio-box--sm{
+  padding:10px 13px 11px !important;
+  border-radius:12px !important;
+  box-sizing:border-box !important;
+  overflow:visible !important;
+}
+#advpane-11:not([hidden]) .gi-reset-item,
+.gi-snap-pane[data-snap-id="advpane-11"] .gi-reset-item{
+  padding:5px 8px !important;
+  border-radius:7px !important;
+}
+
+/* 8. #advpane-12 — FIX .gi-chk-item INLINE PARAGRAPH BUG + RULED TEXTAREA ALIGNMENT */
+#advpane-12:not([hidden]) #folio-chk-list,
+.gi-snap-pane[data-snap-id="advpane-12"] [data-snap-id="folio-chk-list"]{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:7px !important;
+  margin:8px 0 10px !important;
+  flex:1 1 auto !important;
+}
+.gi-chk-item,
+.gi-folio-chk{
+  display:flex !important;
+  align-items:center !important;
+  gap:11px !important;
+  width:100% !important;
+  padding:9px 12px !important;
+  border-radius:9px !important;
+  border:1px solid #d4c39e !important;
+  background:#fdfaf3 !important;
+  color:#2b2114 !important;
+  font-size:12.6px !important;
+  font-weight:500 !important;
+  line-height:1.32 !important;
+  cursor:pointer !important;
+  box-sizing:border-box !important;
+  transition:border-color .16s ease, background .16s ease, transform .14s ease !important;
+}
+.gi-chk-item:hover,
+.gi-folio-chk:hover{
+  border-color:#b08940 !important;
+  background:#f8f0dc !important;
+  transform:translateX(2px);
+}
+.gi-chk-item input[type="checkbox"],
+.gi-folio-chk input[type="checkbox"]{
+  appearance:none;
+  -webkit-appearance:none;
+  position:relative;
+  flex:0 0 18px;
+  width:18px;
+  height:18px;
+  margin:0;
+  border-radius:5px;
+  border:1.5px solid #a88644;
+  background:#fffdf8;
+  cursor:pointer;
+  transition:background .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.gi-chk-item input[type="checkbox"]:checked,
+.gi-folio-chk input[type="checkbox"]:checked{
+  background:linear-gradient(135deg, #b88d3a, #8d6822);
+  border-color:#7d5b1a;
+  box-shadow:0 0 0 2px rgba(184,141,58,.18);
+}
+.gi-chk-item input[type="checkbox"]:checked::after,
+.gi-folio-chk input[type="checkbox"]:checked::after{
+  content:"";
+  position:absolute;
+  left:5px;
+  top:2px;
+  width:4.5px;
+  height:8.5px;
+  border:solid #fffaf0;
+  border-width:0 2px 2px 0;
+  transform:rotate(42deg);
+}
+.gi-chk-item input[type="checkbox"]:checked + span,
+.gi-folio-chk input[type="checkbox"]:checked + span{
+  text-decoration:line-through;
+  color:#857255;
+  opacity:.82;
+}
+.gi-chk-item:has(input:checked),
+.gi-folio-chk:has(input:checked){
+  background:#f3ecda !important;
+  border-color:#c6b084 !important;
+}
+.gi-advbook-outer.is-dark-paper .gi-chk-item,
+.gi-advbook-outer.is-dark-paper .gi-folio-chk{
+  background:rgba(15,22,36,.82) !important;
+  border-color:rgba(216,195,148,.28) !important;
+  color:#efe6d4 !important;
+}
+.gi-advbook-outer.is-dark-paper .gi-chk-item:hover,
+.gi-advbook-outer.is-dark-paper .gi-folio-chk:hover{
+  background:rgba(28,39,60,.92) !important;
+  border-color:rgba(216,195,148,.62) !important;
+}
+.gi-advbook-outer.is-dark-paper .gi-chk-item input[type="checkbox"],
+.gi-advbook-outer.is-dark-paper .gi-folio-chk input[type="checkbox"]{
+  background:rgba(10,15,26,.9);
+  border-color:rgba(216,195,148,.58);
+}
+.gi-advbook-outer.is-dark-paper .gi-chk-item input[type="checkbox"]:checked + span,
+.gi-advbook-outer.is-dark-paper .gi-folio-chk input[type="checkbox"]:checked + span{
+  color:#98a6bf;
+}
+.gi-prep-foot--prog{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:6px !important;
+  margin-top:auto !important;
+  padding:10px 12px !important;
+}
+.gi-prep-foot__row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  width:100%;
+}
+.gi-chk-meter{
+  width:100%;
+  height:5px;
+  border-radius:999px;
+  background:rgba(154,119,54,.18);
+  overflow:hidden;
+}
+.gi-chk-meter i{
+  display:block;
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg, #b88c3a, #e2c278);
+  transition:width .28s cubic-bezier(.22,.9,.32,1);
+}
+.gi-advbook-outer.is-dark-paper .gi-chk-meter{
+  background:rgba(255,255,255,.12);
+}
+/* Align text baseline precisely on ruled notebook lines */
+.gi-folio-notes--lined{
+  line-height:28px !important;
+  padding:6px 14px !important;
+  font-size:13px !important;
+  background-image:repeating-linear-gradient(180deg, transparent 0px, transparent 27px, rgba(154,119,54,.24) 27px, rgba(154,119,54,.24) 28px) !important;
+  background-size:100% 28px !important;
+  background-position:0 5px !important;
+  background-attachment:local !important;
+  border-radius:10px !important;
+  box-sizing:border-box !important;
+}
+.gi-advbook-outer.is-dark-paper .gi-folio-notes--lined{
+  background-color:rgba(14,20,33,.86) !important;
+  background-image:repeating-linear-gradient(180deg, transparent 0px, transparent 27px, rgba(216,195,148,.16) 27px, rgba(216,195,148,.16) 28px) !important;
+  color:#f0e7d5 !important;
+  border-color:rgba(216,195,148,.32) !important;
+}
+
+/* 9. SKIRK DEDICATION PAGE (#skirk) — SAFE TOP NAVBAR CLEARANCE & FULL BANNER POLISH */
+.skirk-page{
+  padding-top:calc(var(--nav-h, 66px) + 32px) !important;
+  padding-bottom:84px !important;
+  scroll-margin-top:var(--nav-h, 66px) !important;
+}
+#atlas:not(.spa-hidden),
+#etherealmber:not(.spa-hidden){
+  scroll-margin-top:calc(var(--nav-h, 66px) + 12px);
+}
+.skirk-wrap{
+  padding-top:6px;
+}
+.skirk-hero{
+  margin-top:4px;
+  border-radius:20px !important;
+  overflow:hidden !important;
+  box-shadow:
+    inset 0 1px 0 rgba(214,242,255,.32),
+    0 0 0 1px rgba(154,224,255,.16),
+    0 28px 72px rgba(2,6,18,.62) !important;
+}
+.skirk-hero__nc{
+  object-fit:cover !important;
+  object-position:center 38% !important;
+}
+.skirk-hero__actions{
+  display:flex !important;
+  flex-wrap:wrap !important;
+  align-items:center !important;
+  gap:10px !important;
+  margin-top:20px !important;
+}
+.skirk-hero__actions .btn{
+  padding:10px 16px !important;
+  font-size:12.8px !important;
+  white-space:nowrap !important;
+}
+
+/* 10. MOBILE / PHONE RESPONSIVE POLISH (<= 980px, <= 760px, <= 480px) */
+@media (max-width: 980px){
+  .gi-rpc{
+    grid-template-columns:minmax(0, 1fr);
+    gap:14px;
+    padding:16px 16px;
+  }
+  .gi-rpc__divider{
+    width:100%;
+    height:14px;
+  }
+  .gi-rpc__divider::before,
+  .gi-rpc__divider::after{
+    top:50%;
+    bottom:auto;
+    height:1px;
+    width:auto;
+    transform:translateY(-50%);
+    background:linear-gradient(90deg, transparent, rgba(216,195,148,.42), transparent);
+  }
+  .gi-rpc__divider::before{ left:4px; right:calc(50% + 10px); }
+  .gi-rpc__divider::after{ left:calc(50% + 10px); right:4px; }
+
+  .gi-advbook__sheet{
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+  }
+  .gi-advbook__pane:not([hidden]){
+    height:auto !important;
+    overflow:visible !important;
+    padding:4px 2px 12px 2px !important;
+  }
+  .gi-advbook__topbar{
+    grid-template-columns:minmax(0, 1fr) !important;
+    gap:8px !important;
+  }
+  .gi-advbook__toptools{
+    justify-content:flex-start !important;
+    flex-wrap:wrap !important;
+  }
+  .gi-advbook__pane:not([hidden]) .gi-book-spread,
+  .gi-advbook__pane:not([hidden]) .gi-folio-grid--full,
+  #advpane-8:not([hidden]) .planner-grid,
+  #advpane-11:not([hidden]) .dom-grid,
+  #advpane-11:not([hidden]) .gi-dom-extra{
+    grid-template-columns:minmax(0, 1fr) !important;
+    column-gap:0 !important;
+    row-gap:14px !important;
+    height:auto !important;
+  }
+  .gi-advbook__pane:not([hidden]) .gi-book-half,
+  .gi-advbook__pane:not([hidden]) .gi-book-half > .stream-card,
+  .gi-advbook__pane:not([hidden]) .gi-book-half > .codes-panel,
+  .gi-advbook__pane:not([hidden]) .gi-folio-box--stretch{
+    height:auto !important;
+    max-height:none !important;
+    overflow:visible !important;
+  }
+  .gi-folio-notes--lined{
+    min-height:240px !important;
+  }
+}
+
+@media (max-width: 760px){
+  .gi-advbook__spine-gutter,
+  .gi-advbook__stitch,
+  .gi-advbook__spine-cap,
+  .gi-advbook__ribbon,
+  .gi-curl-btn,
+  .gi-edge-zone{
+    display:none !important;
+  }
+  .gi-advtabs{
+    overflow-x:auto !important;
+    flex-wrap:nowrap !important;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    padding-bottom:4px;
+  }
+  .gi-advtabs::-webkit-scrollbar{ display:none; }
+  .gi-advtab{ flex:0 0 auto !important; }
+  .skirk-page{
+    padding-top:calc(var(--nav-h, 62px) + 22px) !important;
+    padding-bottom:58px !important;
+  }
+  .skirk-hero{
+    grid-template-columns:minmax(0, 1fr) !important;
+    border-radius:16px !important;
+  }
+  .skirk-hero__body{
+    padding:22px 18px 18px !important;
+  }
+  .skirk-hero__actions .btn{
+    flex:1 1 calc(50% - 6px) !important;
+    justify-content:center !important;
+    text-align:center !important;
+  }
+}
+
+@media (max-width: 520px){
+  .gi-rpc{
+    padding:14px 13px;
+    margin-top:20px;
+    border-radius:14px;
+  }
+  .gi-rpc__profile{
+    gap:12px;
+    align-items:flex-start;
+  }
+  .gi-rpc__crest{
+    flex:0 0 60px;
+    width:60px;
+    height:60px;
+  }
+  .gi-rpc__name{ font-size:20px; }
+  .gi-rpc__soc{
+    width:38px;
+    height:38px;
+    border-radius:10px;
+  }
+  .gi-rpc__presence{ padding:11px 11px; }
+  .gi-rpc__dc-ava,
+  .gi-rpc__dc-ava img{
+    flex:0 0 42px;
+    width:42px;
+    height:42px;
+  }
+  .gi-rpc__art-wrap{
+    flex:0 0 50px;
+    width:50px;
+    height:50px;
+  }
+  .gi-rpc__p-foot{
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  .gi-advbook-outer .stream-card{
+    padding:16px 12px 14px !important;
+  }
+  .gi-advbook-outer .stream-card .server-tab{
+    padding:5px 8px !important;
+    font-size:10px !important;
+  }
+  .gi-advbook-outer .stream-card .countdown{
+    gap:5px !important;
+  }
+  .gi-advbook-outer .stream-card .cd-num{
+    font-size:20px !important;
+  }
+  .gi-advbook-outer .stream-card .cd-unit{
+    font-size:7.6px !important;
+    letter-spacing:.02em !important;
+  }
+  .gi-advbook-outer .stream-card .stream-actions .btn{
+    flex:1 1 100% !important;
+    justify-content:center !important;
+  }
+  .gi-chk-item,
+  .gi-folio-chk{
+    padding:10px 11px !important;
+    font-size:13px !important;
+    min-height:42px !important;
+  }
+  .skirk-hero__actions .btn{
+    flex:1 1 100% !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -12223,6 +13852,154 @@ html[data-theme="dawn"] .gi-bm-passive h4{ color:#7a5614; }
           </div>
         </div>
       </div>
+
+      <!-- Genshin-Styled Live Discord Rich Presence Card (WebSocket via Lanyard + guns.lol/loxdpsy profile) -->
+      <section class="gi-rpc" id="gi-rpc-card" data-status="dnd" aria-label="Live Discord presence for loxdpsy">
+        <span class="gi-rpc__corner gi-rpc__corner--tl" aria-hidden="true"></span>
+        <span class="gi-rpc__corner gi-rpc__corner--tr" aria-hidden="true"></span>
+        <span class="gi-rpc__corner gi-rpc__corner--bl" aria-hidden="true"></span>
+        <span class="gi-rpc__corner gi-rpc__corner--br" aria-hidden="true"></span>
+
+        <div class="gi-rpc__profile">
+          <a class="gi-rpc__crest" href="https://guns.lol/loxdpsy" target="_blank" rel="noopener noreferrer" aria-label="Open loxdpsy profile on guns.lol">
+            <img
+              id="gi-rpc-main-avatar"
+              src="https://r2.guns.lol/ffc1679b-5f62-4c21-8c86-2a4a58b756b7.webp"
+              alt="loxdpsy avatar"
+              width="76"
+              height="76"
+              loading="eager"
+              decoding="async"
+              referrerpolicy="no-referrer"
+            >
+            <span class="gi-rpc__crest-ring" aria-hidden="true"></span>
+          </a>
+
+          <div class="gi-rpc__id">
+            <div class="gi-rpc__name-row">
+              <h2 class="gi-rpc__name" id="gi-rpc-display">loxdpsy</h2>
+              <button class="gi-rpc__ws-pill" id="gi-rpc-ws-pill" type="button" title="WebSocket presence status — click to reconnect">
+                <span class="gi-rpc__ws-dot" aria-hidden="true"></span>
+                <span id="gi-rpc-ws-label">Connecting WS</span>
+              </button>
+            </div>
+            <p class="gi-rpc__bio" id="gi-rpc-bio">Born to die</p>
+            <div class="gi-rpc__meta-row">
+              <span class="gi-rpc__loc">
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 1.2A4.6 4.6 0 0 0 3.4 5.8c0 3.45 4.12 8.27 4.3 8.47a.4.4 0 0 0 .6 0c.18-.2 4.3-5.02 4.3-8.47A4.6 4.6 0 0 0 8 1.2Zm0 6.2a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2Z"/></svg>
+                <span id="gi-rpc-location">El Jadida</span>
+              </span>
+              <span class="gi-rpc__sep" aria-hidden="true">&middot;</span>
+              <a class="gi-rpc__guns-link" href="https://guns.lol/loxdpsy" target="_blank" rel="noopener noreferrer">guns.lol/loxdpsy &rarr;</a>
+            </div>
+            <div class="gi-rpc__socials" id="gi-rpc-socials" role="list" aria-label="Social links">
+              <a class="gi-rpc__soc" role="listitem" data-soc="spotify" href="https://guns.lol/loxdpsy" target="_blank" rel="noopener noreferrer" aria-label="Spotify (via guns.lol/loxdpsy)" title="Spotify · guns.lol/loxdpsy">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.59 14.42c-.18.3-.56.39-.86.21-2.35-1.44-5.31-1.76-8.8-.96-.33.08-.67-.13-.74-.46-.08-.33.13-.67.46-.74 3.82-.87 7.1-.5 9.73 1.1.3.18.39.56.21.85zm1.22-2.72c-.23.37-.71.48-1.08.26-2.69-1.65-6.79-2.13-9.97-1.16-.41.12-.85-.11-.97-.52-.12-.41.11-.85.52-.97 3.64-1.1 8.16-.57 11.24 1.32.37.22.48.7.26 1.07zm.11-2.83C14.7 8.95 9.37 8.78 6.29 9.71c-.49.15-1.02-.13-1.17-.62-.15-.49.13-1.02.62-1.17 3.53-1.07 9.41-.86 13.12 1.34.44.26.59.84.33 1.28-.26.44-.83.59-1.27.33z"/></svg>
+              </a>
+              <a class="gi-rpc__soc" role="listitem" data-soc="instagram" href="https://guns.lol/loxdpsy" target="_blank" rel="noopener noreferrer" aria-label="Instagram (via guns.lol/loxdpsy)" title="Instagram · guns.lol/loxdpsy">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+              </a>
+              <a class="gi-rpc__soc" role="listitem" data-soc="steam" href="https://guns.lol/loxdpsy" target="_blank" rel="noopener noreferrer" aria-label="Steam (via guns.lol/loxdpsy)" title="Steam · guns.lol/loxdpsy">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-9.95 9.04l5.35 2.21a2.84 2.84 0 0 1 1.6-.49l.25.01 2.38-3.45v-.05a3.78 3.78 0 1 1 3.78 3.78h-.09l-3.39 2.42v.14a2.84 2.84 0 0 1-5.62.58L2.5 14.6A10 10 0 1 0 12 2zm-3.67 14.37-1.22-.5a2.13 2.13 0 0 0 3.92.19 2.12 2.12 0 0 0-1.15-2.79l-1.26-.52a2.12 2.12 0 0 1 1.99.2 2.14 2.14 0 0 1-.46 3.78 2.11 2.11 0 0 1-1.82-.36zm9.59-7.1a2.52 2.52 0 1 0-5.04 0 2.52 2.52 0 0 0 5.04 0zm-4.41 0a1.89 1.89 0 1 1 3.78 0 1.89 1.89 0 0 1-3.78 0z"/></svg>
+              </a>
+              <a class="gi-rpc__soc" role="listitem" data-soc="snapchat" href="https://guns.lol/loxdpsy" target="_blank" rel="noopener noreferrer" aria-label="Snapchat (via guns.lol/loxdpsy)" title="Snapchat · guns.lol/loxdpsy">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12.2 2.5c2.95 0 5.36 2.12 5.42 5.18.02.87-.06 1.8-.13 2.52.27.14.62.21.93.12.28-.08.56-.16.82-.16.57 0 1.01.36 1.01.84 0 .54-.52.91-1.28 1.2-.22.09-.48.18-.68.27-.14.07-.2.17-.16.33.42 1.65 1.85 3.16 3.45 3.43.29.05.48.24.48.49 0 .37-.48.72-1.45.9-.24.04-.46.15-.54.37-.09.26-.15.54-.27.78-.12.25-.35.34-.64.34-.22 0-.47-.04-.74-.08-.34-.05-.72-.09-1.15-.09-.33 0-.65.06-.99.21-.62.27-1.26.78-2.08 1.15-.55.25-1.14.37-1.8.37h-.4c-.66 0-1.25-.12-1.8-.37-.82-.37-1.46-.88-2.08-1.15-.34-.15-.66-.21-.99-.21-.43 0-.81.04-1.15.09-.27.04-.52.08-.74.08-.29 0-.52-.09-.64-.34-.12-.24-.18-.52-.27-.78-.08-.22-.3-.33-.54-.37-.97-.18-1.45-.53-1.45-.9 0-.25.19-.44.48-.49 1.6-.27 3.03-1.78 3.45-3.43.04-.16-.02-.26-.16-.33-.2-.09-.46-.18-.68-.27-.76-.29-1.28-.66-1.28-1.2 0-.48.44-.84 1.01-.84.26 0 .54.08.82.16.31.09.66.02.93-.12-.07-.72-.15-1.65-.13-2.52.06-3.06 2.47-5.18 5.42-5.18h.4z"/></svg>
+              </a>
+              <a class="gi-rpc__soc" role="listitem" data-soc="kick" href="https://guns.lol/loxdpsy" target="_blank" rel="noopener noreferrer" aria-label="Kick (via guns.lol/loxdpsy)" title="Kick · guns.lol/loxdpsy">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M3.5 3h5.6v5.4h2.6V5.7h2.7V3H20v5.7h-2.8v2.6h-2.5v1.4h2.5v2.6H20V21h-5.6v-2.7h-2.7v-2.7H9.1V21H3.5V3z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="gi-rpc__divider" aria-hidden="true">
+          <svg viewBox="0 0 12 12" width="10" height="10" fill="currentColor"><path d="M6 0 7.6 4.4 12 6 7.6 7.6 6 12 4.4 7.6 0 6 4.4 4.4Z"/></svg>
+        </div>
+
+        <div class="gi-rpc__presence" id="gi-rpc-presence">
+          <div class="gi-rpc__p-top">
+            <div class="gi-rpc__dc-ava">
+              <img
+                id="gi-rpc-dc-avatar"
+                src="https://cdn.discordapp.com/avatars/760881589944057866/746772181c356dcfda0c17bd7479edda.webp?size=512"
+                alt="Discord avatar for loxd_psy"
+                width="48"
+                height="48"
+                loading="eager"
+                decoding="async"
+                referrerpolicy="no-referrer"
+              >
+              <span class="gi-rpc__status-dot is-dnd" id="gi-rpc-status-dot" title="Do Not Disturb" aria-label="Status: Do Not Disturb"></span>
+            </div>
+
+            <div class="gi-rpc__dc-info">
+              <div class="gi-rpc__dc-row">
+                <strong class="gi-rpc__dc-user" id="gi-rpc-username">loxd_psy</strong>
+                <span class="gi-rpc__clan" id="gi-rpc-clan">
+                  <img
+                    id="gi-rpc-clan-img"
+                    src="https://cdn.discordapp.com/clan-badges/843954443845238864/ec60c5e6d1f4d3bbff586e2e0b9e54e.png"
+                    alt=""
+                    width="13"
+                    height="13"
+                    loading="lazy"
+                    decoding="async"
+                    referrerpolicy="no-referrer"
+                  >
+                  <span id="gi-rpc-clan-tag">CIDR</span>
+                </span>
+                <img
+                  class="gi-rpc__badge-ico"
+                  src="https://cdn.discordapp.com/badge-icons/8a88d63823d8a71cd5e390baa45efa02.png"
+                  alt="HypeSquad Bravery"
+                  title="HypeSquad Bravery"
+                  width="16"
+                  height="16"
+                  loading="lazy"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                >
+                <span class="gi-rpc__status-txt" id="gi-rpc-status-txt">DND</span>
+                <span class="gi-rpc__devices" id="gi-rpc-devices" hidden></span>
+              </div>
+
+              <div class="gi-rpc__act-eyebrow">
+                <span class="gi-rpc__eq" id="gi-rpc-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span id="gi-rpc-act-type">Listening to Apple Music</span>
+              </div>
+              <div class="gi-rpc__act-title" id="gi-rpc-act-title">Leave This Moment (feat. Malcolm Todd)</div>
+              <div class="gi-rpc__act-sub" id="gi-rpc-act-sub">Apple Music &middot; Snapshot from guns.lol/loxdpsy</div>
+            </div>
+
+            <div class="gi-rpc__art-wrap" id="gi-rpc-art-wrap">
+              <img
+                id="gi-rpc-art"
+                src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a3/87/aa/a387aaf2-367f-5445-1196-5ae316b7eba4/075679547279.jpg/1024x1024bb.jpg"
+                alt="Leave This Moment album cover"
+                width="62"
+                height="62"
+                loading="eager"
+                decoding="async"
+                referrerpolicy="no-referrer"
+              >
+            </div>
+          </div>
+
+          <div class="gi-rpc__p-foot">
+            <div class="gi-rpc__progress" id="gi-rpc-progress" hidden>
+              <span class="gi-rpc__time" id="gi-rpc-t-cur">0:00</span>
+              <span class="gi-rpc__bar"><i id="gi-rpc-bar-fill"></i></span>
+              <span class="gi-rpc__time" id="gi-rpc-t-end">0:00</span>
+            </div>
+            <span class="gi-rpc__elapsed" id="gi-rpc-elapsed" hidden></span>
+            <span class="gi-rpc__rpc-note" id="gi-rpc-note">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M19.27 5.33A19 19 0 0 0 14.5 3.9a.07.07 0 0 0-.08.03c-.2.36-.43.84-.59 1.21a17.5 17.5 0 0 0-5.26 0c-.16-.38-.39-.85-.6-1.21a.07.07 0 0 0-.07-.03c-1.64.28-3.21.77-4.77 1.43a.06.06 0 0 0-.03.03C.06 9.88-.77 14.29-.36 18.65a.08.08 0 0 0 .03.05 19.1 19.1 0 0 0 5.76 2.91.07.07 0 0 0 .08-.03c.44-.61.84-1.25 1.18-1.92a.07.07 0 0 0-.04-.1 12.6 12.6 0 0 1-1.8-.86.07.07 0 0 1-.01-.12c.12-.09.24-.19.36-.28a.07.07 0 0 1 .07-.01c3.78 1.72 7.87 1.72 11.6 0a.07.07 0 0 1 .08.01c.12.1.24.19.36.28a.07.07 0 0 1-.01.12c-.57.34-1.17.62-1.8.86a.07.07 0 0 0-.04.1c.34.67.74 1.31 1.18 1.92a.07.07 0 0 0 .08.03 19.04 19.04 0 0 0 5.76-2.91.08.08 0 0 0 .03-.05c.49-5.04-.82-9.41-3.47-13.29a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Z"/></svg>
+              <span>Discord RPC &middot; Live WebSocket</span>
+            </span>
+            <button class="gi-rpc__copy" id="gi-rpc-copy-user" type="button" title="Copy Discord handle loxd_psy">Copy @loxd_psy</button>
+          </div>
+        </div>
+      </section>
 
       <dl class="hero__meta" aria-label="Station overview">
         <div class="hfact">
@@ -13784,7 +15561,7 @@ html[data-theme="dawn"] .gi-bm-passive h4{ color:#7a5614; }
               <div class="gi-riffle" id="gi-riffle-1" hidden></div>
               <div class="gi-riffle" id="gi-riffle-2" hidden></div>
               <div class="gi-riffle" id="gi-riffle-3" hidden></div>
-              <!-- True 8-segment nested parametric cylindrical 3D curved page leaf -->
+              <!-- True 10-segment nested parametric cylindrical 3D curved page leaf -->
               <div class="gi-leaf-seg gi-leaf-seg--0" id="gi-leaf-s0">
                 <div class="gi-lface gi-lface--front" id="gi-lf-0-f"></div>
                 <div class="gi-lface gi-lface--back" id="gi-lf-0-b"></div>
@@ -13825,6 +15602,18 @@ html[data-theme="dawn"] .gi-bm-passive h4{ color:#7a5614; }
                               <div class="gi-lface gi-lface--back" id="gi-lf-7-b"></div>
                               <div class="gi-lsheen gi-lsheen--f" id="gi-ls-7-f"></div>
                               <div class="gi-lsheen gi-lsheen--b" id="gi-ls-7-b"></div>
+                              <div class="gi-leaf-seg gi-leaf-seg--8" id="gi-leaf-s8">
+                                <div class="gi-lface gi-lface--front" id="gi-lf-8-f"></div>
+                                <div class="gi-lface gi-lface--back" id="gi-lf-8-b"></div>
+                                <div class="gi-lsheen gi-lsheen--f" id="gi-ls-8-f"></div>
+                                <div class="gi-lsheen gi-lsheen--b" id="gi-ls-8-b"></div>
+                                <div class="gi-leaf-seg gi-leaf-seg--9" id="gi-leaf-s9">
+                                  <div class="gi-lface gi-lface--front" id="gi-lf-9-f"></div>
+                                  <div class="gi-lface gi-lface--back" id="gi-lf-9-b"></div>
+                                  <div class="gi-lsheen gi-lsheen--f" id="gi-ls-9-f"></div>
+                                  <div class="gi-lsheen gi-lsheen--b" id="gi-ls-9-b"></div>
+                                </div>
+                              </div>
                             </div>
                           </div>
                         </div>
@@ -14063,9 +15852,12 @@ html[data-theme="dawn"] .gi-bm-passive h4{ color:#7a5614; }
                     <h4><span>Daily Commissions &amp; Checklists</span><button class="gi-page-btn" id="folio-reset-chk" type="button" style="padding:4px 11px;font-size:10.5px;min-height:28px !important">Reset</button></h4>
                     <p class="gi-folio-lead">Saved automatically in your browser. Soft paper SFX plays on every turn.</p>
                     <div id="folio-chk-list"></div>
-                    <div class="gi-prep-foot" id="folio-chk-summary">
-                      <span>Daily Progress</span>
-                      <strong id="folio-chk-count">0 / 7 completed</strong>
+                    <div class="gi-prep-foot gi-prep-foot--prog" id="folio-chk-summary">
+                      <div class="gi-prep-foot__row">
+                        <span>Daily Progress</span>
+                        <strong id="folio-chk-count">0 / 7 completed</strong>
+                      </div>
+                      <div class="gi-chk-meter" aria-hidden="true"><i id="folio-chk-bar" style="width:0%"></i></div>
                     </div>
                   </div>
                   <div class="gi-folio-box gi-folio-box--stretch">
@@ -15177,7 +16969,7 @@ html[data-theme="dawn"] .gi-bm-passive h4{ color:#7a5614; }
           </div>
           <div class="skirk-ribbon-item">
             <span>Total Crit Value</span>
-            <strong id="skirk-rib-cv">222.2 CV</strong>
+            <strong id="skirk-rib-cv">222.3 CV</strong>
           </div>
           <div class="skirk-ribbon-item is-gold">
             <span>Talents &middot; Crowned</span>
@@ -26649,15 +28441,15 @@ const CONFIG = {
       { idx: 1,  chap: 0, sub: 'Cards 1–6',     badge: 'Events · 2/3',     title: 'Chapter I · Event Cards (I)' },
       { idx: 2,  chap: 0, sub: 'Cards 7+',      badge: 'Events · 3/3',     title: 'Chapter I · Event Cards (II)' },
       { idx: 3,  chap: 1, sub: 'Lineup',        badge: 'Banners · 1/2',    title: 'Chapter II · Event Wish Banners' },
-      { idx: 4,  chap: 1, sub: 'Countdown',     badge: 'Banners · 2/2',    title: 'Chapter II · Banner Countdown & Rules' },
+      { idx: 4,  chap: 1, sub: 'Countdown',     badge: 'Banners · 2/2',    title: 'Chapter II · Banner Countdown' },
       { idx: 5,  chap: 2, sub: 'Downtime',      badge: 'Update Timer',     title: 'Chapter III · Version Maintenance' },
       { idx: 6,  chap: 3, sub: 'Broadcast',     badge: 'Special Program',  title: 'Chapter IV · Special Program' },
       { idx: 7,  chap: 4, sub: 'Active Codes',  badge: 'Auto-Synced 2h',   title: 'Chapter V · Redemption Codes' },
       { idx: 8,  chap: 5, sub: 'Planner',       badge: 'Wishes · 1/3',     title: 'Chapter VI · Personal Wish Planner' },
       { idx: 9,  chap: 5, sub: 'By Patch',      badge: 'Wishes · 2/3',     title: 'Chapter VI · Patch Primogem Income' },
       { idx: 10, chap: 5, sub: 'All Eras',      badge: 'Wishes · 3/3',     title: 'Chapter VI · All Versions Archive' },
-      { idx: 11, chap: 6, sub: 'Domains',       badge: 'Daily Companion',  title: 'Chapter VII · Daily Domains & Trackers' },
-      { idx: 12, chap: 7, sub: 'Journal',       badge: 'Local Notes',      title: 'Chapter VIII · Parchment Notes & Commissions' }
+      { idx: 11, chap: 6, sub: 'Domains',       badge: 'Daily Companion',  title: 'Chapter VII · Daily Domains' },
+      { idx: 12, chap: 7, sub: 'Journal',       badge: 'Local Notes',      title: 'Chapter VIII · Parchment Notes' }
     ];
 
     // Mount Chapter I: Split Gantt Timeline (P0) vs Event Cards (P1: 1-6, P2: 7+)
@@ -26767,8 +28559,8 @@ const CONFIG = {
     const castL = $('gi-flip-cast-l');
     const castR = $('gi-flip-cast-r');
     const spineDyn = $('gi-flip-spine-dyn');
-    const LEAF_N = 8;
-    const LEAF_IDX = [0, 1, 2, 3, 4, 5, 6, 7];
+    const LEAF_N = 10;
+    const LEAF_IDX = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
     const leafSegs = LEAF_IDX.map((i) => $('gi-leaf-s' + i));
     const leafFronts = LEAF_IDX.map((i) => $('gi-lf-' + i + '-f'));
     const leafBacks = LEAF_IDX.map((i) => $('gi-lf-' + i + '-b'));
@@ -26978,9 +28770,15 @@ const CONFIG = {
 
     function syncFlipStageBounds() {
       if (!flipStage || !bodyEl || !sheet || !flipStage.style) return;
-      const bw = bodyEl.offsetWidth || 0;
-      const bh = bodyEl.offsetHeight || 0;
-      if (bw > 0 && bh > 0) {
+      const activePane = panes[current];
+      const cs = typeof window.getComputedStyle === 'function' ? window.getComputedStyle(bodyEl) : null;
+      const padT = cs ? (parseFloat(cs.paddingTop) || 0) : 0;
+      const padB = cs ? (parseFloat(cs.paddingBottom) || 0) : 0;
+      const padL = cs ? (parseFloat(cs.paddingLeft) || 0) : 0;
+      const padR = cs ? (parseFloat(cs.paddingRight) || 0) : 0;
+      const rawW = (activePane && activePane.offsetWidth) || Math.max(0, (bodyEl.offsetWidth || 0) - padL - padR);
+      const rawH = (activePane && activePane.offsetHeight) || Math.max(0, (bodyEl.offsetHeight || 0) - padT - padB);
+      if (rawW > 0 && rawH > 0) {
         const setImp = (prop, val) => {
           if (typeof flipStage.style.setProperty === 'function') {
             flipStage.style.setProperty(prop, val, 'important');
@@ -26988,10 +28786,10 @@ const CONFIG = {
             flipStage.style[prop] = val;
           }
         };
-        setImp('top', (bodyEl.offsetTop || 58) + 'px');
-        setImp('left', (bodyEl.offsetLeft || 24) + 'px');
-        setImp('width', bw + 'px');
-        setImp('height', bh + 'px');
+        setImp('top', ((bodyEl.offsetTop || 58) + padT) + 'px');
+        setImp('left', ((bodyEl.offsetLeft || 24) + padL) + 'px');
+        setImp('width', rawW + 'px');
+        setImp('height', rawH + 'px');
         setImp('right', 'auto');
         setImp('bottom', 'auto');
       }
@@ -27017,18 +28815,22 @@ const CONFIG = {
         // Stationary left = outgoing [0..50%]; right = incoming [50..100%] revealed underneath
         fillSlice(underL, fromIdx, 0, 200);
         fillSlice(underR, toIdx, -100, 200);
-        // 8 seamless 6.25% cylindrical segments (pane width = 1600%) for continuous smooth page curvature
+        // 10 seamless 5% cylindrical segments (pane width = 2000%) for silky continuous page curvature
+        const totalPct = LEAF_N * 200;
+        const halfPct = LEAF_N * 100;
         for (let i = 0; i < LEAF_N; i++) {
-          fillSlice(leafFronts[i], fromIdx, -(800 + i * 100), 1600);
-          fillSlice(leafBacks[i], toIdx, -((LEAF_N - 1 - i) * 100), 1600);
+          fillSlice(leafFronts[i], fromIdx, -(halfPct + i * 100), totalPct);
+          fillSlice(leafBacks[i], toIdx, -((LEAF_N - 1 - i) * 100), totalPct);
         }
       } else {
         // Reverse turn (Left -> Right): stationary left = incoming [0..50%]; right = outgoing [50..100%]
+        const totalPct = LEAF_N * 200;
+        const halfPct = LEAF_N * 100;
         fillSlice(underL, toIdx, 0, 200);
         fillSlice(underR, fromIdx, -100, 200);
         for (let i = 0; i < LEAF_N; i++) {
-          fillSlice(leafFronts[i], fromIdx, -((LEAF_N - 1 - i) * 100), 1600);
-          fillSlice(leafBacks[i], toIdx, -(800 + i * 100), 1600);
+          fillSlice(leafFronts[i], fromIdx, -((LEAF_N - 1 - i) * 100), totalPct);
+          fillSlice(leafBacks[i], toIdx, -(halfPct + i * 100), totalPct);
         }
       }
 
@@ -27040,8 +28842,9 @@ const CONFIG = {
       return true;
     }
 
-    function renderFlipFrame(dir, p, riffleCount) {
+    function renderFlipFrame(dir, p, riffleCount, biasY) {
       const clamped = Math.max(0, Math.min(1, p));
+      const yBias = typeof biasY === 'number' && Number.isFinite(biasY) ? Math.max(-1, Math.min(1, biasY)) : 0.52;
       const sign = dir === 'next' ? -1 : 1;
       const arch = Math.sin(Math.PI * clamped);
       const isDark = outer.classList.contains('is-dark-paper');
@@ -27050,19 +28853,19 @@ const CONFIG = {
       // Exact 0 deg at p=0 and +/-180 deg at p=1 for seamless flat start & landing
       const env = Math.sin(Math.PI * clamped);
       const phase = Math.cos(Math.PI * clamped);
-      const peelLead = env * Math.pow(1 - clamped, 0.65);
-      const settleTail = env * Math.pow(clamped, 1.35);
+      const peelLead = env * Math.pow(1 - clamped, 0.62);
+      const settleTail = env * Math.pow(clamped, 1.38);
 
-      const baseDeg = sign * (180 * clamped - env * 13.5 * Math.max(0, phase * 0.85 + 0.2));
-      const liftZ = Math.pow(arch, 0.9) * 26;
-      const cornerTwist = arch * 1.35 * (1 - 0.55 * clamped);
-      const microSkew = sign * env * phase * 0.55;
+      const baseDeg = sign * (180 * clamped - env * 14.2 * Math.max(0, phase * 0.85 + 0.2));
+      const liftZ = Math.pow(arch, 0.88) * 30;
+      const cornerTwist = arch * (1.75 * yBias) * (1 - 0.48 * clamped);
+      const microSkew = sign * env * phase * (0.48 + 0.34 * yBias);
 
       // Overhead warm reading lamp & Blinn-Phong half-vector
       const Lx = -0.34, Lz = 0.94;
       const Hx = -0.172, Hz = 0.985;
       const rad = Math.PI / 180;
-      const segWeights = [0, 0.55, 0.88, 1.12, 1.24, 1.18, 0.96, 0.68];
+      const segWeights = [0, 0.36, 0.64, 0.90, 1.12, 1.24, 1.22, 1.08, 0.84, 0.56];
       let cumDeg = baseDeg;
 
       for (let i = 0; i < LEAF_N; i++) {
@@ -27074,7 +28877,7 @@ const CONFIG = {
           }
         } else {
           const u = i / (LEAF_N - 1);
-          const dragCurl = (peelLead * 7.4 + env * 3.1 - settleTail * (4.6 + u * 5.2)) * segWeights[i];
+          const dragCurl = (peelLead * 6.0 + env * 2.5 - settleTail * (3.7 + u * 4.2)) * segWeights[i];
           const localDeg = -sign * dragCurl;
           cumDeg += localDeg;
           if (leafSegs[i] && leafSegs[i].style) {
@@ -27178,10 +28981,11 @@ const CONFIG = {
       teardownStage();
     }
 
-    function runTurnAnimation(dir, fromIdx, toIdx, startP, targetP, durMs, riffleCount) {
+    function runTurnAnimation(dir, fromIdx, toIdx, startP, targetP, durMs, riffleCount, biasY) {
       const startTime = Date.now();
-      animState = { dir, fromIdx, toIdx, p: startP, targetP, dragging: false, riffleCount, fallbackTimer: null };
-      renderFlipFrame(dir, startP, riffleCount);
+      const peelBias = typeof biasY === 'number' && Number.isFinite(biasY) ? biasY : 0.52;
+      animState = { dir, fromIdx, toIdx, p: startP, targetP, dragging: false, riffleCount, biasY: peelBias, fallbackTimer: null };
+      renderFlipFrame(dir, startP, riffleCount, peelBias);
 
       const finish = () => {
         if (!animState || animState.fromIdx !== fromIdx || animState.toIdx !== toIdx) return;
@@ -27206,7 +29010,7 @@ const CONFIG = {
           const raw = Math.min(1, (Date.now() - startTime) / durMs);
           const curP = startP + (targetP - startP) * easeBook(raw);
           animState.p = curP;
-          renderFlipFrame(dir, curP, riffleCount);
+          renderFlipFrame(dir, curP, riffleCount, peelBias);
           if (raw < 1) {
             requestAnimationFrame(step);
           } else {
@@ -27227,7 +29031,8 @@ const CONFIG = {
       current = clamped;
 
       const reduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const shouldFlip = Boolean(dir && opts.animate !== false && !reduced && flipStage && hasLeafChain);
+      const isNarrowPhone = typeof window.innerWidth === 'number' && window.innerWidth > 0 && window.innerWidth <= 760;
+      const shouldFlip = Boolean(dir && opts.animate !== false && !reduced && !isNarrowPhone && flipStage && hasLeafChain);
 
       if (shouldFlip) {
         const riffleCount = delta >= 4 ? 3 : (delta >= 2 ? 2 : 0);
@@ -27252,29 +29057,41 @@ const CONFIG = {
     // ---- Interactive Pointer / Touch Drag-to-Turn on Book Corners & Edges ----
     let dragCtx = null;
     let lastDragTs = 0;
-    function beginDrag(dir, clientX) {
+    function computeBiasY(rect, clientY) {
+      if (!rect || !rect.height || typeof clientY !== 'number' || !Number.isFinite(clientY)) return 0.52;
+      const rel = (clientY - (rect.top || 0)) / rect.height;
+      return Math.max(-1, Math.min(1, (rel - 0.5) * 2));
+    }
+
+    function beginDrag(dir, clientX, clientY) {
       const target = dir === 'next' ? current + 1 : current - 1;
       if (target < 0 || target >= PAGES.length) return;
       lastDragTs = Date.now();
       const reduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduced) { setPage(target, { sound: true }); return; }
+      const isNarrow = typeof window.innerWidth === 'number' && window.innerWidth > 0 && window.innerWidth <= 760;
+      if (reduced || isNarrow) { setPage(target, { sound: true, softSwap: true }); return; }
       if (animState) cancelActiveAnim(true);
-      const rect = sheet.getBoundingClientRect ? sheet.getBoundingClientRect() : { width: 900 };
+      const rect = sheet.getBoundingClientRect ? sheet.getBoundingClientRect() : { top: 0, width: 900, height: 900 };
       const span = Math.max(240, (rect.width || 900) * 0.65);
+      const biasY = computeBiasY(rect, clientY);
       prepareStage(dir, current, target, 0);
-      animState = { dir, fromIdx: current, toIdx: target, p: 0.04, targetP: 1, dragging: true, riffleCount: 0, fallbackTimer: null };
-      dragCtx = { dir, fromIdx: current, toIdx: target, startX: clientX, lastX: clientX, startTs: Date.now(), span, moved: false };
-      renderFlipFrame(dir, 0.04, 0);
+      animState = { dir, fromIdx: current, toIdx: target, p: 0.04, targetP: 1, dragging: true, riffleCount: 0, biasY, fallbackTimer: null };
+      dragCtx = { dir, fromIdx: current, toIdx: target, startX: clientX, lastX: clientX, biasY, rect, startTs: Date.now(), span, moved: false };
+      renderFlipFrame(dir, 0.04, 0, biasY);
     }
 
-    function moveDrag(clientX) {
+    function moveDrag(clientX, clientY) {
       if (!dragCtx || !animState || !animState.dragging) return;
       const dx = dragCtx.dir === 'next' ? (dragCtx.startX - clientX) : (clientX - dragCtx.startX);
       if (Math.abs(dx) > 6) dragCtx.moved = true;
       dragCtx.lastX = clientX;
+      if (typeof clientY === 'number' && Number.isFinite(clientY)) {
+        dragCtx.biasY = computeBiasY(dragCtx.rect, clientY);
+      }
       const p = Math.max(0.02, Math.min(0.98, dx / dragCtx.span));
       animState.p = p;
-      renderFlipFrame(dragCtx.dir, p, 0);
+      animState.biasY = dragCtx.biasY;
+      renderFlipFrame(dragCtx.dir, p, 0, dragCtx.biasY);
     }
 
     function endDrag() {
@@ -27291,9 +29108,9 @@ const CONFIG = {
         current = ctx.toIdx;
         applyPageDOM(current);
         if (typeof GenshinSFX !== 'undefined' && GenshinSFX.pageTurn) GenshinSFX.pageTurn();
-        runTurnAnimation(ctx.dir, ctx.fromIdx, ctx.toIdx, curP, 1, Math.max(240, Math.round((1 - curP) * 560)), 0);
+        runTurnAnimation(ctx.dir, ctx.fromIdx, ctx.toIdx, curP, 1, Math.max(240, Math.round((1 - curP) * 560)), 0, ctx.biasY);
       } else {
-        runTurnAnimation(ctx.dir, ctx.fromIdx, ctx.toIdx, curP, 0, Math.max(200, Math.round(curP * 420)), 0);
+        runTurnAnimation(ctx.dir, ctx.fromIdx, ctx.toIdx, curP, 0, Math.max(200, Math.round(curP * 420)), 0, ctx.biasY);
       }
     }
 
@@ -27301,17 +29118,17 @@ const CONFIG = {
       el.addEventListener('pointerdown', (e) => {
         if (e.button !== undefined && e.button !== 0) return;
         e.preventDefault();
-        beginDrag('next', e.clientX || 0);
+        beginDrag('next', e.clientX || 0, e.clientY);
       });
     });
     [curlPrev, edgePrev].filter(Boolean).forEach((el) => {
       el.addEventListener('pointerdown', (e) => {
         if (e.button !== undefined && e.button !== 0) return;
         e.preventDefault();
-        beginDrag('prev', e.clientX || 0);
+        beginDrag('prev', e.clientX || 0, e.clientY);
       });
     });
-    window.addEventListener('pointermove', (e) => { if (dragCtx) moveDrag(e.clientX || 0); });
+    window.addEventListener('pointermove', (e) => { if (dragCtx) moveDrag(e.clientX || 0, e.clientY); });
     window.addEventListener('pointerup', () => { if (dragCtx) endDrag(); });
     window.addEventListener('pointercancel', () => { if (dragCtx) endDrag(); });
 
@@ -27342,7 +29159,11 @@ const CONFIG = {
     // buttons, selects, inputs, and links have 100% crisp native HiDPI hit-testing!
     // The whole leather hardcover lifts, tilts, shifts shadow & sways ribbon on turns.
 
-    chapTabs.forEach((b) => b.addEventListener('click', () => setPage(Number(b.dataset.advPage), { sound: true })));
+    chapTabs.forEach((b) => b.addEventListener('click', () => {
+      const target = Number(b.dataset.advPage);
+      const sameChap = Boolean(PAGES[target] && PAGES[current] && PAGES[target].chap === PAGES[current].chap);
+      setPage(target, sameChap ? { animate: false, softSwap: true, sound: true } : { sound: true });
+    }));
     if (prevBtn) prevBtn.addEventListener('click', () => setPage(current - 1, { sound: true }));
     if (nextBtn) nextBtn.addEventListener('click', () => setPage(current + 1, { sound: true }));
     outer.querySelectorAll('[data-jump-book]').forEach((btn) => {
@@ -27414,6 +29235,7 @@ const CONFIG = {
         chkWrap.appendChild(row);
       });
       if ($('folio-chk-count')) $('folio-chk-count').textContent = doneCnt + ' / ' + DEFAULT_CHECKS.length + ' completed';
+      if ($('folio-chk-bar')) $('folio-chk-bar').style.width = Math.round((doneCnt / Math.max(1, DEFAULT_CHECKS.length)) * 100) + '%';
     }
     renderChecks();
     if ($('folio-reset-chk')) {
@@ -28424,7 +30246,448 @@ const CONFIG = {
     }
   }
 
+  const DISCORD_RPC_CONFIG = {
+    userId: '760881589944057866',
+    displayName: 'loxdpsy',
+    username: 'loxd_psy',
+    bio: 'Born to die',
+    location: 'El Jadida',
+    gunsUrl: 'https://guns.lol/loxdpsy',
+    gunsAvatar: 'https://r2.guns.lol/ffc1679b-5f62-4c21-8c86-2a4a58b756b7.webp',
+    discordAvatar: 'https://cdn.discordapp.com/avatars/760881589944057866/746772181c356dcfda0c17bd7479edda.webp?size=512',
+    clanTag: 'CIDR',
+    clanBadge: 'https://cdn.discordapp.com/clan-badges/843954443845238864/ec60c5e6d1f4d3bbff586e2e0b9e54e.png',
+    wsUrl: 'wss://api.lanyard.rest/socket',
+    restUrl: 'https://api.lanyard.rest/v1/users/760881589944057866',
+    fallback: {
+      status: 'dnd',
+      eyebrow: 'Listening to Apple Music',
+      title: 'Leave This Moment (feat. Malcolm Todd)',
+      sub: 'Apple Music · Snapshot from guns.lol/loxdpsy',
+      artUrl: 'https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a3/87/aa/a387aaf2-367f-5445-1196-5ae316b7eba4/075679547279.jpg/1024x1024bb.jpg',
+      isMusic: true
+    },
+    // Update any entry with a direct profile URL when desired; defaults cleanly to verified guns.lol/loxdpsy
+    socials: {
+      spotify:   { label: 'Spotify',   url: 'https://guns.lol/loxdpsy' },
+      instagram: { label: 'Instagram', url: 'https://guns.lol/loxdpsy' },
+      steam:     { label: 'Steam',     url: 'https://guns.lol/loxdpsy' },
+      snapchat:  { label: 'Snapchat',  url: 'https://guns.lol/loxdpsy' },
+      kick:      { label: 'Kick',      url: 'https://guns.lol/loxdpsy' }
+    }
+  };
+  if (typeof CONFIG === 'object' && CONFIG) CONFIG.discordRpc = DISCORD_RPC_CONFIG;
+
+  function setupDiscordRpc() {
+    const card = $('gi-rpc-card');
+    if (!card) return;
+    const cfg = DISCORD_RPC_CONFIG;
+    const wsPill = $('gi-rpc-ws-pill');
+    const wsLabel = $('gi-rpc-ws-label');
+    const mainAva = $('gi-rpc-main-avatar');
+    const dcAva = $('gi-rpc-dc-avatar');
+    const statusDot = $('gi-rpc-status-dot');
+    const statusTxt = $('gi-rpc-status-txt');
+    const userEl = $('gi-rpc-username');
+    const bioEl = $('gi-rpc-bio');
+    const clanWrap = $('gi-rpc-clan');
+    const clanImg = $('gi-rpc-clan-img');
+    const clanTag = $('gi-rpc-clan-tag');
+    const devEl = $('gi-rpc-devices');
+    const eqEl = $('gi-rpc-eq');
+    const actTypeEl = $('gi-rpc-act-type');
+    const actTitleEl = $('gi-rpc-act-title');
+    const actSubEl = $('gi-rpc-act-sub');
+    const artWrap = $('gi-rpc-art-wrap');
+    const artImg = $('gi-rpc-art');
+    const progWrap = $('gi-rpc-progress');
+    const tCurEl = $('gi-rpc-t-cur');
+    const tEndEl = $('gi-rpc-t-end');
+    const barFill = $('gi-rpc-bar-fill');
+    const elapsedEl = $('gi-rpc-elapsed');
+    const noteEl = $('gi-rpc-note');
+    const copyBtn = $('gi-rpc-copy-user');
+
+    // Sync social hrefs from CONFIG.discordRpc.socials safely
+    if (typeof card.querySelectorAll === 'function') {
+      card.querySelectorAll('.gi-rpc__soc[data-soc]').forEach((a) => {
+        const key = a.getAttribute('data-soc');
+        const info = cfg.socials && cfg.socials[key];
+        if (info && info.url) a.href = safeUrl(info.url);
+      });
+    }
+
+    // Resilient avatar image fallback
+    if (mainAva) {
+      mainAva.addEventListener('error', () => {
+        if (mainAva.dataset.fb) return;
+        mainAva.dataset.fb = '1';
+        mainAva.src = cfg.discordAvatar;
+      });
+    }
+    if (artImg) {
+      artImg.addEventListener('error', () => {
+        if (artWrap) artWrap.hidden = true;
+      });
+    }
+
+    // Copy @loxd_psy button
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const handle = (userEl && userEl.textContent) || cfg.username;
+        const done = () => {
+          copyBtn.textContent = 'Copied!';
+          if (typeof showToast === 'function') showToast('Copied Discord handle: ' + handle);
+          setTimeout(() => { copyBtn.textContent = 'Copy @' + handle; }, 1800);
+        };
+        if (typeof copyTextSafe === 'function') {
+          Promise.resolve(copyTextSafe(handle)).then(done).catch(done);
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(handle).then(done).catch(done);
+        }
+      });
+    }
+
+    const STATUS_MAP = {
+      online:  { cls: 'is-online',  short: 'Online',  label: 'Online' },
+      idle:    { cls: 'is-idle',    short: 'Idle',    label: 'Idle' },
+      dnd:     { cls: 'is-dnd',     short: 'DND',     label: 'Do Not Disturb' },
+      offline: { cls: 'is-offline', short: 'Offline', label: 'Offline' }
+    };
+
+    function fmtMs(ms) {
+      const total = Math.max(0, Math.floor(ms / 1000));
+      const h = Math.floor(total / 3600);
+      const m = Math.floor((total % 3600) / 60);
+      const s = total % 60;
+      const pad = (n) => (n < 10 ? '0' + n : String(n));
+      return h > 0 ? (h + ':' + pad(m) + ':' + pad(s)) : (m + ':' + pad(s));
+    }
+
+    function resolveAssetUrl(appId, assetKey) {
+      if (!assetKey || typeof assetKey !== 'string') return '';
+      if (assetKey.startsWith('spotify:')) return 'https://i.scdn.co/image/' + assetKey.slice(8);
+      if (assetKey.startsWith('mp:external/')) {
+        const idx = assetKey.indexOf('/https/');
+        if (idx !== -1) return 'https://' + assetKey.slice(idx + 7);
+        const idxHttp = assetKey.indexOf('/http/');
+        if (idxHttp !== -1) return 'https://' + assetKey.slice(idxHttp + 6);
+        return 'https://media.discordapp.net/external/' + assetKey.slice(12);
+      }
+      if (/^https?:\/\//i.test(assetKey)) return assetKey;
+      if (appId) return 'https://cdn.discordapp.com/app-assets/' + encodeURIComponent(String(appId)) + '/' + encodeURIComponent(assetKey) + '.png?size=256';
+      return '';
+    }
+
+    function setWsState(mode, text) {
+      if (wsPill) {
+        wsPill.classList.toggle('is-live', mode === 'live');
+        wsPill.classList.toggle('is-fallback', mode === 'fallback');
+      }
+      if (wsLabel) wsLabel.textContent = text;
+    }
+
+    function applyStatus(rawStatus) {
+      const key = STATUS_MAP[rawStatus] ? rawStatus : 'offline';
+      const meta = STATUS_MAP[key];
+      card.setAttribute('data-status', key);
+      if (statusDot) {
+        statusDot.className = 'gi-rpc__status-dot ' + meta.cls;
+        statusDot.title = meta.label;
+        statusDot.setAttribute('aria-label', 'Status: ' + meta.label);
+      }
+      if (statusTxt) statusTxt.textContent = meta.short;
+    }
+
+    let activeTimestamps = null; // { start, end, mode: 'progress' | 'elapsed' }
+    let tickTimer = null;
+
+    function updateTimeDisplay() {
+      if (!activeTimestamps || !activeTimestamps.start) {
+        if (progWrap) progWrap.hidden = true;
+        if (elapsedEl) elapsedEl.hidden = true;
+        if (noteEl) noteEl.hidden = false;
+        return;
+      }
+      const now = Date.now();
+      if (activeTimestamps.mode === 'progress' && activeTimestamps.end && activeTimestamps.end > activeTimestamps.start) {
+        const dur = activeTimestamps.end - activeTimestamps.start;
+        const pos = Math.max(0, Math.min(dur, now - activeTimestamps.start));
+        if (progWrap) progWrap.hidden = false;
+        if (elapsedEl) elapsedEl.hidden = true;
+        if (noteEl) noteEl.hidden = true;
+        if (tCurEl) tCurEl.textContent = fmtMs(pos);
+        if (tEndEl) tEndEl.textContent = fmtMs(dur);
+        if (barFill) barFill.style.width = ((pos / dur) * 100).toFixed(1) + '%';
+      } else {
+        if (progWrap) progWrap.hidden = true;
+        if (elapsedEl) {
+          elapsedEl.hidden = false;
+          elapsedEl.textContent = fmtMs(now - activeTimestamps.start) + ' elapsed';
+        }
+        if (noteEl) noteEl.hidden = true;
+      }
+    }
+
+    function renderFallback(reasonLabel) {
+      const fb = cfg.fallback;
+      applyStatus(fb.status);
+      if (userEl) userEl.textContent = cfg.username;
+      if (bioEl) bioEl.textContent = cfg.bio;
+      if (eqEl) eqEl.hidden = !fb.isMusic;
+      if (actTypeEl) actTypeEl.textContent = fb.eyebrow;
+      if (actTitleEl) actTitleEl.textContent = fb.title;
+      if (actSubEl) actSubEl.textContent = fb.sub;
+      if (devEl) devEl.hidden = true;
+      if (artWrap && artImg && fb.artUrl) {
+        artImg.src = safeUrl(fb.artUrl);
+        artImg.alt = fb.title + ' cover art';
+        artWrap.hidden = false;
+      }
+      activeTimestamps = null;
+      updateTimeDisplay();
+      setWsState('fallback', reasonLabel || 'Synced · guns.lol');
+    }
+
+    function renderLanyardPresence(d) {
+      if (!d || typeof d !== 'object') return;
+      const du = d.discord_user || {};
+      const handle = du.username || cfg.username;
+      if (userEl) userEl.textContent = handle;
+      if (copyBtn) copyBtn.textContent = 'Copy @' + handle;
+
+      if (dcAva && du.id && du.avatar) {
+        const ext = String(du.avatar).startsWith('a_') ? 'gif' : 'webp';
+        dcAva.src = safeUrl('https://cdn.discordapp.com/avatars/' + encodeURIComponent(du.id) + '/' + encodeURIComponent(du.avatar) + '.' + ext + '?size=256');
+      }
+
+      const pg = du.primary_guild || du.clan;
+      if (clanWrap && clanTag && pg && pg.tag) {
+        clanTag.textContent = pg.tag;
+        if (clanImg && pg.identity_guild_id && pg.badge) {
+          clanImg.src = safeUrl('https://cdn.discordapp.com/clan-badges/' + encodeURIComponent(pg.identity_guild_id) + '/' + encodeURIComponent(pg.badge) + '.png');
+        }
+        clanWrap.hidden = false;
+      }
+
+      applyStatus(d.discord_status || 'offline');
+
+      // Active platforms (Desktop / Mobile / Web)
+      const plats = [];
+      if (d.active_on_discord_desktop) plats.push('PC');
+      if (d.active_on_discord_mobile) plats.push('Mobile');
+      if (d.active_on_discord_web) plats.push('Web');
+      if (devEl) {
+        devEl.textContent = plats.length ? ('· ' + plats.join(' / ')) : '';
+        devEl.hidden = plats.length === 0;
+      }
+
+      const acts = Array.isArray(d.activities) ? d.activities : [];
+      const customAct = acts.find((a) => a && a.type === 4 && a.state);
+      if (bioEl) bioEl.textContent = (customAct && customAct.state) ? customAct.state : cfg.bio;
+
+      // Priority: Spotify -> Listening (type 2: Apple Music/Cider/YT Music) -> Playing/Streaming/Watching -> Fallback
+      const listenAct = acts.find((a) => a && a.type === 2);
+      const streamAct = acts.find((a) => a && a.type === 1);
+      const playAct = acts.find((a) => a && a.type === 0);
+      const watchAct = acts.find((a) => a && a.type === 3);
+
+      if (d.listening_to_spotify && d.spotify) {
+        const sp = d.spotify;
+        if (eqEl) eqEl.hidden = false;
+        if (actTypeEl) actTypeEl.textContent = 'Listening to Spotify';
+        if (actTitleEl) actTitleEl.textContent = sp.song || 'Spotify Track';
+        if (actSubEl) actSubEl.textContent = [sp.artist, sp.album].filter(Boolean).join(' · ') || 'Spotify';
+        if (artWrap && artImg && sp.album_art_url) {
+          artImg.src = safeUrl(sp.album_art_url);
+          artImg.alt = (sp.album || sp.song || 'Spotify') + ' album art';
+          artWrap.hidden = false;
+        } else if (artWrap) artWrap.hidden = true;
+        activeTimestamps = sp.timestamps && sp.timestamps.start
+          ? { start: Number(sp.timestamps.start), end: Number(sp.timestamps.end || 0), mode: 'progress' }
+          : null;
+      } else if (listenAct) {
+        if (eqEl) eqEl.hidden = false;
+        if (actTypeEl) actTypeEl.textContent = 'Listening to ' + (listenAct.name || 'Music');
+        if (actTitleEl) actTitleEl.textContent = listenAct.details || listenAct.name || 'Audio Track';
+        if (actSubEl) actSubEl.textContent = listenAct.state || (listenAct.assets && listenAct.assets.large_text) || listenAct.name || '';
+        const imgUrl = resolveAssetUrl(listenAct.application_id, listenAct.assets && (listenAct.assets.large_image || listenAct.assets.small_image));
+        if (artWrap && artImg && imgUrl) {
+          artImg.src = safeUrl(imgUrl);
+          artImg.alt = (listenAct.details || listenAct.name || 'Track') + ' cover art';
+          artWrap.hidden = false;
+        } else if (artWrap) artWrap.hidden = true;
+        activeTimestamps = listenAct.timestamps && listenAct.timestamps.start
+          ? { start: Number(listenAct.timestamps.start), end: Number(listenAct.timestamps.end || 0), mode: listenAct.timestamps.end ? 'progress' : 'elapsed' }
+          : null;
+      } else if (streamAct || playAct || watchAct) {
+        const a = streamAct || playAct || watchAct;
+        const verb = a.type === 1 ? 'Streaming' : (a.type === 3 ? 'Watching' : 'Playing');
+        if (eqEl) eqEl.hidden = true;
+        if (actTypeEl) actTypeEl.textContent = verb + ' ' + (a.name || '');
+        if (actTitleEl) actTitleEl.textContent = a.details || a.name || verb;
+        if (actSubEl) actSubEl.textContent = a.state || (a.assets && a.assets.large_text) || 'Live Discord Activity';
+        const imgUrl = resolveAssetUrl(a.application_id, a.assets && (a.assets.large_image || a.assets.small_image));
+        if (artWrap && artImg && imgUrl) {
+          artImg.src = safeUrl(imgUrl);
+          artImg.alt = (a.name || 'Activity') + ' icon';
+          artWrap.hidden = false;
+        } else if (artWrap) artWrap.hidden = true;
+        activeTimestamps = a.timestamps && a.timestamps.start
+          ? { start: Number(a.timestamps.start), end: 0, mode: 'elapsed' }
+          : null;
+      } else {
+        // Connected live on Discord with no current Rich Presence activity
+        if (eqEl) eqEl.hidden = true;
+        const stLabel = (STATUS_MAP[d.discord_status] || STATUS_MAP.offline).label;
+        if (actTypeEl) actTypeEl.textContent = 'Discord Status · ' + stLabel;
+        if (actTitleEl) actTitleEl.textContent = (customAct && customAct.state) ? customAct.state : (d.discord_status === 'offline' ? 'Currently away from Teyvat' : 'No active game or music');
+        if (actSubEl) actSubEl.textContent = 'Last profile track: ' + cfg.fallback.title;
+        if (artWrap && artImg && cfg.fallback.artUrl) {
+          artImg.src = safeUrl(cfg.fallback.artUrl);
+          artWrap.hidden = false;
+        }
+        activeTimestamps = null;
+      }
+
+      updateTimeDisplay();
+      setWsState('live', 'Live WS');
+    }
+
+    // Lanyard Gateway WebSocket client (Op 1 Hello -> Op 2 Subscribe + Op 3 Heartbeat -> Op 0 Events)
+    let ws = null;
+    let hbTimer = null;
+    let reconnTimer = null;
+    let retryDelay = 2500;
+    let gotLivePayload = false;
+    let destroyed = false;
+
+    function clearSocketTimers() {
+      if (hbTimer) { clearInterval(hbTimer); hbTimer = null; }
+      if (reconnTimer) { clearTimeout(reconnTimer); reconnTimer = null; }
+    }
+
+    function scheduleReconnect() {
+      if (destroyed || reconnTimer) return;
+      if (typeof document !== 'undefined' && document.hidden) return;
+      const wait = retryDelay;
+      retryDelay = Math.min(30000, Math.round(retryDelay * 1.7));
+      reconnTimer = setTimeout(() => {
+        reconnTimer = null;
+        connectWs();
+      }, wait);
+    }
+
+    function connectWs() {
+      if (destroyed) return;
+      clearSocketTimers();
+      if (ws) {
+        try { ws.onclose = null; ws.onerror = null; ws.onmessage = null; ws.close(); } catch {}
+        ws = null;
+      }
+      if (typeof window.WebSocket !== 'function') {
+        renderFallback('Synced · guns.lol');
+        return;
+      }
+      setWsState('connecting', gotLivePayload ? 'Reconnecting...' : 'Connecting WS');
+      try {
+        ws = new window.WebSocket(cfg.wsUrl);
+      } catch {
+        renderFallback('Synced · guns.lol');
+        return;
+      }
+
+      ws.onmessage = (ev) => {
+        let msg;
+        try { msg = JSON.parse(ev.data); } catch { return; }
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.op === 1 && msg.d && msg.d.heartbeat_interval) {
+          const interval = Math.max(5000, Number(msg.d.heartbeat_interval) || 30000);
+          if (hbTimer) clearInterval(hbTimer);
+          hbTimer = setInterval(() => {
+            if (ws && ws.readyState === 1) {
+              try { ws.send(JSON.stringify({ op: 3 })); } catch {}
+            }
+          }, interval);
+          try {
+            ws.send(JSON.stringify({ op: 2, d: { subscribe_to_id: cfg.userId } }));
+          } catch {}
+        } else if (msg.op === 0 && (msg.t === 'INIT_STATE' || msg.t === 'PRESENCE_UPDATE')) {
+          const payload = msg.d && msg.d.discord_user ? msg.d : (msg.d && msg.d[cfg.userId]);
+          if (payload && payload.discord_user) {
+            gotLivePayload = true;
+            retryDelay = 2500;
+            renderLanyardPresence(payload);
+          } else {
+            renderFallback('Synced · guns.lol');
+          }
+        }
+      };
+
+      ws.onerror = () => {
+        if (!gotLivePayload) renderFallback('Synced · guns.lol');
+      };
+
+      ws.onclose = () => {
+        clearSocketTimers();
+        if (!gotLivePayload) {
+          renderFallback('Synced · guns.lol');
+        } else {
+          setWsState('fallback', 'Reconnecting...');
+        }
+        scheduleReconnect();
+      };
+    }
+
+    if (wsPill) {
+      wsPill.addEventListener('click', () => {
+        retryDelay = 2500;
+        connectWs();
+        if (typeof showToast === 'function') showToast('Refreshing live Discord WebSocket presence...');
+      });
+    }
+
+    // Initial instant render from verified guns.lol/loxdpsy snapshot, then upgrade via live WS + REST check
+    renderFallback('Connecting WS');
+    if (typeof fetch === 'function') {
+      fetch(cfg.restUrl, { mode: 'cors' })
+        .then((r) => (r && r.ok ? r.json() : null))
+        .then((j) => {
+          if (j && j.success && j.data && j.data.discord_user) {
+            gotLivePayload = true;
+            renderLanyardPresence(j.data);
+          } else if (!gotLivePayload) {
+            renderFallback('Synced · guns.lol');
+          }
+        })
+        .catch(() => {
+          if (!gotLivePayload) renderFallback('Synced · guns.lol');
+        });
+    }
+
+    connectWs();
+    tickTimer = setInterval(updateTimeDisplay, 1000);
+
+    if (typeof document !== 'undefined' && document.addEventListener) {
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && (!ws || ws.readyState > 1)) {
+          retryDelay = 2500;
+          connectWs();
+        }
+      });
+    }
+    if (typeof window !== 'undefined' && window.addEventListener) {
+      window.addEventListener('beforeunload', () => {
+        destroyed = true;
+        clearSocketTimers();
+        if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+        if (ws) { try { ws.close(); } catch {} }
+      });
+    }
+  }
+
   function bootPr14() {
+    setupDiscordRpc();
     setupUnifiedHandbook();
     setupProfileBook();
     setupShowcaseArchive();
