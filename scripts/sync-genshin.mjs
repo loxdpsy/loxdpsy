@@ -327,11 +327,15 @@ export function normalizeShowcaseAvatars(payload, avatarsMeta = {}, locsEn = {})
 
     const fp = av.fightPropMap || {};
     const hp = Math.round(Number(fp['2000'] || 0));
+    const baseHp = Math.round(Number(fp['1'] || 0));
     const atk = Math.round(Number(fp['2001'] || 0));
+    const baseAtkChar = Math.round(Number(fp['4'] || 0));
     const def = Math.round(Number(fp['2002'] || 0));
+    const baseDef = Math.round(Number(fp['7'] || 0));
     const cr = +(Number(fp['20'] || 0) * 100).toFixed(1);
     const cd = +(Number(fp['22'] || 0) * 100).toFixed(1);
     const er = +(Number(fp['23'] || 0) * 100).toFixed(1);
+    const healingBonus = +(Number(fp['26'] || 0) * 100).toFixed(1);
     const em = Math.round(Number(fp['28'] || 0));
 
     const elemBonusKeys = { Pyro: '40', Electro: '41', Hydro: '42', Dendro: '43', Anemo: '44', Geo: '45', Cryo: '46' };
@@ -340,7 +344,14 @@ export function normalizeShowcaseAvatars(payload, avatarsMeta = {}, locsEn = {})
     const skillOrder = Array.isArray(meta.SkillOrder) && meta.SkillOrder.length >= 3
       ? meta.SkillOrder.slice(0, 3)
       : Object.keys(av.skillLevelMap || {}).map(Number).sort((a, b) => a - b).slice(0, 3);
-    const talents = skillOrder.map((sid) => Number(av.skillLevelMap?.[String(sid)] || 1));
+    const talentRaw = skillOrder.map((sid) => Number(av.skillLevelMap?.[String(sid)] || 1));
+    const proudMap = av.proudSkillExtraLevelMap || {};
+    const skillToProud = meta.ProudMap || {};
+    const talentExtra = skillOrder.map((sid) => {
+      const pid = skillToProud[String(sid)];
+      return pid != null ? Number(proudMap[String(pid)] || 0) : 0;
+    });
+    const talents = talentRaw.map((raw, i) => raw + (talentExtra[i] || 0));
 
     const equips = Array.isArray(av.equipList) ? av.equipList : [];
     const weapEntry = equips.find((e) => e.flat?.itemType === 'ITEM_WEAPON');
@@ -402,7 +413,8 @@ export function normalizeShowcaseAvatars(payload, avatarsMeta = {}, locsEn = {})
         mainStat: fmtPropLabel(ms.mainPropId),
         mainVal: fmtPropVal(ms.mainPropId, ms.statValue),
         cv: pieceCv,
-        substats: subs.map(({ stat, val }) => ({ stat, val }))
+        substats: subs.map(({ stat, val }) => ({ stat, val })),
+        appendPropIdList: Array.isArray(eq.reliquary?.appendPropIdList) ? eq.reliquary.appendPropIdList.map(Number) : []
       });
     }
     artifacts.sort((a, b) => a.slot - b.slot);
@@ -424,14 +436,20 @@ export function normalizeShowcaseAvatars(payload, avatarsMeta = {}, locsEn = {})
       constellation,
       friendship,
       talents: talents.length === 3 ? talents.join(' / ') : '—',
+      talentRaw,
+      talentExtra,
       iconUrl: iconKey ? `https://enka.network/ui/UI_AvatarIcon_${iconKey}.png` : '',
       splashUrl: iconKey ? `https://enka.network/ui/UI_Gacha_AvatarImg_${iconKey}.png` : '',
       hp,
+      baseHp,
       atk,
+      baseAtk: baseAtkChar,
       def,
+      baseDef,
       cr,
       cd,
       er,
+      healingBonus,
       em,
       elemDmg,
       artifactSet: artifactSets,
@@ -492,6 +510,11 @@ export function normalizeAkashaRankings(payload) {
       short: String(fit.short || 'COMBO'),
       variant: String(fit.variant?.displayName || ''),
       calcWeapon: String(fit.weapon?.name || ''),
+      calcWeaponIcon: typeof fit.weapon?.icon === 'string' && fit.weapon.icon.startsWith('https://') ? fit.weapon.icon : '',
+      calcRef: Number(fit.weapon?.refinement || 1),
+      calcUrl: fit.calculationId
+        ? `https://akasha.cv/leaderboards/${encodeURIComponent(fit.calculationId)}/${fit.variant?.name ? encodeURIComponent(fit.variant.name) : ''}`
+        : '',
       result: Math.round(Number(fit.result || 0)),
       ranking: Number(fit.ranking),
       outOf: Number(fit.outOf),
@@ -1446,7 +1469,7 @@ export function buildReadmeProfileBlock(stats) {
   lines.push(
     `  <a href="https://loxdpsy.github.io/loxdpsy/#genshin"><img src=".github/assets/traveler-stats.svg" alt="Genshin Impact Adventure Record for ${nick} (UID ${uid})" width="100%" /></a>`,
     '  <a href="https://loxdpsy.github.io/loxdpsy/#showcase"><img src=".github/assets/showcase-party.svg" alt="Equipped Character and Weapon Showcase" width="100%" /></a>',
-    `  <a href="https://akasha.cv/profile/${encodeURIComponent(stats.genshinUID)}"><img src=".github/assets/akasha-tops.svg" alt="Akasha.cv Global Character Tops and Leaderboard Rankings" width="100%" /></a>`,
+    `  <a href="https://akasha.cv/profile/${encodeURIComponent(stats.akashaProfile || 'loxd_psy')}"><img src=".github/assets/akasha-tops.svg" alt="Akasha.cv Global Character Tops and Leaderboard Rankings" width="100%" /></a>`,
     '</div>',
     README_PROFILE_END
   );
@@ -1755,19 +1778,24 @@ async function main() {
     }
   }
 
-  // ── 1b. Akasha.cv Leaderboard Rankings (best-effort auto-sync) ──
+  // ── 1b. Akasha.cv Leaderboard Rankings (prefer Enka-linked alias e.g. loxd_psy, fall back to numeric UID) ──
   if (!opts.skipEnka && !opts.mockFile && html.includes(AKASHA_START)) {
-    try {
-      const akData = await fetchJsonSafe(`${AKASHA_API_BASE}/${uid}`);
-      const rankings = normalizeAkashaRankings(akData);
-      if (rankings.length) {
-        latestAkasha = rankings;
-        const ar = replaceAkashaBlock(html, rankings, { force: opts.force });
-        console.log(`Akasha OK: ${rankings.length} ranked builds (best: ${rankings[0].name} Top ${rankings[0].topPct}%)`);
-        if (ar.updated) { html = ar.html; changed.push('index.html:AKASHA'); }
+    const akProfile = (process.env.AKASHA_PROFILE || readConfigString(html, 'akashaProfile') || uid).trim();
+    const candidates = akProfile && akProfile !== uid ? [akProfile, uid] : [uid];
+    for (const target of candidates) {
+      try {
+        const akData = await fetchJsonSafe(`${AKASHA_API_BASE}/${encodeURIComponent(target)}`);
+        const rankings = normalizeAkashaRankings(akData);
+        if (rankings.length) {
+          latestAkasha = rankings;
+          const ar = replaceAkashaBlock(html, rankings, { force: opts.force });
+          console.log(`Akasha OK (${target}): ${rankings.length} ranked builds (best: ${rankings[0].name} Top ${rankings[0].topPct}%)`);
+          if (ar.updated) { html = ar.html; changed.push('index.html:AKASHA'); }
+          break;
+        }
+      } catch (err) {
+        console.warn(`Akasha sync attempt for "${target}" skipped (${err.message}).`);
       }
-    } catch (err) {
-      console.warn(`Akasha sync skipped (${err.message}).`);
     }
   }
 

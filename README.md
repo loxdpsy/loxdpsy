@@ -18,7 +18,7 @@
   <a href="https://enka.network/u/675891424/"><img src="https://enka.network/ui/UI_NameCardPic_SkirkNew_P.png" alt="Equipped Genshin Impact Namecard for Хайтэм?" width="100%" /></a>
   <a href="https://loxdpsy.github.io/loxdpsy/#genshin"><img src=".github/assets/traveler-stats.svg" alt="Genshin Impact Adventure Record for Хайтэм? (UID 675891424)" width="100%" /></a>
   <a href="https://loxdpsy.github.io/loxdpsy/#showcase"><img src=".github/assets/showcase-party.svg" alt="Equipped Character and Weapon Showcase" width="100%" /></a>
-  <a href="https://akasha.cv/profile/675891424"><img src=".github/assets/akasha-tops.svg" alt="Akasha.cv Global Character Tops and Leaderboard Rankings" width="100%" /></a>
+  <a href="https://akasha.cv/profile/loxd_psy"><img src=".github/assets/akasha-tops.svg" alt="Akasha.cv Global Character Tops and Leaderboard Rankings" width="100%" /></a>
 </div>
 <!-- GENSHIN-PROFILE:END -->
 
