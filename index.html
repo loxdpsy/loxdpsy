@@ -28,8 +28,19 @@
   (function(){
     var r = document.documentElement;
     r.classList.add('js');
+    var rawHash = (typeof location !== 'undefined' && location.hash ? location.hash : '').toLowerCase().split('?')[0];
+    var initPg = 'genshin';
+    if (rawHash === '#skirk' || rawHash === '#why-skirk' || rawHash.indexOf('#skirk-') === 0) initPg = 'skirk';
+    else if (rawHash === '#asta' || rawHash === '#black-clover' || rawHash === '#liebe' || rawHash.indexOf('#bc-') === 0) initPg = 'asta';
+    else if (rawHash === '#dontoliver' || rawHash === '#nitrous' || rawHash.indexOf('#dt-') === 0) initPg = 'dontoliver';
+    else if (rawHash === '#etherealmber' || rawHash === '#etherealember' || rawHash.indexOf('#eth-') === 0) initPg = 'etherealmber';
+    r.setAttribute('data-page', initPg);
+    r.setAttribute('data-init-page', initPg);
     var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!rm) r.classList.add('is-loading');
+    if (!rm) {
+      if (initPg === 'genshin') r.classList.add('is-loading');
+      else r.classList.add('gi-veil-active');
+    }
     try { if (localStorage.getItem('loxdpsy_theme_v1') === 'dawn') r.setAttribute('data-theme', 'dawn'); } catch {}
   })();
 </script>
@@ -17256,13 +17267,7 @@ body.theme-dawn .brand--teyvat .brand__inv {
   transform: scale(1.03);
   letter-spacing: 0.56em;
 }
-@media (max-width: 768px), (hover: none), (pointer: coarse) {
-  .skirk-rift-canvas,
-  .skirk-rift-whisper,
-  .atlas-loader-veil {
-    display: none !important;
-  }
-}
+/* Mobile loaders enabled — GPU-accelerated & touch-skippable on phones! */
 
 /* 4. Official Atlas Sunburst Mark & Animated Loading Logo (atlas-commerce atlas-brand.css spec) */
 @keyframes atlas-draw-stroke {
@@ -24008,16 +24013,7 @@ html[data-page="dontoliver"] .dt-hero__hazmat { display: none !important; }
   transition: transform .32s cubic-bezier(.22,1,.36,1), filter .25s ease;
 }
 html[data-page="dontoliver"] #dt-corner-hazmat { display: block; }
-#dt-corner-hazmat img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(-8px 10px 18px rgba(17, 18, 20, .28));
-  user-select: none;
-  -webkit-user-drag: none;
-  animation: dtHazmatBreath 5.4s ease-in-out infinite;
-}
+/* (PR #48: #dt-corner-hazmat layer sizing handled explicitly by .dt-man-body/.dt-man-horn/.dt-man-hand) */
 #dt-corner-hazmat:hover { transform: translateY(-4px) scale(1.03); }
 #dt-corner-hazmat:active { transform: translateY(1px) scale(.98); }
 #dt-corner-hazmat.is-spraying img { filter: drop-shadow(-10px 4px 26px rgba(186, 224, 255, .75)); }
@@ -25273,6 +25269,370 @@ html[data-page="asta"][data-theme="dawn"] .bc-vault__item {
   color: #111;
   border-color: #fbbf24;
 }
+
+/* ============================================================================
+   PR #48: EXACT 3-LAYER AIMING SPRAY-MAN, ETHEREALMBER "E" SPLASH, PER-PAGE
+           BOOT LOADERS, FULL PHONE POLISH & ANTI-COPY PROTECTION
+   ============================================================================ */
+
+/* 1. Never flash Genshin Paimon loader on unrelated page reloads; hide Genshin divider stars off Genshin */
+html:not([data-page="genshin"]) .paimon-loader:not(.is-quick-switch) {
+  display: none !important;
+}
+html:not([data-page="genshin"]) .section__divider-star {
+  display: none !important;
+}
+
+/* 2. Exact 3-layer official dontoliver.com Spray-Man (cropped flush bottom-right like image-213 & 218!) */
+#dt-corner-hazmat {
+  position: fixed !important;
+  right: clamp(-20px, -0.9vw, -2px) !important;
+  bottom: clamp(-116px, -11.5vh, -58px) !important;
+  z-index: 2 !important;
+  width: auto !important;
+  height: clamp(320px, 51vh, 520px) !important;
+  max-width: 46vw !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  pointer-events: auto !important;
+  touch-action: none !important;
+}
+#dt-corner-hazmat .dt-man-rig {
+  position: relative !important;
+  display: block !important;
+  height: 100% !important;
+  width: auto !important;
+  aspect-ratio: 0.625;
+  transform: none !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+  transition: transform .14s ease-out !important;
+}
+#dt-corner-hazmat.is-spraying .dt-man-rig {
+  transform: translate3d(3px, 2px, 0) scale(1.012) !important;
+}
+#dt-corner-hazmat .dt-man-body {
+  position: relative !important;
+  z-index: 1 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: fill !important;
+  filter: none !important;
+  animation: none !important;
+}
+#dt-corner-hazmat .dt-man-horn {
+  position: absolute !important;
+  z-index: 2 !important;
+  left: 32.0833% !important;
+  top: 36% !important;
+  width: 47.9167% !important;
+  height: 20.5% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: fill !important;
+  transform-origin: 95.388% 6.949% !important;
+  transform: rotate(var(--dt-horn-deg, 52deg)) !important;
+  will-change: transform;
+  filter: none !important;
+  animation: none !important;
+  pointer-events: none !important;
+}
+#dt-corner-hazmat .dt-man-hand {
+  position: absolute !important;
+  z-index: 3 !important;
+  left: 67.9167% !important;
+  top: 35.25% !important;
+  width: 17.5% !important;
+  height: 5.75% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: fill !important;
+  filter: none !important;
+  animation: none !important;
+  pointer-events: none !important;
+}
+#dt-corner-hazmat.is-fallback .dt-man-horn,
+#dt-corner-hazmat.is-fallback .dt-man-hand {
+  display: none !important;
+}
+#dt-corner-hazmat.is-spraying .dt-man-horn {
+  filter: drop-shadow(-8px -4px 14px rgba(255, 255, 255, .82)) !important;
+}
+/* Exact dontoliver.com "CLICK AND HOLD TO SPRAY" charcoal badge right above helmet */
+#dt-corner-hazmat .dt-corner-hazmat__tip {
+  position: absolute !important;
+  top: 3% !important;
+  left: 50% !important;
+  transform: translateX(-56%) !important;
+  padding: 6px 13px !important;
+  border-radius: 6px !important;
+  background: rgba(44, 45, 44, .88) !important;
+  color: #f5f5f3 !important;
+  border: 1px solid rgba(255, 255, 255, .14) !important;
+  font-family: 'NitrousNewsCycle', 'News Cycle', sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: .16em !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .20) !important;
+  opacity: .92 !important;
+  pointer-events: none !important;
+  transition: opacity .28s ease, transform .28s ease !important;
+}
+#dt-corner-hazmat.has-sprayed .dt-corner-hazmat__tip {
+  opacity: 0 !important;
+}
+#dt-corner-hazmat.has-sprayed:hover .dt-corner-hazmat__tip {
+  opacity: .92 !important;
+}
+#dt-corner-hazmat.is-spraying .dt-corner-hazmat__tip {
+  opacity: 0 !important;
+  transform: translateX(-56%) translateY(-4px) !important;
+}
+
+/* 3. Etherealmber Favicon "E" Tab Icon & Swiss Brutalist Loading Veil */
+.page-tab__ico--eth {
+  display: inline-block;
+  flex: 0 0 auto;
+  vertical-align: middle;
+  margin-right: 1px;
+}
+.eth-loader-veil {
+  background: #09090b !important;
+  color: #ffffff !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+html[data-page="etherealmber"][data-theme="dawn"] .eth-loader-veil {
+  background: #f8f8f6 !important;
+  color: #09090b !important;
+}
+html[data-page="etherealmber"][data-theme="dawn"] .eth-ld-bg {
+  fill: #f8f8f6;
+}
+.eth-ld-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+}
+.eth-ld-mark svg {
+  width: clamp(84px, 20vw, 124px);
+  height: auto;
+  display: block;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .45);
+}
+.eth-loader-veil:not(.is-playing) .eth-ld-frame,
+.eth-loader-veil:not(.is-playing) .eth-ld-letter,
+.eth-loader-veil:not(.is-playing) .eth-ld-wordmark {
+  animation: none !important;
+}
+.eth-ld-frame {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ethFrameDraw .72s cubic-bezier(.22,1,.36,1) .08s forwards;
+}
+.eth-ld-letter {
+  opacity: 0;
+  transform-origin: center;
+  transform: scale(.86);
+  animation: ethLetterPop .55s cubic-bezier(.22,1,.36,1) .34s forwards;
+}
+.eth-ld-wordmark {
+  font-family: 'Space Grotesk', var(--sans), sans-serif;
+  font-size: clamp(22px, 5vw, 38px);
+  font-weight: 800;
+  letter-spacing: .28em;
+  text-indent: .28em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: ethWordIn .5s cubic-bezier(.22,1,.36,1) .42s forwards;
+}
+@keyframes ethFrameDraw { to { stroke-dashoffset: 0; } }
+@keyframes ethLetterPop { to { opacity: 1; transform: scale(1); } }
+@keyframes ethWordIn { to { opacity: 1; transform: translateY(0); } }
+
+/* Distinct full-screen Skirk Void Rift backdrop (desktop + mobile) */
+.skirk-rift-canvas:not([hidden]) {
+  background: radial-gradient(ellipse 85% 75% at 50% 48%, rgba(22, 16, 52, .94) 0%, rgba(7, 9, 22, .98) 58%, #03040b 100%);
+}
+.skirk-rift-whisper:not([hidden]) {
+  pointer-events: auto;
+  padding: 24px;
+  text-align: center;
+}
+
+/* Mobile menu Replay Intro button */
+.mobile-menu__intro-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin: 12px 0 6px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, .20);
+  background: rgba(255, 255, 255, .08);
+  color: inherit;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+html[data-page="dontoliver"]:not([data-theme="dawn"]) .mobile-menu__intro-btn {
+  background: #111214;
+  color: #ffffff;
+  border-color: #111214;
+}
+
+/* 4. Full Phone & Tablet Responsive Polish (ALL 5 Pages + Mobile Loaders!) */
+@media (max-width: 768px) {
+  html, body, main#main { overflow-x: clip !important; max-width: 100vw !important; }
+
+  /* Show & size Spray-Man tastefully on phones so touch press-and-hold sprays N2O! */
+  #dt-corner-hazmat {
+    display: block !important;
+    height: clamp(190px, 30vh, 265px) !important;
+    bottom: clamp(-46px, -4.5vh, -18px) !important;
+    right: -12px !important;
+    max-width: 48vw !important;
+    opacity: .92 !important;
+  }
+  #dt-corner-hazmat .dt-corner-hazmat__tip {
+    font-size: 8.2px !important;
+    padding: 4px 8px !important;
+    top: -2% !important;
+    letter-spacing: .12em !important;
+  }
+
+  /* #dontoliver crisp mobile layout */
+  html[data-page="dontoliver"] #dontoliver.dt-page {
+    padding: 64px 0 92px !important;
+  }
+  html[data-page="dontoliver"] #dontoliver .dt-wrap {
+    padding: 0 12px !important;
+  }
+  html[data-page="dontoliver"] .dt-topbar {
+    padding: 10px 12px !important;
+    gap: 8px !important;
+    margin-bottom: 14px !important;
+  }
+  html[data-page="dontoliver"] .dt-topbar__links {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap !important;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2px;
+    gap: 12px !important;
+  }
+  html[data-page="dontoliver"] .dt-topbar__links a { white-space: nowrap; flex: 0 0 auto; }
+  html[data-page="dontoliver"] .dt-hero {
+    padding: 18px 16px !important;
+    gap: 18px !important;
+  }
+  html[data-page="dontoliver"] .dt-specs-row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  html[data-page="dontoliver"] .dt-filter-row {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap !important;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+  html[data-page="dontoliver"] .dt-filter-btn { white-space: nowrap; flex: 0 0 auto; font-size: 10px !important; padding: 7px 11px !important; }
+  html[data-page="dontoliver"] .dt-ed-cyclorama { padding: 12px 8px !important; }
+  html[data-page="dontoliver"] #dt-ed-grid,
+  html[data-page="dontoliver"] .dt-ed-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px 10px !important;
+  }
+  html[data-page="dontoliver"] .dt-ed-title { font-size: 10.2px !important; line-height: 1.25 !important; }
+  html[data-page="dontoliver"] .dt-track-grid,
+  html[data-page="dontoliver"] .dt-video-grid,
+  html[data-page="dontoliver"] .dt-pillars {
+    grid-template-columns: 1fr !important;
+  }
+  html[data-page="dontoliver"] #dt-dock {
+    left: 10px !important;
+    bottom: max(10px, env(safe-area-inset-bottom)) !important;
+    opacity: 1 !important;
+  }
+  html[data-page="dontoliver"] .dt-dock__btn {
+    padding: 0 10px !important;
+    min-height: 36px !important;
+    font-size: 10px !important;
+    letter-spacing: .09em !important;
+  }
+
+  /* #dontoliver loader responsive */
+  #dt-loader-veil .dt-ld-chrome-top { padding: 14px 14px 0 !important; font-size: 9px !important; }
+  #dt-loader-veil .dt-ld-tag-top { display: none !important; }
+  #dt-loader-veil .dt-ld-wordmark { font-size: clamp(38px, 14vw, 72px) !important; letter-spacing: .12em !important; }
+  #dt-loader-veil .dt-ld-footer { padding: 0 16px max(18px, env(safe-area-inset-bottom)) !important; }
+
+  /* #asta responsive */
+  html[data-page="asta"] .bc-grid-2 { grid-template-columns: 1fr !important; gap: 14px !important; }
+  html[data-page="asta"] .bc-vault__head { flex-direction: column; align-items: stretch; }
+  html[data-page="asta"] .bc-vault__actions { justify-content: flex-start; }
+  html[data-page="asta"] .bc-vault__bar .bc-seg {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  html[data-page="asta"] .bc-vault__bar .bc-seg button { white-space: nowrap; flex: 0 0 auto; }
+  html[data-page="asta"] .bc-vault__search { width: 100% !important; flex: 1 1 100% !important; min-width: 0 !important; }
+  html[data-page="asta"] .bc-vault__grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; max-height: 270px; }
+  #bc-slash-overlay .bc-slash__kanji { padding: 10px 18px !important; }
+
+  /* #skirk & #etherealmber responsive polish */
+  html[data-page="skirk"] .skirk-wrap,
+  html[data-page="etherealmber"] .wrap { padding-inline: 14px !important; }
+  .skirk-rift-whisper span { font-size: clamp(18px, 6vw, 30px) !important; letter-spacing: .22em !important; }
+}
+@media (max-width: 400px) {
+  html[data-page="asta"] .bc-vault__grid { grid-template-columns: 1fr !important; }
+  html[data-page="dontoliver"] .dt-dock__btn span:not(.dt-dock-bars) { font-size: 9px !important; }
+}
+
+/* 5. Anti-Copy, Anti-Selection & Anti-Drag Protection (inputs stay fully editable) */
+html, body, body * {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+img, svg, video, canvas, picture, a {
+  -webkit-user-drag: none !important;
+  user-drag: none !important;
+}
+input, textarea, select, [contenteditable="true"] {
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  user-select: text !important;
+  -webkit-touch-callout: default !important;
+}
 </style>
 </head>
 <body>
@@ -25620,16 +25980,20 @@ html[data-page="asta"][data-theme="dawn"] .bc-vault__item {
   </div>
 </div>
 <!-- Official Etherealmber / Atlas Commerce monochrome sunburst loader (ONLY for Etherealmber!) -->
-<div id="atlas-loader-veil" class="atlas-loader-veil" aria-hidden="true" hidden>
+<div id="atlas-loader-veil" class="atlas-loader-veil eth-loader-veil" role="dialog" aria-modal="true" aria-label="Etherealmber Loading" aria-hidden="true" hidden>
   <canvas id="eth-vfx-canvas" class="eth-vfx-canvas" aria-hidden="true"></canvas>
-  <div class="atlas-loader-veil__inner">
-    <svg class="atlas-lockup-svg atlas-lockup-svg--splash" viewBox="0 0 735 252" fill="none" role="img" aria-label="Atlas loading logo">
-    <g stroke="currentColor" stroke-linecap="butt"><line class="atlas-tick" style="--ti:0" x1="198.99" y1="156.23" x2="241.48" y2="173.84" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:1" x1="181.86" y1="181.86" x2="214.39" y2="214.39" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:2" x1="156.23" y1="198.99" x2="173.84" y2="241.48" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:3" x1="126.00" y1="205.00" x2="126.00" y2="251.00" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:4" x1="95.77" y1="198.99" x2="78.16" y2="241.48" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:5" x1="70.14" y1="181.86" x2="37.61" y2="214.39" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:6" x1="53.01" y1="156.23" x2="10.52" y2="173.84" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:7" x1="47.00" y1="126.00" x2="1.00" y2="126.00" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:8" x1="53.01" y1="95.77" x2="10.52" y2="78.16" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:9" x1="70.14" y1="70.14" x2="37.61" y2="37.61" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:10" x1="95.77" y1="53.01" x2="78.16" y2="10.52" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:11" x1="126.00" y1="47.00" x2="126.00" y2="1.00" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:12" x1="156.23" y1="53.01" x2="173.84" y2="10.52" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:13" x1="181.86" y1="70.14" x2="214.39" y2="37.61" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:14" x1="198.99" y1="95.77" x2="241.48" y2="78.16" stroke-width="9" pathLength="1"/><line class="atlas-beam" x1="126" y1="126" x2="251" y2="126" stroke-width="9" pathLength="1"/></g>
-    <g class="atlas-wordmark-group" fill="currentColor"><path class="atlas-glyph" style="--gi:0" d="M334.7 182L310.8 182L359.8 48L385.4 48L434.4 182L410.1 182L399 150.4L345.8 150.4L334.7 182ZM352.1 132.2L392.7 132.2L372.4 74.8L352.1 132.2Z"/><path class="atlas-glyph" style="--gi:1" d="M494.6 182L478.1 182Q468.3 182 461.2 178.9Q454 175.9 450 168.8Q445.9 161.7 445.9 149.6L445.9 149.6L445.9 104.9L429.5 104.9L429.5 85.5L445.9 85.5L448.6 60.1L468.9 60.1L468.9 85.5L495.1 85.5L495.1 104.9L468.9 104.9L468.9 149.6Q468.9 156.9 472.1 159.7Q475.2 162.5 482.7 162.5L482.7 162.5L494.6 162.5L494.6 182Z"/><path class="atlas-glyph" style="--gi:2" d="M533 182L510.1 182L510.1 44.2L533 44.2L533 182Z"/><path class="atlas-glyph" style="--gi:3" d="M584.1 184.3L584.1 184.3Q572.3 184.3 564.4 180.3Q556.6 176.3 552.8 169.6Q548.9 162.9 548.9 155L548.9 155Q548.9 145.8 553.6 139.1Q558.3 132.4 567.5 128.7Q576.7 125 590.1 125L590.1 125L614.4 125Q614.4 117.3 612.3 112.2Q610.2 107.2 605.8 104.7Q601.4 102.2 594.5 102.2L594.5 102.2Q586.6 102.2 581.1 105.7Q575.5 109.3 574.2 116.5L574.2 116.5L551.6 116.5Q552.8 106.2 558.5 98.8Q564.2 91.5 573.7 87.3Q583.2 83.2 594.5 83.2L594.5 83.2Q608.1 83.2 617.6 87.9Q627.2 92.6 632.3 101.3Q637.4 110 637.4 122.3L637.4 122.3L637.4 182L617.8 182L615.5 166.5Q613.6 170.3 610.7 173.6Q607.7 176.8 603.9 179.2Q600 181.6 595.2 183Q590.3 184.3 584.1 184.3ZM589.3 166.1L589.3 166.1Q594.9 166.1 599.2 164.1Q603.5 162.1 606.6 158.4Q609.8 154.6 611.5 150Q613.2 145.4 613.8 140.3L613.8 140.3L613.8 139.9L592.6 139.9Q585.9 139.9 581.5 141.5Q577.1 143.1 575.1 146.2Q573.2 149.3 573.2 153.3Q573.2 157.3 575.1 160.2Q577.1 163 580.7 164.6Q584.3 166.1 589.3 166.1Z"/><path class="atlas-glyph" style="--gi:4" d="M693.6 184.3L693.6 184.3Q680.8 184.3 671.3 180.2Q661.9 176.1 656.4 168.7Q651 161.3 650 151.8L650 151.8L673 151.8Q673.9 155.8 676.4 159.1Q678.9 162.5 683.2 164.4Q687.5 166.3 693.5 166.3L693.5 166.3Q699.2 166.3 702.8 164.7Q706.5 163 708.2 160.4Q709.9 157.7 709.9 154.6L709.9 154.6Q709.9 150 707.4 147.5Q704.9 145.1 700.2 143.6Q695.6 142.2 689 140.8L689 140.8Q682.2 139.5 675.7 137.5Q669.3 135.5 664.3 132.4Q659.2 129.4 656.2 124.6Q653.3 119.8 653.3 112.9L653.3 112.9Q653.3 104.5 657.8 97.8Q662.2 91.1 670.8 87.1Q679.3 83.2 691.2 83.2L691.2 83.2Q708 83.2 718.1 91Q728.1 98.7 729.8 112.7L729.8 112.7L708 112.7Q707 107.3 702.6 104.4Q698.2 101.4 691 101.4L691 101.4Q683.5 101.4 679.6 104.2Q675.6 107 675.6 111.6L675.6 111.6Q675.6 114.4 678 116.8Q680.4 119.2 685 120.8Q689.6 122.5 696.3 124L696.3 124Q707 126.1 715.3 129Q723.5 131.8 728.3 137.4Q733.1 142.9 733.1 153.1L733.1 153.1Q733.3 162.3 728.4 169.4Q723.5 176.4 714.7 180.4Q705.9 184.3 693.6 184.3Z"/></g>
-  </svg>
-    <div class="atlas-loader-veil__sub" id="atlas-loader-sub">ETHEREALMBER &middot; ATLAS COMMERCE</div>
+  <div class="atlas-loader-veil__inner eth-ld-inner">
+    <div class="eth-ld-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="112" height="112" role="img" aria-label="Etherealmber E emblem">
+        <rect class="eth-ld-bg" width="64" height="64" fill="#09090b"/>
+        <rect class="eth-ld-frame" x="5" y="5" width="54" height="54" fill="none" stroke="currentColor" stroke-width="2.4" pathLength="1"/>
+        <path class="eth-ld-letter" d="M20 18H44V24H27V29H41V35H27V40H44V46H20Z" fill="currentColor"/>
+      </svg>
+    </div>
+    <div class="eth-ld-wordmark">ETHEREALMBER</div>
+    <div class="atlas-loader-veil__sub" id="atlas-loader-sub">ETHEREALMBER &middot; SWISS COMMERCE ENGINE</div>
     <div class="atlas-loader-veil__bar"><i></i></div>
-    <span class="atlas-loader-veil__hint">Click anywhere to skip</span>
+    <span class="atlas-loader-veil__hint">Tap or click anywhere to skip</span>
   </div>
 </div>
 <!-- Don Toliver — NITROUS Pressurized Telemetry Loading Screen -->
@@ -25855,7 +26219,7 @@ html[data-page="asta"][data-theme="dawn"] .bc-vault__item {
         <span class="page-tab__dia" aria-hidden="true"></span><span>GENSHIN</span>
       </button>
       <button class="page-tab page-tab--skirk" id="ptab-skirk" type="button" role="tab" data-page-tab="skirk" aria-selected="false">
-        <svg class="page-tab__ico" viewBox="0 0 20 20" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M10 1.2l2.1 6.7L18.8 10l-6.7 2.1L10 18.8l-2.1-6.7L1.2 10l6.7-2.1L10 1.2z"/></svg><span>SKIRK</span>
+        <svg class="page-tab__ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2.5C7.2 5.2 4.5 8.6 4.5 12s2.7 6.8 7.5 9.5c4.8-2.7 7.5-6.1 7.5-9.5S16.8 5.2 12 2.5Z"/><path d="M3 12h18" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg><span>SKIRK</span>
       </button>
       <button class="page-tab page-tab--asta" id="ptab-asta" type="button" role="tab" data-page-tab="asta" aria-selected="false">
         <svg class="page-tab__ico page-tab__ico--clover" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 11.4c-1.1-2.8-3.4-5.2-1.8-7.4 1-1.3 2.6-1.3 3.6 0 1.6 2.2-.7 4.6-1.8 7.4zm.5.4c2.8-1 5.6-2.5 7.4-.3 1 1.3.5 3-1 3.5-2.5.8-4.2-2-6.4-3.2zm-.2.7c2 2.2 3.8 5 1.8 7-1.2 1.1-3 .7-3.4-.9-.6-2.2 1.2-4 1.6-6.1zm-.7 0c.2 2.2-1.4 4.7-3.6 4.4-1.6-.2-2.6-1.8-2-3.3.9-2.2 3.5-1.6 5.6-1.1zm-.1-.7c-2.6-.7-5.9-1.2-6.4-3.7-.3-1.6 1-3 2.6-2.8 2.4.3 2.8 3.6 3.8 6.5z"/></svg><span>ASTA</span>
@@ -25863,13 +26227,13 @@ html[data-page="asta"][data-theme="dawn"] .bc-vault__item {
       <button class="page-tab page-tab--dontoliver" id="ptab-dontoliver" type="button" role="tab" data-page-tab="dontoliver" aria-selected="false">
         <svg class="page-tab__ico page-tab__ico--nitrous" viewBox="0 0 20 20" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M3.2 17L6.1 3h3.2l2.9 8.7L14 3h2.8L13.9 17h-3.1L7.9 8.1 6 17H3.2z"/></svg><span>DON TOLIVER</span>
       </button>
-      <button class="page-tab" id="ptab-etherealmber" type="button" role="tab" data-page-tab="etherealmber" aria-selected="false">
-        <span class="page-tab__dia" aria-hidden="true"></span><span>ETHEREALMBER</span>
+      <button class="page-tab page-tab--eth" id="ptab-etherealmber" type="button" role="tab" data-page-tab="etherealmber" aria-selected="false">
+        <svg class="page-tab__ico page-tab__ico--eth" viewBox="0 0 64 64" width="14" height="14" aria-hidden="true"><rect x="4" y="4" width="56" height="56" fill="none" stroke="currentColor" stroke-width="5"/><path d="M19 17H45V24H27V29H42V35H27V40H45V47H19Z" fill="currentColor"/></svg><span>ETHEREALMBER</span>
       </button>
     </nav>
 
     <div class="nav__utils">
-      <button class="nav__icon-btn" id="theme-toggle-btn" type="button" aria-pressed="false" title="Switch between Celestia Night and Paimon Dawn (loading screen palette)" aria-label="Toggle Dawn or Night theme">
+      <button class="nav__icon-btn" id="theme-toggle-btn" type="button" aria-pressed="false" title="Switch light / dark theme for this page" aria-label="Toggle Dawn or Night theme">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         <span id="theme-toggle-lbl">Dawn</span>
       </button>
@@ -25905,6 +26269,7 @@ html[data-page="asta"][data-theme="dawn"] .bc-vault__item {
   <a class="gi-desktop-only-link" href="#showcase" data-go-page="genshin">Showcase &amp; Archive <small>7.3</small></a>
   <a class="gi-desktop-only-link" href="#dps" data-go-page="genshin">Team DPS Calculator <small>DPR</small></a>
   <a class="gi-desktop-only-link" href="#calendar" data-go-page="genshin" data-open-book="4">Countdowns &amp; Codes <small>LIVE</small></a>
+  <button type="button" class="mobile-menu__intro-btn" id="mobile-replay-intro-btn">&#8635; Replay Current Page Intro</button>
   <p class="mobile-menu__desk-note">3D Handbook, Wish Planner, Showcase &amp; DPS Calculator are available on Desktop / PC.</p>
 </div>
 
@@ -27092,13 +27457,31 @@ html[data-page="asta"][data-theme="dawn"] .bc-vault__item {
   </section>
 
   <!-- Signature dontoliver.com Bottom-Left Floating Frosted Utility Bar -->
-  <button id="dt-corner-hazmat" type="button" title="Hold or click to blast N₂O mist" aria-label="Hazmat spray technician — hold or click to spray nitrous">
-    <span class="dt-corner-hazmat__tip" aria-hidden="true">HOLD TO SPRAY N&#8322;O</span>
+  <button id="dt-corner-hazmat" type="button" title="Click and hold anywhere to spray N₂O" aria-label="Hazmat spray technician — click and hold anywhere to spray nitrous">
+    <span class="dt-corner-hazmat__tip" id="dt-spray-hint" aria-hidden="true">CLICK AND HOLD TO SPRAY</span>
     <span class="dt-man-rig" id="dt-man-rig" aria-hidden="true">
       <img
         id="dt-man-body"
         class="dt-man-body"
-        src="https://dontoliver.com/cdn/shop/t/17/assets/2e0f450578dbab2ddd99391b33c6de18.webp?v=14066899760794122141796010258"
+        src="https://dontoliver.com/cdn/shop/t/17/assets/29d4b22d5441ae0da38e80a0ae8be5d4.webp?v=91851096225430000281796010257"
+        alt=""
+        referrerpolicy="no-referrer"
+        decoding="async"
+        draggable="false"
+      />
+      <img
+        id="dt-man-horn"
+        class="dt-man-horn"
+        src="https://dontoliver.com/cdn/shop/t/17/assets/4a4e5524b1d65ceb29d78f62b3c93f45.webp?v=35497260147159122411796010257"
+        alt=""
+        referrerpolicy="no-referrer"
+        decoding="async"
+        draggable="false"
+      />
+      <img
+        id="dt-man-hand"
+        class="dt-man-hand"
+        src="https://dontoliver.com/cdn/shop/t/17/assets/3e82f101bade2ec16e07dbbf35a61aea.webp?v=81494425362346764431796010256"
         alt=""
         referrerpolicy="no-referrer"
         decoding="async"
@@ -35344,8 +35727,8 @@ const CONFIG = {
           window.__giPlaySkirkRift(null);
           return;
         }
-        if (curPg === 'etherealmber' && typeof window.__giReplayAtlasLockup === 'function') {
-          window.__giReplayAtlasLockup('eth-atlas-lockup');
+        if (curPg === 'etherealmber' && typeof window.__giPlayAtlasLoader === 'function') {
+          window.__giPlayAtlasLoader('ETHEREALMBER · SWISS COMMERCE ENGINE', null);
           return;
         }
         stopPaimonAudio(true);
@@ -35362,7 +35745,7 @@ const CONFIG = {
     };
     window.__giPlayPaimonTransition = function playPaimonTransition(onMidpoint) {
       try {
-        if (typeof window.__giIsDesktopRichFX === 'function' && !window.__giIsDesktopRichFX()) {
+        if (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           if (typeof onMidpoint === 'function') onMidpoint();
           return false;
         }
@@ -35428,7 +35811,11 @@ const CONFIG = {
       return true;
     };
 
-    if (root.classList.contains('is-loading')) startLoader();
+    if (root.classList.contains('is-loading') && (root.getAttribute('data-init-page') || 'genshin') === 'genshin') {
+      startLoader();
+    } else if (root.classList.contains('is-loading')) {
+      root.classList.remove('is-loading');
+    }
   }
 
   // ── Static hydration & Controls ──
@@ -39053,7 +39440,17 @@ const CONFIG = {
       if (!opts.silent) {
         if (typeof GenshinSFX !== 'undefined' && GenshinSFX.tab) GenshinSFX.tab();
         if (typeof showToast === 'function') {
-          showToast(target === 'dawn' ? 'Switched to Paimon Dawn theme' : 'Switched to Celestia Night theme');
+          (() => {
+        const pg = (document.documentElement && document.documentElement.getAttribute('data-page')) || 'genshin';
+        const labels = {
+          genshin:      target === 'dawn' ? 'Paimon Dawn' : 'Celestia Night',
+          skirk:        target === 'dawn' ? 'Stellar Frost' : 'Abyssal Rift',
+          asta:         target === 'dawn' ? 'Shonen Manga' : 'Five-Leaf Grimoire',
+          dontoliver:   target === 'dawn' ? 'Stuttgart Garage' : 'NITROUS Studio',
+          etherealmber: target === 'dawn' ? 'Etherealmber Light' : 'Etherealmber Noir'
+        };
+        showToast('Switched to ' + (labels[pg] || labels.genshin) + ' theme');
+      })();
         }
       }
       return true;
@@ -47690,7 +48087,8 @@ const CONFIG = {
     }
 
     function playAtlasLoader(label, onMidpoint) {
-      if (!isDesktopRichFX()) {
+      const rmAt = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (rmAt) {
         if (typeof onMidpoint === 'function') onMidpoint();
         return false;
       }
@@ -47738,7 +48136,8 @@ const CONFIG = {
     let riftActiveCleanup = null;
 
     function playSkirkRift(onMidpoint) {
-      if (!isDesktopRichFX() || typeof requestAnimationFrame !== 'function') {
+      const rmSk = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (rmSk || typeof requestAnimationFrame !== 'function') {
         if (typeof onMidpoint === 'function') onMidpoint();
         return false;
       }
@@ -48789,7 +49188,7 @@ const CONFIG = {
         ava: 'https://bclover.jp/assets/img/character/thum/main/asta.png',
         line: '“Black Meteorite!!”',
         sub: 'ブラックメテオライト!! · Rotates 4 studio JP skill-call .wav clips',
-        urls: [...BC_ASTA_POOLS['asta-meteorite'], 'https://animeclipsraw.fr/Download/9724/', BC_SPOKEN_MADADA],
+        urls: [...BC_ASTA_POOLS['asta-meteorite'], BC_SPOKEN_MADADA],
         poolId: 'asta-meteorite',
         fx: 'meteorite'
       },
@@ -48873,16 +49272,16 @@ const CONFIG = {
       }
     };
     const BC_SLASH_VOICE_MAP = {
-      grimoire:      'asta-cut3',
-      meteorite:     'asta-meteorite',
-      divider:       'asta-cut4',
-      dweller:       'asta-cut2',
-      causality:     'asta-cut3',
-      unite:         'asta-unite',
-      'true-union':  'asta-true-union',
-      zetten:        'asta-cut5',
-      equinox:       'asta-cut4',
-      'wizard-king': 'asta-wizard-king'
+      grimoire:      'asta-cut3',       // Stage 01: Base & Five-Leaf Grimoire (local studio .wav)
+      meteorite:     'asta-meteorite',  // Stage 02: Black Asta / Black Meteorite (local studio .wav)
+      divider:       'asta-cut1',       // Black Divider heavy slash
+      dweller:       'asta-madada',     // Demon-Dweller resolve slash
+      causality:     'asta-cut5',       // Demon-Destroyer Causality Break
+      unite:         'asta-unite',      // Stage 03: Devil Union (Unite!)
+      'true-union':  'asta-true-union', // Stage 04: True Devil Union (5-Horn)
+      zetten:        'asta-cut2',       // Stage 05: Partial + Zetten iaido
+      equinox:       'asta-cut4',       // Stage 06: Infinite Slash: Equinox
+      'wizard-king': 'asta-wizard-king' // Stage 07: 29th Wizard King
     };
 
     const LIEBE_WHISPERS = [
@@ -50656,11 +51055,7 @@ const CONFIG = {
       const fxBtn = byId('bc-form-fx-btn'); if (fxBtn) fxBtn.setAttribute('data-bc-fx', f.fx);
       document.querySelectorAll('[data-bc-form]').forEach((b) => { const on = b.getAttribute('data-bc-form') === key; b.classList.toggle('is-active', on); b.setAttribute('aria-selected', String(on)); });
       if (withFx) {
-        if (f.fx === 'unite' || f.fx === 'true-union' || f.fx === 'wizard-king') {
-          triggerSlashFx(f.fx, false);
-        } else {
-          triggerSlashFx(f.fx, true);
-        }
+        triggerSlashFx(f.fx, false);
       } else {
         BlackCloverSFX.swordDraw();
       }
@@ -52689,85 +53084,216 @@ const CONFIG = {
     };
 
     // ------------------------------------------------------------------------
-    // Interactive 3-layer Aiming Spray-Man + Press-and-Hold N2O Smoke Stream!
-    // (Exact genMeta pivot [0.7779, 0.374245] & mouth [0.355665, 0.534057])
+    // Official dontoliver.com 3-Layer Aiming Spray-Man + Press-and-Hold ANYWHERE!
+    // Exact genMeta.figures.aim coords:
+    //   horn.rect  = [0.320833, 0.36,   0.479167, 0.205]
+    //   horn.pivot = [0.7779,   0.374245]
+    //   horn.mouth = [0.355665, 0.534057]
+    //   hand.rect  = [0.679167, 0.3525, 0.175,    0.0575]
     // ------------------------------------------------------------------------
     const hazBtn = byId('dt-corner-hazmat');
     const manBody = byId('dt-man-body');
     const manHorn = byId('dt-man-horn');
     const manRig = byId('dt-man-rig');
+
+    function syncManAspect() {
+      if (manBody && manRig && manBody.naturalWidth > 0 && manBody.naturalHeight > 0) {
+        manRig.style.aspectRatio = manBody.naturalWidth + ' / ' + manBody.naturalHeight;
+      }
+    }
     if (manBody && hazBtn) {
+      if (manBody.complete && manBody.naturalWidth > 0) syncManAspect();
+      manBody.addEventListener('load', syncManAspect);
       manBody.addEventListener('error', () => {
-        const fbBody = 'https://dontoliver.com/cdn/shop/t/17/assets/29d4b22d5441ae0da38e80a0ae8be5d4.webp?v=91851096225430000281796010257';
-        if (manBody.src !== fbBody) manBody.src = fbBody;
+        if (manBody.src !== DT_ASSETS.figureSpray) {
+          hazBtn.classList.add('is-fallback');
+          manBody.src = DT_ASSETS.figureSpray;
+        }
+      }, { once: true });
+    }
+    if (manHorn && hazBtn) {
+      manHorn.addEventListener('error', () => {
+        hazBtn.classList.add('is-fallback');
+        if (manBody && manBody.src !== DT_ASSETS.figureSpray) manBody.src = DT_ASSETS.figureSpray;
       }, { once: true });
     }
 
-    let hornDeg = 0;
+    // Default resting pose aims coolly up-left (matching official dontoliver.com!)
+    let hornDeg = 52;
+    let targetHornDeg = 52;
     let sprayHeld = false;
+    let tapTailUntil = 0;
     let sprayPuffs = [];
+    let ambWisps = [];
     let sprayRaf = 0;
+    let hasSprayedOnce = false;
+
+    if (manHorn) manHorn.style.setProperty('--dt-horn-deg', hornDeg + 'deg');
+
+    function aimToward(clientX, clientY, immediate) {
+      if (!manHorn || !manRig || !manRig.getBoundingClientRect) return;
+      const r = manRig.getBoundingClientRect();
+      if (r.width < 12 || r.height < 12) return;
+      const px = r.left + r.width * 0.7779;
+      const py = r.top + r.height * 0.374245;
+      const baseDx = (0.355665 - 0.7779) * r.width;
+      const baseDy = (0.534057 - 0.374245) * r.height;
+      const baseAng = Math.atan2(baseDy, baseDx);
+      const curAng = Math.atan2(clientY - py, clientX - px);
+      let diff = ((curAng - baseAng) * 180) / Math.PI;
+      while (diff > 180) diff -= 360;
+      while (diff < -180) diff += 360;
+      // Full natural sweep: low-left (-18deg) up across visor to straight up-left (+92deg)
+      targetHornDeg = Math.max(-18, Math.min(92, diff));
+      if (immediate) {
+        hornDeg = targetHornDeg;
+        manHorn.style.setProperty('--dt-horn-deg', hornDeg.toFixed(1) + 'deg');
+      } else if (!sprayRaf && typeof requestAnimationFrame === 'function') {
+        sprayRaf = requestAnimationFrame(runSprayCanvas);
+      }
+    }
 
     function getNozzleMouth() {
-      if (!manRig || !manRig.getBoundingClientRect) return { x: (window.innerWidth || 1280) - 180, y: (window.innerHeight || 720) - 180, ang: -2.72 };
+      const W = window.innerWidth || 1280, H = window.innerHeight || 720;
+      if (!manRig || !manRig.getBoundingClientRect) return { x: W - 150, y: H - 170, ang: -2.35 };
       const r = manRig.getBoundingClientRect();
-      if (!r.width || !r.height) return { x: (window.innerWidth || 1280) - 180, y: (window.innerHeight || 720) - 180, ang: -2.72 };
-      // Exact left-facing white spray horn mouth on composite figureSpray cutout
-      const mx = r.left + r.width * 0.16;
-      const my = r.top + r.height * 0.44;
-      const ang = -2.76 + (hornDeg * Math.PI) / 180;
-      return { x: mx, y: my, ang };
+      if (!r.width || !r.height) return { x: W - 150, y: H - 170, ang: -2.35 };
+      const px = r.left + r.width * 0.7779;
+      const py = r.top + r.height * 0.374245;
+      const dx = (0.355665 - 0.7779) * r.width;
+      const dy = (0.534057 - 0.374245) * r.height;
+      const rad = (hornDeg * Math.PI) / 180;
+      const mx = px + dx * Math.cos(rad) - dy * Math.sin(rad);
+      const my = py + dx * Math.sin(rad) + dy * Math.cos(rad);
+      return { x: mx, y: my, ang: Math.atan2(my - py, mx - px) };
+    }
+
+    function spawnSprayJet(count, power) {
+      const nz = getNozzleMouth();
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dawn';
+      for (let k = 0; k < count; k++) {
+        const sp = (power || 1) * (8 + Math.random() * 14);
+        const spread = (Math.random() - 0.5) * 0.36;
+        const a = nz.ang + spread;
+        sprayPuffs.push({
+          x: nz.x + (Math.random() - 0.5) * 8,
+          y: nz.y + (Math.random() - 0.5) * 8,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp - 0.35,
+          r: 18 + Math.random() * 24,
+          grow: 2.3 + Math.random() * 1.9,
+          life: 1,
+          decay: 0.0085 + Math.random() * 0.0075,
+          wobble: Math.random() * Math.PI * 2,
+          dark: isDark
+        });
+      }
+      if (sprayPuffs.length > 260) sprayPuffs.splice(0, sprayPuffs.length - 260);
+    }
+
+    function ensureAmbWisps(W, H) {
+      if (ambWisps.length || isRm()) return;
+      for (let i = 0; i < 8; i++) {
+        ambWisps.push({
+          x: Math.random() * W,
+          y: H * (0.22 + Math.random() * 0.72),
+          r: 140 + Math.random() * 170,
+          vx: -0.22 - Math.random() * 0.26,
+          vy: (Math.random() - 0.5) * 0.12,
+          a: 0.09 + Math.random() * 0.08
+        });
+      }
     }
 
     function runSprayCanvas() {
       sprayRaf = 0;
+      const onDt = document.documentElement.getAttribute('data-page') === 'dontoliver';
+      if (!onDt) { sprayPuffs = []; return; }
+
+      // Smooth spring follow for horn rotation
+      if (manHorn && Math.abs(targetHornDeg - hornDeg) > 0.08) {
+        hornDeg += (targetHornDeg - hornDeg) * 0.24;
+        manHorn.style.setProperty('--dt-horn-deg', hornDeg.toFixed(1) + 'deg');
+      }
+
       const cvs = byId('dt-smoke-canvas');
       if (!cvs || !cvs.getContext) { sprayPuffs = []; return; }
+      const isMob = (window.innerWidth || 1280) < 769;
       const W = window.innerWidth || 1280, H = window.innerHeight || 720;
       if (cvs.width !== W || cvs.height !== H) { cvs.width = W; cvs.height = H; }
       const ctx = cvs.getContext('2d');
       ctx.clearRect(0, 0, W, H);
 
-      if (sprayHeld && isFxOn()) {
-        const nz = getNozzleMouth();
-        for (let k = 0; k < 4; k++) {
-          const sp = 5.5 + Math.random() * 9.5;
-          const a = nz.ang + (Math.random() - 0.5) * 0.42;
-          sprayPuffs.push({
-            x: nz.x, y: nz.y,
-            vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 0.4,
-            r: 18 + Math.random() * 20,
-            life: 1,
-            decay: 0.011 + Math.random() * 0.010
-          });
-        }
+      const fxOk = isFxOn();
+      const now = Date.now();
+      const activelySpraying = sprayHeld || now < tapTailUntil;
+      if (activelySpraying && fxOk) {
+        spawnSprayJet(isMob ? 3 : 6, isMob ? 0.85 : 1.08);
       }
 
+      // Soft ambient studio concrete wisps (like official dontoliver.com)
+      if (fxOk && !isRm()) {
+        ensureAmbWisps(W, H);
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dawn';
+        ambWisps.forEach((w) => {
+          w.x += w.vx; w.y += w.vy;
+          if (w.x + w.r < -40) w.x = W + w.r + 20;
+          const g = ctx.createRadialGradient(w.x, w.y, 0, w.x, w.y, w.r);
+          const c = isDark ? '186,214,255' : '255,255,255';
+          g.addColorStop(0, 'rgba(' + c + ',' + (isDark ? w.a * 0.35 : w.a).toFixed(3) + ')');
+          g.addColorStop(1, 'rgba(' + c + ',0)');
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(w.x, w.y, w.r, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+
+      // Dense volumetric N2O smoke puffs (#fff lit core + cool rgb(198,200,203) shadow rim)
       sprayPuffs = sprayPuffs.filter((p) => {
-        p.x += p.vx; p.y += p.vy;
-        p.vx *= 0.968; p.vy *= 0.968; p.vy -= 0.06;
-        p.r += 2.2;
+        p.wobble += 0.08;
+        p.x += p.vx + Math.sin(p.wobble) * 0.35;
+        p.y += p.vy + Math.cos(p.wobble * 0.7) * 0.25;
+        p.vx *= 0.962;
+        p.vy *= 0.962;
+        p.vy -= 0.08;
+        p.r += p.grow;
         p.life -= p.decay;
         if (p.life <= 0) return false;
-        const al = Math.min(0.72, p.life * 0.56);
-        const g = ctx.createRadialGradient(p.x - p.r * 0.16, p.y - p.r * 0.16, 0, p.x, p.y, p.r);
-        g.addColorStop(0, 'rgba(255,255,255,' + al.toFixed(3) + ')');
-        g.addColorStop(0.58, 'rgba(225,227,229,' + (al * 0.72).toFixed(3) + ')');
-        g.addColorStop(1, 'rgba(198,200,203,0)');
+        const fade = Math.min(1, p.life * 1.45);
+        const al = Math.min(0.76, fade * 0.60);
+        const g = ctx.createRadialGradient(p.x - p.r * 0.18, p.y - p.r * 0.18, 0, p.x, p.y, p.r);
+        if (p.dark) {
+          g.addColorStop(0, 'rgba(225,240,255,' + (al * 0.58).toFixed(3) + ')');
+          g.addColorStop(0.55, 'rgba(148,185,230,' + (al * 0.26).toFixed(3) + ')');
+          g.addColorStop(1, 'rgba(100,130,180,0)');
+        } else {
+          g.addColorStop(0, 'rgba(255,255,255,' + al.toFixed(3) + ')');
+          g.addColorStop(0.52, 'rgba(236,238,240,' + (al * 0.78).toFixed(3) + ')');
+          g.addColorStop(0.82, 'rgba(198,200,203,' + (al * 0.34).toFixed(3) + ')');
+          g.addColorStop(1, 'rgba(198,200,203,0)');
+        }
         ctx.fillStyle = g;
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
         return true;
       });
 
-      if ((sprayHeld || sprayPuffs.length > 0) && typeof requestAnimationFrame === 'function') {
+      const needsMore = activelySpraying || sprayPuffs.length > 0 || Math.abs(targetHornDeg - hornDeg) > 0.1 || (fxOk && !isRm());
+      if (needsMore && typeof requestAnimationFrame === 'function') {
         sprayRaf = requestAnimationFrame(runSprayCanvas);
       }
     }
 
-    function startSpray() {
+    function startSpray(clientX, clientY) {
+      if (typeof clientX === 'number' && typeof clientY === 'number') aimToward(clientX, clientY, false);
+      if (!hasSprayedOnce) {
+        hasSprayedOnce = true;
+        hazBtn && hazBtn.classList.add('has-sprayed');
+      }
+      // Guarantee visible pressurized blast even on a fast tap/click!
+      tapTailUntil = Math.max(tapTailUntil, Date.now() + 460);
       if (sprayHeld) return;
       sprayHeld = true;
       hazBtn && hazBtn.classList.add('is-spraying');
+      if (isFxOn()) spawnSprayJet(16, 1.15);
       NitrousSFX.blastStart();
       if (!sprayRaf && typeof requestAnimationFrame === 'function') sprayRaf = requestAnimationFrame(runSprayCanvas);
     }
@@ -52779,26 +53305,38 @@ const CONFIG = {
     }
     function quickBurstSpray() {
       if (!isFxOn()) return;
-      const nz = getNozzleMouth();
-      for (let i = 0; i < 26; i++) {
-        const sp = 5 + Math.random() * 13;
-        const a = nz.ang + (Math.random() - 0.5) * 0.65;
-        sprayPuffs.push({
-          x: nz.x, y: nz.y,
-          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 0.5,
-          r: 22 + Math.random() * 28,
-          life: 1,
-          decay: 0.012 + Math.random() * 0.011
-        });
-      }
+      tapTailUntil = Math.max(tapTailUntil, Date.now() + 520);
+      spawnSprayJet(28, 1.25);
       if (!sprayRaf && typeof requestAnimationFrame === 'function') sprayRaf = requestAnimationFrame(runSprayCanvas);
     }
 
+    // Start ambient studio wisps automatically on #dontoliver
+    const startAmbOnEnter = () => {
+      if (document.documentElement.getAttribute('data-page') === 'dontoliver' && !sprayRaf && typeof requestAnimationFrame === 'function') {
+        sprayRaf = requestAnimationFrame(runSprayCanvas);
+      }
+    };
+    const prevEnter2 = window.__giOnDonToliverEnter;
+    window.__giOnDonToliverEnter = () => {
+      if (typeof prevEnter2 === 'function') { try { prevEnter2(); } catch {} }
+      startAmbOnEnter();
+    };
+    if (document.documentElement.getAttribute('data-page') === 'dontoliver') startAmbOnEnter();
+
+    // OG dontoliver.com mechanic: CLICK/TAP & HOLD *ANYWHERE* that is NOT a button/link/control!
+    const INTERACTIVE_BLOCK_SEL = 'a, button:not(#dt-corner-hazmat), input, select, textarea, label, summary, iframe, [role="tab"], [role="button"]:not(#dt-corner-hazmat), [role="menuitem"], .dt-swatch, .dt-ed-media, .dt-vid-card, .dt-modal__panel, #site-nav, #mobile-menu, #dt-dock, #dt-menu-pop, #dt-loader-veil, #legal-modal';
+    document.addEventListener('pointerdown', (e) => {
+      if (document.documentElement.getAttribute('data-page') !== 'dontoliver') return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      const veil = byId('dt-loader-veil');
+      if (veil && !veil.hidden) return;
+      const target = e.target;
+      const onHaz = Boolean(target && target.closest && target.closest('#dt-corner-hazmat'));
+      if (!onHaz && target && target.closest && target.closest(INTERACTIVE_BLOCK_SEL)) return;
+      startSpray(e.clientX, e.clientY);
+    }, { passive: true });
+
     if (hazBtn) {
-      hazBtn.addEventListener('pointerdown', (e) => {
-        if (e && e.button && e.button !== 0) return;
-        startSpray();
-      });
       hazBtn.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') { quickBurstSpray(); NitrousSFX.purge(); }
       });
@@ -52807,28 +53345,22 @@ const CONFIG = {
     document.addEventListener('pointercancel', endSpray, { passive: true });
     window.addEventListener('blur', () => { endSpray(); stopRoomAmb(); }, { passive: true });
 
-    // Live horn aiming + official 96px HUD dock proximity fade!
+    // Live horn aiming (desktop mouse + mobile drag!) + official 96px HUD dock proximity fade
     const dockEl = byId('dt-dock');
-    document.addEventListener('pointermove', (e) => {
+    const onMoveAim = (e) => {
       if (document.documentElement.getAttribute('data-page') !== 'dontoliver') return;
-      // 1. Dock 96px proximity highlight
-      if (dockEl && dockEl.getBoundingClientRect) {
+      if (dockEl && dockEl.getBoundingClientRect && e.pointerType !== 'touch') {
         const dr = dockEl.getBoundingClientRect();
         const dx = Math.max(dr.left - e.clientX, 0, e.clientX - dr.right);
         const dy = Math.max(dr.top - e.clientY, 0, e.clientY - dr.bottom);
         dockEl.classList.toggle('is-near', Math.hypot(dx, dy) <= 96);
       }
-      // 2. Subtle natural aim lean & spray trajectory toward mouse cursor
-      if (manRig && !isRm() && manRig.getBoundingClientRect) {
-        const r = manRig.getBoundingClientRect();
-        if (r.width > 10 && r.height > 10) {
-          const cy = r.top + r.height * 0.45;
-          const normY = Math.max(-1, Math.min(1, (e.clientY - cy) / Math.max(260, window.innerHeight * 0.6)));
-          hornDeg = -normY * 18;
-          manRig.style.setProperty('--dt-man-tilt', (normY * -2.6).toFixed(2) + 'deg');
-        }
+      if (!isRm() && typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+        aimToward(e.clientX, e.clientY, false);
       }
-    }, { passive: true });
+    };
+    document.addEventListener('pointermove', onMoveAim, { passive: true });
+    document.addEventListener('mousemove', onMoveAim, { passive: true });
 
     // Delegated official SFX on EVERY hover & click across #dontoliver
     document.addEventListener('pointerover', (e) => {
@@ -53145,6 +53677,95 @@ const CONFIG = {
   const stopAllBtn = byId('bc-stop-all-vo');
   if (stopAllBtn) stopAllBtn.addEventListener('click', stopVaultAudio);
   window.__bcAstaVaultApi = { count: allClips.length, renderVault, stopVaultAudio };
+
+  // --------------------------------------------------------------------------
+  // C. Per-Page Initial Reload Loading State (shows the active page's OWN loader!)
+  // --------------------------------------------------------------------------
+  const initPg = root.getAttribute('data-init-page') || root.getAttribute('data-page') || 'genshin';
+  const isRmBoot = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!isRmBoot && initPg !== 'genshin') {
+    setTimeout(() => {
+      let launched = false;
+      try {
+        if (initPg === 'dontoliver' && typeof window.__giPlayDonToliverLoader === 'function') {
+          launched = Boolean(window.__giPlayDonToliverLoader(null));
+        } else if (initPg === 'asta' && typeof window.__giPlayAstaLoader === 'function') {
+          launched = Boolean(window.__giPlayAstaLoader(null));
+        } else if (initPg === 'skirk' && typeof window.__giPlaySkirkRift === 'function') {
+          launched = Boolean(window.__giPlaySkirkRift(null));
+        } else if (initPg === 'etherealmber' && typeof window.__giPlayAtlasLoader === 'function') {
+          launched = Boolean(window.__giPlayAtlasLoader('ETHEREALMBER · SWISS COMMERCE ENGINE', null));
+        }
+      } catch {}
+      if (!launched) {
+        root.classList.remove('gi-veil-active');
+        root.classList.add('gi-stage-reveal');
+        setTimeout(() => root.classList.remove('gi-stage-reveal'), 900);
+      }
+      setTimeout(() => {
+        if (!anyLoaderOpen() && root.classList.contains('gi-veil-active')) {
+          root.classList.remove('gi-veil-active');
+          root.classList.add('gi-stage-reveal');
+          setTimeout(() => root.classList.remove('gi-stage-reveal'), 900);
+        }
+      }, 2400);
+    }, 30);
+  }
+
+  // Mobile Menu "Replay Current Page Intro" button
+  const mobIntroBtn = byId('mobile-replay-intro-btn');
+  if (mobIntroBtn) {
+    mobIntroBtn.addEventListener('click', () => {
+      const mm = byId('mobile-menu');
+      if (mm) mm.hidden = true;
+      root.classList.remove('menu-open');
+      const deskIntro = byId('replay-loader-btn');
+      if (deskIntro && deskIntro.click) deskIntro.click();
+    });
+  }
+
+  // Make Skirk rift tap/click-to-skip friendly on phones & desktop
+  const skWhisper = byId('skirk-rift-whisper');
+  const skCvs = byId('skirk-rift-canvas');
+  [skWhisper, skCvs].forEach((el) => {
+    if (!el) return;
+    el.addEventListener('click', () => {
+      if (skCvs) skCvs.hidden = true;
+      if (skWhisper) skWhisper.hidden = true;
+      syncVeilState();
+    });
+  });
+
+  // --------------------------------------------------------------------------
+  // D. Anti-Copy, Anti-Drag & Anti-Right-Click Protection (keeps inputs usable)
+  // --------------------------------------------------------------------------
+  const isEditable = (el) => {
+    if (!el || !el.closest) return false;
+    return Boolean(el.closest('input, textarea, select, [contenteditable="true"]'));
+  };
+  document.addEventListener('contextmenu', (e) => {
+    if (!isEditable(e.target)) e.preventDefault();
+  }, { capture: true });
+  document.addEventListener('copy', (e) => {
+    if (!isEditable(e.target)) e.preventDefault();
+  }, { capture: true });
+  document.addEventListener('cut', (e) => {
+    if (!isEditable(e.target)) e.preventDefault();
+  }, { capture: true });
+  document.addEventListener('selectstart', (e) => {
+    if (!isEditable(e.target)) e.preventDefault();
+  }, { capture: true });
+  document.addEventListener('dragstart', (e) => {
+    if (!isEditable(e.target)) e.preventDefault();
+  }, { capture: true });
+  document.addEventListener('keydown', (e) => {
+    if (isEditable(e.target)) return;
+    const k = String(e.key || '').toLowerCase();
+    const mod = e.ctrlKey || e.metaKey;
+    if (k === 'f12') { e.preventDefault(); return; }
+    if (mod && e.shiftKey && (k === 'i' || k === 'j' || k === 'c' || k === 'k')) { e.preventDefault(); return; }
+    if (mod && (k === 'c' || k === 'x' || k === 'u' || k === 's' || k === 'a' || k === 'p')) { e.preventDefault(); }
+  }, { capture: true });
 })();
 </script>
 <script id="gi-cursor-runtime">
