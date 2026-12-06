@@ -18229,6 +18229,647 @@ body.theme-dawn .skirk-btn--rift {
   .brand--teyvat .brand__inv { display: none; }
 }
 
+
+/* ═══ PR #32: SMART 4-ITEM SHOWCASE MOVER, MATCHED TOPBAR+SIDEBAR SCROLL/HOVER, BRAND SEPARATION & 4 LOADERS ═══ */
+
+/* 1. Smart 4-Item Character & Weapon Showcase Switcher (fixes image-185.png) */
+@keyframes sc-slide-next {
+  from { opacity: 0.25; transform: translateX(18px); }
+  to   { opacity: 1;    transform: translateX(0); }
+}
+@keyframes sc-slide-prev {
+  from { opacity: 0.25; transform: translateX(-18px); }
+  to   { opacity: 1;    transform: translateX(0); }
+}
+.csg-switcher,
+.sc-weap-switcher {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  column-gap: 14px !important;
+  row-gap: 10px !important;
+  width: 100% !important;
+  padding: 14px 16px 12px !important;
+  box-sizing: border-box !important;
+}
+.csg-switcher__nav {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+#csg-thumbs-row,
+#sc-weap-thumbs-row {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  grid-template-rows: auto !important;
+  gap: 11px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  padding: 3px 1px !important;
+  overflow: visible !important;
+}
+#csg-thumbs-row.is-slide-next,
+#sc-weap-thumbs-row.is-slide-next {
+  animation: sc-slide-next 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+#csg-thumbs-row.is-slide-prev,
+#sc-weap-thumbs-row.is-slide-prev {
+  animation: sc-slide-prev 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+/* Strict overflow/ellipsis containment so long names like "Yumemizuki Mizuki" NEVER clip pill border */
+#csg-thumbs-row .sc-thumb.csg-char-pill,
+#sc-weap-thumbs-row .wsg-pill {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  padding: 8px 12px 8px 8px !important;
+  box-sizing: border-box !important;
+}
+#csg-thumbs-row .csg-char-pill__ava,
+#sc-weap-thumbs-row .wsg-pill__iconbox {
+  flex: 0 0 auto !important;
+}
+#csg-thumbs-row .csg-char-pill__meta,
+#sc-weap-thumbs-row .wsg-pill__meta {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  flex: 1 1 0% !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+}
+#csg-thumbs-row .csg-char-pill__name,
+#sc-weap-thumbs-row .wsg-pill__meta strong {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  text-align: left !important;
+  line-height: 1.2 !important;
+}
+#csg-thumbs-row .csg-char-pill__el,
+#sc-weap-thumbs-row .wsg-pill__meta small {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  text-align: left !important;
+}
+.sc-smart-pager {
+  grid-column: 1 / -1 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(216, 195, 148, 0.14);
+}
+.sc-smart-pager[hidden] {
+  display: none !important;
+}
+.sc-smart-pager__step,
+.sc-smart-pager__pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 25px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 10.2px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(216, 195, 148, 0.22);
+  color: rgba(228, 224, 212, 0.78);
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.16s ease;
+}
+.sc-smart-pager__step {
+  padding: 0 8px;
+  font-size: 11px;
+}
+.sc-smart-pager__step:hover:not(:disabled),
+.sc-smart-pager__pill:hover {
+  background: rgba(216, 195, 148, 0.14);
+  border-color: rgba(226, 204, 152, 0.56);
+  color: #fff6e0;
+  transform: translateY(-1px);
+}
+.sc-smart-pager__step:disabled {
+  opacity: 0.34;
+  pointer-events: none;
+}
+.sc-smart-pager__pill.is-active {
+  background: linear-gradient(180deg, rgba(143, 241, 255, 0.2), rgba(216, 195, 148, 0.2));
+  border-color: rgba(158, 236, 255, 0.72);
+  color: #f3fbff;
+  box-shadow: 0 0 12px rgba(120, 224, 255, 0.18);
+}
+.sc-smart-pager__pill.is-active::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: #8ff1ff;
+  flex: none;
+}
+.sc-smart-pager__info {
+  margin-left: 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(216, 195, 148, 0.72);
+}
+html[data-theme="dawn"] .sc-smart-pager {
+  border-top-color: rgba(138, 106, 48, 0.18);
+}
+html[data-theme="dawn"] .sc-smart-pager__step,
+html[data-theme="dawn"] .sc-smart-pager__pill {
+  background: rgba(255, 252, 245, 0.85);
+  border-color: rgba(148, 114, 54, 0.28);
+  color: #483820;
+}
+html[data-theme="dawn"] .sc-smart-pager__pill.is-active {
+  background: linear-gradient(180deg, #ecd8ab, #dfbe7e);
+  border-color: #8f6b28;
+  color: #201608;
+  box-shadow: 0 2px 10px rgba(120, 88, 30, 0.18);
+}
+html[data-theme="dawn"] .sc-smart-pager__pill.is-active::before {
+  background: #3a270b;
+}
+html[data-theme="dawn"] .sc-smart-pager__info {
+  color: #6b5228;
+}
+@media (max-width: 1020px) {
+  .csg-switcher,
+  .sc-weap-switcher {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  #csg-thumbs-row,
+  #sc-weap-thumbs-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 520px) {
+  #csg-thumbs-row,
+  #sc-weap-thumbs-row {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* 2. Unified Floating Topbar + Floating Sidebar Scroll-Direction & Edge-Hover Behavior (Desktop) */
+.subnav-hover-zone {
+  display: none;
+}
+@media (min-width: 769px) and (hover: hover) {
+  .nav-hover-zone {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 46px !important;
+    z-index: 57 !important;
+    pointer-events: auto !important;
+  }
+  .subnav-hover-zone:not(.spa-hidden) {
+    display: block;
+    position: fixed;
+    left: 0;
+    top: 12vh;
+    bottom: 12vh;
+    width: 34px;
+    z-index: 53;
+    pointer-events: auto;
+  }
+  header.nav#site-nav {
+    transition:
+      top 0.30s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.30s cubic-bezier(0.22, 1, 0.36, 1),
+      min-height 0.30s cubic-bezier(0.22, 1, 0.36, 1),
+      padding 0.30s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.26s ease,
+      border-color 0.24s ease,
+      background 0.26s ease,
+      box-shadow 0.28s ease,
+      transform 0.30s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) {
+    opacity: 0.78;
+    transform: translateX(-50%) translateY(-2px) scale(0.97) !important;
+  }
+  header.nav#site-nav.is-peek,
+  header.nav#site-nav:hover,
+  header.nav#site-nav:focus-within,
+  header.nav#site-nav.is-scroll-up {
+    opacity: 1 !important;
+    transform: translateX(-50%) translateY(0) scale(1) !important;
+  }
+
+  /* Sidebar matching scroll-down minimize / scroll-up reveal / left-edge hover expand */
+  nav.gi-subnav#gi-subnav:not(.spa-hidden):not([hidden]) {
+    transition:
+      width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      left 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      padding 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.26s ease,
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.26s ease,
+      border-color 0.24s ease,
+      background 0.26s ease !important;
+  }
+  nav.gi-subnav#gi-subnav.is-compact:not(.is-peek):not(:hover):not(:focus-within):not(.spa-hidden) {
+    left: 6px !important;
+    width: 40px !important;
+    padding: 6px 3px !important;
+    opacity: 0.50 !important;
+    border-radius: 14px !important;
+    border-color: rgba(216, 195, 148, 0.20) !important;
+    transform: translateY(-50%) scale(0.95) !important;
+    box-shadow: 0 8px 20px rgba(2, 6, 16, 0.32) !important;
+  }
+  nav.gi-subnav#gi-subnav.is-compact:not(.is-peek):not(:hover):not(:focus-within):not(.spa-hidden) .gi-subnav__link {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    justify-content: center !important;
+  }
+  nav.gi-subnav#gi-subnav.is-compact:not(.is-peek):not(:hover):not(:focus-within):not(.spa-hidden) .gi-subnav__lbl {
+    opacity: 0 !important;
+    max-width: 0 !important;
+  }
+  nav.gi-subnav#gi-subnav.is-peek:not(.spa-hidden),
+  nav.gi-subnav#gi-subnav:hover:not(.spa-hidden),
+  nav.gi-subnav#gi-subnav:focus-within:not(.spa-hidden) {
+    left: 14px !important;
+    width: 192px !important;
+    opacity: 1 !important;
+    transform: translateY(-50%) scale(1) !important;
+    border-color: rgba(226, 202, 148, 0.54) !important;
+    background: rgba(12, 18, 31, 0.95) !important;
+    box-shadow:
+      0 22px 52px rgba(2, 6, 18, 0.62),
+      0 0 0 1px rgba(226, 202, 148, 0.14),
+      inset 0 1px 0 rgba(255, 248, 224, 0.16) !important;
+  }
+  nav.gi-subnav#gi-subnav.is-peek:not(.spa-hidden) .gi-subnav__lbl,
+  nav.gi-subnav#gi-subnav:hover:not(.spa-hidden) .gi-subnav__lbl,
+  nav.gi-subnav#gi-subnav:focus-within:not(.spa-hidden) .gi-subnav__lbl {
+    opacity: 1 !important;
+    max-width: 140px !important;
+  }
+  html[data-theme="dawn"] nav.gi-subnav#gi-subnav.is-peek:not(.spa-hidden),
+  html[data-theme="dawn"] nav.gi-subnav#gi-subnav:hover:not(.spa-hidden),
+  html[data-theme="dawn"] nav.gi-subnav#gi-subnav:focus-within:not(.spa-hidden) {
+    background: rgba(252, 248, 239, 0.96) !important;
+    border-color: rgba(154, 118, 52, 0.50) !important;
+    box-shadow: 0 18px 42px rgba(62, 46, 20, 0.18) !important;
+  }
+  html[data-theme="dawn"] nav.gi-subnav#gi-subnav.is-compact:not(.is-peek):not(:hover):not(:focus-within):not(.spa-hidden) {
+    opacity: 0.56 !important;
+  }
+}
+
+/* 3. Brand Separation: Atlas Translation Independent Stage & Distinct Blue Loader (#at-loader-veil) */
+.eth-card__btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.at-btn-ico {
+  border-radius: 4px;
+  display: inline-block;
+  flex: none;
+}
+.at-brand-stage {
+  position: relative;
+  min-height: 174px;
+  border-radius: 16px;
+  padding: 24px 18px 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 38%, rgba(66, 133, 244, 0.22), rgba(10, 18, 34, 0.96) 72%);
+  border: 1px solid rgba(96, 174, 255, 0.30);
+}
+.at-brand-stage__grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(122, 188, 255, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+.at-brand-stage__flow {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.at-brand-stage__hub {
+  width: 78px;
+  height: 78px;
+  border-radius: 18px;
+  padding: 8px;
+  background: rgba(14, 26, 46, 0.92);
+  border: 1px solid rgba(114, 188, 255, 0.50);
+  box-shadow: 0 12px 28px rgba(18, 72, 168, 0.34);
+  display: grid;
+  place-items: center;
+}
+.at-brand-stage__hub img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.at-lang-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 68px;
+  padding: 8px 11px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(124, 192, 255, 0.28);
+  color: #dbeaff;
+}
+.at-lang-chip.is-out {
+  background: rgba(66, 133, 244, 0.18);
+  border-color: rgba(116, 188, 255, 0.56);
+}
+.at-lang-chip span {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  opacity: 0.78;
+}
+.at-lang-chip em {
+  font-style: normal;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.at-flow-arrow {
+  color: #78bdff;
+  font-weight: 700;
+  font-size: 15px;
+}
+.at-brand-stage__scripts {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+}
+.at-brand-stage__scripts span {
+  font-family: var(--mono);
+  font-size: 9.2px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(66, 133, 244, 0.14);
+  border: 1px solid rgba(116, 188, 255, 0.24);
+  color: #a6d2ff;
+}
+.at-brand-stage__meta {
+  position: absolute;
+  bottom: 9px;
+  left: 10px;
+  right: 10px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: rgba(176, 210, 248, 0.58);
+}
+html[data-theme="dawn"] .at-brand-stage {
+  background: radial-gradient(circle at 50% 36%, rgba(66, 133, 244, 0.14), #edf3fc 74%);
+  border-color: rgba(42, 108, 206, 0.28);
+}
+html[data-theme="dawn"] .at-brand-stage__hub {
+  background: #ffffff;
+  border-color: rgba(42, 108, 206, 0.36);
+  box-shadow: 0 10px 24px rgba(32, 82, 168, 0.14);
+}
+html[data-theme="dawn"] .at-lang-chip {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(42, 108, 206, 0.26);
+  color: #163058;
+}
+html[data-theme="dawn"] .at-lang-chip.is-out {
+  background: rgba(66, 133, 244, 0.14);
+}
+html[data-theme="dawn"] .at-flow-arrow { color: #2468d0; }
+html[data-theme="dawn"] .at-brand-stage__scripts span {
+  background: rgba(42, 108, 206, 0.10);
+  color: #1b4e9c;
+}
+html[data-theme="dawn"] .at-brand-stage__meta { color: #45628c; }
+
+/* Distinct Atlas Translation Loading Screen (#at-loader-veil) */
+@keyframes at-orbit-cw  { to { transform: rotate(360deg); } }
+@keyframes at-orbit-ccw { to { transform: rotate(-360deg); } }
+@keyframes at-float-pop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-3px) scale(1.04); }
+}
+.atlas-loader-veil__hint,
+.at-loader-veil__hint {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.42;
+}
+.at-loader-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 99989;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 42%, #112445 0%, #091224 58%, #060b16 100%);
+  color: #eef5ff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.at-loader-veil[hidden] { display: none !important; }
+.at-loader-veil.is-open { opacity: 1; pointer-events: auto; }
+html[data-theme="dawn"] .at-loader-veil {
+  background: radial-gradient(circle at 50% 42%, #e9f2ff 0%, #f5f9ff 65%, #e4eefb 100%);
+  color: #122746;
+}
+.at-loader-veil__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  padding: 28px 34px;
+  text-align: center;
+}
+.at-loader-veil__orbit {
+  position: relative;
+  width: 122px;
+  height: 122px;
+  display: grid;
+  place-items: center;
+}
+.at-loader-veil__ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid transparent;
+}
+.at-loader-veil__ring--outer {
+  inset: 0;
+  border-top-color: #5ca9ff;
+  border-right-color: rgba(92, 169, 255, 0.35);
+  animation: at-orbit-cw 1.15s linear infinite;
+}
+.at-loader-veil__ring--inner {
+  inset: 11px;
+  border-bottom-color: #93ccff;
+  border-left-color: rgba(147, 204, 255, 0.28);
+  animation: at-orbit-ccw 1.55s linear infinite;
+}
+.at-loader-veil__logo {
+  position: relative;
+  z-index: 1;
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  animation: at-float-pop 1.4s ease-in-out infinite;
+}
+.at-loader-veil__glyph {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 13px;
+  background: #3b82f6;
+  color: #ffffff;
+  border: 2px solid #0b162c;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.45);
+}
+html[data-theme="dawn"] .at-loader-veil__glyph { border-color: #eef5ff; }
+.at-loader-veil__title {
+  font-family: 'Outfit', var(--sans), sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.at-loader-veil__sub {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  color: #7dc0ff;
+}
+html[data-theme="dawn"] .at-loader-veil__sub { color: #205cb8; }
+.at-loader-veil__bar {
+  width: 210px;
+  height: 3px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(92, 169, 255, 0.22);
+}
+.at-loader-veil__bar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #7cc6ff);
+  transform: translateX(-100%);
+}
+.at-loader-veil.is-playing .at-loader-veil__bar i {
+  animation: atlas-bar-sweep 0.86s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 4. Upgraded Authentic Genshin Skirk Voice-Line Subtitle Box + Impact Micro-Shake */
+@keyframes skirk-impact-shake {
+  0%   { transform: translate3d(0, 0, 0); }
+  18%  { transform: translate3d(-5px, 3px, 0); }
+  36%  { transform: translate3d(4px, -3px, 0); }
+  56%  { transform: translate3d(-3px, -2px, 0); }
+  78%  { transform: translate3d(2px, 1px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+.skirk-page.is-rift-impact {
+  animation: skirk-impact-shake 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.skirk-rift-whisper__box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 34px;
+  text-align: center;
+  border-top: 1px solid rgba(154, 232, 255, 0.42);
+  border-bottom: 1px solid rgba(188, 134, 255, 0.42);
+  background: linear-gradient(90deg, rgba(6, 5, 18, 0) 0%, rgba(10, 8, 28, 0.72) 22%, rgba(10, 8, 28, 0.72) 78%, rgba(6, 5, 18, 0) 100%);
+  transform: translateY(8px) scale(0.96);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.skirk-rift-whisper.is-show .skirk-rift-whisper__box {
+  transform: translateY(0) scale(1);
+}
+.skirk-rift-whisper__tag {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  padding-left: 0.32em;
+  color: #c89eff;
+}
+.skirk-rift-whisper__line {
+  font-family: var(--serif) !important;
+  font-size: clamp(22px, 3.2vw, 40px) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.14em !important;
+  padding-left: 0.14em !important;
+  color: #f4fcff !important;
+  text-shadow: 0 0 24px rgba(106, 228, 255, 0.9), 0 0 46px rgba(164, 98, 255, 0.65) !important;
+}
+.skirk-rift-whisper__sub {
+  font-size: 12.5px;
+  letter-spacing: 0.24em;
+  color: rgba(190, 232, 255, 0.78);
+}
+.paimon-loader.is-quick-switch .paimon-loader__tap,
+.paimon-loader.is-quick-switch .paimon-loader__mob-note {
+  display: none !important;
+}
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
+  .at-loader-veil,
+  .subnav-hover-zone {
+    display: none !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -18548,18 +19189,48 @@ body.theme-dawn .skirk-btn--rift {
 <a class="skip" href="#main">Skip to content</a>
 
 <canvas id="skirk-rift-canvas" class="skirk-rift-canvas" aria-hidden="true" hidden></canvas>
-<div id="skirk-rift-whisper" class="skirk-rift-whisper" aria-hidden="true" hidden><span>INTO THE VOID</span></div>
+<div id="skirk-rift-whisper" class="skirk-rift-whisper" aria-hidden="true" hidden>
+  <div class="skirk-rift-whisper__box">
+    <em class="skirk-rift-whisper__tag" id="skirk-rift-tag">SKIRK &middot; HAVOC: RUIN</em>
+    <span class="skirk-rift-whisper__line" id="skirk-rift-line">&ldquo;Into the void.&rdquo;</span>
+    <small class="skirk-rift-whisper__sub" id="skirk-rift-sub">淵海に沈め。</small>
+  </div>
+</div>
+<!-- Official Etherealmber / Atlas Commerce monochrome sunburst loader (ONLY for Etherealmber!) -->
 <div id="atlas-loader-veil" class="atlas-loader-veil" aria-hidden="true" hidden>
   <div class="atlas-loader-veil__inner">
     <svg class="atlas-lockup-svg atlas-lockup-svg--splash" viewBox="0 0 735 252" fill="none" role="img" aria-label="Atlas loading logo">
     <g stroke="currentColor" stroke-linecap="butt"><line class="atlas-tick" style="--ti:0" x1="198.99" y1="156.23" x2="241.48" y2="173.84" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:1" x1="181.86" y1="181.86" x2="214.39" y2="214.39" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:2" x1="156.23" y1="198.99" x2="173.84" y2="241.48" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:3" x1="126.00" y1="205.00" x2="126.00" y2="251.00" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:4" x1="95.77" y1="198.99" x2="78.16" y2="241.48" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:5" x1="70.14" y1="181.86" x2="37.61" y2="214.39" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:6" x1="53.01" y1="156.23" x2="10.52" y2="173.84" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:7" x1="47.00" y1="126.00" x2="1.00" y2="126.00" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:8" x1="53.01" y1="95.77" x2="10.52" y2="78.16" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:9" x1="70.14" y1="70.14" x2="37.61" y2="37.61" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:10" x1="95.77" y1="53.01" x2="78.16" y2="10.52" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:11" x1="126.00" y1="47.00" x2="126.00" y2="1.00" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:12" x1="156.23" y1="53.01" x2="173.84" y2="10.52" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:13" x1="181.86" y1="70.14" x2="214.39" y2="37.61" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:14" x1="198.99" y1="95.77" x2="241.48" y2="78.16" stroke-width="9" pathLength="1"/><line class="atlas-beam" x1="126" y1="126" x2="251" y2="126" stroke-width="9" pathLength="1"/></g>
     <g class="atlas-wordmark-group" fill="currentColor"><path class="atlas-glyph" style="--gi:0" d="M334.7 182L310.8 182L359.8 48L385.4 48L434.4 182L410.1 182L399 150.4L345.8 150.4L334.7 182ZM352.1 132.2L392.7 132.2L372.4 74.8L352.1 132.2Z"/><path class="atlas-glyph" style="--gi:1" d="M494.6 182L478.1 182Q468.3 182 461.2 178.9Q454 175.9 450 168.8Q445.9 161.7 445.9 149.6L445.9 149.6L445.9 104.9L429.5 104.9L429.5 85.5L445.9 85.5L448.6 60.1L468.9 60.1L468.9 85.5L495.1 85.5L495.1 104.9L468.9 104.9L468.9 149.6Q468.9 156.9 472.1 159.7Q475.2 162.5 482.7 162.5L482.7 162.5L494.6 162.5L494.6 182Z"/><path class="atlas-glyph" style="--gi:2" d="M533 182L510.1 182L510.1 44.2L533 44.2L533 182Z"/><path class="atlas-glyph" style="--gi:3" d="M584.1 184.3L584.1 184.3Q572.3 184.3 564.4 180.3Q556.6 176.3 552.8 169.6Q548.9 162.9 548.9 155L548.9 155Q548.9 145.8 553.6 139.1Q558.3 132.4 567.5 128.7Q576.7 125 590.1 125L590.1 125L614.4 125Q614.4 117.3 612.3 112.2Q610.2 107.2 605.8 104.7Q601.4 102.2 594.5 102.2L594.5 102.2Q586.6 102.2 581.1 105.7Q575.5 109.3 574.2 116.5L574.2 116.5L551.6 116.5Q552.8 106.2 558.5 98.8Q564.2 91.5 573.7 87.3Q583.2 83.2 594.5 83.2L594.5 83.2Q608.1 83.2 617.6 87.9Q627.2 92.6 632.3 101.3Q637.4 110 637.4 122.3L637.4 122.3L637.4 182L617.8 182L615.5 166.5Q613.6 170.3 610.7 173.6Q607.7 176.8 603.9 179.2Q600 181.6 595.2 183Q590.3 184.3 584.1 184.3ZM589.3 166.1L589.3 166.1Q594.9 166.1 599.2 164.1Q603.5 162.1 606.6 158.4Q609.8 154.6 611.5 150Q613.2 145.4 613.8 140.3L613.8 140.3L613.8 139.9L592.6 139.9Q585.9 139.9 581.5 141.5Q577.1 143.1 575.1 146.2Q573.2 149.3 573.2 153.3Q573.2 157.3 575.1 160.2Q577.1 163 580.7 164.6Q584.3 166.1 589.3 166.1Z"/><path class="atlas-glyph" style="--gi:4" d="M693.6 184.3L693.6 184.3Q680.8 184.3 671.3 180.2Q661.9 176.1 656.4 168.7Q651 161.3 650 151.8L650 151.8L673 151.8Q673.9 155.8 676.4 159.1Q678.9 162.5 683.2 164.4Q687.5 166.3 693.5 166.3L693.5 166.3Q699.2 166.3 702.8 164.7Q706.5 163 708.2 160.4Q709.9 157.7 709.9 154.6L709.9 154.6Q709.9 150 707.4 147.5Q704.9 145.1 700.2 143.6Q695.6 142.2 689 140.8L689 140.8Q682.2 139.5 675.7 137.5Q669.3 135.5 664.3 132.4Q659.2 129.4 656.2 124.6Q653.3 119.8 653.3 112.9L653.3 112.9Q653.3 104.5 657.8 97.8Q662.2 91.1 670.8 87.1Q679.3 83.2 691.2 83.2L691.2 83.2Q708 83.2 718.1 91Q728.1 98.7 729.8 112.7L729.8 112.7L708 112.7Q707 107.3 702.6 104.4Q698.2 101.4 691 101.4L691 101.4Q683.5 101.4 679.6 104.2Q675.6 107 675.6 111.6L675.6 111.6Q675.6 114.4 678 116.8Q680.4 119.2 685 120.8Q689.6 122.5 696.3 124L696.3 124Q707 126.1 715.3 129Q723.5 131.8 728.3 137.4Q733.1 142.9 733.1 153.1L733.1 153.1Q733.3 162.3 728.4 169.4Q723.5 176.4 714.7 180.4Q705.9 184.3 693.6 184.3Z"/></g>
   </svg>
-    <div class="atlas-loader-veil__sub" id="atlas-loader-sub">ATLAS TRANSLATION</div>
+    <div class="atlas-loader-veil__sub" id="atlas-loader-sub">ETHEREALMBER &middot; ATLAS COMMERCE</div>
     <div class="atlas-loader-veil__bar"><i></i></div>
+    <span class="atlas-loader-veil__hint">Click anywhere to skip</span>
+  </div>
+</div>
+<!-- Distinct Atlas Translation independent browser-extension loader (NOT Atlas Commerce!) -->
+<div id="at-loader-veil" class="at-loader-veil" aria-hidden="true" hidden>
+  <div class="at-loader-veil__card">
+    <div class="at-loader-veil__orbit">
+      <span class="at-loader-veil__ring at-loader-veil__ring--outer" aria-hidden="true"></span>
+      <span class="at-loader-veil__ring at-loader-veil__ring--inner" aria-hidden="true"></span>
+      <img
+        class="at-loader-veil__logo"
+        src="assets/brand/atlas-translation-logo.png"
+        alt="Atlas Translation"
+        width="68"
+        height="68"
+      />
+      <span class="at-loader-veil__glyph" id="at-loader-glyph" aria-hidden="true">文</span>
+    </div>
+    <div class="at-loader-veil__title">Atlas Translation</div>
+    <div class="at-loader-veil__sub" id="at-loader-sub">IN-PLACE TRANSLATOR &middot; INDEPENDENT EXTENSION</div>
+    <div class="at-loader-veil__bar"><i></i></div>
+    <span class="at-loader-veil__hint">MPL-2.0 &middot; Click anywhere to skip</span>
   </div>
 </div>
 <div class="nav-hover-zone" id="nav-hover-zone" aria-hidden="true"></div>
+<div class="subnav-hover-zone" id="subnav-hover-zone" aria-hidden="true"></div>
 <header class="nav" id="site-nav">
   <div class="nav__inner">
     <a class="brand brand--teyvat" href="#genshin" data-go-page="genshin" aria-label="Хайтэм? Home" title="Хайтэм? · Teyvat Inverted Script">
@@ -19358,12 +20029,17 @@ body.theme-dawn .skirk-btn--rift {
         <article class="eth-card eth-card--brand">
           <div class="eth-card__head">
             <span class="eth-card__eyebrow">FLAGSHIP SUITE &middot; OFFICIAL LOADING MARK</span>
-            <button type="button" class="atlas-replay-btn" id="eth-replay-atlas-mark" title="Replay official Atlas boot draw animation">
+            <div class="eth-card__btns">
+              <button type="button" class="atlas-replay-btn gi-desktop-only-link" id="eth-replay-splash-btn" title="Replay full Etherealmber / Atlas Commerce loading screen">
+                <span>Loading Screen</span>
+              </button>
+              <button type="button" class="atlas-replay-btn" id="eth-replay-atlas-mark" title="Replay official Atlas boot draw animation">
               <svg class="atlas-mini-spin" viewBox="0 0 252 252" fill="none" aria-hidden="true">
     <g stroke="currentColor" stroke-linecap="butt"><line class="atlas-tick" style="--ti:0" x1="198.99" y1="156.23" x2="241.48" y2="173.84" stroke-width="14" pathLength="1"/><line class="atlas-tick" style="--ti:1" x1="181.86" y1="181.86" x2="214.39" y2="214.39" stroke-width="14" pathLength="1"/><line class="atlas-tick" style="--ti:2" x1="156.23" y1="198.99" x2="173.84" y2="241.48" stroke-width="14" pathLength="1"/><line class="atlas-tick" style="--ti:3" x1="126.00" y1="205.00" x2="126.00" y2="251.00" stroke-width="14" pathLength="1"/><line class="atlas-tick" style="--ti:4" x1="95.77" y1="198.99" x2="78.16" y2="241.48" stroke-width="14" pathLength="1"/><line class="atlas-tick" style="--ti:5" x1="70.14" y1="181.86" x2="37.61" y2="214.39" stroke-width="14" pathLength="1"/><line class="atlas-tick" style="--ti:6" x1="53.01" y1="156.23" x2="10.52" y2="173.84" stroke-width="14" pathLength="1"/><line class="atlas-tick" style="--ti:7" x1="47.00" y1="126.00" x2="1.00" y2="126.00" stroke-width="14" pathLength="1"/><line class="atlas-tick" style="--ti:8" x1="53.01" y1="95.77" x2="10.52" y2="78.16" stroke-width="14" pathLength="1"/><line class="atlas-tick" style="--ti:9" x1="70.14" y1="70.14" x2="37.61" y2="37.61" stroke-width="14" pathLength="1"/><line class="atlas-tick" style="--ti:10" x1="95.77" y1="53.01" x2="78.16" y2="10.52" stroke-width="14" pathLength="1"/><line class="atlas-tick" style="--ti:11" x1="126.00" y1="47.00" x2="126.00" y2="1.00" stroke-width="14" pathLength="1"/><line class="atlas-tick" style="--ti:12" x1="156.23" y1="53.01" x2="173.84" y2="10.52" stroke-width="14" pathLength="1"/><line class="atlas-tick" style="--ti:13" x1="181.86" y1="70.14" x2="214.39" y2="37.61" stroke-width="14" pathLength="1"/><line class="atlas-tick" style="--ti:14" x1="198.99" y1="95.77" x2="241.48" y2="78.16" stroke-width="14" pathLength="1"/><line class="atlas-beam" x1="126" y1="126" x2="251" y2="126" stroke-width="14" pathLength="1"/></g>
   </svg>
               <span>Replay Draw</span>
             </button>
+            </div>
           </div>
 
           <div class="atlas-stage" id="eth-atlas-stage" role="button" tabindex="0" aria-label="Official animated Atlas Commerce logo. Click to replay draw animation.">
@@ -19534,11 +20210,10 @@ body.theme-dawn .skirk-btn--rift {
             Releases &amp; Downloads &rarr;
           </a>
           <button type="button" class="atlas-btn atlas-btn--ghost gi-desktop-only-link" id="atlas-replay-splash-btn">
-            <svg class="atlas-mini-spin" viewBox="0 0 252 252" fill="none" aria-hidden="true">
-    <g stroke="currentColor" stroke-linecap="butt"><line class="atlas-tick" style="--ti:0" x1="198.99" y1="156.23" x2="241.48" y2="173.84" stroke-width="14" pathLength="1"/><line class="atlas-tick" style="--ti:1" x1="181.86" y1="181.86" x2="214.39" y2="214.39" stroke-width="14" pathLength="1"/><line class="atlas-tick" style="--ti:2" x1="156.23" y1="198.99" x2="173.84" y2="241.48" stroke-width="14" pathLength="1"/><line class="atlas-tick" style="--ti:3" x1="126.00" y1="205.00" x2="126.00" y2="251.00" stroke-width="14" pathLength="1"/><line class="atlas-tick" style="--ti:4" x1="95.77" y1="198.99" x2="78.16" y2="241.48" stroke-width="14" pathLength="1"/><line class="atlas-tick" style="--ti:5" x1="70.14" y1="181.86" x2="37.61" y2="214.39" stroke-width="14" pathLength="1"/><line class="atlas-tick" style="--ti:6" x1="53.01" y1="156.23" x2="10.52" y2="173.84" stroke-width="14" pathLength="1"/><line class="atlas-tick" style="--ti:7" x1="47.00" y1="126.00" x2="1.00" y2="126.00" stroke-width="14" pathLength="1"/><line class="atlas-tick" style="--ti:8" x1="53.01" y1="95.77" x2="10.52" y2="78.16" stroke-width="14" pathLength="1"/><line class="atlas-tick" style="--ti:9" x1="70.14" y1="70.14" x2="37.61" y2="37.61" stroke-width="14" pathLength="1"/><line class="atlas-tick" style="--ti:10" x1="95.77" y1="53.01" x2="78.16" y2="10.52" stroke-width="14" pathLength="1"/><line class="atlas-tick" style="--ti:11" x1="126.00" y1="47.00" x2="126.00" y2="1.00" stroke-width="14" pathLength="1"/><line class="atlas-tick" style="--ti:12" x1="156.23" y1="53.01" x2="173.84" y2="10.52" stroke-width="14" pathLength="1"/><line class="atlas-tick" style="--ti:13" x1="181.86" y1="70.14" x2="214.39" y2="37.61" stroke-width="14" pathLength="1"/><line class="atlas-tick" style="--ti:14" x1="198.99" y1="95.77" x2="241.48" y2="78.16" stroke-width="14" pathLength="1"/><line class="atlas-beam" x1="126" y1="126" x2="251" y2="126" stroke-width="14" pathLength="1"/></g>
-  </svg>
-            <span>Replay Loading Logo</span>
+            <img src="assets/brand/atlas-translation-logo.png" alt="" width="16" height="16" class="at-btn-ico" aria-hidden="true"/>
+            <span>Replay Loading Screen</span>
           </button>
+          
         </div>
 
         <div class="atlas-browsers" aria-label="Supported browsers">
@@ -19561,15 +20236,28 @@ body.theme-dawn .skirk-btn--rift {
             <span class="eth-card__stamp">Fork of TWP by FilipePS</span>
           </div>
 
-          <div class="atlas-stage atlas-stage--teal" id="atlas-page-stage" role="button" tabindex="0" aria-label="Animated Atlas loading logo. Click to replay stroke animation.">
-            <div class="atlas-stage__grid" aria-hidden="true"></div>
-            <div class="atlas-brand-lockup is-wave" id="atlas-page-lockup">
-              <svg class="atlas-lockup-svg" viewBox="0 0 735 252" fill="none" role="img" aria-label="Atlas loading mark">
-    <g stroke="currentColor" stroke-linecap="butt"><line class="atlas-tick" style="--ti:0" x1="198.99" y1="156.23" x2="241.48" y2="173.84" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:1" x1="181.86" y1="181.86" x2="214.39" y2="214.39" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:2" x1="156.23" y1="198.99" x2="173.84" y2="241.48" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:3" x1="126.00" y1="205.00" x2="126.00" y2="251.00" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:4" x1="95.77" y1="198.99" x2="78.16" y2="241.48" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:5" x1="70.14" y1="181.86" x2="37.61" y2="214.39" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:6" x1="53.01" y1="156.23" x2="10.52" y2="173.84" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:7" x1="47.00" y1="126.00" x2="1.00" y2="126.00" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:8" x1="53.01" y1="95.77" x2="10.52" y2="78.16" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:9" x1="70.14" y1="70.14" x2="37.61" y2="37.61" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:10" x1="95.77" y1="53.01" x2="78.16" y2="10.52" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:11" x1="126.00" y1="47.00" x2="126.00" y2="1.00" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:12" x1="156.23" y1="53.01" x2="173.84" y2="10.52" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:13" x1="181.86" y1="70.14" x2="214.39" y2="37.61" stroke-width="9" pathLength="1"/><line class="atlas-tick" style="--ti:14" x1="198.99" y1="95.77" x2="241.48" y2="78.16" stroke-width="9" pathLength="1"/><line class="atlas-beam" x1="126" y1="126" x2="251" y2="126" stroke-width="9" pathLength="1"/></g>
-    <g class="atlas-wordmark-group" fill="currentColor"><path class="atlas-glyph" style="--gi:0" d="M334.7 182L310.8 182L359.8 48L385.4 48L434.4 182L410.1 182L399 150.4L345.8 150.4L334.7 182ZM352.1 132.2L392.7 132.2L372.4 74.8L352.1 132.2Z"/><path class="atlas-glyph" style="--gi:1" d="M494.6 182L478.1 182Q468.3 182 461.2 178.9Q454 175.9 450 168.8Q445.9 161.7 445.9 149.6L445.9 149.6L445.9 104.9L429.5 104.9L429.5 85.5L445.9 85.5L448.6 60.1L468.9 60.1L468.9 85.5L495.1 85.5L495.1 104.9L468.9 104.9L468.9 149.6Q468.9 156.9 472.1 159.7Q475.2 162.5 482.7 162.5L482.7 162.5L494.6 162.5L494.6 182Z"/><path class="atlas-glyph" style="--gi:2" d="M533 182L510.1 182L510.1 44.2L533 44.2L533 182Z"/><path class="atlas-glyph" style="--gi:3" d="M584.1 184.3L584.1 184.3Q572.3 184.3 564.4 180.3Q556.6 176.3 552.8 169.6Q548.9 162.9 548.9 155L548.9 155Q548.9 145.8 553.6 139.1Q558.3 132.4 567.5 128.7Q576.7 125 590.1 125L590.1 125L614.4 125Q614.4 117.3 612.3 112.2Q610.2 107.2 605.8 104.7Q601.4 102.2 594.5 102.2L594.5 102.2Q586.6 102.2 581.1 105.7Q575.5 109.3 574.2 116.5L574.2 116.5L551.6 116.5Q552.8 106.2 558.5 98.8Q564.2 91.5 573.7 87.3Q583.2 83.2 594.5 83.2L594.5 83.2Q608.1 83.2 617.6 87.9Q627.2 92.6 632.3 101.3Q637.4 110 637.4 122.3L637.4 122.3L637.4 182L617.8 182L615.5 166.5Q613.6 170.3 610.7 173.6Q607.7 176.8 603.9 179.2Q600 181.6 595.2 183Q590.3 184.3 584.1 184.3ZM589.3 166.1L589.3 166.1Q594.9 166.1 599.2 164.1Q603.5 162.1 606.6 158.4Q609.8 154.6 611.5 150Q613.2 145.4 613.8 140.3L613.8 140.3L613.8 139.9L592.6 139.9Q585.9 139.9 581.5 141.5Q577.1 143.1 575.1 146.2Q573.2 149.3 573.2 153.3Q573.2 157.3 575.1 160.2Q577.1 163 580.7 164.6Q584.3 166.1 589.3 166.1Z"/><path class="atlas-glyph" style="--gi:4" d="M693.6 184.3L693.6 184.3Q680.8 184.3 671.3 180.2Q661.9 176.1 656.4 168.7Q651 161.3 650 151.8L650 151.8L673 151.8Q673.9 155.8 676.4 159.1Q678.9 162.5 683.2 164.4Q687.5 166.3 693.5 166.3L693.5 166.3Q699.2 166.3 702.8 164.7Q706.5 163 708.2 160.4Q709.9 157.7 709.9 154.6L709.9 154.6Q709.9 150 707.4 147.5Q704.9 145.1 700.2 143.6Q695.6 142.2 689 140.8L689 140.8Q682.2 139.5 675.7 137.5Q669.3 135.5 664.3 132.4Q659.2 129.4 656.2 124.6Q653.3 119.8 653.3 112.9L653.3 112.9Q653.3 104.5 657.8 97.8Q662.2 91.1 670.8 87.1Q679.3 83.2 691.2 83.2L691.2 83.2Q708 83.2 718.1 91Q728.1 98.7 729.8 112.7L729.8 112.7L708 112.7Q707 107.3 702.6 104.4Q698.2 101.4 691 101.4L691 101.4Q683.5 101.4 679.6 104.2Q675.6 107 675.6 111.6L675.6 111.6Q675.6 114.4 678 116.8Q680.4 119.2 685 120.8Q689.6 122.5 696.3 124L696.3 124Q707 126.1 715.3 129Q723.5 131.8 728.3 137.4Q733.1 142.9 733.1 153.1L733.1 153.1Q733.3 162.3 728.4 169.4Q723.5 176.4 714.7 180.4Q705.9 184.3 693.6 184.3Z"/></g>
-  </svg>
+          <div class="at-brand-stage" id="at-brand-stage" aria-label="Atlas Translation independent multi-engine translation showcase">
+            <div class="at-brand-stage__grid" aria-hidden="true"></div>
+            <div class="at-brand-stage__flow">
+              <div class="at-lang-chip"><span>日本語</span><em>文</em></div>
+              <span class="at-flow-arrow" aria-hidden="true">&rarr;</span>
+              <div class="at-brand-stage__hub" title="Atlas Translation (loxdpsy/AT)">
+                <img
+                  src="assets/brand/atlas-translation-logo.png"
+                  alt="Atlas Translation extension icon"
+                  width="64"
+                  height="64"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <span class="at-flow-arrow" aria-hidden="true">&rarr;</span>
+              <div class="at-lang-chip is-out"><span>English</span><em>A</em></div>
             </div>
-            <span class="atlas-stage__meta">LIVE ATLAS LOADER &middot; CLICK TO REPLAY</span>
+            <div class="at-brand-stage__scripts" aria-hidden="true">
+              <span>EN</span><span>JA</span><span>AR</span><span>FR</span><span>RU</span><span>KO</span><span>ZH</span><span>ES</span><span>DE</span>
+            </div>
+            <span class="at-brand-stage__meta">IN-TAB DOM TRANSLATION &middot; NOT PART OF ETHEREALMBER / ATLAS COMMERCE</span>
           </div>
 
           <p class="eth-card__desc">
@@ -20301,6 +20989,7 @@ body.theme-dawn .skirk-btn--rift {
               </button>
             </div>
             <span class="csg-switcher__hint" aria-hidden="true">Keys: &larr; / &rarr;</span>
+            <div class="sc-smart-pager" id="csg-smart-pager" aria-label="Character list pages" hidden></div>
           </div>
           <div class="csg-topbar">
             <div class="csg-top-tabs" role="tablist" aria-label="Build sheet tabs">
@@ -20396,6 +21085,7 @@ body.theme-dawn .skirk-btn--rift {
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
             </button>
           </div>
+          <div class="sc-smart-pager" id="wsg-smart-pager" aria-label="Weapon list pages" hidden></div>
           <span class="csg-switcher__hint wsg-sync-pill" id="wsg-sync-pill" title="Shared level &amp; refinement applied across all weapons for fair side-by-side comparison">Sync: Lv.90 &middot; R1</span>
         </div>
 
@@ -22622,38 +23312,55 @@ body.theme-dawn .skirk-btn--rift {
     </div>
     <div class="legal-modal__body">
       <div id="legal-pane-legal" role="tabpanel">
-        <h4>Publisher</h4>
-        <p><strong>loxdpsy.github.io/loxdpsy</strong> is a personal, non-commercial portfolio and Genshin Impact fan hub published by <strong>Haytam</strong> (GitHub: <a href="https://github.com/loxdpsy" target="_blank" rel="noopener noreferrer">@loxdpsy</a>), founder of <strong>Etherealmber</strong> (Morocco). No products are sold directly through this page, and no advertisements are displayed.</p>
+        <h4>Publisher &amp; Identity</h4>
+        <p><strong>loxdpsy.github.io/loxdpsy</strong> is a personal, non-commercial portfolio and <em>Genshin Impact</em> fan showcase published by <strong>Haytam</strong> (in-game alias <strong>Хайтэм?</strong> &middot; UID <code>675891424</code> &middot; GitHub: <a href="https://github.com/loxdpsy" target="_blank" rel="noopener noreferrer">@loxdpsy</a>), founder of <strong>Etherealmber</strong> (Morocco). No goods or services are sold on this site, and no advertisements are displayed.</p>
+        <h4>Distinct Projects Featured</h4>
+        <ul>
+          <li><strong>Etherealmber / Atlas Commerce</strong> (<a href="https://github.com/Etherealmber" target="_blank" rel="noopener noreferrer">github.com/Etherealmber</a>) &mdash; Open-source retail software organization (MIT license). Its animated monochrome sunburst mark and <em>Atlas</em> wordmark belong exclusively to Atlas Commerce.</li>
+          <li><strong>Atlas Translation</strong> (<a href="https://github.com/loxdpsy/AT" target="_blank" rel="noopener noreferrer">github.com/loxdpsy/AT</a>) &mdash; Separate, independent personal browser extension (MPL-2.0 license, forked from <em>TWP &ndash; Translate Web Pages</em> by FilipePS). It is <strong>not affiliated with Etherealmber or Atlas Commerce</strong>.</li>
+        </ul>
         <h4>Hosting</h4>
-        <p>This static website is hosted on <strong>GitHub Pages</strong>, provided by GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub General Privacy Statement</a> for infrastructure details.</p>
+        <p>Hosted as a static site on <strong>GitHub Pages</strong> (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub General Privacy Statement</a>.</p>
         <h4>Contact &amp; Removal Requests</h4>
-        <p>For questions, attribution corrections, or asset takedown requests, please open an issue on <a href="https://github.com/loxdpsy/loxdpsy/issues" target="_blank" rel="noopener noreferrer">github.com/loxdpsy/loxdpsy</a>. Last updated: December 2026.</p>
+        <p>For inquiries, attribution updates, or asset/quote removal requests, open an issue at <a href="https://github.com/loxdpsy/loxdpsy/issues" target="_blank" rel="noopener noreferrer">github.com/loxdpsy/loxdpsy</a>. <strong>Last updated: December 6, 2026.</strong></p>
       </div>
       <div id="legal-pane-privacy" role="tabpanel" hidden>
-        <h4>Cookies &amp; Analytics</h4>
-        <p>This site sets <strong>zero tracking cookies</strong>, runs zero advertising pixels, and uses zero third-party behavioral analytics scripts. Because no non-essential cookies are set, no cookie-consent tracking banner is required.</p>
-        <h4>Local Browser Storage</h4>
-        <p>Interactive calculators and UI preferences save small state objects strictly on your own device via <code>localStorage</code>. Nothing is sent back to a personal database. Keys used:</p>
+        <h4>Cookies, Trackers &amp; Audio</h4>
+        <p>This site sets <strong>zero tracking cookies</strong>, runs zero advertising pixels, and includes zero third-party behavioral analytics scripts. All interactive UI sounds &mdash; including page flips, clock ticks, and the desktop Skirk Void Rift effect &mdash; are <strong>synthesized locally in your browser via the Web Audio API</strong> (no external audio downloads, no microphone access, and muteable anytime).</p>
+        <h4>Local Browser Storage (<code>localStorage</code>)</h4>
+        <p>Interactive tools and display settings stay strictly on your own device. Nothing is transmitted to a personal database. Keys used:</p>
         <ul>
-          <li><code>loxdpsy_theme_v1</code> &amp; <code>loxdpsy_sfx_v1</code> &mdash; Dark/Dawn theme and UI sound toggle.</li>
+          <li><code>loxdpsy_theme_v1</code> &amp; <code>loxdpsy_sfx_v1</code> &mdash; Night/Dawn theme preference and SFX mute toggle.</li>
+          <li><code>loxdpsy_adv_paper_v1</code> &amp; <code>loxdpsy_fav_chars_v1</code> &mdash; Adventurer&rsquo;s Handbook parchment tone and favorited characters.</li>
           <li><code>loxdpsy_resin_v1</code>, <code>loxdpsy_wishes_v1</code>, <code>loxdpsy_dps_v2</code> &mdash; Resin timer, wish/pity calculator, and Team DPS preset overrides.</li>
-          <li><code>loxdpsy_trackers_v1</code>, <code>loxdpsy_reset_chk_v1</code>, <code>loxdpsy_folio_v1</code> &mdash; Domain/commission checklists and Parchment field notes.</li>
+          <li><code>loxdpsy_trackers_v1</code>, <code>loxdpsy_reset_chk_v1</code>, <code>loxdpsy_folio_v1</code> &mdash; Domain/cooldown trackers, weekly reset checklist, and field notes.</li>
         </ul>
-        <p>You can clear these entries at any time from your browser settings or via the reset buttons built into each tool.</p>
-        <h4>Server &amp; Third-Party Asset Requests</h4>
-        <p>Loading game portraits, weapon icons, namecards, and optional live Enka/Akasha updates sends standard HTTP requests (including your IP address and User-Agent) directly to GitHub Pages and the respective external endpoints: <code>static.nanoka.cc</code>, <code>enka.network</code>, <code>gi.yatta.moe</code>, and <code>akasha.cv</code>.</p>
+        <p>You may clear these keys at any time in your browser&rsquo;s site-storage settings.</p>
+        <h4>External Network Requests &amp; Live APIs</h4>
+        <p>When visiting this page, your browser makes direct standard requests (exposing IP address and User-Agent per normal web protocols) to these external services:</p>
+        <ul>
+          <li><strong>Lanyard WebSocket</strong> (<code>wss://api.lanyard.rest/socket</code>) &mdash; Displays the publisher&rsquo;s live public Discord presence (read-only; never reads visitor Discord accounts).</li>
+          <li><strong>GitHub &amp; GitHub CDN</strong> (<code>avatars.githubusercontent.com</code>, <code>github.com</code>) &mdash; Serves the official Etherealmber organization avatar and repository links.</li>
+          <li><strong>Game Data &amp; Art Endpoints</strong> (<code>enka.network</code>, <code>akasha.cv</code>, <code>static.nanoka.cc</code>, <code>gi.yatta.moe</code>) &mdash; Serves character portraits, weapons, namecards, and public showcase stats for UID <code>675891424</code>.</li>
+          <li><strong>Google Fonts</strong> (<code>fonts.googleapis.com</code> / <code>fonts.gstatic.com</code>) &mdash; Loads display and Cyrillic typography (including <em>Cinzel</em>, <em>Philosopher</em>, <em>Marcellus</em>, <em>Noto Sans</em>, <em>JetBrains Mono</em>).</li>
+        </ul>
       </div>
       <div id="legal-pane-disclaimer" role="tabpanel" hidden>
         <h4>Non-Affiliation &amp; HoYoverse IP Notice</h4>
-        <p>This website is an unofficial, non-commercial fan showcase and is <strong>not affiliated with, endorsed by, sponsored by, or specifically approved by HoYoverse / COGNOSPHERE PTE. LTD. / miHoYo</strong>. <em>Genshin Impact</em>, its character names, emblems, namecards, splash artwork, and game terminology remain the sole intellectual property of HoYoverse / COGNOSPHERE.</p>
-        <h4>Project Separation</h4>
-        <p><strong>Atlas Translation</strong> (<a href="https://github.com/loxdpsy/AT" target="_blank" rel="noopener noreferrer">github.com/loxdpsy/AT</a>) is a standalone personal open-source browser extension licensed under MPL-2.0 (forked from <em>TWP &ndash; Translate Web Pages</em> by FilipePS). It is independent and <strong>not part of Etherealmber</strong> or the Atlas Commerce suite.</p>
-        <h4>Data &amp; Community Credits</h4>
+        <p>This website is an unofficial, non-commercial fan project and is <strong>not affiliated with, endorsed by, sponsored by, or approved by HoYoverse / COGNOSPHERE PTE. LTD. / miHoYo</strong>. <em>Genshin Impact</em>, Paimon motifs, character names, emblems, splash artwork, weapons, namecards, game skill terminology (including <em>Havoc: Ruin</em>, <em>Havoc: Extinction</em>, <em>Seven-Phase Flash</em>, and <em>Void Rifts</em>), and Teyvat lore remain the sole intellectual property of HoYoverse / COGNOSPHERE PTE. LTD.</p>
+        <h4>Quoted Character Voice Lines</h4>
+        <p>The desktop-only Skirk Void Rift transition displays brief English and Japanese combat quote excerpts attributed to Skirk (e.g., <em>&ldquo;Into the void.&rdquo;</em>, <em>&ldquo;Another star goes out.&rdquo;</em>, <em>&ldquo;Paradigm shift.&rdquo;</em>, <em>&ldquo;Annihilated.&rdquo;</em>) referenced from the community <em>Genshin Impact Wiki</em> strictly for non-commercial fan appreciation. No original copyrighted voice audio files are redistributed; sound effects are procedurally generated waveforms.</p>
+        <h4>Strict Brand Separation: Atlas Commerce vs. Atlas Translation</h4>
+        <p>Despite sharing the word &ldquo;Atlas,&rdquo; <strong>Atlas Translation</strong> (<a href="https://github.com/loxdpsy/AT" target="_blank" rel="noopener noreferrer">loxdpsy/AT</a>, MPL-2.0) and <strong>Atlas Commerce</strong> (<a href="https://github.com/Etherealmber/atlas-commerce" target="_blank" rel="noopener noreferrer">Etherealmber/atlas-commerce</a>, MIT) are <strong>completely separate projects</strong> with distinct logos, repositories, licenses, loading screens, and scopes.</p>
+        <h4>Accuracy, Preview Info &amp; Community Credits</h4>
+        <p>Countdown timers, DPS calculations, and preview character notes are provided &ldquo;as is&rdquo; with no warranty of accuracy and may change with live game updates. Credits:</p>
         <ul>
-          <li>Live character showcase &amp; artifact data: <a href="https://enka.network/" target="_blank" rel="noopener noreferrer">Enka.Network</a> (UID <code>675891424</code>).</li>
-          <li>Leaderboard rankings &amp; substat roll theorycrafting: <a href="https://akasha.cv/profile/loxd_psy" target="_blank" rel="noopener noreferrer">Akasha System</a> (<code>loxd_psy</code>).</li>
-          <li>Character &amp; weapon preview assets: <code>static.nanoka.cc</code>, <code>enka.network</code>, and <code>gi.yatta.moe</code>.</li>
+          <li>Public showcase &amp; artifact sync: <a href="https://enka.network/u/675891424/" target="_blank" rel="noopener noreferrer">Enka.Network</a> (UID <code>675891424</code>).</li>
+          <li>Leaderboard rankings &amp; CV math: <a href="https://akasha.cv/profile/675891424" target="_blank" rel="noopener noreferrer">Akasha System</a> (<code>loxd_psy</code>).</li>
+          <li>Voice-line &amp; lore reference: <a href="https://genshin-impact.fandom.com/wiki/Skirk/Voice-Overs" target="_blank" rel="noopener noreferrer">Genshin Impact Wiki (Fandom)</a>.</li>
+          <li><em>Atlas Translation</em> upstream base: <strong>TWP &ndash; Translate Web Pages</strong> by <a href="https://github.com/FilipePS" target="_blank" rel="noopener noreferrer">FilipePS</a> (MPL-2.0).</li>
           <li>Elemental &amp; stat SVG icons: <code>frzyc/genshin-optimizer</code> (MIT).</li>
+          <li>Social hub &amp; Discord status mirror: <a href="https://guns.lol/loxdpsy" target="_blank" rel="noopener noreferrer">guns.lol/loxdpsy</a> &amp; Lanyard API.</li>
         </ul>
       </div>
     </div>
@@ -26442,7 +27149,7 @@ const CONFIG = {
           tone(1318.5, 0.85, 0.53, 0.014, 'triangle', 1312.0);
         } catch {}
       },
-      // PR #31: Crisp subtle monochrome two-note glass chime for Atlas animated loader
+      // PR #31: Crisp subtle monochrome chime for Etherealmber / Atlas Commerce loader
       atlasBoot() {
         const c = ensureCtx();
         if (!c) return;
@@ -26450,6 +27157,15 @@ const CONFIG = {
           tone(660, 0.14, 0.02, 0.022, 'sine', 660);
           tone(990, 0.24, 0.16, 0.026, 'sine', 990);
           tone(1320, 0.28, 0.30, 0.016, 'triangle', 1320);
+        } catch {}
+      },
+      // PR #32: Distinct bright linguistic chime for independent Atlas Translation loader
+      atTranslateBoot() {
+        const c = ensureCtx();
+        if (!c) return;
+        try {
+          tone(523.25, 0.13, 0.01, 0.020, 'sine', 587.33);
+          tone(783.99, 0.20, 0.12, 0.022, 'sine', 1046.5);
         } catch {}
       }
     };
@@ -26608,6 +27324,76 @@ const CONFIG = {
         startLoader();
       });
     }
+
+    let quickTimers = [];
+    const clearQuickTimers = () => {
+      quickTimers.forEach((t) => clearTimeout(t));
+      quickTimers = [];
+    };
+    window.__giPlayPaimonTransition = function playPaimonTransition(onMidpoint) {
+      try {
+        if (typeof window.__giIsDesktopRichFX === 'function' && !window.__giIsDesktopRichFX()) {
+          if (typeof onMidpoint === 'function') onMidpoint();
+          return false;
+        }
+      } catch {}
+      if (state === 'loading' && !overlay.classList.contains('is-quick-switch')) {
+        if (typeof onMidpoint === 'function') onMidpoint();
+        return false;
+      }
+      clearQuickTimers();
+      if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+      let swapped = false;
+      const doSwap = () => {
+        if (swapped) return;
+        swapped = true;
+        if (typeof onMidpoint === 'function') onMidpoint();
+      };
+      const finishQuick = () => {
+        clearQuickTimers();
+        if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+        doSwap();
+        overlay.classList.remove('is-quick-switch');
+        dismiss(false);
+      };
+
+      state = 'loading';
+      lastLit = 0;
+      const pick = LOADER_TIPS[Math.floor(Math.random() * LOADER_TIPS.length)] || LOADER_TIPS[0];
+      if (loreTitle) loreTitle.textContent = pick.t;
+      if (loreText) loreText.textContent = pick.b;
+      if (tipEl) tipEl.textContent = 'Returning to Teyvat Hub...';
+      overlay.classList.remove('is-leaving', 'is-ready');
+      overlay.classList.add('is-quick-switch');
+      overlay.removeAttribute('aria-hidden');
+      root.classList.add('is-loading');
+      setProgress(10);
+
+      const onQuickSkip = () => { finishQuick(); };
+      overlay.addEventListener('click', onQuickSkip, { once: true });
+      if (skipBtn) skipBtn.addEventListener('click', onQuickSkip, { once: true });
+
+      const startAt = Date.now();
+      const sweepMs = 760;
+      tickTimer = setInterval(() => {
+        const frac = Math.min(1, (Date.now() - startAt) / sweepMs);
+        const eased = 1 - Math.pow(1 - frac, 2.2);
+        setProgress(10 + eased * 90);
+        if (frac >= 1 && tickTimer) {
+          clearInterval(tickTimer);
+          tickTimer = null;
+        }
+      }, 28);
+
+      if (typeof GenshinSFX !== 'undefined' && GenshinSFX.tab) GenshinSFX.tab();
+      quickTimers.push(setTimeout(doSwap, 340));
+      quickTimers.push(setTimeout(() => {
+        overlay.removeEventListener('click', onQuickSkip);
+        if (skipBtn) skipBtn.removeEventListener('click', onQuickSkip);
+        finishQuick();
+      }, 860));
+      return true;
+    };
 
     if (root.classList.contains('is-loading')) startLoader();
   }
@@ -31893,8 +32679,26 @@ const CONFIG = {
       }
       const trow = $('csg-thumbs-row');
       if (trow) {
+        const PAGE_SIZE = 4;
+        const totalItems = items.length;
+        const totalPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
+        const activePg = Math.max(0, Math.min(totalPages - 1, Math.floor(scState.index / PAGE_SIZE)));
+        const prevPgKey = trow.dataset.lastPgKey || '';
+        const curSrcKey = String(scState.source || '') + ':' + totalItems;
+        const prevPg = trow.dataset.lastPg !== undefined ? Number(trow.dataset.lastPg) : activePg;
+        trow.classList.remove('is-slide-next', 'is-slide-prev');
+        if (prevPgKey === curSrcKey && prevPg !== activePg) {
+          void trow.offsetWidth;
+          trow.classList.add(activePg > prevPg ? 'is-slide-next' : 'is-slide-prev');
+        }
+        trow.dataset.lastPg = String(activePg);
+        trow.dataset.lastPgKey = curSrcKey;
+
+        const startIdx = activePg * PAGE_SIZE;
+        const endIdx = Math.min(totalItems, startIdx + PAGE_SIZE);
         trow.innerHTML = '';
-        items.forEach((it, idx) => {
+        items.slice(startIdx, endIdx).forEach((it, offset) => {
+          const idx = startIdx + offset;
           const pCol = ELEM_BRIGHT[it.element] || ELEM_COLORS[it.element] || '#d8c394';
           const b = document.createElement('button');
           b.type = 'button';
@@ -31939,6 +32743,85 @@ const CONFIG = {
           });
           trow.appendChild(b);
         });
+
+        // Smart page-jump bar below the 4 visible character cards
+        const pager = $('csg-smart-pager');
+        if (pager) {
+          pager.innerHTML = '';
+          if (totalPages <= 1) {
+            pager.hidden = true;
+          } else {
+            pager.hidden = false;
+            const prevPgBtn = document.createElement('button');
+            prevPgBtn.type = 'button';
+            prevPgBtn.className = 'sc-smart-pager__step';
+            prevPgBtn.textContent = '«';
+            prevPgBtn.title = 'Previous 4 characters';
+            prevPgBtn.setAttribute('aria-label', 'Previous page of characters');
+            prevPgBtn.disabled = activePg === 0;
+            prevPgBtn.addEventListener('click', () => {
+              scState.index = Math.max(0, (activePg - 1) * PAGE_SIZE);
+              roleIdx = 0; activeWeapPop = -1;
+              renderShowcase(); renderGuideSheet();
+              if (typeof GenshinSFX !== 'undefined' && GenshinSFX.click) GenshinSFX.click();
+            });
+            pager.appendChild(prevPgBtn);
+
+            for (let p = 0; p < totalPages; p++) {
+              const rA = p * PAGE_SIZE + 1;
+              const rB = Math.min(totalItems, (p + 1) * PAGE_SIZE);
+              const pb = document.createElement('button');
+              pb.type = 'button';
+              pb.className = 'sc-smart-pager__pill' + (p === activePg ? ' is-active' : '');
+              pb.textContent = rA === rB ? String(rA) : (rA + '–' + rB);
+              pb.setAttribute('aria-pressed', String(p === activePg));
+              pb.setAttribute('aria-label', 'Show characters ' + rA + ' to ' + rB);
+              pb.addEventListener('click', () => {
+                if (p === activePg) return;
+                scState.index = p * PAGE_SIZE;
+                roleIdx = 0; activeWeapPop = -1;
+                renderShowcase(); renderGuideSheet();
+                if (typeof GenshinSFX !== 'undefined' && GenshinSFX.click) GenshinSFX.click();
+              });
+              pager.appendChild(pb);
+            }
+
+            const nextPgBtn = document.createElement('button');
+            nextPgBtn.type = 'button';
+            nextPgBtn.className = 'sc-smart-pager__step';
+            nextPgBtn.textContent = '»';
+            nextPgBtn.title = 'Next 4 characters';
+            nextPgBtn.setAttribute('aria-label', 'Next page of characters');
+            nextPgBtn.disabled = activePg >= totalPages - 1;
+            nextPgBtn.addEventListener('click', () => {
+              scState.index = Math.min(totalItems - 1, (activePg + 1) * PAGE_SIZE);
+              roleIdx = 0; activeWeapPop = -1;
+              renderShowcase(); renderGuideSheet();
+              if (typeof GenshinSFX !== 'undefined' && GenshinSFX.click) GenshinSFX.click();
+            });
+            pager.appendChild(nextPgBtn);
+
+            const info = document.createElement('span');
+            info.className = 'sc-smart-pager__info';
+            info.textContent = 'Page ' + (activePg + 1) + ' / ' + totalPages;
+            pager.appendChild(info);
+          }
+        }
+        // Subtle horizontal wheel paging on the row
+        if (!trow.dataset.wheelBound) {
+          trow.dataset.wheelBound = '1';
+          trow.addEventListener('wheel', (e) => {
+            if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) {
+              const list = typeof getShowcaseItems === 'function' ? getShowcaseItems() : [];
+              if (list.length <= 4) return;
+              e.preventDefault();
+              const dir = (e.deltaX || e.deltaY) > 0 ? 1 : -1;
+              scState.index = (scState.index + dir * 4 + list.length) % list.length;
+              roleIdx = 0; activeWeapPop = -1;
+              renderShowcase(); renderGuideSheet();
+            }
+          }, { passive: false });
+        }
       }
 
       if ($('csg-pane-build')) $('csg-pane-build').hidden = csgTab !== 'build';
@@ -33513,6 +34396,8 @@ const CONFIG = {
           }
         });
         if (subnav) subnav.classList.toggle('spa-hidden', target !== 'genshin');
+        const subZoneEl = $('subnav-hover-zone');
+        if (subZoneEl) subZoneEl.classList.toggle('spa-hidden', target !== 'genshin');
         tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pageTab === target)));
         if (opts.updateHash !== false && typeof history !== 'undefined' && history.replaceState) {
           try {
@@ -33527,19 +34412,24 @@ const CONFIG = {
         if (target === 'etherealmber' && typeof window.__giReplayAtlasLockup === 'function') {
           window.__giReplayAtlasLockup('eth-atlas-lockup');
         }
-        if (target === 'atlas' && typeof window.__giReplayAtlasLockup === 'function') {
-          window.__giReplayAtlasLockup('atlas-page-lockup');
-        }
       };
 
-      // Desktop-only signature transitions on interactive navigation clicks
+      // 4 distinct desktop-only page-switch loading screens (zero cross-brand mixing!)
       if (opts.sfx && !opts.skipTransition && !opts.instant && target !== prevPage) {
+        if (target === 'genshin' && typeof window.__giPlayPaimonTransition === 'function') {
+          const started = window.__giPlayPaimonTransition(() => commitSwitch(true));
+          if (started) return;
+        }
         if (target === 'skirk' && typeof window.__giPlaySkirkRift === 'function') {
           const started = window.__giPlaySkirkRift(() => commitSwitch(true));
           if (started) return;
         }
-        if (target === 'atlas' && typeof window.__giPlayAtlasLoader === 'function') {
-          const started = window.__giPlayAtlasLoader('ATLAS TRANSLATION', () => commitSwitch(true));
+        if (target === 'etherealmber' && typeof window.__giPlayAtlasLoader === 'function') {
+          const started = window.__giPlayAtlasLoader('ETHEREALMBER · ATLAS COMMERCE', () => commitSwitch(true));
+          if (started) return;
+        }
+        if (target === 'atlas' && typeof window.__giPlayAtTranslationLoader === 'function') {
+          const started = window.__giPlayAtTranslationLoader(() => commitSwitch(true));
           if (started) return;
         }
       }
@@ -35570,8 +36460,26 @@ const CONFIG = {
       if (weapKicker) weapKicker.textContent = (scState.source === 'enka' ? 'OWNED' : 'v7.3') + ' WEAPONS';
       if (weapCount) weapCount.textContent = (items.length ? (scState.index + 1) : 0) + ' / ' + items.length;
       if (weapRow) {
+        const W_PAGE_SIZE = 4;
+        const wTotal = items.length;
+        const wTotalPages = Math.max(1, Math.ceil(wTotal / W_PAGE_SIZE));
+        const wActivePg = Math.max(0, Math.min(wTotalPages - 1, Math.floor(scState.index / W_PAGE_SIZE)));
+        const wPrevKey = weapRow.dataset.lastPgKey || '';
+        const wCurKey = String(scState.source || '') + ':' + wTotal;
+        const wPrevPg = weapRow.dataset.lastPg !== undefined ? Number(weapRow.dataset.lastPg) : wActivePg;
+        weapRow.classList.remove('is-slide-next', 'is-slide-prev');
+        if (wPrevKey === wCurKey && wPrevPg !== wActivePg) {
+          void weapRow.offsetWidth;
+          weapRow.classList.add(wActivePg > wPrevPg ? 'is-slide-next' : 'is-slide-prev');
+        }
+        weapRow.dataset.lastPg = String(wActivePg);
+        weapRow.dataset.lastPgKey = wCurKey;
+
+        const wStart = wActivePg * W_PAGE_SIZE;
+        const wEnd = Math.min(wTotal, wStart + W_PAGE_SIZE);
         weapRow.innerHTML = '';
-        items.forEach((it, idx) => {
+        items.slice(wStart, wEnd).forEach((it, offset) => {
+          const idx = wStart + offset;
           const b = document.createElement('button');
           b.type = 'button';
           const rar = Number(it.rarity || 5);
@@ -35618,6 +36526,84 @@ const CONFIG = {
           });
           weapRow.appendChild(b);
         });
+
+        // Smart page-jump bar below the 4 visible weapon cards
+        const wpager = $('wsg-smart-pager');
+        if (wpager) {
+          wpager.innerHTML = '';
+          if (wTotalPages <= 1) {
+            wpager.hidden = true;
+          } else {
+            wpager.hidden = false;
+            const prevBtn = document.createElement('button');
+            prevBtn.type = 'button';
+            prevBtn.className = 'sc-smart-pager__step';
+            prevBtn.textContent = '«';
+            prevBtn.title = 'Previous 4 weapons';
+            prevBtn.setAttribute('aria-label', 'Previous page of weapons');
+            prevBtn.disabled = wActivePg === 0;
+            prevBtn.addEventListener('click', () => {
+              scState.index = Math.max(0, (wActivePg - 1) * W_PAGE_SIZE);
+              if (typeof renderShowcase === 'function') renderShowcase();
+              syncTopWeaponBar();
+              if (typeof GenshinSFX !== 'undefined' && GenshinSFX.click) GenshinSFX.click();
+            });
+            wpager.appendChild(prevBtn);
+
+            for (let p = 0; p < wTotalPages; p++) {
+              const rA = p * W_PAGE_SIZE + 1;
+              const rB = Math.min(wTotal, (p + 1) * W_PAGE_SIZE);
+              const pb = document.createElement('button');
+              pb.type = 'button';
+              pb.className = 'sc-smart-pager__pill' + (p === wActivePg ? ' is-active' : '');
+              pb.textContent = rA === rB ? String(rA) : (rA + '–' + rB);
+              pb.setAttribute('aria-pressed', String(p === wActivePg));
+              pb.setAttribute('aria-label', 'Show weapons ' + rA + ' to ' + rB);
+              pb.addEventListener('click', () => {
+                if (p === wActivePg) return;
+                scState.index = p * W_PAGE_SIZE;
+                if (typeof renderShowcase === 'function') renderShowcase();
+                syncTopWeaponBar();
+                if (typeof GenshinSFX !== 'undefined' && GenshinSFX.click) GenshinSFX.click();
+              });
+              wpager.appendChild(pb);
+            }
+
+            const nextBtn = document.createElement('button');
+            nextBtn.type = 'button';
+            nextBtn.className = 'sc-smart-pager__step';
+            nextBtn.textContent = '»';
+            nextBtn.title = 'Next 4 weapons';
+            nextBtn.setAttribute('aria-label', 'Next page of weapons');
+            nextBtn.disabled = wActivePg >= wTotalPages - 1;
+            nextBtn.addEventListener('click', () => {
+              scState.index = Math.min(wTotal - 1, (wActivePg + 1) * W_PAGE_SIZE);
+              if (typeof renderShowcase === 'function') renderShowcase();
+              syncTopWeaponBar();
+              if (typeof GenshinSFX !== 'undefined' && GenshinSFX.click) GenshinSFX.click();
+            });
+            wpager.appendChild(nextBtn);
+
+            const info = document.createElement('span');
+            info.className = 'sc-smart-pager__info';
+            info.textContent = 'Page ' + (wActivePg + 1) + ' / ' + wTotalPages;
+            wpager.appendChild(info);
+          }
+        }
+        if (!weapRow.dataset.wheelBound) {
+          weapRow.dataset.wheelBound = '1';
+          weapRow.addEventListener('wheel', (e) => {
+            if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) {
+              const list = typeof getShowcaseItems === 'function' ? getShowcaseItems() : [];
+              if (list.length <= 4) return;
+              e.preventDefault();
+              const dir = (e.deltaX || e.deltaY) > 0 ? 1 : -1;
+              scState.index = (scState.index + dir * 4 + list.length) % list.length;
+              if (typeof renderShowcase === 'function') renderShowcase();
+              syncTopWeaponBar();
+            }
+          }, { passive: false });
+        }
       }
       renderWeaponGuideSheet();
     }
@@ -36897,58 +37883,152 @@ const CONFIG = {
   function setupFloatingTopbar() {
     const nav = $('site-nav');
     const zone = $('nav-hover-zone');
+    const sub = $('gi-subnav');
+    const subZone = $('subnav-hover-zone');
     if (!nav) return;
-    let peekTimer = null;
+
+    let navPeekTimer = null;
+    let subPeekTimer = null;
     let pointerInsideNav = false;
+    let pointerInsideSub = false;
+    let lastScrollY = window.scrollY || window.pageYOffset || 0;
+    let accumDelta = 0;
+    let lastDir = 0; // 1 = down, -1 = up
+    let chromeMinimized = false;
 
     const canCompact = () => {
-      const fine = typeof window.matchMedia === 'function'
+      return typeof window.matchMedia === 'function'
         ? window.matchMedia('(min-width: 769px) and (hover: hover)').matches
         : true;
-      return fine;
     };
 
-    const setPeek = (on, immediate) => {
-      if (peekTimer) { clearTimeout(peekTimer); peekTimer = null; }
+    const setNavPeek = (on, immediate) => {
+      if (navPeekTimer) { clearTimeout(navPeekTimer); navPeekTimer = null; }
       if (on) {
         nav.classList.add('is-peek');
       } else if (immediate) {
         nav.classList.remove('is-peek');
       } else {
-        peekTimer = setTimeout(() => {
+        navPeekTimer = setTimeout(() => {
           if (!pointerInsideNav) nav.classList.remove('is-peek');
-          peekTimer = null;
-        }, 280);
+          navPeekTimer = null;
+        }, 260);
+      }
+    };
+
+    const setSubPeek = (on, immediate) => {
+      if (!sub) return;
+      if (subPeekTimer) { clearTimeout(subPeekTimer); subPeekTimer = null; }
+      if (on) {
+        sub.classList.add('is-peek');
+      } else if (immediate) {
+        sub.classList.remove('is-peek');
+      } else {
+        subPeekTimer = setTimeout(() => {
+          if (!pointerInsideSub) sub.classList.remove('is-peek');
+          subPeekTimer = null;
+        }, 260);
+      }
+    };
+
+    const applyChromeState = (minimized, scrolledUp) => {
+      chromeMinimized = minimized;
+      nav.classList.toggle('is-compact', minimized);
+      nav.classList.toggle('is-scroll-up', Boolean(scrolledUp && !minimized));
+      if (sub) {
+        sub.classList.toggle('is-compact', minimized);
+        sub.classList.toggle('is-scroll-up', Boolean(scrolledUp && !minimized));
+        if (subZone) subZone.classList.toggle('spa-hidden', sub.classList.contains('spa-hidden'));
       }
     };
 
     const updateCompact = () => {
       if (!canCompact()) {
-        nav.classList.remove('is-compact', 'is-peek');
+        nav.classList.remove('is-compact', 'is-peek', 'is-scroll-up');
+        if (sub) sub.classList.remove('is-compact', 'is-peek', 'is-scroll-up');
+        if (subZone) subZone.classList.add('spa-hidden');
+        lastScrollY = window.scrollY || window.pageYOffset || 0;
         return;
       }
-      const y = window.scrollY || window.pageYOffset || 0;
-      const compact = y > 56;
-      nav.classList.toggle('is-compact', compact);
-      if (y <= 36) setPeek(false, true);
+      const y = Math.max(0, window.scrollY || window.pageYOffset || 0);
+      const dy = y - lastScrollY;
+      lastScrollY = y;
+
+      // Near the very top: always expanded cleanly
+      if (y <= 36) {
+        accumDelta = 0;
+        lastDir = 0;
+        applyChromeState(false, false);
+        setNavPeek(false, true);
+        return;
+      }
+
+      if (dy !== 0) {
+        const dir = dy > 0 ? 1 : -1;
+        if (dir === lastDir) {
+          accumDelta += Math.abs(dy);
+        } else {
+          lastDir = dir;
+          accumDelta = Math.abs(dy);
+        }
+        // Scrolling DOWN past 56px with >=14px intentional movement -> minimize BOTH topbar & sidebar
+        if (dir === 1 && y > 56 && accumDelta >= 14) {
+          applyChromeState(true, false);
+        }
+        // Scrolling UP with >=18px intentional movement -> smoothly reveal BOTH topbar & sidebar
+        else if (dir === -1 && accumDelta >= 18) {
+          applyChromeState(false, true);
+        }
+      } else {
+        // Initial load / resize / programmatic jump sync
+        applyChromeState(y > 56 && chromeMinimized, false);
+      }
     };
 
-    nav.addEventListener('pointerenter', () => { pointerInsideNav = true; setPeek(true, true); });
-    nav.addEventListener('pointerleave', () => { pointerInsideNav = false; setPeek(false, false); });
-    nav.addEventListener('focusin', () => setPeek(true, true));
-    nav.addEventListener('focusout', () => setPeek(false, false));
+    // Topbar hover + focus listeners
+    nav.addEventListener('pointerenter', () => { pointerInsideNav = true; setNavPeek(true, true); });
+    nav.addEventListener('pointerleave', () => { pointerInsideNav = false; setNavPeek(false, false); });
+    nav.addEventListener('focusin', () => setNavPeek(true, true));
+    nav.addEventListener('focusout', () => setNavPeek(false, false));
     if (zone) {
-      zone.addEventListener('pointerenter', () => setPeek(true, true));
-      zone.addEventListener('pointerleave', () => { if (!pointerInsideNav) setPeek(false, false); });
+      zone.addEventListener('pointerenter', () => setNavPeek(true, true));
+      zone.addEventListener('pointerleave', () => { if (!pointerInsideNav) setNavPeek(false, false); });
     }
+
+    // Sidebar matching hover + focus listeners
+    if (sub) {
+      sub.addEventListener('pointerenter', () => { pointerInsideSub = true; setSubPeek(true, true); });
+      sub.addEventListener('pointerleave', () => { pointerInsideSub = false; setSubPeek(false, false); });
+      sub.addEventListener('focusin', () => setSubPeek(true, true));
+      sub.addEventListener('focusout', () => setSubPeek(false, false));
+    }
+    if (subZone) {
+      subZone.addEventListener('pointerenter', () => setSubPeek(true, true));
+      subZone.addEventListener('pointerleave', () => { if (!pointerInsideSub) setSubPeek(false, false); });
+    }
+
     if (typeof window.addEventListener === 'function') {
       window.addEventListener('mousemove', (e) => {
-        if (!nav.classList.contains('is-compact')) return;
-        const cy = e && typeof e.clientY === 'number' ? e.clientY : 999;
-        if (cy <= 72) {
-          setPeek(true, true);
-        } else if (!pointerInsideNav && cy > 96 && nav.classList.contains('is-peek')) {
-          setPeek(false, false);
+        if (!canCompact()) return;
+        const cx = e && typeof e.clientX === 'number' ? e.clientX : 9999;
+        const cy = e && typeof e.clientY === 'number' ? e.clientY : 9999;
+        // Top edge cursor detection (with smooth hysteresis gap 68px -> 104px)
+        if (nav.classList.contains('is-compact')) {
+          if (cy <= 68) {
+            setNavPeek(true, true);
+          } else if (!pointerInsideNav && cy > 104 && nav.classList.contains('is-peek')) {
+            setNavPeek(false, false);
+          }
+        }
+        // Left edge cursor detection for floating sidebar (hysteresis gap 48px -> 218px)
+        if (sub && !sub.classList.contains('spa-hidden')) {
+          const vh = window.innerHeight || 800;
+          const inVerticalBand = cy >= vh * 0.1 && cy <= vh * 0.9;
+          if (cx <= 48 && inVerticalBand) {
+            setSubPeek(true, true);
+          } else if (!pointerInsideSub && (cx > 218 || !inVerticalBand) && sub.classList.contains('is-peek')) {
+            setSubPeek(false, false);
+          }
         }
       }, { passive: true });
       window.addEventListener('scroll', updateCompact, { passive: true });
@@ -37232,8 +38312,8 @@ const CONFIG = {
 
 })();
 
-  /* ═══ PR #31: DESKTOP-ONLY SKIRK VOID RIFT CANVAS, ATLAS LOADING LOGO & INTERACTIVE WIDGETS ═══ */
-  (function setupPR31BrandAndRiftFX() {
+  /* ═══ PR #32: DISTINCT PAGE LOADERS & AUTHENTIC GENSHIN HAVOC: RUIN VOID SHATTER (DESKTOP ONLY) ═══ */
+  (function setupPR32BrandAndRiftFX() {
     function isDesktopRichFX() {
       try {
         if (typeof window === 'undefined') return false;
@@ -37246,8 +38326,29 @@ const CONFIG = {
         return false;
       }
     }
+    window.__giIsDesktopRichFX = isDesktopRichFX;
 
-    // ---- Replayable Official Atlas Sunburst Lockup (atlas-draw -> continuous wave) ----
+    // Verified Skirk combat voice-over quotes (Genshin Impact v5.7 — Havoc: Ruin / Extinction / Skill)
+    const SKIRK_VOICELINES = [
+      { tag: 'SKIRK · HAVOC: RUIN',        en: 'Into the void.',         sub: '淵海に沈め。' },
+      { tag: 'SKIRK · HAVOC: RUIN',        en: 'Another star goes out.', sub: '星々よ、静かに眠れ。' },
+      { tag: 'SKIRK · HAVOC: RUIN',        en: 'Paradigm shift.',        sub: '万象よ、巡れ。' },
+      { tag: 'SKIRK · HAVOC: EXTINCTION',  en: 'Power... Mine to wield.',sub: '力よ… この手に。' },
+      { tag: 'SKIRK · SEVEN-PHASE FLASH',  en: 'Annihilated.',           sub: 'HAVOC: WARP' },
+      { tag: 'SKIRK · SEVEN-PHASE FLASH',  en: 'Merciless.',             sub: 'HAVOC: WARP' },
+      { tag: 'SKIRK · SEVEN-PHASE FLASH',  en: 'Fearless.',              sub: 'HAVOC: WARP' }
+    ];
+    let lastVoiceIdx = -1;
+    function pickRandomSkirkVoice() {
+      if (SKIRK_VOICELINES.length <= 1) return SKIRK_VOICELINES[0];
+      let idx = Math.floor(Math.random() * SKIRK_VOICELINES.length);
+      if (idx === lastVoiceIdx) idx = (idx + 1 + Math.floor(Math.random() * (SKIRK_VOICELINES.length - 1))) % SKIRK_VOICELINES.length;
+      lastVoiceIdx = idx;
+      return SKIRK_VOICELINES[idx];
+    }
+    window.__giPickSkirkVoice = pickRandomSkirkVoice;
+
+    // ---- Replayable Official Etherealmber / Atlas Commerce Sunburst Lockup (ONLY on #etherealmber) ----
     const lockupTimers = new Map();
     function replayAtlasLockup(id) {
       const el = document.getElementById(id);
@@ -37266,7 +38367,6 @@ const CONFIG = {
     }
     window.__giReplayAtlasLockup = replayAtlasLockup;
 
-    // Bind interactive replay buttons & stages
     const ethReplayBtn = document.getElementById('eth-replay-atlas-mark');
     const ethStage = document.getElementById('eth-atlas-stage');
     if (ethReplayBtn) ethReplayBtn.addEventListener('click', () => replayAtlasLockup('eth-atlas-lockup'));
@@ -37274,13 +38374,6 @@ const CONFIG = {
       ethStage.addEventListener('click', () => replayAtlasLockup('eth-atlas-lockup'));
       ethStage.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); replayAtlasLockup('eth-atlas-lockup'); }
-      });
-    }
-    const atlasStage = document.getElementById('atlas-page-stage');
-    if (atlasStage) {
-      atlasStage.addEventListener('click', () => replayAtlasLockup('atlas-page-lockup'));
-      atlasStage.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); replayAtlasLockup('atlas-page-lockup'); }
       });
     }
 
@@ -37299,7 +38392,7 @@ const CONFIG = {
       });
     }
 
-    // ---- Desktop-Only Atlas Animated Loading Veil (official atlas-commerce splash motion) ----
+    // ---- 1) Etherealmber / Atlas Commerce Monochrome Sunburst Loading Screen (#atlas-loader-veil) ----
     let atlasVeilTimers = [];
     function clearAtlasVeilTimers() {
       atlasVeilTimers.forEach((t) => clearTimeout(t));
@@ -37330,7 +38423,7 @@ const CONFIG = {
         veil.hidden = true;
       };
       veil.onclick = finish;
-      if (sub) sub.textContent = label || 'ATLAS';
+      if (sub) sub.textContent = label || 'ETHEREALMBER · ATLAS COMMERCE';
       veil.hidden = false;
       veil.classList.remove('is-playing', 'is-open');
       void veil.offsetWidth;
@@ -37339,22 +38432,82 @@ const CONFIG = {
         window.GenshinSFX.atlasBoot();
       }
       atlasVeilTimers.push(setTimeout(doSwap, 340));
-      atlasVeilTimers.push(setTimeout(() => {
-        veil.classList.remove('is-open');
-      }, 860));
+      atlasVeilTimers.push(setTimeout(() => veil.classList.remove('is-open'), 860));
       atlasVeilTimers.push(setTimeout(finish, 1120));
       return true;
     }
     window.__giPlayAtlasLoader = playAtlasLoader;
 
-    const replayAtlasSplashBtn = document.getElementById('atlas-replay-splash-btn');
-    if (replayAtlasSplashBtn) {
-      replayAtlasSplashBtn.addEventListener('click', () => {
-        playAtlasLoader('ATLAS TRANSLATION', () => replayAtlasLockup('atlas-page-lockup'));
+    const ethReplaySplashBtn = document.getElementById('eth-replay-splash-btn');
+    if (ethReplaySplashBtn) {
+      ethReplaySplashBtn.addEventListener('click', () => {
+        playAtlasLoader('ETHEREALMBER · ATLAS COMMERCE', () => replayAtlasLockup('eth-atlas-lockup'));
       });
     }
 
-    // ---- Desktop-Only Skirk Void Rift / Reality-Shatter Transition (<canvas> + Web Audio SFX) ----
+    // ---- 2) Independent Atlas Translation Blue Orbital Loading Screen (#at-loader-veil) ----
+    let atVeilTimers = [];
+    let atGlyphInterval = null;
+    function clearAtVeilTimers() {
+      atVeilTimers.forEach((t) => clearTimeout(t));
+      atVeilTimers = [];
+      if (atGlyphInterval) { clearInterval(atGlyphInterval); atGlyphInterval = null; }
+    }
+    function playAtTranslationLoader(onMidpoint) {
+      if (!isDesktopRichFX()) {
+        if (typeof onMidpoint === 'function') onMidpoint();
+        return false;
+      }
+      const veil = document.getElementById('at-loader-veil');
+      const glyphEl = document.getElementById('at-loader-glyph');
+      if (!veil) {
+        if (typeof onMidpoint === 'function') onMidpoint();
+        return false;
+      }
+      clearAtVeilTimers();
+      const scripts = ['文', 'A', 'Д', 'ع', 'あ', '한', 'α'];
+      let gi = 0;
+      if (glyphEl) glyphEl.textContent = scripts[0];
+      atGlyphInterval = setInterval(() => {
+        gi = (gi + 1) % scripts.length;
+        if (glyphEl) glyphEl.textContent = scripts[gi];
+      }, 130);
+
+      let swapped = false;
+      const doSwap = () => {
+        if (swapped) return;
+        swapped = true;
+        if (typeof onMidpoint === 'function') onMidpoint();
+      };
+      const finish = () => {
+        clearAtVeilTimers();
+        doSwap();
+        veil.classList.remove('is-open', 'is-playing');
+        veil.hidden = true;
+      };
+      veil.onclick = finish;
+      veil.hidden = false;
+      veil.classList.remove('is-playing', 'is-open');
+      void veil.offsetWidth;
+      veil.classList.add('is-open', 'is-playing');
+      if (window.GenshinSFX && typeof window.GenshinSFX.atTranslateBoot === 'function') {
+        window.GenshinSFX.atTranslateBoot();
+      }
+      atVeilTimers.push(setTimeout(doSwap, 340));
+      atVeilTimers.push(setTimeout(() => veil.classList.remove('is-open'), 860));
+      atVeilTimers.push(setTimeout(finish, 1120));
+      return true;
+    }
+    window.__giPlayAtTranslationLoader = playAtTranslationLoader;
+
+    const replayAtSplashBtn = document.getElementById('atlas-replay-splash-btn');
+    if (replayAtSplashBtn) {
+      replayAtSplashBtn.addEventListener('click', () => {
+        playAtTranslationLoader(null);
+      });
+    }
+
+    // ---- 3) Authentic Genshin Impact Skirk "Havoc: Ruin" Void Shatter + Random Voice Line ----
     let riftRafId = 0;
     let riftActiveCleanup = null;
 
@@ -37365,6 +38518,9 @@ const CONFIG = {
       }
       const canvas = document.getElementById('skirk-rift-canvas');
       const whisper = document.getElementById('skirk-rift-whisper');
+      const tagEl = document.getElementById('skirk-rift-tag');
+      const lineEl = document.getElementById('skirk-rift-line');
+      const subEl = document.getElementById('skirk-rift-sub');
       if (!canvas || typeof canvas.getContext !== 'function') {
         if (typeof onMidpoint === 'function') onMidpoint();
         return false;
@@ -37379,6 +38535,12 @@ const CONFIG = {
         riftActiveCleanup = null;
       }
 
+      // Pick a fresh random verified Skirk voice line each playback
+      const vo = pickRandomSkirkVoice();
+      if (tagEl) tagEl.textContent = vo.tag;
+      if (lineEl) lineEl.textContent = '“' + vo.en + '”';
+      if (subEl) subEl.textContent = vo.sub;
+
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const W = Math.max(320, window.innerWidth || 1280);
       const H = Math.max(240, window.innerHeight || 720);
@@ -37392,36 +38554,54 @@ const CONFIG = {
       const cy = H * 0.5;
       const diag = Math.hypot(W, H);
 
-      // Deterministic PRNG so crystal geometry is razor-clean every single playback
-      let seed = 675891424;
+      // Vary crystal fracture pattern subtly each run while staying crisp
+      let seed = (675891424 + (Date.now() & 0xffff)) >>> 0;
       const rand = () => {
         seed = (seed * 1664525 + 1013904223) >>> 0;
         return seed / 4294967296;
       };
 
-      // Deep-space Abyssal starfield revealed inside the spatial rift
+      // Jagged serrated diagonal spatial tear profile points
+      const tearN = 18;
+      const tearJitter = [];
+      for (let i = 0; i <= tearN; i++) {
+        tearJitter.push((i === 0 || i === tearN) ? 0 : (rand() - 0.5) * 28);
+      }
+
+      // Deep-space Abyssal sea of stars (including 4-point cross-stars like Genshin's false-sky rift)
       const stars = [];
-      for (let i = 0; i < 92; i++) {
+      for (let i = 0; i < 118; i++) {
         const pick = rand();
         stars.push({
           x: rand() * W,
           y: rand() * H,
-          r: 0.7 + Math.pow(rand(), 2.2) * 2.4,
+          r: 0.7 + Math.pow(rand(), 2.1) * 2.8,
+          cross: rand() < 0.22,
           tw: rand() * Math.PI * 2,
-          color: pick < 0.5 ? '#ffffff' : (pick < 0.8 ? '#9bf0ff' : '#d8bcff')
+          color: pick < 0.42 ? '#ffffff' : (pick < 0.74 ? '#7ceeff' : '#d28dff')
         });
       }
 
-      // Build 28 crisp convex radial Voronoi-like Abyssal mirror shards covering the full screen
-      const rings = [0, Math.min(W, H) * 0.16, Math.min(W, H) * 0.36, diag * 0.68];
-      const spokeCount = 9;
+      // 6 rapid Havoc: Ruin dual-blade cross-slashes
+      const slashes = [
+        { t0: 0.00, t1: 0.22, x1: 0.02, y1: 0.90, x2: 0.98, y2: 0.10, w: 30, col: '#69e8ff' },
+        { t0: 0.06, t1: 0.25, x1: 0.08, y1: 0.16, x2: 0.92, y2: 0.82, w: 18, col: '#c874ff' },
+        { t0: 0.12, t1: 0.29, x1: 0.24, y1: 0.95, x2: 0.76, y2: 0.04, w: 14, col: '#80f0ff' },
+        { t0: 0.17, t1: 0.33, x1: 0.96, y1: 0.42, x2: 0.04, y2: 0.58, w: 13, col: '#d182ff' },
+        { t0: 0.22, t1: 0.37, x1: 0.16, y1: 0.74, x2: 0.86, y2: 0.26, w: 11, col: '#ffffff' },
+        { t0: 0.27, t1: 0.41, x1: 0.72, y1: 0.94, x2: 0.28, y2: 0.06, w: 12, col: '#7aeaff' }
+      ];
+
+      // 36 sharp asymmetric radial glass mirror shards (12 spokes x 3 rings)
+      const rings = [0, Math.min(W, H) * 0.14, Math.min(W, H) * 0.34, diag * 0.70];
+      const spokeCount = 12;
       const ringPts = [];
       for (let ri = 1; ri < rings.length; ri++) {
         const pts = [];
         for (let si = 0; si < spokeCount; si++) {
-          const baseAng = (si / spokeCount) * Math.PI * 2 + (ri === 2 ? 0.19 : -0.07);
-          const jitterAng = (rand() - 0.5) * 0.24;
-          const jitterRad = ri === rings.length - 1 ? 1.08 : (0.84 + rand() * 0.32);
+          const baseAng = (si / spokeCount) * Math.PI * 2 + (ri === 2 ? 0.16 : -0.06);
+          const jitterAng = (rand() - 0.5) * 0.22;
+          const jitterRad = ri === rings.length - 1 ? 1.12 : (0.76 + rand() * 0.44);
           const rad = rings[ri] * jitterRad;
           pts.push({
             x: cx + Math.cos(baseAng + jitterAng) * rad,
@@ -37436,88 +38616,127 @@ const CONFIG = {
         let mx = 0, my = 0;
         for (let i = 0; i < poly.length; i++) { mx += poly[i].x; my += poly[i].y; }
         mx /= poly.length; my /= poly.length;
-        const dx = mx - cx;
-        const dy = my - cy;
+        const dx = mx - cx, dy = my - cy;
         const dist = Math.max(1, Math.hypot(dx, dy));
-        const spd = (tier === 0 ? 1.18 : (tier === 1 ? 0.96 : 0.78)) * (0.72 + rand() * 0.58) * (diag * 0.54);
-        const rel = poly.map((p) => ({ x: p.x - mx, y: p.y - my }));
+        const spd = (tier === 0 ? 1.28 : (tier === 1 ? 1.02 : 0.80)) * (0.70 + rand() * 0.62) * (diag * 0.58);
+        const rel = poly.map((pt) => ({ x: pt.x - mx, y: pt.y - my }));
+        const innerDots = [];
+        for (let d = 0; d < 2; d++) {
+          innerDots.push({ x: (rand() - 0.5) * 28, y: (rand() - 0.5) * 28, r: 0.8 + rand() * 1.4 });
+        }
         shards.push({
-          mx, my, rel, tier,
-          vx: (dx / dist) * spd + (rand() - 0.5) * 140,
-          vy: (dy / dist) * spd + (rand() - 0.5) * 120,
-          grav: 160 + rand() * 220,
-          spin: (rand() - 0.5) * 3.8,
-          tx: (rand() - 0.5) * 4.4,
-          ty: (rand() - 0.5) * 4.4,
-          delay: tier * 0.022 + rand() * 0.036,
-          tint: rand() < 0.45 ? 'rgba(92,216,255,' : (rand() < 0.78 ? 'rgba(164,126,255,' : 'rgba(220,244,255,'),
-          tone: 0.04 + rand() * 0.14
+          mx, my, rel, tier, innerDots,
+          vx: (dx / dist) * spd + (rand() - 0.5) * 160,
+          vy: (dy / dist) * spd + (rand() - 0.5) * 140,
+          grav: 140 + rand() * 210,
+          spin: (rand() - 0.5) * 4.6,
+          tx: (rand() - 0.5) * 5.0,
+          ty: (rand() - 0.5) * 4.8,
+          delay: tier * 0.018 + rand() * 0.032,
+          tint: rand() < 0.46 ? 'rgba(90,228,255,' : (rand() < 0.84 ? 'rgba(186,108,255,' : 'rgba(235,248,255,'),
+          tone: 0.05 + rand() * 0.16
         });
       };
       for (let si = 0; si < spokeCount; si++) {
         const sn = (si + 1) % spokeCount;
-        // Inner triangles touching central singularity
         pushShard([{ x: cx, y: cy }, ringPts[0][si], ringPts[0][sn]], 0);
-        // Middle trapezoidal facets
         pushShard([ringPts[0][si], ringPts[1][si], ringPts[1][sn], ringPts[0][sn]], 1);
-        // Outer framing shards
         pushShard([ringPts[1][si], ringPts[2][si], ringPts[2][sn], ringPts[1][sn]], 2);
       }
 
-      // 44 glittering Abyssal stardust crystal motes blasted out at shatter
+      // 64 glittering 4-point abyssal star embers
       const motes = [];
-      for (let i = 0; i < 44; i++) {
+      for (let i = 0; i < 64; i++) {
         const ang = rand() * Math.PI * 2;
-        const spd = (0.18 + rand() * 0.78) * (diag * 0.48);
+        const spd = (0.16 + rand() * 0.86) * (diag * 0.52);
         motes.push({
-          x: cx + (rand() - 0.5) * 40,
-          y: cy + (rand() - 0.5) * 40,
+          x: cx + (rand() - 0.5) * 50,
+          y: cy + (rand() - 0.5) * 50,
           vx: Math.cos(ang) * spd,
           vy: Math.sin(ang) * spd,
-          sz: 2 + rand() * 5.2,
+          sz: 2.2 + rand() * 6.0,
           rot: rand() * Math.PI,
-          vrot: (rand() - 0.5) * 9,
-          col: rand() < 0.55 ? '#9bf2ff' : (rand() < 0.85 ? '#d9beff' : '#ffffff')
+          vrot: (rand() - 0.5) * 10,
+          col: rand() < 0.48 ? '#8af2ff' : (rand() < 0.82 ? '#d48cff' : '#ffffff')
         });
       }
 
-      // Play procedural Web Audio Havoc: Ruin SFX (respects mute switch)
       if (window.GenshinSFX && typeof window.GenshinSFX.skirkRift === 'function') {
         window.GenshinSFX.skirkRift();
       }
 
       let midpointFired = false;
+      let shakeFired = false;
       const fireMidpoint = () => {
         if (midpointFired) return;
         midpointFired = true;
         if (typeof onMidpoint === 'function') onMidpoint();
       };
+      const triggerImpactShake = () => {
+        if (shakeFired) return;
+        shakeFired = true;
+        const skEl = document.getElementById('skirk');
+        if (skEl) {
+          skEl.classList.remove('is-rift-impact');
+          void skEl.offsetWidth;
+          skEl.classList.add('is-rift-impact');
+          setTimeout(() => skEl.classList.remove('is-rift-impact'), 260);
+        }
+      };
 
-      const drawVoidStar = (x, y, rad, alpha, rot) => {
+      const drawCrossStar = (x, y, rad, col, alpha) => {
         ctx.save();
         ctx.translate(x, y);
-        ctx.rotate(rot);
         ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
-        // Outer halo
-        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rad * 1.45);
-        g.addColorStop(0, 'rgba(255,255,255,0.95)');
-        g.addColorStop(0.24, 'rgba(136,232,255,0.72)');
-        g.addColorStop(0.58, 'rgba(138,96,255,0.28)');
-        g.addColorStop(1, 'rgba(12,18,44,0)');
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(0, 0, rad * 1.45, 0, Math.PI * 2);
-        ctx.fill();
-        // Crisp 4-point Abyssal star diamond
-        ctx.fillStyle = '#f5fcff';
+        ctx.fillStyle = col;
         ctx.beginPath();
         ctx.moveTo(0, -rad);
-        ctx.quadraticCurveTo(rad * 0.08, -rad * 0.08, rad, 0);
-        ctx.quadraticCurveTo(rad * 0.08, rad * 0.08, 0, rad);
-        ctx.quadraticCurveTo(-rad * 0.08, rad * 0.08, -rad, 0);
-        ctx.quadraticCurveTo(-rad * 0.08, -rad * 0.08, 0, -rad);
+        ctx.quadraticCurveTo(rad * 0.1, -rad * 0.1, rad, 0);
+        ctx.quadraticCurveTo(rad * 0.1, rad * 0.1, 0, rad);
+        ctx.quadraticCurveTo(-rad * 0.1, rad * 0.1, -rad, 0);
+        ctx.quadraticCurveTo(-rad * 0.1, -rad * 0.1, 0, -rad);
         ctx.closePath();
         ctx.fill();
+        ctx.restore();
+      };
+
+      const drawAbyssSky = (nowSec, alpha) => {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        const sky = ctx.createRadialGradient(cx, cy, diag * 0.015, cx, cy, diag * 0.72);
+        sky.addColorStop(0, '#22134e');
+        sky.addColorStop(0.26, '#100c32');
+        sky.addColorStop(0.58, '#06071c');
+        sky.addColorStop(1, '#020208');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H);
+        // Swirling magenta-violet & cryo-blue narwhal cosmic ribbon
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(-0.48);
+        const neb = ctx.createLinearGradient(-diag * 0.55, 0, diag * 0.55, 0);
+        neb.addColorStop(0, 'rgba(132,68,244,0)');
+        neb.addColorStop(0.28, 'rgba(174,82,255,0.28)');
+        neb.addColorStop(0.5, 'rgba(84,224,255,0.34)');
+        neb.addColorStop(0.72, 'rgba(148,74,255,0.24)');
+        neb.addColorStop(1, 'rgba(132,68,244,0)');
+        ctx.fillStyle = neb;
+        ctx.fillRect(-diag * 0.6, -H * 0.16, diag * 1.2, H * 0.32);
+        ctx.restore();
+        // Twinkling cosmic stars + 4-point cross-stars
+        for (let i = 0; i < stars.length; i++) {
+          const st = stars[i];
+          const tw = 0.5 + 0.5 * Math.sin(nowSec * 10 + st.tw);
+          if (st.cross) {
+            drawCrossStar(st.x, st.y, st.r * 3.1, st.color, alpha * tw);
+          } else {
+            ctx.globalAlpha = alpha * tw;
+            ctx.fillStyle = st.color;
+            ctx.beginPath();
+            ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
         ctx.restore();
       };
 
@@ -37528,6 +38747,15 @@ const CONFIG = {
         const len = Math.hypot(x2 - x1, y2 - y1);
         ctx.translate((x1 + x2) * 0.5, (y1 + y2) * 0.5);
         ctx.rotate(ang);
+        // Dark cel-VFX ink outer outline (authentic Genshin Impact style!)
+        ctx.fillStyle = 'rgba(5,3,18,0.85)';
+        ctx.beginPath();
+        ctx.moveTo(-len * 0.52, 0);
+        ctx.quadraticCurveTo(0, -width * 1.35, len * 0.52, 0);
+        ctx.quadraticCurveTo(0, width * 1.35, -len * 0.52, 0);
+        ctx.closePath();
+        ctx.fill();
+        // Luminous abyssal glow blade
         ctx.fillStyle = col;
         ctx.beginPath();
         ctx.moveTo(-len * 0.5, 0);
@@ -37535,45 +38763,61 @@ const CONFIG = {
         ctx.quadraticCurveTo(0, width, -len * 0.5, 0);
         ctx.closePath();
         ctx.fill();
+        // Razor white inner core
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.moveTo(-len * 0.46, 0);
+        ctx.quadraticCurveTo(0, -width * 0.34, len * 0.46, 0);
+        ctx.quadraticCurveTo(0, width * 0.34, -len * 0.46, 0);
+        ctx.closePath();
+        ctx.fill();
         ctx.restore();
       };
 
-      const drawAbyssSky = (nowSec, alpha) => {
+      const drawEclipseWormhole = (x, y, rad, pulse, rot) => {
         ctx.save();
-        ctx.globalAlpha = alpha;
-        const sky = ctx.createRadialGradient(cx, cy, diag * 0.02, cx, cy, diag * 0.72);
-        sky.addColorStop(0, '#17153a');
-        sky.addColorStop(0.38, '#090c22');
-        sky.addColorStop(1, '#02040c');
-        ctx.fillStyle = sky;
-        ctx.fillRect(0, 0, W, H);
-        // Subtle diagonal Abyssal nebula streak
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(-0.46);
-        const neb = ctx.createLinearGradient(-diag * 0.5, 0, diag * 0.5, 0);
-        neb.addColorStop(0, 'rgba(120,86,240,0)');
-        neb.addColorStop(0.35, 'rgba(130,92,255,0.22)');
-        neb.addColorStop(0.5, 'rgba(104,224,255,0.28)');
-        neb.addColorStop(0.65, 'rgba(130,92,255,0.18)');
-        neb.addColorStop(1, 'rgba(120,86,240,0)');
-        ctx.fillStyle = neb;
-        ctx.fillRect(-diag * 0.55, -H * 0.14, diag * 1.1, H * 0.28);
-        ctx.restore();
-        // Stars
-        for (let i = 0; i < stars.length; i++) {
-          const st = stars[i];
-          const tw = 0.55 + 0.45 * Math.sin(nowSec * 9 + st.tw);
-          ctx.globalAlpha = alpha * tw;
-          ctx.fillStyle = st.color;
-          ctx.beginPath();
-          ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-          ctx.fill();
+        ctx.translate(x, y);
+        // Outer violet-cyan accretion aura
+        const aura = ctx.createRadialGradient(0, 0, rad * 0.4, 0, 0, rad * 2.6);
+        aura.addColorStop(0, 'rgba(134,238,255,0.85)');
+        aura.addColorStop(0.28, 'rgba(176,94,255,0.58)');
+        aura.addColorStop(0.62, 'rgba(72,44,180,0.20)');
+        aura.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(0, 0, rad * 2.6, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Swirling dual accretion arcs
+        ctx.rotate(rot);
+        ctx.lineWidth = 2.6;
+        ctx.strokeStyle = 'rgba(132,240,255,0.88)';
+        ctx.beginPath();
+        ctx.arc(0, 0, rad * 1.24, 0, Math.PI * 1.2);
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(208,128,255,0.88)';
+        ctx.beginPath();
+        ctx.arc(0, 0, rad * 1.42, Math.PI, Math.PI * 2.15);
+        ctx.stroke();
+
+        // Obsidian black-hole event horizon core (iconic Havoc: Ruin collapsing void!)
+        ctx.fillStyle = '#03020a';
+        ctx.beginPath();
+        ctx.arc(0, 0, rad * 0.68, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+
+        // Tiny bright inverted 4-point star inside core right before explosion
+        if (pulse > 0.5) {
+          drawCrossStar(0, 0, rad * (pulse - 0.45) * 1.9, '#f2fcff', 0.96);
         }
         ctx.restore();
       };
 
-      const TOTAL_MS = 1240;
+      const TOTAL_MS = 1360;
+      const SPLIT = 0.41;
       const startTs = performance.now ? performance.now() : Date.now();
 
       const cleanup = () => {
@@ -37602,134 +38846,157 @@ const CONFIG = {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, W, H);
 
-        if (p < 0.37) {
-          // PHASE 1 (0..0.19): Diagonal Havoc: Ruin spatial tear pulling open the Abyssal sky
-          // PHASE 2 (0.19..0.37): Full Abyssal glass veil + fracture web + pulsing singularity
-          const openT = Math.min(1, p / 0.24);
-          const easeOpen = 1 - Math.pow(1 - openT, 3);
-          const riftHalfH = easeOpen < 0.85 ? (8 + Math.pow(easeOpen / 0.85, 2.2) * diag * 0.48) : diag * 0.82;
+        if (p < SPLIT) {
+          // PHASE 1 & 2: Jagged black-core Abyssal rift -> 6 dual-blade flurry cuts -> Eclipse wormhole + voice line
+          const openT = Math.min(1, p / 0.22);
+          const easeOpen = 1 - Math.pow(1 - openT, 2.8);
+          const halfH = easeOpen < 0.84 ? (12 + Math.pow(easeOpen / 0.84, 2.15) * diag * 0.50) : diag * 0.85;
+
+          const traceSerratedTear = (rx, ryScale) => {
+            ctx.beginPath();
+            for (let i = 0; i <= tearN; i++) {
+              const u = i / tearN;
+              const x = -rx + u * rx * 2;
+              const env = Math.sin(u * Math.PI);
+              const y = -env * halfH * ryScale + tearJitter[i] * (0.4 + env * 0.9);
+              if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            for (let i = tearN; i >= 0; i--) {
+              const u = i / tearN;
+              const x = -rx + u * rx * 2;
+              const env = Math.sin(u * Math.PI);
+              const y = env * halfH * ryScale + tearJitter[i] * (0.35 + env * 0.85);
+              ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+          };
 
           ctx.save();
-          ctx.beginPath();
-          if (openT < 0.92) {
+          if (openT < 0.90) {
             ctx.translate(cx, cy);
-            ctx.rotate(-0.46);
-            const rx = diag * 0.65 * Math.min(1, p / 0.09);
-            ctx.moveTo(-rx, 0);
-            ctx.quadraticCurveTo(0, -riftHalfH, rx, 0);
-            ctx.quadraticCurveTo(0, riftHalfH, -rx, 0);
-            ctx.closePath();
+            ctx.rotate(-0.48);
+            const rx = diag * 0.68 * Math.min(1, p / 0.075);
+            traceSerratedTear(rx, 1);
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
           } else {
+            ctx.beginPath();
             ctx.rect(0, 0, W, H);
           }
           ctx.clip();
-          drawAbyssSky(sec, Math.min(1, 0.3 + p * 3.8));
+          drawAbyssSky(sec, Math.min(1, 0.42 + p * 3.6));
           ctx.restore();
 
-          // Dim framing outside rift while widening
-          if (openT < 0.92) {
-            ctx.fillStyle = 'rgba(3,5,14,' + (easeOpen * 0.48).toFixed(3) + ')';
+          // Luminous jagged magenta-violet & cyan outline on the tearing seam
+          if (openT < 0.90) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(-0.48);
+            const rx = diag * 0.68 * Math.min(1, p / 0.075);
+            traceSerratedTear(rx, 1);
+            ctx.strokeStyle = 'rgba(186,98,255,0.92)';
+            ctx.lineWidth = 10 * (1 - openT * 0.4);
+            ctx.stroke();
+            ctx.strokeStyle = 'rgba(118,238,255,0.96)';
+            ctx.lineWidth = 3.5;
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.fillStyle = 'rgba(4,2,14,' + (easeOpen * 0.46).toFixed(3) + ')';
             ctx.fillRect(0, 0, W, H);
           }
 
-          // Primary + secondary razor-bright blade slashes
-          const s1 = Math.max(0, 1 - p / 0.23);
-          if (s1 > 0) {
-            drawSlashBeam(W * 0.04, H * 0.90, W * 0.96, H * 0.10, 26 * s1, 0.82 * s1, 'rgba(130,232,255,0.75)');
-            drawSlashBeam(W * 0.02, H * 0.92, W * 0.98, H * 0.08, 9 * s1, 0.98 * s1, '#ffffff');
-          }
-          if (p > 0.08 && p < 0.28) {
-            const s2 = Math.sin(((p - 0.08) / 0.20) * Math.PI);
-            drawSlashBeam(W * 0.14, H * 0.20, W * 0.88, H * 0.78, 12 * s2, 0.72 * s2, 'rgba(186,142,255,0.85)');
-            drawSlashBeam(W * 0.14, H * 0.20, W * 0.88, H * 0.78, 4 * s2, 0.95 * s2, '#ffffff');
-          }
-          if (p > 0.15 && p < 0.33) {
-            const s3 = Math.sin(((p - 0.15) / 0.18) * Math.PI);
-            drawSlashBeam(W * 0.26, H * 0.92, W * 0.74, H * 0.08, 9 * s3, 0.65 * s3, 'rgba(130,232,255,0.85)');
+          // 6 rapid Havoc: Ruin dual-blade cross-slashes
+          for (let i = 0; i < slashes.length; i++) {
+            const sl = slashes[i];
+            if (p >= sl.t0 && p <= sl.t1) {
+              const lp = (p - sl.t0) / (sl.t1 - sl.t0);
+              const s = Math.sin(lp * Math.PI);
+              drawSlashBeam(W * sl.x1, H * sl.y1, W * sl.x2, H * sl.y2, sl.w * s, 0.96 * s, sl.col);
+            }
           }
 
-          // Crystalline Voronoi fracture web etching outward right before shatter
+          // High-contrast branching prismatic crack web right before shatter
           if (p > 0.16) {
-            const crackT = Math.min(1, (p - 0.16) / 0.19);
+            const crackT = Math.min(1, (p - 0.16) / 0.22);
             ctx.save();
             ctx.lineJoin = 'miter';
-            ctx.strokeStyle = 'rgba(168,236,255,' + (crackT * 0.86).toFixed(3) + ')';
-            ctx.lineWidth = 1.15 + crackT * 1.1;
+            // Violet chromatic offset pass
+            ctx.strokeStyle = 'rgba(196,112,255,' + (crackT * 0.72).toFixed(3) + ')';
+            ctx.lineWidth = 2.4 + crackT * 1.4;
             ctx.beginPath();
             for (let i = 0; i < shards.length; i++) {
               const sh = shards[i];
-              if (sh.tier === 2 && crackT < 0.45) continue;
+              if (sh.tier === 2 && crackT < 0.42) continue;
               const p0 = sh.rel[0];
-              ctx.moveTo(sh.mx + p0.x, sh.my + p0.y);
-              for (let j = 1; j < sh.rel.length; j++) {
-                ctx.lineTo(sh.mx + sh.rel[j].x, sh.my + sh.rel[j].y);
-              }
+              ctx.moveTo(sh.mx + p0.x + 1.5, sh.my + p0.y - 1);
+              for (let j = 1; j < sh.rel.length; j++) ctx.lineTo(sh.mx + sh.rel[j].x + 1.5, sh.my + sh.rel[j].y - 1);
               ctx.closePath();
             }
+            ctx.stroke();
+            // White-cyan crisp inner fracture line
+            ctx.strokeStyle = 'rgba(218,250,255,' + (crackT * 0.94).toFixed(3) + ')';
+            ctx.lineWidth = 1.1 + crackT * 0.9;
             ctx.stroke();
             ctx.restore();
           }
 
-          // Imploding singularity ring + pulsing 4-point Void Star
-          const starPulse = Math.min(1, p / 0.34);
-          const ringR = Math.max(8, (1 - starPulse) * Math.min(W, H) * 0.34);
-          ctx.save();
-          ctx.strokeStyle = 'rgba(156,228,255,' + (0.28 + starPulse * 0.55).toFixed(3) + ')';
-          ctx.lineWidth = 1.6 + starPulse * 2.2;
-          ctx.beginPath();
-          ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.restore();
-          drawVoidStar(cx, cy, 24 + Math.pow(starPulse, 1.8) * 92, 0.96, sec * 1.4);
+          // Collapsing Eclipse Wormhole Singularity
+          const wp = Math.min(1, p / (SPLIT - 0.02));
+          drawEclipseWormhole(cx, cy, 18 + Math.sin(wp * Math.PI * 0.85) * 46, wp, sec * 4.4);
 
-          if (whisper && p > 0.17 && p < 0.355) {
+          if (whisper && p > 0.11 && p < SPLIT - 0.02) {
             whisper.hidden = false;
             whisper.classList.add('is-show');
           }
-          if (p >= 0.355) {
+          if (p >= SPLIT - 0.02) {
             if (whisper) whisper.classList.remove('is-show');
             fireMidpoint();
           }
         } else {
-          // PHASE 3 (0.37..1.00): REALITY SHATTERS INTO 28 FLYING GLASS SHARDS REVEALING #SKIRK
+          // PHASE 3: HIT-STOP FLASH + 36 PRISMATIC GLASS SHARDS SHATTERING INTO REALITY
           fireMidpoint();
+          triggerImpactShake();
           if (whisper && !whisper.hidden) {
             whisper.classList.remove('is-show');
             whisper.hidden = true;
           }
-          const sp = (p - 0.37) / 0.63; // 0..1
+          const sp = (p - SPLIT) / (1 - SPLIT);
 
-          // Expanding double Cryo-Violet shockwave rings
-          if (sp < 0.58) {
-            const rw = sp / 0.58;
-            const er = 1 - Math.pow(1 - rw, 2.6);
+          // Triple expanding Havoc: Ruin shockwave rings (white, cyan, violet)
+          if (sp < 0.62) {
+            const rw = sp / 0.62;
+            const er = 1 - Math.pow(1 - rw, 2.5);
             ctx.save();
-            ctx.strokeStyle = 'rgba(164,238,255,' + ((1 - rw) * 0.72).toFixed(3) + ')';
-            ctx.lineWidth = Math.max(1, (1 - rw) * 8);
+            ctx.strokeStyle = 'rgba(240,252,255,' + ((1 - rw) * 0.82).toFixed(3) + ')';
+            ctx.lineWidth = Math.max(1, (1 - rw) * 9);
             ctx.beginPath();
-            ctx.arc(cx, cy, er * diag * 0.64, 0, Math.PI * 2);
+            ctx.arc(cx, cy, er * diag * 0.68, 0, Math.PI * 2);
             ctx.stroke();
-            ctx.strokeStyle = 'rgba(182,138,255,' + ((1 - rw) * 0.45).toFixed(3) + ')';
+            ctx.strokeStyle = 'rgba(98,232,255,' + ((1 - rw) * 0.66).toFixed(3) + ')';
+            ctx.lineWidth = Math.max(0.8, (1 - rw) * 5.5);
+            ctx.beginPath();
+            ctx.arc(cx, cy, er * diag * 0.56, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.strokeStyle = 'rgba(198,116,255,' + ((1 - rw) * 0.58).toFixed(3) + ')';
             ctx.lineWidth = Math.max(0.8, (1 - rw) * 4);
             ctx.beginPath();
-            ctx.arc(cx, cy, er * diag * 0.48, 0, Math.PI * 2);
+            ctx.arc(cx, cy, er * diag * 0.44, 0, Math.PI * 2);
             ctx.stroke();
             ctx.restore();
           }
 
-          // Tumbling polygonal Abyssal mirror shards blasting outward into reality
+          // 36 tumbling Abyssal glass shards with chromatic magenta/cyan bevels + embedded stars
           for (let i = 0; i < shards.length; i++) {
             const sh = shards[i];
-            const lp = Math.max(0, (sp - sh.delay) / Math.max(0.25, 1 - sh.delay));
+            const lp = Math.max(0, (sp - sh.delay) / Math.max(0.24, 1 - sh.delay));
             if (lp >= 1) continue;
-            const easeOut = 1 - Math.pow(1 - lp, 2.2);
-            const alpha = Math.max(0, 1 - Math.pow(lp, 1.55));
+            const easeOut = 1 - Math.pow(1 - lp, 2.25);
+            const alpha = Math.max(0, 1 - Math.pow(lp, 1.52));
             const sx = sh.mx + sh.vx * easeOut;
             const sy = sh.my + sh.vy * easeOut + 0.5 * sh.grav * lp * lp;
-            const scaleX = Math.max(0.18, Math.abs(Math.cos(lp * sh.tx)));
-            const scaleY = Math.max(0.22, Math.abs(Math.cos(lp * sh.ty)));
-            const glint = Math.pow(Math.abs(Math.sin(lp * 5.2 + i)), 6);
+            const scaleX = Math.max(0.16, Math.abs(Math.cos(lp * sh.tx)));
+            const scaleY = Math.max(0.20, Math.abs(Math.cos(lp * sh.ty)));
+            const glint = Math.pow(Math.abs(Math.sin(lp * 5.6 + i)), 5);
 
             ctx.save();
             ctx.globalAlpha = alpha;
@@ -37738,58 +39005,55 @@ const CONFIG = {
             ctx.scale(scaleX, scaleY);
             ctx.beginPath();
             ctx.moveTo(sh.rel[0].x, sh.rel[0].y);
-            for (let j = 1; j < sh.rel.length; j++) {
-              ctx.lineTo(sh.rel[j].x, sh.rel[j].y);
-            }
+            for (let j = 1; j < sh.rel.length; j++) ctx.lineTo(sh.rel[j].x, sh.rel[j].y);
             ctx.closePath();
 
-            // Dark starry void glass fill + specular icy facet glint
-            ctx.fillStyle = glint > 0.55
-              ? sh.tint + (0.45 + glint * 0.42).toFixed(3) + ')'
-              : (i % 3 === 0 ? 'rgba(9,13,34,0.92)' : (i % 3 === 1 ? 'rgba(17,15,44,0.90)' : 'rgba(6,10,26,0.93)'));
+            ctx.fillStyle = glint > 0.58
+              ? sh.tint + (0.48 + glint * 0.42).toFixed(3) + ')'
+              : (i % 3 === 0 ? 'rgba(6,8,28,0.94)' : (i % 3 === 1 ? 'rgba(20,11,48,0.92)' : 'rgba(4,5,18,0.95)'));
+            ctx.fill();
+            ctx.fillStyle = sh.tint + (sh.tone + glint * 0.26).toFixed(3) + ')';
             ctx.fill();
 
-            // Subtle icy overlay reflection on shard face
-            ctx.fillStyle = sh.tint + (sh.tone + glint * 0.25).toFixed(3) + ')';
-            ctx.fill();
+            // Tiny trapped cosmos starlight dots on shard face
+            ctx.fillStyle = 'rgba(232,248,255,0.75)';
+            for (let d = 0; d < sh.innerDots.length; d++) {
+              const dt = sh.innerDots[d];
+              ctx.fillRect(dt.x, dt.y, dt.r, dt.r);
+            }
 
-            // Crisp razor-lit crystalline glass edge bevel
-            ctx.lineWidth = 1.45;
-            ctx.strokeStyle = 'rgba(218,247,255,' + Math.min(1, 0.72 + glint * 0.28).toFixed(3) + ')';
+            // Dual chromatic edge bevel (magenta-violet + white-cyan refraction!)
+            ctx.lineWidth = 2.2;
+            ctx.strokeStyle = i % 2 === 0 ? 'rgba(196,118,255,0.78)' : 'rgba(110,234,255,0.82)';
+            ctx.stroke();
+            ctx.lineWidth = 1.0;
+            ctx.strokeStyle = 'rgba(242,253,255,' + Math.min(1, 0.78 + glint * 0.22).toFixed(3) + ')';
             ctx.stroke();
             ctx.restore();
           }
 
-          // Glittering drifting diamond stardust motes
+          // 64 spinning 4-point Abyssal star embers
           for (let i = 0; i < motes.length; i++) {
             const m = motes[i];
             const easeM = 1 - Math.pow(1 - sp, 1.9);
-            const ma = Math.max(0, (1 - sp) * 0.95);
+            const ma = Math.max(0, (1 - sp) * 0.96);
             const mx = m.x + m.vx * easeM;
-            const my = m.y + m.vy * easeM + 60 * sp * sp;
+            const my = m.y + m.vy * easeM + 55 * sp * sp;
             ctx.save();
-            ctx.globalAlpha = ma;
             ctx.translate(mx, my);
             ctx.rotate(m.rot + sp * m.vrot);
-            ctx.fillStyle = m.col;
-            const r = m.sz * (1 - sp * 0.45);
-            ctx.beginPath();
-            ctx.moveTo(0, -r);
-            ctx.lineTo(r * 0.65, 0);
-            ctx.lineTo(0, r);
-            ctx.lineTo(-r * 0.65, 0);
-            ctx.closePath();
-            ctx.fill();
+            drawCrossStar(0, 0, m.sz * (1 - sp * 0.42), m.col, ma);
             ctx.restore();
           }
 
-          // Brief sharp blinding flash right at reality-shatter impact (0..0.22 of shatter)
-          if (sp < 0.24) {
-            const fl = Math.pow(1 - sp / 0.24, 2.2);
-            const fg = ctx.createRadialGradient(cx, cy, 0, cx, cy, diag * 0.65);
-            fg.addColorStop(0, 'rgba(248,254,255,' + (fl * 0.92).toFixed(3) + ')');
-            fg.addColorStop(0.45, 'rgba(136,226,255,' + (fl * 0.46).toFixed(3) + ')');
-            fg.addColorStop(1, 'rgba(136,96,255,0)');
+          // Genshin Burst hit-stop high-contrast flash right at shatter impact
+          if (sp < 0.20) {
+            const fl = Math.pow(1 - sp / 0.20, 2.3);
+            const fg = ctx.createRadialGradient(cx, cy, 0, cx, cy, diag * 0.68);
+            fg.addColorStop(0, 'rgba(255,255,255,' + (fl * 0.95).toFixed(3) + ')');
+            fg.addColorStop(0.36, 'rgba(130,236,255,' + (fl * 0.56).toFixed(3) + ')');
+            fg.addColorStop(0.70, 'rgba(176,102,255,' + (fl * 0.28).toFixed(3) + ')');
+            fg.addColorStop(1, 'rgba(0,0,0,0)');
             ctx.fillStyle = fg;
             ctx.fillRect(0, 0, W, H);
           }
@@ -37806,13 +39070,10 @@ const CONFIG = {
       return true;
     }
     window.__giPlaySkirkRift = playSkirkRift;
-    window.__giIsDesktopRichFX = isDesktopRichFX;
 
     const replayRiftBtn = document.getElementById('skirk-replay-rift-btn');
     if (replayRiftBtn) {
-      replayRiftBtn.addEventListener('click', () => {
-        playSkirkRift(null);
-      });
+      replayRiftBtn.addEventListener('click', () => playSkirkRift(null));
     }
   })();
 
