@@ -4010,6 +4010,228 @@ html[data-theme="dawn"] .sc-thumb--weapon{
   .csg-name{font-size:14px !important;letter-spacing:.08em !important}
 }
 
+/* ==========================================================================
+   PR #12 — Hero @loxdpsy Clearance, Authentic Nation Sigils, Top Switcher & Mats
+   ========================================================================== */
+
+/* 1. Stack @loxdpsy cleanly ABOVE .paimon-clock__bar (fixes image-53.png overlap) */
+.hero__crest{
+  display:flex !important;flex-direction:column !important;align-items:center !important;
+  justify-content:flex-start !important;gap:0 !important;
+  height:auto !important;min-height:0 !important;
+  width:100% !important;max-width:316px !important;
+  padding-bottom:6px !important;overflow:visible !important;
+}
+.hero__pfp-tag{
+  position:relative !important;bottom:auto !important;left:auto !important;right:auto !important;
+  transform:none !important;z-index:6 !important;
+  margin:8px auto 0 !important;
+  padding:4px 14px !important;font-size:10.8px !important;line-height:1.25 !important;
+  flex:none !important;
+}
+.paimon-clock__bar{
+  position:relative !important;z-index:5 !important;
+  margin:8px auto 0 !important;flex:none !important;
+}
+@media (max-width:860px){
+  .hero__pfp-tag{
+    position:relative !important;bottom:auto !important;
+    margin:6px auto 0 !important;font-size:10px !important;padding:3px 12px !important;
+  }
+  .paimon-clock__bar{margin:6px auto 0 !important}
+}
+
+/* 2. Authentic Genshin Region Emblems & Official In-Game Sigils (fixes image-54.png) */
+.nat-chip{
+  position:relative;gap:6px !important;padding:9px 4px 8px !important;
+  border-radius:10px !important;overflow:hidden;
+}
+.nat-chip__crest{
+  position:relative;width:44px;height:44px;flex:none;
+  display:flex;align-items:center;justify-content:center;
+}
+.nat-chip__crest::before{
+  content:'';position:absolute;inset:6px;transform:rotate(45deg);border-radius:3px;
+  border:1px solid color-mix(in srgb, var(--nat-col, #d8c394) 48%, rgba(216,195,148,.35));
+  background:radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--nat-col, #d8c394) 22%, rgba(18,28,48,.85)), rgba(10,16,28,.92));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);
+  transition:border-color .18s ease, box-shadow .18s ease, transform .22s ease;
+}
+.nat-chip__crest::after{
+  content:'';position:absolute;inset:2px;transform:rotate(45deg);border-radius:2px;
+  border:1px solid rgba(216,195,148,.18);pointer-events:none;
+}
+.nat-chip__img{
+  position:relative;z-index:2;width:30px;height:30px;object-fit:contain;display:block;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.62));
+  transition:transform .2s ease, filter .2s ease;
+}
+.nat-chip__fb{
+  position:relative;z-index:2;width:34px !important;height:34px !important;
+  color:var(--nat-col, #d8c394) !important;display:block;
+}
+.nat-chip__fb[hidden]{display:none !important}
+.nat-chip:hover .nat-chip__crest::before,
+.nat-chip[aria-pressed="true"] .nat-chip__crest::before{
+  border-color:var(--nat-col, #e6cfa0);
+  box-shadow:0 0 14px color-mix(in srgb, var(--nat-col, #d8c394) 42%, transparent), inset 0 0 0 1px rgba(255,255,255,.16);
+}
+.nat-chip:hover .nat-chip__img,
+.nat-chip[aria-pressed="true"] .nat-chip__img{
+  transform:scale(1.1);
+  filter:drop-shadow(0 0 7px color-mix(in srgb, var(--nat-col, #d8c394) 55%, transparent));
+}
+.nat-chip__sub{
+  font-family:var(--mono);font-size:8.1px;letter-spacing:.05em;text-transform:uppercase;
+  color:#8da0bd;line-height:1;opacity:.92;
+}
+.nat-chip[aria-pressed="true"] .nat-chip__sub{color:var(--nat-col, #e6cfa0);font-weight:700}
+html[data-theme="dawn"] .nat-chip__crest::before{
+  background:radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--nat-col, #9e7d3c) 24%, #2b354b), #1b2436) !important;
+  border-color:color-mix(in srgb, var(--nat-col, #9e7d3c) 68%, #b8a074) !important;
+}
+html[data-theme="dawn"] .nat-chip__crest::after{border-color:rgba(158,125,60,.36) !important}
+html[data-theme="dawn"] .nat-chip__sub{color:#6a5f4d !important}
+html[data-theme="dawn"] .nat-chip[aria-pressed="true"] .nat-chip__sub{color:#78571a !important}
+
+/* 3. Top Character Switcher Bar inside Build Sheet (fixes image-55.png) */
+.csg-switcher{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 16px;min-height:82px;
+  border-bottom:1px solid rgba(216,195,148,.24);
+  background:linear-gradient(180deg, rgba(22,31,52,.92) 0%, rgba(13,19,34,.88) 100%);
+}
+.csg-switcher__label{display:flex;flex-direction:column;gap:2px;flex:0 0 auto;min-width:92px}
+.csg-switcher__kicker{
+  font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.13em;
+  text-transform:uppercase;color:#d8c394;
+}
+.csg-switcher__count{font-family:var(--mono);font-size:11px;font-weight:600;color:#9eb0cb}
+.csg-switcher__nav{display:flex;align-items:center;justify-content:center;gap:8px;flex:1 1 auto;min-width:0}
+.csg-switcher__arrow{
+  width:32px;height:32px;border-radius:50%;flex:none;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:rgba(20,29,48,.85);border:1px solid rgba(216,195,148,.38);
+  color:#e8dfc8;cursor:pointer;
+  transition:border-color .16s ease, background .16s ease, transform .14s ease;
+}
+.csg-switcher__arrow:hover{border-color:#e6cfa0;background:rgba(216,195,148,.16);transform:scale(1.06)}
+.csg-switcher__arrow svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.csg-switcher__hint{
+  font-family:var(--mono);font-size:9.5px;color:#8a9cb8;letter-spacing:.04em;
+  flex:0 0 auto;min-width:92px;text-align:right;white-space:nowrap;
+}
+#csg-thumbs-row{
+  display:flex !important;flex-wrap:wrap !important;align-items:center !important;
+  justify-content:center !important;gap:8px !important;
+  padding:2px !important;margin:0 !important;min-height:60px !important;
+}
+#csg-thumbs-row .sc-thumb.csg-char-pill{
+  width:auto !important;height:auto !important;min-width:118px;
+  border-radius:999px !important;padding:4px 12px 4px 5px !important;
+  display:inline-flex !important;flex-direction:row !important;
+  align-items:center !important;justify-content:flex-start !important;gap:8px !important;
+  background:rgba(20,29,48,.78) !important;
+  border:1.5px solid rgba(174,191,214,.26) !important;
+  box-shadow:0 3px 10px rgba(0,0,0,.28) !important;
+  transform:none !important;overflow:visible !important;
+  transition:border-color .16s ease, background .16s ease, box-shadow .16s ease, transform .14s ease !important;
+}
+#csg-thumbs-row .sc-thumb.csg-char-pill:hover{
+  border-color:rgba(216,195,148,.72) !important;
+  background:rgba(32,45,72,.92) !important;
+  transform:translateY(-1px) !important;
+}
+#csg-thumbs-row .sc-thumb.csg-char-pill[aria-selected="true"]{
+  border-color:var(--pill-el, #d8c394) !important;
+  background:linear-gradient(135deg, color-mix(in srgb, var(--pill-el, #d8c394) 22%, rgba(24,35,58,.96)), rgba(16,24,42,.96)) !important;
+  box-shadow:0 0 0 1px color-mix(in srgb, var(--pill-el, #d8c394) 45%, transparent), 0 6px 18px rgba(0,0,0,.42) !important;
+}
+#csg-thumbs-row .csg-char-pill__ava{
+  position:relative;width:40px;height:40px;border-radius:50%;flex:none;
+  overflow:hidden;border:1.5px solid color-mix(in srgb, var(--pill-el, #d8c394) 65%, rgba(216,195,148,.5));
+  background:#152036;display:flex;align-items:center;justify-content:center;
+}
+#csg-thumbs-row .csg-char-pill__ava img{
+  width:100% !important;height:100% !important;max-width:none !important;max-height:none !important;
+  object-fit:cover !important;object-position:center top !important;
+  border-radius:50% !important;display:block !important;position:static !important;transform:none !important;
+}
+#csg-thumbs-row .csg-char-pill__meta{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;min-width:0}
+#csg-thumbs-row .csg-char-pill__name{
+  font-family:var(--gi-display);font-size:11.8px;font-weight:700;letter-spacing:.03em;
+  color:#f2ece1;white-space:nowrap;
+}
+#csg-thumbs-row .csg-char-pill__el{
+  font-family:var(--mono);font-size:8.6px;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--pill-el, #d8c394);white-space:nowrap;
+}
+#csg-thumbs-row .sc-thumb__elem-dot{display:none !important}
+.csg-footer{justify-content:space-between !important;padding:10px 18px 13px !important}
+.csg-footer__note{font-family:var(--mono);font-size:10px;color:#8da0bd;letter-spacing:.04em}
+html[data-theme="dawn"] .csg-switcher{
+  background:linear-gradient(180deg, #f3ecdd 0%, #ebe1cc 100%) !important;
+  border-bottom-color:#cdb992 !important;
+}
+html[data-theme="dawn"] .csg-switcher__kicker{color:#755519 !important}
+html[data-theme="dawn"] .csg-switcher__count,
+html[data-theme="dawn"] .csg-switcher__hint,
+html[data-theme="dawn"] .csg-footer__note{color:#5e5444 !important}
+html[data-theme="dawn"] .csg-switcher__arrow{
+  background:#faf6ee !important;border-color:#c4b089 !important;color:#2c2418 !important;
+}
+html[data-theme="dawn"] .csg-switcher__arrow:hover{background:#e8dcc3 !important;border-color:#8d6c2c !important}
+html[data-theme="dawn"] #csg-thumbs-row .sc-thumb.csg-char-pill{
+  background:#faf6ee !important;border-color:#cfbfa0 !important;
+  box-shadow:0 2px 6px rgba(60,46,24,.08) !important;
+}
+html[data-theme="dawn"] #csg-thumbs-row .sc-thumb.csg-char-pill[aria-selected="true"]{
+  background:#fffaf0 !important;border-color:#8c6823 !important;
+  box-shadow:0 0 0 1.5px rgba(140,104,35,.42), 0 4px 12px rgba(60,46,24,.14) !important;
+}
+html[data-theme="dawn"] #csg-thumbs-row .csg-char-pill__name{color:#211b13 !important}
+html[data-theme="dawn"] #csg-thumbs-row .csg-char-pill__el{color:#6a5222 !important}
+
+@media (max-width:860px){
+  .csg-switcher{flex-direction:column;gap:8px;padding:10px 12px;min-height:auto}
+  .csg-switcher__label{flex-direction:row;align-items:center;justify-content:space-between;width:100%;min-width:0}
+  .csg-switcher__hint{display:none}
+  .csg-switcher__nav{width:100%}
+}
+@media (max-width:560px){
+  #csg-thumbs-row{display:grid !important;grid-template-columns:repeat(2, minmax(0, 1fr)) !important;width:100%;gap:6px !important}
+  #csg-thumbs-row .sc-thumb.csg-char-pill{min-width:0 !important;width:100% !important;padding:4px 8px 4px 4px !important}
+  #csg-thumbs-row .csg-char-pill__ava{width:34px;height:34px}
+  #csg-thumbs-row .csg-char-pill__name{font-size:10.8px;overflow:hidden;text-overflow:ellipsis}
+  .csg-switcher__arrow{display:none !important}
+  .csg-footer__note{text-align:center}
+}
+
+/* 4. Crisp Ascension Material Slot Quantity Tag & Offline Label (image-56.png) */
+.csg-mat{
+  width:46px !important;height:46px !important;padding:3px !important;
+  border-radius:8px !important;cursor:help;
+  transition:transform .15s ease, border-color .15s ease;
+}
+.csg-mat:hover{transform:translateY(-2px);border-color:rgba(240,214,158,.9) !important}
+.csg-mat img{width:38px !important;height:38px !important;object-fit:contain;display:block}
+.csg-mat__qty{
+  position:absolute;right:2px;bottom:1px;padding:0 3px;border-radius:4px;
+  background:rgba(8,12,22,.88);border:1px solid rgba(216,195,148,.3);
+  font-family:var(--mono);font-size:7.6px;font-weight:700;color:#f3e8d0;line-height:1.25;
+  pointer-events:none;
+}
+.csg-mat__fb{
+  font-family:var(--mono);font-size:7.5px;font-weight:700;letter-spacing:.02em;
+  color:#f2e6cb;text-align:center;line-height:1.1;padding:0 2px;
+}
+html[data-theme="dawn"] .csg-mat{
+  background:linear-gradient(180deg, #f3e9d3, #e4d5b7) !important;
+  border-color:#bda67a !important;
+}
+html[data-theme="dawn"] .csg-mat__qty{background:rgba(36,28,18,.86) !important;color:#fff8ea !important}
+html[data-theme="dawn"] .csg-mat__fb{color:#2c2214 !important}
+
 </style>
 </head>
 <body>
@@ -4194,66 +4416,138 @@ html[data-theme="dawn"] .sc-thumb--weapon{
     <line x1="5.5" y1="6.5" x2="17.5" y2="18.5" stroke="currentColor" stroke-opacity=".5" stroke-width="1.1"/>
     <path d="M4.2 19.8 L19.8 4.2 M15.2 4.2 H19.8 V8.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
-  <!-- 9 Nation / Region Loading-Screen Diamond Emblems (image-37) -->
-  <symbol id="gi-nat-mondstadt" viewBox="0 0 40 40">
-    <polygon points="20,3 37,20 20,37 3,20" fill="none" stroke="currentColor" stroke-opacity=".42" stroke-width="1.2"/>
-    <circle cx="20" cy="18" r="2.6" fill="currentColor"/>
-    <path d="M20 15.2 16.8 7.5 23.2 7.5Z M22.6 17 30.2 13.2 31.2 19.4Z M21.6 20.2 27.6 26.8 22.6 29.2Z M18.4 20.2 12.4 26.8 17.4 29.2Z M17.4 17 9.8 13.2 8.8 19.4Z" fill="currentColor" fill-opacity=".86"/>
-    <path d="M17.5 28.5 L20 21.5 L22.5 28.5 Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
-    <circle cx="20" cy="1.8" r="1.1" fill="currentColor"/><circle cx="20" cy="38.2" r="1.1" fill="currentColor"/>
+  <!-- Authentic Genshin Impact Region Loading-Screen Emblems (image-37.png, viewBox 0 0 64 64) -->
+  <symbol id="gi-nat-mondstadt" viewBox="0 0 64 64">
+    <polygon points="32,5 59,32 32,59 5,32" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.2"/>
+    <polygon points="32,10 54,32 32,54 10,32" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="1"/>
+    <circle cx="32" cy="2.6" r="1.4" fill="currentColor"/><circle cx="32" cy="61.4" r="1.4" fill="currentColor"/>
+    <circle cx="2.6" cy="32" r="1.4" fill="currentColor"/><circle cx="61.4" cy="32" r="1.4" fill="currentColor"/>
+    <path d="M32 13 L33.5 16.5 L37 18 L33.5 19.5 L32 23 L30.5 19.5 L27 18 L30.5 16.5 Z" fill="currentColor" fill-opacity=".88"/>
+    <g transform="translate(32 30.5)">
+      <path d="M-2.2 -3.6 L-9.5 -16.8 L-2.6 -20.2 L1.8 -4 Z" fill="currentColor"/>
+      <path d="M2.2 -3.6 L9.5 -16.8 L2.6 -20.2 L-1.8 -4 Z" fill="currentColor" fill-opacity=".9"/>
+      <path d="M3.8 -2.2 L18.2 -5.5 L18.2 3.2 L3.8 2 Z" fill="currentColor"/>
+      <path d="M-3.8 -2.2 L-18.2 -5.5 L-18.2 3.2 L-3.8 2 Z" fill="currentColor"/>
+      <path d="M3.1 2.8 L14.5 12.6 L8.6 17.8 L0.8 4 Z" fill="currentColor" fill-opacity=".92"/>
+      <path d="M-3.1 2.8 L-14.5 12.6 L-8.6 17.8 L-0.8 4 Z" fill="currentColor" fill-opacity=".92"/>
+      <circle r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <circle r="1.6" fill="currentColor"/>
+    </g>
+    <path d="M28 45 L30.5 34.5 H33.5 L36 45 Z" fill="currentColor" fill-opacity=".78"/>
+    <path d="M21 48.5 Q27 52.5 32 49 Q37 52.5 43 48.5 Q37 55.5 32 58 Q27 55.5 21 48.5 Z" fill="currentColor" fill-opacity=".75"/>
   </symbol>
-  <symbol id="gi-nat-liyue" viewBox="0 0 40 40">
-    <polygon points="20,3 37,20 20,37 3,20" fill="none" stroke="currentColor" stroke-opacity=".42" stroke-width="1.2"/>
-    <path d="M20 8 V31 M13 31 H27 M10 14 H30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-    <polygon points="20,6 23,10 20,14 17,10" fill="currentColor"/>
-    <polygon points="10,16 14,23 6,23" fill="none" stroke="currentColor" stroke-width="1.3"/>
-    <polygon points="10,20 12.5,24.5 10,27 7.5,24.5" fill="currentColor"/>
-    <polygon points="30,16 34,23 26,23" fill="none" stroke="currentColor" stroke-width="1.3"/>
-    <polygon points="30,20 32.5,24.5 30,27 27.5,24.5" fill="currentColor"/>
+  <symbol id="gi-nat-liyue" viewBox="0 0 64 64">
+    <polygon points="32,5 59,32 32,59 5,32" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.2"/>
+    <circle cx="32" cy="2.6" r="1.4" fill="currentColor"/><circle cx="32" cy="61.4" r="1.4" fill="currentColor"/>
+    <circle cx="2.6" cy="32" r="1.4" fill="currentColor"/><circle cx="61.4" cy="32" r="1.4" fill="currentColor"/>
+    <polygon points="32,7 35,10 32,13 29,10" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <polygon points="32,14 40,22 32,30 24,22" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M32 18 L35.5 22 L32 25.5 L29 22 L32 20" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M13 24 H24 M40 24 H51 M32 30 V51 M22 53 H42 M25 50 H39" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M16 24 L10.5 36 M16 24 L21.5 36 M48 24 L42.5 36 M48 24 L53.5 36" stroke="currentColor" stroke-width="1.2" stroke-opacity=".8"/>
+    <polygon points="10.5,35.5 21.5,35.5 16,44.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <polygon points="13,35.5 19,35.5 16,42.5" fill="currentColor" fill-opacity=".85"/>
+    <path d="M8.5 46 H23.5 L21 48.5 H11 Z" fill="currentColor"/>
+    <polygon points="42.5,35.5 53.5,35.5 48,44.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <polygon points="45,35.5 51,35.5 48,42.5" fill="currentColor" fill-opacity=".85"/>
+    <path d="M40.5 46 H55.5 L53 48.5 H43 Z" fill="currentColor"/>
   </symbol>
-  <symbol id="gi-nat-inazuma" viewBox="0 0 40 40">
-    <polygon points="20,3 37,20 20,37 3,20" fill="none" stroke="currentColor" stroke-opacity=".42" stroke-width="1.2"/>
-    <path d="M8 12 Q20 15.5 32 12 L30.8 15 Q20 17.5 9.2 15Z" fill="currentColor"/>
-    <rect x="10.5" y="17.8" width="19" height="2" fill="currentColor"/>
-    <rect x="13" y="14.8" width="2.6" height="15" fill="currentColor"/>
-    <rect x="24.4" y="14.8" width="2.6" height="15" fill="currentColor"/>
-    <circle cx="20" cy="24" r="3.6" fill="none" stroke="currentColor" stroke-opacity=".65" stroke-width="1.4"/>
-    <circle cx="20" cy="8.8" r="1.5" fill="currentColor"/>
+  <symbol id="gi-nat-inazuma" viewBox="0 0 64 64">
+    <polygon points="32,5 59,32 32,59 5,32" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.2"/>
+    <circle cx="32" cy="2.6" r="1.4" fill="currentColor"/><circle cx="32" cy="61.4" r="1.4" fill="currentColor"/>
+    <circle cx="2.6" cy="32" r="1.4" fill="currentColor"/><circle cx="61.4" cy="32" r="1.4" fill="currentColor"/>
+    <g transform="translate(32 10.5)">
+      <circle cx="0" cy="-2.2" r="1.3" fill="currentColor"/><circle cx="2.1" cy="-0.7" r="1.3" fill="currentColor"/>
+      <circle cx="1.3" cy="1.8" r="1.3" fill="currentColor"/><circle cx="-1.3" cy="1.8" r="1.3" fill="currentColor"/>
+      <circle cx="-2.1" cy="-0.7" r="1.3" fill="currentColor"/>
+    </g>
+    <path d="M11 16.5 Q32 23 53 16.5 L50.8 20.5 Q32 25.2 13.2 20.5 Z" fill="currentColor"/>
+    <rect x="15.5" y="25.5" width="33" height="3.2" rx="0.8" fill="currentColor"/>
+    <rect x="29.5" y="21.5" width="5" height="5.5" fill="currentColor"/>
+    <rect x="19.5" y="21.5" width="4.2" height="26.5" fill="currentColor"/>
+    <rect x="40.3" y="21.5" width="4.2" height="26.5" fill="currentColor"/>
+    <rect x="18" y="45.5" width="7.2" height="3" fill="currentColor"/>
+    <rect x="38.8" y="45.5" width="7.2" height="3" fill="currentColor"/>
+    <circle cx="32" cy="37.5" r="7.5" fill="none" stroke="currentColor" stroke-opacity=".7" stroke-width="1.5"/>
+    <circle cx="32" cy="33.8" r="2" fill="currentColor"/><circle cx="28.8" cy="39.3" r="2" fill="currentColor"/><circle cx="35.2" cy="39.3" r="2" fill="currentColor"/>
+    <path d="M9 35 H18 M46 35 H55 M49 38.5 H57" stroke="currentColor" stroke-width="1.5" stroke-opacity=".7" stroke-linecap="round"/>
+    <circle cx="32" cy="52" r="2.6" fill="currentColor"/>
+    <path d="M32 54.6 Q32 57.5 29.5 58" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
   </symbol>
-  <symbol id="gi-nat-sumeru" viewBox="0 0 40 40">
-    <polygon points="20,3 37,20 20,37 3,20" fill="none" stroke="currentColor" stroke-opacity=".42" stroke-width="1.2"/>
-    <path d="M20 7 C14 11 11 16 13 22 C15 24 18 24 20 26 C22 24 25 24 27 22 C29 16 26 11 20 7Z" fill="currentColor" fill-opacity=".86"/>
-    <path d="M20 12 V31 M20 18 L15 15 M20 20 L25 16" stroke="#101829" stroke-width="1.4" stroke-linecap="round"/>
-    <path d="M16 31 Q20 26 24 31Z" fill="currentColor"/>
+  <symbol id="gi-nat-sumeru" viewBox="0 0 64 64">
+    <polygon points="32,5 59,32 32,59 5,32" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.2"/>
+    <circle cx="32" cy="2.6" r="1.4" fill="currentColor"/><circle cx="32" cy="61.4" r="1.4" fill="currentColor"/>
+    <circle cx="2.6" cy="32" r="1.4" fill="currentColor"/><circle cx="61.4" cy="32" r="1.4" fill="currentColor"/>
+    <path d="M32 7 C28 11 26.5 15 32 20 C37.5 15 36 11 32 7 Z" fill="currentColor"/>
+    <path d="M32 21 C25 14 14 17 13 26 C12 33 17 37 22 35 C20 32 21 28 24 27 C23 23 27 21 30 24 Z" fill="currentColor" fill-opacity=".9"/>
+    <path d="M32 21 C39 14 50 17 51 26 C52 33 47 37 42 35 C44 32 43 28 40 27 C41 23 37 21 34 24 Z" fill="currentColor" fill-opacity=".9"/>
+    <path d="M27 26 C29 33 28 41 24 46 H40 C36 41 35 33 37 26 L32 30 Z" fill="currentColor"/>
+    <path d="M32 47 C27 47 26 52 32 56 C38 52 37 47 32 47 Z" fill="currentColor" fill-opacity=".88"/>
+    <circle cx="17" cy="40.5" r="1.4" fill="currentColor"/><circle cx="47" cy="40.5" r="1.4" fill="currentColor"/>
   </symbol>
-  <symbol id="gi-nat-fontaine" viewBox="0 0 40 40">
-    <polygon points="20,3 37,20 20,37 3,20" fill="none" stroke="currentColor" stroke-opacity=".42" stroke-width="1.2"/>
-    <path d="M20 9 V30 M11 30 H29 M20 12 C13 12 11 18 11 26 M20 12 C27 12 29 18 29 26 M20 17 C15.5 17 15 22 15 28 M20 17 C24.5 17 25 22 25 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
-    <circle cx="20" cy="8.5" r="2" fill="currentColor"/>
+  <symbol id="gi-nat-fontaine" viewBox="0 0 64 64">
+    <polygon points="32,5 59,32 32,59 5,32" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.2"/>
+    <circle cx="32" cy="2.6" r="1.4" fill="currentColor"/><circle cx="32" cy="61.4" r="1.4" fill="currentColor"/>
+    <circle cx="2.6" cy="32" r="1.4" fill="currentColor"/><circle cx="61.4" cy="32" r="1.4" fill="currentColor"/>
+    <path d="M32 8 C28.5 8 27 11 27 15 L30.2 19 V51 H33.8 V19 L37 15 C37 11 35.5 8 32 8 Z" fill="currentColor"/>
+    <path d="M23 19 H41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <path d="M27 22 C20 22 18 28 18 48 M37 22 C44 22 46 28 46 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M27 29 C23 29 22 33 22 48 M37 29 C41 29 42 33 42 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M12 32 H18 V48 H12 C16 44 16 36 12 32 Z M52 32 H46 V48 H52 C48 44 48 36 52 32 Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="M10 49.5 H54" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
   </symbol>
-  <symbol id="gi-nat-natlan" viewBox="0 0 40 40">
-    <polygon points="20,3 37,20 20,37 3,20" fill="none" stroke="currentColor" stroke-opacity=".42" stroke-width="1.2"/>
-    <circle cx="20" cy="14" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/>
-    <polygon points="7,26 20,12 33,26 20,34" fill="currentColor" fill-opacity=".8"/>
-    <path d="M14 26 L20 18 L26 26 Z" fill="#101829" fill-opacity=".5"/>
+  <symbol id="gi-nat-natlan" viewBox="0 0 64 64">
+    <polygon points="32,5 59,32 32,59 5,32" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.2"/>
+    <circle cx="32" cy="2.6" r="1.4" fill="currentColor"/><circle cx="32" cy="61.4" r="1.4" fill="currentColor"/>
+    <circle cx="2.6" cy="32" r="1.4" fill="currentColor"/><circle cx="61.4" cy="32" r="1.4" fill="currentColor"/>
+    <circle cx="32" cy="24" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M32 9 L35.5 18 L32 16 L28.5 18 Z M19 15 L25 20 L22 22 Z M45 15 L39 20 L42 22 Z" fill="currentColor"/>
+    <path d="M32 18 C28.5 22 28.5 27 32 31 C35.5 27 35.5 22 32 18 Z" fill="currentColor"/>
+    <path d="M11 40 L24 27 L32 35 L40 27 L53 40 L32 54 Z" fill="currentColor" fill-opacity=".88"/>
+    <path d="M22 41 L32 32 L42 41 L32 48 Z" fill="#101829" fill-opacity=".55"/>
+    <polygon points="32,36 36,41 32,45 28,41" fill="currentColor"/>
   </symbol>
-  <symbol id="gi-nat-snezhnaya" viewBox="0 0 40 40">
-    <polygon points="20,3 37,20 20,37 3,20" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.3"/>
-    <polygon points="7,22 16,10 22,18 27,13 33,22" fill="currentColor"/>
-    <path d="M20 24.5 V33.5 M16 26.8 L24 31.2 M24 26.8 L16 31.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-    <circle cx="26.5" cy="9.5" r="1.4" fill="currentColor"/>
+  <symbol id="gi-nat-nodkrai" viewBox="0 0 64 64">
+    <polygon points="32,5 59,32 32,59 5,32" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.2"/>
+    <circle cx="32" cy="2.6" r="1.4" fill="currentColor"/><circle cx="32" cy="61.4" r="1.4" fill="currentColor"/>
+    <circle cx="2.6" cy="32" r="1.4" fill="currentColor"/><circle cx="61.4" cy="32" r="1.4" fill="currentColor"/>
+    <circle cx="32" cy="32" r="16" fill="none" stroke="currentColor" stroke-opacity=".42" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <path d="M38 16 A15.5 15.5 0 1 0 46 43 A12 12 0 1 1 38 16 Z" fill="currentColor"/>
+    <path d="M39 20 L41 25.5 L46.5 27.5 L41 29.5 L39 35 L37 29.5 L31.5 27.5 L37 25.5 Z" fill="currentColor"/>
+    <circle cx="24" cy="43" r="1.8" fill="currentColor" fill-opacity=".8"/>
   </symbol>
-  <symbol id="gi-nat-teapot" viewBox="0 0 40 40">
-    <polygon points="20,3 37,20 20,37 3,20" fill="none" stroke="currentColor" stroke-opacity=".42" stroke-width="1.2"/>
-    <ellipse cx="20" cy="22" rx="9.5" ry="6.2" fill="currentColor"/>
-    <path d="M14 16 Q20 12 26 16" fill="none" stroke="currentColor" stroke-width="2"/>
-    <circle cx="20" cy="13" r="1.5" fill="currentColor"/>
-    <path d="M29 19 C33 19 33 25 28.5 25 M10.5 21 C7.5 19.5 7 16.5 9 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  <symbol id="gi-nat-snezhnaya" viewBox="0 0 64 64">
+    <polygon points="32,5 59,32 32,59 5,32" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.3"/>
+    <circle cx="32" cy="2.6" r="1.4" fill="currentColor"/><circle cx="32" cy="61.4" r="1.4" fill="currentColor"/>
+    <circle cx="2.6" cy="32" r="1.4" fill="currentColor"/><circle cx="61.4" cy="32" r="1.4" fill="currentColor"/>
+    <polygon points="10,35 23,16 31,26 37,19 54,35" fill="currentColor"/>
+    <polygon points="23,16 26.5,24 21,29 15,35 23,35 31,26" fill="#101829" fill-opacity=".34"/>
+    <path d="M16 38.5 H48" stroke="currentColor" stroke-width="1.4" stroke-opacity=".75" stroke-linecap="round"/>
+    <path d="M40 12 A4.5 4.5 0 1 0 45 18 A3.2 3.2 0 1 1 40 12 Z" fill="currentColor" fill-opacity=".9"/>
+    <g transform="translate(32 48.5)">
+      <path d="M0 -8 V8 M-6.9 -4 L6.9 4 M6.9 -4 L-6.9 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <polygon points="0,-3.5 3,-1.7 3,1.7 0,3.5 -3,1.7 -3,-1.7" fill="currentColor"/>
+    </g>
   </symbol>
-  <symbol id="gi-nat-chasm" viewBox="0 0 40 40">
-    <polygon points="20,3 37,20 20,37 3,20" fill="none" stroke="currentColor" stroke-opacity=".42" stroke-width="1.2"/>
-    <path d="M12 31 L18 16 L24 31 M10 31 H26 M14 23 L32 10 M32 10 V22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="18" cy="24.5" r="2.2" fill="currentColor"/>
+  <symbol id="gi-nat-teapot" viewBox="0 0 64 64">
+    <polygon points="32,5 59,32 32,59 5,32" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.2"/>
+    <circle cx="32" cy="2.6" r="1.4" fill="currentColor"/><circle cx="32" cy="61.4" r="1.4" fill="currentColor"/>
+    <circle cx="2.6" cy="32" r="1.4" fill="currentColor"/><circle cx="61.4" cy="32" r="1.4" fill="currentColor"/>
+    <path d="M15 20 C12 17 16 14 14 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-opacity=".75"/>
+    <ellipse cx="32" cy="23.5" rx="9" ry="3" fill="currentColor"/>
+    <circle cx="32" cy="19.5" r="2.2" fill="currentColor"/>
+    <path d="M18 27 H46 C48 37 44 45 32 45 C20 45 16 37 18 27 Z" fill="currentColor"/>
+    <polygon points="24,41 30,33 35,38 38,34 42,41" fill="#101829" fill-opacity=".42"/>
+    <path d="M46 29 C54 28 54 41 44 41" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <path d="M18.5 31 C13 30 12 26 10 24.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <path d="M24 48.5 H40" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="29" cy="48.5" r="2.1" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <circle cx="35" cy="48.5" r="2.1" fill="none" stroke="currentColor" stroke-width="1.3"/>
+  </symbol>
+  <symbol id="gi-nat-chasm" viewBox="0 0 64 64">
+    <polygon points="32,5 59,32 32,59 5,32" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.2"/>
+    <path d="M20 49 L29 25 L38 49 M16 49 H42 M23 36 L52 17 M52 17 V35 M49 36 C49 39 53 39 53 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="29" cy="39" r="3.2" fill="currentColor"/>
   </symbol>
 </svg>
 <a class="skip" href="#main">Skip to content</a>
@@ -4447,15 +4741,15 @@ html[data-theme="dawn"] .sc-thumb--weapon{
           <span class="gi-rune-strip" data-teyvat="TEYVAT"></span>
         </div>
         <div class="nations-ribbon__row" id="nations-ribbon-row" role="group" aria-label="Select a Teyvat region">
-          <button class="nat-chip" type="button" data-nat="mondstadt" aria-pressed="false"><svg><use href="#gi-nat-mondstadt"/></svg><span>Mondstadt</span></button>
-          <button class="nat-chip" type="button" data-nat="liyue" aria-pressed="false"><svg><use href="#gi-nat-liyue"/></svg><span>Liyue</span></button>
-          <button class="nat-chip" type="button" data-nat="inazuma" aria-pressed="false"><svg><use href="#gi-nat-inazuma"/></svg><span>Inazuma</span></button>
-          <button class="nat-chip" type="button" data-nat="sumeru" aria-pressed="false"><svg><use href="#gi-nat-sumeru"/></svg><span>Sumeru</span></button>
-          <button class="nat-chip" type="button" data-nat="fontaine" aria-pressed="false"><svg><use href="#gi-nat-fontaine"/></svg><span>Fontaine</span></button>
-          <button class="nat-chip" type="button" data-nat="natlan" aria-pressed="false"><svg><use href="#gi-nat-natlan"/></svg><span>Natlan</span></button>
-          <button class="nat-chip nat-chip--active-patch" type="button" data-nat="snezhnaya" aria-pressed="true"><svg><use href="#gi-nat-snezhnaya"/></svg><span>Snezhnaya</span></button>
-          <button class="nat-chip" type="button" data-nat="teapot" aria-pressed="false"><svg><use href="#gi-nat-teapot"/></svg><span>Serenitea Pot</span></button>
-          <button class="nat-chip" type="button" data-nat="chasm" aria-pressed="false"><svg><use href="#gi-nat-chasm"/></svg><span>The Chasm</span></button>
+          <button class="nat-chip" type="button" data-nat="mondstadt" style="--nat-col:#70f0cb" aria-pressed="false"><span class="nat-chip__crest"><img class="nat-chip__img" src="https://static.nanoka.cc/assets/gi/UI_ItemIcon_305.webp" data-fallbacks="https://enka.network/ui/UI_ItemIcon_305.png|https://gi.yatta.moe/assets/UI/UI_ItemIcon_305.png" alt="Mondstadt Sigil" width="30" height="30" loading="lazy" decoding="async" referrerpolicy="no-referrer"><svg class="nat-chip__fb" hidden aria-hidden="true"><use href="#gi-nat-mondstadt"/></svg></span><span>Mondstadt</span><small class="nat-chip__sub">Anemo</small></button>
+          <button class="nat-chip" type="button" data-nat="liyue" style="--nat-col:#f5cd6a" aria-pressed="false"><span class="nat-chip__crest"><img class="nat-chip__img" src="https://static.nanoka.cc/assets/gi/UI_ItemIcon_307.webp" data-fallbacks="https://enka.network/ui/UI_ItemIcon_307.png|https://gi.yatta.moe/assets/UI/UI_ItemIcon_307.png" alt="Liyue Sigil" width="30" height="30" loading="lazy" decoding="async" referrerpolicy="no-referrer"><svg class="nat-chip__fb" hidden aria-hidden="true"><use href="#gi-nat-liyue"/></svg></span><span>Liyue</span><small class="nat-chip__sub">Geo</small></button>
+          <button class="nat-chip" type="button" data-nat="inazuma" style="--nat-col:#cfa8ff" aria-pressed="false"><span class="nat-chip__crest"><img class="nat-chip__img" src="https://static.nanoka.cc/assets/gi/UI_ItemIcon_304.webp" data-fallbacks="https://enka.network/ui/UI_ItemIcon_304.png|https://gi.yatta.moe/assets/UI/UI_ItemIcon_304.png" alt="Inazuma Sigil" width="30" height="30" loading="lazy" decoding="async" referrerpolicy="no-referrer"><svg class="nat-chip__fb" hidden aria-hidden="true"><use href="#gi-nat-inazuma"/></svg></span><span>Inazuma</span><small class="nat-chip__sub">Electro</small></button>
+          <button class="nat-chip" type="button" data-nat="sumeru" style="--nat-col:#98e66d" aria-pressed="false"><span class="nat-chip__crest"><img class="nat-chip__img" src="https://static.nanoka.cc/assets/gi/UI_ItemIcon_303.webp" data-fallbacks="https://enka.network/ui/UI_ItemIcon_303.png|https://gi.yatta.moe/assets/UI/UI_ItemIcon_303.png" alt="Sumeru Sigil" width="30" height="30" loading="lazy" decoding="async" referrerpolicy="no-referrer"><svg class="nat-chip__fb" hidden aria-hidden="true"><use href="#gi-nat-sumeru"/></svg></span><span>Sumeru</span><small class="nat-chip__sub">Dendro</small></button>
+          <button class="nat-chip" type="button" data-nat="fontaine" style="--nat-col:#6ebeff" aria-pressed="false"><span class="nat-chip__crest"><img class="nat-chip__img" src="https://static.nanoka.cc/assets/gi/UI_ItemIcon_302.webp" data-fallbacks="https://enka.network/ui/UI_ItemIcon_302.png|https://gi.yatta.moe/assets/UI/UI_ItemIcon_302.png" alt="Fontaine Sigil" width="30" height="30" loading="lazy" decoding="async" referrerpolicy="no-referrer"><svg class="nat-chip__fb" hidden aria-hidden="true"><use href="#gi-nat-fontaine"/></svg></span><span>Fontaine</span><small class="nat-chip__sub">Hydro</small></button>
+          <button class="nat-chip" type="button" data-nat="natlan" style="--nat-col:#ff9466" aria-pressed="false"><span class="nat-chip__crest"><img class="nat-chip__img" src="https://static.nanoka.cc/assets/gi/UI_ItemIcon_301.webp" data-fallbacks="https://enka.network/ui/UI_ItemIcon_301.png|https://gi.yatta.moe/assets/UI/UI_ItemIcon_301.png" alt="Natlan Sigil" width="30" height="30" loading="lazy" decoding="async" referrerpolicy="no-referrer"><svg class="nat-chip__fb" hidden aria-hidden="true"><use href="#gi-nat-natlan"/></svg></span><span>Natlan</span><small class="nat-chip__sub">Pyro</small></button>
+          <button class="nat-chip" type="button" data-nat="nodkrai" style="--nat-col:#b9d2ff" aria-pressed="false"><span class="nat-chip__crest"><img class="nat-chip__img" src="https://static.nanoka.cc/assets/gi/UI_ItemIcon_308.webp" data-fallbacks="https://enka.network/ui/UI_ItemIcon_308.png|https://gi.yatta.moe/assets/UI/UI_ItemIcon_308.png" alt="Nod-Krai Sigil" width="30" height="30" loading="lazy" decoding="async" referrerpolicy="no-referrer"><svg class="nat-chip__fb" hidden aria-hidden="true"><use href="#gi-nat-nodkrai"/></svg></span><span>Nod-Krai</span><small class="nat-chip__sub">Moon</small></button>
+          <button class="nat-chip nat-chip--active-patch" type="button" data-nat="snezhnaya" style="--nat-col:#9ee0ff" aria-pressed="true"><span class="nat-chip__crest"><img class="nat-chip__img" src="https://static.nanoka.cc/assets/gi/UI_ItemIcon_306.webp" data-fallbacks="https://enka.network/ui/UI_ItemIcon_306.png|https://gi.yatta.moe/assets/UI/UI_ItemIcon_306.png" alt="Snezhnaya Sigil" width="30" height="30" loading="lazy" decoding="async" referrerpolicy="no-referrer"><svg class="nat-chip__fb" hidden aria-hidden="true"><use href="#gi-nat-snezhnaya"/></svg></span><span>Snezhnaya</span><small class="nat-chip__sub">v7.3</small></button>
+          <button class="nat-chip" type="button" data-nat="teapot" style="--nat-col:#d8c394" aria-pressed="false"><span class="nat-chip__crest"><img class="nat-chip__img" src="https://static.nanoka.cc/assets/gi/UI_ItemIcon_220026.webp" data-fallbacks="https://enka.network/ui/UI_ItemIcon_220026.png|https://gi.yatta.moe/assets/UI/UI_ItemIcon_220026.png" alt="Serenitea Pot Sigil" width="30" height="30" loading="lazy" decoding="async" referrerpolicy="no-referrer"><svg class="nat-chip__fb" hidden aria-hidden="true"><use href="#gi-nat-teapot"/></svg></span><span>Serenitea Pot</span><small class="nat-chip__sub">Realm</small></button>
         </div>
         <div class="nations-ribbon__lore" id="nations-ribbon-lore">
           <span><strong>Snezhnaya</strong> &middot; Active Patch v7.3 <em>The World She Loves</em> &middot; Cryo Archon Anastasya &amp; Zapolyarny Palace</span>
@@ -5068,6 +5362,22 @@ html[data-theme="dawn"] .sc-thumb--weapon{
 
         <!-- 3-Column Interactive Character Build Sheet (inspired by Keqing guide layout) -->
         <div class="csg-wrap" id="csg-build-sheet" aria-label="Interactive 3-column Character Build Sheet">
+          <div class="csg-switcher" aria-label="Select character">
+            <div class="csg-switcher__label">
+              <span class="csg-switcher__kicker">Character</span>
+              <span class="csg-switcher__count" id="csg-switcher-count">1 / 4</span>
+            </div>
+            <div class="csg-switcher__nav">
+              <button class="csg-switcher__arrow" id="csg-prev-char" type="button" aria-label="Previous character" title="Previous character (Left Arrow)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <div class="sc-thumbs-row" id="csg-thumbs-row" role="tablist" aria-label="Switch character"></div>
+              <button class="csg-switcher__arrow" id="csg-next-char" type="button" aria-label="Next character" title="Next character (Right Arrow)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+            <span class="csg-switcher__hint" aria-hidden="true">Keys: &larr; / &rarr;</span>
+          </div>
           <div class="csg-topbar">
             <div class="csg-top-tabs" role="tablist" aria-label="Build sheet tabs">
               <button class="csg-top-tab" type="button" role="tab" data-csgtab="build" aria-selected="true">Artifacts &amp; Weapons</button>
@@ -5139,7 +5449,7 @@ html[data-theme="dawn"] .sc-thumb--weapon{
           <div class="csg-teams" id="csg-pane-teams" hidden></div>
 
           <div class="csg-footer">
-            <div class="sc-thumbs-row" id="csg-thumbs-row" style="min-height:66px !important;margin:0 !important"></div>
+            <span class="csg-footer__note">Tip: Switch characters from the top bar or press &larr; / &rarr; keys</span>
             <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
               <button class="btn btn--gi-cream btn--sm" id="csg-open-modal" type="button">Inspect Live In-Game Screen</button>
               <button class="btn btn--sm" id="csg-open-arts" type="button">5pc Artifact Ratings</button>
@@ -6158,8 +6468,8 @@ html[data-theme="dawn"] .sc-thumb--weapon{
               </div>
               <p class="resin-note" style="margin:0 0 10px">Featured 5★ signature weapons paired with Zibai &amp; Linnea (0/1 Fate Point Epitomized Path):</p>
               <div class="phase-weaps" style="margin-bottom:12px">
-                <span class="phase-weap-chip phase-weap-chip--ico"><img class="js-resilient-img" src="https://static.wikia.nocookie.net/gensin-impact/images/f/f6/Weapon_Lightbearing_Moonshard.png/revision/latest?cb=20260203180102" alt="Lightbearing Moonshard" referrerpolicy="no-referrer"><span>Lightbearing Moonshard <small>5★ Sword &middot; Zibai</small></span></span>
-                <span class="phase-weap-chip phase-weap-chip--ico"><img class="js-resilient-img" src="https://static.wikia.nocookie.net/gensin-impact/images/c/c8/Weapon_Golden_Frostbound_Oath.png/revision/latest?cb=20260408171816" alt="Golden Frostbound Oath" referrerpolicy="no-referrer"><span>Golden Frostbound Oath <small>5★ Bow &middot; Linnea</small></span></span>
+                <span class="phase-weap-chip phase-weap-chip--ico"><img class="js-resilient-img" src="https://static.nanoka.cc/assets/gi/UI_EquipIcon_Sword_SilverwareSaw.webp" data-fallbacks="https://enka.network/ui/UI_EquipIcon_Sword_SilverwareSaw.png|https://gi.yatta.moe/assets/UI/UI_EquipIcon_Sword_SilverwareSaw.png|https://static.wikia.nocookie.net/gensin-impact/images/f/f6/Weapon_Lightbearing_Moonshard.png/revision/latest?cb=20260203180102" alt="Lightbearing Moonshard" referrerpolicy="no-referrer"><span>Lightbearing Moonshard <small>5★ Sword &middot; Zibai</small></span></span>
+                <span class="phase-weap-chip phase-weap-chip--ico"><img class="js-resilient-img" src="https://static.nanoka.cc/assets/gi/UI_Gacha_EquipIcon_Bow_Alkonost.webp" data-fallbacks="https://static.nanoka.cc/assets/gi/UI_EquipIcon_Bow_Alkonost.webp|https://enka.network/ui/UI_EquipIcon_Bow_Alkonost.png|https://static.wikia.nocookie.net/gensin-impact/images/c/c8/Weapon_Golden_Frostbound_Oath.png/revision/latest?cb=20260408171816" alt="Golden Frostbound Oath" referrerpolicy="no-referrer"><span>Golden Frostbound Oath <small>5★ Bow &middot; Linnea</small></span></span>
               </div>
               <div class="chron-path-bar">
                 <span><strong>Running alongside:</strong> Natlan Chronicled Wish (<em>Names Forged Beneath Blazing Skies</em>) with 5 limited 5★ Natlan characters &amp; weapons.</span>
@@ -13877,12 +14187,22 @@ const CONFIG = {
       sumeru:    { t: 'Sumeru', sub: 'Land of Wisdom · Dendro · Buer', units: 'Akademiya & Great Red Sand' },
       fontaine:  { t: 'Fontaine', sub: 'Court of Justice · Hydro · Focalors', units: 'Neuvillette (Top 1.2%!), Furina, Escoffier' },
       natlan:    { t: 'Natlan', sub: 'Nation of War · Pyro · Haborym', units: 'Chronicled Wish LIVE: Varesa, Chasca, Xilonen, Mualani, Kinich' },
+      nodkrai:   { t: 'Nod-Krai', sub: 'Moonlit Borderlands · Luna Sigil · Nasha Town', units: 'Linnea (v7.2 P2 live!), Flins, Nicole' },
       snezhnaya: { t: 'Snezhnaya', sub: 'Active Patch v7.3 The World She Loves · Cryo Archon', units: 'Anastasya, Danica, Vodyanitsa' },
       teapot:    { t: 'Serenitea Pot', sub: 'Sub-Space Realm · Tubby Depot', units: 'Weekly Transient Resin (60) · Realm Currency' },
-      chasm:     { t: 'The Chasm', sub: 'Subterranean Mines & Nod-Krai Crossroads', units: 'Linnea, Flins · Abyssal Lore Archive' }
+      chasm:     { t: 'The Chasm', sub: 'Subterranean Mines · Lumenspar', units: 'Liyue Border · Abyssal Lore Archive' }
     };
     const btns = Array.from(row.querySelectorAll('.nat-chip'));
     btns.forEach((b) => {
+      const im = b.querySelector('.nat-chip__img');
+      const fb = b.querySelector('.nat-chip__fb');
+      if (im) {
+        const urls = [im.getAttribute('src'), ...(im.getAttribute('data-fallbacks') || '').split('|')].filter(Boolean);
+        loadImgWithFallbacks(im, urls, () => {
+          im.hidden = true;
+          if (fb) fb.hidden = false;
+        });
+      }
       b.addEventListener('click', () => {
         const k = b.getAttribute('data-nat');
         const d = DATA[k];
@@ -14038,9 +14358,9 @@ const CONFIG = {
       { n: 'Kinich', el: 'Dendro',  col: '#9be070', w: 'Claymore', sig: 'Fang of the Mountain King', img: ['https://enka.network/ui/UI_AvatarIcon_Kinich.png', 'https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Kinich.webp'] }
     ];
     const CHRON_WEAPS = [
-      { n: 'Vivid Notions', el: 'Catalyst', col: '#c7a4f7', w: '5★ Signature', sig: 'For Varesa', img: ['https://static.wikia.nocookie.net/gensin-impact/images/6/63/Weapon_Vivid_Notions.png/revision/latest?cb=20250326200027', 'https://static.wikia.nocookie.net/gensin-impact/images/6/63/Weapon_Vivid_Notions.png/revision/latest'] },
-      { n: "Astral Vulture's", el: 'Bow', col: '#79d4bc', w: '5★ Signature', sig: 'For Chasca', img: ["https://static.wikia.nocookie.net/gensin-impact/images/9/97/Weapon_Astral_Vulture%27s_Crimson_Plumage.png/revision/latest?cb=20241123040025", "https://static.wikia.nocookie.net/gensin-impact/images/9/97/Weapon_Astral_Vulture%27s_Crimson_Plumage.png/revision/latest"] },
-      { n: 'Peak Patrol Song', el: 'Sword', col: '#f0c66c', w: '5★ Signature', sig: 'For Xilonen', img: ['https://static.wikia.nocookie.net/gensin-impact/images/b/b4/Weapon_Peak_Patrol_Song.png/revision/latest?cb=20241009015437', 'https://static.wikia.nocookie.net/gensin-impact/images/b/b4/Weapon_Peak_Patrol_Song.png/revision/latest'] },
+      { n: 'Vivid Notions', el: 'Catalyst', col: '#c7a4f7', w: '5★ Signature', sig: 'For Varesa', img: ['https://static.nanoka.cc/assets/gi/UI_EquipIcon_Catalyst_VaresaTransformer.webp', 'https://enka.network/ui/UI_EquipIcon_Catalyst_VaresaTransformer.png', 'https://gi.yatta.moe/assets/UI/UI_EquipIcon_Catalyst_VaresaTransformer.png', 'https://static.wikia.nocookie.net/gensin-impact/images/6/63/Weapon_Vivid_Notions.png/revision/latest?cb=20250326200027'] },
+      { n: "Astral Vulture's", el: 'Bow', col: '#79d4bc', w: '5★ Signature', sig: 'For Chasca', img: ['https://static.nanoka.cc/assets/gi/UI_Gacha_EquipIcon_Bow_Qoyllorsnova.webp', 'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Bow_Qoyllorsnova.webp', 'https://enka.network/ui/UI_EquipIcon_Bow_Qoyllorsnova.png', "https://static.wikia.nocookie.net/gensin-impact/images/9/97/Weapon_Astral_Vulture%27s_Crimson_Plumage.png/revision/latest?cb=20241123040025"] },
+      { n: 'Peak Patrol Song', el: 'Sword', col: '#f0c66c', w: '5★ Signature', sig: 'For Xilonen', img: ['https://static.nanoka.cc/assets/gi/UI_EquipIcon_Sword_XochitlsTube.webp', 'https://enka.network/ui/UI_EquipIcon_Sword_XochitlsTube.png', 'https://gi.yatta.moe/assets/UI/UI_EquipIcon_Sword_XochitlsTube.png', 'https://static.wikia.nocookie.net/gensin-impact/images/b/b4/Weapon_Peak_Patrol_Song.png/revision/latest?cb=20241009015437'] },
       { n: "Surf's Up", el: 'Catalyst', col: '#7eb8f7', w: '5★ Signature', sig: 'For Mualani', img: ['https://enka.network/ui/UI_EquipIcon_Catalyst_MechaPufferfish.png', 'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Catalyst_MechaPufferfish.webp'] },
       { n: 'Fang of the Mountain', el: 'Claymore', col: '#9be070', w: '5★ Signature', sig: 'For Kinich', img: ['https://enka.network/ui/UI_EquipIcon_Claymore_EmeraldSword.png', 'https://static.nanoka.cc/assets/gi/UI_EquipIcon_Claymore_EmeraldSword.webp', 'https://static.wikia.nocookie.net/gensin-impact/images/3/35/Weapon_Fang_of_the_Mountain_King.png/revision/latest'] }
     ];
@@ -14096,6 +14416,13 @@ const CONFIG = {
   const FW = 'https://static.wikia.nocookie.net/gensin-impact/images/';
   const EK = 'https://enka.network/ui/';
   const NN = 'https://static.nanoka.cc/assets/gi/';
+  const YT = 'https://gi.yatta.moe/assets/UI/';
+  const matIco = (id, fandomTail) => [
+    NN + 'UI_ItemIcon_' + id + '.webp',
+    EK + 'UI_ItemIcon_' + id + '.png',
+    YT + 'UI_ItemIcon_' + id + '.png',
+    ...(fandomTail ? [FW + fandomTail] : [])
+  ];
   const AVA = {
     Anastasya:   [NN + 'UI_AvatarIcon_Anastasya.webp', FW + 'a/a2/Anastasya_Card.png/revision/latest?cb=20261106040227'],
     Danica:      [NN + 'UI_AvatarIcon_Danica.webp', FW + '6/66/Danica_Card.png/revision/latest?cb=20261107040144'],
@@ -14161,7 +14488,7 @@ const CONFIG = {
 
   const CSG_GUIDES = {
     Anastasya: {
-      base90: { hp: 12736, atk: 356, def: 799 },
+      base90: { hp: 12736, atk: 356, def: 779 },
       roles: [
         { id: 'on', label: 'On-Field Spear', subs: ['CRIT DMG% & CRIT Rate%', 'ATK% (~2,200+ target)', 'Energy Recharge (110–125%)', 'Elemental Mastery (melt flex)'], mains: ['ATK%', 'Cryo DMG%', 'CRIT DMG% / CRIT Rate%'] },
         { id: 'off', label: 'Off-Field Crown', subs: ['Energy Recharge (135–155%)', 'CRIT Rate% & CRIT DMG%', 'ATK%', 'Flat ATK'], mains: ['ATK% / ER%', 'Cryo DMG%', 'CRIT Rate% / CRIT DMG%'] }
@@ -14179,10 +14506,10 @@ const CONFIG = {
         { name: 'Song of Stillness', sub: '4★ Craftable F2P', atk: '42 / 510', stat: 'ATK 9.0 / 41.3%', desc: 'After being healed (Vodyanitsa / Escoffier / Bennett), increases all DMG dealt by +16–32% for 8s.', ico: [EK + 'UI_EquipIcon_Bow_Vorpal_Awaken.png'] }
       ],
       mats: [
-        { t: 'Shivada Jade Gemstone (×6)', ico: [EK + 'UI_ItemIcon_104164.png'], fb: 'Cryo Gem' },
-        { t: 'Shattered Stability Anchor — Wavebinder Boss (×46)', ico: [FW + 'f/fb/Item_Shattered_Stability_Anchor.png/revision/latest?cb=20261104034830'], fb: 'Anchor' },
-        { t: 'Fairy Wormwood — Snezhnaya Local (×168)', ico: [FW + '1/15/Item_Fairy_Wormwood.png/revision/latest?cb=20261104035008'], fb: 'Wormwood' },
-        { t: 'Philosophies of Charity — Mon/Thu/Sun (×114)', ico: [FW + 'c/c4/Item_Philosophies_of_Charity.png/revision/latest?cb=20260812041955'], fb: 'Charity' }
+        { t: 'Shivada Jade Gemstone (×6)', q: '×6', ico: matIco(104164), fb: 'Cryo Gem' },
+        { t: 'Shattered Stability Anchor — Wavebinders Boss (×46)', q: '×46', ico: matIco(113093, 'f/fb/Item_Shattered_Stability_Anchor.png/revision/latest?cb=20261104034830'), fb: 'Anchor' },
+        { t: 'Fairy Wormwood — Snezhnaya Local (×168)', q: '×168', ico: matIco(101273, '1/15/Item_Fairy_Wormwood.png/revision/latest?cb=20261104035008'), fb: 'Wormwood' },
+        { t: 'Philosophies of Charity — Mon/Thu/Sun (×114)', q: '×114', ico: matIco(104367, 'c/c4/Item_Philosophies_of_Charity.png/revision/latest?cb=20260812041955'), fb: 'Charity' }
       ],
       teams: [
         { title: 'Tsaritsa Stellar Glimmer Core', tag: 'META · BIS', note: 'Peak v7.3 ceiling — triggers Stellar Glimmer while Escoffier shreds -55% Cryo/Hydro RES and Vodyanitsa maximizes team buffs & heals.', units: [u('Anastasya', 'Main DPS'), u('Vodyanitsa', 'Hydro / Heal'), u('Escoffier', 'RES Shred'), u('Furina', 'Sub-DPS / DMG%')], rot: 'Furina E Q → Escoffier E Q → Vodyanitsa E Q → Anastasya Q (Hold E) Spear NAs' },
@@ -14192,7 +14519,7 @@ const CONFIG = {
       ]
     },
     Danica: {
-      base90: { hp: 12182, atk: 344, def: 774 },
+      base90: { hp: 13042, atk: 337, def: 776 },
       roles: [
         { id: 'dps', label: 'Superconduct DPS', subs: ['CRIT Rate% & CRIT DMG%', 'ATK% (High Base scaling)', 'Energy Recharge (115–130%)', 'Elemental Mastery (bonus)'], mains: ['ATK%', 'Electro DMG%', 'CRIT Rate% / CRIT DMG%'] },
         { id: 'agg', label: 'Stellar Electro', subs: ['CRIT Rate% & CRIT DMG%', 'EM / ATK% balanced', 'Energy Recharge (120–135%)', 'Flat ATK'], mains: ['ATK% / EM', 'Electro DMG%', 'CRIT Rate% / CRIT DMG%'] }
@@ -14210,10 +14537,10 @@ const CONFIG = {
         { name: 'Tidal Shadow', sub: '4★ Craftable F2P', atk: '42 / 510', stat: 'ATK 9.0 / 41.3%', desc: 'Getting healed triggers +24–48% ATK for 8s (easy 100% uptime with Vodyanitsa, Escoffier, or Bennett).', ico: [EK + 'UI_EquipIcon_Claymore_Vorpal_Awaken.png'] }
       ],
       mats: [
-        { t: 'Vajrada Amethyst Gemstone (×6)', ico: [EK + 'UI_ItemIcon_104144.png'], fb: 'Electro' },
-        { t: 'Twisted Withered Branch — Weekly Boss (×18)', ico: [FW + 'e/e3/Item_Twisted_Withered_Branch.png/revision/latest?cb=20260520082135'], fb: 'Branch' },
-        { t: 'Flockingweed — Snezhnaya Local (×168)', ico: [FW + '2/21/Item_Flockingweed.png/revision/latest?cb=20260810044810'], fb: 'Local' },
-        { t: 'Philosophies of Glory — Wed/Sat/Sun (×114)', ico: [FW + '4/4a/Item_Philosophies_of_Glory.png/revision/latest?cb=20260812042008'], fb: 'Glory' }
+        { t: 'Vajrada Amethyst Gemstone (×6)', q: '×6', ico: matIco(104144), fb: 'Electro' },
+        { t: 'Damaged Flint — Normal Boss (×46)', q: '×46', ico: matIco(113097), fb: 'Flint' },
+        { t: 'Flockingweed — Snezhnaya Local (×168)', q: '×168', ico: matIco(101276, '2/21/Item_Flockingweed.png/revision/latest?cb=20260810044810'), fb: 'Flocking' },
+        { t: 'Philosophies of Glory — Wed/Sat/Sun (×114)', q: '×114', ico: matIco(104373, '4/4a/Item_Philosophies_of_Glory.png/revision/latest?cb=20260812042008'), fb: 'Glory' }
       ],
       teams: [
         { title: 'Superconduct Stellar Core', tag: 'META · BIS', note: 'Pairs Phase I headliners — Anastasya provides off-field Cryo Crown + Stellar Glimmer while Xilonen & Furina amplify raw Electro output.', units: [u('Danica', 'Main DPS'), u('Anastasya', 'Cryo Sub-DPS'), u('Furina', 'DMG% Buffer'), u('Xilonen', 'Shred / Heal')], rot: 'Anastasya E → Furina E Q → Xilonen E N2 Q → Danica Q E Combo' },
@@ -14223,7 +14550,7 @@ const CONFIG = {
       ]
     },
     Nicole: {
-      base90: { hp: 11840, atk: 329, def: 742 },
+      base90: { hp: 10409, atk: 342, def: 563 },
       roles: [
         { id: 'sup', label: 'Hexerei Shielder', subs: ['ATK% (scales shield & buff)', 'Energy Recharge (160–185%)', 'CRIT Rate% (Favonius flex)', 'CRIT DMG%'], mains: ['ATK% / ER%', 'ATK% / Pyro%', 'ATK% / CRIT Rate%'] },
         { id: 'sub', label: 'Off-Field Pyro DPS', subs: ['Energy Recharge (145–165%)', 'CRIT Rate% & CRIT DMG%', 'ATK%', 'Elemental Mastery'], mains: ['ATK%', 'Pyro DMG%', 'CRIT Rate% / CRIT DMG%'] }
@@ -14240,10 +14567,10 @@ const CONFIG = {
         { name: 'Favonius Codex', sub: '4★ Energy Utility', atk: '42 / 510', stat: 'ER 10.0 / 45.9%', desc: 'CRIT hits generate 6 neutral Energy particles — effortlessly solves burst ER needs for the whole team.', ico: [EK + 'UI_EquipIcon_Catalyst_Zephyrus_Awaken.png'] }
       ],
       mats: [
-        { t: 'Agnidus Agate Gemstone (×6)', ico: [EK + 'UI_ItemIcon_104114.png', FW + '0/0d/Item_Agnidus_Agate_Gemstone.png/revision/latest?cb=20210106074644'], fb: 'Pyro Gem' },
-        { t: 'Remnant of the Dreadwing — Normal Boss (×46)', ico: [FW + 'e/e6/Item_Remnant_of_the_Dreadwing.png/revision/latest?cb=20260116144307'], fb: 'Boss' },
-        { t: 'Pine Amber — Local Specialty (×168)', ico: [FW + 'e/ef/Item_Pine_Amber.png/revision/latest?cb=20260114200229'], fb: 'Amber' },
-        { t: 'Frost-Etched Warrant — Enemy Drop (×36)', ico: [FW + 'c/c5/Item_Frost-Etched_Warrant.png/revision/latest?cb=20250910051731'], fb: 'Warrant' }
+        { t: 'Agnidus Agate Gemstone (×6)', q: '×6', ico: matIco(104114, '0/0d/Item_Agnidus_Agate_Gemstone.png/revision/latest?cb=20210106074644'), fb: 'Pyro Gem' },
+        { t: 'Remnant of the Dreadwing — Normal Boss (×46)', q: '×46', ico: matIco(113084, 'e/e6/Item_Remnant_of_the_Dreadwing.png/revision/latest?cb=20260116144307'), fb: 'Dreadwing' },
+        { t: 'Pine Amber — Local Specialty (×168)', q: '×168', ico: matIco(101269, 'e/ef/Item_Pine_Amber.png/revision/latest?cb=20260114200229'), fb: 'Amber' },
+        { t: 'Philosophies of Elysium — Talent Book (×114)', q: '×114', ico: matIco(104361), fb: 'Elysium' }
       ],
       teams: [
         { title: 'Hexerei Pyro-Swirl (Varka)', tag: 'META · BIS', note: 'Phase II duo synergy — Nicole activates Hexerei passive, shields Varka against interruption, and infuses Pyro for dual-blade Swirls.', units: [u('Varka', 'Main DPS'), u('Nicole', 'Shield / Buffer'), u('Bennett', 'ATK / Heal'), u('Faruzan', 'Anemo Shred')], rot: 'Faruzan E Q → Bennett E Q → Nicole E Q → Varka Q E Dual-Slash' },
@@ -14253,7 +14580,7 @@ const CONFIG = {
       ]
     },
     Varka: {
-      base90: { hp: 13410, atk: 358, def: 822 },
+      base90: { hp: 12613, atk: 353, def: 795 },
       roles: [
         { id: 'dps', label: 'Hexerei Dual-Wield', subs: ['CRIT Rate% & CRIT DMG%', 'ATK% (High Base)', 'Energy Recharge (115–130%)', 'Elemental Mastery (swirl)'], mains: ['ATK%', 'Anemo DMG%', 'CRIT DMG% / CRIT Rate%'] },
         { id: 'pyro', label: 'Infusion Hypercarry', subs: ['CRIT DMG% & CRIT Rate%', 'ATK%', 'EM (vape/melt)', 'ER (110–120%)'], mains: ['ATK%', 'Anemo / Elem%', 'CRIT Rate% / CRIT DMG%'] }
@@ -14271,10 +14598,10 @@ const CONFIG = {
         { name: 'Tidal Shadow', sub: '4★ Craftable F2P', atk: '42 / 510', stat: 'ATK 9.0 / 41.3%', desc: 'Consistent +24–48% ATK triggered effortlessly by Bennett, Jean, or Furina teams.', ico: [EK + 'UI_EquipIcon_Claymore_Vorpal_Awaken.png'] }
       ],
       mats: [
-        { t: 'Vayuda Turquoise Gemstone (×6)', ico: [EK + 'UI_ItemIcon_104154.png', FW + '3/33/Item_Vayuda_Turquoise_Chunk.png/revision/latest?cb=20210106074913'], fb: 'Anemo' },
-        { t: 'Prismatic Severed Tail — Normal Boss (×46)', ico: [FW + '2/2d/Item_Prismatic_Severed_Tail.png/revision/latest?cb=20260224031041'], fb: 'Tail' },
-        { t: 'Wolfhook — Wolvendom, Mondstadt (×168)', ico: [EK + 'UI_ItemIcon_100021.png', FW + '5/57/Item_Wolfhook.png/revision/latest?cb=20201217082557'], fb: 'Wolfhook' },
-        { t: 'Philosophies of Freedom — Mon/Thu/Sun (×114)', ico: [EK + 'UI_ItemIcon_104303.png'], fb: 'Freedom' }
+        { t: 'Vayuda Turquoise Gemstone (×6)', q: '×6', ico: matIco(104154, '3/33/Item_Vayuda_Turquoise_Chunk.png/revision/latest?cb=20210106074913'), fb: 'Anemo' },
+        { t: 'Prismatic Severed Tail — Normal Boss (×46)', q: '×46', ico: matIco(113085, '2/2d/Item_Prismatic_Severed_Tail.png/revision/latest?cb=20260224031041'), fb: 'Tail' },
+        { t: 'Wolfhook — Wolvendom, Mondstadt (×168)', q: '×168', ico: matIco(100021, '5/57/Item_Wolfhook.png/revision/latest?cb=20201217082557'), fb: 'Wolfhook' },
+        { t: 'Philosophies of Freedom — Mon/Thu/Sun (×114)', q: '×114', ico: matIco(104303), fb: 'Freedom' }
       ],
       teams: [
         { title: 'Grand Master Hexerei Core', tag: 'META · BIS', note: 'Peak dual-element synergy — Faruzan C6 shreds Anemo RES & buffs CRIT DMG while Nicole provides Pyro shield & Hexerei buff.', units: [u('Varka', 'Main DPS'), u('Nicole', 'Shield / Hexerei'), u('Faruzan', 'Anemo Shred'), u('Bennett', 'ATK / Heal')], rot: 'Faruzan E Q → Bennett E Q → Nicole E Q → Varka E Q Dual-Blade NAs' },
@@ -14295,17 +14622,17 @@ const CONFIG = {
         { name: 'Blizzard Strayer', pcs: '×4', sub: '+15% Cryo · +20–40% CR vs Cryo/Frozen', ico: [EK + 'UI_RelicIcon_14001_4.png'] }
       ],
       weaps: [
-        { name: 'Azurelight', sub: '5★ BiS · EQUIPPED', atk: '48 / 674', stat: 'CRIT Rate 4.8 / 22.1%', desc: '0-Energy triggers +48% ATK and +40% CRIT DMG after casting Elemental Skill — tailor-made for Skirk.', ico: [EK + 'UI_EquipIcon_Sword_Samosvist.png', FW + 'b/bd/Weapon_Azurelight.png/revision/latest?cb=20250618034648'] },
+        { name: 'Azurelight', sub: '5★ BiS Signature', atk: '48 / 674', stat: 'CRIT Rate 4.8 / 22.1%', desc: '0-Energy triggers +48% ATK and +40% CRIT DMG after casting Elemental Skill — tailor-made for Skirk.', ico: [NN + 'UI_EquipIcon_Sword_OuterSword.webp', EK + 'UI_EquipIcon_Sword_OuterSword.png', YT + 'UI_EquipIcon_Sword_OuterSword.png', FW + 'b/bd/Weapon_Azurelight.png/revision/latest?cb=20250618034648'] },
         { name: 'Mistsplitter Reforged', sub: '5★ Runner-Up', atk: '48 / 674', stat: 'CRIT DMG 9.6 / 44.1%', desc: 'All Elemental DMG +12%, up to +28% Cryo DMG Bonus from Mistsplitter\u2019s Emblem stacks.', ico: [EK + 'UI_EquipIcon_Sword_Narukami_Awaken.png'] },
         { name: 'Haran Geppaku Futsu', sub: '5★ NA Alt', atk: '46 / 608', stat: 'CRIT Rate 7.2 / 33.1%', desc: 'Elemental DMG +12%; grants up to +40% Normal Attack DMG during Sevenfold Flash mode.', ico: [EK + 'UI_EquipIcon_Sword_Amenoma_Awaken.png'] },
         { name: 'Primordial Jade Cutter', sub: '5★ Stat-Stick', atk: '44 / 542', stat: 'CRIT Rate 9.6 / 44.1%', desc: 'Huge CRIT Rate cushion + ATK scaling from HP. Watch CRIT overcap with Cryo Resonance.', ico: [EK + 'UI_EquipIcon_Sword_Morax_Awaken.png'] },
         { name: 'Finale of the Deep', sub: '4★ Craftable BiS', atk: '44 / 565', stat: 'ATK 6.0 / 27.6%', desc: 'Skill grants +12–24% ATK; clearing Bond of Life (Escoffier / Vodyanitsa heal) adds flat ATK up to +300.', ico: [EK + 'UI_EquipIcon_Sword_Vorpal_Awaken.png'] }
       ],
       mats: [
-        { t: 'Shivada Jade Gemstone (×6)', ico: [EK + 'UI_ItemIcon_104164.png'], fb: 'Cryo Gem' },
-        { t: 'Ensnaring Gaze — Tenebrous Papilla Boss (×46)', ico: [FW + 'c/c4/Item_Ensnaring_Gaze.png/revision/latest?cb=20241118063116'], fb: 'Boss' },
-        { t: 'Skysplit Gembloom — Natlan Local (×168)', ico: [FW + 'f/f8/Item_Skysplit_Gembloom.png/revision/latest?cb=20250324130248'], fb: 'Gembloom' },
-        { t: 'Philosophies of Contention — Mon/Thu/Sun (×114)', ico: [EK + 'UI_ItemIcon_104349.png'], fb: 'Contention' }
+        { t: 'Shivada Jade Gemstone (×6)', q: '×6', ico: matIco(104164), fb: 'Cryo Gem' },
+        { t: 'Ensnaring Gaze — Tenebrous Papilla Boss (×46)', q: '×46', ico: matIco(113067, 'c/c4/Item_Ensnaring_Gaze.png/revision/latest?cb=20241118063116'), fb: 'Gaze' },
+        { t: 'Skysplit Gembloom — Natlan Local (×168)', q: '×168', ico: matIco(101254, 'f/f8/Item_Skysplit_Gembloom.png/revision/latest?cb=20250324130248'), fb: 'Gembloom' },
+        { t: 'Philosophies of Contention — Mon/Thu/Sun (×114)', q: '×114', ico: matIco(104349), fb: 'Contention' }
       ],
       teams: [
         { title: 'Your Live Cryo-Hydro Freeze', tag: 'ACTIVE PARTY', note: 'Matches your Enka profile — 4/4 Hydro/Cryo locks Escoffier\u2019s full -55% RES shred & maximizes Skirk\u2019s Death\u2019s Crossing stacks.', units: [u('Skirk', 'Main DPS'), u('Furina', 'DMG% / Sub'), u('Escoffier', 'Shred / Heal'), u('Vodyanitsa', 'HP / Heal')], rot: 'Furina E Q → Escoffier E Q → Vodyanitsa E Q → Skirk E Q NA Combo' },
@@ -14333,10 +14660,10 @@ const CONFIG = {
         { name: 'Key of Khaj-Nisut', sub: '5★ EM/Vape Alt', atk: '44 / 542', stat: 'HP 14.4 / 66.2%', desc: 'Massive Max HP stat-stick + shares EM with team in Forward-Vape & Quickbloom comps.', ico: [EK + 'UI_EquipIcon_Sword_Deshret_Awaken.png'] }
       ],
       mats: [
-        { t: 'Varunada Lazurite Gemstone (×6)', ico: [EK + 'UI_ItemIcon_104124.png'], fb: 'Hydro' },
-        { t: 'Water That Failed To Transcend — Hydro Tulpa (×46)', ico: [FW + 'a/a9/Item_Water_That_Failed_To_Transcend.png/revision/latest?cb=20231108112451'], fb: 'Tulpa' },
-        { t: 'Lakelight Lily — Erinnyes, Fontaine (×168)', ico: [EK + 'UI_ItemIcon_101238.png'], fb: 'Lily' },
-        { t: 'Philosophies of Justice — Tue/Fri/Sun (×114)', ico: [EK + 'UI_ItemIcon_104343.png'], fb: 'Justice' }
+        { t: 'Varunada Lazurite Gemstone (×6)', q: '×6', ico: matIco(104124), fb: 'Hydro' },
+        { t: 'Water That Failed To Transcend — Hydro Tulpa (×46)', q: '×46', ico: matIco(113057, 'a/a9/Item_Water_That_Failed_To_Transcend.png/revision/latest?cb=20231108112451'), fb: 'Tulpa' },
+        { t: 'Lakelight Lily — Erinnyes, Fontaine (×168)', q: '×168', ico: matIco(101238), fb: 'Lily' },
+        { t: 'Philosophies of Justice — Tue/Fri/Sun (×114)', q: '×114', ico: matIco(104343), fb: 'Justice' }
       ],
       teams: [
         { title: 'Neuvillette Hyper (Top 1.2%)', tag: 'AKASHA · BIS', note: 'Powers your Top 1.2% Neuvillette — instant Fanfare stacks, Double Hydro +25% HP resonance, and dual VV + Xilonen RES shred.', units: [u('Neuvillette', 'Main DPS'), u('Furina', 'Fanfare DMG%'), u('Kazuha', 'VV Shred'), u('Xilonen', 'Scroll / Heal')], rot: 'Neuvillette E → Furina E Q → Xilonen E N2 → Kazuha E → Neuvillette CA Q CA×2' },
@@ -14357,16 +14684,16 @@ const CONFIG = {
         { name: 'Tenacity of the Millelith', pcs: '×4', sub: '100% uptime +20% Team ATK buff', ico: [EK + 'UI_RelicIcon_15017_4.png'] }
       ],
       weaps: [
-        { name: 'Symphonist of Scents', sub: '5★ BiS Signature', atk: '46 / 608', stat: 'CRIT DMG 14.4 / 66.2%', desc: 'ATK +12% (+12% off-field). Healing grants +32% ATK to both Escoffier and healed ally for 3s.', ico: [FW + '5/5d/Weapon_Symphonist_of_Scents.png/revision/latest?cb=20250507052735', FW + '5/5d/Weapon_Symphonist_of_Scents.png/revision/latest'] },
+        { name: 'Symphonist of Scents', sub: '5★ BiS Signature', atk: '46 / 608', stat: 'CRIT DMG 14.4 / 66.2%', desc: 'ATK +12% (+12% off-field). Healing grants +32% ATK to both Escoffier and healed ally for 3s.', ico: [NN + 'UI_EquipIcon_Pole_Trident.webp', EK + 'UI_EquipIcon_Pole_Trident.png', YT + 'UI_EquipIcon_Pole_Trident.png', FW + '5/5d/Weapon_Symphonist_of_Scents.png/revision/latest?cb=20250507052735'] },
         { name: 'Deathmatch', sub: '4★ BP · EQUIPPED', atk: '41 / 454', stat: 'CRIT Rate 8.0 / 36.8%', desc: '+16–24% ATK based on enemy count. Clean CRIT balance for off-field Golden Troupe ticks.', ico: [EK + 'UI_EquipIcon_Pole_Gladiator_Awaken.png'] },
         { name: 'Staff of Homa', sub: '5★ Top CRIT Alt', atk: '46 / 608', stat: 'CRIT DMG 14.4 / 66.2%', desc: 'HP +20% & bonus ATK from Max HP — high personal sub-DPS output with Furina.', ico: [EK + 'UI_EquipIcon_Pole_Homa_Awaken.png'] },
         { name: 'Favonius Lance', sub: '4★ Energy Battery', atk: '44 / 565', stat: 'ER 6.7 / 30.6%', desc: 'High 565 Base ATK for healing + team-wide particle generation (best when Furina needs ER).', ico: [EK + 'UI_EquipIcon_Pole_Zephyrus_Awaken.png'] }
       ],
       mats: [
-        { t: 'Shivada Jade Gemstone (×6)', ico: [EK + 'UI_ItemIcon_104164.png'], fb: 'Cryo Gem' },
-        { t: 'Secret Source Airflow Accumulator — Boss (×46)', ico: [FW + 'e/ef/Item_Secret_Source_Airflow_Accumulator.png/revision/latest?cb=20250507020838'], fb: 'Boss' },
-        { t: 'Beryl Conch — Fontaine Underwater (×168)', ico: [EK + 'UI_ItemIcon_101232.png', FW + '1/1c/Item_Beryl_Conch.png/revision/latest?cb=20230816112157'], fb: 'Conch' },
-        { t: 'Philosophies of Justice — Tue/Fri/Sun (×114)', ico: [EK + 'UI_ItemIcon_104343.png'], fb: 'Justice' }
+        { t: 'Shivada Jade Gemstone (×6)', q: '×6', ico: matIco(104164), fb: 'Cryo Gem' },
+        { t: 'Secret Source Airflow Accumulator — Boss (×46)', q: '×46', ico: matIco(113076, 'e/ef/Item_Secret_Source_Airflow_Accumulator.png/revision/latest?cb=20250507020838'), fb: 'Airflow' },
+        { t: 'Beryl Conch — Fontaine Underwater (×168)', q: '×168', ico: matIco(101232, '1/1c/Item_Beryl_Conch.png/revision/latest?cb=20230816112157'), fb: 'Conch' },
+        { t: 'Philosophies of Justice — Tue/Fri/Sun (×114)', q: '×114', ico: matIco(104343), fb: 'Justice' }
       ],
       teams: [
         { title: 'Full Hydro-Cryo Shred (Skirk)', tag: 'ACTIVE · -55% RES', note: '4/4 Hydro/Cryo unlocks maximum -55% Cryo & Hydro RES shred + full team heal capping Furina\u2019s Fanfare instantly.', units: [u('Skirk', 'Main DPS'), u('Escoffier', 'Shred / Heal'), u('Furina', 'Sub-DPS / Buff'), u('Vodyanitsa', 'Hydro / Heal')], rot: 'Furina E Q → Escoffier E Q → Vodyanitsa E Q → Skirk E Q Combo' },
@@ -14376,7 +14703,7 @@ const CONFIG = {
       ]
     },
     Vodyanitsa: {
-      base90: { hp: 15820, atk: 212, def: 710 },
+      base90: { hp: 14818, atk: 108, def: 484 },
       roles: [
         { id: 'hp', label: 'Max HP Support', subs: ['HP% (60k+ target)', 'Flat HP', 'Energy Recharge (145–170%)', 'CRIT Rate% (optional)'], mains: ['HP%', 'HP%', 'HP% / Healing%'] },
         { id: 'buff', label: 'Team Healer / Fanfare', subs: ['Energy Recharge (160–185%)', 'HP%', 'Flat HP', 'Healing Bonus%'], mains: ['ER% / HP%', 'HP%', 'Healing% / HP%'] }
@@ -14387,16 +14714,16 @@ const CONFIG = {
         { name: 'Ocean-Hued Clam', pcs: '×4', sub: '+15% Healing · 30k AoE Bubble procs', ico: [EK + 'UI_RelicIcon_15022_4.png'] }
       ],
       weaps: [
-        { name: 'Hymn of the Maelstrom', sub: '5★ BiS · EQUIPPED', atk: '44 / 542', stat: 'HP 14.4 / 66.2%', desc: 'Rondo of Slumber: amplifies Max HP, Healing Bonus, and converts HP scaling into team ATK buffs.', ico: [EK + 'UI_EquipIcon_Catalyst_Bludnye.png', FW + '1/1d/Weapon_Hymn_of_the_Maelstrom.png/revision/latest?cb=20260923221340'] },
+        { name: 'Hymn of the Maelstrom', sub: '5★ BiS · EQUIPPED', atk: '44 / 542', stat: 'HP 14.4 / 66.2%', desc: 'Rondo of Slumber: amplifies Max HP, Healing Bonus, and converts HP scaling into team ATK buffs.', ico: [NN + 'UI_EquipIcon_Catalyst_Bludnye.webp', EK + 'UI_EquipIcon_Catalyst_Bludnye.png', FW + '1/1d/Weapon_Hymn_of_the_Maelstrom.png/revision/latest?cb=20260923221340'] },
         { name: 'Prototype Amber', sub: '4★ Craftable BiS', atk: '42 / 510', stat: 'HP 9.0 / 41.3%', desc: 'Burst restores 12–18 Energy + regenerates 12–18% team HP over 6s — unbeatable F2P utility.', ico: [EK + 'UI_EquipIcon_Catalyst_Proto_Awaken.png'] },
         { name: 'Thrilling Tales (TTDS)', sub: '3★ Buffer Staple', atk: '39 / 401', stat: 'HP 7.7 / 35.2%', desc: 'HP% substat + grants +48% ATK for 10s to Skirk, Anastasya, or Danica on swap.', ico: [EK + 'UI_EquipIcon_Catalyst_Pulpfic_Awaken.png'] },
         { name: 'Everlasting Moonglow', sub: '5★ HP / Heal Alt', atk: '46 / 608', stat: 'HP 10.8 / 49.6%', desc: '+10% Healing Bonus + HP-scaling stat stick when Hymn of the Maelstrom is unavailable.', ico: [EK + 'UI_EquipIcon_Catalyst_Kaleido_Awaken.png'] }
       ],
       mats: [
-        { t: 'Varunada Lazurite Gemstone (×6)', ico: [EK + 'UI_ItemIcon_104124.png', FW + 'f/f4/Item_Varunada_Lazurite_Chunk.png/revision/latest?cb=20210106074837'], fb: 'Hydro' },
-        { t: 'Unscorched Blossom Branch — Normal Boss (×46)', ico: [FW + '6/63/Item_Unscorched_Blossom_Branch.png/revision/latest?cb=20260812042033'], fb: 'Branch' },
-        { t: 'Frostfairy Flower — Snezhnaya Local (×168)', ico: [FW + '5/50/Item_Frostfairy_Flower.png/revision/latest?cb=20260810044803'], fb: 'Flower' },
-        { t: 'Philosophies of Fortitude — Tue/Fri/Sun (×114)', ico: [FW + 'e/ee/Item_Philosophies_of_Fortitude.png/revision/latest?cb=20260812042001'], fb: 'Fortitude' }
+        { t: 'Varunada Lazurite Gemstone (×6)', q: '×6', ico: matIco(104124, 'f/f4/Item_Varunada_Lazurite_Chunk.png/revision/latest?cb=20210106074837'), fb: 'Hydro' },
+        { t: 'Unscorched Blossom Branch — Normal Boss (×46)', q: '×46', ico: matIco(113090, '6/63/Item_Unscorched_Blossom_Branch.png/revision/latest?cb=20260812042033'), fb: 'Branch' },
+        { t: 'Frostfairy Flower — Snezhnaya Local (×168)', q: '×168', ico: matIco(101275, '5/50/Item_Frostfairy_Flower.png/revision/latest?cb=20260810044803'), fb: 'Flower' },
+        { t: 'Philosophies of Fortitude — Tue/Fri/Sun (×114)', q: '×114', ico: matIco(104370, 'e/ee/Item_Philosophies_of_Fortitude.png/revision/latest?cb=20260812042001'), fb: 'Fortitude' }
       ],
       teams: [
         { title: 'Skirk Double-Hydro Freeze', tag: 'ACTIVE · 62.4K HP', note: 'Double-Hydro +25% HP resonance stacks Vodyanitsa past 62k HP while keeping Furina & Escoffier effortlessly topped off.', units: [u('Skirk', 'Main DPS'), u('Furina', 'Sub-DPS / Buff'), u('Escoffier', 'Shred / Heal'), u('Vodyanitsa', 'HP / Heal')], rot: 'Furina E Q → Escoffier E Q → Vodyanitsa E Q → Skirk E Q Combo' },
@@ -14613,9 +14940,18 @@ const CONFIG = {
           im.alt = m.t;
           loadImgWithFallbacks(im, toArr(m.ico), () => {
             im.remove();
-            box.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;fill:' + elCol + '"><use href="#gi-primogem"/></svg>';
+            const lb = document.createElement('span');
+            lb.className = 'csg-mat__fb';
+            lb.textContent = m.fb || 'Mat';
+            box.insertBefore(lb, box.firstChild);
           });
           box.appendChild(im);
+          if (m.q) {
+            const qt = document.createElement('span');
+            qt.className = 'csg-mat__qty';
+            qt.textContent = m.q;
+            box.appendChild(qt);
+          }
           mats.appendChild(box);
         });
       }
@@ -14689,32 +15025,49 @@ const CONFIG = {
         });
       }
 
-      // Circular character selector thumbs in footer
+      // Named avatar pill character selector at the TOP of the Build Sheet
+      if ($('csg-switcher-count')) {
+        $('csg-switcher-count').textContent = (scState.index + 1) + ' / ' + items.length;
+      }
       const trow = $('csg-thumbs-row');
       if (trow) {
         trow.innerHTML = '';
         items.forEach((it, idx) => {
+          const pCol = ELEM_BRIGHT[it.element] || ELEM_COLORS[it.element] || '#d8c394';
           const b = document.createElement('button');
           b.type = 'button';
-          b.className = 'sc-thumb';
+          b.className = 'sc-thumb csg-char-pill';
+          b.style.setProperty('--pill-el', pCol);
           b.setAttribute('role', 'tab');
           b.setAttribute('aria-selected', String(idx === scState.index));
           b.setAttribute('title', it.name + ' (' + it.element + ' · ' + it.weaponType + ')');
           b.setAttribute('aria-label', it.name);
+
+          const ava = document.createElement('span');
+          ava.className = 'csg-char-pill__ava';
           const im = document.createElement('img');
           im.alt = it.name;
           loadImgWithFallbacks(im, [...(it.iconUrls || []), it.iconUrl].filter(Boolean), () => {
             im.remove();
             const sp = document.createElement('span');
             sp.className = 'sc-thumb__abbr';
-            sp.style.color = ELEM_BRIGHT[it.element] || '#f2ece1';
+            sp.style.color = pCol;
             sp.textContent = it.name.slice(0, 2).toUpperCase();
-            b.appendChild(sp);
+            ava.appendChild(sp);
           });
-          const dot = document.createElement('span');
-          dot.className = 'sc-thumb__elem-dot';
-          dot.style.background = ELEM_BRIGHT[it.element] || ELEM_COLORS[it.element] || '#d8c394';
-          b.append(im, dot);
+          ava.appendChild(im);
+
+          const meta = document.createElement('span');
+          meta.className = 'csg-char-pill__meta';
+          const nm = document.createElement('span');
+          nm.className = 'csg-char-pill__name';
+          nm.textContent = it.name;
+          const el = document.createElement('span');
+          el.className = 'csg-char-pill__el';
+          el.textContent = it.element + ' · ' + it.weaponType;
+          meta.append(nm, el);
+
+          b.append(ava, meta);
           b.addEventListener('click', () => {
             scState.index = idx;
             roleIdx = 0;
@@ -14750,6 +15103,20 @@ const CONFIG = {
         if ($('csg-pane-build')) $('csg-pane-build').hidden = csgTab !== 'build';
         if ($('csg-pane-teams')) $('csg-pane-teams').hidden = csgTab !== 'teams';
       });
+    });
+    if ($('csg-prev-char')) $('csg-prev-char').addEventListener('click', () => {
+      const list = getShowcaseItems();
+      if (!list.length) return;
+      scState.index = (scState.index - 1 + list.length) % list.length;
+      roleIdx = 0; activeWeapPop = -1;
+      renderShowcase(); renderGuideSheet();
+    });
+    if ($('csg-next-char')) $('csg-next-char').addEventListener('click', () => {
+      const list = getShowcaseItems();
+      if (!list.length) return;
+      scState.index = (scState.index + 1) % list.length;
+      roleIdx = 0; activeWeapPop = -1;
+      renderShowcase(); renderGuideSheet();
     });
     if ($('csg-wp-close')) $('csg-wp-close').addEventListener('click', () => { activeWeapPop = -1; $('csg-weap-pop').hidden = true; });
     if ($('csg-fav')) $('csg-fav').addEventListener('click', () => {
