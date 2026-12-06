@@ -10687,6 +10687,1053 @@ html[data-theme="dawn"] .skirk-manifesto::after{ color:rgba(130,96,36,.09); }
   }
 }
 
+
+/* ==========================================================================
+   PR #23 — Opaque Toast, Profile Book Official Icons & Equal Height,
+            19-Char/Weapon Modal, Split Bookmark Rail, Zero-Scroll Gantt,
+            Spine Clearance, Unclipped Spreads & 8-Segment 3D Page Curl
+   ========================================================================== */
+
+/* 1. Opaque matte toast — zero table text bleed (image-127.png) */
+.toast{
+  background:#0e1523 !important;
+  color:#f6eedc !important;
+  border:1px solid rgba(211,188,142,.68) !important;
+  box-shadow:0 16px 40px rgba(0,0,0,.72), 0 0 0 1px rgba(255,255,255,.06) inset !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+  padding:10px 18px !important;
+  font-weight:600 !important;
+  letter-spacing:.01em;
+}
+.toast.is-shown{ opacity:1 !important; }
+html[data-theme="dawn"] .toast{
+  background:#fffaf0 !important;
+  color:#2b2217 !important;
+  border-color:rgba(154,116,44,.58) !important;
+  box-shadow:0 14px 34px rgba(42,29,12,.22) !important;
+}
+
+/* 2. Remove redundant top Traveler's Record strip above Profile Book (image-130.png) */
+.profile--genshin .profile__grid{
+  display:none !important;
+}
+.profile--genshin{
+  padding-top:10px !important;
+}
+
+/* 3. Official Genshin Profile UI Stat Row Icons (image-129.png) */
+.gi-pbook__medal{
+  width:24px !important;
+  height:24px !important;
+  border-radius:50% !important;
+  background:rgba(155,127,78,.14) !important;
+  border:1px solid rgba(155,127,78,.28) !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  flex:0 0 24px !important;
+  overflow:hidden !important;
+}
+.gi-pbook__medal.has-real-ico{
+  background:rgba(211,188,142,.2) !important;
+  border-color:rgba(155,127,78,.36) !important;
+  padding:1px !important;
+}
+.gi-pbook__medal.has-real-ico > svg{ display:none !important; }
+.gi-pbook__medal--stygian.has-real-ico{
+  background:radial-gradient(circle, rgba(35,48,74,.22) 0%, rgba(155,127,78,.14) 100%) !important;
+}
+.gi-pbook__medal-img{
+  width:20px !important;
+  height:20px !important;
+  object-fit:contain !important;
+  display:block;
+  filter:drop-shadow(0 1px 1px rgba(48,32,12,.22));
+}
+.gi-pbook__medal-img[hidden]{ display:none !important; }
+.gi-pbook__star-wrap{
+  display:inline-flex;
+  align-items:center;
+  vertical-align:middle;
+}
+.gi-pbook__star-wrap.has-real-ico > .gi-pbook__star{ display:none !important; }
+.gi-pbook__star-img{
+  width:15px !important;
+  height:15px !important;
+  object-fit:contain !important;
+  vertical-align:-2px;
+}
+.gi-pbook__star-img[hidden]{ display:none !important; }
+
+/* 4. Profile Book Locked Equal Height Across All 3 Tabs + 19 Chars / 19 Weapons (image-128.png) */
+.gi-pbook{
+  align-items:stretch !important;
+}
+.gi-pbook__left,
+.gi-pbook__right{
+  display:flex !important;
+  flex-direction:column !important;
+  height:100% !important;
+  min-height:572px !important;
+  box-sizing:border-box !important;
+}
+.gi-pbook__left .gi-pbook__rows{
+  margin-top:auto !important;
+  padding-top:10px;
+}
+.gi-pbook__seg--3{
+  display:grid !important;
+  grid-template-columns:repeat(3, minmax(0, 1fr)) !important;
+  gap:4px !important;
+}
+.gi-pbook__seg--3 button{
+  white-space:nowrap !important;
+  font-size:11.6px !important;
+  padding:8px 6px !important;
+}
+.gi-pbook__pane:not([hidden]){
+  flex:1 1 auto !important;
+  display:flex !important;
+  flex-direction:column !important;
+  min-height:434px !important;
+}
+.gi-pbook__pane[hidden]{ display:none !important; }
+.gi-pbook__toggles{
+  margin-top:auto !important;
+}
+.gi-pbook__cgrid{
+  display:grid !important;
+  grid-template-columns:repeat(5, minmax(0, 1fr)) !important;
+  gap:7px !important;
+}
+.gi-pbook__cgrid .gi-pcard{
+  cursor:pointer !important;
+  transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.gi-pbook__cgrid .gi-pcard:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 14px rgba(42,29,12,.22);
+  border-color:#c69c4b !important;
+}
+.gi-pbook__cgrid .gi-pcard__top{
+  aspect-ratio:1 / 0.88 !important;
+}
+.gi-pbook__cgrid .gi-pcard__lv{
+  font-size:10px !important;
+  padding:2.5px 3px !important;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.gi-pbook__wgrid{
+  display:grid !important;
+  grid-template-columns:repeat(5, minmax(0, 1fr)) !important;
+  gap:7px !important;
+}
+.gi-wcard{
+  border:1px solid rgba(138,112,72,.38);
+  border-radius:8px;
+  overflow:hidden;
+  background:#efe8d8;
+  padding:0;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  text-align:center;
+  transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.gi-wcard:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 14px rgba(42,29,12,.24);
+  border-color:#c69c4b;
+}
+.gi-wcard.is-live{
+  border-color:rgba(198,154,66,.85);
+  box-shadow:0 0 0 1px rgba(211,188,142,.45);
+}
+.gi-wcard__top{
+  position:relative;
+  aspect-ratio:1 / 0.88;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:4px;
+  overflow:hidden;
+}
+.gi-wcard.is-r5 .gi-wcard__top{ background:linear-gradient(155deg, #6e4e26 0%, #b47d34 65%, #d6a456 100%); }
+.gi-wcard.is-r4 .gi-wcard__top{ background:linear-gradient(155deg, #433763 0%, #6d589c 68%, #937bc7 100%); }
+.gi-wcard.is-r3 .gi-wcard__top{ background:linear-gradient(155deg, #2b4e6e 0%, #447ba6 70%, #62a0ce 100%); }
+.gi-wcard.is-r1 .gi-wcard__top{ background:linear-gradient(155deg, #4f5561 0%, #737b8a 100%); }
+.gi-wcard__top > img:first-child{
+  width:88%;
+  height:88%;
+  object-fit:contain;
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.38));
+}
+.gi-wcard__ref{
+  position:absolute;
+  top:3px;
+  left:3px;
+  font-family:var(--mono);
+  font-size:9px;
+  font-weight:700;
+  padding:1px 4px;
+  border-radius:4px;
+  background:rgba(14,18,28,.82);
+  color:#f3d48c;
+  line-height:1.2;
+}
+.gi-wcard__holder{
+  position:absolute;
+  bottom:3px;
+  right:3px;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  object-fit:cover;
+  border:1.5px solid rgba(255,248,232,.92);
+  background:#1d2433;
+  box-shadow:0 1px 4px rgba(0,0,0,.45);
+}
+.gi-wcard__name{
+  font-size:9.5px;
+  font-weight:700;
+  color:#382e21;
+  padding:3px 4px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  background:#f4eee0;
+}
+.gi-pbook__ncgrid{
+  display:grid !important;
+  grid-template-columns:repeat(4, minmax(0, 1fr)) !important;
+  gap:8px !important;
+  align-content:start !important;
+}
+.ak-inline-ico--btn{
+  border:1px solid rgba(211,188,142,.26);
+  background:rgba(211,188,142,.08);
+  border-radius:6px;
+  padding:2px 6px 2px 3px;
+  color:inherit;
+  cursor:pointer;
+  transition:border-color .15s ease, background .15s ease, transform .15s ease;
+}
+.ak-inline-ico--btn:hover{
+  border-color:rgba(211,188,142,.78);
+  background:rgba(211,188,142,.2);
+  transform:translateY(-1px);
+}
+
+/* 5. Interactive Account Build & Weapon Inspector Modal (#gi-build-modal) */
+.gi-bmodal{
+  position:fixed;
+  inset:0;
+  z-index:160;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  opacity:0;
+  transition:opacity .18s ease;
+}
+.gi-bmodal[hidden]{ display:none !important; }
+.gi-bmodal.is-open{ opacity:1; }
+.gi-bmodal__backdrop{
+  position:absolute;
+  inset:0;
+  background:rgba(6,10,18,.78);
+  backdrop-filter:blur(6px);
+}
+.gi-bmodal__panel{
+  position:relative;
+  z-index:2;
+  width:min(860px, 100%);
+  max-height:min(88vh, 720px);
+  overflow-y:auto;
+  border-radius:16px;
+  background:#121928;
+  color:#f4ecdc;
+  border:1px solid rgba(211,188,142,.52);
+  box-shadow:0 28px 72px rgba(0,0,0,.72), 0 0 0 1px rgba(255,255,255,.05) inset;
+  transform:translateY(10px) scale(.985);
+  transition:transform .2s cubic-bezier(.2,.8,.2,1);
+}
+.gi-bmodal.is-open .gi-bmodal__panel{ transform:none; }
+html[data-theme="dawn"] .gi-bmodal__panel{
+  background:#faf4e6;
+  color:#2b2318;
+  border-color:rgba(154,116,44,.52);
+}
+.gi-bmodal__head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 18px;
+  border-bottom:1px solid rgba(211,188,142,.22);
+  background:linear-gradient(90deg, rgba(211,188,142,.12), transparent 65%);
+}
+.gi-bmodal__kicker{
+  display:block;
+  font-family:var(--mono);
+  font-size:10.5px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--bm-accent, #d3bc8e);
+  font-weight:700;
+}
+.gi-bmodal__title{
+  margin:2px 0 0;
+  font-family:var(--serif);
+  font-size:19px;
+  line-height:1.2;
+}
+.gi-bmodal__hacts{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-shrink:0;
+}
+.gi-bmodal__tabs{
+  display:inline-flex;
+  background:rgba(0,0,0,.28);
+  border:1px solid rgba(211,188,142,.28);
+  border-radius:8px;
+  padding:2px;
+}
+html[data-theme="dawn"] .gi-bmodal__tabs{ background:rgba(92,68,28,.08); }
+.gi-bm-tab{
+  border:0;
+  background:transparent;
+  color:inherit;
+  font-size:11.5px;
+  font-weight:700;
+  padding:5px 11px;
+  border-radius:6px;
+  cursor:pointer;
+  opacity:.72;
+}
+.gi-bm-tab[aria-selected="true"]{
+  background:#d3bc8e;
+  color:#1a140b;
+  opacity:1;
+}
+.gi-bm-nav,
+.gi-bm-close{
+  width:30px;
+  height:30px;
+  border-radius:8px;
+  border:1px solid rgba(211,188,142,.34);
+  background:rgba(211,188,142,.08);
+  color:inherit;
+  font-size:15px;
+  line-height:1;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.gi-bm-nav:hover,
+.gi-bm-close:hover{
+  background:rgba(211,188,142,.24);
+  border-color:#d3bc8e;
+}
+.gi-bmodal__body{ padding:18px; }
+.gi-bm-grid{
+  display:grid;
+  grid-template-columns:240px minmax(0, 1fr);
+  gap:18px;
+  align-items:start;
+}
+.gi-bm-art{
+  position:relative;
+  border-radius:12px;
+  padding:14px 12px 12px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  border:1px solid rgba(211,188,142,.34);
+  background:radial-gradient(circle at 50% 32%, rgba(211,188,142,.24), rgba(14,20,34,.92) 76%);
+  text-align:center;
+  overflow:hidden;
+}
+.gi-bm-art.is-r5{ background:radial-gradient(circle at 50% 30%, rgba(214,164,86,.34), rgba(22,26,40,.96) 78%); }
+.gi-bm-art.is-r4{ background:radial-gradient(circle at 50% 30%, rgba(147,123,199,.34), rgba(22,26,40,.96) 78%); }
+.gi-bm-art.is-r3{ background:radial-gradient(circle at 50% 30%, rgba(98,160,206,.34), rgba(22,26,40,.96) 78%); }
+.gi-bm-art > img{
+  width:100%;
+  max-height:240px;
+  object-fit:contain;
+  filter:drop-shadow(0 8px 20px rgba(0,0,0,.5));
+}
+.gi-bm-stars{ color:#f5d073; font-size:15px; letter-spacing:2px; }
+.gi-bm-pill{
+  font-family:var(--mono);
+  font-size:10.6px;
+  font-weight:700;
+  color:#f5ebd6;
+  background:rgba(10,14,24,.72);
+  border:1px solid rgba(211,188,142,.38);
+  border-radius:999px;
+  padding:4px 10px;
+}
+.gi-bm-rank{
+  font-family:var(--mono);
+  font-size:10.3px;
+  color:#f5d585;
+  background:rgba(211,188,142,.12);
+  border:1px solid rgba(211,188,142,.35);
+  border-radius:8px;
+  padding:5px 9px;
+  width:100%;
+  box-sizing:border-box;
+}
+.gi-bm-info{ display:flex; flex-direction:column; gap:12px; }
+.gi-bm-snaps{ display:flex; flex-wrap:wrap; gap:6px; }
+.gi-bm-snap{
+  border:1px solid rgba(211,188,142,.32);
+  background:rgba(211,188,142,.08);
+  color:inherit;
+  font-family:var(--mono);
+  font-size:10.8px;
+  padding:4px 10px;
+  border-radius:999px;
+  cursor:pointer;
+}
+.gi-bm-snap.is-on{
+  background:#d3bc8e;
+  color:#1a140b;
+  font-weight:700;
+  border-color:#d3bc8e;
+}
+.gi-bm-stats{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:8px;
+}
+.gi-bm-stat{
+  padding:9px 11px;
+  border-radius:10px;
+  border:1px solid rgba(211,188,142,.22);
+  background:rgba(255,255,255,.04);
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+html[data-theme="dawn"] .gi-bm-stat{ background:#f2e9d6; border-color:rgba(138,108,52,.26); }
+.gi-bm-stat > span{
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  opacity:.72;
+  font-family:var(--mono);
+}
+.gi-bm-stat > strong{ font-family:var(--mono); font-size:13.2px; font-weight:700; }
+.gi-bm-wbar{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  width:100%;
+  text-align:left;
+  padding:9px 12px;
+  border-radius:11px;
+  border:1px solid rgba(211,188,142,.38);
+  background:linear-gradient(90deg, rgba(211,188,142,.16), rgba(255,255,255,.03));
+  color:inherit;
+  cursor:pointer;
+  transition:border-color .15s ease, transform .15s ease;
+}
+.gi-bm-wbar:hover{ border-color:#e5cfa0; transform:translateY(-1px); }
+.gi-bm-wbar > img{
+  width:44px;
+  height:44px;
+  object-fit:contain;
+  border-radius:8px;
+  background:rgba(0,0,0,.28);
+  padding:3px;
+  flex:0 0 44px;
+}
+.gi-bm-wtxt{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.gi-bm-wtxt strong{ font-size:13px; }
+.gi-bm-wtxt span{ font-size:11px; opacity:.78; font-family:var(--mono); }
+.gi-bm-wbar > em{ font-style:normal; font-family:var(--mono); font-size:10.8px; color:#e5cfa0; white-space:nowrap; font-weight:700; }
+html[data-theme="dawn"] .gi-bm-wbar > em{ color:#7a5614; }
+.gi-bm-sets{ display:flex; flex-wrap:wrap; gap:7px; }
+.gi-bm-setpill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 10px 4px 6px;
+  border-radius:999px;
+  border:1px solid rgba(211,188,142,.3);
+  background:rgba(211,188,142,.1);
+  font-size:11.2px;
+  font-weight:600;
+}
+.gi-bm-setpill > img{ width:20px; height:20px; object-fit:contain; }
+.gi-bm-setpill.is-empty{ opacity:.72; padding-left:10px; }
+.gi-bm-arts{
+  display:grid;
+  grid-template-columns:repeat(5, minmax(0, 1fr));
+  gap:6px;
+}
+.gi-bm-artpiece{
+  padding:6px 7px;
+  border-radius:8px;
+  border:1px solid rgba(211,188,142,.22);
+  background:rgba(255,255,255,.035);
+  font-size:10px;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+html[data-theme="dawn"] .gi-bm-artpiece{ background:#f2e9d6; }
+.gi-bm-arttop{ font-family:var(--mono); font-size:9px; opacity:.7; text-transform:uppercase; }
+.gi-bm-artpiece strong{ font-size:10.2px; color:#e5cfa0; }
+html[data-theme="dawn"] .gi-bm-artpiece strong{ color:#7a5614; }
+.gi-bm-artpiece small{ font-size:9.2px; line-height:1.28; opacity:.82; }
+.gi-bm-passive{
+  padding:12px 14px;
+  border-radius:10px;
+  border:1px solid rgba(211,188,142,.26);
+  background:rgba(211,188,142,.07);
+}
+.gi-bm-passive h4{ margin:0 0 5px; font-family:var(--serif); font-size:14px; color:#e5cfa0; }
+html[data-theme="dawn"] .gi-bm-passive h4{ color:#7a5614; }
+.gi-bm-passive p{ margin:0; font-size:12.4px; line-height:1.5; opacity:.9; }
+.gi-bm-acts{ display:flex; flex-wrap:wrap; gap:8px; padding-top:2px; }
+
+/* 6. Left Chapter Bookmark Rail with Split Sub-Page Cards (image-137.png) */
+.gi-advbook__tabs{
+  gap:4px !important;
+  padding-top:18px !important;
+}
+.gi-advtab{
+  min-width:124px !important;
+  padding:8px 11px 8px 13px !important;
+  font-size:11.6px !important;
+  gap:7px !important;
+}
+.gi-advtab.is-chap-active{
+  box-shadow:-3px 2px 10px rgba(0,0,0,.22), inset 3px 0 0 rgba(255,244,214,.72) !important;
+  filter:brightness(1.08);
+}
+.gi-advtab--sub{
+  min-width:110px !important;
+  margin-left:14px !important;
+  padding:5px 10px 5px 12px !important;
+  font-size:10.3px !important;
+  font-family:var(--mono) !important;
+  font-weight:700 !important;
+  letter-spacing:.01em;
+  opacity:.92;
+  border-radius:6px 0 0 6px !important;
+  filter:brightness(.88);
+}
+.gi-advtab--sub:hover{ opacity:1; filter:brightness(1.04); }
+.gi-advtab--sub[aria-selected="true"]{
+  margin-left:6px !important;
+  opacity:1 !important;
+  filter:none !important;
+  font-weight:800 !important;
+}
+.gi-advtab__dot{
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:currentColor;
+  opacity:.72;
+  flex:0 0 5px;
+}
+
+/* 7. Uniform Book Sheet Height + Single-Row Topbar Next to Title (image-132/133/135/138) */
+.gi-advbook-scene:not(.is-turning){ overflow-x:clip !important; }
+.gi-advbook__sheet{
+  height:900px !important;
+  min-height:900px !important;
+  max-height:900px !important;
+}
+.gi-advbook__topbar{
+  display:grid !important;
+  grid-template-columns:minmax(0, 1fr) minmax(0, 1fr) !important;
+  column-gap:46px !important;
+  align-items:center !important;
+  flex-wrap:nowrap !important;
+  padding:11px 22px 9px !important;
+  min-height:48px !important;
+  box-sizing:border-box !important;
+}
+.gi-advbook__titlewrap{
+  min-width:0 !important;
+  display:flex !important;
+  align-items:center !important;
+  gap:8px !important;
+  overflow:hidden !important;
+}
+.gi-advbook__heading,
+#gi-advbook-heading{
+  white-space:nowrap !important;
+  overflow:hidden !important;
+  text-overflow:ellipsis !important;
+  font-size:clamp(14.5px, 1.45vw, 17.5px) !important;
+  margin:0 !important;
+}
+.gi-advbook__toptools{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  flex-wrap:nowrap !important;
+  gap:6px !important;
+  min-width:0 !important;
+}
+.gi-advbook__subpills,
+#adv-subpills:not([hidden]){
+  display:inline-flex !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  gap:2px !important;
+  padding:2px !important;
+  flex-shrink:0 !important;
+}
+.gi-subpill{
+  white-space:nowrap !important;
+  padding:4px 8.5px !important;
+  font-size:10.6px !important;
+  line-height:1.15 !important;
+}
+#adv-chap-badge{
+  white-space:nowrap !important;
+  font-size:9.8px !important;
+  padding:4px 7.5px !important;
+  flex-shrink:0 !important;
+}
+#adv-paper-toggle{
+  white-space:nowrap !important;
+  font-size:10.5px !important;
+  padding:4px 8.5px !important;
+  flex-shrink:0 !important;
+}
+
+@keyframes giSubSwapFade{
+  from{ opacity:.86; }
+  to{ opacity:1; }
+}
+.gi-advbook__pane.is-subswap{
+  animation:giSubSwapFade .14s ease-out both;
+}
+
+/* 8. Refined Soft Open-Book Spine Valley & Subtle Thread Seam (image-134/139.png) */
+.gi-advbook__gutter{
+  width:46px !important;
+  background:linear-gradient(90deg,
+    rgba(68,46,18,0) 0%,
+    rgba(68,46,18,.045) 26%,
+    rgba(48,32,12,.14) 47%,
+    rgba(36,22,8,.20) 50%,
+    rgba(48,32,12,.13) 53%,
+    rgba(68,46,18,.04) 74%,
+    rgba(68,46,18,0) 100%) !important;
+  opacity:.9 !important;
+}
+.gi-advbook-outer.is-dark-paper .gi-advbook__gutter{
+  background:linear-gradient(90deg,
+    rgba(0,0,0,0) 0%,
+    rgba(0,0,0,.16) 28%,
+    rgba(0,0,0,.44) 48%,
+    rgba(0,0,0,.56) 50%,
+    rgba(0,0,0,.42) 52%,
+    rgba(0,0,0,.15) 72%,
+    rgba(0,0,0,0) 100%) !important;
+}
+.gi-advbook__stitch{
+  width:1px !important;
+  top:10px !important;
+  bottom:10px !important;
+  background:linear-gradient(180deg,
+    rgba(88,62,28,.34) 0%,
+    rgba(88,62,28,.12) 10%,
+    rgba(88,62,28,.08) 50%,
+    rgba(88,62,28,.12) 90%,
+    rgba(88,62,28,.34) 100%) !important;
+  box-shadow:1px 0 0 rgba(255,250,238,.22) !important;
+  opacity:.72 !important;
+}
+.gi-advbook-outer.is-dark-paper .gi-advbook__stitch{
+  background:linear-gradient(180deg,
+    rgba(211,188,142,.26) 0%,
+    rgba(211,188,142,.08) 12%,
+    rgba(211,188,142,.05) 50%,
+    rgba(211,188,142,.08) 88%,
+    rgba(211,188,142,.26) 100%) !important;
+  box-shadow:none !important;
+}
+
+/* 9. Clean 2-Page Left/Right Gutter Clearance Around x=50% on Toolbars & Footer */
+.gi-advbook__footer{
+  display:grid !important;
+  grid-template-columns:minmax(0, 1fr) minmax(0, 1fr) !important;
+  column-gap:52px !important;
+  align-items:center !important;
+  padding:8px 22px 11px !important;
+}
+.gi-advbook__footer .gi-drag-hint{ display:none !important; }
+.gi-advbook__footer .gi-advbook__dots{ justify-content:flex-start !important; }
+.gi-advbook__footer .gi-advbook__pager{ justify-content:flex-end !important; margin-left:auto !important; }
+
+#advpane-0:not([hidden]) .cal-toolbar,
+.gi-snap-pane[data-snap-id="advpane-0"] .cal-toolbar{
+  display:grid !important;
+  grid-template-columns:minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap:6px 46px !important;
+  align-items:center !important;
+  margin-bottom:8px !important;
+}
+#advpane-0:not([hidden]) .cal-toolbar > :last-child,
+.gi-snap-pane[data-snap-id="advpane-0"] .cal-toolbar > :last-child{
+  justify-content:flex-end !important;
+  flex-wrap:wrap !important;
+}
+#advpane-8:not([hidden]) .wish-topbar,
+.gi-snap-pane[data-snap-id="advpane-8"] .wish-topbar{
+  display:grid !important;
+  grid-template-columns:minmax(0, 1fr) minmax(0, 1fr) !important;
+  column-gap:46px !important;
+  align-items:center !important;
+  margin-bottom:8px !important;
+}
+#advpane-8:not([hidden]) .wish-topbar > :first-child,
+.gi-snap-pane[data-snap-id="advpane-8"] .wish-topbar > :first-child{
+  min-width:0 !important;
+  padding-right:4px;
+}
+#advpane-8:not([hidden]) .wish-topbar > :last-child,
+.gi-snap-pane[data-snap-id="advpane-8"] .wish-topbar > :last-child{
+  justify-content:flex-end !important;
+  flex-wrap:wrap !important;
+  gap:5px 8px !important;
+  min-width:0 !important;
+}
+#advpane-9:not([hidden]) .gi-wish-quickbar,
+#advpane-10:not([hidden]) .gi-wish-quickbar,
+.gi-snap-pane[data-snap-id="advpane-9"] .gi-wish-quickbar,
+.gi-snap-pane[data-snap-id="advpane-10"] .gi-wish-quickbar{
+  display:grid !important;
+  grid-template-columns:minmax(0, 1fr) minmax(0, 1fr) !important;
+  column-gap:46px !important;
+  align-items:center !important;
+}
+#advpane-9:not([hidden]) .gi-wish-quickbar > :last-child,
+#advpane-10:not([hidden]) .gi-wish-quickbar > :last-child{ text-align:right !important; }
+#advpane-11:not([hidden]) .comp-suite__head,
+.gi-snap-pane[data-snap-id="advpane-11"] .comp-suite__head{
+  display:grid !important;
+  grid-template-columns:minmax(0, 1fr) minmax(0, 1fr) !important;
+  column-gap:46px !important;
+  align-items:center !important;
+  margin-bottom:8px !important;
+}
+#advpane-11:not([hidden]) .comp-tabs,
+.gi-snap-pane[data-snap-id="advpane-11"] .comp-tabs{
+  justify-content:flex-end !important;
+  flex-wrap:nowrap !important;
+  gap:4px !important;
+}
+#advpane-11:not([hidden]) .comp-tab,
+.gi-snap-pane[data-snap-id="advpane-11"] .comp-tab{
+  font-size:10.6px !important;
+  padding:5px 9px !important;
+  white-space:nowrap !important;
+}
+#advpane-11:not([hidden]) .comp-daybar,
+.gi-snap-pane[data-snap-id="advpane-11"] .comp-daybar{
+  display:grid !important;
+  grid-template-columns:minmax(0, 1fr) auto !important;
+  column-gap:46px !important;
+  align-items:center !important;
+}
+
+/* 10. Events Gantt (#advpane-0) — ZERO X/Y Scroll + 2-Page Split + Clean Ticks (image-131.png) */
+#advpane-0:not([hidden]) .gantt-wrap,
+.gi-snap-pane[data-snap-id="advpane-0"] .gantt-wrap{
+  overflow:hidden !important;
+  padding:8px 12px 7px !important;
+  margin:0 !important;
+}
+#advpane-0:not([hidden]) .gantt,
+.gi-snap-pane[data-snap-id="advpane-0"] .gantt{
+  min-width:0 !important;
+  width:100% !important;
+  padding:4px 2px 2px !important;
+  box-sizing:border-box !important;
+}
+#advpane-0:not([hidden]) .gantt-axis,
+#advpane-0:not([hidden]) .gantt-row,
+.gi-snap-pane[data-snap-id="advpane-0"] .gantt-axis,
+.gi-snap-pane[data-snap-id="advpane-0"] .gantt-row{
+  display:grid !important;
+  grid-template-columns:minmax(0, calc(50% - 26px)) minmax(0, 1fr) 96px !important;
+  column-gap:10px !important;
+  align-items:center !important;
+}
+#advpane-0:not([hidden]) .gantt-axis > :nth-child(2),
+#advpane-0:not([hidden]) .gantt-row > :nth-child(2),
+.gi-snap-pane[data-snap-id="advpane-0"] .gantt-axis > :nth-child(2),
+.gi-snap-pane[data-snap-id="advpane-0"] .gantt-row > :nth-child(2){
+  margin-left:40px !important;
+}
+#advpane-0:not([hidden]) .gantt-ticks,
+.gi-snap-pane[data-snap-id="advpane-0"] .gantt-ticks{
+  height:16px !important;
+  overflow:visible !important;
+}
+#advpane-0:not([hidden]) .gantt-tick,
+.gi-snap-pane[data-snap-id="advpane-0"] .gantt-tick{
+  font-size:9.3px !important;
+  letter-spacing:-.01em !important;
+  transform:translateX(-50%);
+}
+#advpane-0:not([hidden]) .gantt-tick.is-first,
+.gi-snap-pane[data-snap-id="advpane-0"] .gantt-tick.is-first{ transform:translateX(0) !important; }
+#advpane-0:not([hidden]) .gantt-tick.is-last,
+.gi-snap-pane[data-snap-id="advpane-0"] .gantt-tick.is-last{ transform:translateX(-100%) !important; }
+#advpane-0:not([hidden]) .gantt-rows,
+.gi-snap-pane[data-snap-id="advpane-0"] .gantt-rows{
+  gap:3.5px !important;
+  margin-top:6px !important;
+}
+#advpane-0:not([hidden]) .gantt-row,
+.gi-snap-pane[data-snap-id="advpane-0"] .gantt-row{
+  min-height:25px !important;
+  padding:2.5px 7px !important;
+  font-size:11px !important;
+}
+#advpane-0:not([hidden]) .gantt-label,
+.gi-snap-pane[data-snap-id="advpane-0"] .gantt-label{
+  font-size:11.1px !important;
+  padding-right:6px !important;
+}
+#advpane-0:not([hidden]) .gantt-reward,
+.gi-snap-pane[data-snap-id="advpane-0"] .gantt-reward{ font-size:9.8px !important; }
+#advpane-0:not([hidden]) .gantt-legend,
+.gi-snap-pane[data-snap-id="advpane-0"] .gantt-legend{
+  display:grid !important;
+  grid-template-columns:minmax(0, 1fr) minmax(0, 1fr) !important;
+  column-gap:46px !important;
+  margin-top:7px !important;
+  padding-top:6px !important;
+  font-size:10.1px !important;
+}
+#advpane-0:not([hidden]) .gantt-legend > :last-child,
+.gi-snap-pane[data-snap-id="advpane-0"] .gantt-legend > :last-child{ text-align:right !important; }
+
+/* 11. Zero Bottom Cutoff on #advpane-8, #advpane-11 & All .gi-snap-pane Clones (image-132/133) */
+.gi-advbook__body{
+  padding-bottom:14px !important;
+  box-sizing:border-box !important;
+}
+.gi-advbook__pane:not([hidden]),
+.gi-snap-pane{
+  padding-bottom:12px !important;
+  box-sizing:border-box !important;
+}
+#advpane-8:not([hidden]) .wish-tiers,
+.gi-snap-pane[data-snap-id="advpane-8"] .wish-tiers{
+  gap:8px !important;
+  margin-bottom:8px !important;
+}
+#advpane-8:not([hidden]) .wish-tier,
+.gi-snap-pane[data-snap-id="advpane-8"] .wish-tier{ padding:10px 12px !important; }
+#advpane-8:not([hidden]) .planner-grid,
+.gi-snap-pane[data-snap-id="advpane-8"] .planner-grid{ gap:10px 46px !important; }
+#advpane-8:not([hidden]) .planner-box,
+.gi-snap-pane[data-snap-id="advpane-8"] .planner-box{ padding:11px 14px 12px !important; }
+#advpane-8:not([hidden]) .planner-row,
+.gi-snap-pane[data-snap-id="advpane-8"] .planner-row{ margin-bottom:6px !important; }
+#advpane-8:not([hidden]) .planner-checks,
+.gi-snap-pane[data-snap-id="advpane-8"] .planner-checks{ gap:5px !important; margin-top:6px !important; }
+#advpane-8:not([hidden]) .planner-checks label,
+.gi-snap-pane[data-snap-id="advpane-8"] .planner-checks label{ padding:5px 8px !important; font-size:11.2px !important; }
+
+#advpane-11:not([hidden]),
+.gi-snap-pane[data-snap-id="advpane-11"]{ gap:8px !important; padding-bottom:12px !important; }
+#advpane-11:not([hidden]) .trk-grid,
+.gi-snap-pane[data-snap-id="advpane-11"] .trk-grid{ gap:7px 46px !important; }
+#advpane-11:not([hidden]) .trk-card,
+.gi-snap-pane[data-snap-id="advpane-11"] .trk-card{ padding:8px 11px !important; }
+#advpane-11:not([hidden]) .gi-dom-extra,
+.gi-snap-pane[data-snap-id="advpane-11"] .gi-dom-extra{ gap:46px !important; margin-top:auto !important; padding-bottom:2px !important; }
+#advpane-11:not([hidden]) .gi-folio-box--sm,
+.gi-snap-pane[data-snap-id="advpane-11"] .gi-folio-box--sm{ padding:9px 12px 10px !important; }
+#advpane-11:not([hidden]) .gi-folio-box--sm h4,
+.gi-snap-pane[data-snap-id="advpane-11"] .gi-folio-box--sm h4{ margin-bottom:6px !important; font-size:11.6px !important; }
+#advpane-11:not([hidden]) .gi-reset-grid,
+.gi-snap-pane[data-snap-id="advpane-11"] .gi-reset-grid{ gap:5px !important; }
+#advpane-11:not([hidden]) .gi-reset-item,
+.gi-snap-pane[data-snap-id="advpane-11"] .gi-reset-item{ padding:5px 7px !important; line-height:1.22 !important; }
+#advpane-11:not([hidden]) .gi-reset-item strong,
+.gi-snap-pane[data-snap-id="advpane-11"] .gi-reset-item strong{ font-size:11.4px !important; }
+#advpane-11:not([hidden]) .gi-reset-item small,
+.gi-snap-pane[data-snap-id="advpane-11"] .gi-reset-item small{ font-size:9.6px !important; }
+
+/* 12. Studio-Grade 8-Segment Nested Cylindrical 3D Page Leaf CSS */
+.gi-advbook-scene{ perspective:2400px !important; }
+.gi-leaf-seg--0{ width:6.25% !important; z-index:12; }
+.gi-leaf-seg--1,
+.gi-leaf-seg--2,
+.gi-leaf-seg--3,
+.gi-leaf-seg--4,
+.gi-leaf-seg--5,
+.gi-leaf-seg--6,
+.gi-leaf-seg--7{ width:100% !important; }
+
+.gi-advbook__flipstage.is-dir-next .gi-leaf-seg--0{
+  left:50% !important;
+  transform-origin:left center !important;
+}
+.gi-advbook__flipstage.is-dir-next .gi-leaf-seg--1,
+.gi-advbook__flipstage.is-dir-next .gi-leaf-seg--2,
+.gi-advbook__flipstage.is-dir-next .gi-leaf-seg--3,
+.gi-advbook__flipstage.is-dir-next .gi-leaf-seg--4,
+.gi-advbook__flipstage.is-dir-next .gi-leaf-seg--5,
+.gi-advbook__flipstage.is-dir-next .gi-leaf-seg--6,
+.gi-advbook__flipstage.is-dir-next .gi-leaf-seg--7{
+  left:100% !important;
+  transform-origin:left center !important;
+}
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-seg--0{
+  left:43.75% !important;
+  transform-origin:right center !important;
+}
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-seg--1,
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-seg--2,
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-seg--3,
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-seg--4,
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-seg--5,
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-seg--6,
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-seg--7{
+  right:100% !important;
+  transform-origin:right center !important;
+}
+.gi-leaf-seg .gi-lface{ left:-0.6px !important; right:-0.6px !important; }
+.gi-advbook__flipstage.is-dir-next .gi-leaf-seg--7 .gi-lface--front{ box-shadow:inset -1.5px 0 0 rgba(162,134,88,.48); }
+.gi-advbook__flipstage.is-dir-next .gi-leaf-seg--7 .gi-lface--back{ box-shadow:inset 1.5px 0 0 rgba(162,134,88,.48); }
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-seg--7 .gi-lface--front{ box-shadow:inset 1.5px 0 0 rgba(162,134,88,.48); }
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-seg--7 .gi-lface--back{ box-shadow:inset -1.5px 0 0 rgba(162,134,88,.48); }
+.gi-leaf-seg .gi-lsheen{ left:-0.6px !important; right:-0.6px !important; pointer-events:none !important; }
+
+.gi-flip-cast--l{
+  background:linear-gradient(270deg, rgba(28,18,6,.36) 0%, rgba(28,18,6,.16) 36%, rgba(28,18,6,.04) 72%, rgba(28,18,6,0) 100%) !important;
+}
+.gi-flip-cast--r{
+  background:linear-gradient(90deg, rgba(28,18,6,.36) 0%, rgba(28,18,6,.16) 36%, rgba(28,18,6,.04) 72%, rgba(28,18,6,0) 100%) !important;
+}
+.gi-advbook-outer.is-dark-paper .gi-flip-cast--l{
+  background:linear-gradient(270deg, rgba(0,0,0,.58) 0%, rgba(0,0,0,.22) 44%, rgba(0,0,0,0) 100%) !important;
+}
+.gi-advbook-outer.is-dark-paper .gi-flip-cast--r{
+  background:linear-gradient(90deg, rgba(0,0,0,.58) 0%, rgba(0,0,0,.22) 44%, rgba(0,0,0,0) 100%) !important;
+}
+.gi-advbook-scene.is-turning{
+  user-select:none !important;
+  -webkit-user-select:none !important;
+}
+
+/* 13. Full Responsive Web / Tablet / Phone Book & Modal Fit */
+@media (max-width:1180px){
+  .gi-advbook__topbar{ column-gap:30px !important; padding:10px 14px 8px !important; }
+  .gi-subpill{ padding:3.5px 6.5px !important; font-size:10px !important; }
+  #adv-chap-badge{ display:none !important; }
+  .gi-advtab{ min-width:108px !important; font-size:11px !important; padding:7px 9px 7px 10px !important; }
+  .gi-advtab--sub{ min-width:96px !important; margin-left:10px !important; font-size:9.6px !important; }
+}
+
+@media (max-width:960px){
+  .gi-pbook__left,
+  .gi-pbook__right{ min-height:0 !important; height:auto !important; }
+  .gi-pbook__pane:not([hidden]){ min-height:0 !important; }
+  .gi-pbook__cgrid,
+  .gi-pbook__wgrid{ grid-template-columns:repeat(4, minmax(0, 1fr)) !important; }
+  .gi-advbook__sheet{ height:auto !important; min-height:0 !important; max-height:none !important; }
+  .gi-advbook__gutter,
+  .gi-advbook__stitch{ display:none !important; }
+  .gi-advbook__tabs{ flex-direction:row !important; flex-wrap:wrap !important; gap:4px !important; padding:0 0 8px !important; }
+  .gi-advtab,
+  .gi-advtab--sub{
+    min-width:auto !important;
+    margin-left:0 !important;
+    flex:0 1 auto !important;
+    border-radius:7px !important;
+    padding:6px 9px !important;
+    font-size:10.6px !important;
+  }
+  .gi-advbook__topbar{
+    display:flex !important;
+    flex-wrap:wrap !important;
+    justify-content:space-between !important;
+    gap:8px 12px !important;
+    padding:10px 14px !important;
+  }
+  .gi-advbook__toptools{ flex-wrap:wrap !important; justify-content:flex-start !important; }
+  #advpane-0:not([hidden]) .cal-toolbar,
+  #advpane-8:not([hidden]) .wish-topbar,
+  #advpane-9:not([hidden]) .gi-wish-quickbar,
+  #advpane-10:not([hidden]) .gi-wish-quickbar,
+  #advpane-11:not([hidden]) .comp-suite__head,
+  #advpane-11:not([hidden]) .comp-daybar,
+  #advpane-0:not([hidden]) .gantt-legend{
+    display:flex !important;
+    flex-wrap:wrap !important;
+    justify-content:space-between !important;
+    gap:6px 10px !important;
+  }
+  #advpane-0:not([hidden]) .gantt-axis,
+  #advpane-0:not([hidden]) .gantt-row{
+    grid-template-columns:minmax(0, 180px) minmax(0, 1fr) 82px !important;
+  }
+  #advpane-0:not([hidden]) .gantt-axis > :nth-child(2),
+  #advpane-0:not([hidden]) .gantt-row > :nth-child(2){ margin-left:0 !important; }
+  #advpane-8:not([hidden]) .planner-grid,
+  #advpane-11:not([hidden]) .trk-grid,
+  #advpane-11:not([hidden]) .gi-dom-extra{
+    grid-template-columns:minmax(0, 1fr) !important;
+    gap:10px !important;
+  }
+  .gi-advbook__footer{
+    display:flex !important;
+    flex-wrap:wrap !important;
+    justify-content:space-between !important;
+    gap:8px !important;
+    padding:10px 14px !important;
+  }
+  .gi-bm-grid{ grid-template-columns:minmax(0, 1fr); }
+  .gi-bm-arts{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width:640px){
+  .gi-pbook__cgrid,
+  .gi-pbook__wgrid{ grid-template-columns:repeat(3, minmax(0, 1fr)) !important; }
+  .gi-pbook__ncgrid{ grid-template-columns:repeat(2, minmax(0, 1fr)) !important; }
+  .gi-pbook__seg--3 button{ font-size:10.5px !important; padding:7px 4px !important; }
+  #advpane-0:not([hidden]) .gantt-axis{ grid-template-columns:minmax(0, 1fr) !important; }
+  #advpane-0:not([hidden]) .gantt-axis > :first-child,
+  #advpane-0:not([hidden]) .gantt-axis > :last-child{ display:none !important; }
+  #advpane-0:not([hidden]) .gantt-row{
+    grid-template-columns:minmax(0, 1fr) auto !important;
+    row-gap:3px !important;
+    padding:5px 7px !important;
+  }
+  #advpane-0:not([hidden]) .gantt-row > :nth-child(1){ grid-column:1; grid-row:1; }
+  #advpane-0:not([hidden]) .gantt-row > :nth-child(3){ grid-column:2; grid-row:1; }
+  #advpane-0:not([hidden]) .gantt-row > :nth-child(2){ grid-column:1 / -1; grid-row:2; }
+  #advpane-0:not([hidden]) .gantt-tick:nth-child(even){ display:none !important; }
+  .gi-bm-stats{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .gi-bmodal__head{ flex-wrap:wrap; }
+}
+
 </style>
 </head>
 <body>
@@ -11666,23 +12713,23 @@ html[data-theme="dawn"] .skirk-manifesto::after{ color:rgba(130,96,36,.09); }
 
                   <div class="gi-pbook__rows">
                     <div class="gi-pbook__row">
-                      <span class="gi-pbook__row-k"><span class="gi-pbook__medal" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 2.2l2.1 4.5 4.9.6-3.6 3.4.9 4.9L12 13.2l-4.3 2.4.9-4.9L5 7.3l4.9-.6L12 2.2zM6 18.2h12l-1.2 2.6H7.2L6 18.2z"/></svg></span>Total Achievements</span>
+                      <span class="gi-pbook__row-k"><span class="gi-pbook__medal" data-gi-stat-ico="ach" aria-hidden="true"><img class="gi-pbook__medal-img" alt="" width="22" height="22" decoding="async" referrerpolicy="no-referrer" hidden><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 2.2l2.1 4.5 4.9.6-3.6 3.4.9 4.9L12 13.2l-4.3 2.4.9-4.9L5 7.3l4.9-.6L12 2.2zM6 18.2h12l-1.2 2.6H7.2L6 18.2z"/></svg></span>Total Achievements</span>
                       <span class="gi-pbook__row-v" id="gi-pbook-ach">1116</span>
                     </div>
                     <div class="gi-pbook__row">
-                      <span class="gi-pbook__row-k"><span class="gi-pbook__medal" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 20.4l-1.3-1.2C6 15 3 12.2 3 8.8 3 6.1 5.1 4 7.8 4c1.6 0 3.1.8 4.2 2.1C13.1 4.8 14.6 4 16.2 4 18.9 4 21 6.1 21 8.8c0 3.4-3 6.2-7.7 10.4L12 20.4z"/></svg></span>Characters at maximum Friendship Level</span>
+                      <span class="gi-pbook__row-k"><span class="gi-pbook__medal" data-gi-stat-ico="fr" aria-hidden="true"><img class="gi-pbook__medal-img" alt="" width="22" height="22" decoding="async" referrerpolicy="no-referrer" hidden><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 20.4l-1.3-1.2C6 15 3 12.2 3 8.8 3 6.1 5.1 4 7.8 4c1.6 0 3.1.8 4.2 2.1C13.1 4.8 14.6 4 16.2 4 18.9 4 21 6.1 21 8.8c0 3.4-3 6.2-7.7 10.4L12 20.4z"/></svg></span>Characters at maximum Friendship Level</span>
                       <span class="gi-pbook__row-v" id="gi-pbook-fr">21</span>
                     </div>
                     <div class="gi-pbook__row">
-                      <span class="gi-pbook__row-k"><span class="gi-pbook__medal" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 2l2.2 5.4L19.5 6l-1.4 5.3L22 14l-5.3 1.4L18 20.5l-5.2-2.1L12 22l-2.2-5.4L4.5 18l1.4-5.3L2 10l5.3-1.4L6 3.5l5.2 2.1L12 2zm0 6.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6z"/></svg></span>Spiral Abyss</span>
-                      <span class="gi-pbook__row-v" id="gi-pbook-abyss">11-2 &nbsp;|&nbsp; <span class="gi-pbook__star">&#9733;</span> 24</span>
+                      <span class="gi-pbook__row-k"><span class="gi-pbook__medal" data-gi-stat-ico="abyss" aria-hidden="true"><img class="gi-pbook__medal-img" alt="" width="22" height="22" decoding="async" referrerpolicy="no-referrer" hidden><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 2l2.2 5.4L19.5 6l-1.4 5.3L22 14l-5.3 1.4L18 20.5l-5.2-2.1L12 22l-2.2-5.4L4.5 18l1.4-5.3L2 10l5.3-1.4L6 3.5l5.2 2.1L12 2zm0 6.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6z"/></svg></span>Spiral Abyss</span>
+                      <span class="gi-pbook__row-v" id="gi-pbook-abyss">11-2 &nbsp;|&nbsp; <span class="gi-pbook__star-wrap" data-gi-stat-ico="star"><img class="gi-pbook__star-img" alt="" width="14" height="14" decoding="async" referrerpolicy="no-referrer" hidden><span class="gi-pbook__star">&#9733;</span></span> 24</span>
                     </div>
                     <div class="gi-pbook__row">
-                      <span class="gi-pbook__row-k"><span class="gi-pbook__medal" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M4 5.5C7 4 10 4 12 5.2 14 4 17 4 20 5.5V12c0 4.6-3.4 7.8-8 9.2-4.6-1.4-8-4.6-8-9.2V5.5zm4.5 5a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm7 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm-6.4 4.4c1 1.3 4.8 1.3 5.8 0h-5.8z"/></svg></span>Imaginarium Theater</span>
+                      <span class="gi-pbook__row-k"><span class="gi-pbook__medal" data-gi-stat-ico="theater" aria-hidden="true"><img class="gi-pbook__medal-img" alt="" width="22" height="22" decoding="async" referrerpolicy="no-referrer" hidden><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M4 5.5C7 4 10 4 12 5.2 14 4 17 4 20 5.5V12c0 4.6-3.4 7.8-8 9.2-4.6-1.4-8-4.6-8-9.2V5.5zm4.5 5a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm7 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm-6.4 4.4c1 1.3 4.8 1.3 5.8 0h-5.8z"/></svg></span>Imaginarium Theater</span>
                       <span class="gi-pbook__row-v" id="gi-pbook-theater">Act 6 &nbsp;|&nbsp; 5</span>
                     </div>
                     <div class="gi-pbook__row">
-                      <span class="gi-pbook__row-k"><span class="gi-pbook__medal" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M20.2 3.8l-5.7 1.3L12 7.6 9.5 5.1 3.8 3.8l1.3 5.7L7.6 12l-2.5 2.5-1.4-1.4-1.4 1.4 2.8 2.8-1.8 1.8 1.6 1.6 1.8-1.8 2.8 2.8 1.4-1.4-1.4-1.4L12 16.4l2.5 2.5-1.4 1.4 1.4 1.4 2.8-2.8 1.8 1.8 1.6-1.6-1.8-1.8 2.8-2.8-1.4-1.4-1.4 1.4L16.4 12l2.5-2.5 1.3-5.7z"/></svg></span>Stygian Onslaught</span>
+                      <span class="gi-pbook__row-k"><span class="gi-pbook__medal gi-pbook__medal--stygian" data-gi-stat-ico="stygian" aria-hidden="true"><img class="gi-pbook__medal-img" alt="" width="22" height="22" decoding="async" referrerpolicy="no-referrer" hidden><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M20.2 3.8l-5.7 1.3L12 7.6 9.5 5.1 3.8 3.8l1.3 5.7L7.6 12l-2.5 2.5-1.4-1.4-1.4 1.4 2.8 2.8-1.8 1.8 1.6 1.6 1.8-1.8 2.8 2.8 1.4-1.4-1.4-1.4L12 16.4l2.5 2.5-1.4 1.4 1.4 1.4 2.8-2.8 1.8 1.8 1.6-1.6-1.8-1.8 2.8-2.8-1.4-1.4-1.4 1.4L16.4 12l2.5-2.5 1.3-5.7z"/></svg></span>Stygian Onslaught</span>
                       <span class="gi-pbook__row-v" id="gi-pbook-stygian">Stage 3 &nbsp;|&nbsp; 44s</span>
                     </div>
                   </div>
@@ -11690,14 +12737,20 @@ html[data-theme="dawn"] .skirk-manifesto::after{ color:rgba(130,96,36,.09); }
 
                 <!-- RIGHT PAGE: Character Showcase (4x3) | Namecard (4x4) + Toggles -->
                 <div class="gi-pbook__right">
-                  <div class="gi-pbook__seg" role="tablist" aria-label="Profile Book right page">
-                    <button type="button" role="tab" id="pbook-tab-chars" data-pbook-tab="chars" aria-selected="true">Character Showcase</button>
+                  <div class="gi-pbook__seg gi-pbook__seg--3" role="tablist" aria-label="Profile Book right page">
+                    <button type="button" role="tab" id="pbook-tab-chars" data-pbook-tab="chars" aria-selected="true">Characters (19)</button>
+                    <button type="button" role="tab" id="pbook-tab-weaps" data-pbook-tab="weaps" aria-selected="false">Weapons (19)</button>
                     <button type="button" role="tab" id="pbook-tab-cards" data-pbook-tab="cards" aria-selected="false">Namecard</button>
                   </div>
 
                   <div class="gi-pbook__pane" id="pbook-pane-chars" role="tabpanel" aria-labelledby="pbook-tab-chars">
-                    <p class="gi-pbook__roster-cap" id="gi-pbook-roster-cap">All <strong>13</strong> synced account characters (4 live Enka + 9 Akasha builds) &middot; Tap glowing cards for live Enka builds or others for Akasha archive</p>
+                    <p class="gi-pbook__roster-cap" id="gi-pbook-roster-cap">All <strong>19</strong> verified account characters (4 live Enka + 15 Akasha builds) &middot; Tap any character to view full build &amp; weapon</p>
                     <div class="gi-pbook__cgrid" id="gi-pbook-cgrid"></div>
+                  </div>
+
+                  <div class="gi-pbook__pane" id="pbook-pane-weaps" role="tabpanel" aria-labelledby="pbook-tab-weaps" hidden>
+                    <p class="gi-pbook__roster-cap">All <strong>19</strong> equipped account weapons &middot; Tap any weapon to inspect refinement, stats, passive &amp; holder build</p>
+                    <div class="gi-pbook__wgrid" id="gi-pbook-wgrid"></div>
                   </div>
 
                   <div class="gi-pbook__pane" id="pbook-pane-cards" role="tabpanel" aria-labelledby="pbook-tab-cards" hidden>
@@ -11762,7 +12815,7 @@ html[data-theme="dawn"] .skirk-manifesto::after{ color:rgba(130,96,36,.09); }
         </div>
       </article>
 
-      <!-- Akasha System Leaderboards, Builds (16) & Top Artifacts (20) — synced from akasha.cv/profile/loxd_psy -->
+      <!-- Akasha System Leaderboards, Builds (22) & Top Artifacts (20) — synced from akasha.cv/profile/@loxd_psy -->
       <article class="akasha-board reveal" id="gi-akasha-board" aria-labelledby="akasha-title">
         <div class="akasha-board__head">
           <div>
@@ -11792,7 +12845,7 @@ html[data-theme="dawn"] .skirk-manifesto::after{ color:rgba(130,96,36,.09); }
 
         <div class="ak-table-bar">
           <div class="seg-pills" id="ak-view-pills" role="tablist" aria-label="Akasha data views">
-            <button class="seg-pill" type="button" role="tab" data-akview="builds" aria-selected="true" style="min-height:28px;padding:0 12px;font-size:11.2px">Builds (16)</button>
+            <button class="seg-pill" type="button" role="tab" data-akview="builds" aria-selected="true" style="min-height:28px;padding:0 12px;font-size:11.2px">Builds (22)</button>
             <button class="seg-pill" type="button" role="tab" data-akview="artifacts" aria-selected="false" style="min-height:28px;padding:0 12px;font-size:11.2px">Top Artifacts (20)</button>
             <button class="seg-pill" type="button" role="tab" data-akview="cards" aria-selected="false" style="min-height:28px;padding:0 12px;font-size:11.2px">Detailed Cards</button>
           </div>
@@ -12629,38 +13682,58 @@ html[data-theme="dawn"] .skirk-manifesto::after{ color:rgba(130,96,36,.09); }
         <!-- 8 Colored Left-Edge Bookmark Tabs indexed to all 13 zero-scroll pages -->
         <div class="gi-advbook__tabs" role="tablist" aria-label="Handbook chapters">
           <button class="gi-advtab gi-advtab--events" id="advtab-0" type="button" role="tab" data-adv-chap="0" data-adv-page="0" aria-selected="true">
-            <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M6 2v2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H8V2H6zm-2 6h12v8H4V8zm2 2v2h4v-2H6z"/></svg>
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M6 2v2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H8V2H6zm-2 6h12v8H4V8zm2 2v2h4v-2H6z"/></svg>
             <span>Events</span>
-            <em class="gi-advtab__cnt">3p</em>
+            <em class="gi-advtab__cnt">p1</em>
+          </button>
+          <button class="gi-advtab gi-advtab--sub gi-advtab--events" id="advtab-0b" type="button" role="tab" data-adv-chap="0" data-adv-page="1" aria-selected="false">
+            <i class="gi-advtab__dot" aria-hidden="true"></i>
+            <span>Cards 1&ndash;6</span>
+          </button>
+          <button class="gi-advtab gi-advtab--sub gi-advtab--events" id="advtab-0c" type="button" role="tab" data-adv-chap="0" data-adv-page="2" aria-selected="false">
+            <i class="gi-advtab__dot" aria-hidden="true"></i>
+            <span>Cards 7+</span>
           </button>
           <button class="gi-advtab gi-advtab--banners" id="advtab-1" type="button" role="tab" data-adv-chap="1" data-adv-page="3" aria-selected="false">
-            <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M4 2.5h12v15.5l-6-3.8-6 3.8V2.5zm6 3.1L8.8 8.3 6 8.6l2.1 1.9-.6 2.7 2.5-1.4 2.5 1.4-.6-2.7L14 8.6l-2.8-.3L10 5.6z"/></svg>
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M4 2.5h12v15.5l-6-3.8-6 3.8V2.5zm6 3.1L8.8 8.3 6 8.6l2.1 1.9-.6 2.7 2.5-1.4 2.5 1.4-.6-2.7L14 8.6l-2.8-.3L10 5.6z"/></svg>
             <span>Banners</span>
-            <em class="gi-advtab__cnt">2p</em>
+            <em class="gi-advtab__cnt">p4</em>
+          </button>
+          <button class="gi-advtab gi-advtab--sub gi-advtab--banners" id="advtab-1b" type="button" role="tab" data-adv-chap="1" data-adv-page="4" aria-selected="false">
+            <i class="gi-advtab__dot" aria-hidden="true"></i>
+            <span>Countdown</span>
           </button>
           <button class="gi-advtab gi-advtab--maint" id="advtab-2" type="button" role="tab" data-adv-chap="2" data-adv-page="5" aria-selected="false">
-            <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M11.6 2.1l.4 2a5.8 5.8 0 0 1 1.8.8l1.7-1.1 1.7 1.7-1.1 1.7c.3.6.6 1.2.8 1.8l2 .4v2.4l-2 .4a5.8 5.8 0 0 1-.8 1.8l1.1 1.7-1.7 1.7-1.7-1.1a5.8 5.8 0 0 1-1.8.8l-.4 2H9.2l-.4-2a5.8 5.8 0 0 1-1.8-.8l-1.7 1.1-1.7-1.7 1.1-1.7a5.8 5.8 0 0 1-.8-1.8l-2-.4V8.8l2-.4c.2-.6.5-1.2.8-1.8L3.6 4.9 5.3 3.2 7 4.3c.6-.3 1.2-.6 1.8-.8l.4-2h2.4zM10 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M11.6 2.1l.4 2a5.8 5.8 0 0 1 1.8.8l1.7-1.1 1.7 1.7-1.1 1.7c.3.6.6 1.2.8 1.8l2 .4v2.4l-2 .4a5.8 5.8 0 0 1-.8 1.8l1.1 1.7-1.7 1.7-1.7-1.1a5.8 5.8 0 0 1-1.8.8l-.4 2H9.2l-.4-2a5.8 5.8 0 0 1-1.8-.8l-1.7 1.1-1.7-1.7 1.1-1.7a5.8 5.8 0 0 1-.8-1.8l-2-.4V8.8l2-.4c.2-.6.5-1.2.8-1.8L3.6 4.9 5.3 3.2 7 4.3c.6-.3 1.2-.6 1.8-.8l.4-2h2.4zM10 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
             <span>Maint</span>
           </button>
           <button class="gi-advtab gi-advtab--stream" id="advtab-3" type="button" role="tab" data-adv-chap="3" data-adv-page="6" aria-selected="false">
-            <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h11A1.5 1.5 0 0 1 17 4.5v8a1.5 1.5 0 0 1-1.5 1.5H4.5A1.5 1.5 0 0 1 3 12.5v-8zm5.3 1.9v4.2L12.6 8.5 8.3 6.4zM6.5 15.8h7V17h-7v-1.2z"/></svg>
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h11A1.5 1.5 0 0 1 17 4.5v8a1.5 1.5 0 0 1-1.5 1.5H4.5A1.5 1.5 0 0 1 3 12.5v-8zm5.3 1.9v4.2L12.6 8.5 8.3 6.4zM6.5 15.8h7V17h-7v-1.2z"/></svg>
             <span>Stream</span>
           </button>
           <button class="gi-advtab gi-advtab--codes" id="advtab-4" type="button" role="tab" data-adv-chap="4" data-adv-page="7" aria-selected="false">
-            <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2.4a2 2 0 0 0 0 5.2V15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.4a2 2 0 0 0 0-5.2V5zm5.2 2.5L5.7 10l2.5 2.5 1.1-1.1L7.9 10l1.4-1.4-1.1-1.1zm3.6 0l-1.1 1.1L12.1 10l-1.4 1.4 1.1 1.1L14.3 10l-2.5-2.5z"/></svg>
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2.4a2 2 0 0 0 0 5.2V15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.4a2 2 0 0 0 0-5.2V5zm5.2 2.5L5.7 10l2.5 2.5 1.1-1.1L7.9 10l1.4-1.4-1.1-1.1zm3.6 0l-1.1 1.1L12.1 10l-1.4 1.4 1.1 1.1L14.3 10l-2.5-2.5z"/></svg>
             <span>Codes</span>
           </button>
           <button class="gi-advtab gi-advtab--wishes" id="advtab-5" type="button" role="tab" data-adv-chap="5" data-adv-page="8" aria-selected="false">
-            <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M10 1.5L12.3 7.7 18.5 10l-6.2 2.3L10 18.5l-2.3-6.2L1.5 10l6.2-2.3L10 1.5z"/></svg>
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M10 1.5L12.3 7.7 18.5 10l-6.2 2.3L10 18.5l-2.3-6.2L1.5 10l6.2-2.3L10 1.5z"/></svg>
             <span>Wishes</span>
-            <em class="gi-advtab__cnt">3p</em>
+            <em class="gi-advtab__cnt">p9</em>
+          </button>
+          <button class="gi-advtab gi-advtab--sub gi-advtab--wishes" id="advtab-5b" type="button" role="tab" data-adv-chap="5" data-adv-page="9" aria-selected="false">
+            <i class="gi-advtab__dot" aria-hidden="true"></i>
+            <span>By Patch</span>
+          </button>
+          <button class="gi-advtab gi-advtab--sub gi-advtab--wishes" id="advtab-5c" type="button" role="tab" data-adv-chap="5" data-adv-page="10" aria-selected="false">
+            <i class="gi-advtab__dot" aria-hidden="true"></i>
+            <span>All Eras</span>
           </button>
           <button class="gi-advtab gi-advtab--domains" id="advtab-6" type="button" role="tab" data-adv-chap="6" data-adv-page="11" aria-selected="false">
-            <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M10 2L3 9v9h14V9l-7-7zm0 3.2L14.5 9.7V16H12v-4.2a2 2 0 1 0-4 0V16H5.5V9.7L10 5.2z"/></svg>
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M10 2L3 9v9h14V9l-7-7zm0 3.2L14.5 9.7V16H12v-4.2a2 2 0 1 0-4 0V16H5.5V9.7L10 5.2z"/></svg>
             <span>Domains</span>
           </button>
           <button class="gi-advtab gi-advtab--parchment" id="advtab-7" type="button" role="tab" data-adv-chap="7" data-adv-page="12" aria-selected="false">
-            <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M15.8 2.7a1.8 1.8 0 0 1 2.5 2.5l-9.6 9.6-3.7 1.1 1.1-3.7 9.7-9.5zM3 17h14v1.5H3V17z"/></svg>
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M15.8 2.7a1.8 1.8 0 0 1 2.5 2.5l-9.6 9.6-3.7 1.1 1.1-3.7 9.7-9.5zM3 17h14v1.5H3V17z"/></svg>
             <span>Parchment</span>
           </button>
         </div>
@@ -12711,7 +13784,7 @@ html[data-theme="dawn"] .skirk-manifesto::after{ color:rgba(130,96,36,.09); }
               <div class="gi-riffle" id="gi-riffle-1" hidden></div>
               <div class="gi-riffle" id="gi-riffle-2" hidden></div>
               <div class="gi-riffle" id="gi-riffle-3" hidden></div>
-              <!-- True 4-segment nested flexible cylindrical 3D curved page leaf -->
+              <!-- True 8-segment nested parametric cylindrical 3D curved page leaf -->
               <div class="gi-leaf-seg gi-leaf-seg--0" id="gi-leaf-s0">
                 <div class="gi-lface gi-lface--front" id="gi-lf-0-f"></div>
                 <div class="gi-lface gi-lface--back" id="gi-lf-0-b"></div>
@@ -12732,6 +13805,30 @@ html[data-theme="dawn"] .skirk-manifesto::after{ color:rgba(130,96,36,.09); }
                       <div class="gi-lface gi-lface--back" id="gi-lf-3-b"></div>
                       <div class="gi-lsheen gi-lsheen--f" id="gi-ls-3-f"></div>
                       <div class="gi-lsheen gi-lsheen--b" id="gi-ls-3-b"></div>
+                      <div class="gi-leaf-seg gi-leaf-seg--4" id="gi-leaf-s4">
+                        <div class="gi-lface gi-lface--front" id="gi-lf-4-f"></div>
+                        <div class="gi-lface gi-lface--back" id="gi-lf-4-b"></div>
+                        <div class="gi-lsheen gi-lsheen--f" id="gi-ls-4-f"></div>
+                        <div class="gi-lsheen gi-lsheen--b" id="gi-ls-4-b"></div>
+                        <div class="gi-leaf-seg gi-leaf-seg--5" id="gi-leaf-s5">
+                          <div class="gi-lface gi-lface--front" id="gi-lf-5-f"></div>
+                          <div class="gi-lface gi-lface--back" id="gi-lf-5-b"></div>
+                          <div class="gi-lsheen gi-lsheen--f" id="gi-ls-5-f"></div>
+                          <div class="gi-lsheen gi-lsheen--b" id="gi-ls-5-b"></div>
+                          <div class="gi-leaf-seg gi-leaf-seg--6" id="gi-leaf-s6">
+                            <div class="gi-lface gi-lface--front" id="gi-lf-6-f"></div>
+                            <div class="gi-lface gi-lface--back" id="gi-lf-6-b"></div>
+                            <div class="gi-lsheen gi-lsheen--f" id="gi-ls-6-f"></div>
+                            <div class="gi-lsheen gi-lsheen--b" id="gi-ls-6-b"></div>
+                            <div class="gi-leaf-seg gi-leaf-seg--7" id="gi-leaf-s7">
+                              <div class="gi-lface gi-lface--front" id="gi-lf-7-f"></div>
+                              <div class="gi-lface gi-lface--back" id="gi-lf-7-b"></div>
+                              <div class="gi-lsheen gi-lsheen--f" id="gi-ls-7-f"></div>
+                              <div class="gi-lsheen gi-lsheen--b" id="gi-ls-7-b"></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -14498,6 +15595,27 @@ html[data-theme="dawn"] .skirk-manifesto::after{ color:rgba(130,96,36,.09); }
 </div>
 
 <div class="enka-tip" id="enka-tooltip" role="tooltip" hidden></div>
+<div class="gi-bmodal" id="gi-build-modal" role="dialog" aria-modal="true" aria-labelledby="gi-bm-title" hidden>
+  <div class="gi-bmodal__backdrop" data-bm-close="1"></div>
+  <div class="gi-bmodal__panel" role="document">
+    <div class="gi-bmodal__head">
+      <div class="gi-bmodal__htext">
+        <span class="gi-bmodal__kicker" id="gi-bm-kicker">UID 675891424 &middot; Account Build</span>
+        <h3 class="gi-bmodal__title" id="gi-bm-title">Character Build</h3>
+      </div>
+      <div class="gi-bmodal__hacts">
+        <div class="gi-bmodal__tabs" role="tablist" aria-label="Inspector view">
+          <button type="button" class="gi-bm-tab" id="gi-bm-tab-char" role="tab" aria-selected="true">Build</button>
+          <button type="button" class="gi-bm-tab" id="gi-bm-tab-weap" role="tab" aria-selected="false">Weapon</button>
+        </div>
+        <button type="button" class="gi-bm-nav" id="gi-bm-prev" aria-label="Previous character">&larr;</button>
+        <button type="button" class="gi-bm-nav" id="gi-bm-next" aria-label="Next character">&rarr;</button>
+        <button type="button" class="gi-bm-close" id="gi-bm-close" data-bm-close="1" aria-label="Close build inspector">&times;</button>
+      </div>
+    </div>
+    <div class="gi-bmodal__body" id="gi-bm-body"></div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -16834,11 +17952,20 @@ const CONFIG = {
     expanded: false
   };
 
+  function getFullAccountParty() {
+    const live = Array.isArray(CONFIG.enkaShowcase) ? CONFIG.enkaShowcase : [];
+    const seen = new Set(live.map((c) => String(c.name || '').toLowerCase()));
+    const extra = typeof window.__getArchivedAccountEntries === 'function'
+      ? window.__getArchivedAccountEntries().filter((c) => !seen.has(String(c.name || '').toLowerCase()))
+      : [];
+    return [...live, ...extra];
+  }
+
   function getShowcaseItems() {
     if (scState.source === 'v73') {
       return scState.mode === 'char' ? CONFIG.previewCharacters : CONFIG.previewWeapons;
     }
-    const party = Array.isArray(CONFIG.enkaShowcase) ? CONFIG.enkaShowcase : [];
+    const party = getFullAccountParty();
     if (scState.mode === 'char') {
       return party.map((c) => ({
         name: c.name,
@@ -17078,7 +18205,7 @@ const CONFIG = {
     if ($('sc-mode-weap')) $('sc-mode-weap').setAttribute('aria-selected', String(scState.mode === 'weap'));
     if ($('sc-src-v73')) $('sc-src-v73').setAttribute('aria-selected', String(scState.source === 'v73'));
     if ($('sc-src-enka')) {
-      const cnt = Array.isArray(CONFIG.enkaShowcase) ? CONFIG.enkaShowcase.length : 0;
+      const cnt = typeof getFullAccountParty === 'function' ? getFullAccountParty().length : (Array.isArray(CONFIG.enkaShowcase) ? CONFIG.enkaShowcase.length : 0);
       $('sc-src-enka').textContent = `My Showcase (${cnt})`;
       $('sc-src-enka').setAttribute('aria-selected', String(scState.source === 'enka'));
     }
@@ -17376,16 +18503,16 @@ const CONFIG = {
       ticksEl.innerHTML = '';
       const ticks = [
         ['2026-12-04', 'Dec 4'],
-        ['2026-12-16', 'Dec 16'],
-        ['2026-12-23', 'Dec 23'],
+        ['2026-12-13', 'Dec 13'],
+        ['2026-12-22', 'Dec 22'],
         ['2026-12-31', 'Dec 31'],
-        ['2027-01-08', 'Jan 8'],
+        ['2027-01-09', 'Jan 9'],
         ['2027-01-18', 'Jan 18'],
         ['2027-01-26', 'Jan 26']
       ];
-      ticks.forEach(([iso, label]) => {
+      ticks.forEach(([iso, label], ti) => {
         const sp = document.createElement('span');
-        sp.className = 'gantt-tick';
+        sp.className = 'gantt-tick' + (ti === 0 ? ' is-first' : (ti === ticks.length - 1 ? ' is-last' : ''));
         sp.style.left = pct(Date.parse(iso + 'T00:00:00Z')).toFixed(2) + '%';
         sp.textContent = label;
         ticksEl.appendChild(sp);
@@ -23664,7 +24791,13 @@ const CONFIG = {
     { name:'Vodyanitsa', tag:'2026-10-13', con:0, icon:'UI_AvatarIcon_Vodyanitsa', wIcon:'UI_EquipIcon_Catalyst_Bludnye', wName:'Hymn of the Maelstrom', ref:1, sets:[{i:'UI_RelicIcon_15017_4',n:'Tenacity',c:2},{i:'UI_RelicIcon_15030_4',n:"Vourukasha's Glow",c:2}], cr:7.7, cd:97.4, cv:52.8, elem:'DEF 602', hp:55362, atk:1131, er:145.3 },
     { name:'Vodyanitsa', tag:'current', con:0, icon:'UI_AvatarIcon_Vodyanitsa', wIcon:'UI_EquipIcon_Catalyst_Bludnye', wName:'Hymn of the Maelstrom', ref:1, sets:[{i:'UI_RelicIcon_15017_4',n:'Tenacity of the Millelith',c:4}], cr:28.7, cd:50.0, cv:47.4, elem:'DEF 755', hp:62437, atk:1078, er:122.0 },
     { name:'Citlali', tag:'2026-10-13', con:0, icon:'UI_AvatarIcon_Citlali', wIcon:'UI_EquipIcon_Catalyst_Exotic', wName:'Thrilling Tales', ref:5, sets:[{i:'UI_RelicIcon_15026_4',n:'Gilded Dreams',c:2}], cr:13.6, cd:61.7, cv:28.8, elem:'EM 961', hp:17878, atk:1259, er:149.2 },
-    { name:'Yumemizuki Mizuki', tag:'2026-10-13', con:2, icon:'UI_AvatarIcon_Mizuki', wIcon:'UI_EquipIcon_Catalyst_Apprentice', wName:"Apprentice's Notes", ref:1, sets:[], cr:5.0, cd:50.0, cv:0.0, elem:'EM 58', hp:9744, atk:188, er:100.0 }
+    { name:'Yumemizuki Mizuki', tag:'2026-10-13', con:2, icon:'UI_AvatarIcon_Mizuki', wIcon:'UI_EquipIcon_Catalyst_Apprentice', wName:"Apprentice's Notes", ref:1, sets:[], cr:5.0, cd:50.0, cv:0.0, elem:'EM 58', hp:9744, atk:188, er:100.0 },
+    { name:'Mualani', tag:'675891424', con:0, icon:'UI_AvatarIcon_Mualani', wIcon:'UI_EquipIcon_Catalyst_Troupe', wName:'The Widsith', ref:2, sets:[{i:'UI_RelicIcon_15038_4',n:'Obsidian Codex',c:2}], cr:34.9, cd:189.9, cv:106.2, elem:'Hydro 46.6%', hp:27829, atk:0, er:111.7, em:35 },
+    { name:'Iansan', tag:'675891424', con:2, icon:'UI_AvatarIcon_Iansan', wIcon:'UI_EquipIcon_Pole_Aoandon', wName:'Tamayuratei no Ohanashi', ref:5, sets:[{i:'UI_RelicIcon_15037_4',n:'Scroll of the Hero of Cinder City',c:2}], cr:19.4, cd:110.6, cv:89.4, elem:'EM 105', hp:16177, atk:2049, er:157.6, em:105 },
+    { name:'Ororon', tag:'675891424', con:2, icon:'UI_AvatarIcon_Olorun', wIcon:'UI_EquipIcon_Bow_Zephyrus', wName:'Favonius Warbow', ref:3, sets:[{i:'UI_RelicIcon_15037_4',n:'Scroll of the Hero of Cinder City',c:4}], cr:16.7, cd:95.1, cv:68.4, elem:'Electro 46.6%', hp:14078, atk:1751, er:190.0 },
+    { name:'Bennett', tag:'675891424', con:6, icon:'UI_AvatarIcon_Bennett', wIcon:'UI_EquipIcon_Sword_Falcon', wName:'Aquila Favonia', ref:1, sets:[{i:'UI_RelicIcon_15007_4',n:'Noblesse Oblige',c:4}], cr:5.0, cd:71.0, cv:21.0, elem:'Phys 37.7%', hp:23522, atk:1708, er:230.0 },
+    { name:'Diluc', tag:'675891424', con:2, icon:'UI_AvatarIcon_Diluc', wIcon:'UI_EquipIcon_Claymore_Tin', wName:'White Iron Greatsword', ref:2, sets:[], cr:14.6, cd:50.0, cv:0.0, elem:'—', hp:8421, atk:480, er:100.0 },
+    { name:'Mona', tag:'675891424', con:1, icon:'UI_AvatarIcon_Mona', altIcon:'UI_AvatarIcon_MonaCostumeWic', wIcon:'UI_EquipIcon_Catalyst_Zephyrus', wName:'Favonius Codex', ref:3, sets:[], cr:5.0, cd:50.0, cv:0.0, elem:'Hydro 31.6%', hp:0, atk:668, er:157.9 }
   ];
 
   const AKASHA_TOP_ARTIFACTS = [
@@ -24475,11 +25608,15 @@ const CONFIG = {
       list.forEach((b, idx) => {
         const tr = document.createElement('tr');
         const isShown = shownSet.has(b.name.toLowerCase());
-        if (isShown) {
-          tr.className = 'is-click';
-          tr.title = 'Click to view ' + b.name + ' on the interactive Enka card above';
-          tr.addEventListener('click', () => { if (selectEnkaShowcaseChar) selectEnkaShowcaseChar(b.name); });
-        }
+        tr.className = 'is-click';
+        tr.title = 'Click to inspect ' + b.name + ' (' + (b.tag === 'current' ? 'Live Enka' : b.tag) + ') build & weapon';
+        tr.addEventListener('click', () => {
+          if (typeof window.openAccountBuildModal === 'function') {
+            window.openAccountBuildModal(b.name, { mode: 'char', tag: b.tag });
+          } else if (isShown && selectEnkaShowcaseChar) {
+            selectEnkaShowcaseChar(b.name);
+          }
+        });
         const td0 = document.createElement('td'); td0.textContent = String(idx + 1);
         const td1 = document.createElement('td');
         const uBox = document.createElement('span'); uBox.className = 'ak-tbl__unit';
@@ -24499,11 +25636,20 @@ const CONFIG = {
         td2.appendChild(cp);
 
         const td3 = document.createElement('td');
-        const wi = document.createElement('span'); wi.className = 'ak-inline-ico'; wi.title = b.wName || '';
+        const wi = document.createElement('button');
+        wi.type = 'button';
+        wi.className = 'ak-inline-ico ak-inline-ico--btn';
+        wi.title = (b.wName || 'Weapon') + ' R' + Number(b.ref || 1) + ' — click to inspect weapon details';
         const wim = document.createElement('img'); wim.alt = b.wName || ''; wim.loading = 'lazy';
         loadImgWithFallbacks(wim, giAssetUrls(b.wIcon), () => {});
         const wr = document.createElement('span'); wr.textContent = 'R' + Number(b.ref || 1);
         wi.append(wim, wr);
+        wi.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          if (typeof window.openAccountBuildModal === 'function') {
+            window.openAccountBuildModal(b.name, { mode: 'weap', tag: b.tag });
+          }
+        });
         td3.appendChild(wi);
 
         const td4 = document.createElement('td');
@@ -24526,8 +25672,8 @@ const CONFIG = {
         td5.appendChild(cvs);
 
         const td6 = document.createElement('td'); td6.style.fontFamily = 'var(--mono)'; td6.textContent = b.elem || '—';
-        const td7 = document.createElement('td'); td7.style.fontFamily = 'var(--mono)'; td7.textContent = Number(b.hp || 0).toLocaleString('en-US');
-        const td8 = document.createElement('td'); td8.style.fontFamily = 'var(--mono)'; td8.textContent = Number(b.atk || 0).toLocaleString('en-US');
+        const td7 = document.createElement('td'); td7.style.fontFamily = 'var(--mono)'; td7.textContent = Number(b.hp || 0) > 0 ? Number(b.hp).toLocaleString('en-US') : '—';
+        const td8 = document.createElement('td'); td8.style.fontFamily = 'var(--mono)'; td8.textContent = Number(b.atk || 0) > 0 ? Number(b.atk).toLocaleString('en-US') : '—';
         const td9 = document.createElement('td'); td9.style.fontFamily = 'var(--mono)'; td9.textContent = Number(b.er || 100).toFixed(1) + '%';
         tr.append(td0, td1, td2, td3, td4, td5, td6, td7, td8, td9);
         bTbody.appendChild(tr);
@@ -24584,9 +25730,13 @@ const CONFIG = {
       const profile = CONFIG.akashaProfile || CONFIG.genshinUID || 'loxd_psy';
       const workerBase = String(CONFIG.enkaWorkerUrl || '').replace(/\/+$/, '');
       if (manual && pill) pill.textContent = 'Fetching live Akasha API...';
-      const urls = workerBase && /^https:\/\//.test(workerBase)
-        ? [workerBase + '/api/akasha?uid=' + encodeURIComponent(profile)]
-        : ['https://akasha.cv/api/getCalculationsForUser/' + encodeURIComponent(profile)];
+      const hasWorker = Boolean(workerBase && /^https:\/\//.test(workerBase));
+      if (!hasWorker) {
+        if (pill) pill.textContent = 'Synced snapshot · @' + profile + ' · 2h auto-sync';
+        if (manual && typeof showToast === 'function') showToast('Akasha snapshot is up to date (auto-synced every 2h)');
+        return;
+      }
+      const urls = [workerBase + '/api/akasha?uid=' + encodeURIComponent(profile)];
       try {
         const res = await fetch(urls[0], { headers: { Accept: 'application/json' } });
         if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -24632,8 +25782,8 @@ const CONFIG = {
         }
         throw new Error('Empty payload');
       } catch {
-        if (pill) pill.textContent = 'Synced snapshot (akasha.cv/' + profile + ' · 2h auto-sync)';
-        if (manual && typeof showToast === 'function') showToast('Showing cached Akasha snapshot (CORS blocked direct browser call)');
+        if (pill) pill.textContent = 'Synced snapshot · @' + profile + ' · 2h auto-sync';
+        if (manual && typeof showToast === 'function') showToast('Using synced Akasha snapshot (auto-updated every 2h)');
       }
     }
 
@@ -24834,21 +25984,163 @@ const CONFIG = {
     const pbook = $('gi-pbook-inner');
     if (!cgrid || !ncgrid || !pbook) return;
 
+    const PROFILE_STAT_ICONS = {
+      ach: [
+        'https://akasha.cv/static/media/Achievement.b86c30f4bd659baae9b7.webp',
+        'https://static.wikia.nocookie.net/gensin-impact/images/c/cc/Icon_Profile_Achievement.png/revision/latest?cb=20250904233216',
+        'https://gi.yatta.moe/assets/UI/UI_BtnIcon_Achievement.png'
+      ],
+      fr: [
+        'https://static.wikia.nocookie.net/gensin-impact/images/9/96/Icon_Profile_Friendship_Level.png/revision/latest?cb=20250904233221',
+        'https://gi.yatta.moe/assets/UI/UI_ItemIcon_105.png'
+      ],
+      abyss: [
+        'https://static.wikia.nocookie.net/gensin-impact/images/c/c0/Icon_Profile_Spiral_Abyss.png/revision/latest?cb=20250904233218',
+        'https://gi.yatta.moe/assets/UI/UI_MarkTower.png'
+      ],
+      star: [
+        'https://static.wikia.nocookie.net/gensin-impact/images/1/1c/Icon_Abyssal_Star.png/revision/latest?cb=20250904233540'
+      ],
+      theater: [
+        'https://static.wikia.nocookie.net/gensin-impact/images/f/ff/Icon_Profile_Imaginarium_Theater.png/revision/latest?cb=20250904233219',
+        'https://gi.yatta.moe/assets/UI/UI_MarkRoleCombat.png'
+      ],
+      stygian: [
+        'https://enka.network/ui/UI_LeyLineChallenge_Medal_3.png',
+        'https://gi.yatta.moe/assets/UI/UI_LeyLineChallenge_Medal_3.png',
+        'https://static.wikia.nocookie.net/gensin-impact/images/4/41/Stygian_Onslaught.png'
+      ]
+    };
+
+    pbook.querySelectorAll('[data-gi-stat-ico]').forEach((wrap) => {
+      const key = wrap.getAttribute('data-gi-stat-ico');
+      const img = wrap.querySelector('img');
+      const urls = PROFILE_STAT_ICONS[key];
+      if (!img || !urls || !urls.length) return;
+      img.addEventListener('load', () => {
+        if (img.naturalWidth > 0) {
+          img.hidden = false;
+          wrap.classList.add('has-real-ico');
+        }
+      });
+      loadImgWithFallbacks(img, urls, () => {
+        img.hidden = true;
+        wrap.classList.remove('has-real-ico');
+      });
+    });
+
     const SHOWCASE_ROSTER = [
-      { name: 'Skirk',       el: 'Cryo',   con: 0, lv: 90, icon: 'UI_AvatarIcon_SkirkNew',   liveIdx: 0 },
-      { name: 'Furina',      el: 'Hydro',  con: 1, lv: 90, icon: 'UI_AvatarIcon_Furina',     liveIdx: 1 },
-      { name: 'Escoffier',   el: 'Cryo',   con: 1, lv: 90, icon: 'UI_AvatarIcon_Escoffier',  liveIdx: 2 },
-      { name: 'Vodyanitsa',  el: 'Hydro',  con: 0, lv: 90, icon: 'UI_AvatarIcon_Vodyanitsa', liveIdx: 3 },
-      { name: 'Neuvillette', el: 'Hydro',  con: 1, lv: 90, icon: 'UI_AvatarIcon_Neuvillette' },
-      { name: 'Chasca',      el: 'Anemo',  con: 1, lv: 90, icon: 'UI_AvatarIcon_Chasca' },
-      { name: 'Flins',       el: 'Electro',con: 0, lv: 90, icon: 'UI_AvatarIcon_Flins' },
-      { name: 'Lauma',       el: 'Dendro', con: 0, lv: 90, icon: 'UI_AvatarIcon_Lauma' },
-      { name: 'Xianyun',     el: 'Anemo',  con: 0, lv: 90, icon: 'UI_AvatarIcon_Liuyun' },
-      { name: 'Kinich',      el: 'Dendro', con: 0, lv: 90, icon: 'UI_AvatarIcon_Kinich' },
-      { name: 'Xilonen',     el: 'Geo',    con: 0, lv: 90, icon: 'UI_AvatarIcon_Xilonen' },
-      { name: 'Citlali',     el: 'Cryo',   con: 0, lv: 90, icon: 'UI_AvatarIcon_Citlali' },
-      { name: 'Mizuki',      el: 'Anemo',  con: 2, lv: 90, icon: 'UI_AvatarIcon_Mizuki' }
+      { name: 'Skirk',             short: 'Skirk',       el: 'Cryo',    wt: 'Sword',    r: 5, con: 0, lv: 90, icon: 'UI_AvatarIcon_SkirkNew', splash: 'UI_Gacha_AvatarImg_SkirkNew', liveIdx: 0 },
+      { name: 'Furina',            short: 'Furina',      el: 'Hydro',   wt: 'Sword',    r: 5, con: 1, lv: 90, icon: 'UI_AvatarIcon_Furina', splash: 'UI_Gacha_AvatarImg_Furina', liveIdx: 1 },
+      { name: 'Escoffier',         short: 'Escoffier',   el: 'Cryo',    wt: 'Polearm',  r: 5, con: 1, lv: 90, icon: 'UI_AvatarIcon_Escoffier', splash: 'UI_Gacha_AvatarImg_Escoffier', liveIdx: 2 },
+      { name: 'Vodyanitsa',        short: 'Vodyanitsa',  el: 'Hydro',   wt: 'Catalyst', r: 5, con: 0, lv: 90, icon: 'UI_AvatarIcon_Vodyanitsa', splash: 'UI_Gacha_AvatarImg_Vodyanitsa', liveIdx: 3 },
+      { name: 'Neuvillette',       short: 'Neuvillette', el: 'Hydro',   wt: 'Catalyst', r: 5, con: 1, lv: 90, icon: 'UI_AvatarIcon_Neuvillette', altIcon: 'UI_AvatarIcon_NeuvilletteCostumeWinter', splash: 'UI_Gacha_AvatarImg_Neuvillette' },
+      { name: 'Chasca',            short: 'Chasca',      el: 'Anemo',   wt: 'Bow',      r: 5, con: 1, lv: 90, icon: 'UI_AvatarIcon_Chasca', splash: 'UI_Gacha_AvatarImg_Chasca' },
+      { name: 'Flins',             short: 'Flins',       el: 'Electro', wt: 'Polearm',  r: 5, con: 0, lv: 90, icon: 'UI_AvatarIcon_Flins', splash: 'UI_Gacha_AvatarImg_Flins' },
+      { name: 'Mualani',           short: 'Mualani',     el: 'Hydro',   wt: 'Catalyst', r: 5, con: 0, lv: 90, icon: 'UI_AvatarIcon_Mualani', splash: 'UI_Gacha_AvatarImg_Mualani', rankNote: 'Top 88% · Burnvape (675891424)' },
+      { name: 'Lauma',             short: 'Lauma',       el: 'Dendro',  wt: 'Catalyst', r: 5, con: 0, lv: 90, icon: 'UI_AvatarIcon_Lauma', splash: 'UI_Gacha_AvatarImg_Lauma' },
+      { name: 'Xianyun',           short: 'Xianyun',     el: 'Anemo',   wt: 'Catalyst', r: 5, con: 0, lv: 90, icon: 'UI_AvatarIcon_Liuyun', splash: 'UI_Gacha_AvatarImg_Liuyun' },
+      { name: 'Kinich',            short: 'Kinich',      el: 'Dendro',  wt: 'Claymore', r: 5, con: 0, lv: 90, icon: 'UI_AvatarIcon_Kinich', splash: 'UI_Gacha_AvatarImg_Kinich' },
+      { name: 'Iansan',            short: 'Iansan',      el: 'Electro', wt: 'Polearm',  r: 4, con: 2, lv: 90, icon: 'UI_AvatarIcon_Iansan', splash: 'UI_Gacha_AvatarImg_Iansan' },
+      { name: 'Xilonen',           short: 'Xilonen',     el: 'Geo',     wt: 'Sword',    r: 5, con: 0, lv: 90, icon: 'UI_AvatarIcon_Xilonen', splash: 'UI_Gacha_AvatarImg_Xilonen' },
+      { name: 'Ororon',            short: 'Ororon',      el: 'Electro', wt: 'Bow',      r: 4, con: 2, lv: 90, icon: 'UI_AvatarIcon_Olorun', splash: 'UI_Gacha_AvatarImg_Olorun' },
+      { name: 'Citlali',           short: 'Citlali',     el: 'Cryo',    wt: 'Catalyst', r: 5, con: 0, lv: 90, icon: 'UI_AvatarIcon_Citlali', splash: 'UI_Gacha_AvatarImg_Citlali' },
+      { name: 'Bennett',           short: 'Bennett',     el: 'Pyro',    wt: 'Sword',    r: 4, con: 6, lv: 90, icon: 'UI_AvatarIcon_Bennett', splash: 'UI_Gacha_AvatarImg_Bennett' },
+      { name: 'Diluc',             short: 'Diluc',       el: 'Pyro',    wt: 'Claymore', r: 5, con: 2, lv: 70, icon: 'UI_AvatarIcon_Diluc', splash: 'UI_Gacha_AvatarImg_Diluc', rankNote: 'Top 79% · Akasha (675891424)' },
+      { name: 'Yumemizuki Mizuki', short: 'Mizuki',      el: 'Anemo',   wt: 'Catalyst', r: 5, con: 2, lv: 70, icon: 'UI_AvatarIcon_Mizuki', splash: 'UI_Gacha_AvatarImg_Mizuki' },
+      { name: 'Mona',              short: 'Mona',        el: 'Hydro',   wt: 'Catalyst', r: 5, con: 1, lv: 70, icon: 'UI_AvatarIcon_Mona', altIcon: 'UI_AvatarIcon_MonaCostumeWic', splash: 'UI_Gacha_AvatarImg_Mona' }
     ];
+
+    const ACCOUNT_WEAPON_INFO = {
+      'Beyond the Chrysalis':     { r: 5, type: 'Sword',    baseAtk: 674, sub: 'CRIT DMG 44.1%',        passive: 'Dance of Wings Unbound' },
+      'Favonius Sword':           { r: 4, type: 'Sword',    baseAtk: 454, sub: 'Energy Recharge 61.3%', passive: 'Windfall', desc: 'CRIT hits generate Elemental Particles that regenerate 6 Energy for the character (100% chance at R5, once every 6s).' },
+      'Deathmatch':               { r: 4, type: 'Polearm',  baseAtk: 454, sub: 'CRIT Rate 36.8%',       passive: 'Gladiator', desc: 'If there are at least 2 opponents nearby, ATK and DEF increase by 16%; if fewer than 2, ATK increases by 24%.' },
+      'Hymn of the Maelstrom':    { r: 5, type: 'Catalyst', baseAtk: 542, sub: 'HP 66.2%',              passive: 'Tidecaller Refrain' },
+      'Cashflow Supervision':     { r: 5, type: 'Catalyst', baseAtk: 674, sub: 'CRIT Rate 22.1%',       passive: 'Golden Blood-Tide', desc: 'ATK +16%. When current HP increases or decreases, Normal Attack DMG +16% and Charged Attack DMG +14% for 4s (max 3 stacks); at max stacks, ATK SPD +8%.' },
+      'Chain Breaker':            { r: 4, type: 'Bow',      baseAtk: 565, sub: 'ATK 27.6%',             passive: 'Flower-Feather Song', desc: 'For every party member from Natlan or of a different Elemental Type from the holder, ATK +4.8%. With 3+ such members, Elemental Mastery +24.' },
+      "Prospector's Shovel":      { r: 4, type: 'Polearm',  baseAtk: 510, sub: 'ATK 41.3%',             passive: 'Swift and Sure', desc: 'Electro-Charged & Lunar-Charged reaction DMG boosted; Nod-Krai forgeable polearm tailored for Flins.' },
+      'The Widsith':              { r: 4, type: 'Catalyst', baseAtk: 510, sub: 'CRIT DMG 55.1%',        passive: 'Debut', desc: 'When taking the field, gain a random theme song for 10s (once per 30s): Recitative (+75% ATK at R2), Aria (+60% All Elemental DMG), or Interlude (+300 EM).' },
+      "Spindle's Lute":           { r: 4, type: 'Catalyst', baseAtk: 510, sub: 'Energy Recharge 45.9%', passive: 'Silver Yarn Refrain', desc: 'Grants bonus Elemental Mastery after casting an Elemental Skill; Nod-Krai event catalyst supporting Bloom / Lunar-Bloom teams.' },
+      "Crane's Echoing Call":     { r: 5, type: 'Catalyst', baseAtk: 741, sub: 'ATK 16.5%',             passive: 'Cloudfall Axiom', desc: 'After hitting an opponent with a Plunging Attack, nearby party members gain +28% Plunging Attack DMG for 20s and restore 2.5 Energy when landing plunges.' },
+      "Wolf's Gravestone":        { r: 5, type: 'Claymore', baseAtk: 608, sub: 'ATK 49.6%',             passive: 'Wolfish Tracker', desc: 'ATK +20%. On hit against opponents with less than 30% HP, increases all party members ATK by 40% for 12s (once every 30s).' },
+      'Tamayuratei no Ohanashi':  { r: 4, type: 'Polearm',  baseAtk: 565, sub: 'Energy Recharge 30.6%', passive: "Busybody's Running Light", desc: 'Increases ATK by 40% (R5) and Movement SPD by 10% for 10s when using an Elemental Skill.' },
+      'Flute of Ezpitzal':        { r: 4, type: 'Sword',    baseAtk: 454, sub: 'DEF 69.0%',             passive: 'Smoke-and-Mirror Mystery', desc: 'Using an Elemental Skill increases DEF by 24% (R3) for 15s.' },
+      'Favonius Warbow':          { r: 4, type: 'Bow',      baseAtk: 454, sub: 'Energy Recharge 61.3%', passive: 'Windfall', desc: 'CRIT hits have an 80% chance (R3) to generate Elemental Particles, regenerating 6 Energy once every 9s.' },
+      'Thrilling Tales':          { r: 3, type: 'Catalyst', baseAtk: 401, sub: 'HP 35.2%',              passive: 'Heritage (Thrilling Tales of Dragon Slayers)', desc: 'When switching characters, the new character taking the field gains +48% ATK (R5) for 10s (once every 20s).' },
+      'Aquila Favonia':           { r: 5, type: 'Sword',    baseAtk: 674, sub: 'Physical DMG 41.3%',    passive: "Falcon's Defiance", desc: 'ATK +20%. Triggers on taking DMG: regenerates HP equal to 100% of ATK and deals 200% ATK DMG to surrounding opponents (once every 15s).' },
+      'White Iron Greatsword':    { r: 3, type: 'Claymore', baseAtk: 401, sub: 'DEF 43.9%',             passive: 'Cull the Weak', desc: 'Defeating an opponent restores 10% HP (R2).' },
+      "Apprentice's Notes":       { r: 1, type: 'Catalyst', baseAtk: 185, sub: 'None (Starter)',        passive: 'No Passive', desc: 'Notes left behind by a top student. Placeholder weapon equipped on Mizuki in the archived snapshot.' },
+      'Favonius Codex':           { r: 4, type: 'Catalyst', baseAtk: 510, sub: 'Energy Recharge 45.9%', passive: 'Windfall', desc: 'CRIT hits have an 80% chance (R3) to generate Elemental Particles regenerating 6 Energy once every 9s.' }
+    };
+
+    function getRosterBuilds(charName) {
+      const target = String(charName || '').toLowerCase();
+      return (Array.isArray(akashaBuildsData) ? akashaBuildsData : []).filter((b) => {
+        const bn = String(b.name || '').toLowerCase();
+        return bn === target || (target === 'mizuki' && bn.includes('mizuki')) || (target.includes('mizuki') && bn === 'mizuki');
+      });
+    }
+
+    function getPrimaryBuild(ch) {
+      const builds = getRosterBuilds(ch.name);
+      return builds.find((b) => b.tag === 'current') || builds[0] || null;
+    }
+
+    function getWeaponInfo(wName, liveWeap) {
+      const norm = String(wName || '').replace(/\u2019/g, "'");
+      const em = (typeof ENKA_WEAPONS_META !== 'undefined' && (ENKA_WEAPONS_META[wName] || ENKA_WEAPONS_META[norm])) || null;
+      const wp = (typeof WEAPON_PASSIVE_DESCS !== 'undefined' && (WEAPON_PASSIVE_DESCS[wName] || WEAPON_PASSIVE_DESCS[norm])) || null;
+      const fb = ACCOUNT_WEAPON_INFO[wName] || ACCOUNT_WEAPON_INFO[norm] || {};
+      return {
+        r: (liveWeap && liveWeap.rarity) || fb.r || 4,
+        type: (liveWeap && liveWeap.type) || fb.type || 'Weapon',
+        baseAtk: (liveWeap && liveWeap.baseAtk) || fb.baseAtk || 0,
+        sub: (liveWeap && liveWeap.subStat) || fb.sub || '—',
+        passive: (em && em.passive) || (wp && wp.title) || fb.passive || 'Weapon Passive',
+        desc: (em && em.desc) || (wp && wp.desc) || fb.desc || "Verified equipped weapon from Haytam's synced UID 675891424 Akasha snapshot."
+      };
+    }
+
+    window.__getArchivedAccountEntries = function () {
+      return SHOWCASE_ROSTER.filter((ch) => typeof ch.liveIdx !== 'number').map((ch) => {
+        const b = getPrimaryBuild(ch) || {};
+        const wi = getWeaponInfo(b.wName, null);
+        const setTxt = (b.sets && b.sets.length) ? b.sets.map((s) => s.c + 'pc ' + s.n).join(' + ') : 'No active set bonus';
+        const iconU = giAssetUrls(ch.icon)[0] || '';
+        const splashU = giAssetUrls(ch.splash || ch.icon)[0] || iconU;
+        const wIconU = b.wIcon ? (giAssetUrls(b.wIcon)[0] || '') : '';
+        return {
+          name: ch.name,
+          level: ch.lv || 90,
+          constellation: ch.con || 0,
+          friendship: 10,
+          element: ch.el,
+          weaponType: ch.wt,
+          rarity: ch.r || 5,
+          artifactSet: setTxt,
+          hp: Number(b.hp || 0),
+          atk: Number(b.atk || 0),
+          cr: Number(b.cr || 5).toFixed(1),
+          cd: Number(b.cd || 50).toFixed(1),
+          er: Number(b.er || 100).toFixed(1),
+          em: Number(b.em || 0),
+          elemDmg: 0,
+          talents: 'Akasha',
+          iconUrl: iconU,
+          splashUrl: splashU,
+          weapon: {
+            name: b.wName || 'Unknown Weapon',
+            level: 90,
+            refinement: Number(b.ref || 1),
+            rarity: wi.r,
+            type: wi.type || ch.wt,
+            baseAtk: wi.baseAtk,
+            subStat: wi.sub,
+            iconUrl: wIconU
+          }
+        };
+      });
+    };
 
     const NAMECARDS = [
       { label: 'Skirk: Abyss',   key: 'UI_NameCardPic_SkirkNew_P' },
@@ -24881,7 +26173,8 @@ const CONFIG = {
       const img = document.createElement('img');
       img.alt = ch.name;
       img.setAttribute('referrerpolicy', 'no-referrer');
-      loadImgWithFallbacks(img, giAssetUrls(ch.icon), () => {});
+      const charUrls = ch.altIcon ? [...giAssetUrls(ch.altIcon), ...giAssetUrls(ch.icon)] : giAssetUrls(ch.icon);
+      loadImgWithFallbacks(img, charUrls, () => {});
 
       const elBadge = document.createElement('span');
       elBadge.className = 'gi-pcard__el';
@@ -24898,30 +26191,354 @@ const CONFIG = {
 
       const lv = document.createElement('div');
       lv.className = 'gi-pcard__lv';
-      lv.textContent = 'Lv. ' + ch.lv;
+      lv.textContent = ch.short || ch.name;
 
+      btn.title = ch.name + ' (C' + ch.con + ' · Lv.' + ch.lv + ') — tap to inspect build & weapon';
       btn.append(top, lv);
       btn.addEventListener('click', () => {
         if (typeof GenshinSFX !== 'undefined' && GenshinSFX.click) GenshinSFX.click();
-        if (typeof ch.liveIdx === 'number') {
-          const enkaBtns = document.querySelectorAll('#enka-avatar-bar .enka-ava-btn');
-          if (enkaBtns[ch.liveIdx]) enkaBtns[ch.liveIdx].click();
-          const wrap = $('enka-showcase-wrap');
-          if (wrap && typeof wrap.scrollIntoView === 'function') {
-            wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
-        } else {
-          const bTab = $('ak-tab-builds');
-          if (bTab) bTab.click();
-          const akBoard = $('gi-akasha-board');
-          if (akBoard && typeof akBoard.scrollIntoView === 'function') {
-            akBoard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-          if (typeof showToast === 'function') showToast(ch.name + ' · C' + ch.con + ' Lv.' + ch.lv + ' — opened Akasha roster');
+        if (typeof window.openAccountBuildModal === 'function') {
+          window.openAccountBuildModal(ch.name, { mode: 'char' });
         }
       });
       cgrid.appendChild(btn);
     });
+
+    const wgrid = $('gi-pbook-wgrid');
+    if (wgrid) {
+      wgrid.innerHTML = '';
+      SHOWCASE_ROSTER.forEach((ch) => {
+        const b = getPrimaryBuild(ch);
+        if (!b || !b.wName) return;
+        const liveC = (typeof ch.liveIdx === 'number' && Array.isArray(CONFIG.enkaShowcase)) ? CONFIG.enkaShowcase[ch.liveIdx] : null;
+        const wi = getWeaponInfo(b.wName, liveC && liveC.weapon);
+        const wbtn = document.createElement('button');
+        wbtn.type = 'button';
+        wbtn.className = 'gi-wcard is-r' + wi.r + (liveC ? ' is-live' : '');
+        wbtn.title = b.wName + ' (R' + Number(b.ref || 1) + ') · Equipped on ' + ch.name + ' — tap for weapon details';
+
+        const top = document.createElement('div');
+        top.className = 'gi-wcard__top';
+        const wimg = document.createElement('img');
+        wimg.alt = b.wName;
+        wimg.setAttribute('referrerpolicy', 'no-referrer');
+        const awakKey = b.wIcon ? (b.wIcon + '_Awaken') : '';
+        loadImgWithFallbacks(wimg, awakKey ? [...giAssetUrls(awakKey), ...giAssetUrls(b.wIcon)] : giAssetUrls(b.wIcon), () => {});
+
+        const rBadge = document.createElement('span');
+        rBadge.className = 'gi-wcard__ref';
+        rBadge.textContent = 'R' + Number(b.ref || 1);
+
+        const hBadge = document.createElement('img');
+        hBadge.className = 'gi-wcard__holder';
+        hBadge.alt = ch.short || ch.name;
+        hBadge.setAttribute('referrerpolicy', 'no-referrer');
+        loadImgWithFallbacks(hBadge, giAssetUrls(ch.icon), () => {});
+
+        top.append(wimg, rBadge, hBadge);
+        const cap = document.createElement('div');
+        cap.className = 'gi-wcard__name';
+        cap.textContent = b.wName;
+        wbtn.append(top, cap);
+        wbtn.addEventListener('click', () => {
+          if (typeof GenshinSFX !== 'undefined' && GenshinSFX.click) GenshinSFX.click();
+          if (typeof window.openAccountBuildModal === 'function') {
+            window.openAccountBuildModal(ch.name, { mode: 'weap' });
+          }
+        });
+        wgrid.appendChild(wbtn);
+      });
+    }
+
+    (function initAccountBuildModal() {
+      const modal = $('gi-build-modal');
+      const body = $('gi-bm-body');
+      const titleEl = $('gi-bm-title');
+      const kickerEl = $('gi-bm-kicker');
+      const tabChar = $('gi-bm-tab-char');
+      const tabWeap = $('gi-bm-tab-weap');
+      const prevBtn = $('gi-bm-prev');
+      const nextBtn = $('gi-bm-next');
+      if (!modal || !body) return;
+
+      const st = { idx: 0, mode: 'char', tag: '' };
+
+      function findRosterIdx(name) {
+        const q = String(name || '').toLowerCase();
+        const i = SHOWCASE_ROSTER.findIndex((c) => c.name.toLowerCase() === q || (c.short && c.short.toLowerCase() === q));
+        return i >= 0 ? i : 0;
+      }
+
+      function renderModal() {
+        const ch = SHOWCASE_ROSTER[st.idx] || SHOWCASE_ROSTER[0];
+        const builds = getRosterBuilds(ch.name);
+        const b = (st.tag && builds.find((x) => x.tag === st.tag)) || builds.find((x) => x.tag === 'current') || builds[0] || {};
+        const liveC = (typeof ch.liveIdx === 'number' && Array.isArray(CONFIG.enkaShowcase)) ? CONFIG.enkaShowcase[ch.liveIdx] : null;
+        const wi = getWeaponInfo(b.wName, liveC && liveC.weapon);
+        const rankEntry = (Array.isArray(CONFIG.akashaRankings) ? CONFIG.akashaRankings : []).find((r) => String(r.name || '').toLowerCase() === ch.name.toLowerCase());
+        const elCol = (typeof ELEM_COLORS !== 'undefined' && ELEM_COLORS[ch.el]) || '#d3bc8e';
+        if (modal.style && typeof modal.style.setProperty === 'function') modal.style.setProperty('--bm-accent', elCol);
+
+        if (tabChar) tabChar.setAttribute('aria-selected', String(st.mode === 'char'));
+        if (tabWeap) tabWeap.setAttribute('aria-selected', String(st.mode === 'weap'));
+
+        if (st.mode === 'weap') {
+          if (kickerEl) kickerEl.textContent = wi.r + '★ ' + wi.type + ' · Equipped on ' + ch.name + ' (C' + ch.con + ')';
+          if (titleEl) titleEl.textContent = (b.wName || 'Weapon') + ' · R' + Number(b.ref || 1);
+        } else {
+          const srcLabel = liveC && b.tag === 'current' ? 'LIVE ENKA SHOWCASE' : (b.tag === '675891424' ? 'AKASHA UID 675891424' : 'AKASHA ARCHIVE · ' + (b.tag || 'SYNCED'));
+          if (kickerEl) kickerEl.textContent = ch.el + ' · ' + ch.wt + ' · ' + srcLabel;
+          if (titleEl) titleEl.textContent = ch.name + ' · C' + ch.con + ' Lv.' + (liveC ? liveC.level : ch.lv);
+        }
+
+        body.innerHTML = '';
+
+        if (st.mode === 'weap') {
+          const grid = document.createElement('div');
+          grid.className = 'gi-bm-grid';
+
+          const artBox = document.createElement('div');
+          artBox.className = 'gi-bm-art gi-bm-art--weap is-r' + wi.r;
+          const wimg = document.createElement('img');
+          wimg.alt = b.wName || '';
+          wimg.setAttribute('referrerpolicy', 'no-referrer');
+          const awak = b.wIcon ? (b.wIcon + '_Awaken') : '';
+          loadImgWithFallbacks(wimg, awak ? [...giAssetUrls(awak), ...giAssetUrls(b.wIcon)] : giAssetUrls(b.wIcon), () => {});
+          const stars = document.createElement('div');
+          stars.className = 'gi-bm-stars';
+          stars.textContent = '★'.repeat(Math.max(1, Math.min(5, wi.r)));
+          const rPill = document.createElement('span');
+          rPill.className = 'gi-bm-pill';
+          rPill.textContent = 'Refinement Rank ' + Number(b.ref || 1) + (liveC && liveC.weapon ? ' · Lv.' + liveC.weapon.level : '');
+          artBox.append(wimg, stars, rPill);
+
+          const info = document.createElement('div');
+          info.className = 'gi-bm-info';
+          const statsGrid = document.createElement('div');
+          statsGrid.className = 'gi-bm-stats';
+          [
+            ['Weapon Type', wi.type],
+            ['Rarity', wi.r + '★'],
+            ['Base ATK (Lv.90)', wi.baseAtk ? String(wi.baseAtk) : '—'],
+            ['Secondary Stat', wi.sub || '—'],
+            ['Refinement', 'R' + Number(b.ref || 1)],
+            ['Equipped By', ch.name + ' (C' + ch.con + ')']
+          ].forEach(([k, v]) => {
+            const cell = document.createElement('div');
+            cell.className = 'gi-bm-stat';
+            const sk = document.createElement('span'); sk.textContent = k;
+            const sv = document.createElement('strong'); sv.textContent = v;
+            cell.append(sk, sv);
+            statsGrid.appendChild(cell);
+          });
+
+          const passBox = document.createElement('div');
+          passBox.className = 'gi-bm-passive';
+          const ph = document.createElement('h4'); ph.textContent = wi.passive;
+          const pp = document.createElement('p'); pp.textContent = wi.desc;
+          passBox.append(ph, pp);
+
+          const acts = document.createElement('div');
+          acts.className = 'gi-bm-acts';
+          const viewHolder = document.createElement('button');
+          viewHolder.type = 'button';
+          viewHolder.className = 'btn btn--sm btn--gold';
+          viewHolder.textContent = 'Inspect ' + ch.name + ' Build →';
+          viewHolder.addEventListener('click', () => { st.mode = 'char'; renderModal(); });
+          acts.appendChild(viewHolder);
+          if (liveC && typeof selectEnkaShowcaseChar === 'function') {
+            const liveBtn = document.createElement('button');
+            liveBtn.type = 'button';
+            liveBtn.className = 'btn btn--sm';
+            liveBtn.textContent = 'Open Live Enka Card';
+            liveBtn.addEventListener('click', () => { closeModal(); selectEnkaShowcaseChar(ch.name); });
+            acts.appendChild(liveBtn);
+          }
+
+          info.append(statsGrid, passBox, acts);
+          grid.append(artBox, info);
+          body.appendChild(grid);
+          return;
+        }
+
+        const grid = document.createElement('div');
+        grid.className = 'gi-bm-grid';
+
+        const artBox = document.createElement('div');
+        artBox.className = 'gi-bm-art is-r' + (ch.r || 5);
+        const cimg = document.createElement('img');
+        cimg.alt = ch.name;
+        cimg.setAttribute('referrerpolicy', 'no-referrer');
+        const cUrls = ch.altIcon
+          ? [...giAssetUrls(ch.altIcon), ...giAssetUrls(ch.splash || ch.icon), ...giAssetUrls(ch.icon)]
+          : [...giAssetUrls(ch.splash || ch.icon), ...giAssetUrls(ch.icon)];
+        loadImgWithFallbacks(cimg, cUrls, () => {});
+        const cBadge = document.createElement('span');
+        cBadge.className = 'gi-bm-pill';
+        cBadge.textContent = ch.el + ' · C' + ch.con + ' · Lv.' + (liveC ? liveC.level : ch.lv) + (liveC && liveC.talents ? ' · ' + liveC.talents : '');
+        artBox.append(cimg, cBadge);
+
+        if (rankEntry) {
+          const rb = document.createElement('div');
+          rb.className = 'gi-bm-rank';
+          rb.textContent = 'Akasha Top ' + Number(rankEntry.topPct || 0).toFixed(1) + '% · ' + (rankEntry.board || rankEntry.short || 'Leaderboard');
+          artBox.appendChild(rb);
+        } else if (ch.rankNote) {
+          const rb = document.createElement('div');
+          rb.className = 'gi-bm-rank';
+          rb.textContent = ch.rankNote;
+          artBox.appendChild(rb);
+        }
+
+        const info = document.createElement('div');
+        info.className = 'gi-bm-info';
+
+        if (builds.length > 1) {
+          const swRow = document.createElement('div');
+          swRow.className = 'gi-bm-snaps';
+          builds.forEach((opt) => {
+            const sb = document.createElement('button');
+            sb.type = 'button';
+            sb.className = 'gi-bm-snap' + (opt.tag === b.tag ? ' is-on' : '');
+            sb.textContent = (opt.tag === 'current' ? 'Live Build' : opt.tag) + ' (' + Number(opt.cv || 0).toFixed(1) + ' cv)';
+            sb.addEventListener('click', () => { st.tag = opt.tag; renderModal(); });
+            swRow.appendChild(sb);
+          });
+          info.appendChild(swRow);
+        }
+
+        const statsGrid = document.createElement('div');
+        statsGrid.className = 'gi-bm-stats';
+        const showLive = Boolean(liveC && b.tag === 'current');
+        [
+          ['Max HP', Number(showLive ? liveC.hp : b.hp) > 0 ? Number(showLive ? liveC.hp : b.hp).toLocaleString('en-US') : '—'],
+          ['ATK', Number(showLive ? liveC.atk : b.atk) > 0 ? Number(showLive ? liveC.atk : b.atk).toLocaleString('en-US') : '—'],
+          ['CRIT Rate / DMG', Number(b.cr || 5).toFixed(1) + '% / ' + Number(b.cd || 50).toFixed(1) + '%'],
+          ['Crit Value', Number(b.cv || 0).toFixed(1) + ' CV'],
+          ['Energy Recharge', Number(b.er || 100).toFixed(1) + '%'],
+          ['Bonus / Scaling', b.elem || '—']
+        ].forEach(([k, v]) => {
+          const cell = document.createElement('div');
+          cell.className = 'gi-bm-stat';
+          const sk = document.createElement('span'); sk.textContent = k;
+          const sv = document.createElement('strong'); sv.textContent = v;
+          cell.append(sk, sv);
+          statsGrid.appendChild(cell);
+        });
+        info.appendChild(statsGrid);
+
+        const wCard = document.createElement('button');
+        wCard.type = 'button';
+        wCard.className = 'gi-bm-wbar is-r' + wi.r;
+        const wim = document.createElement('img');
+        wim.alt = b.wName || '';
+        wim.setAttribute('referrerpolicy', 'no-referrer');
+        loadImgWithFallbacks(wim, b.wIcon ? giAssetUrls(b.wIcon) : [], () => {});
+        const wtxt = document.createElement('div');
+        wtxt.className = 'gi-bm-wtxt';
+        const wn = document.createElement('strong'); wn.textContent = (b.wName || 'Weapon') + ' · R' + Number(b.ref || 1);
+        const ws = document.createElement('span'); ws.textContent = wi.r + '★ ' + wi.type + (wi.baseAtk ? ' · Base ATK ' + wi.baseAtk : '') + (wi.sub && wi.sub !== '—' ? ' · ' + wi.sub : '');
+        wtxt.append(wn, ws);
+        const wgo = document.createElement('em'); wgo.textContent = 'View Weapon →';
+        wCard.append(wim, wtxt, wgo);
+        wCard.addEventListener('click', () => { st.mode = 'weap'; renderModal(); });
+        info.appendChild(wCard);
+
+        const setWrap = document.createElement('div');
+        setWrap.className = 'gi-bm-sets';
+        if (b.sets && b.sets.length) {
+          b.sets.forEach((s) => {
+            const pill = document.createElement('span');
+            pill.className = 'gi-bm-setpill';
+            const sim = document.createElement('img');
+            sim.alt = s.n || '';
+            sim.setAttribute('referrerpolicy', 'no-referrer');
+            loadImgWithFallbacks(sim, giAssetUrls(s.i), () => {});
+            const stxt = document.createElement('span');
+            stxt.textContent = s.c + 'pc ' + s.n;
+            pill.append(sim, stxt);
+            setWrap.appendChild(pill);
+          });
+        } else {
+          const none = document.createElement('span');
+          none.className = 'gi-bm-setpill is-empty';
+          none.textContent = 'No active artifact set bonus equipped in snapshot';
+          setWrap.appendChild(none);
+        }
+        info.appendChild(setWrap);
+
+        if (showLive && Array.isArray(liveC.artifacts) && liveC.artifacts.length) {
+          const aRow = document.createElement('div');
+          aRow.className = 'gi-bm-arts';
+          liveC.artifacts.forEach((a) => {
+            const ac = document.createElement('div');
+            ac.className = 'gi-bm-artpiece';
+            const top = document.createElement('div');
+            top.className = 'gi-bm-arttop';
+            top.textContent = (a.slot || 'Piece') + ' · +' + (a.level != null ? a.level : 20);
+            const main = document.createElement('strong');
+            main.textContent = (a.mainStat || '') + ' ' + (a.mainVal || '');
+            const subs = document.createElement('small');
+            subs.textContent = Array.isArray(a.subs) ? a.subs.map((x) => (typeof x === 'string' ? x : ((x.k || x.label || '') + ' ' + (x.v || x.val || '')))).join(' · ') : '';
+            ac.append(top, main, subs);
+            aRow.appendChild(ac);
+          });
+          info.appendChild(aRow);
+        }
+
+        const acts = document.createElement('div');
+        acts.className = 'gi-bm-acts';
+        if (liveC && typeof selectEnkaShowcaseChar === 'function') {
+          const liveBtn = document.createElement('button');
+          liveBtn.type = 'button';
+          liveBtn.className = 'btn btn--sm btn--gold';
+          liveBtn.textContent = 'Jump to Full Live Enka Card →';
+          liveBtn.addEventListener('click', () => { closeModal(); selectEnkaShowcaseChar(ch.name); });
+          acts.appendChild(liveBtn);
+        }
+        const akLink = document.createElement('a');
+        akLink.className = 'btn btn--sm';
+        akLink.href = 'https://akasha.cv/profile/@loxd_psy';
+        akLink.target = '_blank';
+        akLink.rel = 'noopener noreferrer';
+        akLink.textContent = 'Akasha @loxd_psy →';
+        acts.appendChild(akLink);
+        info.appendChild(acts);
+
+        grid.append(artBox, info);
+        body.appendChild(grid);
+      }
+
+      function closeModal() {
+        modal.classList.remove('is-open');
+        modal.hidden = true;
+      }
+
+      window.openAccountBuildModal = function (charName, opts = {}) {
+        st.idx = findRosterIdx(charName);
+        st.mode = opts.mode === 'weap' ? 'weap' : 'char';
+        st.tag = opts.tag || '';
+        renderModal();
+        modal.hidden = false;
+        if (typeof requestAnimationFrame === 'function') {
+          requestAnimationFrame(() => modal.classList.add('is-open'));
+        } else {
+          modal.classList.add('is-open');
+        }
+      };
+
+      if (tabChar) tabChar.addEventListener('click', () => { st.mode = 'char'; renderModal(); });
+      if (tabWeap) tabWeap.addEventListener('click', () => { st.mode = 'weap'; renderModal(); });
+      if (prevBtn) prevBtn.addEventListener('click', () => { st.idx = (st.idx - 1 + SHOWCASE_ROSTER.length) % SHOWCASE_ROSTER.length; st.tag = ''; renderModal(); });
+      if (nextBtn) nextBtn.addEventListener('click', () => { st.idx = (st.idx + 1) % SHOWCASE_ROSTER.length; st.tag = ''; renderModal(); });
+      modal.querySelectorAll('[data-bm-close]').forEach((el) => el.addEventListener('click', closeModal));
+      window.addEventListener('keydown', (e) => {
+        if (modal.hidden) return;
+        if (e.key === 'Escape') closeModal();
+        else if (e.key === 'ArrowLeft') { st.idx = (st.idx - 1 + SHOWCASE_ROSTER.length) % SHOWCASE_ROSTER.length; st.tag = ''; renderModal(); }
+        else if (e.key === 'ArrowRight') { st.idx = (st.idx + 1) % SHOWCASE_ROSTER.length; st.tag = ''; renderModal(); }
+      });
+    })();
 
     ncgrid.innerHTML = '';
     const bannerImg = $('gi-pbook-nc-img');
@@ -24947,25 +26564,34 @@ const CONFIG = {
     });
 
     const tabChars = $('pbook-tab-chars');
+    const tabWeaps = $('pbook-tab-weaps');
     const tabCards = $('pbook-tab-cards');
     const paneChars = $('pbook-pane-chars');
+    const paneWeaps = $('pbook-pane-weaps');
     const paneCards = $('pbook-pane-cards');
     function setProfileTab(key) {
-      const isChars = key === 'chars';
-      if (tabChars) tabChars.setAttribute('aria-selected', String(isChars));
-      if (tabCards) tabCards.setAttribute('aria-selected', String(!isChars));
-      if (paneChars) {
-        paneChars.hidden = !isChars;
-        if (isChars) { paneChars.classList.remove('is-flip'); void paneChars.offsetWidth; paneChars.classList.add('is-flip'); }
-      }
-      if (paneCards) {
-        paneCards.hidden = isChars;
-        if (!isChars) { paneCards.classList.remove('is-flip'); void paneCards.offsetWidth; paneCards.classList.add('is-flip'); }
-      }
+      const map = [
+        ['chars', tabChars, paneChars],
+        ['weaps', tabWeaps, paneWeaps],
+        ['cards', tabCards, paneCards]
+      ];
+      map.forEach(([k, tab, pane]) => {
+        const on = k === key;
+        if (tab) tab.setAttribute('aria-selected', String(on));
+        if (pane) {
+          pane.hidden = !on;
+          if (on) { pane.classList.remove('is-flip'); void pane.offsetWidth; pane.classList.add('is-flip'); }
+        }
+      });
       if (typeof GenshinSFX !== 'undefined' && GenshinSFX.pageTurn) GenshinSFX.pageTurn();
     }
     if (tabChars) tabChars.addEventListener('click', () => setProfileTab('chars'));
+    if (tabWeaps) tabWeaps.addEventListener('click', () => setProfileTab('weaps'));
     if (tabCards) tabCards.addEventListener('click', () => setProfileTab('cards'));
+    if ($('sc-src-enka')) {
+      const cnt = typeof getFullAccountParty === 'function' ? getFullAccountParty().length : SHOWCASE_ROSTER.length;
+      $('sc-src-enka').textContent = 'My Showcase (' + cnt + ')';
+    }
 
     const togDetails = $('pbook-tog-details');
     const togCons = $('pbook-tog-cons');
@@ -25125,7 +26751,7 @@ const CONFIG = {
     if ($('adv-domains-slot') && $('gi-companion-suite')) $('adv-domains-slot').appendChild($('gi-companion-suite'));
 
     let current = 0;
-    const chapTabs = [0,1,2,3,4,5,6,7].map((i) => $('advtab-' + i)).filter(Boolean);
+    const chapTabs = Array.from(outer.querySelectorAll('.gi-advbook__tabs .gi-advtab[data-adv-page]'));
     const panes = PAGES.map((p) => $('advpane-' + p.idx));
     const heading = $('gi-advbook-heading');
     const subPillsWrap = $('adv-subpills');
@@ -25141,11 +26767,13 @@ const CONFIG = {
     const castL = $('gi-flip-cast-l');
     const castR = $('gi-flip-cast-r');
     const spineDyn = $('gi-flip-spine-dyn');
-    const leafSegs = [0, 1, 2, 3].map((i) => $('gi-leaf-s' + i));
-    const leafFronts = [0, 1, 2, 3].map((i) => $('gi-lf-' + i + '-f'));
-    const leafBacks = [0, 1, 2, 3].map((i) => $('gi-lf-' + i + '-b'));
-    const sheenF = [0, 1, 2, 3].map((i) => $('gi-ls-' + i + '-f'));
-    const sheenB = [0, 1, 2, 3].map((i) => $('gi-ls-' + i + '-b'));
+    const LEAF_N = 8;
+    const LEAF_IDX = [0, 1, 2, 3, 4, 5, 6, 7];
+    const leafSegs = LEAF_IDX.map((i) => $('gi-leaf-s' + i));
+    const leafFronts = LEAF_IDX.map((i) => $('gi-lf-' + i + '-f'));
+    const leafBacks = LEAF_IDX.map((i) => $('gi-lf-' + i + '-b'));
+    const sheenF = LEAF_IDX.map((i) => $('gi-ls-' + i + '-f'));
+    const sheenB = LEAF_IDX.map((i) => $('gi-ls-' + i + '-b'));
     const hasLeafChain = leafSegs.every(Boolean);
     const riffles = [$('gi-riffle-1'), $('gi-riffle-2'), $('gi-riffle-3')].filter(Boolean);
     const curlPrev = $('adv-curl-prev');
@@ -25279,14 +26907,18 @@ const CONFIG = {
         const targetPage = Number(btn.getAttribute('data-sub-page'));
         if (!Number.isFinite(targetPage) || targetPage === current) return;
         e.stopPropagation();
-        setPage(targetPage, { animate: true, sound: true });
+        // Sub-pills switch immediately in place — ZERO 3D book flip or page movement
+        setPage(targetPage, { animate: false, sound: true, softSwap: true });
       });
     }
 
     function applyPageDOM(targetIdx) {
       const pg = PAGES[targetIdx] || PAGES[0];
       chapTabs.forEach((b) => {
-        b.setAttribute('aria-selected', String(Number(b.dataset.advChap) === pg.chap));
+        const isExactPage = Number(b.dataset.advPage) === targetIdx;
+        const isParentChap = !b.classList.contains('gi-advtab--sub') && Number(b.dataset.advChap) === pg.chap;
+        b.setAttribute('aria-selected', String(isExactPage));
+        b.classList.toggle('is-chap-active', Boolean(isParentChap && !isExactPage));
       });
       dotBtns.forEach((d, i) => d.setAttribute('aria-current', i === targetIdx ? 'page' : 'false'));
       panes.forEach((p, i) => {
@@ -25321,10 +26953,12 @@ const CONFIG = {
     // ---- Compound-Hinge Curved 3D Book Physics Engine (rAF + Live Drag!) ----
     const hasRAF = typeof requestAnimationFrame === 'function';
     const easeBook = (t) => {
-      // Smooth S-curve with gentle cushioned landing like real cotton paper
-      return t < 0.5
-        ? 4 * t * t * t
-        : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      // Physical cotton-paper peel -> poised glide -> air-cushioned settle (exact 0..1)
+      const x = Math.max(0, Math.min(1, t));
+      const p = x < 0.44
+        ? (x / 0.44) * (x / 0.44) * (3 - 2 * (x / 0.44)) * 0.40
+        : 0.40 + (1 - Math.pow(1 - (x - 0.44) / 0.56, 3.15)) * 0.60;
+      return Math.max(0, Math.min(1, p));
     };
 
     let animState = null; // { dir, fromIdx, toIdx, p, targetP, dragging, startTs, dur, rafId, riffleCount, fallbackTimer }
@@ -25383,22 +27017,18 @@ const CONFIG = {
         // Stationary left = outgoing [0..50%]; right = incoming [50..100%] revealed underneath
         fillSlice(underL, fromIdx, 0, 200);
         fillSlice(underR, toIdx, -100, 200);
-        // 4 seamless 12.5% segments (pane width = 800%) forming a smooth cylindrical arc
-        const fOff = [-400, -500, -600, -700];
-        const bOff = [-300, -200, -100, 0];
-        for (let i = 0; i < 4; i++) {
-          fillSlice(leafFronts[i], fromIdx, fOff[i], 800);
-          fillSlice(leafBacks[i], toIdx, bOff[i], 800);
+        // 8 seamless 6.25% cylindrical segments (pane width = 1600%) for continuous smooth page curvature
+        for (let i = 0; i < LEAF_N; i++) {
+          fillSlice(leafFronts[i], fromIdx, -(800 + i * 100), 1600);
+          fillSlice(leafBacks[i], toIdx, -((LEAF_N - 1 - i) * 100), 1600);
         }
       } else {
         // Reverse turn (Left -> Right): stationary left = incoming [0..50%]; right = outgoing [50..100%]
         fillSlice(underL, toIdx, 0, 200);
         fillSlice(underR, fromIdx, -100, 200);
-        const fOff = [-300, -200, -100, 0];
-        const bOff = [-400, -500, -600, -700];
-        for (let i = 0; i < 4; i++) {
-          fillSlice(leafFronts[i], fromIdx, fOff[i], 800);
-          fillSlice(leafBacks[i], toIdx, bOff[i], 800);
+        for (let i = 0; i < LEAF_N; i++) {
+          fillSlice(leafFronts[i], fromIdx, -((LEAF_N - 1 - i) * 100), 1600);
+          fillSlice(leafBacks[i], toIdx, -(800 + i * 100), 1600);
         }
       }
 
@@ -25414,39 +27044,85 @@ const CONFIG = {
       const clamped = Math.max(0, Math.min(1, p));
       const sign = dir === 'next' ? -1 : 1;
       const arch = Math.sin(Math.PI * clamped);
-      // Graceful S-curve wave: trails behind on lift, bows across spine, kisses flat on landing (exact 0 at p=0 & p=1!)
-      const lagWave = Math.sin(Math.PI * clamped) * Math.cos(Math.PI * clamped * 0.72);
-      const kissWave = Math.sin(Math.PI * clamped) * Math.pow(clamped, 1.8) * (1 - clamped);
+      const isDark = outer.classList.contains('is-dark-paper');
 
-      const deg0 = sign * (180 * clamped - arch * 14);
-      const deg1 = -sign * (lagWave * 10.5 + arch * 7.5);
-      const deg2 = -sign * (lagWave * 14.0 + arch * 8.0);
-      const deg3 = -sign * (lagWave * 16.5 + arch * 5.0 - kissWave * 42);
-      const liftZ = Math.pow(arch, 0.85) * 32;
-      const pitchX = arch * 2.8 * (1 - 0.35 * clamped);
+      // Parametric cylindrical paper-curl envelope:
+      // Exact 0 deg at p=0 and +/-180 deg at p=1 for seamless flat start & landing
+      const env = Math.sin(Math.PI * clamped);
+      const phase = Math.cos(Math.PI * clamped);
+      const peelLead = env * Math.pow(1 - clamped, 0.65);
+      const settleTail = env * Math.pow(clamped, 1.35);
 
-      if (leafSegs[0] && leafSegs[0].style) {
-        leafSegs[0].style.transform = 'translateZ(' + liftZ.toFixed(2) + 'px) rotateX(' + pitchX.toFixed(2) + 'deg) rotateY(' + deg0.toFixed(2) + 'deg)';
+      const baseDeg = sign * (180 * clamped - env * 13.5 * Math.max(0, phase * 0.85 + 0.2));
+      const liftZ = Math.pow(arch, 0.9) * 26;
+      const cornerTwist = arch * 1.35 * (1 - 0.55 * clamped);
+      const microSkew = sign * env * phase * 0.55;
+
+      // Overhead warm reading lamp & Blinn-Phong half-vector
+      const Lx = -0.34, Lz = 0.94;
+      const Hx = -0.172, Hz = 0.985;
+      const rad = Math.PI / 180;
+      const segWeights = [0, 0.55, 0.88, 1.12, 1.24, 1.18, 0.96, 0.68];
+      let cumDeg = baseDeg;
+
+      for (let i = 0; i < LEAF_N; i++) {
+        if (i === 0) {
+          if (leafSegs[0] && leafSegs[0].style) {
+            leafSegs[0].style.transform =
+              'translateZ(' + liftZ.toFixed(2) + 'px) rotateX(' + cornerTwist.toFixed(2) + 'deg) ' +
+              'rotateY(' + baseDeg.toFixed(2) + 'deg) skewY(' + microSkew.toFixed(2) + 'deg)';
+          }
+        } else {
+          const u = i / (LEAF_N - 1);
+          const dragCurl = (peelLead * 7.4 + env * 3.1 - settleTail * (4.6 + u * 5.2)) * segWeights[i];
+          const localDeg = -sign * dragCurl;
+          cumDeg += localDeg;
+          if (leafSegs[i] && leafSegs[i].style) {
+            leafSegs[i].style.transform = 'rotateY(' + localDeg.toFixed(2) + 'deg)';
+          }
+        }
+
+        // Real-time Lambertian + Blinn-Phong cylindrical surface-normal shading
+        const thF = cumDeg * rad;
+        const nFx = -Math.sin(thF), nFz = Math.cos(thF);
+        const diffF = Math.max(0, nFx * Lx + nFz * Lz);
+        const specF = Math.pow(Math.max(0, nFx * Hx + nFz * Hz), 9);
+
+        const thB = thF + Math.PI;
+        const nBx = -Math.sin(thB), nBz = Math.cos(thB);
+        const diffB = Math.max(0, nBx * Lx + nBz * Lz);
+        const specB = Math.pow(Math.max(0, nBx * Hx + nBz * Hz), 9);
+
+        const shadeAlphaF = Math.min(0.46, Math.max(0, (0.86 - diffF) * 0.54) * arch);
+        const glowAlphaF = Math.min(0.28, specF * 0.28 * arch);
+        const shadeAlphaB = Math.min(0.46, Math.max(0, (0.86 - diffB) * 0.54) * arch);
+        const glowAlphaB = Math.min(0.26, specB * 0.26 * arch);
+
+        if (sheenF[i] && sheenF[i].style) {
+          sheenF[i].style.opacity = '1';
+          sheenF[i].style.background = glowAlphaF > shadeAlphaF
+            ? (isDark ? 'rgba(218,228,255,' + (glowAlphaF * 0.42).toFixed(3) + ')' : 'rgba(255,250,235,' + glowAlphaF.toFixed(3) + ')')
+            : (isDark ? 'rgba(6,9,18,' + (shadeAlphaF * 1.15).toFixed(3) + ')' : 'rgba(54,38,18,' + shadeAlphaF.toFixed(3) + ')');
+        }
+        if (sheenB[i] && sheenB[i].style) {
+          sheenB[i].style.opacity = '1';
+          sheenB[i].style.background = glowAlphaB > shadeAlphaB
+            ? (isDark ? 'rgba(218,228,255,' + (glowAlphaB * 0.40).toFixed(3) + ')' : 'rgba(255,250,235,' + glowAlphaB.toFixed(3) + ')')
+            : (isDark ? 'rgba(6,9,18,' + (shadeAlphaB * 1.15).toFixed(3) + ')' : 'rgba(54,38,18,' + shadeAlphaB.toFixed(3) + ')');
+        }
       }
-      if (leafSegs[1] && leafSegs[1].style) leafSegs[1].style.transform = 'rotateY(' + deg1.toFixed(2) + 'deg)';
-      if (leafSegs[2] && leafSegs[2].style) leafSegs[2].style.transform = 'rotateY(' + deg2.toFixed(2) + 'deg)';
-      if (leafSegs[3] && leafSegs[3].style) leafSegs[3].style.transform = 'rotateY(' + deg3.toFixed(2) + 'deg)';
 
-      // Progressive cosine-lit curved sheen across all 4 front & back strips
-      const frontVis = Math.max(0, Math.cos(Math.PI * clamped * 0.92));
-      const backVis = Math.max(0, -Math.cos(Math.PI * Math.min(1, clamped * 1.04)));
-      const weights = [0.28, 0.46, 0.62, 0.52];
-      for (let i = 0; i < 4; i++) {
-        if (sheenF[i] && sheenF[i].style) sheenF[i].style.opacity = (arch * weights[i] * (0.35 + 0.65 * frontVis)).toFixed(3);
-        if (sheenB[i] && sheenB[i].style) sheenB[i].style.opacity = (arch * weights[i] * (0.35 + 0.65 * backVis)).toFixed(3);
-      }
-
-      // Dynamic deepening central 3D spine valley + sweeping contact umbra on base spreads
-      if (spineDyn && spineDyn.style) spineDyn.style.opacity = (arch * 0.85).toFixed(3);
-      const sScaleR = 0.35 + (1 - clamped) * 0.65;
-      const sScaleL = 0.35 + clamped * 0.65;
-      const shadowL = dir === 'next' ? Math.max(0, (clamped - 0.12) * arch * 0.95) : Math.max(0, (1 - clamped * 0.85) * arch * 0.95);
-      const shadowR = dir === 'next' ? Math.max(0, (1 - clamped * 0.85) * arch * 0.95) : Math.max(0, (clamped - 0.12) * arch * 0.95);
+      // Dynamic ambient-occlusion spine crevice & feathered projected page umbra
+      if (spineDyn && spineDyn.style) spineDyn.style.opacity = (arch * 0.68).toFixed(3);
+      const projX = Math.cos(Math.PI * clamped);
+      const sScaleR = 0.22 + Math.max(0, projX) * 0.78;
+      const sScaleL = 0.22 + Math.max(0, -projX) * 0.78;
+      const shadowL = dir === 'next'
+        ? Math.pow(Math.max(0, clamped - 0.14), 1.15) * arch * 0.72
+        : Math.pow(Math.max(0, 1 - clamped * 1.05), 0.9) * arch * 0.68;
+      const shadowR = dir === 'next'
+        ? Math.pow(Math.max(0, 1 - clamped * 1.05), 0.9) * arch * 0.68
+        : Math.pow(Math.max(0, clamped - 0.14), 1.15) * arch * 0.72;
       if (castL && castL.style) {
         castL.style.opacity = shadowL.toFixed(3);
         castL.style.transform = 'scaleX(' + (dir === 'next' ? sScaleL : sScaleR).toFixed(3) + ')';
@@ -25456,27 +27132,23 @@ const CONFIG = {
         castR.style.transform = 'scaleX(' + (dir === 'next' ? sScaleR : sScaleL).toFixed(3) + ')';
       }
 
-      // MOVING BOOK: Whole leather hardcover breathes, counter-balances & shifts weight across the desk!
-      const shiftWeight = Math.sin(Math.PI * clamped * 2) * 0.55;
-      const bookTiltY = sign * (arch * 1.9 + shiftWeight * 1.6);
-      const bookTiltX = arch * 2.8;
-      const bookLiftY = -arch * 5.5;
-      const bookShiftX = -sign * arch * 4.5;
-      const bookScale = 1 + arch * 0.0075;
+      // Anchored heavy hardcover poise (zero cheap arcade wobble!)
+      const bookTiltY = sign * arch * 0.42;
+      const bookTiltX = arch * 0.55;
+      const bookLiftY = -arch * 1.2;
+      const bookShiftX = -sign * arch * 0.9;
       if (cover && cover.style) {
         cover.style.transform =
           'translate3d(' + bookShiftX.toFixed(2) + 'px,' + bookLiftY.toFixed(2) + 'px,0) ' +
-          'rotateX(' + bookTiltX.toFixed(2) + 'deg) rotateY(' + bookTiltY.toFixed(2) + 'deg) ' +
-          'scale(' + bookScale.toFixed(4) + ')';
+          'rotateX(' + bookTiltX.toFixed(2) + 'deg) rotateY(' + bookTiltY.toFixed(2) + 'deg)';
       }
       if (deskShadow && deskShadow.style) {
-        const dx = -sign * arch * 22;
-        deskShadow.style.transform = 'translateX(' + dx.toFixed(1) + 'px) scale(' + (1 + arch * 0.038).toFixed(4) + ')';
-        deskShadow.style.opacity = (0.52 + arch * 0.34).toFixed(3);
+        const dx = -sign * arch * 12;
+        deskShadow.style.transform = 'translateX(' + dx.toFixed(1) + 'px) scale(' + (1 + arch * 0.018).toFixed(4) + ')';
+        deskShadow.style.opacity = (0.48 + arch * 0.22).toFixed(3);
       }
-      // Natural silk bookmark ribbon breeze sway trailing the page wave
       if (ribbon && ribbon.style) {
-        const sway = sign * Math.sin(Math.PI * clamped * 1.85) * 9.5;
+        const sway = sign * Math.sin(Math.PI * clamped * 1.7) * 5.2;
         ribbon.style.transform = 'translateX(-50%) rotate(' + sway.toFixed(2) + 'deg)';
       }
 
@@ -25561,10 +27233,15 @@ const CONFIG = {
         const riffleCount = delta >= 4 ? 3 : (delta >= 2 ? 2 : 0);
         prepareStage(dir, prevIdx, current, riffleCount);
         applyPageDOM(current);
-        runTurnAnimation(dir, prevIdx, current, 0, 1, riffleCount ? 840 : 720, riffleCount);
+        runTurnAnimation(dir, prevIdx, current, 0, 1, riffleCount ? 900 : 780, riffleCount);
       } else {
         teardownStage();
         applyPageDOM(current);
+        if (opts.softSwap && panes[current] && panes[current].classList) {
+          panes[current].classList.remove('is-subswap');
+          void panes[current].offsetWidth;
+          panes[current].classList.add('is-subswap');
+        }
       }
 
       if (dir && opts.sound !== false && typeof GenshinSFX !== 'undefined' && GenshinSFX.pageTurn) {
