@@ -19306,7 +19306,7 @@ html[data-theme="dawn"] .page-tab--asta[aria-selected="true"]{
 
 /* ============================================================================
    PR #40: SKIRK-STYLE ANTI-MAGIC RIFT & SHATTER LOADER (#asta-loader-veil)
-   Fullscreen canvas shatter + black-core crimson slashes + sleek Liebe whisper
+   Authentic Black Clover anime dual cut-in loader + crossed Anti-Magic swords + spoken dialogue
    ============================================================================ */
 #asta-loader-veil{
   position:fixed;inset:0;z-index:99992;
@@ -19424,7 +19424,7 @@ html[data-theme="dawn"] .page-tab--asta[aria-selected="true"]{
 
 /* ============================================================================
    ANTI-MAGIC SLASH & ATTACK VFX OVERLAY (#bc-slash-overlay)
-   Skirk-grade canvas cleave, lightning arcs, five-leaf seal & mana shatter
+   Authentic Black Clover real online sword renders, manga splash panels & sumi-e ink cleave
    ============================================================================ */
 #bc-slash-overlay:not([hidden]){
   position:fixed;inset:0;z-index:99988;pointer-events:none;
@@ -21406,10 +21406,24 @@ html[data-page="etherealmber"][data-theme="dawn"] .app-dlg__btn--primary { color
 }
 #bc-slash-overlay[data-fx="zetten"].is-cutin .bc-slash__cutin { transform: translateY(-50%) rotate(0deg) scaleX(1); }
 #bc-slash-overlay[data-fx="equinox"] .bc-slash__cutin {
-  background: linear-gradient(96deg, #07030e 0%, #2d0b44 34%, #a80028 52%, #1d072e 76%, #06030a 100%);
-  border-top-color: #d8a6ff; border-bottom-color: #ff3850;
-  box-shadow: 0 0 80px rgba(176,66,255,.52), 0 0 40px rgba(196,0,2,.65);
+  background: linear-gradient(96deg, #050304 0%, #1d0204 34%, #b60004 52%, #140203 76%, #040203 100%);
+  border-top: 3px solid #fff8ec; border-bottom: 3px solid #ff262c;
+  box-shadow: 0 0 84px rgba(196,0,2,.72), 0 0 28px rgba(255,248,236,.28);
 }
+#bc-slash-overlay[data-fx="causality"] .bc-slash__cutin {
+  background: linear-gradient(92deg, #080405 0%, #3a0408 32%, #0e0607 52%, #4a3208 78%, #070304 100%);
+  border-top: 3px double #f0ca6b; border-bottom: 3px double #ff2a2e;
+  box-shadow: 0 0 76px rgba(196,0,2,.64), 0 0 24px rgba(240,202,107,.40);
+  transform: translateY(-50%) rotate(2.4deg) scaleY(0);
+}
+#bc-slash-overlay[data-fx="causality"].is-cutin .bc-slash__cutin { transform: translateY(-50%) rotate(2.4deg) scaleY(1); }
+#bc-slash-overlay[data-fx="dweller"] .bc-slash__cutin {
+  background: linear-gradient(100deg, #060405 0%, #2b0608 35%, #8c0d14 55%, #1f170a 80%, #050304 100%);
+  border-top: 3px solid #f4d67c; border-bottom: 3px solid #ff3b3e;
+  box-shadow: 0 0 76px rgba(210,16,24,.62), inset 0 0 42px rgba(0,0,0,.78);
+  transform: translateY(-50%) rotate(-1.8deg) scaleY(0);
+}
+#bc-slash-overlay[data-fx="dweller"].is-cutin .bc-slash__cutin { transform: translateY(-50%) rotate(-1.8deg) scaleY(1); }
 #bc-slash-overlay[data-fx="wizard-king"] .bc-slash__cutin {
   height: clamp(180px, 31vh, 290px);
   background: linear-gradient(96deg, #0b0906 0%, #4b3306 32%, #d8a934 50%, #5c0c0d 72%, #0b0806 100%);
@@ -21742,6 +21756,353 @@ html[data-page="etherealmber"][data-theme="dawn"] [data-zoom], html[data-page="e
 
 @media (prefers-reduced-motion: reduce) {
   .bc-ld-band, .bc-ld-seal, .bc-ld-gutter, .bc-ld-unite-banner, .bc-slash__cutin { transition: none !important; animation: none !important; }
+}
+
+/* ============================================================================
+   PR #43 — #asta Real Online Swords, Official Show Splashes & Zero Skirk VFX
+   ============================================================================ */
+/* Official S2 Unite Splash backdrop inside #asta-loader-veil */
+.bc-ld-unite-splash {
+  position: absolute; inset: -6%; z-index: 0; pointer-events: none;
+  width: 112%; height: 112%; object-fit: cover; object-position: 50% 24%;
+  opacity: 0; filter: contrast(1.22) saturate(1.18) brightness(.44);
+  transform: scale(1.14);
+  transition: opacity .58s ease, transform 2.4s cubic-bezier(.16,1,.3,1);
+}
+#asta-loader-veil.is-phase-unite .bc-ld-unite-splash {
+  opacity: .56; transform: scale(1.02);
+}
+
+/* Crossed Real Online Official Anti-Magic Swords inside #asta-loader-veil */
+.bc-ld-sword {
+  position: absolute; top: 50%; left: 50%; z-index: 3;
+  width: min(56vw, 680px); height: auto; max-height: 46vh;
+  object-fit: contain; pointer-events: none; opacity: 0;
+  border-radius: 10px;
+  -webkit-mask-image: radial-gradient(ellipse 84% 72% at 50% 50%, #000 56%, rgba(0,0,0,.68) 78%, transparent 100%);
+  mask-image: radial-gradient(ellipse 84% 72% at 50% 50%, #000 56%, rgba(0,0,0,.68) 78%, transparent 100%);
+  filter: drop-shadow(0 0 28px rgba(196,0,2,.78)) contrast(1.16) saturate(1.14);
+  transition: transform .72s cubic-bezier(.14,.92,.22,1), opacity .42s ease, filter .45s ease;
+}
+.bc-ld-sword--left {
+  transform: translate(-155%, -56%) rotate(-32deg) scale(.86);
+}
+.bc-ld-sword--right {
+  transform: translate(55%, -44%) rotate(28deg) scale(.86) scaleX(-1);
+}
+#asta-loader-veil.is-phase-cutin .bc-ld-sword--left {
+  opacity: .42;
+  transform: translate(-74%, -54%) rotate(-24deg) scale(.94);
+}
+#asta-loader-veil.is-phase-cutin .bc-ld-sword--right {
+  opacity: .42;
+  transform: translate(-26%, -46%) rotate(22deg) scale(.94) scaleX(-1);
+}
+#asta-loader-veil.is-phase-unite .bc-ld-sword--left {
+  opacity: .72;
+  transform: translate(-58%, -52%) rotate(-18deg) scale(1.06);
+  filter: drop-shadow(0 0 42px rgba(255,34,40,.92)) drop-shadow(0 0 14px rgba(244,214,124,.55)) contrast(1.24);
+}
+#asta-loader-veil.is-phase-unite .bc-ld-sword--right {
+  opacity: .72;
+  transform: translate(-42%, -48%) rotate(18deg) scale(1.06) scaleX(-1);
+  filter: drop-shadow(0 0 42px rgba(255,34,40,.92)) drop-shadow(0 0 14px rgba(244,214,124,.55)) contrast(1.24);
+}
+#asta-loader-veil.is-phase-wipe .bc-ld-sword--left {
+  opacity: 0;
+  transform: translate(65%, -60%) rotate(-8deg) scale(1.38);
+  transition: transform .56s cubic-bezier(.4,0,.2,1), opacity .45s ease;
+}
+#asta-loader-veil.is-phase-wipe .bc-ld-sword--right {
+  opacity: 0;
+  transform: translate(-165%, -40%) rotate(8deg) scale(1.38) scaleX(-1);
+  transition: transform .56s cubic-bezier(.4,0,.2,1), opacity .45s ease;
+}
+
+/* Official Anime / Manga Technique Splash Panel inside #bc-slash-overlay cut-in */
+.bc-slash__bg-splash {
+  position: absolute; inset: -10%; width: 120%; height: 120%;
+  object-fit: cover; object-position: 50% 34%;
+  opacity: 0; pointer-events: none; z-index: 0;
+  filter: contrast(1.22) saturate(1.16) brightness(.64);
+  mix-blend-mode: screen;
+  transform: scale(1.18);
+}
+#bc-slash-overlay.is-cutin .bc-slash__bg-splash {
+  animation: bcSplashPan var(--bc-fx-dur, 2.25s) cubic-bezier(.14,.86,.22,1) both;
+}
+#bc-slash-overlay[data-fx="zetten"] .bc-slash__bg-splash,
+#bc-slash-overlay[data-fx="equinox"] .bc-slash__bg-splash {
+  filter: grayscale(.32) contrast(1.42) brightness(.72);
+  mix-blend-mode: lighten;
+}
+@keyframes bcSplashPan {
+  0%   { opacity: 0; transform: scale(1.24) translateX(-2.5%); }
+  16%  { opacity: .66; transform: scale(1.08) translateX(0); }
+  76%  { opacity: .62; transform: scale(1.02) translateX(1.8%); }
+  100% { opacity: 0; transform: scale(1.12) translateX(3.5%); }
+}
+.bc-slash__cutin-art { position: relative; z-index: 2; }
+
+/* Real Online Anti-Magic Sword Sweeps inside #bc-slash-overlay (10 unique choreographies!) */
+.bc-slash__sword {
+  position: fixed; left: 50%; top: 50%; z-index: 3;
+  width: min(62vw, 720px); max-height: 44vh; height: auto;
+  object-fit: contain; pointer-events: none; opacity: 0;
+  border-radius: 12px;
+  border: 2px solid rgba(244,214,124,.48);
+  box-shadow: 0 18px 60px rgba(0,0,0,.84), 0 0 42px rgba(196,0,2,.72);
+  filter: contrast(1.16) saturate(1.16);
+}
+.bc-slash__sword[hidden] { display: none !important; }
+.bc-slash__sword--2 {
+  width: min(46vw, 540px); max-height: 34vh;
+  border-color: rgba(255,44,48,.68);
+}
+
+#bc-slash-overlay[data-fx="grimoire"].is-cutin .bc-slash__sword--1 {
+  animation: bcSwRise var(--bc-fx-dur, 2.15s) cubic-bezier(.12,.88,.22,1) both;
+}
+@keyframes bcSwRise {
+  0%   { opacity: 0; transform: translate(-50%, 60%) rotate(-4deg) scale(.74); }
+  22%  { opacity: .94; transform: translate(-50%, -52%) rotate(0deg) scale(1.02); }
+  76%  { opacity: .90; transform: translate(-50%, -58%) rotate(1.5deg) scale(1.06); }
+  100% { opacity: 0; transform: translate(-50%, -115%) rotate(3deg) scale(1.12); }
+}
+
+#bc-slash-overlay[data-fx="meteorite"].is-cutin .bc-slash__sword--1 {
+  animation: bcSwMeteor var(--bc-fx-dur, 2.20s) cubic-bezier(.12,.9,.2,1) both;
+}
+@keyframes bcSwMeteor {
+  0%   { opacity: 0; transform: translate(-145%, 22%) rotate(-18deg) scale(.68); }
+  20%  { opacity: .96; transform: translate(-52%, -48%) rotate(-11deg) scale(1.08); }
+  78%  { opacity: .92; transform: translate(-44%, -54%) rotate(-9deg) scale(1.12); }
+  100% { opacity: 0; transform: translate(85%, -115%) rotate(-6deg) scale(1.24); }
+}
+
+#bc-slash-overlay[data-fx="divider"].is-cutin .bc-slash__sword--1 {
+  width: min(70vw, 820px);
+  animation: bcSwDivider var(--bc-fx-dur, 2.25s) cubic-bezier(.12,.9,.2,1) both;
+}
+@keyframes bcSwDivider {
+  0%   { opacity: 0; transform: translate(-110%, -105%) rotate(-38deg) scale(.78); }
+  22%  { opacity: .97; transform: translate(-50%, -50%) rotate(4deg) scale(1.08); }
+  78%  { opacity: .92; transform: translate(-46%, -46%) rotate(11deg) scale(1.14); }
+  100% { opacity: 0; transform: translate(45%, 45%) rotate(26deg) scale(1.20); }
+}
+
+#bc-slash-overlay[data-fx="dweller"].is-cutin .bc-slash__sword--1 {
+  animation: bcSwDweller var(--bc-fx-dur, 2.20s) cubic-bezier(.14,.88,.22,1) both;
+}
+@keyframes bcSwDweller {
+  0%   { opacity: 0; transform: translate(75%, -50%) rotate(6deg) scale(.80); }
+  22%  { opacity: .95; transform: translate(-50%, -50%) rotate(-2deg) scale(1.04); }
+  76%  { opacity: .90; transform: translate(-56%, -50%) rotate(-4deg) scale(1.08); }
+  100% { opacity: 0; transform: translate(-165%, -50%) rotate(-8deg) scale(1.14); }
+}
+
+#bc-slash-overlay[data-fx="causality"].is-cutin .bc-slash__sword--1 {
+  animation: bcSwCausality var(--bc-fx-dur, 2.25s) cubic-bezier(.14,.88,.22,1) both;
+}
+@keyframes bcSwCausality {
+  0%   { opacity: 0; transform: translate(-50%, -140%) rotate(0deg) scale(.82); }
+  20%  { opacity: .97; transform: translate(-50%, -48%) rotate(0deg) scale(1.06); }
+  76%  { opacity: .92; transform: translate(-50%, -50%) rotate(2deg) scale(1.09); }
+  100% { opacity: 0; transform: translate(-50%, 60%) rotate(0deg) scale(.94); }
+}
+
+#bc-slash-overlay[data-fx="unite"].is-cutin .bc-slash__sword--1,
+#bc-slash-overlay[data-fx="true-union"].is-cutin .bc-slash__sword--1,
+#bc-slash-overlay[data-fx="wizard-king"].is-cutin .bc-slash__sword--1 {
+  width: min(44vw, 500px); max-height: 33vh;
+  animation: bcSwCrossL var(--bc-fx-dur, 2.40s) cubic-bezier(.12,.9,.22,1) both;
+}
+#bc-slash-overlay[data-fx="unite"].is-cutin .bc-slash__sword--2,
+#bc-slash-overlay[data-fx="true-union"].is-cutin .bc-slash__sword--2,
+#bc-slash-overlay[data-fx="wizard-king"].is-cutin .bc-slash__sword--2 {
+  width: min(44vw, 500px); max-height: 33vh;
+  animation: bcSwCrossR var(--bc-fx-dur, 2.40s) cubic-bezier(.12,.9,.22,1) both;
+}
+@keyframes bcSwCrossL {
+  0%   { opacity: 0; transform: translate(-145%, -105%) rotate(-24deg) scale(.76); }
+  20%  { opacity: .94; transform: translate(-74%, -58%) rotate(-12deg) scale(1.00); }
+  78%  { opacity: .90; transform: translate(-68%, -56%) rotate(-10deg) scale(1.04); }
+  100% { opacity: 0; transform: translate(32%, -18%) rotate(-4deg) scale(1.14); }
+}
+@keyframes bcSwCrossR {
+  0%   { opacity: 0; transform: translate(45%, 10%) rotate(24deg) scale(.76); }
+  24%  { opacity: .94; transform: translate(-26%, -40%) rotate(12deg) scale(1.00); }
+  78%  { opacity: .90; transform: translate(-32%, -42%) rotate(10deg) scale(1.04); }
+  100% { opacity: 0; transform: translate(-132%, -82%) rotate(4deg) scale(1.14); }
+}
+
+#bc-slash-overlay[data-fx="zetten"].is-cutin .bc-slash__sword--1 {
+  border-color: #ffffff;
+  box-shadow: 0 12px 54px rgba(0,0,0,.92), 0 0 36px rgba(255,255,255,.55);
+  animation: bcSwZetten var(--bc-fx-dur, 2.30s) cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes bcSwZetten {
+  0%   { opacity: 0; transform: translate(-120%, -50%) scaleX(.72); filter: brightness(.55) contrast(1.4); }
+  26%  { opacity: .78; transform: translate(-62%, -50%) scaleX(.92); filter: brightness(.72) contrast(1.5); }
+  31%  { opacity: 1; transform: translate(-48%, -50%) scale(1.09); filter: brightness(1.38) contrast(1.35); }
+  78%  { opacity: .92; transform: translate(-44%, -50%) scale(1.06); filter: brightness(1.06) contrast(1.22); }
+  100% { opacity: 0; transform: translate(88%, -50%) scaleX(1.25); }
+}
+
+#bc-slash-overlay[data-fx="equinox"].is-cutin .bc-slash__sword--1 {
+  border-color: #fff6e6;
+  box-shadow: 0 18px 66px rgba(0,0,0,.94), 0 0 46px rgba(196,0,2,.82);
+  animation: bcSwEquinox var(--bc-fx-dur, 2.35s) cubic-bezier(.12,.9,.2,1) both;
+}
+@keyframes bcSwEquinox {
+  0%   { opacity: 0; transform: translate(-50%, -145%) rotate(-8deg) scale(.82); }
+  20%  { opacity: .97; transform: translate(-50%, -52%) rotate(-2deg) scale(1.06); }
+  78%  { opacity: .92; transform: translate(-50%, -46%) rotate(1deg) scale(1.10); }
+  100% { opacity: 0; transform: translate(-50%, 95%) rotate(6deg) scale(1.18); }
+}
+.bc-slash__kanji { z-index: 5 !important; }
+
+/* Hero Crossed Real Online Anti-Magic Swords (replaces generic circular .bc-art-rings!) */
+.bc-hero__swords {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.bc-hero__swords::before {
+  content: ""; position: absolute; inset: 12%;
+  background-image: radial-gradient(rgba(196,0,2,.24) 1.2px, transparent 1.2px);
+  background-size: 9px 9px;
+  -webkit-mask-image: radial-gradient(circle, #000 32%, transparent 72%);
+  mask-image: radial-gradient(circle, #000 32%, transparent 72%);
+  opacity: .72;
+}
+.bc-hero__sword-bg {
+  position: absolute; width: 78%; max-width: 390px; height: auto;
+  object-fit: contain; opacity: .20; border-radius: 10px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, #000 45%, transparent 96%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, #000 45%, transparent 96%);
+  filter: contrast(1.25) saturate(1.15) drop-shadow(0 0 18px rgba(196,0,2,.55));
+}
+.bc-hero__sword-bg--l {
+  transform: translate(-10%, -2%) rotate(-28deg);
+  animation: bcHeroSwFloatL 9s ease-in-out infinite;
+}
+.bc-hero__sword-bg--r {
+  transform: translate(12%, 4%) rotate(26deg) scaleX(-1);
+  animation: bcHeroSwFloatR 10.5s ease-in-out infinite;
+}
+@keyframes bcHeroSwFloatL {
+  0%,100% { transform: translate(-10%, -2%) rotate(-28deg); opacity: .19; }
+  50%     { transform: translate(-12%, -7%) rotate(-25deg); opacity: .28; }
+}
+@keyframes bcHeroSwFloatR {
+  0%,100% { transform: translate(12%, 4%) rotate(26deg) scaleX(-1); opacity: .18; }
+  50%     { transform: translate(14%, -2%) rotate(23deg) scaleX(-1); opacity: .27; }
+}
+html[data-page="asta"][data-theme="dawn"] .bc-hero__sword-bg {
+  opacity: .16; filter: grayscale(.35) contrast(1.38) drop-shadow(0 4px 12px rgba(154,0,2,.24));
+}
+
+/* Interactive #bc-arsenal 4 Anti-Magic Sword Cards (Splash + Real Clean Weapon Render!) */
+button.bc-sword {
+  padding: 0; text-align: left; cursor: pointer; font: inherit; color: inherit;
+  transition: transform .22s cubic-bezier(.16,1,.3,1), border-color .2s ease, box-shadow .22s ease;
+  position: relative;
+}
+button.bc-sword:hover, button.bc-sword:focus-visible {
+  transform: translateY(-3px);
+  border-color: #ff3438;
+  box-shadow: 0 12px 28px rgba(196,0,2,.32), 0 0 0 1px rgba(244,214,124,.38);
+  outline: none;
+}
+.bc-sword__img { position: relative; height: 112px; overflow: hidden; background: #090203; }
+.bc-sword__img .bc-sword__splash-img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%;
+  transition: transform .42s cubic-bezier(.16,1,.3,1), opacity .32s ease;
+}
+.bc-sword__img .bc-sword__render-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 50%;
+  opacity: 0; transform: scale(1.08);
+  transition: opacity .34s ease, transform .42s cubic-bezier(.16,1,.3,1);
+  background: radial-gradient(circle at 50% 50%, #260608 0%, #090304 100%);
+}
+button.bc-sword:hover .bc-sword__render-img,
+button.bc-sword:focus-visible .bc-sword__render-img {
+  opacity: 1; transform: scale(1.01);
+}
+button.bc-sword:hover .bc-sword__splash-img { transform: scale(1.06); }
+.bc-sword__weapon-badge {
+  position: absolute; left: 7px; bottom: 7px; z-index: 2;
+  width: 40px; height: 28px; border-radius: 5px; overflow: hidden;
+  border: 1.5px solid rgba(244,214,124,.72); background: #0c0406;
+  box-shadow: 0 4px 12px rgba(0,0,0,.78);
+}
+.bc-sword__weapon-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bc-sword__play-pill {
+  position: absolute; right: 7px; top: 7px; z-index: 2;
+  font-family: var(--mono); font-size: 9px; font-weight: 800; letter-spacing: .06em;
+  padding: 3px 7px; border-radius: 999px;
+  background: rgba(8,2,4,.84); border: 1px solid rgba(255,56,60,.62); color: #ffd9a8;
+  transition: background .18s ease, color .18s ease;
+}
+button.bc-sword:hover .bc-sword__play-pill { background: #C40002; border-color: #ffe28a; color: #fff; }
+html[data-page="asta"][data-theme="dawn"] button.bc-sword {
+  background: #fffaf0; border-color: #161113; box-shadow: 3px 3px 0 #161113;
+}
+html[data-page="asta"][data-theme="dawn"] button.bc-sword:hover {
+  border-color: #C40002; box-shadow: 4px 4px 0 #C40002;
+}
+html[data-page="asta"][data-theme="dawn"] .bc-sword__body strong { color: #140f11; }
+html[data-page="asta"][data-theme="dawn"] .bc-sword__body small { color: #9c0002; }
+html[data-page="asta"][data-theme="dawn"] .bc-sword__body p { color: #3a2d30; }
+
+/* Upgraded 2-Slot Spoken Voice IndexedDB Vault */
+.bc-vo-custom {
+  display: flex; flex-direction: column; align-items: stretch; gap: 8px;
+}
+.bc-vo-custom__row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.bc-vo-custom__actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.bc-vo-custom__btn {
+  font-family: var(--mono); font-size: 9.8px; font-weight: 700; padding: 5px 10px;
+  border-radius: 999px; cursor: pointer;
+  background: rgba(216,179,76,.16); border: 1px solid rgba(216,179,76,.5); color: #fae7b1;
+  transition: background .16s ease, border-color .16s ease;
+}
+.bc-vo-custom__btn:hover { background: rgba(216,179,76,.32); }
+.bc-vo-custom__btn--red {
+  background: rgba(196,0,2,.20); border-color: rgba(255,58,62,.54); color: #ffd4d5;
+}
+.bc-vo-custom__btn--red:hover { background: rgba(196,0,2,.38); }
+.bc-vo-custom__btn--ghost {
+  background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.22); color: rgba(246,238,232,.78);
+}
+.bc-vo-custom__btn--ghost:hover { background: rgba(255,255,255,.14); color: #fff; }
+.bc-vo-custom__refs {
+  font-size: 10.4px; line-height: 1.45; color: var(--bc-muted); opacity: .88;
+}
+.bc-vo-custom__refs a {
+  color: #f0ca6b; text-decoration: underline; text-underline-offset: 2px;
+}
+html[data-page="asta"][data-theme="dawn"] .bc-vo-custom {
+  background: #f5ecdc; border-color: rgba(22,17,19,.38); color: #2b2023;
+}
+html[data-page="asta"][data-theme="dawn"] .bc-vo-custom__btn {
+  background: #161113; border-color: #161113; color: #fff8ea;
+}
+html[data-page="asta"][data-theme="dawn"] .bc-vo-custom__btn--red {
+  background: #C40002; border-color: #900002; color: #fff;
+}
+html[data-page="asta"][data-theme="dawn"] .bc-vo-custom__btn--ghost {
+  background: transparent; border-color: #161113; color: #161113;
+}
+html[data-page="asta"][data-theme="dawn"] .bc-vo-custom__refs a { color: #9c0002; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bc-ld-sword, .bc-ld-unite-splash, .bc-slash__sword, .bc-slash__bg-splash, .bc-hero__sword-bg {
+    animation: none !important; transition: none !important;
+  }
 }
 
 </style>
@@ -22130,7 +22491,34 @@ html[data-page="etherealmber"][data-theme="dawn"] [data-zoom], html[data-page="e
 <div id="asta-loader-veil" role="dialog" aria-modal="true" aria-label="Black Clover Asta and Liebe Anime Cut-In Loader" aria-hidden="true" hidden>
   <div class="bc-ld-stage" aria-hidden="true">
     <div class="bc-ld-gutter" id="asta-ld-gutter"></div>
+    <img
+      class="bc-ld-unite-splash"
+      id="asta-ld-unite-splash"
+      src="https://static.wikia.nocookie.net/blackclover/images/c/c8/Asta_united_with_Liebe.png/revision/latest/scale-to-width-down/1200?cb=20261017171453"
+      data-bc-fallback="https://bclover.jp/assets/img/top/visual/visual2.jpg"
+      alt=""
+      referrerpolicy="no-referrer"
+      decoding="async"
+    />
     <div class="bc-ld-halftone"></div>
+    <img
+      class="bc-ld-sword bc-ld-sword--left"
+      id="asta-ld-sword-l"
+      src="https://static.wikia.nocookie.net/blackclover/images/a/a3/Demon-Slayer_Sword.png/revision/latest?cb=20171114151754"
+      data-bc-fallback="https://static.wikia.nocookie.net/blackclover/images/1/15/Black_Divider.png/revision/latest/scale-to-width-down/1200?cb=20200128171354"
+      alt=""
+      referrerpolicy="no-referrer"
+      decoding="async"
+    />
+    <img
+      class="bc-ld-sword bc-ld-sword--right"
+      id="asta-ld-sword-r"
+      src="https://static.wikia.nocookie.net/blackclover/images/4/44/Demon-Slasher_Katana_with_Unite.png/revision/latest?cb=20220824145446"
+      data-bc-fallback="https://static.wikia.nocookie.net/blackclover/images/3/34/Demon-Slasher_Katana.png/revision/latest/scale-to-width-down/1200?cb=20210330141541"
+      alt=""
+      referrerpolicy="no-referrer"
+      decoding="async"
+    />
     <div class="bc-ld-band bc-ld-band--asta">
       <img
         class="bc-ld-band__art"
@@ -22217,9 +22605,12 @@ html[data-page="etherealmber"][data-theme="dawn"] [data-zoom], html[data-page="e
 <div id="bc-slash-overlay" aria-hidden="true" hidden>
   <canvas id="bc-slash-canvas" class="bc-slash__canvas"></canvas>
   <div class="bc-slash__cutin" id="bc-slash-cutin">
+    <img class="bc-slash__bg-splash" id="bc-slash-bg-splash" src="https://static.wikia.nocookie.net/blackclover/images/c/c8/Asta_united_with_Liebe.png/revision/latest/scale-to-width-down/1200?cb=20261017171453" alt="" referrerpolicy="no-referrer" decoding="async" />
     <img class="bc-slash__cutin-art bc-slash__cutin-art--left" id="bc-slash-art-l" src="https://bclover.jp/assets/img/character/full/main/asta.png" alt="" referrerpolicy="no-referrer" decoding="async" />
     <img class="bc-slash__cutin-art bc-slash__cutin-art--right" id="bc-slash-art-r" src="https://bclover.jp/assets/img/character/full/main/liebe.png" alt="" referrerpolicy="no-referrer" decoding="async" />
   </div>
+  <img class="bc-slash__sword bc-slash__sword--1" id="bc-slash-sword" src="https://static.wikia.nocookie.net/blackclover/images/a/a3/Demon-Slayer_Sword.png/revision/latest?cb=20171114151754" alt="" referrerpolicy="no-referrer" decoding="async" />
+  <img class="bc-slash__sword bc-slash__sword--2" id="bc-slash-sword-2" src="https://static.wikia.nocookie.net/blackclover/images/a/a7/Demon-Dweller_Sword.png/revision/latest?cb=20190312184206" alt="" referrerpolicy="no-referrer" decoding="async" hidden />
   <div class="bc-slash__flash"></div>
   <div class="bc-slash__kanji">
     <span class="bc-slash__kanji-main" id="bc-slash-kanji-main">DEVIL UNION</span>
@@ -22241,8 +22632,7 @@ html[data-page="etherealmber"][data-theme="dawn"] [data-zoom], html[data-page="e
     <div class="bc-toast__line" id="asta-toast-line">&ldquo;I&rsquo;m not done yet!!&rdquo;</div>
     <div class="bc-toast__sub" id="asta-toast-sub">Mada mada madada!! &middot; CV: Gakuto Kajiwara</div>
     <div class="bc-toast__quick" id="asta-toast-quick" hidden>
-      <button class="bc-toast__qbtn" id="asta-toast-watch-unite" type="button">&#9654; Ep. 3 Unite Scene</button>
-      <button class="bc-toast__qbtn bc-toast__qbtn--ghost" id="asta-toast-load-mp3" type="button">&#9834; Save Exact .mp3</button>
+      <button class="bc-toast__qbtn bc-toast__qbtn--ghost" id="asta-toast-load-mp3" type="button">&#127897; Save Exact Spoken .mp3</button>
     </div>
   </div>
   <div class="bc-toast__btns">
@@ -26362,7 +26752,7 @@ html[data-page="etherealmber"][data-theme="dawn"] [data-zoom], html[data-page="e
     </div>
   </section>
 
-  <!-- Black Clover — Asta Dedication Page (Skirk Layout x Official bclover.jp Visual Style, 100% Real Assets) -->
+  <!-- Black Clover — Asta Dedication Page (Official bclover.jp & Black Clover Anime/Manga Visuals, 100% Real Assets) -->
   <section class="section bc-page spa-hidden" id="asta" data-form="wizard-king" data-vo-lang="en" aria-labelledby="bc-hero-title">
     <div class="bc-page__bg" aria-hidden="true"></div>
     <div class="bc-page__marquee" aria-hidden="true"><span></span></div>
@@ -26432,7 +26822,10 @@ html[data-page="etherealmber"][data-theme="dawn"] [data-zoom], html[data-page="e
         </div>
 
         <div class="bc-hero__art">
-          <div class="bc-art-rings" aria-hidden="true"></div>
+          <div class="bc-hero__swords" aria-hidden="true">
+            <img class="bc-hero__sword-bg bc-hero__sword-bg--l" src="https://static.wikia.nocookie.net/blackclover/images/a/a3/Demon-Slayer_Sword.png/revision/latest?cb=20171114151754" alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async" />
+            <img class="bc-hero__sword-bg bc-hero__sword-bg--r" src="https://static.wikia.nocookie.net/blackclover/images/3/34/Demon-Slasher_Katana.png/revision/latest/scale-to-width-down/1200?cb=20210330141541" alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async" />
+          </div>
           <span class="bc-splash-sheen" id="bc-hero-sheen" aria-hidden="true"></span>
           <canvas id="bc-hero-canvas" class="bc-hero__canvas" aria-hidden="true"></canvas>
 
@@ -26598,7 +26991,7 @@ html[data-page="etherealmber"][data-theme="dawn"] [data-zoom], html[data-page="e
             </div>
 
             <p class="bc-vo-note">
-              <strong>100% Real Audio (Zero AI):</strong> Instant MP3 buttons stream real Japanese anime cuts (with automatic fallback) and respect the header SFX toggle while stopping Paimon / Skirk audio. Official Crunchyroll embeds unlock full <strong>English Dub (Dallas Reid)</strong> &amp; <strong>Unite!</strong> dialogue.
+              <strong>Pure Spoken Voices Only (Zero Songs &middot; Zero AI):</strong> Instant buttons play real studio/anime voice lines of <strong>Asta</strong> &amp; <strong>Liebe</strong> with pure metallic sword foley &mdash; no theme songs or overlapping audio. Every new trigger immediately stops the previous line.
             </p>
 
             <div class="bc-vo-list" id="bc-vo-list">
@@ -26606,102 +26999,106 @@ html[data-page="etherealmber"][data-theme="dawn"] [data-zoom], html[data-page="e
                 <span class="bc-vo-item__ico" aria-hidden="true">&#9654;</span>
                 <span>
                   <span class="bc-vo-item__title">&ldquo;UNITE!! &mdash; Devil Union Activation!&rdquo;</span>
-                  <span class="bc-vo-item__sub">Plays live Unite slash FX + real battle roar MP3 (Akuma Douka / Unite!)</span>
+                  <span class="bc-vo-item__sub">Spoken Asta voice + real sword &amp; Devil Union splash (no song)</span>
                 </span>
-                <span class="bc-vo-item__tag">UNITE + FX</span>
+                <span class="bc-vo-item__tag">UNITE + VO</span>
               </button>
 
-              <button class="bc-vo-item is-featured" type="button" data-bc-yt="dlHrKzAVlRI" data-bc-yt-title="Official avex / bclover.jp — Devil Union Unite! Scene (S2 Ep. 3 · Grandeur)" data-bc-mirrors='[{"id":"dlHrKzAVlRI","label":"Official JP (Global)"},{"id":"1954SBWfcW0","label":"Ep. 3 Union Clip"},{"id":"3g_T3ymRKxo","label":"S2 Main Trailer"},{"id":"O7HWRRzKID8","label":"Crunchyroll (Regional)"}]' data-bc-lang-cat="jp en">
+              <button class="bc-vo-item is-featured" type="button" data-bc-vo="liebe-fifth" data-bc-lang-cat="jp en">
                 <span class="bc-vo-item__ico" aria-hidden="true">&#9654;</span>
                 <span>
-                  <span class="bc-vo-item__title">&ldquo;Devil Union &mdash; Unite!&rdquo; (S2 Ep. 3 Official Scene)</span>
-                  <span class="bc-vo-item__sub">Official avex / bclover.jp worldwide embed + 3 mirrors &middot; real cast audio</span>
+                  <span class="bc-vo-item__title">&ldquo;Within a fifth leaf resides a devil&hellip;&rdquo;</span>
+                  <span class="bc-vo-item__sub">Liebe &middot; JP: Nobuhiko Okamoto / EN: Bryce Papenbrook (custom .mp3 slot ready)</span>
                 </span>
-                <span class="bc-vo-item__tag bc-vo-item__tag--en">GLOBAL CLIP</span>
+                <span class="bc-vo-item__tag bc-vo-item__tag--en">LIEBE VO</span>
               </button>
 
-              <button class="bc-vo-item" type="button" data-bc-yt="K7WVDFRVjEc" data-bc-yt-title="Official avex / bclover.jp — Never Giving Up / Black Rover (S2 Ep. 2)" data-bc-mirrors='[{"id":"K7WVDFRVjEc","label":"Official JP (Global)"},{"id":"_FXuxAOSGLc","label":"Ep. 7 Never Give Up"},{"id":"9fLQoslYE-8","label":"EN Dub (Regional CR)"}]' data-bc-lang-cat="en jp">
+              <button class="bc-vo-item" type="button" data-bc-vo="asta-madada" data-bc-lang-cat="jp en">
                 <span class="bc-vo-item__ico" aria-hidden="true">&#9654;</span>
                 <span>
-                  <span class="bc-vo-item__title">&ldquo;My Magic Is Never Giving Up!&rdquo; (Official Clip)</span>
-                  <span class="bc-vo-item__sub">Worldwide avex embed + EN Dub regional mirror (Dallas Reid)</span>
+                  <span class="bc-vo-item__title">&ldquo;Not yet!! I&rsquo;m not done yet!!&rdquo; (Mada mada madada!!)</span>
+                  <span class="bc-vo-item__sub">Asta &middot; CV: Gakuto Kajiwara &middot; Direct spoken anime MP3</span>
                 </span>
-                <span class="bc-vo-item__tag bc-vo-item__tag--en">GLOBAL + EN</span>
-              </button>
-
-              <button class="bc-vo-item" type="button" data-bc-vo="asta-madada" data-bc-lang-cat="jp">
-                <span class="bc-vo-item__ico" aria-hidden="true">&#9654;</span>
-                <span>
-                  <span class="bc-vo-item__title">&ldquo;I&rsquo;m Not Done Yet!!&rdquo; (Mada mada madada!!)</span>
-                  <span class="bc-vo-item__sub">CV: Gakuto Kajiwara &middot; Verified direct anime MP3</span>
-                </span>
-                <span class="bc-vo-item__tag">MP3 &middot; JP</span>
-              </button>
-
-              <button class="bc-vo-item" type="button" data-bc-vo="asta-roar" data-bc-lang-cat="jp">
-                <span class="bc-vo-item__ico" aria-hidden="true">&#9654;</span>
-                <span>
-                  <span class="bc-vo-item__title">&ldquo;Uooooh!!&rdquo; (Anti-Magic Battle Cry)</span>
-                  <span class="bc-vo-item__sub">CV: Gakuto Kajiwara &middot; Verified direct anime MP3</span>
-                </span>
-                <span class="bc-vo-item__tag">MP3 &middot; JP</span>
+                <span class="bc-vo-item__tag">SPOKEN &middot; JP</span>
               </button>
 
               <button class="bc-vo-item" type="button" data-bc-vo="asta-cut1" data-bc-lang-cat="jp">
                 <span class="bc-vo-item__ico" aria-hidden="true">&#9654;</span>
                 <span>
-                  <span class="bc-vo-item__title">&ldquo;Surpass Your Limits!&rdquo; (Asta Raw Cut #1)</span>
-                  <span class="bc-vo-item__sub">CV: Gakuto Kajiwara &middot; Full play-through w/ auto failover</span>
+                  <span class="bc-vo-item__title">&ldquo;Right here, right now &mdash; surpass your limits!!&rdquo;</span>
+                  <span class="bc-vo-item__sub">Asta &middot; CV: Gakuto Kajiwara &middot; Raw spoken anime cut #1</span>
                 </span>
-                <span class="bc-vo-item__tag">MP3 &middot; JP</span>
+                <span class="bc-vo-item__tag">CUT #1 &middot; JP</span>
               </button>
 
               <button class="bc-vo-item" type="button" data-bc-vo="asta-cut2" data-bc-lang-cat="jp">
                 <span class="bc-vo-item__ico" aria-hidden="true">&#9654;</span>
                 <span>
-                  <span class="bc-vo-item__title">&ldquo;Never Giving Up!!&rdquo; (Asta Raw Cut #2)</span>
-                  <span class="bc-vo-item__sub">CV: Gakuto Kajiwara &middot; Full raw anime batch w/ failover</span>
+                  <span class="bc-vo-item__title">&ldquo;My magic is never giving up!!&rdquo;</span>
+                  <span class="bc-vo-item__sub">Asta &middot; CV: Gakuto Kajiwara &middot; Raw spoken anime cut #2</span>
                 </span>
-                <span class="bc-vo-item__tag">MP3 &middot; JP</span>
+                <span class="bc-vo-item__tag">CUT #2 &middot; JP</span>
               </button>
 
-              <button class="bc-vo-item" type="button" data-bc-vo="black-rover" data-bc-lang-cat="jp en">
+              <button class="bc-vo-item" type="button" data-bc-vo="asta-cut3" data-bc-lang-cat="jp">
                 <span class="bc-vo-item__ico" aria-hidden="true">&#9654;</span>
                 <span>
-                  <span class="bc-vo-item__title">Black Rover &mdash; Theme Surge Drop</span>
-                  <span class="bc-vo-item__sub">Iconic Black Clover battle drop &middot; Direct MP3</span>
+                  <span class="bc-vo-item__title">&ldquo;Even without magic, I&rsquo;ll become the Wizard King!!&rdquo;</span>
+                  <span class="bc-vo-item__sub">Asta &middot; CV: Gakuto Kajiwara &middot; Raw spoken anime cut #3</span>
                 </span>
-                <span class="bc-vo-item__tag">MP3 &middot; OST</span>
+                <span class="bc-vo-item__tag">CUT #3 &middot; JP</span>
               </button>
 
-              <button class="bc-vo-item" type="button" data-bc-yt="J7GUQQwLpgI" data-bc-yt-title="Official Recap PV — Black Catcher · Asta &amp; Liebe Equal Contract" data-bc-mirrors='[{"id":"J7GUQQwLpgI","label":"Official Recap PV"},{"id":"dlHrKzAVlRI","label":"S2 Ep. 3 Union"},{"id":"kJGE6mzxIRE","label":"Ep. 169 CR (Regional)"}]' data-bc-lang-cat="en jp">
+              <button class="bc-vo-item" type="button" data-bc-vo="asta-cut4" data-bc-lang-cat="jp">
                 <span class="bc-vo-item__ico" aria-hidden="true">&#9654;</span>
                 <span>
-                  <span class="bc-vo-item__title">Liebe &mdash; Equal Contract &amp; Recap PV</span>
-                  <span class="bc-vo-item__sub">Official real cast audio &middot; Global mirror + Ep. 169 CR mirror</span>
+                  <span class="bc-vo-item__title">&ldquo;Black Divider &mdash; cut through it all!!&rdquo;</span>
+                  <span class="bc-vo-item__sub">Asta &middot; CV: Gakuto Kajiwara &middot; Raw spoken anime cut #4 + sword splash</span>
                 </span>
-                <span class="bc-vo-item__tag bc-vo-item__tag--en">LIEBE CLIP</span>
+                <span class="bc-vo-item__tag">CUT #4 &middot; JP</span>
+              </button>
+
+              <button class="bc-vo-item" type="button" data-bc-vo="asta-cut5" data-bc-lang-cat="jp">
+                <span class="bc-vo-item__ico" aria-hidden="true">&#9654;</span>
+                <span>
+                  <span class="bc-vo-item__title">&ldquo;Zetten &mdash; this ends right now!!&rdquo;</span>
+                  <span class="bc-vo-item__sub">Asta &middot; CV: Gakuto Kajiwara &middot; Raw spoken anime cut #5 + iaido splash</span>
+                </span>
+                <span class="bc-vo-item__tag">CUT #5 &middot; JP</span>
               </button>
             </div>
 
-            <div class="bc-sfx-bar" aria-label="Black Clover Anti-Magic Sound Effects">
+            <div class="bc-sfx-bar" aria-label="Black Clover Anti-Magic Sword Sound Effects">
               <div class="bc-sfx-bar__head">
-                <span>Anti-Magic SFX Board</span>
-                <small>WebAudio + CC0 Foley &middot; Zero AI</small>
+                <span>Anti-Magic Sword SFX Board</span>
+                <small>Pure Metallic CC0 Foley &middot; Zero Glass &middot; Zero AI</small>
               </div>
               <div class="bc-sfx-pad">
-                <button class="bc-sfx-chip" type="button" data-bc-sfx="riftShatter">Rift Shatter</button>
                 <button class="bc-sfx-chip" type="button" data-bc-sfx="unite">Devil Union</button>
-                <button class="bc-sfx-chip" type="button" data-bc-sfx="equinox">Equinox Cuts</button>
-                <button class="bc-sfx-chip" type="button" data-bc-sfx="zetten">Zetten Crack</button>
                 <button class="bc-sfx-chip" type="button" data-bc-sfx="divider">Black Divider</button>
+                <button class="bc-sfx-chip" type="button" data-bc-sfx="dweller">Black Slash</button>
+                <button class="bc-sfx-chip" type="button" data-bc-sfx="causality">Causality Break</button>
+                <button class="bc-sfx-chip" type="button" data-bc-sfx="equinox">Equinox Cut</button>
+                <button class="bc-sfx-chip" type="button" data-bc-sfx="zetten">Zetten Iaido</button>
                 <button class="bc-sfx-chip" type="button" data-bc-sfx="swordDraw">Sword Draw</button>
               </div>
             </div>
 
             <div class="bc-vo-custom">
-              <span id="bc-liebe-file-note">Optional local test (runs 100% in browser memory, never uploaded):</span>
-              <label for="bc-liebe-file-input">LOAD .MP3</label>
+              <div class="bc-vo-custom__row">
+                <span id="bc-liebe-file-note">Saved in browser IndexedDB (never uploaded) &mdash; drop exact spoken &ldquo;Unite!&rdquo; or Liebe .mp3:</span>
+                <div class="bc-vo-custom__actions">
+                  <button class="bc-vo-custom__btn bc-vo-custom__btn--red" id="bc-save-unite-btn" type="button">Save &ldquo;Unite!&rdquo; .mp3</button>
+                  <button class="bc-vo-custom__btn" id="bc-save-liebe-btn" type="button">Save Liebe .mp3</button>
+                  <button class="bc-vo-custom__btn bc-vo-custom__btn--ghost" id="bc-clear-vo-btn" type="button">Clear</button>
+                </div>
+              </div>
+              <div class="bc-vo-custom__refs">
+                Dry studio voice archives (zero music):
+                <a href="https://www.101soundboards.com/boards/1617668-jump-force-pc-asta-voice" target="_blank" rel="noopener noreferrer">Jump Force: Asta Voice (210 JP lines)</a> &middot;
+                <a href="https://www.101soundboards.com/boards/1694408-black-clover-sword-of-the-wizard-king-2023-japanese" target="_blank" rel="noopener noreferrer">Wizard King Movie (JP)</a> &middot;
+                <a href="https://www.101soundboards.com/boards/1370606-black-clover-sword-of-the-wizard-king-2023" target="_blank" rel="noopener noreferrer">Wizard King Movie (EN)</a>
+              </div>
               <input id="bc-liebe-file-input" type="file" accept="audio/*" hidden />
             </div>
           </div>
@@ -26879,49 +27276,64 @@ html[data-page="etherealmber"][data-theme="dawn"] [data-zoom], html[data-page="e
         <section class="bc-card" id="bc-arsenal" aria-labelledby="bc-arsenal-title">
           <div class="bc-card__head">
             <h3 id="bc-arsenal-title">Anti-Magic Arsenal</h3>
-            <span class="bc-tag bc-tag--gold">4 Swords</span>
+            <span class="bc-tag bc-tag--gold">4 Real Swords &middot; Click for Splash</span>
           </div>
           <div class="bc-swords-grid">
-            <article class="bc-sword">
+            <button class="bc-sword" type="button" data-bc-fx="divider" title="Trigger Demon-Slayer Sword: Black Divider official splash">
               <div class="bc-sword__img">
-                <img src="https://static.wikia.nocookie.net/blackclover/images/c/c8/Asta_united_with_Liebe.png/revision/latest/scale-to-width-down/1200?cb=20261017171453" data-bc-fallback="https://m.imageimg.net/upload/artist_img/BCLVR-OFCL-0002/914c26a4a58a1628443d037b53a47aa35f480c44_6ad1e310b9a9c.jpg" alt="Demon-Slayer Sword" referrerpolicy="no-referrer" loading="lazy" />
+                <img class="bc-sword__splash-img" src="https://static.wikia.nocookie.net/blackclover/images/1/1b/Black_Divider_largest.png/revision/latest?cb=20261024172414" data-bc-fallback="https://static.wikia.nocookie.net/blackclover/images/1/15/Black_Divider.png/revision/latest/scale-to-width-down/1200?cb=20200128171354" alt="Demon-Slayer Sword Black Divider official S2 splash" referrerpolicy="no-referrer" loading="lazy" />
+                <img class="bc-sword__render-img" src="https://static.wikia.nocookie.net/blackclover/images/a/a3/Demon-Slayer_Sword.png/revision/latest?cb=20171114151754" alt="" referrerpolicy="no-referrer" loading="lazy" />
+                <span class="bc-sword__weapon-badge" aria-hidden="true"><img src="https://static.wikia.nocookie.net/blackclover/images/a/a3/Demon-Slayer_Sword.png/revision/latest?cb=20171114151754" alt="" referrerpolicy="no-referrer" loading="lazy" /></span>
+                <span class="bc-sword__play-pill">&#9654; SPLASH</span>
               </div>
               <div class="bc-sword__body">
                 <strong>Demon-Slayer Sword</strong>
-                <small>BLACK DIVIDER &middot; FLIGHT</small>
+                <small>DANMA &middot; BLACK DIVIDER</small>
                 <p>Cleaves spells with its edge, reflects blasts with its flat side, and elongates via Black Divider.</p>
               </div>
-            </article>
-            <article class="bc-sword">
+            </button>
+
+            <button class="bc-sword" type="button" data-bc-fx="dweller" title="Trigger Demon-Dweller Sword: Black Slash official splash">
               <div class="bc-sword__img">
-                <img src="https://static.wikia.nocookie.net/blackclover/images/4/4e/Demon-Dweller_Sword_with_Unite.png/revision/latest?cb=20210704213339" data-bc-fallback="https://bclover.jp/assets/img/top/comics/comic37.jpg" alt="Demon-Dweller Sword" referrerpolicy="no-referrer" loading="lazy" />
+                <img class="bc-sword__splash-img" src="https://static.wikia.nocookie.net/blackclover/images/4/4e/Demon-Dweller_Sword_with_Unite.png/revision/latest?cb=20210704213339" data-bc-fallback="https://bclover.jp/assets/img/top/comics/comic37.jpg" alt="Demon-Dweller Sword Unite splash" referrerpolicy="no-referrer" loading="lazy" />
+                <img class="bc-sword__render-img" src="https://static.wikia.nocookie.net/blackclover/images/a/a7/Demon-Dweller_Sword.png/revision/latest?cb=20190312184206" alt="" referrerpolicy="no-referrer" loading="lazy" />
+                <span class="bc-sword__weapon-badge" aria-hidden="true"><img src="https://static.wikia.nocookie.net/blackclover/images/a/a7/Demon-Dweller_Sword.png/revision/latest?cb=20190312184206" alt="" referrerpolicy="no-referrer" loading="lazy" /></span>
+                <span class="bc-sword__play-pill">&#9654; SPLASH</span>
               </div>
               <div class="bc-sword__body">
                 <strong>Demon-Dweller Sword</strong>
-                <small>ANTI-MAGIC SHARING</small>
-                <p>Absorbs energy and shares Asta&rsquo;s Anti-Magic directly across the Black Bulls &amp; Yuno.</p>
+                <small>SHUKUMA &middot; BLACK SLASH</small>
+                <p>Absorbs magic, fires Anti-Magic flying slashes, and shares power across the Black Bulls &amp; Yuno.</p>
               </div>
-            </article>
-            <article class="bc-sword">
+            </button>
+
+            <button class="bc-sword" type="button" data-bc-fx="causality" title="Trigger Demon-Destroyer Sword: Causality Break official splash">
               <div class="bc-sword__img">
-                <img src="https://static.wikia.nocookie.net/blackclover/images/9/9d/Demon-Destroyer_Sword_neutralizes_Lilith_and_Nahamah.png/revision/latest?cb=20261024171614" data-bc-fallback="https://bclover.jp/assets/img/top/comics/comic29.jpg" alt="Demon-Destroyer Sword" referrerpolicy="no-referrer" loading="lazy" />
+                <img class="bc-sword__splash-img" src="https://static.wikia.nocookie.net/blackclover/images/9/9d/Demon-Destroyer_Sword_neutralizes_Lilith_and_Nahamah.png/revision/latest?cb=20261024171614" data-bc-fallback="https://bclover.jp/assets/img/top/comics/comic29.jpg" alt="Demon-Destroyer Sword Causality Break official S2 splash" referrerpolicy="no-referrer" loading="lazy" />
+                <img class="bc-sword__render-img" src="https://static.wikia.nocookie.net/blackclover/images/2/2f/Demon-Destroyer_Sword.png/revision/latest/scale-to-width-down/1200?cb=20261024202226" alt="" referrerpolicy="no-referrer" loading="lazy" />
+                <span class="bc-sword__weapon-badge" aria-hidden="true"><img src="https://static.wikia.nocookie.net/blackclover/images/2/2f/Demon-Destroyer_Sword.png/revision/latest/scale-to-width-down/1200?cb=20261024202226" alt="" referrerpolicy="no-referrer" loading="lazy" /></span>
+                <span class="bc-sword__play-pill">&#9654; SPLASH</span>
               </div>
               <div class="bc-sword__body">
                 <strong>Demon-Destroyer Sword</strong>
-                <small>CAUSALITY BREAK</small>
+                <small>METSUMA &middot; CAUSALITY BREAK</small>
                 <p>Severs the cause-and-effect of curses, poison, and supreme devil fields on impact.</p>
               </div>
-            </article>
-            <article class="bc-sword">
+            </button>
+
+            <button class="bc-sword" type="button" data-bc-fx="equinox" title="Trigger Demon-Slasher Katana: Infinite Slash Equinox official splash">
               <div class="bc-sword__img">
-                <img src="https://static.wikia.nocookie.net/blackclover/images/4/44/Demon-Slasher_Katana_with_Unite.png/revision/latest?cb=20220824145446" data-bc-fallback="https://bclover.jp/assets/img/top/comics/comic33.jpg" alt="Demon-Slasher Katana" referrerpolicy="no-referrer" loading="lazy" />
+                <img class="bc-sword__splash-img" src="https://static.wikia.nocookie.net/blackclover/images/3/34/Infinite_Slash_Equinox.png/revision/latest/scale-to-width-down/1200?cb=20220420195129" data-bc-fallback="https://static.wikia.nocookie.net/blackclover/images/4/44/Demon-Slasher_Katana_with_Unite.png/revision/latest?cb=20220824145446" alt="Demon-Slasher Katana Infinite Slash Equinox splash" referrerpolicy="no-referrer" loading="lazy" />
+                <img class="bc-sword__render-img" src="https://static.wikia.nocookie.net/blackclover/images/3/34/Demon-Slasher_Katana.png/revision/latest/scale-to-width-down/1200?cb=20210330141541" alt="" referrerpolicy="no-referrer" loading="lazy" />
+                <span class="bc-sword__weapon-badge" aria-hidden="true"><img src="https://static.wikia.nocookie.net/blackclover/images/3/34/Demon-Slasher_Katana.png/revision/latest/scale-to-width-down/1200?cb=20210330141541" alt="" referrerpolicy="no-referrer" loading="lazy" /></span>
+                <span class="bc-sword__play-pill">&#9654; SPLASH</span>
               </div>
               <div class="bc-sword__body">
                 <strong>Demon-Slasher Katana</strong>
-                <small>INFINITE SLASH &middot; ZETTEN</small>
-                <p>Captain Yami&rsquo;s blade. Cuts only what Asta chooses while keeping allies unharmed.</p>
+                <small>ZANMA &middot; INFINITE SLASH</small>
+                <p>Captain Yami&rsquo;s blade. Cuts only what Asta chooses while keeping allies completely unharmed.</p>
               </div>
-            </article>
+            </button>
           </div>
         </section>
 
@@ -27199,7 +27611,7 @@ html[data-page="etherealmber"][data-theme="dawn"] [data-zoom], html[data-page="e
           <li>Official video scenes embedded via YouTube (<code>youtube-nocookie.com</code>): Crunchyroll, Crunchyroll Dubs &amp; official Black Clover TV Anime channel.</li>
           <li>Genshin showcase &amp; leaderboards: <a href="https://enka.network/u/675891424/" target="_blank" rel="noopener noreferrer">Enka.Network</a> &amp; <a href="https://akasha.cv/profile/675891424" target="_blank" rel="noopener noreferrer">Akasha System</a> (UID <code>675891424</code> / <code>loxd_psy</code>).</li>
           <li>Genshin voice references: <a href="https://genshin-impact.fandom.com/wiki/Skirk/Voice-Overs" target="_blank" rel="noopener noreferrer">Genshin Impact Wiki (Fandom)</a> (CC-BY-SA text; &copy; HoYoverse).</li>
-          <li>CC0 Public Domain SFX (<a href="https://freesound.org/" target="_blank" rel="noopener noreferrer">Freesound</a>): <code>Greg_Surr</code> (Glass Shatter 1, #203368), <code>bevibeldesign</code> (Slow Motion Glass Shatter, #554565), <code>AlexLane</code> (Synth Bass Drop Impact, #475005), <code>C_Rogers</code> (Glass Shattering Hit, #349905), and <code>Merrick079</code> (Sword sound 2, #568169).</li>
+          <li>CC0 Public Domain SFX (<a href="https://freesound.org/" target="_blank" rel="noopener noreferrer">Freesound</a>): <code>Greg_Surr</code> (Glass Shatter 1, #203368), <code>bevibeldesign</code> (Slow Motion Glass Shatter, #554565), <code>AlexLane</code> (Synth Bass Drop Impact, #475005), <code>C_Rogers</code> (Glass Shattering Hit, #349905), <code>Merrick079</code> (Sword sound 2, #568169), <code>SamsterBirdies</code> (Sword draw unsheathe, #581594), <code>Vrymaa</code> (Sword &ndash; Unsheathe, #770035), and <code>JohnBuhr</code> (Sword_Clash 53, #326861).</li>
           <li><em>Atlas Translation</em> base: <strong>TWP &ndash; Translate Web Pages</strong> by <a href="https://github.com/FilipePS" target="_blank" rel="noopener noreferrer">FilipePS</a> (MPL-2.0); Elemental SVGs: <code>frzyc/genshin-optimizer</code> (MIT).</li>
           <li>Social profile views &amp; live status: <a href="https://guns.lol/loxdpsy" target="_blank" rel="noopener noreferrer">guns.lol/loxdpsy</a> &amp; Lanyard API.</li>
         </ul>
@@ -31351,8 +31763,11 @@ const CONFIG = {
         try {
           activePaimonAudio.onended = null;
           activePaimonAudio.onerror = null;
+          activePaimonAudio.muted = true;
           activePaimonAudio.pause();
           activePaimonAudio.currentTime = 0;
+          if (typeof activePaimonAudio.removeAttribute === 'function') activePaimonAudio.removeAttribute('src');
+          if (typeof activePaimonAudio.load === 'function') activePaimonAudio.load();
         } catch {}
         activePaimonAudio = null;
       }
@@ -43495,15 +43910,20 @@ const CONFIG = {
     const sfxPreloadCache = new Map();
     let sfxWarmed = false;
 
+    let skirkAudioGen = 0;
     function stopAllSkirkAudio() {
+      skirkAudioGen++;
       activeSkirkTimers.forEach((id) => { try { clearTimeout(id); } catch {} });
       activeSkirkTimers.clear();
       activeSkirkAudios.forEach((a) => {
         try {
           a.onended = null;
           a.onerror = null;
+          a.muted = true;
           a.pause();
           a.currentTime = 0;
+          if (typeof a.removeAttribute === 'function') a.removeAttribute('src');
+          if (typeof a.load === 'function') a.load();
         } catch {}
       });
       activeSkirkAudios.clear();
@@ -43539,6 +43959,7 @@ const CONFIG = {
       if (!urls || idx >= urls.length) return;
       if (window.GenshinSFX && typeof window.GenshinSFX.isEnabled === 'function' && !window.GenshinSFX.isEnabled()) return;
       if (idx === 0 && typeof window.__giStopAstaAudio === 'function') { try { window.__giStopAstaAudio(true); } catch {} }
+      const myGen = skirkAudioGen;
       const url = urls[idx];
       const a = createOnlineAudio(url, 0.94, 1);
       if (!a) return;
@@ -43546,27 +43967,31 @@ const CONFIG = {
       activeSkirkAudios.add(a);
       a.onended = () => {
         activeSkirkAudios.delete(a);
+        if (myGen !== skirkAudioGen) return;
         if (idx + 1 < urls.length) {
           const tid = setTimeout(() => {
             activeSkirkTimers.delete(tid);
-            playSkirkVoiceChain(urls, idx + 1);
+            if (myGen === skirkAudioGen) playSkirkVoiceChain(urls, idx + 1);
           }, 90);
           activeSkirkTimers.add(tid);
         }
       };
       a.onerror = () => {
+        if (myGen !== skirkAudioGen) { activeSkirkAudios.delete(a); return; }
         if (!retried && url.includes('?cb=')) {
           retried = true;
           a.src = url.split('?cb=')[0];
           const pr = a.play();
-          if (pr && typeof pr.catch === 'function') pr.catch(() => activeSkirkAudios.delete(a));
+          if (pr && typeof pr.then === 'function') pr.then(() => { if (myGen !== skirkAudioGen) { try { a.muted = true; a.pause(); } catch {} activeSkirkAudios.delete(a); } }).catch(() => activeSkirkAudios.delete(a));
         } else {
           activeSkirkAudios.delete(a);
         }
       };
       const p = a.play();
-      if (p && typeof p.catch === 'function') {
-        p.catch(() => activeSkirkAudios.delete(a));
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          if (myGen !== skirkAudioGen) { try { a.muted = true; a.pause(); } catch {} activeSkirkAudios.delete(a); }
+        }).catch(() => activeSkirkAudios.delete(a));
       }
     }
 
@@ -44932,6 +45357,21 @@ const CONFIG = {
         tx.objectStore(BC_IDB_STORE).put({ blob: file, name: file.name || (slot + '.mp3') }, slot);
       } catch {}
     }
+    async function clearBcAudioSlots() {
+      ['unite', 'liebe'].forEach((slot) => {
+        if (customAudioUrls[slot]) {
+          try { URL.revokeObjectURL(customAudioUrls[slot]); } catch {}
+          customAudioUrls[slot] = null;
+        }
+      });
+      customAudioUrl = null;
+      const db = await openBcAudioDb();
+      if (!db) return;
+      try {
+        const tx = db.transaction(BC_IDB_STORE, 'readwrite');
+        tx.objectStore(BC_IDB_STORE).clear();
+      } catch {}
+    }
     async function restoreBcAudioSlots() {
       if (typeof URL === 'undefined' || !URL.createObjectURL) return;
       const db = await openBcAudioDb();
@@ -44956,23 +45396,50 @@ const CONFIG = {
     restoreBcAudioSlots();
 
     // Verified CC0 Public Domain Freesound HQ previews (layered w/ WebAudio — zero AI)
+    // 100% Pure Metallic Sword & Sub-Impact CC0 SFX (Freesound) — ZERO Skirk glass crack/shatter!
     const BC_CC0_SFX = {
-      crack:   'https://cdn.freesound.org/previews/203/203368_3569783-hq.mp3',
-      shatter: 'https://cdn.freesound.org/previews/554/554565_8198141-hq.mp3',
-      tail:    'https://cdn.freesound.org/previews/349/349905_4557960-hq.mp3',
-      subDrop: 'https://cdn.freesound.org/previews/475/475005_2617886-hq.mp3',
-      sword:   'https://cdn.freesound.org/previews/568/568169_12735833-hq.mp3'
+      swordSlash: 'https://cdn.freesound.org/previews/568/568169_12735833-hq.mp3',
+      swordDraw:  'https://cdn.freesound.org/previews/581/581594_5487341-hq.mp3',
+      bladePull:  'https://cdn.freesound.org/previews/770/770035_13973196-hq.mp3',
+      swordClash: 'https://cdn.freesound.org/previews/326/326861_4077311-hq.mp3',
+      subDrop:    'https://cdn.freesound.org/previews/475/475005_2617886-hq.mp3'
     };
 
+    // Official Verified Black Clover Online Weapon Renders & Anime/Manga Splashes (Zero AI)
+    const BC_SWORD_ART = {
+      slayer:        'https://static.wikia.nocookie.net/blackclover/images/a/a3/Demon-Slayer_Sword.png/revision/latest?cb=20171114151754',
+      slayerSurf:    'https://static.wikia.nocookie.net/blackclover/images/c/c6/Asta_surfs_on_Demon-Slayer_Sword.png/revision/latest?cb=20210112155544',
+      dweller:       'https://static.wikia.nocookie.net/blackclover/images/a/a7/Demon-Dweller_Sword.png/revision/latest?cb=20190312184206',
+      dwellerUnite:  'https://static.wikia.nocookie.net/blackclover/images/4/4e/Demon-Dweller_Sword_with_Unite.png/revision/latest?cb=20210704213339',
+      destroyer:     'https://static.wikia.nocookie.net/blackclover/images/2/2f/Demon-Destroyer_Sword.png/revision/latest/scale-to-width-down/1200?cb=20261024202226',
+      destroyerS2:   'https://static.wikia.nocookie.net/blackclover/images/9/9d/Demon-Destroyer_Sword_neutralizes_Lilith_and_Nahamah.png/revision/latest?cb=20261024171614',
+      slasher:       'https://static.wikia.nocookie.net/blackclover/images/3/34/Demon-Slasher_Katana.png/revision/latest/scale-to-width-down/1200?cb=20210330141541',
+      slasherUnite:  'https://static.wikia.nocookie.net/blackclover/images/4/44/Demon-Slasher_Katana_with_Unite.png/revision/latest?cb=20220824145446',
+      meteorite:     'https://static.wikia.nocookie.net/blackclover/images/e/eb/Black_Meteorite.png/revision/latest/scale-to-width-down/1200?cb=20170502200324',
+      divider:       'https://static.wikia.nocookie.net/blackclover/images/1/15/Black_Divider.png/revision/latest/scale-to-width-down/1200?cb=20200128171354',
+      dividerLarge:  'https://static.wikia.nocookie.net/blackclover/images/1/1b/Black_Divider_largest.png/revision/latest?cb=20261024172414',
+      uniteS2:       'https://static.wikia.nocookie.net/blackclover/images/c/c8/Asta_united_with_Liebe.png/revision/latest/scale-to-width-down/1200?cb=20261017171453',
+      trueUnion:     'https://static.wikia.nocookie.net/blackclover/images/8/85/Black_Asta_after_completed_Unite.png/revision/latest?cb=20220810152807',
+      zetten:        'https://static.wikia.nocookie.net/blackclover/images/e/ed/Zetten.png/revision/latest?cb=20221003173758',
+      equinox:       'https://static.wikia.nocookie.net/blackclover/images/3/34/Infinite_Slash_Equinox.png/revision/latest/scale-to-width-down/1200?cb=20220420195129',
+      blackAsta:     'https://static.wikia.nocookie.net/blackclover/images/0/0c/Black_Asta.png/revision/latest?cb=20190304215704',
+      vol1:          'https://bclover.jp/assets/img/top/comics/comic1.jpg',
+      visual2:       'https://bclover.jp/assets/img/top/visual/visual2.jpg'
+    };
+
+    const BC_SPOKEN_MADADA = 'https://www.myinstants.com/media/sounds/asta-madada.mp3';
+
+    // Pure Spoken Asta & Liebe Voice Lines ONLY — ZERO songs, ZERO theme music, ZERO AI TTS!
     const BC_VOICES = {
       'asta-unite': {
         speaker: 'ASTA × LIEBE · UNITE!',
         ava: 'https://bclover.jp/assets/img/character/thum/main/asta.png',
-        line: '“UNITE!! Surpass your limits right here, right now!!”',
-        sub: '悪魔同化（ユナイト）!! · Real battle roar + Devil Union FX',
+        line: '“UNITE!! Surpass our limits right here, right now!!”',
+        sub: '悪魔同化（ユナイト）!! · Spoken Asta dialogue + Devil Union swords (no song)',
         urls: [
-          'https://www.myinstants.com/media/sounds/trimmedaudio3.mp3',
-          'https://www.myinstants.com/media/sounds/asta-madada.mp3'
+          'https://animeclipsraw.fr/Download/9724/?tmstv=1796552821',
+          'https://animeclipsraw.fr/Download/9724/',
+          BC_SPOKEN_MADADA
         ],
         localKey: 'unite',
         localPath: 'assets/audio/asta-unite.mp3',
@@ -44982,58 +45449,88 @@ const CONFIG = {
         speaker: 'ASTA · CV: GAKUTO KAJIWARA',
         ava: 'https://bclover.jp/assets/img/character/thum/main/asta.png',
         line: '“Not yet!! I’m not done yet!!”',
-        sub: 'まだまだまだだぁぁぁ!! (Mada mada madada!!) · Direct MP3',
-        urls: ['https://www.myinstants.com/media/sounds/asta-madada.mp3']
-      },
-      'asta-roar': {
-        speaker: 'ASTA · CV: GAKUTO KAJIWARA',
-        ava: 'https://bclover.jp/assets/img/character/thum/main/asta.png',
-        line: '“Uooooh!! Anti-Magic surge!!”',
-        sub: 'うおおおおおおっ!! · Direct anime battle cry MP3',
-        urls: [
-          'https://www.myinstants.com/media/sounds/trimmedaudio3.mp3',
-          'https://www.myinstants.com/media/sounds/asta-madada.mp3'
-        ]
+        sub: 'まだまだまだだぁぁぁ!! (Mada mada madada!!) · Spoken anime MP3',
+        urls: [BC_SPOKEN_MADADA]
       },
       'asta-cut1': {
-        speaker: 'ASTA · RAW ANIME CUT #1',
+        speaker: 'ASTA · CV: GAKUTO KAJIWARA',
         ava: 'https://bclover.jp/assets/img/character/thum/main/asta.png',
-        line: '“Surpass your limits — I won’t give up!!”',
-        sub: 'CV: Gakuto Kajiwara · Raw anime voice w/ MyInstants failover',
+        line: '“Right here, right now — surpass your limits!!”',
+        sub: '今ここで限界を超えろ!! · Raw spoken anime cut #1',
         urls: [
           'https://animeclipsraw.fr/Download/9724/?tmstv=1796552821',
-          'https://animeclipsraw.fr/Download/9726/?tmstv=1796552821',
-          'https://www.myinstants.com/media/sounds/asta-madada.mp3'
+          'https://animeclipsraw.fr/Download/9724/',
+          BC_SPOKEN_MADADA
         ]
       },
       'asta-cut2': {
-        speaker: 'ASTA · RAW ANIME CUT #2',
+        speaker: 'ASTA · CV: GAKUTO KAJIWARA',
         ava: 'https://bclover.jp/assets/img/character/thum/main/asta.png',
         line: '“My magic is never giving up!!”',
-        sub: 'CV: Gakuto Kajiwara · Raw anime batch w/ MyInstants failover',
+        sub: '諦めないのが俺の魔法だ!! · Raw spoken anime cut #2',
         urls: [
-          'https://animeclipsraw.fr/Download/9728/?tmstv=1796552821',
-          'https://animeclipsraw.fr/Download/9730/?tmstv=1796552821',
-          'https://animeclipsraw.fr/Download/9732/?tmstv=1796552821',
-          'https://www.myinstants.com/media/sounds/trimmedaudio3.mp3'
+          'https://animeclipsraw.fr/Download/9726/?tmstv=1796552821',
+          'https://animeclipsraw.fr/Download/9726/',
+          BC_SPOKEN_MADADA
         ]
       },
-      'black-rover': {
-        speaker: 'BLACK CLOVER · THEME DROP',
+      'asta-cut3': {
+        speaker: 'ASTA · CV: GAKUTO KAJIWARA',
         ava: 'https://bclover.jp/assets/img/character/thum/main/asta.png',
-        line: '“Black Rover” — Battle Surge Clip',
-        sub: 'Iconic Black Clover theme drop · Direct MP3',
-        urls: ['https://www.myinstants.com/media/sounds/black-rover.mp3']
+        line: '“Even without magic, I’ll become the Wizard King!!”',
+        sub: '魔力がなくても俺は魔法帝になる!! · Raw spoken anime cut #3',
+        urls: [
+          'https://animeclipsraw.fr/Download/9728/?tmstv=1796552821',
+          'https://animeclipsraw.fr/Download/9728/',
+          BC_SPOKEN_MADADA
+        ]
+      },
+      'asta-cut4': {
+        speaker: 'ASTA · CV: GAKUTO KAJIWARA',
+        ava: 'https://bclover.jp/assets/img/character/thum/main/asta.png',
+        line: '“Black Divider — cut through it all!!”',
+        sub: '断魔の剣・ブラックディバイダー!! · Raw spoken anime cut #4',
+        urls: [
+          'https://animeclipsraw.fr/Download/9730/?tmstv=1796552821',
+          'https://animeclipsraw.fr/Download/9730/',
+          BC_SPOKEN_MADADA
+        ],
+        fx: 'divider'
+      },
+      'asta-cut5': {
+        speaker: 'ASTA · CV: GAKUTO KAJIWARA',
+        ava: 'https://bclover.jp/assets/img/character/thum/main/asta.png',
+        line: '“Zetten — this ends right now!!”',
+        sub: '絶天――これで終わりだ!! · Raw spoken anime cut #5',
+        urls: [
+          'https://animeclipsraw.fr/Download/9732/?tmstv=1796552821',
+          'https://animeclipsraw.fr/Download/9732/',
+          BC_SPOKEN_MADADA
+        ],
+        fx: 'zetten'
       },
       'liebe-fifth': {
-        speaker: 'LIEBE · EN: BRYCE PAPENBROOK / JP: N. OKAMOTO',
+        speaker: 'LIEBE · JP: NOBUHIKO OKAMOTO / EN: BRYCE PAPENBROOK',
         ava: 'https://bclover.jp/assets/img/character/thum/main/liebe.png',
-        line: '“Within a fifth leaf resides a devil... Devil Union — let’s go, Asta.”',
-        sub: '五つ葉のクローバーには、悪魔が棲む――。 · Grimoire Resonance',
+        line: '“Within a fifth leaf resides a devil… Devil Union — let’s go, Asta.”',
+        sub: '五つ葉のクローバーには、悪魔が棲む――。 · Spoken Liebe slot',
         isLiebe: true,
         localKey: 'liebe',
         localPath: 'assets/audio/liebe-voice.mp3'
       }
+    };
+
+    const BC_SLASH_VOICE_MAP = {
+      grimoire:      'asta-cut3',
+      meteorite:     'asta-madada',
+      divider:       'asta-cut4',
+      dweller:       'asta-cut2',
+      causality:     'asta-cut1',
+      unite:         'asta-unite',
+      'true-union':  'asta-unite',
+      zetten:        'asta-cut5',
+      equinox:       'asta-cut4',
+      'wizard-king': 'asta-cut3'
     };
 
     const LIEBE_WHISPERS = [
@@ -45043,12 +45540,14 @@ const CONFIG = {
       { tag: 'DEMON-SLASHER · ZETTEN', line: '“Surpass your limits. Slice fate open!”', sub: '今ここで、限界を超えろ――絶天。' }
     ];
 
-    // Separate retention Sets (mirrors Skirk activeSkirkAudios):
-    // Voice lines are never GC'd mid-word and never interrupted by layered SFX!
+    // Strict Single-Voice Retention Sets (max 1 active voice at any instant; zero overlap on spam!)
     const activeAstaAudios = new Set();
     const activeAstaSfxAudios = new Set();
     const activeAstaSfxTimers = new Set();
+    const activeAstaGainNodes = new Set();
     let voicePlayGen = 0;
+    let sfxPlayGen = 0;
+    let loaderRunGen = 0;
     let activeVoBtn = null;
     let lastVoiceId = 'asta-madada';
     let toastHideTimer = null;
@@ -45076,6 +45575,35 @@ const CONFIG = {
       } catch { return null; }
     }
 
+    function trackBcGain(ctx, initialVol, maxLifeSec) {
+      const g = ctx.createGain();
+      const now = ctx.currentTime || 0;
+      g.gain.setValueAtTime(initialVol, now);
+      g.connect(ctx.destination);
+      activeAstaGainNodes.add(g);
+      const t = setTimeout(() => {
+        activeAstaSfxTimers.delete(t);
+        activeAstaGainNodes.delete(g);
+        try { g.disconnect(); } catch {}
+      }, Math.max(150, Math.round((maxLifeSec || 1.2) * 1000)));
+      activeAstaSfxTimers.add(t);
+      return g;
+    }
+
+    function hardKillAudio(a) {
+      if (!a) return;
+      try { if (typeof a.__bcAbort === 'function') { a.__bcAbort(); a.__bcAbort = null; } } catch {}
+      try { a.muted = true; } catch {}
+      try { a.pause(); } catch {}
+      try { a.currentTime = 0; } catch {}
+      try { a.onended = null; a.onerror = null; a.oncanplay = null; } catch {}
+      try {
+        if (typeof a.removeAttribute === 'function') a.removeAttribute('src');
+        else a.src = '';
+        if (typeof a.load === 'function') a.load();
+      } catch {}
+    }
+
     function createBcAudio(url, vol, rate) {
       const a = new Audio();
       try { a.referrerPolicy = 'no-referrer'; } catch {}
@@ -45090,8 +45618,9 @@ const CONFIG = {
 
     function playCc0Layer(url, vol, rate, delayMs) {
       if (!isSfxOn() || typeof Audio === 'undefined' || !url) return;
+      const mySfxGen = sfxPlayGen;
       const fire = () => {
-        if (!isSfxOn()) return;
+        if (!isSfxOn() || mySfxGen !== sfxPlayGen) return;
         try {
           const a = createBcAudio(url, vol, rate);
           activeAstaSfxAudios.add(a);
@@ -45099,7 +45628,11 @@ const CONFIG = {
           a.addEventListener('ended', done, { once: true });
           a.addEventListener('error', done, { once: true });
           const p = a.play();
-          if (p && typeof p.catch === 'function') p.catch(done);
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              if (mySfxGen !== sfxPlayGen) { hardKillAudio(a); activeAstaSfxAudios.delete(a); }
+            }).catch(done);
+          }
         } catch {}
       };
       if (delayMs > 0) {
@@ -45109,21 +45642,34 @@ const CONFIG = {
     }
 
     function stopAstaSfxLayers() {
+      sfxPlayGen++;
       activeAstaSfxTimers.forEach((t) => clearTimeout(t));
       activeAstaSfxTimers.clear();
-      activeAstaSfxAudios.forEach((a) => { try { a.pause(); a.currentTime = 0; } catch {} });
+      activeAstaSfxAudios.forEach((a) => hardKillAudio(a));
       activeAstaSfxAudios.clear();
+      activeAstaGainNodes.forEach((g) => {
+        try {
+          if (sfxCtx && g.gain) {
+            const now = sfxCtx.currentTime || 0;
+            if (typeof g.gain.cancelScheduledValues === 'function') g.gain.cancelScheduledValues(now);
+            g.gain.setValueAtTime(0.0001, now);
+          }
+          g.disconnect();
+        } catch {}
+      });
+      activeAstaGainNodes.clear();
     }
 
     function warmAstaAudio() {
       if (warmedOnce || typeof Audio === 'undefined') return;
       warmedOnce = true;
       [
-        'https://www.myinstants.com/media/sounds/asta-madada.mp3',
-        'https://www.myinstants.com/media/sounds/trimmedaudio3.mp3',
-        BC_CC0_SFX.subDrop,
-        BC_CC0_SFX.shatter,
-        BC_CC0_SFX.sword
+        BC_SPOKEN_MADADA,
+        BC_CC0_SFX.swordSlash,
+        BC_CC0_SFX.swordDraw,
+        BC_CC0_SFX.bladePull,
+        BC_CC0_SFX.swordClash,
+        BC_CC0_SFX.subDrop
       ].forEach((u) => {
         try {
           const a = new Audio();
@@ -45214,156 +45760,154 @@ const CONFIG = {
     }
 
     const BlackCloverSFX = {
-      riftOpen() {
-        const ctx = getAudioCtx();
-        if (ctx) {
-          try {
-            const now = ctx.currentTime;
-            const m = ctx.createGain();
-            m.gain.setValueAtTime(0.28, now);
-            m.connect(ctx.destination);
-            const vac = ctx.createOscillator(), vlp = ctx.createBiquadFilter(), vg = ctx.createGain();
-            vac.type = 'sawtooth';
-            vac.frequency.setValueAtTime(42, now);
-            vac.frequency.exponentialRampToValueAtTime(168, now + 0.54);
-            vlp.type = 'lowpass';
-            vlp.frequency.setValueAtTime(140, now);
-            vlp.frequency.exponentialRampToValueAtTime(980, now + 0.54);
-            vg.gain.setValueAtTime(0.001, now);
-            vg.gain.linearRampToValueAtTime(0.52, now + 0.42);
-            vg.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
-            vac.connect(vlp); vlp.connect(vg); vg.connect(m);
-            vac.start(now); vac.stop(now + 0.60);
-            synthSlash(ctx, m, now + 0.03, 2800, 320, 0.16, 0.55, 3.6);
-            synthSlash(ctx, m, now + 0.13, 3600, 420, 0.14, 0.50, 4.8);
-            synthSlash(ctx, m, now + 0.24, 3200, 260, 0.17, 0.58, 4.2);
-            synthSlash(ctx, m, now + 0.35, 4400, 480, 0.14, 0.52, 5.4);
-            synthCrackle(ctx, m, now + 0.06, 11, 0.48, 0.34);
-          } catch {}
-        }
-        playCc0Layer(BC_CC0_SFX.sword, 0.28, 0.88, 25);
-        playCc0Layer(BC_CC0_SFX.crack, 0.32, 0.78, 290);
-      },
-      riftShatter() {
-        const ctx = getAudioCtx();
-        if (ctx) {
-          try {
-            const now = ctx.currentTime;
-            const m = ctx.createGain();
-            m.gain.setValueAtTime(0.32, now);
-            m.connect(ctx.destination);
-            synthSub(ctx, m, now, 128, 24, 0.72, 0.90, 'sawtooth');
-            synthSub(ctx, m, now, 86, 28, 0.56, 0.75, 'sine');
-            const burst = ctx.createBufferSource();
-            burst.buffer = makeNoiseBuf(ctx, 0.36, (u) => Math.pow(1 - u, 1.9));
-            const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.setValueAtTime(1100, now);
-            const bg = ctx.createGain(); bg.gain.setValueAtTime(0.55, now); bg.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
-            burst.connect(hp); hp.connect(bg); bg.connect(m);
-            burst.start(now);
-            synthCrackle(ctx, m, now + 0.04, 14, 0.55, 0.36);
-          } catch {}
-        }
-        playCc0Layer(BC_CC0_SFX.subDrop, 0.48, 0.82, 0);
-        playCc0Layer(BC_CC0_SFX.shatter, 0.40, 0.84, 10);
-        playCc0Layer(BC_CC0_SFX.tail, 0.24, 0.88, 95);
-      },
       unite() {
+        stopAstaSfxLayers();
         const ctx = getAudioCtx();
         if (ctx) {
           try {
             const now = ctx.currentTime;
-            const m = ctx.createGain(); m.gain.setValueAtTime(0.30, now); m.connect(ctx.destination);
-            synthSub(ctx, m, now + 0.05, 138, 26, 0.68, 0.92, 'sawtooth');
-            [110, 130.81, 164.81].forEach((f, idx) => {
-              const o = ctx.createOscillator(), g = ctx.createGain();
-              o.type = idx === 0 ? 'triangle' : 'sine';
-              o.frequency.setValueAtTime(f, now + 0.06);
-              o.frequency.exponentialRampToValueAtTime(f * 0.96, now + 0.62);
-              g.gain.setValueAtTime(0.001, now + 0.05);
-              g.gain.linearRampToValueAtTime(0.16, now + 0.08);
-              g.gain.exponentialRampToValueAtTime(0.0008, now + 0.65);
-              o.connect(g); g.connect(m); o.start(now + 0.05); o.stop(now + 0.68);
-            });
-            synthSlash(ctx, m, now + 0.02, 3100, 290, 0.24, 0.62, 3.8);
-            synthSlash(ctx, m, now + 0.14, 2600, 240, 0.22, 0.54, 4.1);
-            synthCrackle(ctx, m, now + 0.04, 12, 0.48, 0.38);
+            const m = trackBcGain(ctx, 0.30, 0.95);
+            // Pure percussive Anti-Magic surge + twin metallic blade lock (NO musical chord!)
+            synthSub(ctx, m, now + 0.04, 136, 26, 0.64, 0.90, 'sawtooth');
+            synthSub(ctx, m, now + 0.04, 78, 22, 0.52, 0.68, 'sine');
+            synthSlash(ctx, m, now + 0.01, 3200, 310, 0.24, 0.62, 4.4);
+            synthSlash(ctx, m, now + 0.13, 2700, 260, 0.22, 0.54, 4.8);
+            synthCrackle(ctx, m, now + 0.05, 10, 0.44, 0.34);
           } catch {}
         }
-        playCc0Layer(BC_CC0_SFX.subDrop, 0.42, 0.84, 30);
-        playCc0Layer(BC_CC0_SFX.sword, 0.30, 0.82, 0);
+        playCc0Layer(BC_CC0_SFX.swordDraw, 0.30, 0.96, 0);
+        playCc0Layer(BC_CC0_SFX.swordClash, 0.34, 0.84, 75);
+        playCc0Layer(BC_CC0_SFX.subDrop, 0.38, 0.86, 40);
       },
       equinox() {
+        stopAstaSfxLayers();
         const ctx = getAudioCtx();
         if (ctx) {
           try {
             const now = ctx.currentTime;
-            const m = ctx.createGain(); m.gain.setValueAtTime(0.28, now); m.connect(ctx.destination);
-            for (let i = 0; i < 6; i++) synthSlash(ctx, m, now + i * 0.058, 4600 - i * 240, 520 + i * 40, 0.15, 0.48, 7.2);
-            synthSub(ctx, m, now + 0.34, 110, 32, 0.38, 0.68, 'sine');
-            synthCrackle(ctx, m, now + 0.08, 9, 0.42, 0.28);
+            const m = trackBcGain(ctx, 0.28, 0.90);
+            for (let i = 0; i < 5; i++) synthSlash(ctx, m, now + i * 0.056, 4800 - i * 260, 560 + i * 40, 0.16, 0.48, 7.6);
+            synthSub(ctx, m, now + 0.28, 114, 30, 0.40, 0.70, 'sine');
+            synthCrackle(ctx, m, now + 0.08, 8, 0.38, 0.26);
           } catch {}
         }
-        playCc0Layer(BC_CC0_SFX.sword, 0.28, 1.24, 0);
-        playCc0Layer(BC_CC0_SFX.crack, 0.28, 1.05, 310);
+        playCc0Layer(BC_CC0_SFX.bladePull, 0.32, 1.18, 0);
+        playCc0Layer(BC_CC0_SFX.swordSlash, 0.36, 1.22, 120);
+        playCc0Layer(BC_CC0_SFX.swordClash, 0.24, 1.16, 260);
       },
       zetten() {
+        stopAstaSfxLayers();
         const ctx = getAudioCtx();
         if (ctx) {
           try {
             const now = ctx.currentTime;
-            const m = ctx.createGain(); m.gain.setValueAtTime(0.32, now); m.connect(ctx.destination);
+            const m = trackBcGain(ctx, 0.32, 1.05);
+            // Quiet Hino Country ki-inhale -> explosive single katana draw
             const inh = ctx.createBufferSource();
-            inh.buffer = makeNoiseBuf(ctx, 0.11, (u) => Math.pow(u, 2.2));
+            inh.buffer = makeNoiseBuf(ctx, 0.14, (u) => Math.pow(u, 2.2));
             const bp = ctx.createBiquadFilter(); bp.type = 'bandpass';
-            bp.frequency.setValueAtTime(320, now); bp.frequency.exponentialRampToValueAtTime(2200, now + 0.10);
-            const ig = ctx.createGain(); ig.gain.setValueAtTime(0.45, now);
+            bp.frequency.setValueAtTime(300, now); bp.frequency.exponentialRampToValueAtTime(2400, now + 0.13);
+            const ig = ctx.createGain(); ig.gain.setValueAtTime(0.38, now);
             inh.connect(bp); bp.connect(ig); ig.connect(m); inh.start(now);
-            const hit = now + 0.11;
-            synthSub(ctx, m, hit, 195, 22, 0.66, 0.96, 'sawtooth');
-            synthSlash(ctx, m, hit, 5200, 180, 0.32, 0.78, 3.0);
-            synthCrackle(ctx, m, hit, 16, 0.50, 0.44);
+            const hit = now + 0.14;
+            synthSub(ctx, m, hit, 190, 22, 0.62, 0.94, 'sawtooth');
+            synthSlash(ctx, m, hit, 5400, 210, 0.32, 0.80, 3.6);
+            synthCrackle(ctx, m, hit, 12, 0.44, 0.38);
           } catch {}
         }
-        playCc0Layer(BC_CC0_SFX.subDrop, 0.48, 0.76, 105);
-        playCc0Layer(BC_CC0_SFX.shatter, 0.30, 0.94, 110);
+        playCc0Layer(BC_CC0_SFX.bladePull, 0.34, 1.04, 110);
+        playCc0Layer(BC_CC0_SFX.subDrop, 0.44, 0.78, 130);
+        playCc0Layer(BC_CC0_SFX.swordSlash, 0.34, 1.12, 145);
       },
       divider() {
+        stopAstaSfxLayers();
         const ctx = getAudioCtx();
         if (ctx) {
           try {
             const now = ctx.currentTime;
-            const m = ctx.createGain(); m.gain.setValueAtTime(0.30, now); m.connect(ctx.destination);
-            synthSub(ctx, m, now, 98, 24, 0.62, 0.88, 'sawtooth');
-            synthSlash(ctx, m, now, 1650, 130, 0.36, 0.74, 2.2);
-            synthSlash(ctx, m, now + 0.10, 2200, 190, 0.28, 0.52, 2.9);
-            synthCrackle(ctx, m, now + 0.04, 8, 0.34, 0.28);
+            const m = trackBcGain(ctx, 0.30, 0.85);
+            synthSub(ctx, m, now, 98, 24, 0.60, 0.88, 'sawtooth');
+            synthSlash(ctx, m, now, 1650, 130, 0.36, 0.74, 2.4);
+            synthSlash(ctx, m, now + 0.10, 2200, 190, 0.28, 0.54, 3.0);
+            synthCrackle(ctx, m, now + 0.04, 8, 0.32, 0.26);
           } catch {}
         }
-        playCc0Layer(BC_CC0_SFX.sword, 0.36, 0.68, 0);
+        playCc0Layer(BC_CC0_SFX.swordSlash, 0.38, 0.68, 0);
+        playCc0Layer(BC_CC0_SFX.subDrop, 0.32, 0.74, 45);
+      },
+      dweller() {
+        stopAstaSfxLayers();
+        const ctx = getAudioCtx();
+        if (ctx) {
+          try {
+            const now = ctx.currentTime;
+            const m = trackBcGain(ctx, 0.28, 0.85);
+            synthSlash(ctx, m, now, 2800, 260, 0.26, 0.66, 3.4);
+            synthSlash(ctx, m, now + 0.12, 3400, 320, 0.24, 0.58, 4.2);
+            synthSub(ctx, m, now + 0.05, 116, 34, 0.44, 0.68, 'sine');
+          } catch {}
+        }
+        playCc0Layer(BC_CC0_SFX.swordDraw, 0.28, 1.14, 0);
+        playCc0Layer(BC_CC0_SFX.swordSlash, 0.34, 0.96, 85);
+      },
+      causality() {
+        stopAstaSfxLayers();
+        const ctx = getAudioCtx();
+        if (ctx) {
+          try {
+            const now = ctx.currentTime;
+            const m = trackBcGain(ctx, 0.30, 0.90);
+            // Demon-Destroyer heavy downward plant + steel ring dampening magic
+            synthSub(ctx, m, now, 142, 24, 0.66, 0.92, 'sawtooth');
+            synthSlash(ctx, m, now, 2400, 180, 0.28, 0.60, 5.0);
+            synthCrackle(ctx, m, now + 0.06, 12, 0.46, 0.34);
+          } catch {}
+        }
+        playCc0Layer(BC_CC0_SFX.swordClash, 0.38, 0.72, 0);
+        playCc0Layer(BC_CC0_SFX.subDrop, 0.44, 0.80, 20);
+      },
+      meteorite() {
+        stopAstaSfxLayers();
+        const ctx = getAudioCtx();
+        if (ctx) {
+          try {
+            const now = ctx.currentTime;
+            const m = trackBcGain(ctx, 0.30, 0.85);
+            synthSub(ctx, m, now, 160, 28, 0.55, 0.86, 'sawtooth');
+            synthSlash(ctx, m, now, 2200, 180, 0.34, 0.72, 2.8);
+            synthSlash(ctx, m, now + 0.11, 3800, 340, 0.24, 0.58, 4.0);
+          } catch {}
+        }
+        playCc0Layer(BC_CC0_SFX.swordSlash, 0.36, 0.90, 0);
+        playCc0Layer(BC_CC0_SFX.subDrop, 0.40, 0.88, 60);
       },
       swordDraw() {
+        stopAstaSfxLayers();
         const ctx = getAudioCtx();
-        if (!ctx) return;
-        try {
-          const now = ctx.currentTime;
-          const m = ctx.createGain(); m.gain.setValueAtTime(0.18, now); m.connect(ctx.destination);
-          synthSlash(ctx, m, now, 3400, 1450, 0.22, 0.52, 8.5);
-          synthSub(ctx, m, now, 110, 48, 0.18, 0.28, 'sine');
-        } catch {}
+        if (ctx) {
+          try {
+            const now = ctx.currentTime;
+            const m = trackBcGain(ctx, 0.22, 0.60);
+            synthSlash(ctx, m, now, 3400, 1380, 0.24, 0.54, 8.2);
+            synthSub(ctx, m, now, 112, 46, 0.18, 0.28, 'sine');
+          } catch {}
+        }
+        playCc0Layer(BC_CC0_SFX.bladePull, 0.30, 1.0, 0);
       },
       grimoireTick() {
         const ctx = getAudioCtx();
         if (!ctx) return;
         try {
           const now = ctx.currentTime;
-          const o = ctx.createOscillator(), g = ctx.createGain();
+          const m = trackBcGain(ctx, 0.085, 0.14);
+          const o = ctx.createOscillator();
           o.type = 'triangle';
           o.frequency.setValueAtTime(480, now); o.frequency.exponentialRampToValueAtTime(160, now + 0.045);
-          g.gain.setValueAtTime(0.085, now); g.gain.exponentialRampToValueAtTime(0.0008, now + 0.05);
-          o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.055);
+          m.gain.setValueAtTime(0.085, now); m.gain.exponentialRampToValueAtTime(0.0008, now + 0.05);
+          o.connect(m); o.start(now); o.stop(now + 0.055);
         } catch {}
       },
-      play(kind) { if (typeof this[kind] === 'function') this[kind](); else this.unite(); }
+      play(kind) { if (typeof this[kind] === 'function') this[kind](); else this.divider(); }
     };
     window.BlackCloverSFX = BlackCloverSFX;
 
@@ -45398,7 +45942,7 @@ const CONFIG = {
         if (loadBtn) {
           loadBtn.setAttribute('data-slot', clip && clip.isLiebe ? 'liebe' : 'unite');
           const hasSaved = Boolean(clip && clip.isLiebe ? (customAudioUrls.liebe || customAudioUrl) : customAudioUrls.unite);
-          loadBtn.textContent = hasSaved ? '♪ Replace .mp3' : (clip && clip.isLiebe ? '♪ Save Liebe .mp3' : '♪ Save “Unite!” .mp3');
+          loadBtn.textContent = hasSaved ? '🎙 Replace Spoken .mp3' : (clip && clip.isLiebe ? '🎙 Save Liebe .mp3' : '🎙 Save “Unite!” .mp3');
         }
       }
       toast.hidden = false;
@@ -45408,14 +45952,13 @@ const CONFIG = {
       }
     }
 
-    function stopAstaAudio(hideToast) {
+    function stopAstaAudio(hideToast, keepSfx) {
       voicePlayGen++;
       clearTimeout(voSafetyTimer);
-      activeAstaAudios.forEach((a) => {
-        try { a.pause(); a.currentTime = 0; } catch {}
-      });
+      voSafetyTimer = null;
+      activeAstaAudios.forEach((a) => hardKillAudio(a));
       activeAstaAudios.clear();
-      if (hideToast) stopAstaSfxLayers();
+      if (keepSfx !== true) stopAstaSfxLayers();
       if (activeVoBtn && activeVoBtn.classList) { activeVoBtn.classList.remove('is-playing'); activeVoBtn = null; }
       const eq = byId('asta-toast-eq'); if (eq && eq.classList) eq.classList.remove('is-playing');
       const leq = byId('asta-loader-eq'); if (leq && leq.classList) leq.classList.remove('is-playing');
@@ -45433,20 +45976,33 @@ const CONFIG = {
         if (onAllFail) onAllFail();
         return;
       }
-      const url = urls[idx];
-      const a = createBcAudio(url, 0.94, 1);
-      activeAstaAudios.add(a);
+      // Guarantee mathematically that NO prior voice remains alive alongside this one
+      if (activeAstaAudios.size > 0) {
+        activeAstaAudios.forEach((prev) => hardKillAudio(prev));
+        activeAstaAudios.clear();
+      }
 
+      const url = urls[idx];
+      const a = createBcAudio(url, 0.95, 1);
       let settled = false;
       let started = false;
+      let playingNow = false;
       let readyTimer = null;
+      let stallTimer = null;
+
+      a.__bcAbort = () => {
+        settled = true;
+        clearTimeout(readyTimer);
+        clearTimeout(stallTimer);
+      };
+      activeAstaAudios.add(a);
 
       const scheduleSafety = () => {
         clearTimeout(voSafetyTimer);
         if (gen !== voicePlayGen || settled) return;
         const waitMs = (Number.isFinite(a.duration) && a.duration > 0)
-          ? Math.max(4500, Math.ceil((a.duration - (a.currentTime || 0) + 4.0) * 1000))
-          : 24000;
+          ? Math.max(3800, Math.ceil((a.duration - (a.currentTime || 0) + 2.5) * 1000))
+          : 18000;
         voSafetyTimer = setTimeout(() => {
           if (gen !== voicePlayGen || settled) return;
           if (a.ended || a.paused) finishClean();
@@ -45457,6 +46013,7 @@ const CONFIG = {
         if (settled) return;
         settled = true;
         clearTimeout(readyTimer);
+        clearTimeout(stallTimer);
         clearTimeout(voSafetyTimer);
         activeAstaAudios.delete(a);
         if (gen !== voicePlayGen) return;
@@ -45477,9 +46034,10 @@ const CONFIG = {
         if (settled) return;
         settled = true;
         clearTimeout(readyTimer);
+        clearTimeout(stallTimer);
         clearTimeout(voSafetyTimer);
-        try { a.pause(); } catch {}
         activeAstaAudios.delete(a);
+        hardKillAudio(a);
         if (gen !== voicePlayGen) return;
         playVoiceChain(urls, idx + 1, gen, clip, onOk, onAllFail);
       };
@@ -45493,28 +46051,46 @@ const CONFIG = {
       });
       a.addEventListener('timeupdate', () => {
         if (gen !== voicePlayGen || settled) return;
+        if ((a.currentTime || 0) > 0.02) { playingNow = true; clearTimeout(stallTimer); }
         setToastProgress(a.currentTime || 0, a.duration);
       });
       a.addEventListener('waiting', () => { clearTimeout(voSafetyTimer); });
-      a.addEventListener('playing', () => { if (gen === voicePlayGen && !settled) scheduleSafety(); });
+      a.addEventListener('playing', () => {
+        if (gen !== voicePlayGen || settled) { hardKillAudio(a); activeAstaAudios.delete(a); return; }
+        playingNow = true;
+        clearTimeout(stallTimer);
+        scheduleSafety();
+      });
 
       const triggerPlay = () => {
         if (started || settled || gen !== voicePlayGen) return;
         started = true;
         clearTimeout(readyTimer);
         try { a.currentTime = 0; } catch {}
+        // Pre-play stall watchdog: if a remote clip hangs before producing audio, fail over cleanly
+        if (idx + 1 < urls.length) {
+          stallTimer = setTimeout(() => {
+            if (!playingNow && !settled && gen === voicePlayGen && (a.readyState == null || a.readyState < 3)) {
+              failNext();
+            }
+          }, 2400);
+        }
         const p = a.play();
         if (p && typeof p.then === 'function') {
           p.then(() => {
             if (settled || gen !== voicePlayGen) {
-              try { a.pause(); } catch {}
+              hardKillAudio(a);
               activeAstaAudios.delete(a);
               return;
             }
+            playingNow = true;
+            clearTimeout(stallTimer);
             scheduleSafety();
             if (onOk) onOk(url);
           }).catch(failNext);
         } else {
+          playingNow = true;
+          clearTimeout(stallTimer);
           scheduleSafety();
           if (onOk) onOk(url);
         }
@@ -45523,7 +46099,7 @@ const CONFIG = {
       if (a.readyState >= 2) triggerPlay();
       else {
         a.addEventListener('canplay', triggerPlay, { once: true });
-        readyTimer = setTimeout(triggerPlay, 380);
+        readyTimer = setTimeout(triggerPlay, 320);
       }
     }
 
@@ -45552,8 +46128,8 @@ const CONFIG = {
         else if (customAudioUrl) list.push(customAudioUrl);
         if (localRepoAudio.liebe) list.push(clip.localPath);
         if (!list.length) {
-          BlackCloverSFX.unite();
-          showVoToast(clip, 'Anti-Magic SFX', 4400);
+          BlackCloverSFX.swordDraw();
+          showVoToast(clip, 'Load Liebe .mp3 below for spoken line', 4800);
           setTimeout(() => {
             if (gen === voicePlayGen && activeVoBtn && activeVoBtn.classList) {
               activeVoBtn.classList.remove('is-playing');
@@ -45562,25 +46138,36 @@ const CONFIG = {
           }, 720);
           return;
         }
-        showVoToast(clip);
-        playVoiceChain(list, 0, gen, clip, () => showVoToast(clip, 'Real Clip'), () => {
-          BlackCloverSFX.unite();
-          showVoToast(clip, 'Anti-Magic SFX', 4200);
+        showVoToast(clip, 'Saved Liebe VO');
+        playVoiceChain(list, 0, gen, clip, () => showVoToast(clip, 'Saved Liebe VO'), () => {
+          BlackCloverSFX.swordDraw();
+          showVoToast(clip, 'Sword draw SFX', 4200);
         });
         return;
       }
 
       const urls = [];
-      if (id === 'asta-unite' && customAudioUrls.unite) urls.push(customAudioUrls.unite);
-      else if (id === 'asta-unite' && customAudioUrl) urls.push(customAudioUrl);
+      const hasCustomUnite = (id === 'asta-unite') && Boolean(customAudioUrls.unite);
+      if (hasCustomUnite) urls.push(customAudioUrls.unite);
       if (clip.localKey && localRepoAudio[clip.localKey]) urls.push(clip.localPath);
       if (clip.urls) urls.push(...clip.urls);
 
-      showVoToast(clip);
-      playVoiceChain(urls, 0, gen, clip, null, () => {
-        BlackCloverSFX.play(clip.fx || 'unite');
-        showVoToast(clip, 'SFX fallback', 4000);
-      });
+      showVoToast(clip, hasCustomUnite ? 'Saved “Unite!” VO' : 'Spoken JP VO');
+      playVoiceChain(
+        urls,
+        0,
+        gen,
+        clip,
+        (usedUrl) => {
+          if (id === 'asta-unite' && usedUrl === BC_SPOKEN_MADADA) {
+            showVoToast(clip, 'Playing Asta “Madada!” · Save exact “Unite!” .mp3 below');
+          }
+        },
+        () => {
+          BlackCloverSFX.play(clip.fx || 'swordDraw');
+          showVoToast(clip, 'Sword SFX only', 3800);
+        }
+      );
     }
     window.__giPlayAstaVoice = playAstaVoice;
 
@@ -45667,8 +46254,9 @@ const CONFIG = {
       ctx.restore();
     }
 
-    // Skirk-Style Fullscreen Anti-Magic Rift & Shatter Loader (#asta-loader-veil)
-    let loaderActive = false, loaderCleanup = null, loaderRaf = 0, loaderIdx = 0;
+    // Authentic Black Clover Anime Cut-In Loader (#asta-loader-veil, ~4.05s, ZERO Skirk rift/shatter!)
+    let loaderActive = false, loaderRaf = 0, loaderIdx = 0, loaderCleanup = null;
+    const isRm = () => (typeof reducedMotion === 'function' ? Boolean(reducedMotion()) : Boolean(reducedMotion));
 
     function drawClover5(ctx, cx, cy, r, rot, fill, stroke, lw) {
       ctx.save();
@@ -45705,51 +46293,85 @@ const CONFIG = {
       ctx.lineTo(x2, y2);
       ctx.strokeStyle = color;
       ctx.lineWidth = lw;
-      ctx.lineCap = 'miter';
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
       ctx.stroke();
       ctx.restore();
     }
 
-    const isRm = () => (typeof reducedMotion === 'function' ? Boolean(reducedMotion()) : Boolean(reducedMotion));
-
-    // SLOW, Authentic Black Clover Anime Cut-In Loader (~4.05s, NOT a Skirk void-shatter clone!)
-    // 0.00-0.24 (~0.97s): Five-Leaf Grimoire Seal awakens slowly + Liebe line
-    // 0.24-0.56 (~1.30s): Dual Asta x Liebe official Studio Pierrot anime cut-in panels slam in & HOLD clearly
-    // 0.56-0.84 (~1.13s): Impact frame + UNITE!! banner + real Asta Unite voice line!
-    // 0.84-1.00 (~0.65s): Giant Demon-Slayer Sumi-e Broadsword diagonal curtain wipe
     function playAstaLoader(onCommit) {
-      if (loaderActive && typeof loaderCleanup === 'function') loaderCleanup();
-      loaderActive = true;
+      // HARD STOP: always end any active loader run AND any playing Asta voice/SFX before starting!
+      const myLoaderGen = ++loaderRunGen;
+      if (loaderActive && typeof loaderCleanup === 'function') loaderCleanup(true);
+      stopAstaAudio(true);
       if (typeof window.__giStopPaimonAudio === 'function') { try { window.__giStopPaimonAudio(true); } catch {} }
       if (typeof window.__giStopSkirkAudio === 'function') { try { window.__giStopSkirkAudio(); } catch {} }
+      loaderActive = true;
 
       const canvas = byId('asta-rift-canvas'), whisper = byId('asta-rift-whisper');
       const tagEl = byId('asta-rift-tag'), qEl = byId('asta-loader-quote'), subEl = byId('asta-rift-sub');
       const avaEl = byId('asta-loader-liebe-img');
       const fill = byId('asta-loader-bar-fill'), pctEl = byId('asta-loader-pct'), eq = byId('asta-loader-eq');
       const audioBtn = byId('asta-loader-audio-btn'), skipBtn = byId('asta-loader-skip-btn');
+      const swL = byId('asta-ld-sword-l'), swR = byId('asta-ld-sword-r'), uSplash = byId('asta-ld-unite-splash');
 
+      // Rotate real spoken Asta × Liebe dialogue & real online sword pairs each launch (zero songs!)
       const DUAL_EXCHANGES = [
         {
           liebeTag: 'LIEBE · FIVE-LEAF DEVIL',
           liebeLine: '“Devil Union — let’s go, Asta.”',
           liebeSub: '悪魔同化（ユナイト）――行くぞ、アスタ。',
           astaTag: 'ASTA × LIEBE · UNITE!!',
-          astaLine: '“UNITE!! My magic is never giving up!!”',
-          astaSub: '悪魔同化（ユナイト）!! 諦めないのが俺の魔法だ!!'
+          astaLine: '“UNITE!! Surpass our limits right here, right now!!”',
+          astaSub: '悪魔同化（ユナイト）!! 今ここで限界を超えろ!!',
+          voId: 'asta-unite',
+          swordL: BC_SWORD_ART.slayer,
+          swordR: BC_SWORD_ART.slasherUnite,
+          splash: BC_SWORD_ART.uniteS2
         },
         {
           liebeTag: 'LIEBE · EQUAL CONTRACT',
-          liebeLine: '“We fight as equals — show them our Anti-Magic!”',
-          liebeSub: '対等の契約だ――俺たちの反魔法を見せてやろう。',
-          astaTag: 'ASTA × LIEBE · UNITE!!',
-          astaLine: '“UNITE!! Surpass our limits right here, right now!!”',
-          astaSub: '悪魔同化（ユナイト）!! 今ここで限界を超えろ!!'
+          liebeLine: '“We fight as equals — draw Demon-Dweller!”',
+          liebeSub: '対等の契約だ――宿魔の剣を抜くぞ。',
+          astaTag: 'ASTA · CV: GAKUTO KAJIWARA',
+          astaLine: '“My magic is never giving up!!”',
+          astaSub: '諦めないのが俺の魔法だ!!',
+          voId: 'asta-cut2',
+          swordL: BC_SWORD_ART.slayer,
+          swordR: BC_SWORD_ART.dweller,
+          splash: BC_SWORD_ART.dividerLarge
+        },
+        {
+          liebeTag: 'LIEBE · ANTI-MAGIC DEVIL',
+          liebeLine: '“Sever every spell — Causality Break!”',
+          liebeSub: '全ての魔法を断ち切る――因果解放。',
+          astaTag: 'ASTA · CV: GAKUTO KAJIWARA',
+          astaLine: '“Not yet!! I’m not done yet!!”',
+          astaSub: 'まだまだまだだぁぁぁ!!',
+          voId: 'asta-madada',
+          swordL: BC_SWORD_ART.destroyer,
+          swordR: BC_SWORD_ART.slasher,
+          splash: BC_SWORD_ART.destroyerS2
+        },
+        {
+          liebeTag: 'LIEBE · SWORN BROTHER',
+          liebeLine: '“One breath. One draw. Show them Zetten!”',
+          liebeSub: '一息、一閃――絶天を見せてやれ。',
+          astaTag: 'ASTA × LIEBE · WIZARD KING',
+          astaLine: '“Even without magic, I’ll become the Wizard King!!”',
+          astaSub: '魔力がなくても俺は魔法帝になる!!',
+          voId: 'asta-cut3',
+          swordL: BC_SWORD_ART.slasherUnite,
+          swordR: BC_SWORD_ART.dwellerUnite,
+          splash: BC_SWORD_ART.trueUnion
         }
       ];
       const pair = DUAL_EXCHANGES[loaderIdx % DUAL_EXCHANGES.length];
       loaderIdx++;
 
+      if (swL) swL.src = pair.swordL;
+      if (swR) swR.src = pair.swordR;
+      if (uSplash) uSplash.src = pair.splash;
       if (tagEl && tagEl.firstElementChild) tagEl.firstElementChild.textContent = pair.liebeTag;
       if (qEl) qEl.textContent = pair.liebeLine;
       if (subEl) subEl.textContent = pair.liebeSub;
@@ -45774,32 +46396,38 @@ const CONFIG = {
       };
 
       const playLoaderLiebeVoice = () => {
-        if (!isSfxOn()) return;
+        if (myLoaderGen !== loaderRunGen || !isSfxOn()) return;
+        // Stop any residual audio before firing Liebe's line + sword unsheathe
+        stopAstaAudio(true);
+        const gen = voicePlayGen;
         BlackCloverSFX.swordDraw();
         const liebeSrc = customAudioUrls.liebe || customAudioUrl || (localRepoAudio.liebe ? 'assets/audio/liebe-voice.mp3' : null);
         if (liebeSrc) {
           if (eq && eq.classList) eq.classList.add('is-playing');
-          playVoiceChain([liebeSrc], 0, ++voicePlayGen, BC_VOICES['liebe-fifth'] || { speaker: 'LIEBE' });
+          playVoiceChain([liebeSrc], 0, gen, BC_VOICES['liebe-fifth'] || { speaker: 'LIEBE' });
         }
       };
 
       let astaVoFired = false;
       const playLoaderAstaVoice = () => {
-        if (astaVoFired) return;
+        if (myLoaderGen !== loaderRunGen || astaVoFired) return;
         astaVoFired = true;
         if (tagEl && tagEl.firstElementChild) tagEl.firstElementChild.textContent = pair.astaTag;
         if (qEl) qEl.textContent = pair.astaLine;
         if (subEl) subEl.textContent = pair.astaSub;
         if (avaEl) avaEl.src = 'https://bclover.jp/assets/img/character/thum/main/asta.png';
         if (!isSfxOn()) return;
+        // HARD STOP previous voice (e.g. Liebe or prior spam click) before starting new spoken line!
+        stopAstaAudio(false);
+        const gen = voicePlayGen;
         BlackCloverSFX.unite();
         if (eq && eq.classList) eq.classList.add('is-playing');
-        const uClip = BC_VOICES['asta-unite'] || BC_VOICES['asta-roar'];
+        const uClip = BC_VOICES[pair.voId] || BC_VOICES['asta-unite'] || BC_VOICES['asta-madada'];
         const list = [];
-        if (customAudioUrls.unite) list.push(customAudioUrls.unite);
-        if (localRepoAudio.unite) list.push('assets/audio/asta-unite.mp3');
+        if (pair.voId === 'asta-unite' && customAudioUrls.unite) list.push(customAudioUrls.unite);
+        if (pair.voId === 'asta-unite' && localRepoAudio.unite) list.push('assets/audio/asta-unite.mp3');
         if (uClip && uClip.urls) list.push(...uClip.urls);
-        if (list.length) playVoiceChain(list, 0, ++voicePlayGen, uClip);
+        if (list.length) playVoiceChain(list, 0, gen, uClip);
       };
 
       playLoaderLiebeVoice();
@@ -45811,15 +46439,15 @@ const CONFIG = {
       if (canvas) { canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr); }
       if (ctx) { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
 
-      const RAYS = Array.from({ length: 76 }, (_, i) => ({
-        angle: (i / 76) * Math.PI * 2 + (Math.sin(i * 11.7) * 0.04),
-        inner: 0.24 + (i % 5) * 0.055,
-        width: (i % 7 === 0) ? 4.4 : (i % 3 === 0 ? 2.4 : 1.15),
+      const RAYS = Array.from({ length: 72 }, (_, i) => ({
+        angle: (i / 72) * Math.PI * 2 + (Math.sin(i * 11.7) * 0.04),
+        inner: 0.25 + (i % 5) * 0.055,
+        width: (i % 7 === 0) ? 4.2 : (i % 3 === 0 ? 2.2 : 1.1),
         crimson: (i % 4 === 0),
         gold: (i % 13 === 0),
         speed: 0.55 + (i % 6) * 0.14
       }));
-      const DROPS = Array.from({ length: 52 }, (_, i) => ({
+      const DROPS = Array.from({ length: 48 }, (_, i) => ({
         ang: ((i * 137.5) % 360) * (Math.PI / 180),
         spd: 200 + (i % 9) * 85,
         r: 2.2 + (i % 5) * 2.0,
@@ -45828,7 +46456,6 @@ const CONFIG = {
         delay: 0.18 + (i % 9) * 0.045
       }));
 
-      // FIXED: call isRm() instead of testing function reference truthiness!
       const DURATION = isRm() ? 820 : 4050;
       let startTs = null;
       let cutinTriggered = false;
@@ -45840,6 +46467,8 @@ const CONFIG = {
       const onSkip = (e) => { if (e && e.stopPropagation) e.stopPropagation(); cleanup(true); };
       const onAudioClick = (e) => {
         if (e && e.stopPropagation) e.stopPropagation();
+        if (myLoaderGen !== loaderRunGen) return;
+        stopAstaAudio(false);
         astaVoFired = false;
         playLoaderAstaVoice();
       };
@@ -45857,6 +46486,7 @@ const CONFIG = {
         loaderActive = false;
         if (loaderRaf && typeof cancelAnimationFrame === 'function') { cancelAnimationFrame(loaderRaf); loaderRaf = 0; }
         timers.forEach((t) => clearTimeout(t));
+        timers.length = 0;
         document.removeEventListener('keydown', onKey);
         if (skipBtn) skipBtn.removeEventListener('click', onSkip);
         if (audioBtn) audioBtn.removeEventListener('click', onAudioClick);
@@ -45871,44 +46501,45 @@ const CONFIG = {
         if (ctx) ctx.clearRect(0, 0, vw, vh);
         if (eq && eq.classList) eq.classList.remove('is-playing');
         fireCommit();
-        if (isSkip) stopAstaAudio(false);
+        if (isSkip) stopAstaAudio(true);
         loaderCleanup = null;
       };
       loaderCleanup = cleanup;
 
-      timers.push(setTimeout(() => cleanup(false), DURATION + 950));
+      timers.push(setTimeout(() => { if (myLoaderGen === loaderRunGen) cleanup(false); }, DURATION + 950));
 
       const tick = (now) => {
-        if (!loaderActive) return;
+        if (!loaderActive || myLoaderGen !== loaderRunGen) return;
         if (startTs === null) startTs = now;
         const p = Math.min(1, Math.max(0, (now - startTs) / DURATION));
         const pct = Math.round(p * 100);
         if (fill) fill.style.width = pct + '%';
         if (pctEl) pctEl.textContent = pct + '%';
 
-        // Phase 2 (~0.90s): Dual Asta x Liebe anime cut-in panels slam in & hold
+        // Phase 2 (~0.90s): Dual Asta x Liebe cut-in panels + real crossed Anti-Magic swords slam in
         if (!cutinTriggered && p >= 0.22) {
           cutinTriggered = true;
           if (loaderEl) {
             loaderEl.classList.add('is-phase-cutin', 'is-impact');
-            timers.push(setTimeout(() => { if (loaderEl) loaderEl.classList.remove('is-impact'); }, 95));
+            timers.push(setTimeout(() => { if (loaderEl && myLoaderGen === loaderRunGen) loaderEl.classList.remove('is-impact'); }, 95));
           }
+          if (isSfxOn()) playCc0Layer(BC_CC0_SFX.swordClash, 0.26, 0.92, 0);
           fireCommit();
         }
-        // Phase 2B (~2.15s): UNITE!! title banner + real Asta Unite voice line!
+        // Phase 2B (~2.15s): UNITE!! title banner + official S2 splash + pure spoken Asta voice!
         if (!uniteTriggered && p >= 0.53) {
           uniteTriggered = true;
           if (loaderEl) {
             loaderEl.classList.add('is-phase-unite', 'is-impact');
-            timers.push(setTimeout(() => { if (loaderEl) loaderEl.classList.remove('is-impact'); }, 95));
+            timers.push(setTimeout(() => { if (loaderEl && myLoaderGen === loaderRunGen) loaderEl.classList.remove('is-impact'); }, 95));
           }
           playLoaderAstaVoice();
         }
-        // Phase 3 (~3.40s): Demon-Slayer diagonal sumi-e broadsword curtain wipe
+        // Phase 3 (~3.40s): Dual Anti-Magic broadsword sweep wipe (metallic slash only — preserves voice!)
         if (!wipeTriggered && p >= 0.84) {
           wipeTriggered = true;
           if (loaderEl) loaderEl.classList.add('is-phase-wipe');
-          if (isSfxOn()) BlackCloverSFX.play('divider');
+          if (isSfxOn()) playCc0Layer(BC_CC0_SFX.swordSlash, 0.28, 0.72, 0);
         }
 
         if (ctx) {
@@ -45916,38 +46547,38 @@ const CONFIG = {
           const cx = vw * 0.5, cy = vh * 0.46;
           const maxR = Math.hypot(vw, vh) * 0.68;
 
-          // Concentric manga speedlines
-          const rayAlpha = p < 0.84 ? Math.min(0.84, p * 2.8) : Math.max(0, (1 - p) / 0.16);
+          // Concentric Shonen manga speedlines (crimson, gold, ink-white)
+          const rayAlpha = p < 0.84 ? Math.min(0.76, p * 2.5) : Math.max(0, (1 - p) / 0.16);
           ctx.save();
           ctx.translate(cx, cy);
           for (let i = 0; i < RAYS.length; i++) {
             const r = RAYS[i];
-            const pulse = 1 + Math.sin(p * 20 * r.speed + i) * 0.07;
+            const pulse = 1 + Math.sin(p * 18 * r.speed + i) * 0.06;
             const r0 = maxR * r.inner * pulse;
             const r1 = maxR * 1.15;
-            const ang = r.angle + p * 0.09;
-            const hw = (r.width / maxR) * 1.25;
+            const ang = r.angle + p * 0.08;
+            const hw = (r.width / maxR) * 1.2;
             ctx.beginPath();
             ctx.moveTo(Math.cos(ang) * r0, Math.sin(ang) * r0);
             ctx.lineTo(Math.cos(ang - hw) * r1, Math.sin(ang - hw) * r1);
             ctx.lineTo(Math.cos(ang + hw) * r1, Math.sin(ang + hw) * r1);
             ctx.closePath();
             ctx.fillStyle = r.gold
-              ? 'rgba(216,179,76,' + (rayAlpha * 0.44).toFixed(3) + ')'
+              ? 'rgba(216,179,76,' + (rayAlpha * 0.42).toFixed(3) + ')'
               : (r.crimson
-                  ? 'rgba(196,0,2,' + (rayAlpha * 0.54).toFixed(3) + ')'
-                  : 'rgba(255,248,240,' + (rayAlpha * 0.20).toFixed(3) + ')');
+                  ? 'rgba(196,0,2,' + (rayAlpha * 0.50).toFixed(3) + ')'
+                  : 'rgba(255,248,240,' + (rayAlpha * 0.16).toFixed(3) + ')');
             ctx.fill();
           }
           ctx.restore();
 
-          // Orbiting arcane seal ring during awakening & Unite hold
+          // Orbiting five-leaf grimoire seal ring during awakening & Unite hold
           if (p < 0.86) {
-            const sa = p < 0.15 ? p / 0.15 : (p > 0.78 ? (0.86 - p) / 0.08 : 0.85);
+            const sa = p < 0.15 ? p / 0.15 : (p > 0.78 ? (0.86 - p) / 0.08 : 0.84);
             const sr = Math.min(vw, vh) * (0.18 + (p >= 0.53 ? 0.09 : 0.03) * Math.sin(p * Math.PI));
             ctx.save();
             ctx.translate(cx, cy);
-            ctx.rotate(p * 3.1);
+            ctx.rotate(p * 2.8);
             ctx.setLineDash([12, 8]);
             ctx.beginPath();
             ctx.arc(0, 0, sr, 0, Math.PI * 2);
@@ -45958,39 +46589,39 @@ const CONFIG = {
             ctx.restore();
           }
 
-          // Crackling crimson Anti-Magic lightning arcs between Asta & Liebe bands
+          // Anti-Magic crimson lightning arcs between crossed swords
           if (p >= 0.20 && p <= 0.86) {
             const boltA = Math.sin(((p - 0.20) / 0.66) * Math.PI);
-            const count = p >= 0.53 ? 6 : 3;
+            const count = p >= 0.53 ? 5 : 3;
             for (let b = 0; b < count; b++) {
-              const bx0 = vw * (0.10 + (b / count) * 0.80);
-              const by0 = vh * (0.26 + ((b % 2) * 0.06));
-              const bx1 = vw * (0.16 + (b / count) * 0.72);
-              const by1 = vh * (0.68 - ((b % 2) * 0.08));
-              drawJaggedBolt(ctx, bx0, by0, bx1, by1, 20 + b * 3, 8, 'rgba(255,44,48,' + (boltA * 0.68).toFixed(3) + ')', 2.4);
-              drawJaggedBolt(ctx, bx0, by0, bx1, by1, 10, 8, 'rgba(255,244,214,' + (boltA * 0.52).toFixed(3) + ')', 0.9);
+              const bx0 = vw * (0.12 + (b / count) * 0.76);
+              const by0 = vh * (0.28 + ((b % 2) * 0.06));
+              const bx1 = vw * (0.18 + (b / count) * 0.68);
+              const by1 = vh * (0.66 - ((b % 2) * 0.08));
+              drawJaggedBolt(ctx, bx0, by0, bx1, by1, 18 + b * 3, 7, 'rgba(255,44,48,' + (boltA * 0.62).toFixed(3) + ')', 2.2);
+              drawJaggedBolt(ctx, bx0, by0, bx1, by1, 9, 7, 'rgba(255,244,214,' + (boltA * 0.46).toFixed(3) + ')', 0.9);
             }
           }
 
-          // Expanding Five-Leaf shockwave rings on awakening, cut-in, and UNITE!! slam
+          // Five-Leaf ink shockwaves on awakening, cut-in, and UNITE!! slam
           const pulses = [0.05, 0.23, 0.54, 0.64];
           for (let pi = 0; pi < pulses.length; pi++) {
             const lp = (p - pulses[pi]) / 0.28;
             if (lp > 0 && lp < 1) {
               const rad = 36 + lp * maxR * 0.76;
-              const al = (1 - lp) * 0.78;
+              const al = (1 - lp) * 0.74;
               ctx.save();
               ctx.beginPath();
               ctx.arc(cx, cy, rad, 0, Math.PI * 2);
               ctx.strokeStyle = pi >= 2 ? 'rgba(244,214,124,' + al.toFixed(3) + ')' : 'rgba(196,0,2,' + al.toFixed(3) + ')';
-              ctx.lineWidth = Math.max(1.2, (1 - lp) * 8);
+              ctx.lineWidth = Math.max(1.2, (1 - lp) * 7.5);
               ctx.stroke();
-              drawClover5(ctx, cx, cy, rad * 0.28, lp * 1.4, null, 'rgba(255,60,64,' + (al * 0.62).toFixed(3) + ')', 2);
+              drawClover5(ctx, cx, cy, rad * 0.28, lp * 1.3, null, 'rgba(255,60,64,' + (al * 0.58).toFixed(3) + ')', 2);
               ctx.restore();
             }
           }
 
-          // Ballistic sumi-e ink splatter droplets
+          // Sumi-e Anti-Magic ink droplets
           for (let i = 0; i < DROPS.length; i++) {
             const d = DROPS[i];
             const lp = (p - d.delay) / 0.52;
@@ -45998,7 +46629,7 @@ const CONFIG = {
             const dist = d.spd * (1 - Math.pow(1 - lp, 2.2));
             const x = cx + Math.cos(d.ang) * dist;
             const y = cy + Math.sin(d.ang) * dist;
-            const al = (1 - lp) * 0.88;
+            const al = (1 - lp) * 0.85;
             ctx.save();
             ctx.translate(x, y);
             ctx.rotate(d.ang);
@@ -46011,22 +46642,16 @@ const CONFIG = {
             ctx.restore();
           }
 
-          // Phase 3 Demon-Slayer Sumi-e Diagonal Ink-Brush Broadsword Wipe (0.83 -> 1.0)
+          // Phase 3 crisp ink trail fade matching the sweeping real sword renders
           if (p >= 0.83) {
             const wp = (p - 0.83) / 0.17;
-            const ease = wp < 0.5 ? 2 * wp * wp : 1 - Math.pow(-2 * wp + 2, 2) / 2;
             ctx.save();
             ctx.translate(cx, cy);
             ctx.rotate(-0.18);
-            const slashW = maxR * 2.4;
-            const slashH = (1 - Math.abs(ease - 0.5) * 1.85) * Math.max(100, vh * 0.26);
-            const sweepX = -slashW * 0.55 + ease * slashW * 1.1;
-            ctx.fillStyle = 'rgba(6,4,6,' + (1 - wp * 0.85).toFixed(3) + ')';
-            ctx.fillRect(sweepX - slashW * 0.5, -slashH * 0.5, slashW, slashH);
-            ctx.fillStyle = 'rgba(255,36,42,' + (1 - wp).toFixed(3) + ')';
-            ctx.fillRect(-maxR, -slashH * 0.5 - 6, maxR * 2, 7);
-            ctx.fillRect(-maxR, slashH * 0.5 - 1, maxR * 2, 7);
-            ctx.fillStyle = 'rgba(255,236,166,' + ((1 - wp) * 0.94).toFixed(3) + ')';
+            const trailH = (1 - Math.abs(wp - 0.5) * 1.8) * Math.max(48, vh * 0.14);
+            ctx.fillStyle = 'rgba(196,0,2,' + ((1 - wp) * 0.72).toFixed(3) + ')';
+            ctx.fillRect(-maxR, -trailH * 0.5, maxR * 2, trailH);
+            ctx.fillStyle = 'rgba(255,240,186,' + ((1 - wp) * 0.92).toFixed(3) + ')';
             ctx.fillRect(-maxR, -2.5, maxR * 2, 5);
             ctx.restore();
             if (loaderEl) loaderEl.style.opacity = String(Math.max(0, 1 - Math.max(0, (wp - 0.36) / 0.64)).toFixed(3));
@@ -46043,16 +46668,18 @@ const CONFIG = {
     }
     window.__giPlayAstaLoader = playAstaLoader;
 
-    // 8 COMPLETELY DISTINCT Slow Attack & Form Splash Effects (#bc-slash-overlay)
+    // 10 COMPLETELY DISTINCT Slow Black Clover Sword & Official Splash Effects (#bc-slash-overlay, ZERO Skirk VFX!)
     const FX_META = {
-      grimoire:      { main: 'FIVE-LEAF GRIMOIRE',  sub: 'Anti-Magic Awakening · 五つ葉の魔導書', dur: 2100, dual: false, artL: 'https://bclover.jp/assets/img/character/full/main/asta.png', sfx: 'divider' },
-      meteorite:     { main: 'BLACK METEORITE',     sub: 'Black Asta · ブラックメテオライト',    dur: 2150, dual: false, artL: 'https://static.wikia.nocookie.net/blackclover/images/0/0c/Black_Asta.png/revision/latest?cb=20190304215704', sfx: 'divider' },
-      unite:         { main: 'DEVIL UNION',         sub: 'Unite! · 悪魔同化（ユナイト）',       dur: 2350, dual: true,  artL: 'https://bclover.jp/assets/img/character/full/main/asta.png', artR: 'https://bclover.jp/assets/img/character/full/main/liebe.png', sfx: 'unite' },
-      'true-union':  { main: 'TRUE DEVIL UNION',    sub: '5-Horned Full Sync · 真・悪魔同化',   dur: 2500, dual: true,  artL: 'https://bclover.jp/assets/img/character/full/main/asta.png', artR: 'https://bclover.jp/assets/img/character/full/main/liebe.png', sfx: 'unite' },
-      zetten:        { main: 'ZETTEN',              sub: 'Sky-Severing Iaido · 絶天',           dur: 2250, dual: false, artL: 'https://bclover.jp/assets/img/character/full/main/asta.png', sfx: 'equinox' },
-      equinox:       { main: 'INFINITE SLASH',      sub: 'Equinox · 無斬（エクイノクス）',       dur: 2300, dual: false, artL: 'https://bclover.jp/assets/img/character/full/main/asta.png', sfx: 'equinox' },
-      'wizard-king': { main: '29TH WIZARD KING',    sub: 'Beyond Never Giving Up · 魔法帝',     dur: 2550, dual: true,  artL: 'https://bclover.jp/assets/img/character/full/main/asta.png', artR: 'https://bclover.jp/assets/img/character/full/main/liebe.png', sfx: 'unite' },
-      divider:       { main: 'BLACK DIVIDER',       sub: 'Demon-Slayer Cleave · 断魔',          dur: 2100, dual: false, artL: 'https://bclover.jp/assets/img/character/full/main/asta.png', sfx: 'divider' }
+      grimoire:      { main: 'FIVE-LEAF GRIMOIRE',  sub: 'Anti-Magic Awakening · 五つ葉の魔導書', dur: 2150, dual: false, artL: 'https://bclover.jp/assets/img/character/full/main/asta.png', splash: BC_SWORD_ART.vol1,         splashFb: BC_SWORD_ART.visual2, sword: BC_SWORD_ART.slayer,       swordFb: BC_SWORD_ART.divider,      sfx: 'swordDraw' },
+      meteorite:     { main: 'BLACK METEORITE',     sub: 'Demon-Slayer · ブラックメテオライト',  dur: 2200, dual: false, artL: BC_SWORD_ART.blackAsta,                                        splash: BC_SWORD_ART.meteorite,    splashFb: BC_SWORD_ART.visual2, sword: BC_SWORD_ART.slayer,       swordFb: BC_SWORD_ART.slayerSurf,   sfx: 'meteorite' },
+      divider:       { main: 'BLACK DIVIDER',       sub: 'Demon-Slayer Cleave · 断魔の剣',       dur: 2250, dual: false, artL: 'https://bclover.jp/assets/img/character/full/main/asta.png', splash: BC_SWORD_ART.dividerLarge, splashFb: BC_SWORD_ART.divider, sword: BC_SWORD_ART.slayer,       swordFb: BC_SWORD_ART.divider,      sfx: 'divider' },
+      dweller:       { main: 'BLACK SLASH',         sub: 'Demon-Dweller Sword · 宿魔の剣',       dur: 2200, dual: false, artL: 'https://bclover.jp/assets/img/character/full/main/asta.png', splash: BC_SWORD_ART.dwellerUnite, splashFb: BC_SWORD_ART.dweller, sword: BC_SWORD_ART.dweller,      swordFb: BC_SWORD_ART.dwellerUnite, sfx: 'dweller' },
+      causality:     { main: 'CAUSALITY BREAK',     sub: 'Demon-Destroyer Sword · 滅魔・因果解放', dur: 2250, dual: false, artL: 'https://bclover.jp/assets/img/character/full/main/asta.png', splash: BC_SWORD_ART.destroyerS2,  splashFb: BC_SWORD_ART.destroyer, sword: BC_SWORD_ART.destroyer,  swordFb: BC_SWORD_ART.destroyerS2,  sfx: 'causality' },
+      unite:         { main: 'DEVIL UNION',         sub: 'Unite! · 悪魔同化（ユナイト）',       dur: 2400, dual: true,  artL: 'https://bclover.jp/assets/img/character/full/main/asta.png', artR: 'https://bclover.jp/assets/img/character/full/main/liebe.png', splash: BC_SWORD_ART.uniteS2,      splashFb: BC_SWORD_ART.visual2, sword: BC_SWORD_ART.slayer,       sword2: BC_SWORD_ART.dweller,      sfx: 'unite' },
+      'true-union':  { main: 'TRUE DEVIL UNION',    sub: '5-Horned Full Sync · 真・悪魔同化',   dur: 2550, dual: true,  artL: 'https://bclover.jp/assets/img/character/full/main/asta.png', artR: 'https://bclover.jp/assets/img/character/full/main/liebe.png', splash: BC_SWORD_ART.trueUnion,    splashFb: BC_SWORD_ART.uniteS2, sword: BC_SWORD_ART.destroyer,    sword2: BC_SWORD_ART.slasherUnite, sfx: 'unite' },
+      zetten:        { main: 'ZETTEN',              sub: 'Sky-Severing Iaido · 絶天',           dur: 2300, dual: false, artL: 'https://bclover.jp/assets/img/character/full/main/asta.png', splash: BC_SWORD_ART.zetten,       splashFb: BC_SWORD_ART.slasher, sword: BC_SWORD_ART.slasher,      swordFb: BC_SWORD_ART.slasherUnite, sfx: 'zetten' },
+      equinox:       { main: 'INFINITE SLASH',      sub: 'Demon-Slasher Equinox · 斬魔・無限斬り', dur: 2350, dual: false, artL: 'https://bclover.jp/assets/img/character/full/main/asta.png', splash: BC_SWORD_ART.equinox,    splashFb: BC_SWORD_ART.slasherUnite, sword: BC_SWORD_ART.slasherUnite, swordFb: BC_SWORD_ART.slasher, sfx: 'equinox' },
+      'wizard-king': { main: '29TH WIZARD KING',    sub: 'Beyond Never Giving Up · 魔法帝',     dur: 2600, dual: true,  artL: 'https://bclover.jp/assets/img/character/full/main/asta.png', artR: 'https://bclover.jp/assets/img/character/full/main/liebe.png', splash: BC_SWORD_ART.visual2,      splashFb: BC_SWORD_ART.uniteS2, sword: BC_SWORD_ART.slayer,       sword2: BC_SWORD_ART.slasherUnite, sfx: 'unite' }
     };
     let slashTimer = null, slashRaf = 0, slashSubTimers = [];
 
@@ -46061,18 +46688,44 @@ const CONFIG = {
       const overlay = byId('bc-slash-overlay'), canvas = byId('bc-slash-canvas');
       const kMain = byId('bc-slash-kanji-main'), kSub = byId('bc-slash-kanji-sub');
       const artL = byId('bc-slash-art-l'), artR = byId('bc-slash-art-r');
+      const bgSplash = byId('bc-slash-bg-splash'), sw1 = byId('bc-slash-sword'), sw2 = byId('bc-slash-sword-2');
       if (!overlay) return;
 
       const rm = isRm();
-      const DUR = rm ? 560 : (meta.dur || 2250);
+      const DUR = rm ? 580 : (meta.dur || 2300);
       overlay.setAttribute('data-fx', k);
       if (overlay.style && overlay.style.setProperty) {
         overlay.style.setProperty('--bc-fx-dur', (DUR / 1000).toFixed(2) + 's');
       }
       if (kMain) kMain.textContent = meta.main;
       if (kSub) kSub.textContent = meta.sub;
-      BlackCloverSFX.play(meta.sfx || k);
 
+      // Wire official anime/manga splash backdrop & real online sword render(s)
+      if (bgSplash) {
+        bgSplash.onerror = () => {
+          if (meta.splashFb && bgSplash.src !== meta.splashFb) bgSplash.src = meta.splashFb;
+          bgSplash.onerror = null;
+        };
+        bgSplash.src = meta.splash || BC_SWORD_ART.uniteS2;
+        bgSplash.hidden = false;
+      }
+      if (sw1) {
+        sw1.onerror = () => {
+          if (meta.swordFb && sw1.src !== meta.swordFb) sw1.src = meta.swordFb;
+          sw1.onerror = null;
+        };
+        sw1.src = meta.sword || BC_SWORD_ART.slayer;
+        sw1.hidden = false;
+      }
+      if (sw2) {
+        if (meta.sword2) {
+          sw2.onerror = () => { sw2.hidden = true; sw2.onerror = null; };
+          sw2.src = meta.sword2;
+          sw2.hidden = false;
+        } else {
+          sw2.hidden = true;
+        }
+      }
       if (artL) {
         artL.onerror = () => { artL.src = 'https://bclover.jp/assets/img/character/full/main/asta.png'; artL.onerror = null; };
         artL.src = meta.artL || 'https://bclover.jp/assets/img/character/full/main/asta.png';
@@ -46083,20 +46736,25 @@ const CONFIG = {
         artR.hidden = !meta.dual;
       }
 
-      // Trigger real Asta Unite voice on dual Union / Wizard King strikes when not silent
-      if (!silentVoice && (k === 'unite' || k === 'true-union' || k === 'wizard-king') && isSfxOn()) {
-        const clip = BC_VOICES['asta-unite'] || BC_VOICES['asta-roar'];
+      // Stop prior voice when launching directly (non-silent), play pure metallic sword SFX + ONE pure spoken Asta line (NO songs!)
+      if (!silentVoice && isSfxOn()) {
+        if (typeof window.__giStopPaimonAudio === 'function') { try { window.__giStopPaimonAudio(true); } catch {} }
+        if (typeof window.__giStopSkirkAudio === 'function') { try { window.__giStopSkirkAudio(); } catch {} }
+        stopAstaAudio(false);
+        const voKey = BC_SLASH_VOICE_MAP[k] || 'asta-madada';
+        const clip = BC_VOICES[voKey] || BC_VOICES['asta-madada'];
         if (clip) {
-          stopAstaAudio(false);
-          lastVoiceId = 'asta-unite';
+          lastVoiceId = voKey;
           const list = [];
-          if (customAudioUrls.unite) list.push(customAudioUrls.unite);
-          if (localRepoAudio.unite) list.push('assets/audio/asta-unite.mp3');
+          if (voKey === 'asta-unite' && customAudioUrls.unite) list.push(customAudioUrls.unite);
+          if (voKey === 'asta-unite' && localRepoAudio.unite) list.push('assets/audio/asta-unite.mp3');
           if (clip.urls) list.push(...clip.urls);
-          showVoToast(clip);
-          playVoiceChain(list, 0, voicePlayGen, clip);
+          const gen = voicePlayGen;
+          showVoToast(clip, 'Spoken JP VO');
+          playVoiceChain(list, 0, gen, clip);
         }
       }
+      BlackCloverSFX.play(meta.sfx || k);
 
       clearTimeout(slashTimer);
       slashSubTimers.forEach((t) => clearTimeout(t));
@@ -46109,21 +46767,19 @@ const CONFIG = {
       overlay.classList.add('is-flash', 'is-kanji', 'is-cutin');
 
       if (k === 'zetten') {
-        // Delayed iaido impact flash after silent tension hold!
         slashSubTimers.push(setTimeout(() => {
           overlay.classList.add('is-invert-frame');
           slashSubTimers.push(setTimeout(() => overlay.classList.remove('is-invert-frame'), 110));
         }, Math.round(DUR * 0.28)));
       } else {
         overlay.classList.add('is-invert-frame');
-        slashSubTimers.push(setTimeout(() => overlay.classList.remove('is-invert-frame'), 85));
+        slashSubTimers.push(setTimeout(() => overlay.classList.remove('is-invert-frame'), 80));
         slashSubTimers.push(setTimeout(() => {
           overlay.classList.add('is-invert-frame');
-          slashSubTimers.push(setTimeout(() => overlay.classList.remove('is-invert-frame'), 65));
+          slashSubTimers.push(setTimeout(() => overlay.classList.remove('is-invert-frame'), 60));
         }, Math.round(DUR * 0.22)));
       }
 
-      // Hold the cut-in art ribbon visibly for ~78% of duration before sliding out!
       slashSubTimers.push(setTimeout(() => {
         overlay.classList.remove('is-cutin');
         overlay.classList.add('is-cutin-out');
@@ -46147,7 +46803,7 @@ const CONFIG = {
 
         const cx = vw * 0.5, cy = vh * 0.5;
         const maxR = Math.hypot(vw, vh) * 0.68;
-        const pts = Array.from({ length: 54 }, (_, i) => ({
+        const pts = Array.from({ length: 50 }, (_, i) => ({
           a: ((i * 137.508) % 360) * Math.PI / 180,
           spd: 160 + (i % 9) * 90,
           sz: 2.5 + (i % 6) * 2.2,
@@ -46163,18 +46819,15 @@ const CONFIG = {
           ctx.clearRect(0, 0, vw, vh);
 
           if (k === 'grimoire') {
-            // STAGE 01 — Golden-Crimson Arcane Grimoire Seal + Floating Five-Leaf Petals + Rising Sword Beam
+            // FIVE-LEAF GRIMOIRE — Golden-Crimson Seal + Orbiting Five-Leaf Clovers
             const rad = Math.min(vw, vh) * (0.20 + Math.sin(p * Math.PI) * 0.22);
-            ctx.save();
-            ctx.translate(cx, cy);
-            ctx.rotate(p * 1.8);
+            ctx.save(); ctx.translate(cx, cy); ctx.rotate(p * 1.8);
             ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI * 2);
             ctx.strokeStyle = 'rgba(232,190,94,' + (env * 0.82).toFixed(3) + ')'; ctx.lineWidth = 3; ctx.stroke();
             ctx.setLineDash([14, 7, 3, 7]);
             ctx.beginPath(); ctx.arc(0, 0, rad * 1.24, 0, Math.PI * 2);
             ctx.strokeStyle = 'rgba(196,0,2,' + (env * 0.72).toFixed(3) + ')'; ctx.lineWidth = 2.2; ctx.stroke();
             ctx.setLineDash([]);
-            // Inner pentagram geometry
             ctx.beginPath();
             for (let s = 0; s <= 5; s++) {
               const a = (s * 4 * Math.PI) / 5 - Math.PI / 2;
@@ -46184,14 +46837,13 @@ const CONFIG = {
             ctx.strokeStyle = 'rgba(244,214,124,' + (env * 0.65).toFixed(3) + ')'; ctx.lineWidth = 1.6; ctx.stroke();
             ctx.restore();
             drawClover5(ctx, cx, cy, rad * 0.56, -p * 1.2, 'rgba(14,8,10,' + (env * 0.42).toFixed(3) + ')', 'rgba(220,24,28,' + (env * 0.86).toFixed(3) + ')', 2.4);
-            // Floating orbiting gold/crimson clover motes
-            for (let i = 0; i < 20; i++) {
-              const ang = (i / 20) * Math.PI * 2 + p * 2.2;
+            for (let i = 0; i < 18; i++) {
+              const ang = (i / 18) * Math.PI * 2 + p * 2.2;
               const rr = rad * (0.65 + (i % 4) * 0.34);
               drawClover5(ctx, cx + Math.cos(ang) * rr, cy + Math.sin(ang) * rr, 7 + (i % 3) * 3, ang, 'rgba(232,190,94,' + (env * 0.55).toFixed(3) + ')', null);
             }
           } else if (k === 'meteorite') {
-            // STAGE 02 — High-Speed Conical 3D Spiral Tunnel + Crimson Meteor Drill Rings + Flying Debris
+            // BLACK METEORITE — Conical Crimson-Obsidian Spiral Jet + Flying Ink Debris
             ctx.save(); ctx.translate(cx, cy);
             for (let r = 0; r < 10; r++) {
               const rp = (p * 2.4 + r / 10) % 1;
@@ -46200,51 +46852,78 @@ const CONFIG = {
               ctx.beginPath();
               ctx.ellipse(0, 0, rad, rad * 0.62, rp * 1.6 - 0.4, 0, Math.PI * 2);
               ctx.strokeStyle = r % 2 === 0 ? 'rgba(255,28,36,' + a.toFixed(3) + ')' : 'rgba(12,6,10,' + (a * 0.95).toFixed(3) + ')';
-              ctx.lineWidth = 2 + rp * 8;
-              ctx.stroke();
+              ctx.lineWidth = 2 + rp * 8; ctx.stroke();
             }
-            // Spiraling vortex arms
             for (let arm = 0; arm < 8; arm++) {
               ctx.beginPath();
               const baseA = (arm / 8) * Math.PI * 2 + p * 5.2;
-              for (let s = 0; s < 18; s++) {
-                const sf = s / 17;
-                const rr = 18 + sf * maxR * 0.95;
-                const ang = baseA + sf * 2.1;
+              for (let s = 0; s < 16; s++) {
+                const sf = s / 15, rr = 18 + sf * maxR * 0.95, ang = baseA + sf * 2.0;
                 const x = Math.cos(ang) * rr, y = Math.sin(ang) * rr;
                 if (s === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
               }
               ctx.strokeStyle = arm % 2 === 0 ? 'rgba(255,40,46,' + (env * 0.65).toFixed(3) + ')' : 'rgba(255,244,218,' + (env * 0.28).toFixed(3) + ')';
-              ctx.lineWidth = arm % 2 === 0 ? 4 : 1.5;
-              ctx.stroke();
+              ctx.lineWidth = arm % 2 === 0 ? 4 : 1.5; ctx.stroke();
             }
             ctx.restore();
-            // Streaking angular rock debris
-            for (let i = 0; i < 30; i++) {
-              const d = pts[i];
-              const dist = d.spd * 1.4 * Math.pow(p, 0.8);
+            for (let i = 0; i < 28; i++) {
+              const d = pts[i], dist = d.spd * 1.35 * Math.pow(p, 0.8);
               ctx.save(); ctx.translate(cx + Math.cos(d.a) * dist, cy + Math.sin(d.a) * dist); ctx.rotate(d.rot + p * 6);
               ctx.fillStyle = i % 3 === 0 ? 'rgba(255,42,46,' + (env * 0.85).toFixed(3) + ')' : 'rgba(16,10,14,' + (env * 0.88).toFixed(3) + ')';
               ctx.fillRect(-d.sz, -d.sz * 0.55, d.sz * 2.2, d.sz * 1.1);
               ctx.restore();
             }
+          } else if (k === 'dweller') {
+            // DEMON-DWELLER: BLACK SLASH — Flying Horizontal Crimson-Obsidian Crescent Waves + Ally Share Threads
+            for (let w = 0; w < 3; w++) {
+              const wp = Math.max(0, Math.min(1, p * 1.45 - w * 0.16));
+              const xOff = (0.5 - wp) * vw * 1.25;
+              const wa = Math.sin(wp * Math.PI) * env;
+              ctx.save(); ctx.translate(cx + xOff, cy + (w - 1) * 56);
+              ctx.beginPath(); ctx.arc(0, 0, Math.min(vw, vh) * 0.34, Math.PI * 0.62, Math.PI * 1.38);
+              ctx.strokeStyle = 'rgba(255,34,40,' + (wa * 0.86).toFixed(3) + ')'; ctx.lineWidth = 22 * wa; ctx.lineCap = 'round'; ctx.stroke();
+              ctx.beginPath(); ctx.arc(0, 0, Math.min(vw, vh) * 0.34, Math.PI * 0.64, Math.PI * 1.36);
+              ctx.strokeStyle = 'rgba(8,4,6,' + (wa * 0.96).toFixed(3) + ')'; ctx.lineWidth = 12 * wa; ctx.stroke();
+              ctx.beginPath(); ctx.arc(-6, 0, Math.min(vw, vh) * 0.34, Math.PI * 0.68, Math.PI * 1.32);
+              ctx.strokeStyle = 'rgba(244,214,124,' + (wa * 0.92).toFixed(3) + ')'; ctx.lineWidth = 3 * wa; ctx.stroke();
+              ctx.restore();
+            }
+            for (let b = 0; b < 5; b++) {
+              drawJaggedBolt(ctx, vw * 0.9, cy + (b - 2) * 44, vw * 0.08, cy + (b - 2) * 62, 18, 8, 'rgba(244,214,124,' + (env * 0.56).toFixed(3) + ')', 1.8);
+            }
+          } else if (k === 'causality') {
+            // DEMON-DESTROYER: CAUSALITY BREAK — Contracting Anti-Magic Negation Tendrils + Double Gold-Crimson Seal
+            const rMax = Math.min(vw, vh) * (0.48 - p * 0.18);
+            ctx.save(); ctx.translate(cx, cy);
+            for (let ring = 0; ring < 3; ring++) {
+              const rr = rMax * (0.55 + ring * 0.28) + Math.sin(p * 10 + ring) * 8;
+              ctx.beginPath(); ctx.arc(0, 0, Math.max(12, rr), 0, Math.PI * 2);
+              ctx.strokeStyle = ring === 1 ? 'rgba(244,214,124,' + (env * 0.82).toFixed(3) + ')' : 'rgba(210,16,24,' + (env * 0.78).toFixed(3) + ')';
+              ctx.lineWidth = ring === 0 ? 4 : 2.2; ctx.stroke();
+            }
+            // 10 Anti-Magic tendrils pulling spell residue inward to Demon-Destroyer
+            for (let t = 0; t < 10; t++) {
+              const ang = (t / 10) * Math.PI * 2 + p * 0.65;
+              const startR = maxR * (0.85 - p * 0.42);
+              drawJaggedBolt(ctx, Math.cos(ang) * startR, Math.sin(ang) * startR, Math.cos(ang) * 28, Math.sin(ang) * 28, 20, 7,
+                t % 2 === 0 ? 'rgba(255,34,40,' + (env * 0.80).toFixed(3) + ')' : 'rgba(12,5,7,' + (env * 0.90).toFixed(3) + ')', 3.0);
+            }
+            ctx.restore();
+            drawClover5(ctx, cx, cy, Math.min(vw, vh) * (0.20 + p * 0.08), -p * 1.4, 'rgba(10,4,6,' + (env * 0.50).toFixed(3) + ')', 'rgba(244,214,124,' + (env * 0.88).toFixed(3) + ')', 2.4);
           } else if (k === 'zetten') {
-            // STAGE 05 — Hino Country Iaido Breath Pause -> Single Blinding Horizontal Sky-Split -> Blossom Burst!
+            // ZETTEN — Hino Country Iaido Breath Pause -> Blinding Horizontal Sky-Split
             if (p < 0.28) {
               const tp = p / 0.28;
               ctx.fillStyle = 'rgba(0,0,0,' + (tp * 0.62).toFixed(3) + ')';
               ctx.fillRect(0, 0, vw, vh);
-              // Slow narrowing focus thread across center
               ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(vw, cy);
               ctx.strokeStyle = 'rgba(255,255,255,' + (0.2 + tp * 0.78).toFixed(3) + ')';
               ctx.lineWidth = 0.8 + tp * 2.5; ctx.stroke();
-              // Orbiting tension ring contracting inward
               ctx.beginPath(); ctx.arc(cx, cy, (1 - tp) * Math.min(vw, vh) * 0.42 + 16, 0, Math.PI * 2);
               ctx.strokeStyle = 'rgba(255,255,255,' + (tp * 0.65).toFixed(3) + ')'; ctx.lineWidth = 2; ctx.stroke();
             } else {
               const bp = (p - 0.28) / 0.72;
               const fade = Math.max(0, 1 - Math.pow(bp, 1.35));
-              // Giant horizontal razor sky-cleave with crimson bleed
               const hGap = Math.sin(Math.min(1, bp * 1.6) * Math.PI) * Math.max(46, vh * 0.14);
               ctx.fillStyle = 'rgba(215,12,20,' + (fade * 0.86).toFixed(3) + ')';
               ctx.fillRect(0, cy - hGap * 0.75, vw, hGap * 1.5);
@@ -46252,62 +46931,57 @@ const CONFIG = {
               ctx.fillRect(0, cy - hGap * 0.42, vw, hGap * 0.84);
               ctx.fillStyle = 'rgba(255,255,255,' + fade.toFixed(3) + ')';
               ctx.fillRect(0, cy - Math.max(2, hGap * 0.12), vw, Math.max(4, hGap * 0.24));
-              // Horizontal ink speed needles
-              for (let i = 0; i < 42; i++) {
-                const yy = cy + ((i - 21) / 21) * vh * 0.46;
+              for (let i = 0; i < 38; i++) {
+                const yy = cy + ((i - 19) / 19) * vh * 0.46;
                 const xx = ((i * 97) % vw) + bp * (i % 2 === 0 ? 480 : -480);
                 ctx.fillStyle = i % 3 === 0 ? 'rgba(255,34,40,' + (fade * 0.55).toFixed(3) + ')' : 'rgba(255,255,255,' + (fade * 0.35).toFixed(3) + ')';
                 ctx.fillRect((xx + vw * 2) % vw - 140, yy, 220, i % 5 === 0 ? 3 : 1.4);
               }
-              // Vertical blossom shock ring
-              ctx.beginPath(); ctx.ellipse(cx, cy, 40 + bp * maxR * 0.9, 14 + bp * maxR * 0.32, 0, 0, Math.PI * 2);
-              ctx.strokeStyle = 'rgba(255,255,255,' + (fade * 0.72).toFixed(3) + ')'; ctx.lineWidth = Math.max(1, fade * 6); ctx.stroke();
             }
           } else if (k === 'equinox') {
-            // STAGE 06 — Vertical Dimensional Rift Cleave (Violet-Black × Crimson Resonance Arcs)
-            const open = Math.sin(Math.min(1, p * 1.15) * Math.PI);
-            const rW = Math.max(10, vw * 0.09 * open);
-            // Outer violet-magenta dimensional aura
+            // DEMON-SLASHER: INFINITE SLASH EQUINOX (Ch. 316) — Pure Black Clover Obsidian × Crimson × White Sumi-e Katana Cleave (ZERO violet Skirk rift!)
+            const sweep = Math.min(1, p * 2.1);
+            const beamW = Math.max(14, vw * 0.085 * Math.sin(Math.min(1, p * 1.15) * Math.PI));
             ctx.save(); ctx.translate(cx, cy);
-            ctx.beginPath();
-            ctx.moveTo(0, -vh * 0.54);
-            ctx.quadraticCurveTo(rW * 1.8, 0, 0, vh * 0.54);
-            ctx.quadraticCurveTo(-rW * 1.8, 0, 0, -vh * 0.54);
-            ctx.fillStyle = 'rgba(156,42,255,' + (env * 0.55).toFixed(3) + ')'; ctx.fill();
-            // Inner crimson-obsidian tear
-            ctx.beginPath();
-            ctx.moveTo(0, -vh * 0.52);
-            ctx.quadraticCurveTo(rW, 0, 0, vh * 0.52);
-            ctx.quadraticCurveTo(-rW, 0, 0, -vh * 0.52);
-            ctx.fillStyle = 'rgba(8,3,12,' + (env * 0.94).toFixed(3) + ')'; ctx.fill();
-            ctx.strokeStyle = 'rgba(255,44,86,' + (env * 0.92).toFixed(3) + ')'; ctx.lineWidth = 3.5; ctx.stroke();
-            // Razor white center seam
-            ctx.beginPath(); ctx.moveTo(0, -vh * 0.5); ctx.lineTo(0, vh * 0.5);
-            ctx.strokeStyle = 'rgba(255,244,255,' + (env * 0.95).toFixed(3) + ')'; ctx.lineWidth = 2.4; ctx.stroke();
+            // Massive downward Demon-Slasher ink-crimson arc column
+            ctx.fillStyle = 'rgba(196,0,2,' + (env * 0.76).toFixed(3) + ')';
+            ctx.fillRect(-beamW * 0.95, -vh * 0.56, beamW * 1.9, vh * 1.12 * sweep);
+            ctx.fillStyle = 'rgba(7,3,4,' + (env * 0.96).toFixed(3) + ')';
+            ctx.fillRect(-beamW * 0.52, -vh * 0.56, beamW * 1.04, vh * 1.12 * sweep);
+            // Blinding white bone-ink razor core + gold brush trim
+            ctx.fillStyle = 'rgba(255,250,242,' + (env * 0.96).toFixed(3) + ')';
+            ctx.fillRect(-2.6, -vh * 0.54, 5.2, vh * 1.08 * sweep);
+            ctx.fillStyle = 'rgba(244,214,124,' + (env * 0.78).toFixed(3) + ')';
+            ctx.fillRect(-beamW * 0.98, -vh * 0.54, 2.5, vh * 1.08 * sweep);
+            ctx.fillRect(beamW * 0.95, -vh * 0.54, 2.5, vh * 1.08 * sweep);
+            // Parallel speed needles peeling off the downward blade edge
+            for (let i = 0; i < 28; i++) {
+              const side = i % 2 === 0 ? 1 : -1;
+              const xx = side * (beamW + 18 + (i * 19) % Math.round(vw * 0.42));
+              const yy = ((i * 83) % vh) - vh * 0.5 + p * 320;
+              ctx.fillStyle = i % 3 === 0 ? 'rgba(255,38,44,' + (env * 0.62).toFixed(3) + ')' : 'rgba(255,248,236,' + (env * 0.34).toFixed(3) + ')';
+              ctx.fillRect(xx, ((yy + vh * 1.5) % vh) - vh * 0.5, i % 4 === 0 ? 3 : 1.5, 95);
+            }
             ctx.restore();
-            // Cross-cutting violet/crimson dimensional arcs
-            for (let b = 0; b < 6; b++) {
+            for (let b = 0; b < 5; b++) {
               const side = b % 2 === 0 ? 1 : -1;
-              const y0 = vh * (0.14 + b * 0.14);
-              drawJaggedBolt(ctx, cx, y0, cx + side * vw * (0.28 + p * 0.24), y0 + (b - 2.5) * 45, 26, 9,
-                b % 3 === 0 ? 'rgba(216,150,255,' + (env * 0.80).toFixed(3) + ')' : 'rgba(255,42,78,' + (env * 0.80).toFixed(3) + ')', 2.8);
+              const y0 = vh * (0.14 + b * 0.17);
+              drawJaggedBolt(ctx, cx, y0, cx + side * vw * (0.26 + p * 0.22), y0 + (b - 2) * 38, 22, 8,
+                b % 2 === 0 ? 'rgba(255,34,40,' + (env * 0.82).toFixed(3) + ')' : 'rgba(244,214,124,' + (env * 0.76).toFixed(3) + ')', 2.4);
             }
           } else if (k === 'true-union') {
-            // STAGE 04 — 5-Horned True Devil Union: Eclipse Halo + Twin Sweeping Demon Wings + 5 Crown Spires + Vertical Pillar
+            // TRUE DEVIL UNION — 5-Horned Crown Spires + Twin Anti-Magic Wings + Crimson Lightning Pillar
             ctx.save(); ctx.translate(cx, cy);
             const wingSpan = Math.min(vw * 0.48, 560) * Math.min(1, p * 2.2);
-            // Sweeping twin ink-black & crimson Anti-Magic wing arcs
             for (const dir of [-1, 1]) {
               for (let f = 0; f < 4; f++) {
                 ctx.beginPath();
                 ctx.moveTo(0, 10 + f * 12);
                 ctx.quadraticCurveTo(dir * wingSpan * 0.52, -140 + f * 48, dir * wingSpan * (1 - f * 0.12), -65 + f * 72);
                 ctx.strokeStyle = f === 0 ? 'rgba(255,226,138,' + (env * 0.85).toFixed(3) + ')' : 'rgba(220,10,20,' + (env * 0.78).toFixed(3) + ')';
-                ctx.lineWidth = 10 - f * 1.8;
-                ctx.stroke();
+                ctx.lineWidth = 10 - f * 1.8; ctx.stroke();
               }
             }
-            // 5 Crown Horn Spires radiating overhead
             for (let hIdx = -2; hIdx <= 2; hIdx++) {
               const a = -Math.PI / 2 + hIdx * 0.34;
               const hLen = (hIdx === 0 ? 185 : 140) * Math.min(1, p * 2.5);
@@ -46319,7 +46993,6 @@ const CONFIG = {
               ctx.fillStyle = hIdx === 0 ? 'rgba(255,226,138,' + (env * 0.88).toFixed(3) + ')' : 'rgba(255,34,42,' + (env * 0.82).toFixed(3) + ')';
               ctx.fill();
             }
-            // Eclipse halo + rising crimson lightning pillar
             ctx.fillStyle = 'rgba(196,0,2,' + (env * 0.22).toFixed(3) + ')';
             ctx.fillRect(-52 * env, -vh * 0.55, 104 * env, vh * 1.1);
             ctx.beginPath(); ctx.arc(0, 0, 88 + p * 180, 0, Math.PI * 2);
@@ -46329,13 +47002,12 @@ const CONFIG = {
               drawJaggedBolt(ctx, cx + (b - 2) * 34, vh, cx + (b - 2) * 52, 0, 26, 10, 'rgba(255,44,48,' + (env * 0.65).toFixed(3) + ')', 2.4);
             }
           } else if (k === 'wizard-king') {
-            // STAGE 07 — 29th Wizard King: Royal Sunlit Gold Rays + Five-Leaf Crown Starburst + Diamond Starfield
+            // 29TH WIZARD KING — Royal Sunlit Gold Rays + Five-Leaf Crown Starburst
             ctx.save(); ctx.translate(cx, cy);
             for (let i = 0; i < 48; i++) {
               const ang = (i / 48) * Math.PI * 2 + p * 0.35;
               const hw = i % 4 === 0 ? 0.026 : 0.008;
-              ctx.beginPath();
-              ctx.moveTo(0, 0);
+              ctx.beginPath(); ctx.moveTo(0, 0);
               ctx.lineTo(Math.cos(ang - hw) * maxR * 1.15, Math.sin(ang - hw) * maxR * 1.15);
               ctx.lineTo(Math.cos(ang + hw) * maxR * 1.15, Math.sin(ang + hw) * maxR * 1.15);
               ctx.closePath();
@@ -46344,7 +47016,6 @@ const CONFIG = {
                 : (i % 6 === 3 ? 'rgba(196,0,2,' + (env * 0.30).toFixed(3) + ')' : 'rgba(255,248,220,' + (env * 0.14).toFixed(3) + ')');
               ctx.fill();
             }
-            // Twin counter-rotating royal gold rings
             const rCrown = Math.min(vw, vh) * (0.24 + p * 0.22);
             ctx.beginPath(); ctx.arc(0, 0, rCrown, 0, Math.PI * 2);
             ctx.strokeStyle = 'rgba(255,236,162,' + (env * 0.90).toFixed(3) + ')'; ctx.lineWidth = 4; ctx.stroke();
@@ -46352,19 +47023,8 @@ const CONFIG = {
             ctx.strokeStyle = 'rgba(210,16,24,' + (env * 0.78).toFixed(3) + ')'; ctx.lineWidth = 2.5; ctx.stroke();
             ctx.restore();
             drawClover5(ctx, cx, cy, Math.min(vw, vh) * (0.14 + p * 0.12), p * 0.9, 'rgba(244,208,98,' + (env * 0.36).toFixed(3) + ')', 'rgba(255,244,196,' + (env * 0.92).toFixed(3) + ')', 2.8);
-            // Shimmering golden 4-point star particles
-            for (let i = 0; i < 36; i++) {
-              const d = pts[i];
-              const dist = 50 + d.spd * 1.1 * Math.pow(p, 0.72);
-              const sx = cx + Math.cos(d.a) * dist, sy = cy + Math.sin(d.a) * dist;
-              const sr = d.sz * (1.2 + Math.sin(p * 18 + i) * 0.5);
-              ctx.save(); ctx.translate(sx, sy);
-              ctx.beginPath(); ctx.moveTo(0, -sr * 1.8); ctx.lineTo(sr * 0.5, -sr * 0.5); ctx.lineTo(sr * 1.8, 0); ctx.lineTo(sr * 0.5, sr * 0.5); ctx.lineTo(0, sr * 1.8); ctx.lineTo(-sr * 0.5, sr * 0.5); ctx.lineTo(-sr * 1.8, 0); ctx.lineTo(-sr * 0.5, -sr * 0.5); ctx.closePath();
-              ctx.fillStyle = i % 3 === 0 ? 'rgba(255,60,64,' + (env * 0.85).toFixed(3) + ')' : 'rgba(255,240,178,' + (env * 0.92).toFixed(3) + ')';
-              ctx.fill(); ctx.restore();
-            }
           } else if (k === 'divider') {
-            // BLACK DIVIDER — Giant Sweeping Curved Broadsword Crescent Arc + Impact Shock
+            // BLACK DIVIDER — Colossal Sweeping Broadsword Crescent Arc
             const sweep = Math.min(1, p * 1.85);
             const rArc = Math.min(vw, vh) * 0.48;
             const a0 = Math.PI * 0.85, a1 = a0 - sweep * Math.PI * 1.25;
@@ -46376,65 +47036,42 @@ const CONFIG = {
             ctx.beginPath(); ctx.arc(0, 0, rArc + 10, a0, a1, true);
             ctx.strokeStyle = 'rgba(255,242,196,' + (env * 0.92).toFixed(3) + ')'; ctx.lineWidth = 4 * env; ctx.stroke();
             ctx.restore();
-            for (let i = 0; i < 36; i++) {
-              const d = pts[i];
-              const dist = d.spd * Math.pow(p, 0.78);
+            for (let i = 0; i < 32; i++) {
+              const d = pts[i], dist = d.spd * Math.pow(p, 0.78);
               ctx.fillStyle = i % 2 === 0 ? 'rgba(220,16,24,' + (env * 0.85).toFixed(3) + ')' : 'rgba(244,214,124,' + (env * 0.85).toFixed(3) + ')';
               ctx.fillRect(cx + Math.cos(d.a) * dist, cy + Math.sin(d.a) * dist, d.sz * 1.8, d.sz * 0.9);
             }
           } else {
-            // STAGE 03 — DEVIL UNION (UNITE!): Radial Manga Speedlines + 4-Point Chest Star -> 5-Leaf Clover + Twin X-Cleave!
+            // DEVIL UNION (UNITE!) — Radial Manga Speedlines + Twin Crimson X-Cleave + Five-Leaf Crest
             ctx.save(); ctx.translate(cx, cy);
-            for (let i = 0; i < 72; i++) {
-              const ang = (i / 72) * Math.PI * 2 + p * 0.12;
+            for (let i = 0; i < 64; i++) {
+              const ang = (i / 64) * Math.PI * 2 + p * 0.12;
               const r0 = maxR * (0.28 + (i % 4) * 0.07);
               const hw = (i % 6 === 0) ? 0.011 : 0.0045;
-              ctx.beginPath();
-              ctx.moveTo(Math.cos(ang) * r0, Math.sin(ang) * r0);
+              ctx.beginPath(); ctx.moveTo(Math.cos(ang) * r0, Math.sin(ang) * r0);
               ctx.lineTo(Math.cos(ang - hw) * maxR * 1.15, Math.sin(ang - hw) * maxR * 1.15);
               ctx.lineTo(Math.cos(ang + hw) * maxR * 1.15, Math.sin(ang + hw) * maxR * 1.15);
               ctx.closePath();
-              ctx.fillStyle = i % 3 === 0 ? 'rgba(196,0,2,' + (env * 0.56).toFixed(3) + ')' : 'rgba(255,248,238,' + (env * 0.24).toFixed(3) + ')';
+              ctx.fillStyle = i % 5 === 0 ? 'rgba(244,214,124,' + (env * 0.44).toFixed(3) + ')' : (i % 2 === 0 ? 'rgba(196,0,2,' + (env * 0.50).toFixed(3) + ')' : 'rgba(255,244,230,' + (env * 0.16).toFixed(3) + ')');
               ctx.fill();
             }
-            // Iconic Devil Union 4-point chest star expanding into 5-leaf shockwave
-            const starR = 36 + Math.pow(p, 0.58) * Math.min(vw, vh) * 0.42;
-            ctx.rotate(p * 1.1);
-            ctx.beginPath();
-            for (let i = 0; i < 8; i++) {
-              const rr = i % 2 === 0 ? starR : starR * 0.22;
-              const a = (i * Math.PI) / 4;
-              if (i === 0) ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
-              else ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
-            }
-            ctx.closePath();
-            ctx.strokeStyle = 'rgba(244,214,124,' + (env * 0.85).toFixed(3) + ')'; ctx.lineWidth = 3; ctx.stroke();
-            ctx.restore();
-            drawClover5(ctx, cx, cy, 42 + p * Math.min(vw, vh) * 0.28, -p * 1.3, 'rgba(8,4,6,' + (env * 0.32).toFixed(3) + ')', 'rgba(255,44,48,' + (env * 0.86).toFixed(3) + ')', 2.6);
-            // X-Cross Demon-Slayer Ink Cleaves
-            [-0.44, 0.44].forEach((ang, idx) => {
-              const lp = Math.max(0, Math.min(1, (p - idx * 0.08) / 0.84));
-              const f = Math.sin(lp * Math.PI);
-              const thick = 42 * f, len = maxR * (0.45 + Math.min(1, lp * 2.2) * 1.45);
-              ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
-              ctx.beginPath(); ctx.moveTo(-len * 0.5, 0); ctx.quadraticCurveTo(0, -thick * 1.4, len * 0.5, 0); ctx.quadraticCurveTo(0, thick * 1.4, -len * 0.5, 0);
-              ctx.fillStyle = 'rgba(255,30,36,' + (f * 0.84).toFixed(3) + ')'; ctx.fill();
-              ctx.beginPath(); ctx.moveTo(-len * 0.48, 0); ctx.quadraticCurveTo(0, -thick * 0.85, len * 0.48, 0); ctx.quadraticCurveTo(0, thick * 0.85, -len * 0.48, 0);
-              ctx.fillStyle = 'rgba(7,4,6,' + (f * 0.96).toFixed(3) + ')'; ctx.fill();
-              ctx.beginPath(); ctx.moveTo(-len * 0.44, 0); ctx.lineTo(len * 0.44, 0);
-              ctx.strokeStyle = 'rgba(255,244,210,' + (f * 0.95).toFixed(3) + ')'; ctx.lineWidth = Math.max(1.2, f * 3.6); ctx.stroke();
+            // Twin X-cleave ink arcs matching the crossed real swords
+            for (const ang of [-0.36, 0.36]) {
+              ctx.save(); ctx.rotate(ang);
+              const wBar = Math.max(8, 28 * env);
+              ctx.fillStyle = 'rgba(210,12,20,' + (env * 0.78).toFixed(3) + ')';
+              ctx.fillRect(-maxR, -wBar * 0.5, maxR * 2, wBar);
+              ctx.fillStyle = 'rgba(255,240,186,' + (env * 0.92).toFixed(3) + ')';
+              ctx.fillRect(-maxR, -2, maxR * 2, 4);
               ctx.restore();
-            });
-            for (let b = 0; b < 6; b++) {
-              const a = (b / 6) * Math.PI * 2 + 0.3;
-              drawJaggedBolt(ctx, cx, cy, cx + Math.cos(a) * maxR * 0.85, cy + Math.sin(a) * maxR * 0.85, 24, 9, 'rgba(255,40,46,' + (env * 0.72).toFixed(3) + ')', 2.4);
             }
-            for (let i = 0; i < pts.length; i++) {
-              const d = pts[i];
-              const dist = d.spd * (1 - Math.pow(1 - p, 2.2));
+            ctx.restore();
+            drawClover5(ctx, cx, cy, Math.min(vw, vh) * (0.14 + p * 0.14), p * 1.1, 'rgba(12,4,6,' + (env * 0.42).toFixed(3) + ')', 'rgba(255,44,48,' + (env * 0.88).toFixed(3) + ')', 2.8);
+            for (let i = 0; i < 36; i++) {
+              const d = pts[i], dist = d.spd * Math.pow(p, 0.74);
               ctx.save(); ctx.translate(cx + Math.cos(d.a) * dist, cy + Math.sin(d.a) * dist); ctx.rotate(d.a);
               ctx.beginPath(); ctx.ellipse(0, 0, d.sz * (2.2 - p), d.sz * 0.62, 0, 0, Math.PI * 2);
-              ctx.fillStyle = d.col === 'gold' ? 'rgba(244,214,124,' + (env * 0.9).toFixed(3) + ')' : (d.col === 'red' ? 'rgba(220,16,24,' + (env * 0.9).toFixed(3) + ')' : 'rgba(8,5,7,' + (env * 0.9).toFixed(3) + ')');
+              ctx.fillStyle = d.col === 'gold' ? 'rgba(244,214,124,' + (env * 0.88).toFixed(3) + ')' : (d.col === 'red' ? 'rgba(220,16,24,' + (env * 0.88).toFixed(3) + ')' : 'rgba(8,5,7,' + (env * 0.88).toFixed(3) + ')');
               ctx.fill(); ctx.restore();
             }
           }
@@ -46730,6 +47367,7 @@ const CONFIG = {
       openVideoModal(b.getAttribute('data-bc-yt'), b.getAttribute('data-bc-yt-title'), mirrors);
     }));
     document.querySelectorAll('[data-bc-sfx]').forEach((b) => b.addEventListener('click', () => {
+      stopAstaSfxLayers();
       BlackCloverSFX.play(b.getAttribute('data-bc-sfx'));
       b.classList.remove('is-hit'); void b.offsetWidth; b.classList.add('is-hit');
       setTimeout(() => b.classList.remove('is-hit'), 260);
@@ -46748,10 +47386,24 @@ const CONFIG = {
     const toastReplay = byId('asta-toast-replay'); if (toastReplay) toastReplay.addEventListener('click', () => playAstaVoice(lastVoiceId || 'asta-madada'));
 
     const liebeFile = byId('bc-liebe-file-input'), liebeNote = byId('bc-liebe-file-note');
-    const toastWatchUnite = byId('asta-toast-watch-unite');
-    if (toastWatchUnite) {
-      toastWatchUnite.addEventListener('click', () => {
-        openVideoModal('dlHrKzAVlRI', 'Official avex / bclover.jp — S2 Ep. 3 Devil Union Debut (Grandeur)', UNITE_DEFAULT_MIRRORS);
+    const saveUniteBtn = byId('bc-save-unite-btn');
+    const saveLiebeBtn = byId('bc-save-liebe-btn');
+    const clearVoBtn = byId('bc-clear-vo-btn');
+    if (saveUniteBtn && liebeFile) {
+      saveUniteBtn.addEventListener('click', () => { pendingUploadSlot = 'unite'; liebeFile.value = ''; liebeFile.click(); });
+    }
+    if (saveLiebeBtn && liebeFile) {
+      saveLiebeBtn.addEventListener('click', () => { pendingUploadSlot = 'liebe'; liebeFile.value = ''; liebeFile.click(); });
+    }
+    if (clearVoBtn) {
+      clearVoBtn.addEventListener('click', async () => {
+        const ok = (window.__appDialog && typeof window.__appDialog.confirm === 'function')
+          ? await window.__appDialog.confirm('Clear your locally saved “Unite!” and Liebe .mp3 voice clips from browser storage?', { title: 'Clear Saved Voice Clips', okText: 'Clear Clips', cancelText: 'Keep' })
+          : true;
+        if (!ok) return;
+        stopAstaAudio(true);
+        await clearBcAudioSlots();
+        if (liebeNote) liebeNote.textContent = 'Cleared saved clips. Drop exact spoken “Unite!” or Liebe .mp3 anytime:';
       });
     }
     const toastLoadMp3 = byId('asta-toast-load-mp3');
