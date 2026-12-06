@@ -1,0 +1,175 @@
+name: Fetch Audio Clips (assets/audio)
+
+on:
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: 'Target audio slot in assets/audio/'
+        required: true
+        default: 'asta-unite'
+        type: choice
+        options:
+          - asta-unite
+          - asta-true-union
+          - asta-equinox
+          - asta-zetten
+          - asta-wizard-king
+          - liebe-voice
+          - nitrous-tag
+          - fetch-official-defaults
+      source_url:
+        description: 'Direct .mp3/.wav/.ogg URL OR YouTube/Shorts URL (optional for nitrous-tag or fetch-official-defaults)'
+        required: false
+        default: ''
+        type: string
+      start_time:
+        description: 'Optional trim start time (e.g. 0:04.2 or 12.5)'
+        required: false
+        default: ''
+        type: string
+      duration:
+        description: 'Optional clip duration in seconds (max 30, e.g. 3.5)'
+        required: false
+        default: ''
+        type: string
+      normalize:
+        description: 'Normalize loudness (-14 LUFS) & encode clean 192k MP3'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-audio
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    name: Download, trim & commit audio to assets/audio/
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install ffmpeg & yt-dlp
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg curl python3-pip >/dev/null
+          python3 -m pip install --quiet --break-system-packages -U yt-dlp
+
+      - name: Fetch and process audio clip(s)
+        env:
+          AUDIO_SLOT: ${{ inputs.slot }}
+          SOURCE_URL: ${{ inputs.source_url }}
+          START_TIME: ${{ inputs.start_time }}
+          CLIP_DUR: ${{ inputs.duration }}
+          DO_NORM: ${{ inputs.normalize }}
+        run: |
+          set -euo pipefail
+          mkdir -p assets/audio /tmp/audio-work
+
+          download_and_encode() {
+            local slot_name="$1"
+            local url="$2"
+            local ss="${3:-}"
+            local dur="${4:-}"
+            local raw="/tmp/audio-work/${slot_name}.raw"
+            local out="assets/audio/${slot_name}.mp3"
+
+            echo "=== Fetching ${slot_name} from ${url} ==="
+            if [[ ! "$url" =~ ^https?:// ]]; then
+              echo "::error::source_url must start with http:// or https://"
+              exit 1
+            fi
+
+            rm -f /tmp/audio-work/"${slot_name}".*
+            if [[ "$url" =~ (youtube\.com|youtu\.be|soundcloud\.com|tiktok\.com|twitter\.com|x\.com) ]]; then
+              yt-dlp --no-playlist -x --audio-format wav --audio-quality 0 \
+                -o "/tmp/audio-work/${slot_name}.%(ext)s" -- "$url"
+              raw="$(ls /tmp/audio-work/"${slot_name}".* | head -n 1)"
+            else
+              curl -fsSL --retry 2 --max-time 60 --max-filesize 26214400 \
+                -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36" \
+                -o "$raw" -- "$url"
+            fi
+
+            local ff_args=(-y -hide_banner -loglevel error)
+            if [[ -n "$ss" ]]; then
+              if [[ ! "$ss" =~ ^[0-9]+(:[0-9]{1,2}){0,2}(\.[0-9]+)?$ ]]; then
+                echo "::error::Invalid start_time format: $ss"
+                exit 1
+              fi
+              ff_args+=(-ss "$ss")
+            fi
+            ff_args+=(-i "$raw")
+            if [[ -n "$dur" ]]; then
+              if [[ ! "$dur" =~ ^[0-9]+(\.[0-9]+)?$ ]]; then
+                echo "::error::Invalid duration format: $dur"
+                exit 1
+              fi
+              # Cap at 30 seconds
+              dur="$(python3 -c "print(min(30.0, max(0.3, float('$dur'))))")"
+              ff_args+=(-t "$dur")
+            else
+              ff_args+=(-t 30)
+            fi
+            if [[ "$DO_NORM" == "true" ]]; then
+              ff_args+=(-af "loudnorm=I=-14:TP=-1.5:LRA=11")
+            fi
+            ff_args+=(-vn -ar 44100 -ac 2 -b:a 192k "$out")
+            ffmpeg "${ff_args[@]}"
+
+            local size
+            size="$(wc -c < "$out")"
+            local probed_dur
+            probed_dur="$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "$out" || echo 0)"
+            echo "Encoded ${out}: ${size} bytes, ${probed_dur}s"
+            if [[ "$size" -lt 4096 ]]; then
+              echo "::error::Encoded file ${out} is too small (${size} B); aborting."
+              rm -f "$out"
+              exit 1
+            fi
+          }
+
+          if [[ "$AUDIO_SLOT" == "fetch-official-defaults" ]]; then
+            # 1. Official dontoliver.com NITROUS voice MP3 ("NITROUS")
+            download_and_encode "nitrous-tag" \
+              "https://dontoliver.com/cdn/shop/t/17/assets/2f044bbbe71b0a30998aff4663693102.mp3?v=122552641235779248981796010258" \
+              "" "10" || echo "::warning::Could not fetch nitrous-tag.mp3"
+
+            # 2. Clean raw JP Asta cuts from animeclipsraw.fr (only if not already present)
+            if [[ ! -f assets/audio/asta-true-union.mp3 ]]; then
+              download_and_encode "asta-true-union" \
+                "https://animeclipsraw.fr/Download/9726/" "" "12" || echo "::warning::Could not fetch raw cut 9726"
+            fi
+            if [[ ! -f assets/audio/asta-wizard-king.mp3 ]]; then
+              download_and_encode "asta-wizard-king" \
+                "https://animeclipsraw.fr/Download/9728/" "" "12" || echo "::warning::Could not fetch raw cut 9728"
+            fi
+          elif [[ "$AUDIO_SLOT" == "nitrous-tag" && -z "$SOURCE_URL" ]]; then
+            download_and_encode "nitrous-tag" \
+              "https://dontoliver.com/cdn/shop/t/17/assets/2f044bbbe71b0a30998aff4663693102.mp3?v=122552641235779248981796010258" \
+              "$START_TIME" "$CLIP_DUR"
+          else
+            if [[ -z "$SOURCE_URL" ]]; then
+              echo "::error::Provide source_url (direct .mp3/.wav/.ogg URL or YouTube clip URL) for slot '${AUDIO_SLOT}'."
+              exit 1
+            fi
+            download_and_encode "$AUDIO_SLOT" "$SOURCE_URL" "$START_TIME" "$CLIP_DUR"
+          fi
+
+      - name: Commit fetched audio file(s)
+        env:
+          AUDIO_SLOT: ${{ inputs.slot }}
+        run: |
+          if git status --porcelain -- assets/audio/ | grep -q .; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/audio/*.mp3
+            git commit -m "chore(audio): add/update ${AUDIO_SLOT} in assets/audio/"
+            git push
+          else
+            echo "No audio changes to commit."
+          fi

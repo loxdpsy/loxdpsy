@@ -24456,7 +24456,6 @@ html[data-theme="dawn"] .dt-ld-bar i {
   z-index: 2147483647;
   opacity: 0;
   transition: opacity .14s ease;
-  contain: layout style;
 }
 .gi-ptr.is-visible { opacity: 1; }
 .gi-ptr.is-suppressed { opacity: 0 !important; }
@@ -24541,6 +24540,276 @@ html[data-page="dontoliver"][data-theme="dawn"] .gi-ptr[data-cpage="dontoliver"]
 }
 @media (hover: none) and (pointer: coarse) {
   #gi-page-cursor { display: none !important; }
+}
+
+/* ============================================================================
+   PR #46: OFFICIAL DONTOLIVER.COM FONT, PLATE, 3-LAYER AIMING SPRAY-MAN,
+           BLAST VIDEO LOADER & ZERO-DOUBLE-CURSOR LIVE OVERRIDES
+   ============================================================================ */
+@font-face {
+  font-family: 'NitrousNewsCycle';
+  src: url('https://dontoliver.com/cdn/shop/t/17/assets/NewsCycle-Bold.ttf?v=70472388863302983121796010256') format('truetype');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+html[data-page="dontoliver"] #dontoliver,
+html[data-page="dontoliver"] #dt-dock,
+html[data-page="dontoliver"] #dt-menu-pop,
+#dt-loader-veil {
+  font-family: 'NitrousNewsCycle', 'News Cycle', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Official seamless concrete cyclorama wall plate (matches dontoliver.com pixel-for-pixel!) */
+html[data-page="dontoliver"] body {
+  background:
+    linear-gradient(180deg, #ffffff 0px, #f7f7f6 44px, rgba(243,243,242,.88) 84px, rgba(243,243,242,0) 195px),
+    url('https://dontoliver.com/cdn/shop/t/17/assets/1e67fffd499428f2747361bed278e990.webp?v=89669706553081756421796010257') center bottom / cover no-repeat fixed,
+    linear-gradient(180deg, #bcbdb9 0%, #b1b2ae 55%, #a2a39e 100%) !important;
+}
+@media (max-width: 749px) and (orientation: portrait) {
+  html[data-page="dontoliver"] body {
+    background:
+      linear-gradient(180deg, #ffffff 0px, #f7f7f6 38px, rgba(243,243,242,0) 160px),
+      url('https://dontoliver.com/cdn/shop/t/17/assets/d2907d5775d59b9f5990dc7f1fa832d0.webp?v=103696715571047945151796010258') center bottom / cover no-repeat fixed,
+      #b4b5b0 !important;
+  }
+}
+html[data-page="dontoliver"][data-theme="dawn"] body {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.06) 0px, transparent 180px),
+    radial-gradient(ellipse 110% 70% at 50% 0%, #1d2027 0%, #0b0d12 52%, #050609 100%) !important;
+}
+
+/* Exact official Digital Album yellow flag color (#f8c80c lightened 40% white @ 75%, white text) */
+html[data-page="dontoliver"] .dt-ed-flag--yellow {
+  background-color: rgb(251 222 109 / 0.78) !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .14) !important;
+  box-shadow: none !important;
+  border-radius: 6px !important;
+}
+html[data-page="dontoliver"] .dt-n-mark {
+  display: inline-flex !important;
+  align-items: center !important;
+  color: #8f8f8c !important;
+  padding: 0 2px 0 0 !important;
+}
+html[data-page="dontoliver"][data-theme="dawn"] .dt-n-mark { color: #f3df6d !important; }
+.dt-n-svg { display: block; width: 17px; height: 18px; }
+
+/* Exact transparent 3-layer official Spray-Man cutout (ZERO rectangular photo box!) */
+#dt-corner-hazmat {
+  position: fixed !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 64 !important;
+  display: none;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  width: auto !important;
+  height: clamp(240px, 40vh, 430px) !important;
+  max-width: 44vw !important;
+  overflow: visible !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  touch-action: none;
+  transform: none !important;
+  transition: opacity .35s ease, transform .45s cubic-bezier(.22,1,.36,1) !important;
+}
+html[data-page="dontoliver"] #dt-corner-hazmat { display: block !important; }
+#dt-corner-hazmat:hover { transform: none !important; }
+#dt-corner-hazmat:active { transform: none !important; }
+#dt-corner-hazmat.is-aside { opacity: .18; transform: translateX(35%) !important; }
+.dt-man-rig {
+  position: relative;
+  display: inline-block;
+  height: 100%;
+  width: fit-content;
+  line-height: 0;
+  vertical-align: bottom;
+  pointer-events: none;
+}
+.dt-man-body {
+  display: block;
+  height: 100% !important;
+  width: auto !important;
+  max-width: 44vw;
+  object-fit: contain;
+  background: none !important;
+  filter: none !important;
+  animation: none !important;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+/* Exact normalized genMeta.figures.aim rects over figureBody */
+.dt-man-horn {
+  position: absolute;
+  left: 32.0833%;
+  top: 36%;
+  width: 47.9167%;
+  height: 20.5%;
+  object-fit: fill;
+  transform-origin: 95.388% 6.949%;
+  transform: rotate(var(--dt-horn-deg, 0deg));
+  transition: transform 70ms linear;
+  pointer-events: none;
+  filter: none !important;
+  animation: none !important;
+}
+.dt-man-hand {
+  position: absolute;
+  left: 67.9167%;
+  top: 35.25%;
+  width: 17.5%;
+  height: 5.75%;
+  object-fit: fill;
+  pointer-events: none;
+  filter: none !important;
+  animation: none !important;
+}
+#dt-corner-hazmat.is-fallback .dt-man-horn,
+#dt-corner-hazmat.is-fallback .dt-man-hand { display: none !important; }
+#dt-corner-hazmat.is-spraying .dt-man-horn {
+  filter: drop-shadow(-8px -2px 14px rgba(255, 255, 255, .85)) !important;
+}
+.dt-corner-hazmat__tip {
+  top: 22% !important;
+  left: 6% !important;
+}
+@media (max-width: 749px) {
+  #dt-corner-hazmat {
+    height: clamp(148px, 24vh, 215px) !important;
+    bottom: 58px !important;
+  }
+}
+@media (max-width: 480px) {
+  #dt-corner-hazmat { display: none !important; }
+}
+
+/* Official dontoliver.com concentric squircle HUD dock + desktop 96px proximity fade */
+html[data-page="dontoliver"] #dt-dock {
+  --hud-pad: 6px;
+  --hud-key-radius: 10px;
+  padding: var(--hud-pad) !important;
+  gap: var(--hud-pad) !important;
+  border-radius: calc(var(--hud-key-radius) + var(--hud-pad)) !important;
+  background: rgba(68, 69, 67, .78) !important;
+  border: 1px solid rgba(255, 255, 255, .20) !important;
+  box-shadow: 0 18px 44px -12px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .16) !important;
+  backdrop-filter: blur(20px) saturate(1.15) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.15) !important;
+}
+html[data-page="dontoliver"] .dt-dock__btn {
+  border-radius: var(--hud-key-radius) !important;
+  min-height: 40px !important;
+  padding: 0 14px !important;
+  font-family: 'NitrousNewsCycle', 'News Cycle', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase !important;
+}
+html[data-page="dontoliver"] .dt-dock__sep { display: none !important; }
+.dt-dock-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 13px;
+}
+.dt-dock-bars i {
+  display: block;
+  width: 2px;
+  height: 100%;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: center;
+  animation: dtHudBar 1.05s ease-in-out infinite alternate;
+}
+.dt-dock-bars i:nth-child(1) { height: 60%; animation-delay: 0s; }
+.dt-dock-bars i:nth-child(2) { height: 100%; animation-delay: .18s; }
+.dt-dock-bars i:nth-child(3) { height: 72%; animation-delay: .36s; }
+#dt-dock-snd[aria-pressed="false"] .dt-dock-bars i { animation: none; height: 25%; opacity: .5; }
+@keyframes dtHudBar { from { transform: scaleY(.32); } to { transform: scaleY(1); } }
+@media (min-width: 750px) and (hover: hover) and (pointer: fine) {
+  html[data-page="dontoliver"] #dt-dock {
+    opacity: .66;
+    transition: opacity .25s ease;
+  }
+  html[data-page="dontoliver"] #dt-dock.is-near,
+  html[data-page="dontoliver"] #dt-dock:hover,
+  html[data-page="dontoliver"] #dt-dock:focus-within {
+    opacity: 1;
+  }
+}
+
+/* Official blastWide / blastTall full-bleed loader video layer */
+.dt-ld-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .94;
+}
+.dt-ld-whiteout {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #f5f5f3;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .38s ease;
+}
+html[data-theme="dawn"] .dt-ld-whiteout { background: #0d0f14; }
+#dt-loader-veil.is-whiteout .dt-ld-whiteout { opacity: .96; }
+.dt-ld-monogram svg {
+  width: clamp(110px, 24vw, 260px);
+  height: auto;
+  display: block;
+  opacity: .22;
+}
+#dt-loader-veil .dt-ld-wordmark {
+  font-family: 'NitrousNewsCycle', 'News Cycle', sans-serif !important;
+  text-shadow: 0 4px 28px rgba(255, 255, 255, .82), 0 1px 0 rgba(255, 255, 255, .65) !important;
+}
+
+/* Bulletproof ZERO-DOUBLE-CURSOR suppression when live GPU cursor rig is active */
+@media not all and (hover: none) and (pointer: coarse) {
+  html.gi-ptr-live,
+  html.gi-ptr-live body,
+  html.gi-ptr-live *,
+  html.gi-ptr-live *::before,
+  html.gi-ptr-live *::after,
+  html.gi-ptr-live a, html.gi-ptr-live a *,
+  html.gi-ptr-live button, html.gi-ptr-live button *,
+  html.gi-ptr-live header.nav#site-nav,
+  html.gi-ptr-live header.nav#site-nav *,
+  html.gi-ptr-live #ptab-genshin, html.gi-ptr-live #ptab-genshin *,
+  html.gi-ptr-live #ptab-skirk, html.gi-ptr-live #ptab-skirk *,
+  html.gi-ptr-live #ptab-asta, html.gi-ptr-live #ptab-asta *,
+  html.gi-ptr-live #ptab-dontoliver, html.gi-ptr-live #ptab-dontoliver *,
+  html.gi-ptr-live #ptab-etherealmber, html.gi-ptr-live #ptab-etherealmber * {
+    cursor: none !important;
+  }
+  html.gi-ptr-live iframe,
+  html.gi-ptr-live iframe * { cursor: auto !important; }
+  html.gi-ptr-live input[type="text"],
+  html.gi-ptr-live input[type="search"],
+  html.gi-ptr-live input[type="email"],
+  html.gi-ptr-live input[type="url"],
+  html.gi-ptr-live input[type="password"],
+  html.gi-ptr-live input[type="number"],
+  html.gi-ptr-live textarea,
+  html.gi-ptr-live [contenteditable="true"] {
+    cursor: text !important;
+  }
 }
 </style>
 </head>
@@ -24902,48 +25171,43 @@ html[data-page="dontoliver"][data-theme="dawn"] .gi-ptr[data-cpage="dontoliver"]
   </div>
 </div>
 <!-- Don Toliver — NITROUS Pressurized Telemetry Loading Screen -->
-<div id="dt-loader-veil" role="dialog" aria-modal="true" aria-label="Don Toliver NITROUS Loading Screen" aria-hidden="true" hidden>
+<div id="dt-loader-veil" role="dialog" aria-modal="true" aria-label="Don Toliver NITROUS Opening" aria-hidden="true" hidden>
+  <video
+    id="dt-blast-video"
+    class="dt-ld-video"
+    muted
+    playsinline
+    webkit-playsinline
+    preload="none"
+    poster="https://dontoliver.com/cdn/shop/t/17/assets/c4c19fcbccbd2b10ad179557307bad6e.webp?v=126501524766369960711796010257"
+    aria-hidden="true"
+  ></video>
+  <div class="dt-ld-whiteout" id="dt-ld-whiteout" aria-hidden="true"></div>
   <div class="dt-ld-softbox" aria-hidden="true"></div>
   <canvas id="dt-loader-canvas" aria-hidden="true"></canvas>
-  <div class="dt-ld-shutter dt-ld-shutter--top" aria-hidden="true"></div>
-  <div class="dt-ld-shutter dt-ld-shutter--bot" aria-hidden="true"></div>
 
   <div class="dt-ld-chrome-top">
-    <span class="dt-ld-mark"><i aria-hidden="true">N</i> DON TOLIVER &middot; CACTUS JACK / DONNWAY &amp; CO</span>
-    <span class="dt-ld-tag-top">STUTTGART-ZUFFENHAUSEN // 919 HYBRID</span>
+    <span class="dt-ld-mark">
+      <svg viewBox="0 0 862 911" width="16" height="17" aria-hidden="true"><polygon fill="currentColor" points="0,0 300,0 600,528 600,0 862,0 862,911 558,911 262,384 262,911 0,911"/></svg>
+      <span>NITROUS OUT NOW &middot; DON TOLIVER</span>
+    </span>
+    <span class="dt-ld-tag-top">CACTUS JACK / DONNWAY &amp; CO // 919 HYBRID</span>
   </div>
 
   <div class="dt-ld-stage">
-    <div class="dt-ld-porsche-wrap" aria-hidden="true">
-      <img
-        class="dt-ld-porsche"
-        src="https://cdn.shopify.com/s/files/1/0658/5309/6100/files/NITROUSDIGITALALBUM.png?v=1796344643&width=760"
-        data-dt-fallback="https://dontoliver.com/cdn/shop/files/nitrous_share_image.jpg?v=1794953949&width=1200"
-        alt="No. 19 Porsche 919 Hybrid NITROUS Cover"
-        referrerpolicy="no-referrer"
-        decoding="async"
-      />
+    <div class="dt-ld-monogram" id="dt-ld-monogram" aria-hidden="true">
+      <svg viewBox="0 0 862 911" aria-hidden="true"><polygon fill="currentColor" points="0,0 300,0 600,528 600,0 862,0 862,911 558,911 262,384 262,911 0,911"/></svg>
     </div>
-    <div class="dt-ld-monogram" id="dt-ld-monogram" aria-hidden="true">N</div>
     <div class="dt-ld-wordmark" id="dt-ld-wordmark" aria-label="NITROUS">
       <span style="--i:0">N</span><span style="--i:1">I</span><span style="--i:2">T</span><span style="--i:3">R</span><span style="--i:4">O</span><span style="--i:5">U</span><span style="--i:6">S</span>
     </div>
     <div class="dt-ld-say" id="dt-ld-say">
       <span class="dt-ld-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
       <span class="dt-ld-say__txt">&ldquo; N I T R O U S &rdquo;</span>
-      <span class="dt-ld-pill-yel">OUT NOW &middot; 16 TRACKS</span>
+      <span class="dt-ld-pill-yel">12 / 4 &middot; OUT NOW</span>
     </div>
-    <div class="dt-ld-sub" id="dt-ld-sub">PRESSURIZING N&#8322;O MANIFOLD &middot; NO. 19 PORSCHE 919 HYBRID</div>
+    <div class="dt-ld-sub" id="dt-ld-sub">PRESSURIZING N&#8322;O BLAST &middot; DONTOLIVER.COM</div>
   </div>
-
-  <img
-    class="dt-ld-hazmat"
-    src="https://dontoliver.com/cdn/shop/t/17/assets/f01216d4905b25d37d46bc5cb767ebc3.webp?v=3259197162718876801796010257"
-    alt=""
-    aria-hidden="true"
-    referrerpolicy="no-referrer"
-    decoding="async"
-  />
 
   <div class="dt-ld-footer">
     <div class="dt-ld-telemetry">
@@ -26122,7 +26386,7 @@ html[data-page="dontoliver"][data-theme="dawn"] .gi-ptr[data-cpage="dontoliver"]
       <!-- 1. Top Utility Strip (faithful to dontoliver.com NITROUS store) -->
       <div class="dt-topbar" role="region" aria-label="NITROUS Official Archive Navigation">
         <div class="dt-topbar__brand">
-          <span class="dt-n-mark" aria-hidden="true">N</span>
+          <span class="dt-n-mark" aria-hidden="true"><svg class="dt-n-svg" viewBox="0 0 862 911" width="17" height="18" aria-hidden="true" focusable="false"><polygon fill="currentColor" points="0,0 300,0 600,528 600,0 862,0 862,911 558,911 262,384 262,911 0,911"/></svg></span>
           <span>NITROUS OUT NOW</span>
           <span class="dt-topbar__live"><i></i>DEC 4, 2026 &middot; 16 TRACKS</span>
         </div>
@@ -26146,14 +26410,7 @@ html[data-page="dontoliver"][data-theme="dawn"] .gi-ptr[data-cpage="dontoliver"]
 
       <!-- 2. Studio Hero Stage -->
       <header class="dt-hero" id="dt-top">
-        <img
-          class="dt-hero__hazmat"
-          src="https://dontoliver.com/cdn/shop/t/17/assets/f01216d4905b25d37d46bc5cb767ebc3.webp?v=3259197162718876801796010257"
-          alt=""
-          aria-hidden="true"
-          referrerpolicy="no-referrer"
-          decoding="async"
-        />
+        
         <div class="dt-hero__copy">
           <div class="dt-eyebrow">
             <span class="dt-pill-yellow">6TH STUDIO ALBUM &middot; OUT NOW</span>
@@ -26201,10 +26458,11 @@ html[data-page="dontoliver"][data-theme="dawn"] .gi-ptr[data-cpage="dontoliver"]
             <h2 class="dt-sec-title" id="dt-ed-heading">NITROUS <em>Editions</em></h2>
           </div>
           <div class="dt-filter-row" role="tablist" aria-label="Filter NITROUS editions">
-            <button class="dt-filter-btn is-active" type="button" role="tab" data-dt-filter="all" aria-selected="true">ALL (10)</button>
+            <button class="dt-filter-btn is-active" type="button" role="tab" data-dt-filter="all" aria-selected="true">ALL (16)</button>
             <button class="dt-filter-btn" type="button" role="tab" data-dt-filter="vinyl" aria-selected="false">VINYL (6)</button>
             <button class="dt-filter-btn" type="button" role="tab" data-dt-filter="cd" aria-selected="false">CALIPER &amp; CD (3)</button>
             <button class="dt-filter-btn" type="button" role="tab" data-dt-filter="digital" aria-selected="false">DIGITAL (1)</button>
+            <button class="dt-filter-btn" type="button" role="tab" data-dt-filter="tee" aria-selected="false">APPAREL (6)</button>
             <button class="dt-filter-btn" type="button" id="dt-cyc-toggle" title="Toggle authentic concrete studio gray backdrop">BACKDROP: CONCRETE</button>
           </div>
         </div>
@@ -26372,30 +26630,55 @@ html[data-page="dontoliver"][data-theme="dawn"] .gi-ptr[data-cpage="dontoliver"]
   </section>
 
   <!-- Signature dontoliver.com Bottom-Left Floating Frosted Utility Bar -->
-  <button id="dt-corner-hazmat" type="button" title="Click to purge N₂O cylinder mist" aria-label="Hazmat technician — purge nitrous mist">
-    <span class="dt-corner-hazmat__tip" aria-hidden="true">PURGE N&#8322;O</span>
-    <img
-      src="https://dontoliver.com/cdn/shop/t/17/assets/f01216d4905b25d37d46bc5cb767ebc3.webp?v=3259197162718876801796010257"
-      alt=""
-      aria-hidden="true"
-      referrerpolicy="no-referrer"
-      decoding="async"
-    />
+  <button id="dt-corner-hazmat" type="button" title="Hold or click to blast N₂O mist" aria-label="Hazmat spray technician — hold or click to spray nitrous">
+    <span class="dt-corner-hazmat__tip" aria-hidden="true">HOLD TO SPRAY N&#8322;O</span>
+    <span class="dt-man-rig" id="dt-man-rig" aria-hidden="true">
+      <img
+        id="dt-man-body"
+        class="dt-man-body"
+        src="https://dontoliver.com/cdn/shop/t/17/assets/29d4b22d5441ae0da38e80a0ae8be5d4.webp?v=91851096225430000281796010257"
+        alt=""
+        referrerpolicy="no-referrer"
+        decoding="async"
+        draggable="false"
+      />
+      <img
+        id="dt-man-horn"
+        class="dt-man-horn"
+        src="https://dontoliver.com/cdn/shop/t/17/assets/4a4e5524b1d65ceb29d78f62b3c93f45.webp?v=35497260147159122411796010257"
+        alt=""
+        referrerpolicy="no-referrer"
+        decoding="async"
+        draggable="false"
+      />
+      <img
+        id="dt-man-hand"
+        class="dt-man-hand"
+        src="https://dontoliver.com/cdn/shop/t/17/assets/3e82f101bade2ec16e07dbbf35a61aea.webp?v=81494425362346764431796010256"
+        alt=""
+        referrerpolicy="no-referrer"
+        decoding="async"
+        draggable="false"
+      />
+    </span>
   </button>
 
   <div id="dt-dock" role="toolbar" aria-label="NITROUS page controls">
     <button class="dt-dock__btn" id="dt-dock-menu" type="button" aria-expanded="false" aria-controls="dt-menu-pop">
-      <svg class="dt-dock__ico" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <svg class="dt-dock__ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       <span>MENU</span>
     </button>
     <span class="dt-dock__sep" aria-hidden="true"></span>
     <button class="dt-dock__btn" id="dt-dock-fx" type="button" aria-pressed="true">
-      <svg class="dt-dock__ico" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="5" y="5" width="6" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 5V2.8M6.2 2.8h3.6M9.8 3.2l3.4 1.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <svg class="dt-dock__ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M12 21.8V11.3c0-2.1 1.3-3.5 2.6-3.9h2.8c1.3.4 2.6 1.8 2.6 3.9v10.5ZM13.8 20v-8.7c0-1.1.6-1.8 1.2-2h2c.6.2 1.2.9 1.2 2V20ZM14.9 7.4V4.8h2.2v2.6ZM13.4 3.4h4.2l2.6-.9.5 1.4-2.6.9h-4.7ZM10.5 8.1.9 12.4l2.5 4.2 8.4-6.8Z"/>
+        <path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M10.9 8.9C10.3 5.6 12.2 4 14.6 4.6"/>
+      </svg>
       <span id="dt-dock-fx-lbl">EFFECTS ON</span>
     </button>
     <span class="dt-dock__sep" aria-hidden="true"></span>
     <button class="dt-dock__btn" id="dt-dock-snd" type="button" aria-pressed="true">
-      <svg class="dt-dock__ico dt-dock__ico--eq" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 6v4M6.3 3.5v9M9.7 5v6M13 6.5v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span class="dt-dock-bars" aria-hidden="true"><i></i><i></i><i></i></span>
       <span id="dt-dock-snd-lbl">SOUND ON</span>
     </button>
   </div>
@@ -29727,7 +30010,8 @@ html[data-page="dontoliver"][data-theme="dawn"] .gi-ptr[data-cpage="dontoliver"]
                 <a href="https://www.101soundboards.com/boards/1617668-jump-force-pc-asta-voice" target="_blank" rel="noopener noreferrer">Jump Force: Asta Voice (210 JP lines)</a> &middot;
                 <a href="https://www.101soundboards.com/boards/1694408-black-clover-sword-of-the-wizard-king-2023-japanese" target="_blank" rel="noopener noreferrer">Wizard King Movie (JP)</a> &middot;
                 <a href="https://www.101soundboards.com/boards/1370606-black-clover-sword-of-the-wizard-king-2023" target="_blank" rel="noopener noreferrer">Wizard King Movie (EN)</a>
-                <a href="https://github.com/loxdpsy/loxdpsy/upload/main/assets/audio" target="_blank" rel="noopener noreferrer" title="Upload asta-unite.mp3 directly to your GitHub repo so every visitor hears it automatically">Upload <code>asta-unite.mp3</code> to Repo &nearr;</a>
+                <a href="https://github.com/loxdpsy/loxdpsy/actions/workflows/fetch-audio.yml" target="_blank" rel="noopener noreferrer" title="Paste any direct MP3 or YouTube clip URL in GitHub Actions to auto-download, trim & commit into assets/audio/">Fetch via GitHub Workflow &nearr;</a>
+                <a href="https://github.com/loxdpsy/loxdpsy/upload/main/assets/audio" target="_blank" rel="noopener noreferrer" title="Upload asta-unite.mp3 directly to your GitHub repo so every visitor hears it automatically">Upload <code>asta-unite.mp3</code> &nearr;</a>
               </div>
               <input id="bc-liebe-file-input" type="file" accept="audio/*" hidden />
             </div>
@@ -30193,7 +30477,7 @@ html[data-page="dontoliver"][data-theme="dawn"] .gi-ptr[data-cpage="dontoliver"]
         <h4>Hosting &amp; Infrastructure</h4>
         <p>Hosted strictly as a static site on <strong>GitHub Pages</strong> with scheduled snapshot refreshes via <strong>GitHub Actions</strong> (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA) &mdash; no external visitor database or telemetry backend is connected. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub General Privacy Statement</a>.</p>
         <h4>Intellectual Property &amp; Takedown Contact</h4>
-        <p>No copyrighted commercial music albums, video files, or manga volumes are sold or redistributed inside this repository; official artwork and press photography are referenced directly from their public/official CDNs strictly for non-commercial fan appreciation with attribution. For inquiries, attribution corrections, or rightsholder removal requests, open an issue at <a href="https://github.com/loxdpsy/loxdpsy/issues" target="_blank" rel="noopener noreferrer">github.com/loxdpsy/loxdpsy/issues</a> and it will be addressed promptly. <strong>Last updated: December 5, 2026.</strong></p>
+        <p>No copyrighted commercial music albums, video files, or manga volumes are sold or redistributed inside this repository; official artwork and press photography are referenced directly from their public/official CDNs strictly for non-commercial fan appreciation with attribution. For inquiries, attribution corrections, or rightsholder removal requests, open an issue at <a href="https://github.com/loxdpsy/loxdpsy/issues" target="_blank" rel="noopener noreferrer">github.com/loxdpsy/loxdpsy/issues</a> and it will be addressed promptly. <strong>Last updated: December 6, 2026.</strong></p>
       </div>
       <div id="legal-pane-privacy" role="tabpanel" hidden>
         <h4>Zero Tracking Cookies &amp; Device-Local Features</h4>
@@ -50594,6 +50878,112 @@ const CONFIG = {
             alt: q('NITROUS_SIGNED_CD__COVER_4__02-fe2c13a8101f4e6aae12616008519280.png?v=1796149300', 680),
             gallery: [q('NITROUS_SIGNED_CD__COVER_4__01-0e33f98c698b418cae5359e44e08a88a.png?v=1796149300', 900), q('NITROUS_SIGNED_CD__COVER_4__02-fe2c13a8101f4e6aae12616008519280.png?v=1796149300', 900)] }
         ]
+      },
+      {
+        id: 'tee-road',
+        cat: 'tee',
+        flag: 'APPAREL · S–XXL',
+        flagKind: 'standard',
+        title: 'ENGINEERED ON THE ROAD TEE',
+        price: '$40.00',
+        handle: 'i-engineered-on-the-road-tee',
+        sku: 'DT-NITROUS-TEE-01',
+        desc: 'Official heavyweight NITROUS capsule graphic tee inspired by the Stuttgart-Zuffenhausen Porsche Museum short film. Hover to flip to back print.',
+        img: 'https://dontoliver.com/cdn/shop/files/ENGINEERED_ON_THE_ROAD_TEE_01-5c813acff3cc408ab1c7ea409d2e5783.png?v=1796354951&width=720',
+        alt: 'https://dontoliver.com/cdn/shop/files/ENGINEERED_ON_THE_ROAD_TEE_02-b25f0ef3e37b4aaf975a057df07ca174.png?v=1796149264&width=720',
+        gallery: [
+          'https://dontoliver.com/cdn/shop/files/ENGINEERED_ON_THE_ROAD_TEE_01-5c813acff3cc408ab1c7ea409d2e5783.png?v=1796354951&width=900',
+          'https://dontoliver.com/cdn/shop/files/ENGINEERED_ON_THE_ROAD_TEE_02-b25f0ef3e37b4aaf975a057df07ca174.png?v=1796149264&width=900',
+          'https://dontoliver.com/cdn/shop/files/ENGINEEREDONTHEROADTEE03.png?v=1796176501&width=900'
+        ]
+      },
+      {
+        id: 'tee-crew',
+        cat: 'tee',
+        flag: 'APPAREL · S–XXL',
+        flagKind: 'standard',
+        title: 'NITROUS CREW TEE',
+        price: '$40.00',
+        handle: 'i-nitrous-crew-tee',
+        sku: 'DT-NITROUS-TEE-02',
+        desc: 'Official NITROUS pit-crew studio tee from dontoliver.com. Hover to preview alternate studio angle.',
+        img: 'https://dontoliver.com/cdn/shop/files/NITROUS_CREW_TEE_01-bee6c74c3f4648bdbf2f5b5ecec70e84.png?v=1796354896&width=720',
+        alt: 'https://dontoliver.com/cdn/shop/files/NITROUS_CREW_TEE_02-efd5b0e04ab04bada451a5b3a095b877.png?v=1796354897&width=720',
+        gallery: [
+          'https://dontoliver.com/cdn/shop/files/NITROUS_CREW_TEE_01-bee6c74c3f4648bdbf2f5b5ecec70e84.png?v=1796354896&width=900',
+          'https://dontoliver.com/cdn/shop/files/NITROUS_CREW_TEE_02-efd5b0e04ab04bada451a5b3a095b877.png?v=1796354897&width=900',
+          'https://dontoliver.com/cdn/shop/files/NITROUS_CREW_TEE_03-3d1d923bfccf46e08b671271d11737d5.png?v=1796350759&width=900'
+        ]
+      },
+      {
+        id: 'tee-cover',
+        cat: 'tee',
+        flag: 'APPAREL · S–XXL',
+        flagKind: 'standard',
+        title: 'NITROUS COVER TEE',
+        price: '$40.00',
+        handle: 'i-nitrous-cover-tee',
+        sku: 'DT-NITROUS-TEE-03',
+        desc: 'Official NITROUS album cover tee featuring the No. 19 Porsche 919 Hybrid. Hover for back view.',
+        img: 'https://dontoliver.com/cdn/shop/files/NITROUS_COVER_TEE_01-2454c3681fb8490fa297cd550407b65e.png?v=1796354838&width=720',
+        alt: 'https://dontoliver.com/cdn/shop/files/NITROUS_COVER_TEE_02-eb0d5577cc374512b48a3e439a3f98c8.png?v=1796354838&width=720',
+        gallery: [
+          'https://dontoliver.com/cdn/shop/files/NITROUS_COVER_TEE_01-2454c3681fb8490fa297cd550407b65e.png?v=1796354838&width=900',
+          'https://dontoliver.com/cdn/shop/files/NITROUS_COVER_TEE_02-eb0d5577cc374512b48a3e439a3f98c8.png?v=1796354838&width=900',
+          'https://dontoliver.com/cdn/shop/files/NITROUS_COVER_TEE_03-1ec191f76eaf4f0ebad39adb09173eca.png?v=1796350542&width=900'
+        ]
+      },
+      {
+        id: 'tee-cover2',
+        cat: 'tee',
+        flag: 'APPAREL · S–XXL',
+        flagKind: 'standard',
+        title: 'COVER 2 TEE',
+        price: '$40.00',
+        handle: 'i-cover-2-tee',
+        sku: 'DT-NITROUS-TEE-04',
+        desc: 'Official helmet-visor eyes Cover 2 graphic tee from dontoliver.com. Hover for back print.',
+        img: 'https://dontoliver.com/cdn/shop/files/COVER_2_TEE_01-f330cafe5082471b9dfd9299194928a5.png?v=1796354721&width=720',
+        alt: 'https://dontoliver.com/cdn/shop/files/COVER_2_TEE_02-dfd29ab562a34411ada6aae0b13c5bf9.png?v=1796354720&width=720',
+        gallery: [
+          'https://dontoliver.com/cdn/shop/files/COVER_2_TEE_01-f330cafe5082471b9dfd9299194928a5.png?v=1796354721&width=900',
+          'https://dontoliver.com/cdn/shop/files/COVER_2_TEE_02-dfd29ab562a34411ada6aae0b13c5bf9.png?v=1796354720&width=900'
+        ]
+      },
+      {
+        id: 'tee-n2o',
+        cat: 'tee',
+        flag: 'APPAREL · S–XXL',
+        flagKind: 'standard',
+        title: 'N2O TEE',
+        price: '$40.00',
+        handle: 'i-n2o-tee',
+        sku: 'DT-NITROUS-TEE-05',
+        desc: 'Official N₂O formula capsule tee from dontoliver.com. Hover for alternate shot.',
+        img: 'https://dontoliver.com/cdn/shop/files/N20_TEE_01-668844e7577f43d3b171e7ac7e0cc8fb.png?v=1796354773&width=720',
+        alt: 'https://dontoliver.com/cdn/shop/files/N20_TEE_02-53483b5ee0174a87a75678172b088271.png?v=1796354773&width=720',
+        gallery: [
+          'https://dontoliver.com/cdn/shop/files/N20_TEE_01-668844e7577f43d3b171e7ac7e0cc8fb.png?v=1796354773&width=900',
+          'https://dontoliver.com/cdn/shop/files/N20_TEE_02-53483b5ee0174a87a75678172b088271.png?v=1796354773&width=900'
+        ]
+      },
+      {
+        id: 'tee-listen',
+        cat: 'tee',
+        flag: 'APPAREL · S–XXL',
+        flagKind: 'standard',
+        title: 'LISTEN TO NITROUS TEE',
+        price: '$50.00',
+        handle: 'listen-to-nitrous-tee',
+        sku: 'DT-NITROUS-TEE-06',
+        desc: 'Official "LISTEN TO NITROUS" release tee from dontoliver.com. Hover for alternate shot.',
+        img: 'https://dontoliver.com/cdn/shop/files/LISTENTONITROUSTEE02.png?v=1796078095&width=720',
+        alt: 'https://dontoliver.com/cdn/shop/files/LISTENTONITROUSTEE01.png?v=1796078096&width=720',
+        gallery: [
+          'https://dontoliver.com/cdn/shop/files/LISTENTONITROUSTEE02.png?v=1796078095&width=900',
+          'https://dontoliver.com/cdn/shop/files/LISTENTONITROUSTEE01.png?v=1796078096&width=900',
+          'https://dontoliver.com/cdn/shop/files/LISTENTONITROUSTEE03.png?v=1796078097&width=900'
+        ]
       }
     ];
 
@@ -51289,16 +51679,14 @@ const CONFIG = {
 
 
   /* ==========================================================================
-     PR #45: NITROUS TACTILE SFX ENGINE + CINEMATIC "NITROUS" START LOADER
+     PR #46: OFFICIAL DONTOLIVER.COM AUDIO, BLAST VIDEO LOADER & AIMING SPRAY-MAN
      ========================================================================== */
-  (function initPr45NitrousExperience() {
+  (function initPr46OfficialNitrous() {
     if (typeof document === 'undefined' || typeof window === 'undefined') return;
     const byId = (id) => document.getElementById(id);
     const isRm = () => typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isSoundOn = () => {
-      try {
-        if (localStorage.getItem('loxdpsy_sfx') === 'off') return false;
-      } catch {}
+      try { if (localStorage.getItem('loxdpsy_sfx') === 'off') return false; } catch {}
       const b = byId('dt-dock-snd');
       if (b && b.getAttribute('aria-pressed') === 'false') return false;
       if (window.GenshinSFX && typeof window.GenshinSFX.isEnabled === 'function') {
@@ -51306,21 +51694,39 @@ const CONFIG = {
       }
       return true;
     };
+    const isFxOn = () => {
+      try { if (localStorage.getItem('loxdpsy_dt_fx_v1') === 'off') return false; } catch {}
+      const b = byId('dt-dock-fx');
+      if (b && b.getAttribute('aria-pressed') === 'false') return false;
+      return true;
+    };
 
-    // Verified Freesound preview URLs (CC0 + Alex Fritz CC BY-NC 4.0)
-    const SFX_URLS = {
-      hiss: 'https://cdn.freesound.org/previews/234/234782_3501487-hq.mp3',
-      nos:  'https://cdn.freesound.org/previews/269/269105_881771-hq.mp3',
-      porsche: 'https://cdn.freesound.org/previews/570/570255_6150415-hq.mp3',
-      supercar: 'https://cdn.freesound.org/previews/457/457560_6253486-hq.mp3',
-      snap: 'https://cdn.freesound.org/previews/677/677860_9129912-hq.mp3',
-      tick: 'https://cdn.freesound.org/previews/253/253168_4404552-hq.mp3',
-      latch: 'https://cdn.freesound.org/previews/793/793444_17070716-hq.mp3'
+    // Official dontoliver.com/cdn/shop/t/17/assets/ (NO crossOrigin="anonymous"!) + Freesound CC0 fallbacks
+    const DT_ASSETS = {
+      blastWide:       'https://dontoliver.com/cdn/shop/t/17/assets/e746dfb052c931eddb1114b3f2a441f7.mp4?v=182869279068224912581796010256',
+      blastTall:       'https://dontoliver.com/cdn/shop/t/17/assets/3a690fa6af925737ee7e3ae5dce689dd.mp4?v=27351893846560901831796010256',
+      blastPosterWide: 'https://dontoliver.com/cdn/shop/t/17/assets/c4c19fcbccbd2b10ad179557307bad6e.webp?v=126501524766369960711796010257',
+      blastPosterTall: 'https://dontoliver.com/cdn/shop/t/17/assets/728a01c15b403ab7eeaba7aa1430a97c.webp?v=120402443381513880521796010257',
+      figureSpray:     'https://dontoliver.com/cdn/shop/t/17/assets/2e0f450578dbab2ddd99391b33c6de18.webp?v=14066899760794122141796010258',
+      voice:           'https://dontoliver.com/cdn/shop/t/17/assets/2f044bbbe71b0a30998aff4663693102.mp3?v=122552641235779248981796010258',
+      sfxBlastStart:   'https://dontoliver.com/cdn/shop/t/17/assets/994c2de42b28cd0ac8d93e59a9800fc5.mp3?v=17460761069393056881796010256',
+      sfxBlastLoop:    'https://dontoliver.com/cdn/shop/t/17/assets/7e0b7bf7fe5d3e6b0c7547b93c79e833.mp3?v=146857926690549161311796010257',
+      sfxBlastEnd:     'https://dontoliver.com/cdn/shop/t/17/assets/a36476b179f06b0048e21158668ed8b8.mp3?v=162536432256832576511796010257',
+      sfxWhoosh:       'https://dontoliver.com/cdn/shop/t/17/assets/a21178608ff6fcd892b520c4995100ad.mp3?v=69162383229484101481796010257',
+      sfxTick:         'https://dontoliver.com/cdn/shop/t/17/assets/a7d87b99c7c0afc52aa226a1abcfa59c.mp3?v=134417341711746198131796010258',
+      sfxRoom:         'https://dontoliver.com/cdn/shop/t/17/assets/49deea5660e43d0d1e5dad9137fc57b1.mp3?v=147606498128025917581796010257',
+      // CC0 fallbacks if CDN is offline
+      fbHiss:          'https://cdn.freesound.org/previews/234/234782_3501487-hq.mp3',
+      fbSnap:          'https://cdn.freesound.org/previews/677/677860_9129912-hq.mp3',
+      fbTick:          'https://cdn.freesound.org/previews/253/253168_4404552-hq.mp3',
+      fbLatch:         'https://cdn.freesound.org/previews/793/793444_17070716-hq.mp3'
     };
 
     let actx = null;
     const activeLoaderAudios = new Set();
     let activeUiAudio = null;
+    let sprayLoopAudio = null;
+    let roomAmbAudio = null;
     let lastHoverTs = 0;
     let localTagExists = false;
     let customTagBlobUrl = null;
@@ -51333,11 +51739,45 @@ const CONFIG = {
       return actx;
     }
 
+    function makeAudio(url, vol, loop) {
+      if (typeof Audio === 'undefined') return null;
+      const a = new Audio(url);
+      // Do NOT set crossOrigin="anonymous" — Shopify CDN plays cleanly without CORS!
+      try { a.referrerPolicy = 'no-referrer'; } catch {}
+      a.volume = Math.max(0.02, Math.min(0.92, vol || 0.4));
+      a.loop = Boolean(loop);
+      return a;
+    }
+
     function stopAllLoaderAudio() {
       activeLoaderAudios.forEach((a) => {
         try { a.pause(); a.currentTime = 0; a.src = ''; } catch {}
       });
       activeLoaderAudios.clear();
+    }
+    function stopSprayLoop() {
+      if (sprayLoopAudio) {
+        try { sprayLoopAudio.pause(); sprayLoopAudio.currentTime = 0; sprayLoopAudio.src = ''; } catch {}
+        sprayLoopAudio = null;
+      }
+    }
+    function stopRoomAmb() {
+      if (roomAmbAudio) {
+        try { roomAmbAudio.pause(); roomAmbAudio.currentTime = 0; } catch {}
+        roomAmbAudio = null;
+      }
+    }
+    function syncRoomAmb() {
+      const onDt = document.documentElement && document.documentElement.getAttribute('data-page') === 'dontoliver';
+      if (!onDt || !isSoundOn()) { stopRoomAmb(); return; }
+      if (roomAmbAudio) return;
+      try {
+        const a = makeAudio(DT_ASSETS.sfxRoom, 0.14, true);
+        if (!a) return;
+        roomAmbAudio = a;
+        const p = a.play();
+        if (p && p.catch) p.catch(() => { if (roomAmbAudio === a) roomAmbAudio = null; });
+      } catch {}
     }
 
     function playClip(url, vol, opts = {}) {
@@ -51347,10 +51787,8 @@ const CONFIG = {
           try { activeUiAudio.pause(); activeUiAudio.currentTime = 0; } catch {}
           activeUiAudio = null;
         }
-        const a = new Audio(url);
-        a.crossOrigin = 'anonymous';
-        a.referrerPolicy = 'no-referrer';
-        a.volume = Math.max(0.02, Math.min(0.85, vol || 0.32));
+        const a = makeAudio(url, vol, false);
+        if (!a) return null;
         if (opts.rate) { try { a.playbackRate = opts.rate; } catch {} }
         if (opts.loader) activeLoaderAudios.add(a);
         if (opts.ui) activeUiAudio = a;
@@ -51378,202 +51816,128 @@ const CONFIG = {
       } catch { return null; }
     }
 
-    // Zero-latency Web Audio mechanical / Orchid-synth transients
-    function synthClick(freq, dur, vol, q) {
+    function synthTick(freq, dur, vol) {
       if (!isSoundOn()) return;
-      const ctx = getCtx();
-      if (!ctx) return;
+      const ctx = getCtx(); if (!ctx) return;
       try {
         const now = ctx.currentTime;
-        const o = ctx.createOscillator();
-        const g = ctx.createGain();
-        const f = ctx.createBiquadFilter();
+        const o = ctx.createOscillator(), g = ctx.createGain();
         o.type = 'triangle';
         o.frequency.setValueAtTime(freq, now);
-        o.frequency.exponentialRampToValueAtTime(Math.max(80, freq * 0.34), now + dur);
-        f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q || 1.8;
+        o.frequency.exponentialRampToValueAtTime(Math.max(90, freq * 0.36), now + dur);
         g.gain.setValueAtTime(0.0001, now);
-        g.gain.linearRampToValueAtTime(vol, now + 0.004);
+        g.gain.linearRampToValueAtTime(vol, now + 0.003);
         g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-        o.connect(f); f.connect(g); g.connect(ctx.destination);
+        o.connect(g); g.connect(ctx.destination);
         o.start(now); o.stop(now + dur + 0.01);
-      } catch {}
-    }
-
-    function synthPuff(dur, vol, hiFreq) {
-      if (!isSoundOn()) return;
-      const ctx = getCtx();
-      if (!ctx) return;
-      try {
-        const len = Math.max(256, Math.floor(ctx.sampleRate * dur));
-        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-        const d = buf.getChannelData(0);
-        for (let i = 0; i < len; i++) {
-          const t = i / len;
-          d[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, 1.9) * (t < 0.05 ? t / 0.05 : 1);
-        }
-        const src = ctx.createBufferSource(); src.buffer = buf;
-        const bp = ctx.createBiquadFilter(); bp.type = 'bandpass';
-        bp.frequency.setValueAtTime(hiFreq || 3800, ctx.currentTime);
-        bp.frequency.exponentialRampToValueAtTime(980, ctx.currentTime + dur);
-        bp.Q.value = 1.5;
-        const g = ctx.createGain();
-        g.gain.setValueAtTime(vol, ctx.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
-        src.connect(bp); bp.connect(g); g.connect(ctx.destination);
-        src.start();
-      } catch {}
-    }
-
-    function synthOrchidChord(vol) {
-      if (!isSoundOn()) return;
-      const ctx = getCtx();
-      if (!ctx) return;
-      try {
-        const now = ctx.currentTime;
-        // Warm nocturnal minor-9th synth pad nod (D2, A2, F3, C4, E4)
-        [73.42, 110.0, 174.61, 261.63, 329.63].forEach((hz, idx) => {
-          const o = ctx.createOscillator();
-          const lp = ctx.createBiquadFilter();
-          const g = ctx.createGain();
-          o.type = idx < 2 ? 'sawtooth' : 'triangle';
-          o.frequency.setValueAtTime(hz * 0.992, now);
-          o.frequency.exponentialRampToValueAtTime(hz, now + 0.22);
-          lp.type = 'lowpass';
-          lp.frequency.setValueAtTime(340, now);
-          lp.frequency.exponentialRampToValueAtTime(1450, now + 0.55);
-          lp.frequency.exponentialRampToValueAtTime(280, now + 1.55);
-          const peak = (vol || 0.08) * (idx === 0 ? 1.15 : 0.65);
-          g.gain.setValueAtTime(0.0001, now);
-          g.gain.linearRampToValueAtTime(peak, now + 0.16);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + 1.65);
-          o.connect(lp); lp.connect(g); g.connect(ctx.destination);
-          o.start(now); o.stop(now + 1.70);
-        });
       } catch {}
     }
 
     const NitrousSFX = {
       hover() {
         const now = Date.now();
-        if (now - lastHoverTs < 85 || !isSoundOn()) return;
+        if (now - lastHoverTs < 90 || !isSoundOn()) return;
         lastHoverTs = now;
-        synthClick(2650, 0.028, 0.045, 2.8);
+        playClip(DT_ASSETS.sfxTick, 0.16, { rate: 1.12, fallback: DT_ASSETS.fbTick });
       },
       select() {
         if (!isSoundOn()) return;
-        synthClick(1480, 0.055, 0.11, 2.0);
-        playClip(SFX_URLS.snap, 0.26, { ui: true, rate: 1.08 });
+        playClip(DT_ASSETS.sfxTick, 0.38, { ui: true, rate: 1.0, fallback: DT_ASSETS.fbSnap });
       },
       swatch() {
         if (!isSoundOn()) return;
-        synthClick(1980, 0.042, 0.12, 3.1);
-        setTimeout(() => synthClick(2920, 0.035, 0.08, 3.4), 32);
-        playClip(SFX_URLS.latch, 0.28, { ui: true, rate: 1.18, maxMs: 360 });
+        playClip(DT_ASSETS.sfxTick, 0.42, { ui: true, rate: 1.24, fallback: DT_ASSETS.fbLatch });
+        synthTick(2400, 0.032, 0.05);
       },
       filter() {
         if (!isSoundOn()) return;
-        synthClick(1760, 0.04, 0.095, 2.4);
-        playClip(SFX_URLS.tick, 0.22, { ui: true, rate: 1.04 });
+        playClip(DT_ASSETS.sfxTick, 0.32, { ui: true, rate: 1.08, fallback: DT_ASSETS.fbTick });
       },
       era() {
         if (!isSoundOn()) return;
-        synthClick(520, 0.085, 0.15, 1.2);
-        synthPuff(0.18, 0.06, 2600);
-        playClip(SFX_URLS.snap, 0.30, { ui: true, rate: 0.90 });
+        playClip(DT_ASSETS.sfxWhoosh, 0.38, { ui: true, rate: 1.04, fallback: DT_ASSETS.fbSnap });
       },
       save(added) {
         if (!isSoundOn()) return;
-        synthClick(added ? 1180 : 880, 0.065, 0.11, 2.2);
-        setTimeout(() => synthClick(added ? 1760 : 590, 0.09, 0.11, 2.4), 58);
+        playClip(DT_ASSETS.sfxTick, 0.36, { ui: true, rate: added ? 1.28 : 0.84, fallback: DT_ASSETS.fbTick });
+        synthTick(added ? 1480 : 740, 0.055, 0.06);
       },
       open() {
         if (!isSoundOn()) return;
-        synthClick(1320, 0.05, 0.11, 1.9);
-        synthPuff(0.24, 0.09, 4200);
-        playClip(SFX_URLS.snap, 0.28, { ui: true, rate: 1.0 });
+        playClip(DT_ASSETS.sfxWhoosh, 0.42, { ui: true, rate: 1.0, fallback: DT_ASSETS.fbSnap });
       },
       close() {
         if (!isSoundOn()) return;
-        synthClick(760, 0.048, 0.085, 1.6);
-        synthPuff(0.14, 0.055, 2400);
+        playClip(DT_ASSETS.sfxWhoosh, 0.28, { ui: true, rate: 0.85, fallback: DT_ASSETS.fbTick });
+      },
+      blastStart() {
+        if (!isSoundOn()) return;
+        stopSprayLoop();
+        playClip(DT_ASSETS.sfxBlastStart, 0.56, { fallback: DT_ASSETS.fbHiss });
+        try {
+          const lp = makeAudio(DT_ASSETS.sfxBlastLoop, 0.42, true);
+          if (lp) {
+            sprayLoopAudio = lp;
+            setTimeout(() => {
+              if (sprayLoopAudio === lp && isSoundOn()) {
+                const p = lp.play();
+                if (p && p.catch) p.catch(() => {});
+              }
+            }, 140);
+          }
+        } catch {}
+      },
+      blastEnd() {
+        stopSprayLoop();
+        if (!isSoundOn()) return;
+        playClip(DT_ASSETS.sfxBlastEnd, 0.46, { maxMs: 1400 });
       },
       purge() {
         if (!isSoundOn()) return;
-        synthPuff(0.62, 0.16, 4600);
-        playClip(SFX_URLS.hiss, 0.44, { ui: true, fallback: SFX_URLS.nos });
+        playClip(DT_ASSETS.sfxBlastStart, 0.52, { ui: true, fallback: DT_ASSETS.fbHiss });
+        setTimeout(() => { if (isSoundOn()) playClip(DT_ASSETS.sfxBlastEnd, 0.34, { maxMs: 1200 }); }, 650);
       },
       tag() {
         if (!isSoundOn()) return;
-        if (customTagBlobUrl) {
-          playClip(customTagBlobUrl, 0.72, { loader: true, maxMs: 3200 });
-        } else if (localTagExists) {
-          playClip('assets/audio/nitrous-tag.mp3', 0.72, { loader: true, maxMs: 3200 });
-        }
+        const primary = customTagBlobUrl || (localTagExists ? 'assets/audio/nitrous-tag.mp3' : DT_ASSETS.voice);
+        playClip(primary, 0.82, { loader: true, fallback: DT_ASSETS.voice, maxMs: 3600 });
       },
       ignition(maxMs) {
         stopAllLoaderAudio();
         if (!isSoundOn()) return;
-        const cap = maxMs || 2100;
-        synthPuff(0.55, 0.14, 4800);
-        synthOrchidChord(0.075);
-        playClip(SFX_URLS.hiss, 0.42, { loader: true, fallback: SFX_URLS.nos, maxMs: cap });
-        setTimeout(() => {
-          if (activeLoaderAudios.size > 0 || isSoundOn()) {
-            playClip(SFX_URLS.porsche, 0.24, { loader: true, fallback: SFX_URLS.supercar, maxMs: Math.max(900, cap - 120) });
-          }
-        }, 120);
+        playClip(DT_ASSETS.sfxBlastStart, 0.54, { loader: true, fallback: DT_ASSETS.fbHiss, maxMs: maxMs || 3800 });
       },
-      stop: stopAllLoaderAudio
+      stop() {
+        stopAllLoaderAudio();
+        stopSprayLoop();
+        stopRoomAmb();
+        if (activeUiAudio) { try { activeUiAudio.pause(); activeUiAudio.currentTime = 0; } catch {} activeUiAudio = null; }
+      }
     };
     window.NitrousSFX = NitrousSFX;
 
-    // Wrap global stop hook so page switch & spam always silence everything
     const prevStop = window.__giStopDonToliverAudio;
     window.__giStopDonToliverAudio = function stopDonToliverAll() {
       if (typeof prevStop === 'function') { try { prevStop(); } catch {} }
-      stopAllLoaderAudio();
-      if (activeUiAudio) { try { activeUiAudio.pause(); activeUiAudio.currentTime = 0; } catch {} activeUiAudio = null; }
+      NitrousSFX.stop();
+      const vid = byId('dt-blast-video');
+      if (vid && vid.pause) { try { vid.pause(); } catch {} }
     };
 
-    // Probe optional repo drop-in assets/audio/nitrous-tag.mp3 + IndexedDB saved tag
+    // Probe local assets/audio/nitrous-tag.mp3 + IndexedDB custom tag
     if (typeof fetch === 'function' && window.location && window.location.protocol !== 'file:') {
       fetch('assets/audio/nitrous-tag.mp3', { method: 'HEAD' }).then((r) => {
         if (r && r.ok) {
           localTagExists = true;
           const st = byId('dt-tag-status');
-          if (st) st.textContent = 'REPO READY';
+          if (st) st.textContent = 'REPO MP3';
+        } else {
+          const st = byId('dt-tag-status');
+          if (st) st.textContent = 'OFFICIAL CDN';
         }
       }).catch(() => {});
     }
-    const idbReadTag = () => {
-      if (typeof indexedDB === 'undefined') return;
-      try {
-        const req = indexedDB.open('loxdpsy_bc_audio_v1', 1);
-        req.onupgradeneeded = () => {
-          const db = req.result;
-          if (!db.objectStoreNames.contains('clips')) db.createObjectStore('clips');
-        };
-        req.onsuccess = () => {
-          try {
-            const db = req.result;
-            if (!db.objectStoreNames.contains('clips')) return;
-            const g = db.transaction('clips', 'readonly').objectStore('clips').get('nitrous-tag');
-            g.onsuccess = () => {
-              if (g.result && typeof URL !== 'undefined' && URL.createObjectURL) {
-                customTagBlobUrl = URL.createObjectURL(g.result);
-                const st = byId('dt-tag-status');
-                if (st) st.textContent = 'LOADED';
-              }
-            };
-          } catch {}
-        };
-      } catch {}
-    };
-    idbReadTag();
-
-    const tagBtn = byId('dt-menu-tag');
-    const tagInp = byId('dt-tag-file-input');
+    const tagBtn = byId('dt-menu-tag'), tagInp = byId('dt-tag-file-input');
     if (tagBtn && tagInp) {
       tagBtn.addEventListener('click', () => { NitrousSFX.select(); tagInp.click(); });
       tagInp.addEventListener('change', () => {
@@ -51583,46 +51947,35 @@ const CONFIG = {
           if (customTagBlobUrl && URL.revokeObjectURL) URL.revokeObjectURL(customTagBlobUrl);
           customTagBlobUrl = URL.createObjectURL(file);
           const st = byId('dt-tag-status');
-          if (st) st.textContent = 'SAVED';
-          if (typeof indexedDB !== 'undefined') {
-            const req = indexedDB.open('loxdpsy_bc_audio_v1', 1);
-            req.onupgradeneeded = () => {
-              const db = req.result;
-              if (!db.objectStoreNames.contains('clips')) db.createObjectStore('clips');
-            };
-            req.onsuccess = () => {
-              try {
-                const db = req.result;
-                if (db.objectStoreNames.contains('clips')) {
-                  db.transaction('clips', 'readwrite').objectStore('clips').put(file, 'nitrous-tag');
-                }
-              } catch {}
-            };
-          }
+          if (st) st.textContent = 'LOADED';
           NitrousSFX.tag();
         } catch {}
       });
     }
 
-    // Upgrade full-bleed cinematic NITROUS start loader ("N" -> "NITROUS" + vapor jets + audio)
-    let ldGen = 0;
-    let ldRaf = 0;
-    let ldTimers = [];
+    // ------------------------------------------------------------------------
+    // Official dontoliver.com blastWide / blastTall Opening Loader + "NITROUS" voice!
+    // ------------------------------------------------------------------------
+    let ldGen = 0, ldRaf = 0, ldTimers = [];
     function clearLd() {
       ldTimers.forEach((t) => clearTimeout(t));
       ldTimers = [];
       if (ldRaf && typeof cancelAnimationFrame === 'function') { cancelAnimationFrame(ldRaf); ldRaf = 0; }
     }
 
-    function playNitrousStartLoader(onMidSwap) {
+    function playOfficialNitrousLoader(onMidSwap) {
       const veil = byId('dt-loader-veil');
       if (!veil) return false;
       clearLd();
       stopAllLoaderAudio();
       const myGen = ++ldGen;
-      const isPhone = typeof window.innerWidth === 'number' && window.innerWidth > 0 && window.innerWidth <= 640;
-      const DUR = isRm() ? 480 : (isPhone ? 1150 : 1850);
+      const isFullReplay = !onMidSwap;
+      const isTall = (window.innerHeight || 720) > (window.innerWidth || 1280) * 1.05;
+      const rm = isRm();
+      const DUR = rm ? 520 : (isFullReplay ? 4200 : 2850);
       let swapped = false;
+      let voiceFired = false;
+      let whiteFired = false;
       const runSwap = () => {
         if (!swapped && typeof onMidSwap === 'function') {
           swapped = true;
@@ -51630,134 +51983,289 @@ const CONFIG = {
         }
       };
 
+      const vid = byId('dt-blast-video');
       const finish = () => {
         if (myGen !== ldGen) return;
         clearLd();
         runSwap();
-        veil.classList.remove('is-open', 'is-word', 'is-flash-hit');
+        veil.classList.remove('is-open', 'is-word', 'is-flash-hit', 'is-whiteout');
         veil.classList.add('is-leaving');
+        if (vid && vid.pause) { try { vid.pause(); } catch {} }
         ldTimers.push(setTimeout(() => {
           if (myGen !== ldGen) return;
           veil.hidden = true;
           veil.setAttribute('aria-hidden', 'true');
           veil.classList.remove('is-leaving');
           stopAllLoaderAudio();
-        }, 320));
+          syncRoomAmb();
+        }, 360));
+      };
+
+      const fireVoiceImpact = () => {
+        if (voiceFired || myGen !== ldGen) return;
+        voiceFired = true;
+        veil.classList.add('is-word', 'is-flash-hit');
+        NitrousSFX.tag(); // Plays official dontoliver.com voice MP3 ("NITROUS")!
+      };
+      const fireWhiteout = () => {
+        if (whiteFired || myGen !== ldGen) return;
+        whiteFired = true;
+        veil.classList.add('is-whiteout');
+        playClip(DT_ASSETS.sfxWhoosh, 0.42, { loader: true });
+        runSwap();
       };
 
       veil.onclick = () => { NitrousSFX.close(); finish(); };
       veil.hidden = false;
       veil.setAttribute('aria-hidden', 'false');
-      veil.classList.remove('is-leaving', 'is-word', 'is-flash-hit');
+      veil.classList.remove('is-leaving', 'is-word', 'is-flash-hit', 'is-whiteout');
       void veil.offsetWidth;
       veil.classList.add('is-open');
 
-      NitrousSFX.ignition(DUR + 250);
+      // Wire official blastWide / blastTall MP4 (graceful if blocked/offline)
+      if (vid && !rm) {
+        const wantSrc = isTall ? DT_ASSETS.blastTall : DT_ASSETS.blastWide;
+        const wantPoster = isTall ? DT_ASSETS.blastPosterTall : DT_ASSETS.blastPosterWide;
+        try {
+          if (vid.getAttribute('poster') !== wantPoster) vid.setAttribute('poster', wantPoster);
+          if (vid.getAttribute('src') !== wantSrc) {
+            vid.setAttribute('src', wantSrc);
+            if (vid.load) vid.load();
+          }
+          vid.currentTime = isFullReplay ? 1.8 : 2.9;
+          const vp = vid.play && vid.play();
+          if (vp && vp.catch) vp.catch(() => {});
+        } catch {}
+      }
 
-      // Staggered "N" -> "NITROUS" slam + letter mechanical click + vocal tag cue
-      ldTimers.push(setTimeout(() => {
-        if (myGen !== ldGen) return;
-        veil.classList.add('is-word', 'is-flash-hit');
-        synthClick(1620, 0.06, 0.14, 1.8);
-        NitrousSFX.tag();
-      }, isRm() ? 60 : 280));
+      NitrousSFX.ignition(DUR + 400);
+      ldTimers.push(setTimeout(fireVoiceImpact, rm ? 80 : (isFullReplay ? 1550 : 720)));
+      ldTimers.push(setTimeout(fireWhiteout, rm ? 320 : Math.round(DUR * 0.80)));
 
-      // Twin pressurized N2O mist plume jets across the studio cyclorama
+      // Soft N2O studio fog plumes overlay
       const cvs = byId('dt-loader-canvas');
       const ctx = cvs && cvs.getContext ? cvs.getContext('2d') : null;
       const W = Math.min(window.innerWidth || 1280, 1600);
       const H = Math.min(window.innerHeight || 720, 960);
       if (cvs) { cvs.width = W; cvs.height = H; }
-      const isGarage = document.documentElement && document.documentElement.getAttribute('data-theme') === 'dawn';
-      const plumes = Array.from({ length: 34 }, (_, i) => ({
-        x: (i % 2 === 0 ? -0.04 : 1.04) * W,
-        y: (0.28 + Math.random() * 0.56) * H,
-        vx: (i % 2 === 0 ? 1 : -1) * (280 + Math.random() * 440),
-        vy: (Math.random() - 0.5) * 140,
-        r: 55 + Math.random() * 120,
-        cool: i % 3 === 0
+      const plumes = Array.from({ length: 24 }, (_, i) => ({
+        x: (i % 2 === 0 ? -0.05 : 1.05) * W,
+        y: (0.42 + (Math.random() - 0.5) * 0.48) * H,
+        vx: (i % 2 === 0 ? 1 : -1) * (240 + Math.random() * 380),
+        vy: (Math.random() - 0.5) * 90,
+        r: 60 + Math.random() * 110
       }));
 
       const t0 = Date.now();
       const bar = byId('dt-ld-bar-fill'), rpm = byId('dt-ld-rpm'), psi = byId('dt-ld-psi'), pct = byId('dt-ld-pct'), sub = byId('dt-ld-sub');
-      const phases = [
-        'PURGING N₂O MANIFOLD · STUTTGART-ZUFFENHAUSEN',
-        'NO. 19 PORSCHE 919 HYBRID · SAY “NITROUS”',
-        'DON TOLIVER · STUDIO READY'
-      ];
-
       const step = () => {
         if (myGen !== ldGen) return;
         const p = Math.min(1, (Date.now() - t0) / DUR);
-        const ease = 1 - Math.pow(1 - p, 2.35);
+        const ease = 1 - Math.pow(1 - p, 2.2);
         if (bar) bar.style.width = (ease * 100).toFixed(1) + '%';
         if (rpm) rpm.textContent = Math.round(ease * 9190).toLocaleString() + ' RPM';
         if (psi) psi.textContent = 'N₂O ' + String(Math.round(ease * 980)).padStart(3, '0') + ' PSI';
         if (pct) pct.textContent = Math.round(ease * 100) + '%';
-        if (sub) sub.textContent = phases[p < 0.30 ? 0 : (p < 0.78 ? 1 : 2)];
+        if (sub) sub.textContent = p < 0.28 ? 'AIMING N₂O NOZZLE · STUDIO CYCLORAMA' : (p < 0.78 ? '“NITROUS” · DON TOLIVER (12/4)' : 'ENTERING STUDIO');
         if (ctx && cvs) {
           ctx.clearRect(0, 0, W, H);
           plumes.forEach((m) => {
-            m.x += m.vx * 0.016;
-            m.y += m.vy * 0.016;
-            m.vx *= 0.955;
-            m.r += 1.9;
-            const alpha = (1 - p * 0.55) * (isGarage ? 0.16 : 0.38);
+            m.x += m.vx * 0.016; m.y += m.vy * 0.016; m.vx *= 0.96; m.r += 1.6;
+            const a = (1 - p * 0.55) * 0.24;
             const g = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r);
-            if (isGarage) {
-              g.addColorStop(0, m.cool ? 'rgba(186,224,255,' + alpha.toFixed(3) + ')' : 'rgba(243,223,109,' + (alpha * 0.55).toFixed(3) + ')');
-            } else {
-              g.addColorStop(0, m.cool ? 'rgba(224,238,255,' + alpha.toFixed(3) + ')' : 'rgba(255,255,255,' + alpha.toFixed(3) + ')');
-            }
+            g.addColorStop(0, 'rgba(255,255,255,' + a.toFixed(3) + ')');
+            g.addColorStop(0.6, 'rgba(198,200,203,' + (a * 0.45).toFixed(3) + ')');
             g.addColorStop(1, 'rgba(255,255,255,0)');
             ctx.fillStyle = g;
-            ctx.beginPath();
-            ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); ctx.fill();
           });
         }
         if (p < 1 && typeof requestAnimationFrame === 'function') ldRaf = requestAnimationFrame(step);
       };
       step();
 
-      ldTimers.push(setTimeout(runSwap, Math.round(DUR * 0.48)));
+      ldTimers.push(setTimeout(runSwap, Math.round(DUR * 0.55)));
       ldTimers.push(setTimeout(finish, DUR));
       return true;
     }
 
-    window.__giPlayDonToliverLoader = playNitrousStartLoader;
+    window.__giPlayDonToliverLoader = playOfficialNitrousLoader;
 
-    // Pinned bottom-right hazmat click -> purge mist + real N2O hiss
+    const prevEnter = window.__giOnDonToliverEnter;
+    window.__giOnDonToliverEnter = () => {
+      if (typeof prevEnter === 'function') { try { prevEnter(); } catch {} }
+      syncRoomAmb();
+    };
+
+    // ------------------------------------------------------------------------
+    // Interactive 3-layer Aiming Spray-Man + Press-and-Hold N2O Smoke Stream!
+    // (Exact genMeta pivot [0.7779, 0.374245] & mouth [0.355665, 0.534057])
+    // ------------------------------------------------------------------------
     const hazBtn = byId('dt-corner-hazmat');
-    if (hazBtn) {
-      hazBtn.addEventListener('click', () => {
-        hazBtn.classList.add('is-spraying');
-        setTimeout(() => hazBtn.classList.remove('is-spraying'), 650);
-        NitrousSFX.purge();
-        if (window.__giDonToliverApi && typeof window.__giDonToliverApi.purgeNitrousBurst === 'function') {
-          try { window.__giDonToliverApi.purgeNitrousBurst(false); } catch {}
+    const manBody = byId('dt-man-body');
+    const manHorn = byId('dt-man-horn');
+    const manRig = byId('dt-man-rig');
+    if (manBody && hazBtn) {
+      manBody.addEventListener('error', () => {
+        if (manBody.src !== DT_ASSETS.figureSpray) {
+          hazBtn.classList.add('is-fallback');
+          manBody.src = DT_ASSETS.figureSpray;
         }
-      });
+      }, { once: true });
     }
 
-    // Delegated tactile sound effects for EVERY hover & choice on #dontoliver!
+    let hornDeg = 0;
+    let sprayHeld = false;
+    let sprayPuffs = [];
+    let sprayRaf = 0;
+
+    function getNozzleMouth() {
+      if (!manRig || !manRig.getBoundingClientRect) return { x: (window.innerWidth || 1280) - 160, y: (window.innerHeight || 720) - 180, ang: -2.65 };
+      const r = manRig.getBoundingClientRect();
+      if (!r.width || !r.height) return { x: (window.innerWidth || 1280) - 160, y: (window.innerHeight || 720) - 180, ang: -2.65 };
+      const px = r.left + r.width * 0.7779;
+      const py = r.top + r.height * 0.374245;
+      const mx0 = r.left + r.width * 0.355665;
+      const my0 = r.top + r.height * 0.534057;
+      const rad = (hornDeg * Math.PI) / 180;
+      const dx = mx0 - px, dy = my0 - py;
+      const mx = px + dx * Math.cos(rad) - dy * Math.sin(rad);
+      const my = py + dx * Math.sin(rad) + dy * Math.cos(rad);
+      return { x: mx, y: my, ang: Math.atan2(my - py, mx - px) };
+    }
+
+    function runSprayCanvas() {
+      sprayRaf = 0;
+      const cvs = byId('dt-smoke-canvas');
+      if (!cvs || !cvs.getContext) { sprayPuffs = []; return; }
+      const W = window.innerWidth || 1280, H = window.innerHeight || 720;
+      if (cvs.width !== W || cvs.height !== H) { cvs.width = W; cvs.height = H; }
+      const ctx = cvs.getContext('2d');
+      ctx.clearRect(0, 0, W, H);
+
+      if (sprayHeld && isFxOn()) {
+        const nz = getNozzleMouth();
+        for (let k = 0; k < 4; k++) {
+          const sp = 5.5 + Math.random() * 9.5;
+          const a = nz.ang + (Math.random() - 0.5) * 0.42;
+          sprayPuffs.push({
+            x: nz.x, y: nz.y,
+            vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 0.4,
+            r: 18 + Math.random() * 20,
+            life: 1,
+            decay: 0.011 + Math.random() * 0.010
+          });
+        }
+      }
+
+      sprayPuffs = sprayPuffs.filter((p) => {
+        p.x += p.vx; p.y += p.vy;
+        p.vx *= 0.968; p.vy *= 0.968; p.vy -= 0.06;
+        p.r += 2.2;
+        p.life -= p.decay;
+        if (p.life <= 0) return false;
+        const al = Math.min(0.72, p.life * 0.56);
+        const g = ctx.createRadialGradient(p.x - p.r * 0.16, p.y - p.r * 0.16, 0, p.x, p.y, p.r);
+        g.addColorStop(0, 'rgba(255,255,255,' + al.toFixed(3) + ')');
+        g.addColorStop(0.58, 'rgba(225,227,229,' + (al * 0.72).toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(198,200,203,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        return true;
+      });
+
+      if ((sprayHeld || sprayPuffs.length > 0) && typeof requestAnimationFrame === 'function') {
+        sprayRaf = requestAnimationFrame(runSprayCanvas);
+      }
+    }
+
+    function startSpray() {
+      if (sprayHeld) return;
+      sprayHeld = true;
+      hazBtn && hazBtn.classList.add('is-spraying');
+      NitrousSFX.blastStart();
+      if (!sprayRaf && typeof requestAnimationFrame === 'function') sprayRaf = requestAnimationFrame(runSprayCanvas);
+    }
+    function endSpray() {
+      if (!sprayHeld) return;
+      sprayHeld = false;
+      hazBtn && hazBtn.classList.remove('is-spraying');
+      NitrousSFX.blastEnd();
+    }
+    function quickBurstSpray() {
+      if (!isFxOn()) return;
+      const nz = getNozzleMouth();
+      for (let i = 0; i < 26; i++) {
+        const sp = 5 + Math.random() * 13;
+        const a = nz.ang + (Math.random() - 0.5) * 0.65;
+        sprayPuffs.push({
+          x: nz.x, y: nz.y,
+          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 0.5,
+          r: 22 + Math.random() * 28,
+          life: 1,
+          decay: 0.012 + Math.random() * 0.011
+        });
+      }
+      if (!sprayRaf && typeof requestAnimationFrame === 'function') sprayRaf = requestAnimationFrame(runSprayCanvas);
+    }
+
+    if (hazBtn) {
+      hazBtn.addEventListener('pointerdown', (e) => {
+        if (e && e.button && e.button !== 0) return;
+        startSpray();
+      });
+      hazBtn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { quickBurstSpray(); NitrousSFX.purge(); }
+      });
+    }
+    document.addEventListener('pointerup', endSpray, { passive: true });
+    document.addEventListener('pointercancel', endSpray, { passive: true });
+    window.addEventListener('blur', () => { endSpray(); stopRoomAmb(); }, { passive: true });
+
+    // Live horn aiming + official 96px HUD dock proximity fade!
+    const dockEl = byId('dt-dock');
+    document.addEventListener('pointermove', (e) => {
+      if (document.documentElement.getAttribute('data-page') !== 'dontoliver') return;
+      // 1. Dock 96px proximity highlight
+      if (dockEl && dockEl.getBoundingClientRect) {
+        const dr = dockEl.getBoundingClientRect();
+        const dx = Math.max(dr.left - e.clientX, 0, e.clientX - dr.right);
+        const dy = Math.max(dr.top - e.clientY, 0, e.clientY - dr.bottom);
+        dockEl.classList.toggle('is-near', Math.hypot(dx, dy) <= 96);
+      }
+      // 2. Smoothly rotate spray-man's horn nozzle toward mouse cursor
+      if (manHorn && manRig && !isRm() && manRig.getBoundingClientRect) {
+        const r = manRig.getBoundingClientRect();
+        if (r.width > 10 && r.height > 10) {
+          const px = r.left + r.width * 0.7779;
+          const py = r.top + r.height * 0.374245;
+          const baseAng = Math.atan2(r.height * (0.534057 - 0.374245), r.width * (0.355665 - 0.7779));
+          const curAng = Math.atan2(e.clientY - py, e.clientX - px);
+          let diff = ((curAng - baseAng) * 180) / Math.PI;
+          while (diff > 180) diff -= 360;
+          while (diff < -180) diff += 360;
+          hornDeg = Math.max(-28, Math.min(48, diff * 0.58));
+          manHorn.style.setProperty('--dt-horn-deg', hornDeg.toFixed(1) + 'deg');
+        }
+      }
+    }, { passive: true });
+
+    // Delegated official SFX on EVERY hover & click across #dontoliver
     document.addEventListener('pointerover', (e) => {
       if (document.documentElement.getAttribute('data-page') !== 'dontoliver') return;
       const t = e.target && e.target.closest ? e.target.closest('#dontoliver a, #dontoliver button, .dt-ed-card, .dt-swatch, .dt-track, .dt-vid-card, .dt-era-tab, #dt-dock button, #dt-menu-pop a, #dt-menu-pop button, #dt-corner-hazmat') : null;
-      if (!t) return;
-      if (e.relatedTarget && t.contains && t.contains(e.relatedTarget)) return;
+      if (!t || (e.relatedTarget && t.contains && t.contains(e.relatedTarget))) return;
       NitrousSFX.hover();
     }, true);
 
     document.addEventListener('click', (e) => {
       if (document.documentElement.getAttribute('data-page') !== 'dontoliver') return;
+      syncRoomAmb();
       const el = e.target && e.target.closest ? e.target.closest('button, a, .dt-swatch, .dt-ed-media, [role="tab"]') : null;
       if (!el) return;
-      const inDt = el.closest('#dontoliver, #dt-dock, #dt-menu-pop, #dt-inspect-modal, #dt-saved-modal, #dt-vid-modal');
-      if (!inDt) return;
-      if (el.id === 'dt-dock-snd' || el.id === 'dt-corner-hazmat' || el.id === 'dt-menu-tag') return;
-      if (el.id === 'dt-menu-purge' || el.id === 'dt-purge-btn') { NitrousSFX.purge(); return; }
-      if (el.id === 'dt-replay-btn' || el.id === 'dt-menu-intro') { return; }
+      if (!el.closest('#dontoliver, #dt-dock, #dt-menu-pop, #dt-inspect-modal, #dt-saved-modal, #dt-vid-modal')) return;
+      if (el.id === 'dt-dock-snd' || el.id === 'dt-corner-hazmat' || el.id === 'dt-menu-tag' || el.id === 'dt-replay-btn' || el.id === 'dt-menu-intro') return;
+      if (el.id === 'dt-menu-purge' || el.id === 'dt-purge-btn') { quickBurstSpray(); NitrousSFX.purge(); return; }
       if (el.classList && el.classList.contains('dt-swatch')) { NitrousSFX.swatch(); return; }
       if (el.classList && el.classList.contains('dt-era-tab')) { NitrousSFX.era(); return; }
       if (el.classList && el.classList.contains('dt-filter-btn')) { NitrousSFX.filter(); return; }
@@ -51767,6 +52275,7 @@ const CONFIG = {
         return;
       }
       if (el.classList && (el.classList.contains('dt-ed-media') || el.classList.contains('dt-vid-card') || el.id === 'dt-saved-btn' || el.id === 'dt-dock-menu')) {
+        quickBurstSpray();
         NitrousSFX.open();
         return;
       }
@@ -51774,173 +52283,19 @@ const CONFIG = {
       NitrousSFX.select();
     }, true);
 
-    // Expose re-bound SFX on dock sound toggle
     const sndBtn = byId('dt-dock-snd');
     if (sndBtn) {
       sndBtn.addEventListener('click', () => {
-        setTimeout(() => { if (isSoundOn()) NitrousSFX.save(true); }, 20);
+        setTimeout(() => {
+          if (isSoundOn()) { NitrousSFX.save(true); syncRoomAmb(); }
+          else { stopRoomAmb(); stopSprayLoop(); }
+        }, 25);
       });
     }
-  })();
-
-  /* ==========================================================================
-     PR #45: ZERO-LAG GPU-TRACKED LIVE SVG DOM CURSOR RIG (#gi-page-cursor)
-     (Unmistakable unique cursor per page + live navbar tab preview morph!)
-     ========================================================================== */
-  (function initPr45LiveCursor() {
-    if (typeof document === 'undefined' || typeof window === 'undefined') return;
-    const root = document.documentElement;
-    const wrap = document.getElementById('gi-page-cursor');
-    const core = document.getElementById('gi-ptr-core');
-    const ring = document.getElementById('gi-ptr-ring');
-    const burst = document.getElementById('gi-ptr-burst');
-    if (!wrap || !core || !ring) return;
-
-    const SVGS = {
-      genshin: {
-        def: '<svg viewBox="0 0 32 32"><path d="M3 2L12.5 27.5L16.2 16.8L26.8 13Z" fill="#f5d276" stroke="#10182b" stroke-width="2" stroke-linejoin="round"/><path d="M24 3L25.6 7L29.5 8.5L25.6 10L24 14L22.4 10L18.5 8.5L22.4 7Z" fill="#fff7db" stroke="#10182b" stroke-width="1.1"/></svg>',
-        defLight: '<svg viewBox="0 0 32 32"><path d="M3 2L12.5 27.5L16.2 16.8L26.8 13Z" fill="#9c711c" stroke="#fffaf0" stroke-width="2" stroke-linejoin="round"/><path d="M24 3L25.6 7L29.5 8.5L25.6 10L24 14L22.4 10L18.5 8.5L22.4 7Z" fill="#d4a63a" stroke="#fffaf0" stroke-width="1.1"/></svg>',
-        ptr: '<svg viewBox="0 0 32 32"><path d="M16 2L19.8 12.2L30 16L19.8 19.8L16 30L12.2 19.8L2 16L12.2 12.2Z" fill="#f5d276" stroke="#10182b" stroke-width="1.8"/><circle cx="16" cy="16" r="3" fill="#fffdf2"/></svg>'
-      },
-      skirk: {
-        def: '<svg viewBox="0 0 32 32"><path d="M2.5 2L12 28L16 16.5L27 12.5Z" fill="#7dd3fc" stroke="#090d1e" stroke-width="2" stroke-linejoin="round"/><path d="M2.5 2L16 16.5L12 28Z" fill="#a78bfa" opacity=".55"/><path d="M24 4L27.2 9L24 14L20.8 9Z" fill="#e0f2fe" stroke="#090d1e" stroke-width="1.2"/></svg>',
-        defLight: '<svg viewBox="0 0 32 32"><path d="M2.5 2L12 28L16 16.5L27 12.5Z" fill="#0369a1" stroke="#f0f9ff" stroke-width="2" stroke-linejoin="round"/><path d="M24 4L27.2 9L24 14L20.8 9Z" fill="#7c3aed" stroke="#f0f9ff" stroke-width="1.2"/></svg>',
-        ptr: '<svg viewBox="0 0 32 32"><polygon points="16,2 29,16 16,30 3,16" fill="rgba(125,211,252,.22)" stroke="#7dd3fc" stroke-width="2"/><polygon points="16,7 24,16 16,25 8,16" fill="#090d1e" stroke="#a78bfa" stroke-width="1.6"/><circle cx="16" cy="16" r="2.6" fill="#e0f2fe"/></svg>'
-      },
-      asta: {
-        // Demon-Slayer Anti-Magic Greatsword & Crimson Cross-Slash
-        def: '<svg viewBox="0 0 32 32"><path d="M2.5 2.5L11.5 5.6L23.5 17.6L17.6 23.5L5.6 11.5Z" fill="#0b0b10" stroke="#ef4444" stroke-width="2" stroke-linejoin="round"/><path d="M6 6L19 19" stroke="#f8fafc" stroke-width="1.2" opacity=".82"/><path d="M14.5 25L25 14.5L27.2 16.7L16.7 27.2Z" fill="#ef4444" stroke="#0b0b10" stroke-width="1.1"/><path d="M22.2 22.2L28.5 28.5" stroke="#0b0b10" stroke-width="3.6" stroke-linecap="round"/><path d="M22.2 22.2L28.5 28.5" stroke="#ef4444" stroke-width="1.4" stroke-linecap="round"/></svg>',
-        defLight: '<svg viewBox="0 0 32 32"><path d="M2.5 2.5L11.5 5.6L23.5 17.6L17.6 23.5L5.6 11.5Z" fill="#0b0b10" stroke="#dc2626" stroke-width="2.1" stroke-linejoin="round"/><path d="M6 6L19 19" stroke="#ffffff" stroke-width="1.2"/><path d="M14.5 25L25 14.5L27.2 16.7L16.7 27.2Z" fill="#dc2626" stroke="#ffffff" stroke-width="1.1"/><path d="M22.2 22.2L28.5 28.5" stroke="#0b0b10" stroke-width="3.4" stroke-linecap="round"/></svg>',
-        ptr: '<svg viewBox="0 0 32 32"><path d="M4 4L28 28M28 4L4 28" stroke="#09090d" stroke-width="5.2" stroke-linecap="round"/><path d="M4 4L28 28M28 4L4 28" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="16" r="4.2" fill="#09090d" stroke="#ffffff" stroke-width="1.6"/></svg>'
-      },
-      dontoliver: {
-        // Porsche NITROUS carbon arrow w/ yellow racing caliper tip & cobalt "N" pip
-        def: '<svg viewBox="0 0 32 32"><path d="M3 2L12.5 27.5L16 17L26.5 13.5Z" fill="#111214" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><path d="M3 2L10.2 11.2L14 8Z" fill="#f3df6d"/><circle cx="24" cy="24" r="6" fill="#0c1f8f" stroke="#ffffff" stroke-width="1.5"/><path d="M21.8 26.8V21.2L26.2 26.8V21.2" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>',
-        defLight: '<svg viewBox="0 0 32 32"><path d="M3 2L12.5 27.5L16 17L26.5 13.5Z" fill="#f3f4f6" stroke="#090b0f" stroke-width="2" stroke-linejoin="round"/><path d="M3 2L10.2 11.2L14 8Z" fill="#f3df6d"/><circle cx="24" cy="24" r="6" fill="#2563eb" stroke="#090b0f" stroke-width="1.5"/><path d="M21.8 26.8V21.2L26.2 26.8V21.2" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>',
-        ptr: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10.5" fill="none" stroke="#111214" stroke-width="4.2"/><circle cx="16" cy="16" r="10.5" fill="none" stroke="#ffffff" stroke-width="1.3"/><path d="M23.8 8.8A10.5 10.5 0 0 1 23.8 23.2" fill="none" stroke="#f3df6d" stroke-width="4.2" stroke-linecap="round"/><path d="M16 1.5V6M16 26V30.5M1.5 16H6M26 16H30.5" stroke="#111214" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="16" r="2.8" fill="#0c1f8f" stroke="#ffffff" stroke-width="1.2"/></svg>'
-      },
-      etherealmber: {
-        def: '<svg viewBox="0 0 32 32"><path d="M3 2L13 27.5L16.5 17L27 13.5Z" fill="#f59e0b" stroke="#09090b" stroke-width="2" stroke-linejoin="round"/><rect x="20" y="4" width="7" height="7" transform="rotate(45 23.5 7.5)" fill="#ffffff" stroke="#09090b" stroke-width="1.3"/></svg>',
-        defLight: '<svg viewBox="0 0 32 32"><path d="M3 2L13 27.5L16.5 17L27 13.5Z" fill="#b45309" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><rect x="20" y="4" width="7" height="7" transform="rotate(45 23.5 7.5)" fill="#f59e0b" stroke="#ffffff" stroke-width="1.3"/></svg>',
-        ptr: '<svg viewBox="0 0 32 32"><rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)" fill="#09090b" stroke="#f59e0b" stroke-width="2.2"/><circle cx="16" cy="16" r="3" fill="#ffffff"/></svg>'
-      }
-    };
-
-    const HOVER_SEL = 'a, button, [role="button"], [role="tab"], [role="menuitem"], label, select, summary, input[type="checkbox"], input[type="radio"], input[type="range"], input[type="submit"], input[type="button"], .dt-ed-card, .dt-swatch, .dt-track, .dt-vid-card, .dt-era-tab, .bc-vo-item, .gi-pcard, .enka-slot, .ak-card, [tabindex]';
-    const SUPPRESS_SEL = 'iframe, input[type="text"], input[type="search"], input[type="email"], input[type="url"], input[type="password"], input[type="number"], textarea, [contenteditable="true"]';
-    const TAB_PAGE_MAP = {
-      'ptab-genshin': 'genshin',
-      'ptab-skirk': 'skirk',
-      'ptab-asta': 'asta',
-      'ptab-dontoliver': 'dontoliver',
-      'ptab-etherealmber': 'etherealmber'
-    };
-
-    let curKey = '';
-    let curHover = false;
-    let previewPage = null;
-    let isLive = false;
-    let tx = -120, ty = -120, rx = -120, ry = -120, ringRaf = 0;
-
-    function getActivePage() {
-      const p = previewPage || root.getAttribute('data-page') || 'genshin';
-      return SVGS[p] ? p : 'genshin';
-    }
-    function renderGlyph(morph) {
-      const p = getActivePage();
-      const isDawn = root.getAttribute('data-theme') === 'dawn';
-      const key = p + ':' + (curHover ? 'ptr' : (isDawn ? 'dl' : 'd'));
-      if (key === curKey) return;
-      curKey = key;
-      wrap.setAttribute('data-cpage', p);
-      wrap.classList.toggle('is-hover', curHover);
-      const pack = SVGS[p];
-      core.innerHTML = curHover ? pack.ptr : (isDawn ? pack.defLight : pack.def);
-      if (morph) {
-        wrap.classList.remove('is-morph');
-        void wrap.offsetWidth;
-        wrap.classList.add('is-morph');
-      }
-    }
-
-    function tickRing() {
-      ringRaf = 0;
-      if (!isLive) return;
-      rx += (tx - rx) * 0.28;
-      ry += (ty - ry) * 0.28;
-      ring.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
-      if (Math.abs(tx - rx) > 0.35 || Math.abs(ty - ry) > 0.35) {
-        if (typeof requestAnimationFrame === 'function') ringRaf = requestAnimationFrame(tickRing);
-      }
-    }
-
-    function activateMouse(x, y) {
-      if (!isLive) {
-        isLive = true;
-        rx = x; ry = y;
-        root.classList.add('gi-ptr-live');
-        wrap.classList.add('is-visible');
-        renderGlyph(false);
-      }
-      tx = x; ty = y;
-      core.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
-      if (!ringRaf && typeof requestAnimationFrame === 'function') ringRaf = requestAnimationFrame(tickRing);
-    }
-
-    function deactivateMouse() {
-      isLive = false;
-      previewPage = null;
-      root.classList.remove('gi-ptr-live');
-      wrap.classList.remove('is-visible', 'is-down', 'is-suppressed');
-      if (ringRaf && typeof cancelAnimationFrame === 'function') { cancelAnimationFrame(ringRaf); ringRaf = 0; }
-    }
-
-    document.addEventListener('pointermove', (e) => {
-      if (e.pointerType && e.pointerType !== 'mouse') {
-        if (isLive) deactivateMouse();
-        return;
-      }
-      activateMouse(e.clientX, e.clientY);
-      const t = e.target;
-      const sup = Boolean(t && t.closest && t.closest(SUPPRESS_SEL));
-      wrap.classList.toggle('is-suppressed', sup);
-      if (sup) return;
-      const tab = t && t.closest ? t.closest('#ptab-genshin, #ptab-skirk, #ptab-asta, #ptab-dontoliver, #ptab-etherealmber') : null;
-      const nextPreview = tab ? TAB_PAGE_MAP[tab.id] : null;
-      const prevChanged = nextPreview !== previewPage;
-      previewPage = nextPreview;
-      curHover = Boolean(t && t.closest && t.closest(HOVER_SEL));
-      renderGlyph(prevChanged);
-    }, { passive: true });
-
-    document.addEventListener('pointerdown', (e) => {
-      if (e.pointerType && e.pointerType !== 'mouse') return;
-      if (!isLive) return;
-      wrap.classList.add('is-down');
-      if (burst && !wrap.classList.contains('is-suppressed')) {
-        burst.style.setProperty('--bx', e.clientX + 'px');
-        burst.style.setProperty('--by', e.clientY + 'px');
-        burst.classList.remove('is-pop');
-        void burst.offsetWidth;
-        burst.classList.add('is-pop');
-      }
-    }, { passive: true });
-
-    document.addEventListener('pointerup', () => { wrap.classList.remove('is-down'); }, { passive: true });
-    document.addEventListener('mouseleave', () => { wrap.classList.remove('is-visible'); }, { passive: true });
-    document.addEventListener('mouseenter', () => { if (isLive) wrap.classList.add('is-visible'); }, { passive: true });
-    window.addEventListener('blur', () => { wrap.classList.remove('is-visible', 'is-down'); }, { passive: true });
-    document.addEventListener('touchstart', deactivateMouse, { passive: true });
-
-    // Re-render cursor immediately & play pop animation on EVERY page or theme change!
-    if (typeof MutationObserver !== 'undefined') {
-      new MutationObserver(() => {
-        previewPage = null;
-        renderGlyph(true);
-      }).observe(root, { attributes: true, attributeFilter: ['data-page', 'data-theme'] });
-    }
-    window.__giCursorApi = { renderGlyph, getActivePage, pages: Object.keys(SVGS) };
-    renderGlyph(false);
+    window.__giDonToliverApi = Object.assign(window.__giDonToliverApi || {}, {
+      quickBurstSpray,
+      assets: DT_ASSETS
+    });
   })();
 </script>
 
@@ -51968,5 +52323,177 @@ const CONFIG = {
   <div class="gi-ptr__core" id="gi-ptr-core"></div>
   <div class="gi-ptr__burst" id="gi-ptr-burst"></div>
 </div>
+<script id="gi-cursor-runtime">
+(function initPr46LiveCursor() {
+  if (typeof document === 'undefined' || typeof window === 'undefined') return;
+  const root = document.documentElement;
+
+  function ensureNodes() {
+    let wrap = document.getElementById('gi-page-cursor');
+    if (!wrap && document.body) {
+      wrap = document.createElement('div');
+      wrap.id = 'gi-page-cursor';
+      wrap.className = 'gi-ptr';
+      wrap.setAttribute('data-cpage', root.getAttribute('data-page') || 'genshin');
+      wrap.setAttribute('aria-hidden', 'true');
+      wrap.innerHTML = '<div class="gi-ptr__ring" id="gi-ptr-ring"></div><div class="gi-ptr__core" id="gi-ptr-core"></div><div class="gi-ptr__burst" id="gi-ptr-burst"></div>';
+      document.body.appendChild(wrap);
+    }
+    return {
+      wrap,
+      core: document.getElementById('gi-ptr-core'),
+      ring: document.getElementById('gi-ptr-ring'),
+      burst: document.getElementById('gi-ptr-burst')
+    };
+  }
+
+  const nodes = ensureNodes();
+  if (!nodes.wrap || !nodes.core || !nodes.ring) return;
+  const { wrap, core, ring, burst } = nodes;
+
+  const SVGS = {
+    genshin: {
+      def: '<svg viewBox="0 0 32 32"><path d="M3 2L12.5 27.5L16.2 16.8L26.8 13Z" fill="#f5d276" stroke="#10182b" stroke-width="2" stroke-linejoin="round"/><path d="M24 3L25.6 7L29.5 8.5L25.6 10L24 14L22.4 10L18.5 8.5L22.4 7Z" fill="#fff7db" stroke="#10182b" stroke-width="1.1"/></svg>',
+      defLight: '<svg viewBox="0 0 32 32"><path d="M3 2L12.5 27.5L16.2 16.8L26.8 13Z" fill="#9c711c" stroke="#fffaf0" stroke-width="2" stroke-linejoin="round"/><path d="M24 3L25.6 7L29.5 8.5L25.6 10L24 14L22.4 10L18.5 8.5L22.4 7Z" fill="#d4a63a" stroke="#fffaf0" stroke-width="1.1"/></svg>',
+      ptr: '<svg viewBox="0 0 32 32"><path d="M16 2L19.8 12.2L30 16L19.8 19.8L16 30L12.2 19.8L2 16L12.2 12.2Z" fill="#f5d276" stroke="#10182b" stroke-width="1.8"/><circle cx="16" cy="16" r="3" fill="#fffdf2"/></svg>'
+    },
+    skirk: {
+      def: '<svg viewBox="0 0 32 32"><path d="M2.5 2L12 28L16 16.5L27 12.5Z" fill="#7dd3fc" stroke="#090d1e" stroke-width="2" stroke-linejoin="round"/><path d="M2.5 2L16 16.5L12 28Z" fill="#a78bfa" opacity=".55"/><path d="M24 4L27.2 9L24 14L20.8 9Z" fill="#e0f2fe" stroke="#090d1e" stroke-width="1.2"/></svg>',
+      defLight: '<svg viewBox="0 0 32 32"><path d="M2.5 2L12 28L16 16.5L27 12.5Z" fill="#0369a1" stroke="#f0f9ff" stroke-width="2" stroke-linejoin="round"/><path d="M24 4L27.2 9L24 14L20.8 9Z" fill="#7c3aed" stroke="#f0f9ff" stroke-width="1.2"/></svg>',
+      ptr: '<svg viewBox="0 0 32 32"><polygon points="16,2 29,16 16,30 3,16" fill="rgba(125,211,252,.24)" stroke="#7dd3fc" stroke-width="2"/><polygon points="16,7 24,16 16,25 8,16" fill="#090d1e" stroke="#a78bfa" stroke-width="1.6"/><circle cx="16" cy="16" r="2.6" fill="#e0f2fe"/></svg>'
+    },
+    asta: {
+      def: '<svg viewBox="0 0 32 32"><path d="M2.5 2.5L11.5 5.6L23.5 17.6L17.6 23.5L5.6 11.5Z" fill="#0b0b10" stroke="#ef4444" stroke-width="2" stroke-linejoin="round"/><path d="M6 6L19 19" stroke="#f8fafc" stroke-width="1.2" opacity=".85"/><path d="M14.5 25L25 14.5L27.2 16.7L16.7 27.2Z" fill="#ef4444" stroke="#0b0b10" stroke-width="1.1"/><path d="M22.2 22.2L28.5 28.5" stroke="#0b0b10" stroke-width="3.6" stroke-linecap="round"/><path d="M22.2 22.2L28.5 28.5" stroke="#ef4444" stroke-width="1.4" stroke-linecap="round"/></svg>',
+      defLight: '<svg viewBox="0 0 32 32"><path d="M2.5 2.5L11.5 5.6L23.5 17.6L17.6 23.5L5.6 11.5Z" fill="#0b0b10" stroke="#dc2626" stroke-width="2.1" stroke-linejoin="round"/><path d="M6 6L19 19" stroke="#ffffff" stroke-width="1.2"/><path d="M14.5 25L25 14.5L27.2 16.7L16.7 27.2Z" fill="#dc2626" stroke="#ffffff" stroke-width="1.1"/><path d="M22.2 22.2L28.5 28.5" stroke="#0b0b10" stroke-width="3.4" stroke-linecap="round"/></svg>',
+      ptr: '<svg viewBox="0 0 32 32"><path d="M4 4L28 28M28 4L4 28" stroke="#09090d" stroke-width="5.2" stroke-linecap="round"/><path d="M4 4L28 28M28 4L4 28" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="16" r="4.2" fill="#09090d" stroke="#ffffff" stroke-width="1.6"/></svg>'
+    },
+    dontoliver: {
+      def: '<svg viewBox="0 0 32 32"><path d="M3 2L12.5 27.5L16 17L26.5 13.5Z" fill="#111214" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><path d="M3 2L10.2 11.2L14 8Z" fill="#fbde6d"/><circle cx="24" cy="24" r="6" fill="#0c1f8f" stroke="#ffffff" stroke-width="1.5"/><polygon fill="#ffffff" transform="translate(20.6,20.4) scale(0.0079)" points="0,0 300,0 600,528 600,0 862,0 862,911 558,911 262,384 262,911 0,911"/></svg>',
+      defLight: '<svg viewBox="0 0 32 32"><path d="M3 2L12.5 27.5L16 17L26.5 13.5Z" fill="#f3f4f6" stroke="#090b0f" stroke-width="2" stroke-linejoin="round"/><path d="M3 2L10.2 11.2L14 8Z" fill="#fbde6d"/><circle cx="24" cy="24" r="6" fill="#2563eb" stroke="#090b0f" stroke-width="1.5"/><polygon fill="#ffffff" transform="translate(20.6,20.4) scale(0.0079)" points="0,0 300,0 600,528 600,0 862,0 862,911 558,911 262,384 262,911 0,911"/></svg>',
+      ptr: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10.5" fill="none" stroke="#111214" stroke-width="4.2"/><circle cx="16" cy="16" r="10.5" fill="none" stroke="#ffffff" stroke-width="1.3"/><path d="M23.8 8.8A10.5 10.5 0 0 1 23.8 23.2" fill="none" stroke="#fbde6d" stroke-width="4.2" stroke-linecap="round"/><path d="M16 1.5V6M16 26V30.5M1.5 16H6M26 16H30.5" stroke="#111214" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="16" r="2.8" fill="#0c1f8f" stroke="#ffffff" stroke-width="1.2"/></svg>'
+    },
+    etherealmber: {
+      def: '<svg viewBox="0 0 32 32"><path d="M3 2L13 27.5L16.5 17L27 13.5Z" fill="#f59e0b" stroke="#09090b" stroke-width="2" stroke-linejoin="round"/><rect x="20" y="4" width="7" height="7" transform="rotate(45 23.5 7.5)" fill="#ffffff" stroke="#09090b" stroke-width="1.3"/></svg>',
+      defLight: '<svg viewBox="0 0 32 32"><path d="M3 2L13 27.5L16.5 17L27 13.5Z" fill="#b45309" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><rect x="20" y="4" width="7" height="7" transform="rotate(45 23.5 7.5)" fill="#f59e0b" stroke="#ffffff" stroke-width="1.3"/></svg>',
+      ptr: '<svg viewBox="0 0 32 32"><rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)" fill="#09090b" stroke="#f59e0b" stroke-width="2.2"/><circle cx="16" cy="16" r="3" fill="#ffffff"/></svg>'
+    }
+  };
+
+  const HOVER_SEL = 'a, button, [role="button"], [role="tab"], [role="menuitem"], label, select, summary, input[type="checkbox"], input[type="radio"], input[type="range"], input[type="submit"], input[type="button"], .dt-ed-card, .dt-swatch, .dt-track, .dt-vid-card, .dt-era-tab, .bc-vo-item, .gi-pcard, .enka-slot, .ak-card, [tabindex]';
+  const SUPPRESS_SEL = 'iframe, input[type="text"], input[type="search"], input[type="email"], input[type="url"], input[type="password"], input[type="number"], textarea, [contenteditable="true"]';
+  const TAB_PAGE_MAP = {
+    'ptab-genshin': 'genshin',
+    'ptab-skirk': 'skirk',
+    'ptab-asta': 'asta',
+    'ptab-dontoliver': 'dontoliver',
+    'ptab-etherealmber': 'etherealmber'
+  };
+
+  let curKey = '', curHover = false, previewPage = null, isLive = false, lastTouchTs = 0;
+  let tx = -120, ty = -120, rx = -120, ry = -120, ringRaf = 0;
+
+  function getActivePage() {
+    const p = previewPage || root.getAttribute('data-page') || 'genshin';
+    return SVGS[p] ? p : 'genshin';
+  }
+  function renderGlyph(morph) {
+    const p = getActivePage();
+    const isDawn = root.getAttribute('data-theme') === 'dawn';
+    const key = p + ':' + (curHover ? 'ptr' : (isDawn ? 'dl' : 'd'));
+    if (key === curKey) return;
+    curKey = key;
+    wrap.setAttribute('data-cpage', p);
+    wrap.classList.toggle('is-hover', curHover);
+    const pack = SVGS[p];
+    core.innerHTML = curHover ? pack.ptr : (isDawn ? pack.defLight : pack.def);
+    if (morph) {
+      wrap.classList.remove('is-morph');
+      void wrap.offsetWidth;
+      wrap.classList.add('is-morph');
+    }
+  }
+  function tickRing() {
+    ringRaf = 0;
+    if (!isLive) return;
+    rx += (tx - rx) * 0.28;
+    ry += (ty - ry) * 0.28;
+    ring.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
+    if (Math.abs(tx - rx) > 0.35 || Math.abs(ty - ry) > 0.35) {
+      if (typeof requestAnimationFrame === 'function') ringRaf = requestAnimationFrame(tickRing);
+    }
+  }
+  function handleMove(x, y, target) {
+    if (Date.now() - lastTouchTs < 800) return;
+    if (!isLive) {
+      isLive = true;
+      rx = x; ry = y;
+      root.classList.add('gi-ptr-live');
+      renderGlyph(false);
+    }
+    wrap.classList.add('is-visible');
+    tx = x; ty = y;
+    core.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+    if (!ringRaf && typeof requestAnimationFrame === 'function') ringRaf = requestAnimationFrame(tickRing);
+    const sup = Boolean(target && target.closest && target.closest(SUPPRESS_SEL));
+    wrap.classList.toggle('is-suppressed', sup);
+    if (sup) return;
+    const tab = target && target.closest ? target.closest('#ptab-genshin, #ptab-skirk, #ptab-asta, #ptab-dontoliver, #ptab-etherealmber') : null;
+    const nextPreview = tab ? TAB_PAGE_MAP[tab.id] : null;
+    const prevChanged = nextPreview !== previewPage;
+    previewPage = nextPreview;
+    curHover = Boolean(target && target.closest && target.closest(HOVER_SEL));
+    renderGlyph(prevChanged);
+  }
+  function deactivate() {
+    isLive = false;
+    previewPage = null;
+    root.classList.remove('gi-ptr-live');
+    wrap.classList.remove('is-visible', 'is-down', 'is-suppressed');
+    if (ringRaf && typeof cancelAnimationFrame === 'function') { cancelAnimationFrame(ringRaf); ringRaf = 0; }
+  }
+
+  document.addEventListener('pointermove', (e) => {
+    if (e.pointerType && e.pointerType !== 'mouse') {
+      lastTouchTs = Date.now();
+      if (isLive) deactivate();
+      return;
+    }
+    handleMove(e.clientX, e.clientY, e.target);
+  }, { passive: true, capture: true });
+
+  // Fallback for browsers emitting mousemove without pointermove
+  document.addEventListener('mousemove', (e) => {
+    if (typeof e.clientX === 'number') handleMove(e.clientX, e.clientY, e.target);
+  }, { passive: true, capture: true });
+
+  document.addEventListener('pointerdown', (e) => {
+    if (e.pointerType && e.pointerType !== 'mouse') { lastTouchTs = Date.now(); return; }
+    if (!isLive) handleMove(e.clientX, e.clientY, e.target);
+    wrap.classList.add('is-down');
+    if (burst && !wrap.classList.contains('is-suppressed')) {
+      burst.style.setProperty('--bx', e.clientX + 'px');
+      burst.style.setProperty('--by', e.clientY + 'px');
+      burst.classList.remove('is-pop');
+      void burst.offsetWidth;
+      burst.classList.add('is-pop');
+    }
+  }, { passive: true, capture: true });
+
+  document.addEventListener('pointerup', () => { wrap.classList.remove('is-down'); }, { passive: true, capture: true });
+  document.addEventListener('mouseleave', () => { wrap.classList.remove('is-visible'); }, { passive: true });
+  document.addEventListener('mouseenter', () => { if (isLive) wrap.classList.add('is-visible'); }, { passive: true });
+  window.addEventListener('blur', () => { wrap.classList.remove('is-visible', 'is-down'); }, { passive: true });
+  document.addEventListener('touchstart', () => { lastTouchTs = Date.now(); deactivate(); }, { passive: true });
+
+  if (typeof MutationObserver !== 'undefined') {
+    new MutationObserver(() => {
+      previewPage = null;
+      renderGlyph(true);
+    }).observe(root, { attributes: true, attributeFilter: ['data-page', 'data-theme'] });
+  }
+  window.__giCursorApi = { renderGlyph, getActivePage, pages: Object.keys(SVGS), mounted: true };
+  renderGlyph(false);
+})();
+</script>
 </body>
 </html>
