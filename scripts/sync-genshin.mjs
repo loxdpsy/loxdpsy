@@ -1743,6 +1743,8 @@ function stripSvgSyncStamp(svg) {
 }
 
 async function writeSvgIfChanged(filename, content, { ignoreStamp = false, dryRun = false, force = false } = {}) {
+  // Profile README removed — skip regenerating unused .github/assets/*.svg cards when README.md is absent.
+  try { await fs.access(README_PATH); } catch { return false; }
   const target = path.join(ASSETS_DIR, filename);
   let prev = '';
   try { prev = await fs.readFile(target, 'utf8'); } catch { prev = ''; }
@@ -2021,7 +2023,7 @@ async function main() {
     try {
       const gRes = await fetch(`https://guns.lol/${encodeURIComponent(gunsUser)}`, {
         headers: {
-          'User-Agent': 'Mozilla/5.0 (compatible; loxdpsy-github-sync/1.0; +https://github.com/loxdpsy/loxdpsy)',
+          'User-Agent': `Mozilla/5.0 (compatible; loxdpsy-github-sync/1.0; +https://github.com/${process.env.GITHUB_REPOSITORY || 'loxdpsy'})`,
           Accept: 'text/html,application/xhtml+xml'
         },
         signal: AbortSignal.timeout(15000)
