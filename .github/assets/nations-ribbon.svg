@@ -1,89 +1,160 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 84" width="960" height="84" role="img" aria-label="Seven Nations and Realms of Teyvat - Mondstadt, Liyue, Inazuma, Sumeru, Fontaine, Natlan, Snezhnaya, Serenitea Pot, The Chasm">
-  <rect x="1" y="1" width="958" height="82" rx="11" fill="#1e273a" stroke="#8c7a5b" stroke-width="1.25"/>
-  <rect x="4.5" y="4.5" width="951" height="75" rx="8.5" fill="none" stroke="#d3bc8e" stroke-opacity="0.2" stroke-width="0.75"/>
-  <path d="M9,18 L9,9 L18,9 M942,9 L951,9 L951,18 M9,66 L9,75 L18,75 M942,75 L951,75 L951,66" fill="none" stroke="#d3bc8e" stroke-width="1.1" stroke-opacity="0.72"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 92" width="960" height="92" role="img" aria-label="Regions and Realms of Teyvat - Mondstadt, Liyue, Inazuma, Sumeru, Fontaine, Natlan, Nod-Krai, Snezhnaya, Serenitea Pot">
+  <rect x="1" y="1" width="958" height="90" rx="11" fill="#1e273a" stroke="#8c7a5b" stroke-width="1.25"/>
+  <rect x="4.5" y="4.5" width="951" height="83" rx="8.5" fill="none" stroke="#d3bc8e" stroke-opacity="0.22" stroke-width="0.75"/>
+  <path d="M9,18 L9,9 L18,9 M942,9 L951,9 L951,18 M9,74 L9,83 L18,83 M942,83 L951,83 L951,74" fill="none" stroke="#d3bc8e" stroke-width="1.1" stroke-opacity="0.72"/>
   <polygon points="18,13 21.5,9.5 25,13 21.5,16.5" fill="#d3bc8e"/>
   <text x="32" y="15.8" fill="#d8c394" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.7" font-weight="700" letter-spacing="1.4">REGIONS &amp; REALMS OF TEYVAT · CLICK TO EXPLORE</text>
   <g transform="translate(886 8) scale(0.74)"><g transform="translate(0.0 0) scale(1,-1) translate(0,-11)"><path d="M0.8 1.5 H7.2 M4 1.5 V10.2" fill="none" stroke="#d8c394" stroke-opacity="0.58" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(9.5 0) scale(1,-1) translate(0,-11)"><path d="M6.5 1 H2 V10 H6.5 M2 5.5 H5.2" fill="none" stroke="#d8c394" stroke-opacity="0.58" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(19.0 0) scale(1,-1) translate(0,-11)"><path d="M1.2 1 L4 5.5 L6.8 1 M4 5.5 V10.2" fill="none" stroke="#d8c394" stroke-opacity="0.58" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(28.5 0) scale(1,-1) translate(0,-11)"><path d="M1.2 1 L4 10 L6.8 1" fill="none" stroke="#d8c394" stroke-opacity="0.58" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(38.0 0) scale(1,-1) translate(0,-11)"><path d="M1 10 L4 1 L7 10 M2.3 6.5 H5.7" fill="none" stroke="#d8c394" stroke-opacity="0.58" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(47.5 0) scale(1,-1) translate(0,-11)"><path d="M0.8 1.5 H7.2 M4 1.5 V10.2" fill="none" stroke="#d8c394" stroke-opacity="0.58" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></g></g>
   <g>
-    <rect x="16" y="22" width="98" height="52" rx="7" fill="#141e32" stroke="#334669" stroke-opacity="0.65" stroke-width="0.85"/>
-    <g transform="translate(50.5 23) scale(0.72)">
-      <polygon points="20,3 37,20 20,37 3,20" fill="none" stroke="#aebfd6" stroke-opacity="0.45" stroke-width="1.3"/>
-      <circle cx="20" cy="18" r="2.6" fill="#aebfd6"/><path d="M20 15.2 16.8 7.5 23.2 7.5Z M22.6 17 30.2 13.2 31.2 19.4Z M21.6 20.2 27.6 26.8 22.6 29.2Z M18.4 20.2 12.4 26.8 17.4 29.2Z M17.4 17 9.8 13.2 8.8 19.4Z" fill="#aebfd6" fill-opacity=".86"/>
+    <rect x="16" y="22" width="98" height="60" rx="8" fill="#141e32" stroke="#355464" stroke-opacity="0.68" stroke-width="0.9"/>
+    <g transform="translate(48.0 25) scale(0.53)">
+      <polygon points="32,5 59,32 32,59 5,32" fill="none" stroke="#70f0cb" stroke-opacity="0.45" stroke-width="1.5"/>
+      <polygon points="32,10 54,32 32,54 10,32" fill="none" stroke="#70f0cb" stroke-opacity="0.22" stroke-width="1"/>
+      <circle cx="32" cy="2.6" r="1.5" fill="#70f0cb"/><circle cx="32" cy="61.4" r="1.5" fill="#70f0cb"/>
+      <path d="M32 12.5 L33.6 16.2 L37.3 17.8 L33.6 19.4 L32 23.1 L30.4 19.4 L26.7 17.8 L30.4 16.2 Z" fill="#9cf5db"/>
+      <g transform="translate(32 30.5)">
+        <path d="M-2.2 -3.6 L-9.5 -16.8 L-2.6 -20.2 L1.8 -4 Z" fill="#70f0cb"/>
+        <path d="M2.2 -3.6 L9.5 -16.8 L2.6 -20.2 L-1.8 -4 Z" fill="#70f0cb" fill-opacity="0.9"/>
+        <path d="M3.8 -2.2 L18.2 -5.5 L18.2 3.2 L3.8 2 Z" fill="#70f0cb"/>
+        <path d="M-3.8 -2.2 L-18.2 -5.5 L-18.2 3.2 L-3.8 2 Z" fill="#70f0cb"/>
+        <path d="M3.1 2.8 L14.5 12.6 L8.6 17.8 L0.8 4 Z" fill="#70f0cb" fill-opacity="0.9"/>
+        <path d="M-3.1 2.8 L-14.5 12.6 L-8.6 17.8 L-0.8 4 Z" fill="#70f0cb" fill-opacity="0.9"/>
+        <circle r="3.4" fill="#141e32" stroke="#d8f9ee" stroke-width="1.8"/>
+      </g>
+      <path d="M28 45 L30.5 34.5 H33.5 L36 45 Z" fill="#70f0cb" fill-opacity="0.78"/>
+      <path d="M21 48.5 Q27 52.5 32 49 Q37 52.5 43 48.5 Q37 55.5 32 58 Q27 55.5 21 48.5 Z" fill="#70f0cb" fill-opacity="0.78"/>
     </g>
-    <text x="65.0" y="60.5" text-anchor="middle" fill="#d5dfee" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.6" font-weight="700">Mondstadt</text>
-    <text x="65.0" y="70" text-anchor="middle" fill="#8395b2" font-family="ui-monospace, monospace" font-size="6.9" font-weight="500">Anemo</text>
+    <text x="65.0" y="68" text-anchor="middle" fill="#d5dfee" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.6" font-weight="700">Mondstadt</text>
+    <text x="65.0" y="77.5" text-anchor="middle" fill="#7dc7b4" font-family="ui-monospace, monospace" font-size="6.8" font-weight="500">Anemo</text>
   </g>
   <g>
-    <rect x="119.5" y="22" width="98" height="52" rx="7" fill="#141e32" stroke="#334669" stroke-opacity="0.65" stroke-width="0.85"/>
-    <g transform="translate(154.0 23) scale(0.72)">
-      <polygon points="20,3 37,20 20,37 3,20" fill="none" stroke="#aebfd6" stroke-opacity="0.45" stroke-width="1.3"/>
-      <path d="M20 8 V30 M13 30 H27 M10 14 H30" stroke="#aebfd6" stroke-width="2" stroke-linecap="round"/><polygon points="20,6 23,10 20,14 17,10" fill="#aebfd6"/><polygon points="10,18 13,24 10,27 7,24" fill="#aebfd6"/><polygon points="30,18 33,24 30,27 27,24" fill="#aebfd6"/>
+    <rect x="119.5" y="22" width="98" height="60" rx="8" fill="#141e32" stroke="#5a5034" stroke-opacity="0.68" stroke-width="0.9"/>
+    <g transform="translate(151.5 25) scale(0.53)">
+      <polygon points="32,5 59,32 32,59 5,32" fill="none" stroke="#f5cd6a" stroke-opacity="0.45" stroke-width="1.5"/>
+      <circle cx="32" cy="2.6" r="1.5" fill="#f5cd6a"/><circle cx="32" cy="61.4" r="1.5" fill="#f5cd6a"/>
+      <polygon points="32,7 35,10 32,13 29,10" fill="none" stroke="#f5cd6a" stroke-width="1.5"/>
+      <polygon points="32,14 40,22 32,30 24,22" fill="none" stroke="#f5cd6a" stroke-width="2.1"/>
+      <path d="M32 18 L35.5 22 L32 25.5 L29 22 L32 20" fill="none" stroke="#f5cd6a" stroke-width="1.5"/>
+      <path d="M13 24 H24 M40 24 H51 M32 30 V51 M22 53 H42 M25 50 H39" stroke="#f5cd6a" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="M16 24 L10.5 36 M16 24 L21.5 36 M48 24 L42.5 36 M48 24 L53.5 36" stroke="#f5cd6a" stroke-width="1.3" stroke-opacity="0.82"/>
+      <polygon points="10.5,35.5 21.5,35.5 16,44.5" fill="#f5cd6a" fill-opacity="0.85"/>
+      <path d="M8.5 46 H23.5 L21 48.5 H11 Z" fill="#f5cd6a"/>
+      <polygon points="42.5,35.5 53.5,35.5 48,44.5" fill="#f5cd6a" fill-opacity="0.85"/>
+      <path d="M40.5 46 H55.5 L53 48.5 H43 Z" fill="#f5cd6a"/>
     </g>
-    <text x="168.5" y="60.5" text-anchor="middle" fill="#d5dfee" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.6" font-weight="700">Liyue</text>
-    <text x="168.5" y="70" text-anchor="middle" fill="#8395b2" font-family="ui-monospace, monospace" font-size="6.9" font-weight="500">Geo</text>
+    <text x="168.5" y="68" text-anchor="middle" fill="#d5dfee" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.6" font-weight="700">Liyue</text>
+    <text x="168.5" y="77.5" text-anchor="middle" fill="#d9b968" font-family="ui-monospace, monospace" font-size="6.8" font-weight="500">Geo</text>
   </g>
   <g>
-    <rect x="223" y="22" width="98" height="52" rx="7" fill="#141e32" stroke="#334669" stroke-opacity="0.65" stroke-width="0.85"/>
-    <g transform="translate(257.5 23) scale(0.72)">
-      <polygon points="20,3 37,20 20,37 3,20" fill="none" stroke="#aebfd6" stroke-opacity="0.45" stroke-width="1.3"/>
-      <path d="M8 12 Q20 15.5 32 12 L30.8 15 Q20 17.5 9.2 15Z" fill="#aebfd6"/><rect x="10.5" y="17.8" width="19" height="2" fill="#aebfd6"/><rect x="13" y="14.8" width="2.6" height="14" fill="#aebfd6"/><rect x="24.4" y="14.8" width="2.6" height="14" fill="#aebfd6"/><circle cx="20" cy="23.5" r="3.2" fill="none" stroke="#aebfd6" stroke-width="1.3"/>
+    <rect x="223" y="22" width="98" height="60" rx="8" fill="#141e32" stroke="#4c3e68" stroke-opacity="0.68" stroke-width="0.9"/>
+    <g transform="translate(255.0 25) scale(0.53)">
+      <polygon points="32,5 59,32 32,59 5,32" fill="none" stroke="#cfa8ff" stroke-opacity="0.45" stroke-width="1.5"/>
+      <circle cx="32" cy="2.6" r="1.5" fill="#cfa8ff"/><circle cx="32" cy="61.4" r="1.5" fill="#cfa8ff"/>
+      <g transform="translate(32 10.5)" fill="#e7d4ff">
+        <circle cx="0" cy="-2.2" r="1.4"/><circle cx="2.1" cy="-0.7" r="1.4"/><circle cx="1.3" cy="1.8" r="1.4"/><circle cx="-1.3" cy="1.8" r="1.4"/><circle cx="-2.1" cy="-0.7" r="1.4"/>
+      </g>
+      <path d="M11 16.5 Q32 23 53 16.5 L50.8 20.5 Q32 25.2 13.2 20.5 Z" fill="#cfa8ff"/>
+      <rect x="15.5" y="25.5" width="33" height="3.2" rx="0.8" fill="#cfa8ff"/>
+      <rect x="29.5" y="21.5" width="5" height="5.5" fill="#cfa8ff"/>
+      <rect x="19.5" y="21.5" width="4.2" height="26.5" fill="#cfa8ff"/>
+      <rect x="40.3" y="21.5" width="4.2" height="26.5" fill="#cfa8ff"/>
+      <circle cx="32" cy="37.5" r="7.5" fill="none" stroke="#cfa8ff" stroke-opacity="0.72" stroke-width="1.6"/>
+      <circle cx="32" cy="33.8" r="2.1" fill="#cfa8ff"/><circle cx="28.8" cy="39.3" r="2.1" fill="#cfa8ff"/><circle cx="35.2" cy="39.3" r="2.1" fill="#cfa8ff"/>
+      <path d="M9 35 H18 M46 35 H55" stroke="#cfa8ff" stroke-width="1.6" stroke-opacity="0.72" stroke-linecap="round"/>
+      <circle cx="32" cy="52" r="2.5" fill="#cfa8ff"/>
     </g>
-    <text x="272.0" y="60.5" text-anchor="middle" fill="#d5dfee" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.6" font-weight="700">Inazuma</text>
-    <text x="272.0" y="70" text-anchor="middle" fill="#8395b2" font-family="ui-monospace, monospace" font-size="6.9" font-weight="500">Electro</text>
+    <text x="272.0" y="68" text-anchor="middle" fill="#d5dfee" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.6" font-weight="700">Inazuma</text>
+    <text x="272.0" y="77.5" text-anchor="middle" fill="#b797e0" font-family="ui-monospace, monospace" font-size="6.8" font-weight="500">Electro</text>
   </g>
   <g>
-    <rect x="326.5" y="22" width="98" height="52" rx="7" fill="#141e32" stroke="#334669" stroke-opacity="0.65" stroke-width="0.85"/>
-    <g transform="translate(361.0 23) scale(0.72)">
-      <polygon points="20,3 37,20 20,37 3,20" fill="none" stroke="#aebfd6" stroke-opacity="0.45" stroke-width="1.3"/>
-      <path d="M20 7 C14 11 11 16 13 22 C15 24 18 24 20 26 C22 24 25 24 27 22 C29 16 26 11 20 7Z" fill="#aebfd6" fill-opacity=".88"/><path d="M20 12 V30 M20 18 L15 15 M20 20 L25 16" stroke="#152035" stroke-width="1.4" stroke-linecap="round"/>
+    <rect x="326.5" y="22" width="98" height="60" rx="8" fill="#141e32" stroke="#3c573c" stroke-opacity="0.68" stroke-width="0.9"/>
+    <g transform="translate(358.5 25) scale(0.53)">
+      <polygon points="32,5 59,32 32,59 5,32" fill="none" stroke="#98e66d" stroke-opacity="0.45" stroke-width="1.5"/>
+      <circle cx="32" cy="2.6" r="1.5" fill="#98e66d"/><circle cx="32" cy="61.4" r="1.5" fill="#98e66d"/>
+      <path d="M32 7 C28 11 26.5 15 32 20 C37.5 15 36 11 32 7 Z" fill="#bef2a0"/>
+      <path d="M32 21 C25 14 14 17 13 26 C12 33 17 37 22 35 C20 32 21 28 24 27 C23 23 27 21 30 24 Z" fill="#98e66d"/>
+      <path d="M32 21 C39 14 50 17 51 26 C52 33 47 37 42 35 C44 32 43 28 40 27 C41 23 37 21 34 24 Z" fill="#98e66d"/>
+      <path d="M27 26 C29 33 28 41 24 46 H40 C36 41 35 33 37 26 L32 30 Z" fill="#98e66d"/>
+      <path d="M32 47 C27 47 26 52 32 56 C38 52 37 47 32 47 Z" fill="#98e66d" fill-opacity="0.9"/>
+      <circle cx="17" cy="40.5" r="1.5" fill="#98e66d"/><circle cx="47" cy="40.5" r="1.5" fill="#98e66d"/>
     </g>
-    <text x="375.5" y="60.5" text-anchor="middle" fill="#d5dfee" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.6" font-weight="700">Sumeru</text>
-    <text x="375.5" y="70" text-anchor="middle" fill="#8395b2" font-family="ui-monospace, monospace" font-size="6.9" font-weight="500">Dendro</text>
+    <text x="375.5" y="68" text-anchor="middle" fill="#d5dfee" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.6" font-weight="700">Sumeru</text>
+    <text x="375.5" y="77.5" text-anchor="middle" fill="#88c968" font-family="ui-monospace, monospace" font-size="6.8" font-weight="500">Dendro</text>
   </g>
   <g>
-    <rect x="430" y="22" width="98" height="52" rx="7" fill="#141e32" stroke="#334669" stroke-opacity="0.65" stroke-width="0.85"/>
-    <g transform="translate(464.5 23) scale(0.72)">
-      <polygon points="20,3 37,20 20,37 3,20" fill="none" stroke="#aebfd6" stroke-opacity="0.45" stroke-width="1.3"/>
-      <path d="M20 9 V29 M11 29 H29 M20 12 C13 12 11 18 11 25 M20 12 C27 12 29 18 29 25 M20 17 C15.5 17 15 22 15 27 M20 17 C24.5 17 25 22 25 27" fill="none" stroke="#aebfd6" stroke-width="1.8" stroke-linecap="round"/><circle cx="20" cy="8.5" r="1.9" fill="#aebfd6"/>
+    <rect x="430" y="22" width="98" height="60" rx="8" fill="#141e32" stroke="#355373" stroke-opacity="0.68" stroke-width="0.9"/>
+    <g transform="translate(462.0 25) scale(0.53)">
+      <polygon points="32,5 59,32 32,59 5,32" fill="none" stroke="#6ebeff" stroke-opacity="0.45" stroke-width="1.5"/>
+      <circle cx="32" cy="2.6" r="1.5" fill="#6ebeff"/><circle cx="32" cy="61.4" r="1.5" fill="#6ebeff"/>
+      <path d="M32 8 C28.5 8 27 11 27 15 L30.2 19 V50 H33.8 V19 L37 15 C37 11 35.5 8 32 8 Z" fill="#6ebeff"/>
+      <path d="M23 19 H41" stroke="#b3dcff" stroke-width="2" stroke-linecap="round"/>
+      <path d="M27 22 C20 22 18 28 18 48 M37 22 C44 22 46 28 46 48" fill="none" stroke="#6ebeff" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M27 29 C23 29 22 33 22 48 M37 29 C41 29 42 33 42 48" fill="none" stroke="#a6d6ff" stroke-width="1.9" stroke-linecap="round"/>
+      <path d="M12 32 H18 V48 H12 C16 44 16 36 12 32 Z M52 32 H46 V48 H52 C48 44 48 36 52 32 Z" fill="none" stroke="#6ebeff" stroke-width="1.9" stroke-linejoin="round"/>
+      <path d="M10 49.5 H54" stroke="#6ebeff" stroke-width="2.4" stroke-linecap="round"/>
     </g>
-    <text x="479.0" y="60.5" text-anchor="middle" fill="#d5dfee" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.6" font-weight="700">Fontaine</text>
-    <text x="479.0" y="70" text-anchor="middle" fill="#8395b2" font-family="ui-monospace, monospace" font-size="6.9" font-weight="500">Top 1.2%</text>
+    <text x="479.0" y="68" text-anchor="middle" fill="#d5dfee" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.6" font-weight="700">Fontaine</text>
+    <text x="479.0" y="77.5" text-anchor="middle" fill="#74b6ed" font-family="ui-monospace, monospace" font-size="6.8" font-weight="500">Top 1.2%</text>
   </g>
   <g>
-    <rect x="533.5" y="22" width="98" height="52" rx="7" fill="#2a221d" stroke="#f0b86c" stroke-opacity="0.88" stroke-width="1.2"/>
-    <g transform="translate(568.0 23) scale(0.72)">
-      <polygon points="20,3 37,20 20,37 3,20" fill="none" stroke="#f0b86c" stroke-opacity="0.45" stroke-width="1.3"/>
-      <circle cx="20" cy="14" r="4.6" fill="none" stroke="#f0b86c" stroke-width="1.6"/><polygon points="7,25 20,12 33,25 20,33" fill="#f0b86c" fill-opacity=".82"/><path d="M14 25 L20 18 L26 25 Z" fill="#152035" fill-opacity=".6"/>
+    <rect x="533.5" y="22" width="98" height="60" rx="8" fill="#281f1b" stroke="#f0b86c" stroke-opacity="0.9" stroke-width="1.25"/>
+    <g transform="translate(565.5 25) scale(0.53)">
+      <polygon points="32,5 59,32 32,59 5,32" fill="none" stroke="#ff9466" stroke-opacity="0.52" stroke-width="1.5"/>
+      <circle cx="32" cy="2.6" r="1.5" fill="#f0b86c"/><circle cx="32" cy="61.4" r="1.5" fill="#f0b86c"/>
+      <circle cx="32" cy="24" r="9.5" fill="none" stroke="#f0b86c" stroke-width="2.1"/>
+      <path d="M32 9 L35.5 18 L32 16 L28.5 18 Z M19 15 L25 20 L22 22 Z M45 15 L39 20 L42 22 Z" fill="#f0b86c"/>
+      <path d="M32 18 C28.5 22 28.5 27 32 31 C35.5 27 35.5 22 32 18 Z" fill="#ff9466"/>
+      <path d="M11 40 L24 27 L32 35 L40 27 L53 40 L32 54 Z" fill="#ff9466" fill-opacity="0.9"/>
+      <path d="M22 41 L32 32 L42 41 L32 48 Z" fill="#281f1b"/>
+      <polygon points="32,36 36,41 32,45 28,41" fill="#f0b86c"/>
     </g>
-    <text x="582.5" y="60.5" text-anchor="middle" fill="#f6efe2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.6" font-weight="700">Natlan</text>
-    <text x="582.5" y="70" text-anchor="middle" fill="#f0b86c" font-family="ui-monospace, monospace" font-size="6.9" font-weight="700">CHRONICLE</text>
+    <text x="582.5" y="68" text-anchor="middle" fill="#f6efe2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.6" font-weight="700">Natlan</text>
+    <text x="582.5" y="77.5" text-anchor="middle" fill="#f0b86c" font-family="ui-monospace, monospace" font-size="6.8" font-weight="700">CHRONICLE</text>
   </g>
   <g>
-    <rect x="637" y="22" width="98" height="52" rx="7" fill="#192c47" stroke="#9ad8ff" stroke-opacity="0.88" stroke-width="1.2"/>
-    <g transform="translate(671.5 23) scale(0.72)">
-      <polygon points="20,3 37,20 20,37 3,20" fill="none" stroke="#9ad8ff" stroke-opacity="0.45" stroke-width="1.3"/>
-      <polygon points="7,22 16,10 22,18 27,13 33,22" fill="#9ad8ff"/><path d="M20 24.5 V33 M16 26.8 L24 30.8 M24 26.8 L16 30.8" stroke="#9ad8ff" stroke-width="1.5" stroke-linecap="round"/><circle cx="26.5" cy="9.5" r="1.4" fill="#9ad8ff"/>
+    <rect x="637" y="22" width="98" height="60" rx="8" fill="#152036" stroke="#4a5d82" stroke-opacity="0.68" stroke-width="0.9"/>
+    <g transform="translate(669.0 25) scale(0.53)">
+      <polygon points="32,5 59,32 32,59 5,32" fill="none" stroke="#b9d2ff" stroke-opacity="0.48" stroke-width="1.5"/>
+      <circle cx="32" cy="2.6" r="1.5" fill="#b9d2ff"/><circle cx="32" cy="61.4" r="1.5" fill="#b9d2ff"/>
+      <circle cx="32" cy="32" r="16" fill="none" stroke="#b9d2ff" stroke-opacity="0.42" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <path d="M38 16 A15.5 15.5 0 1 0 46 43 A12 12 0 1 1 38 16 Z" fill="#b9d2ff"/>
+      <path d="M39 20 L41 25.5 L46.5 27.5 L41 29.5 L39 35 L37 29.5 L31.5 27.5 L37 25.5 Z" fill="#eaf1ff"/>
     </g>
-    <text x="686.0" y="60.5" text-anchor="middle" fill="#f6efe2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.6" font-weight="700">Snezhnaya</text>
-    <text x="686.0" y="70" text-anchor="middle" fill="#9ad8ff" font-family="ui-monospace, monospace" font-size="6.9" font-weight="700">v7.3 LIVE</text>
+    <text x="686.0" y="68" text-anchor="middle" fill="#e3ecfa" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.6" font-weight="700">Nod-Krai</text>
+    <text x="686.0" y="77.5" text-anchor="middle" fill="#b9d2ff" font-family="ui-monospace, monospace" font-size="6.8" font-weight="500">Moon</text>
   </g>
   <g>
-    <rect x="740.5" y="22" width="98" height="52" rx="7" fill="#141e32" stroke="#334669" stroke-opacity="0.65" stroke-width="0.85"/>
-    <g transform="translate(775.0 23) scale(0.72)">
-      <polygon points="20,3 37,20 20,37 3,20" fill="none" stroke="#aebfd6" stroke-opacity="0.45" stroke-width="1.3"/>
-      <ellipse cx="20" cy="22" rx="9" ry="5.8" fill="#aebfd6"/><path d="M14 16 Q20 12 26 16 M29 19 C33 19 33 25 28.5 25 M10.5 21 C7.5 19.5 7 16.5 9 15" fill="none" stroke="#aebfd6" stroke-width="1.7" stroke-linecap="round"/>
+    <rect x="740.5" y="22" width="98" height="60" rx="8" fill="#182b47" stroke="#9ad8ff" stroke-opacity="0.9" stroke-width="1.25"/>
+    <g transform="translate(772.5 25) scale(0.53)">
+      <polygon points="32,5 59,32 32,59 5,32" fill="none" stroke="#9ee0ff" stroke-opacity="0.58" stroke-width="1.5"/>
+      <circle cx="32" cy="2.6" r="1.5" fill="#9ee0ff"/><circle cx="32" cy="61.4" r="1.5" fill="#9ee0ff"/>
+      <polygon points="10,35 23,16 31,26 37,19 54,35" fill="#9ee0ff"/>
+      <polygon points="23,16 26.5,24 21,29 15,35 23,35 31,26" fill="#182b47" fill-opacity="0.45"/>
+      <path d="M16 38.5 H48" stroke="#d4f0ff" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M40 12 A4.5 4.5 0 1 0 45 18 A3.2 3.2 0 1 1 40 12 Z" fill="#e0f5ff"/>
+      <g transform="translate(32 48.5)">
+        <path d="M0 -8 V8 M-6.9 -4 L6.9 4 M6.9 -4 L-6.9 4" stroke="#9ee0ff" stroke-width="2.1" stroke-linecap="round"/>
+        <polygon points="0,-3.5 3,-1.7 3,1.7 0,3.5 -3,1.7 -3,-1.7" fill="#e0f5ff"/>
+      </g>
     </g>
-    <text x="789.5" y="60.5" text-anchor="middle" fill="#d5dfee" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.6" font-weight="700">Teapot</text>
-    <text x="789.5" y="70" text-anchor="middle" fill="#8395b2" font-family="ui-monospace, monospace" font-size="6.9" font-weight="500">Realm</text>
+    <text x="789.5" y="68" text-anchor="middle" fill="#f6efe2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.6" font-weight="700">Snezhnaya</text>
+    <text x="789.5" y="77.5" text-anchor="middle" fill="#9ad8ff" font-family="ui-monospace, monospace" font-size="6.8" font-weight="700">v7.3 LIVE</text>
   </g>
   <g>
-    <rect x="844" y="22" width="98" height="52" rx="7" fill="#141e32" stroke="#334669" stroke-opacity="0.65" stroke-width="0.85"/>
-    <g transform="translate(878.5 23) scale(0.72)">
-      <polygon points="20,3 37,20 20,37 3,20" fill="none" stroke="#aebfd6" stroke-opacity="0.45" stroke-width="1.3"/>
-      <path d="M12 30 L18 16 L24 30 M10 30 H26 M14 23 L32 10 M32 10 V21" fill="none" stroke="#aebfd6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="24" r="2" fill="#aebfd6"/>
+    <rect x="844" y="22" width="100" height="60" rx="8" fill="#141e32" stroke="#5c5240" stroke-opacity="0.68" stroke-width="0.9"/>
+    <g transform="translate(877.0 25) scale(0.53)">
+      <polygon points="32,5 59,32 32,59 5,32" fill="none" stroke="#d8c394" stroke-opacity="0.45" stroke-width="1.5"/>
+      <circle cx="32" cy="2.6" r="1.5" fill="#d8c394"/><circle cx="32" cy="61.4" r="1.5" fill="#d8c394"/>
+      <path d="M15 20 C12 17 16 14 14 11" fill="none" stroke="#d8c394" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.78"/>
+      <ellipse cx="32" cy="23.5" rx="9" ry="3" fill="#d8c394"/>
+      <circle cx="32" cy="19.5" r="2.2" fill="#efe2c1"/>
+      <path d="M18 27 H46 C48 37 44 45 32 45 C20 45 16 37 18 27 Z" fill="#d8c394"/>
+      <polygon points="24,41 30,33 35,38 38,34 42,41" fill="#141e32" fill-opacity="0.5"/>
+      <path d="M46 29 C54 28 54 41 44 41" fill="none" stroke="#d8c394" stroke-width="3" stroke-linecap="round"/>
+      <path d="M18.5 31 C13 30 12 26 10 24.5" fill="none" stroke="#d8c394" stroke-width="3" stroke-linecap="round"/>
+      <path d="M24 48.5 H40" stroke="#d8c394" stroke-width="2.2" stroke-linecap="round"/>
     </g>
-    <text x="893.0" y="60.5" text-anchor="middle" fill="#d5dfee" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.6" font-weight="700">The Chasm</text>
-    <text x="893.0" y="70" text-anchor="middle" fill="#8395b2" font-family="ui-monospace, monospace" font-size="6.9" font-weight="500">Nod-Krai</text>
+    <text x="894.0" y="68" text-anchor="middle" fill="#d5dfee" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.6" font-weight="700">Teapot</text>
+    <text x="894.0" y="77.5" text-anchor="middle" fill="#c4b187" font-family="ui-monospace, monospace" font-size="6.8" font-weight="500">Realm</text>
   </g>
 </svg>
