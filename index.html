@@ -6733,7 +6733,7 @@ html[data-theme="dawn"] .csg-top-tabs{
   display:inline-flex !important;align-items:center !important;justify-content:center !important;gap:7px !important;
   min-height:38px !important;padding:8px 14px !important;border-radius:7px !important;
   background:transparent !important;border:1px solid transparent !important;
-  color:#a8b8d0 !important;cursor:pointer !important;pointer-events:auto !important;
+  color:#a8b8d0 !important;cursor:pointer;pointer-events:auto !important;
   font-family:var(--gi-display) !important;font-size:12.5px !important;font-weight:700 !important;
   letter-spacing:.04em !important;text-transform:uppercase;
   transition:background .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease !important;
@@ -6909,7 +6909,7 @@ html[data-theme="dawn"] .wsg-sync-pill{
   border-radius:11px !important;box-sizing:border-box !important;
   border:1px solid rgba(211,188,142,.26) !important;
   background:linear-gradient(180deg, rgba(31,40,62,.88) 0%, rgba(19,25,40,.94) 100%) !important;
-  color:#f0e8d9 !important;cursor:pointer !important;text-align:left !important;
+  color:#f0e8d9 !important;cursor:pointer;text-align:left !important;
   font-family:var(--sans) !important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 2px 8px rgba(0,0,0,.22) !important;
   transition:border-color .16s ease, background .16s ease, transform .14s ease, box-shadow .16s ease !important;
@@ -7494,7 +7494,7 @@ html[data-theme="dawn"] .csg-switcher__hint{
   box-sizing:border-box !important;
   border:1px solid rgba(211,188,142,.26) !important;
   background:linear-gradient(180deg, rgba(31,40,62,.88) 0%, rgba(19,25,40,.94) 100%) !important;
-  color:#f0e8d9 !important;cursor:pointer !important;text-align:left !important;
+  color:#f0e8d9 !important;cursor:pointer;text-align:left !important;
   font-family:var(--sans) !important;overflow:hidden !important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 3px 10px rgba(0,0,0,.24) !important;
   transition:border-color .16s ease, background .16s ease, transform .14s ease, box-shadow .16s ease !important;
@@ -8604,7 +8604,7 @@ html[data-theme="dawn"] .gi-advbook-desk-shadow{
 .gi-advbook-outer .wish-table input[type="checkbox"]{
   appearance:auto !important;-webkit-appearance:checkbox !important;
   width:15px !important;height:15px !important;min-height:15px !important;padding:0 !important;
-  accent-color:#7c5b22 !important;cursor:pointer !important;flex:none;
+  accent-color:#7c5b22 !important;cursor:pointer;flex:none;
 }
 .gi-advbook-outer.is-dark-paper .wish-topbar label input[type="checkbox"],
 .gi-advbook-outer.is-dark-paper .wcheck input[type="checkbox"]{
@@ -10562,7 +10562,7 @@ html[data-theme="dawn"] .skirk-manifesto::after{ color:rgba(130,96,36,.09); }
   touch-action:manipulation !important;
   user-select:none !important;
   -webkit-tap-highlight-color:transparent;
-  cursor:pointer !important;
+  cursor:pointer;
   white-space:nowrap;
 }
 #adv-subpills .gi-subpill:focus-visible{
@@ -10808,7 +10808,7 @@ html[data-theme="dawn"] .toast{
   gap:7px !important;
 }
 .gi-pbook__cgrid .gi-pcard{
-  cursor:pointer !important;
+  cursor:pointer;
   transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
 }
 .gi-pbook__cgrid .gi-pcard:hover{
@@ -13031,7 +13031,7 @@ html[data-theme="dawn"] .gi-rpc[data-status="offline"] .gi-rpc__status-txt{
   font-size:12.6px !important;
   font-weight:500 !important;
   line-height:1.32 !important;
-  cursor:pointer !important;
+  cursor:pointer;
   box-sizing:border-box !important;
   transition:border-color .16s ease, background .16s ease, transform .14s ease !important;
 }
@@ -13403,7 +13403,7 @@ html[data-theme="dawn"] .gi-rpc[data-status="offline"] .gi-rpc__status-txt{
   transition:filter .35s ease;
 }
 .tclock__wheel.is-dragging{
-  cursor:grabbing !important;
+  cursor:grabbing;
 }
 .tclock__wheel:focus-visible{
   box-shadow:0 0 0 2px rgba(240,222,175,.75), 0 0 28px rgba(124,224,255,.35);
@@ -13426,8 +13426,7 @@ html[data-theme="dawn"] .gi-rpc[data-status="offline"] .gi-rpc__status-txt{
 }
 .tclock__gear{
   transform-origin:0px 0px;
-  transform-box:fill-box;
-  transition:transform .68s cubic-bezier(.22,.9,.28,1);
+  transform-box:view-box;
 }
 /* Idle subtle ambient gear hum when not dragging */
 .tclock__med{
@@ -13776,7 +13775,7 @@ html[data-theme="dawn"] .gi-rpc__hub-icos{
   font-family:var(--mono) !important;
   font-size:10.3px !important;
   font-weight:700 !important;
-  cursor:pointer !important;
+  cursor:pointer;
   transition:background .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease !important;
 }
 .gi-subpill:hover{
@@ -13815,7 +13814,7 @@ html[data-theme="dawn"] .gi-rpc__hub-icos{
 }
 .gi-subpill--nav:disabled{
   opacity:.34 !important;
-  cursor:default !important;
+  cursor:default;
 }
 .gi-advbook-outer.is-dark-paper .gi-subpills{
   background:linear-gradient(90deg, rgba(16,22,35,.92), rgba(26,35,54,.92), rgba(16,22,35,.92)) !important;
@@ -13850,12 +13849,12 @@ html[data-theme="dawn"] .gi-rpc__hub-icos{
 /* 4. IMPROVED DESKTOP & DEDICATED PHONE 3D PAGE-TURN ANIMATIONS */
 .gi-edge-zone,
 .gi-curl-btn{
-  cursor:grab !important;
+  cursor:grab;
 }
 .gi-advbook-scene.is-dragging .gi-edge-zone,
 .gi-advbook-scene.is-dragging .gi-curl-btn,
 .gi-advbook-scene.is-dragging{
-  cursor:grabbing !important;
+  cursor:grabbing;
 }
 /* Traveling feathered contact-shadow edge line across curved arch */
 .gi-advbook__flipstage .gi-cast-l,
@@ -15738,13 +15737,55 @@ html.is-theme-anim .nat-chip{
     object-position:center bottom !important;
     display:block !important;
   }
-  .gi-wcard__top img{
+  .gi-wcard__top{
+    position:relative !important;
+  }
+  .gi-wcard__top > img:not(.gi-wcard__holder){
     width:100% !important;
     height:100% !important;
     object-fit:contain !important;
-    padding:3px !important;
+    object-position:center !important;
+    padding:4px 8px 4px 5px !important;
     box-sizing:border-box !important;
     display:block !important;
+    position:relative !important;
+    z-index:1 !important;
+    transition:transform .22s cubic-bezier(.22,1,.36,1) !important;
+    filter:drop-shadow(0 3px 6px rgba(18,12,4,.30));
+  }
+  .gi-wcard:hover .gi-wcard__top > img:not(.gi-wcard__holder){
+    transform:scale(1.08);
+  }
+  .gi-wcard__holder{
+    position:absolute !important;
+    bottom:3px !important;
+    right:3px !important;
+    width:22px !important;
+    height:22px !important;
+    min-width:22px !important;
+    max-width:22px !important;
+    min-height:22px !important;
+    max-height:22px !important;
+    padding:0 !important;
+    border-radius:50% !important;
+    object-fit:cover !important;
+    object-position:center top !important;
+    border:1.5px solid rgba(255,248,230,.95) !important;
+    background:#182133 !important;
+    box-shadow:0 2px 6px rgba(0,0,0,.48), inset 0 0 0 1px rgba(216,195,148,.45) !important;
+    z-index:3 !important;
+    pointer-events:none !important;
+  }
+  .gi-wcard__ref{
+    position:absolute !important;
+    top:3px !important;
+    left:3px !important;
+    z-index:3 !important;
+    background:rgba(16,22,36,.88) !important;
+    border:1px solid rgba(226,196,130,.50) !important;
+    color:#f7dea0 !important;
+    box-shadow:0 1px 4px rgba(0,0,0,.35);
+    pointer-events:none !important;
   }
   .gi-nc-item img{
     flex:1 1 auto !important;
@@ -16153,35 +16194,884 @@ html[data-theme="dawn"] .gi-rpc::after{
 }
 
 /* 6. SKIRK-INSPIRED ABYSSAL CRYO STARLIGHT CUSTOM CURSOR (Desktop fine pointers only!) */
+
+/* ==========================================================================
+   PR #30 — Floating Dynamic-Island Topbar & Centered Icon Sidebar
+   (atlas-commerce inspired), Authentic Genshin Teyvat Clock Polish,
+   Weapons Overview Card Polish, Genshin Custom Dropdowns & Zero-Fallback Skirk Cursor
+   ========================================================================== */
+
+/* 1. TEYVAT CLOCK ("MAGICAL HOUR") — CLEAN SKY HALO, DUAL MEDALLIONS, DAY-2 TAG */
+.tclock__outer-halo{
+  opacity:0 !important;
+  fill:transparent !important;
+}
+html[data-theme="dawn"] .tclock__outer-halo{
+  opacity:0 !important;
+  fill:transparent !important;
+}
+.tclock__cur-marker{
+  opacity:0;
+  transition:opacity .24s ease;
+  pointer-events:none;
+}
+.tclock.has-pending .tclock__cur-marker{
+  opacity:.95;
+}
+#tclock-day2-arc{
+  transition:stroke-opacity .25s ease;
+}
+.tclock.is-day2 #tclock-day2-arc{
+  stroke-opacity:.88;
+}
+.tclock__day-tag{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:1px 8px;
+  border-radius:999px;
+  font-size:9.2px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#f5e1a8;
+  background:rgba(216,184,114,.16);
+  border:1px solid rgba(226,198,136,.42);
+  line-height:1.45;
+  margin-top:1px;
+}
+.tclock__day-tag[hidden]{ display:none !important; }
+html[data-theme="dawn"] .tclock__day-tag{
+  color:#7a5510;
+  background:rgba(212,174,94,.20);
+  border-color:rgba(154,114,38,.42);
+}
+/* Soft distinction between Current Time medallion (amber/cool halo) and target Wait Until medallion (full luminous glow) */
+.tclock[data-cur-tod="day"]:not([data-tod="day"]) #tclock-med-day .tclock__med-bg,
+.tclock[data-cur-tod="dawn"]:not([data-tod="dawn"]) #tclock-med-dawn .tclock__med-bg,
+.tclock[data-cur-tod="dusk"]:not([data-tod="dusk"]) #tclock-med-dusk .tclock__med-bg,
+.tclock[data-cur-tod="night"]:not([data-tod="night"]) #tclock-med-night .tclock__med-bg{
+  stroke-opacity:.78;
+}
+.tclock[data-cur-tod="day"]:not([data-tod="day"]) #tclock-med-day .tclock__med-ico,
+.tclock[data-cur-tod="dawn"]:not([data-tod="dawn"]) #tclock-med-dawn .tclock__med-ico,
+.tclock[data-cur-tod="dusk"]:not([data-tod="dusk"]) #tclock-med-dusk .tclock__med-ico,
+.tclock[data-cur-tod="night"]:not([data-tod="night"]) #tclock-med-night .tclock__med-ico{
+  opacity:.88;
+}
+
+/* 2. FLOATING WEAPONS OVERVIEW POLISH (also safe on 769-900px tablets!) */
+.gi-wcard__top{
+  position:relative !important;
+  overflow:hidden !important;
+}
+.gi-wcard__top > img:not(.gi-wcard__holder){
+  width:100% !important;
+  height:100% !important;
+  object-fit:contain !important;
+  padding:4px 8px 4px 5px !important;
+  box-sizing:border-box !important;
+  position:relative !important;
+  z-index:1 !important;
+}
+.gi-wcard__holder{
+  position:absolute !important;
+  bottom:3px !important;
+  right:3px !important;
+  width:21px !important;
+  height:21px !important;
+  min-width:21px !important;
+  max-width:21px !important;
+  padding:0 !important;
+  border-radius:50% !important;
+  object-fit:cover !important;
+  object-position:center top !important;
+  border:1.5px solid rgba(255,248,230,.95) !important;
+  background:#182133 !important;
+  z-index:3 !important;
+}
+
+/* 3. FLOATING DYNAMIC-ISLAND TOP BAR (Etherealmber / atlas-commerce style!) */
+.nav-hover-zone{
+  display:none;
+}
+.brand__pill-dot{
+  display:none;
+}
+@media (min-width: 769px){
+  .nav-hover-zone{
+    display:block;
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    height:22px;
+    z-index:59;
+    pointer-events:auto;
+    background:transparent;
+  }
+  header.nav#site-nav{
+    position:fixed !important;
+    top:12px !important;
+    left:50% !important;
+    right:auto !important;
+    transform:translateX(-50%) !important;
+    width:fit-content !important;
+    max-width:calc(100vw - 32px) !important;
+    height:50px !important;
+    min-height:50px !important;
+    padding:0 10px 0 18px !important;
+    border-radius:999px !important;
+    background:rgba(13, 19, 32, .84) !important;
+    border:1px solid rgba(216, 195, 148, .32) !important;
+    box-shadow:
+      0 14px 36px rgba(3, 7, 18, .48),
+      0 2px 8px rgba(3, 7, 18, .28),
+      inset 0 1px 0 rgba(255, 248, 224, .12) !important;
+    backdrop-filter:blur(18px) saturate(145%) !important;
+    -webkit-backdrop-filter:blur(18px) saturate(145%) !important;
+    transition:
+      padding .36s cubic-bezier(.22, 1, .36, 1),
+      height .32s cubic-bezier(.22, 1, .36, 1),
+      background .28s ease,
+      border-color .28s ease,
+      box-shadow .32s cubic-bezier(.22, 1, .36, 1),
+      top .32s cubic-bezier(.22, 1, .36, 1) !important;
+    overflow:hidden !important;
+    z-index:65 !important;
+  }
+  header.nav#site-nav.is-scrolled{
+    background:rgba(12, 17, 29, .90) !important;
+    border-color:rgba(216, 195, 148, .38) !important;
+  }
+  header.nav#site-nav .nav__inner{
+    width:auto !important;
+    max-width:none !important;
+    margin:0 !important;
+    height:100% !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:14px !important;
+    flex-wrap:nowrap !important;
+    transition:gap .34s cubic-bezier(.22, 1, .36, 1) !important;
+  }
+  header.nav#site-nav .brand{
+    flex:0 0 auto !important;
+    display:inline-flex !important;
+    align-items:center !important;
+    gap:8px !important;
+    padding:4px 2px !important;
+    letter-spacing:.16em !important;
+    font-size:12.5px !important;
+    color:#efe2c4 !important;
+    white-space:nowrap !important;
+    transition:letter-spacing .3s ease, color .22s ease !important;
+  }
+  header.nav#site-nav .brand__pill-dot{
+    display:inline-block;
+    width:0;
+    height:6px;
+    opacity:0;
+    margin:0;
+    transform:rotate(45deg) scale(.4);
+    background:linear-gradient(135deg, #f7e6b2, #8deeff);
+    box-shadow:0 0 8px rgba(240,214,142,.75);
+    border-radius:1px;
+    transition:width .3s cubic-bezier(.22,1,.36,1), opacity .25s ease, transform .3s cubic-bezier(.22,1,.36,1);
+    flex:none;
+  }
+  header.nav#site-nav .nav__page-tabs{
+    display:flex !important;
+    align-items:center !important;
+    gap:4px !important;
+    flex:0 1 auto !important;
+    max-width:680px !important;
+    opacity:1 !important;
+    overflow:hidden !important;
+    white-space:nowrap !important;
+    transform:translateY(0) scale(1);
+    transition:
+      max-width .40s cubic-bezier(.22, 1, .36, 1),
+      opacity .24s ease,
+      transform .32s cubic-bezier(.22, 1, .36, 1),
+      margin .34s cubic-bezier(.22, 1, .36, 1) !important;
+  }
+  header.nav#site-nav .nav__page-tabs .page-tab{
+    padding:6px 12px !important;
+    border-radius:999px !important;
+    font-size:11px !important;
+    letter-spacing:.09em !important;
+    white-space:nowrap !important;
+    flex:none !important;
+  }
+  header.nav#site-nav .nav__page-tabs .page-tab[aria-selected="true"]{
+    background:rgba(216, 195, 148, .12) !important;
+    border:1px solid rgba(232, 208, 152, .68) !important;
+    box-shadow:inset 0 1px 0 rgba(255,248,224,.18) !important;
+  }
+  header.nav#site-nav .nav__page-tabs .page-tab::after{
+    display:none !important;
+  }
+  header.nav#site-nav .nav__utils{
+    display:flex !important;
+    align-items:center !important;
+    gap:6px !important;
+    flex:0 0 auto !important;
+    max-width:300px !important;
+    opacity:1 !important;
+    overflow:hidden !important;
+    white-space:nowrap !important;
+    padding-left:6px !important;
+    border-left:1px solid rgba(216, 195, 148, .20) !important;
+    transform:translateY(0) scale(1);
+    transition:
+      max-width .38s cubic-bezier(.22, 1, .36, 1),
+      opacity .22s ease,
+      padding .34s cubic-bezier(.22, 1, .36, 1),
+      border-color .22s ease,
+      transform .32s cubic-bezier(.22, 1, .36, 1) !important;
+  }
+  header.nav#site-nav .nav__icon-btn{
+    height:32px !important;
+    padding:0 10px !important;
+    border-radius:999px !important;
+    font-size:11px !important;
+    white-space:nowrap !important;
+    flex:none !important;
+  }
+
+  /* MINIMAL SCROLLED CAPSULE STATE (matches atlas-commerce topbar-compact-dark.png!) */
+  header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within){
+    top:10px !important;
+    height:38px !important;
+    min-height:38px !important;
+    padding:0 18px !important;
+    border-color:rgba(222, 200, 148, .48) !important;
+    background:rgba(11, 16, 28, .88) !important;
+    box-shadow:
+      0 10px 28px rgba(2, 6, 16, .52),
+      0 0 0 1px rgba(143, 241, 255, .10),
+      inset 0 1px 0 rgba(255, 248, 224, .16) !important;
+  }
+  header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .nav__inner{
+    gap:0 !important;
+  }
+  header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .brand{
+    font-size:11.6px !important;
+    letter-spacing:.22em !important;
+    gap:8px !important;
+    padding:0 !important;
+  }
+  header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .brand__pill-dot{
+    width:6px;
+    opacity:1;
+    transform:rotate(45deg) scale(1);
+  }
+  header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .nav__page-tabs{
+    max-width:0 !important;
+    opacity:0 !important;
+    pointer-events:none !important;
+    transform:translateY(-2px) scale(.96);
+  }
+  header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .nav__utils{
+    max-width:0 !important;
+    opacity:0 !important;
+    padding-left:0 !important;
+    border-left-color:transparent !important;
+    pointer-events:none !important;
+    transform:translateY(-2px) scale(.96);
+  }
+
+  /* Expanded glow ring when peeking over scrolled content */
+  header.nav#site-nav.is-compact.is-peek,
+  header.nav#site-nav.is-compact:hover,
+  header.nav#site-nav.is-compact:focus-within{
+    border-color:rgba(232, 208, 152, .56) !important;
+    box-shadow:
+      0 18px 46px rgba(2, 6, 18, .58),
+      0 0 0 1px rgba(232, 208, 152, .16),
+      inset 0 1px 0 rgba(255, 248, 224, .18) !important;
+  }
+
+  /* Dawn mode floating top bar */
+  html[data-theme="dawn"] header.nav#site-nav{
+    background:rgba(250, 246, 236, .88) !important;
+    border:1px solid rgba(164, 130, 68, .38) !important;
+    box-shadow:
+      0 12px 32px rgba(68, 52, 24, .14),
+      0 2px 8px rgba(68, 52, 24, .08),
+      inset 0 1px 0 rgba(255, 255, 255, .92) !important;
+  }
+  html[data-theme="dawn"] header.nav#site-nav .brand{
+    color:#3a2c16 !important;
+  }
+  html[data-theme="dawn"] header.nav#site-nav .brand__pill-dot{
+    background:linear-gradient(135deg, #c69739, #4f88c4);
+    box-shadow:0 0 6px rgba(198,151,57,.55);
+  }
+  html[data-theme="dawn"] header.nav#site-nav .nav__utils{
+    border-left-color:rgba(154, 119, 54, .24) !important;
+  }
+  html[data-theme="dawn"] header.nav#site-nav .nav__page-tabs .page-tab{
+    color:#4c3d26 !important;
+  }
+  html[data-theme="dawn"] header.nav#site-nav .nav__page-tabs .page-tab[aria-selected="true"]{
+    background:rgba(196, 158, 84, .18) !important;
+    border-color:rgba(164, 122, 48, .66) !important;
+    color:#2e220f !important;
+  }
+  html[data-theme="dawn"] header.nav#site-nav .nav__icon-btn{
+    background:rgba(255, 252, 245, .86) !important;
+    border-color:rgba(164, 130, 68, .36) !important;
+    color:#3f321e !important;
+  }
+  html[data-theme="dawn"] header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within){
+    background:rgba(252, 248, 240, .92) !important;
+    border-color:rgba(164, 122, 48, .50) !important;
+    box-shadow:
+      0 10px 26px rgba(68, 52, 24, .16),
+      inset 0 1px 0 rgba(255, 255, 255, .95) !important;
+  }
+
+  /* Compact breakpoint adjustment for medium desktops (769px - 1040px) */
+  @media (min-width: 769px) and (max-width: 1040px){
+    header.nav#site-nav .nav__page-tabs .page-tab{
+      padding:5px 8px !important;
+      font-size:10.2px !important;
+      letter-spacing:.05em !important;
+    }
+    header.nav#site-nav .nav__icon-btn span{
+      display:none;
+    }
+    header.nav#site-nav .nav__icon-btn{
+      padding:0 8px !important;
+    }
+  }
+
+  /* Safe top spacing below floating topbar on ALL 4 pages (no overlap with Skirk banner or Hero!) */
+  .hero{
+    padding-top:calc(74px + clamp(24px, 3.8vw, 48px)) !important;
+  }
+  #skirk{
+    padding-top:96px !important;
+  }
+  #atlas,
+  #etherealmber{
+    padding-top:92px !important;
+  }
+}
+
+/* 4. FLOATING VERTICALLY-CENTERED LEFT SIDEBAR WITH ICONS (image-180.png + atlas-commerce FocusSidebar!) */
+@media (min-width: 769px){
+  nav.gi-subnav#gi-subnav:not(.spa-hidden):not([hidden]){
+    position:fixed !important;
+    left:14px !important;
+    top:50% !important;
+    bottom:auto !important;
+    right:auto !important;
+    transform:translateY(-50%) !important;
+    z-index:54 !important;
+    width:52px !important;
+    max-height:calc(100dvh - 104px) !important;
+    padding:7px 6px !important;
+    margin:0 !important;
+    display:flex !important;
+    flex-direction:column !important;
+    border-radius:18px !important;
+    background:rgba(13, 19, 32, .84) !important;
+    border:1px solid rgba(216, 195, 148, .28) !important;
+    box-shadow:
+      0 14px 36px rgba(3, 7, 18, .44),
+      0 2px 8px rgba(3, 7, 18, .26),
+      inset 0 1px 0 rgba(255, 248, 224, .10) !important;
+    backdrop-filter:blur(16px) saturate(140%) !important;
+    -webkit-backdrop-filter:blur(16px) saturate(140%) !important;
+    overflow:hidden !important;
+    transition:
+      width .26s cubic-bezier(.22, 1, .36, 1),
+      box-shadow .26s ease,
+      border-color .24s ease,
+      background .24s ease !important;
+    box-sizing:border-box !important;
+  }
+  nav.gi-subnav#gi-subnav.spa-hidden,
+  nav.gi-subnav#gi-subnav[hidden]{
+    display:none !important;
+  }
+  nav.gi-subnav#gi-subnav:not(.spa-hidden):hover,
+  nav.gi-subnav#gi-subnav:not(.spa-hidden):focus-within{
+    width:186px !important;
+    border-color:rgba(226, 202, 148, .50) !important;
+    background:rgba(12, 18, 31, .94) !important;
+    box-shadow:
+      0 20px 48px rgba(2, 6, 18, .58),
+      0 0 0 1px rgba(226, 202, 148, .12),
+      inset 0 1px 0 rgba(255, 248, 224, .14) !important;
+  }
+  nav.gi-subnav#gi-subnav .gi-subnav__mobbar,
+  nav.gi-subnav#gi-subnav .gi-subnav__drawer{
+    display:none !important;
+  }
+  nav.gi-subnav#gi-subnav .gi-subnav__inner{
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    justify-content:flex-start !important;
+    gap:2px !important;
+    padding:0 !important;
+    margin:0 !important;
+    width:100% !important;
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+    scrollbar-width:none !important;
+  }
+  nav.gi-subnav#gi-subnav .gi-subnav__inner::-webkit-scrollbar{
+    display:none !important;
+  }
+  nav.gi-subnav#gi-subnav .gi-subnav__sep{
+    display:block;
+    height:1px;
+    margin:4px 8px;
+    background:linear-gradient(90deg, transparent, rgba(216,195,148,.28), transparent);
+    flex:none;
+  }
+  nav.gi-subnav#gi-subnav .gi-subnav__link{
+    position:relative !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    gap:11px !important;
+    width:100% !important;
+    height:34px !important;
+    min-height:34px !important;
+    padding:0 11px !important;
+    border-radius:11px !important;
+    border:1px solid transparent !important;
+    background:transparent !important;
+    color:#a9b3c6 !important;
+    font-size:11.8px !important;
+    font-weight:600 !important;
+    letter-spacing:.025em !important;
+    white-space:nowrap !important;
+    overflow:hidden !important;
+    text-decoration:none !important;
+    box-sizing:border-box !important;
+    transition:
+      background .18s ease,
+      color .18s ease,
+      border-color .18s ease !important;
+  }
+  nav.gi-subnav#gi-subnav .gi-subnav__link::before{
+    content:"";
+    position:absolute;
+    left:1px;
+    top:50%;
+    width:2.5px;
+    height:0;
+    border-radius:99px;
+    background:linear-gradient(180deg, #f7e4ad, #8deeff);
+    transform:translateY(-50%);
+    transition:height .22s cubic-bezier(.22,1,.36,1), opacity .2s ease;
+    opacity:0;
+  }
+  nav.gi-subnav#gi-subnav .gi-subnav__ico{
+    width:16px !important;
+    height:16px !important;
+    min-width:16px !important;
+    flex:0 0 16px !important;
+    display:block !important;
+    opacity:.88;
+    transition:transform .2s cubic-bezier(.22,1,.36,1), opacity .18s ease, color .18s ease;
+  }
+  nav.gi-subnav#gi-subnav .gi-subnav__lbl{
+    opacity:0;
+    transform:translateX(-6px);
+    transition:opacity .18s ease, transform .24s cubic-bezier(.22,1,.36,1);
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  nav.gi-subnav#gi-subnav:hover .gi-subnav__lbl,
+  nav.gi-subnav#gi-subnav:focus-within .gi-subnav__lbl{
+    opacity:1;
+    transform:translateX(0);
+  }
+  nav.gi-subnav#gi-subnav .gi-subnav__link:hover{
+    background:rgba(216, 195, 148, .10) !important;
+    color:#f6eddc !important;
+    border-color:rgba(216, 195, 148, .22) !important;
+  }
+  nav.gi-subnav#gi-subnav .gi-subnav__link:hover .gi-subnav__ico{
+    opacity:1;
+    transform:scale(1.08);
+  }
+  nav.gi-subnav#gi-subnav .gi-subnav__link.is-active{
+    background:linear-gradient(135deg, rgba(226, 200, 142, .18), rgba(138, 224, 255, .09)) !important;
+    border-color:rgba(226, 200, 142, .48) !important;
+    color:#fbf2dc !important;
+    box-shadow:inset 0 1px 0 rgba(255,248,224,.14) !important;
+  }
+  nav.gi-subnav#gi-subnav .gi-subnav__link.is-active::before{
+    height:16px;
+    opacity:1;
+  }
+  nav.gi-subnav#gi-subnav .gi-subnav__link.is-active .gi-subnav__ico{
+    color:#f6df9e !important;
+    opacity:1;
+  }
+
+  /* Compact height fit on shorter laptop screens (<720px tall) */
+  @media (max-height: 740px){
+    nav.gi-subnav#gi-subnav .gi-subnav__link{
+      height:28px !important;
+      min-height:28px !important;
+      font-size:11.2px !important;
+    }
+    nav.gi-subnav#gi-subnav .gi-subnav__sep{
+      margin:2px 8px;
+    }
+  }
+
+  /* Dawn mode floating sidebar */
+  html[data-theme="dawn"] nav.gi-subnav#gi-subnav:not(.spa-hidden):not([hidden]){
+    background:rgba(250, 246, 236, .88) !important;
+    border-color:rgba(164, 130, 68, .36) !important;
+    box-shadow:
+      0 14px 34px rgba(68, 52, 24, .14),
+      0 2px 8px rgba(68, 52, 24, .07),
+      inset 0 1px 0 rgba(255, 255, 255, .92) !important;
+  }
+  html[data-theme="dawn"] nav.gi-subnav#gi-subnav:not(.spa-hidden):hover,
+  html[data-theme="dawn"] nav.gi-subnav#gi-subnav:not(.spa-hidden):focus-within{
+    background:rgba(253, 250, 243, .96) !important;
+    border-color:rgba(154, 114, 42, .52) !important;
+  }
+  html[data-theme="dawn"] nav.gi-subnav#gi-subnav .gi-subnav__link{
+    color:#5e4e36 !important;
+  }
+  html[data-theme="dawn"] nav.gi-subnav#gi-subnav .gi-subnav__link:hover{
+    background:rgba(184, 146, 72, .13) !important;
+    color:#2b200e !important;
+    border-color:rgba(164, 122, 48, .26) !important;
+  }
+  html[data-theme="dawn"] nav.gi-subnav#gi-subnav .gi-subnav__link.is-active{
+    background:linear-gradient(135deg, rgba(206, 166, 86, .24), rgba(114, 166, 214, .10)) !important;
+    border-color:rgba(160, 118, 42, .56) !important;
+    color:#2c1f0c !important;
+  }
+  html[data-theme="dawn"] nav.gi-subnav#gi-subnav .gi-subnav__link.is-active .gi-subnav__ico{
+    color:#9a6b14 !important;
+  }
+  html[data-theme="dawn"] nav.gi-subnav#gi-subnav .gi-subnav__link::before{
+    background:linear-gradient(180deg, #b88522, #4d86c2);
+  }
+  html[data-theme="dawn"] nav.gi-subnav#gi-subnav .gi-subnav__sep{
+    background:linear-gradient(90deg, transparent, rgba(154,119,54,.30), transparent);
+  }
+
+  /* Safe horizontal spacing so floating 52px left sidebar NEVER touches Genshin page content */
+  @media (min-width: 769px) and (max-width: 1360px){
+    #top,
+    #genshin,
+    #showcase,
+    #dps,
+    #calendar{
+      padding-left:68px !important;
+      box-sizing:border-box;
+    }
+  }
+}
+
+/* 5. GENSHIN IMPACT CUSTOM DROPDOWN (.gi-cselect) — NO NATIVE WIN32 POPUP OR WINDOWS CURSOR FALLBACK! */
+.gi-cselect-native{
+  position:absolute !important;
+  width:1px !important;
+  height:1px !important;
+  opacity:0 !important;
+  pointer-events:none !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:hidden !important;
+}
+.gi-cselect{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  min-width:132px;
+  max-width:100%;
+  vertical-align:middle;
+}
+.gi-cselect__btn{
+  width:100%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:7px 12px 7px 13px;
+  border-radius:10px;
+  border:1px solid rgba(216,195,148,.42);
+  background:linear-gradient(180deg, rgba(24,33,52,.94), rgba(15,22,36,.96));
+  color:#f4ecdc;
+  font-family:inherit;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.02em;
+  line-height:1.3;
+  box-shadow:inset 0 1px 0 rgba(255,248,224,.10), 0 3px 10px rgba(3,7,18,.26);
+  transition:border-color .18s ease, box-shadow .18s ease, background .18s ease;
+  text-align:left;
+}
+.gi-cselect__btn:hover,
+.gi-cselect.is-open .gi-cselect__btn{
+  border-color:rgba(236,212,154,.78);
+  box-shadow:0 0 0 2px rgba(216,195,148,.16), 0 6px 16px rgba(3,7,18,.34);
+}
+.gi-cselect__val{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.gi-cselect__chev{
+  flex:none;
+  width:13px;
+  height:13px;
+  color:#e4cc92;
+  transition:transform .2s cubic-bezier(.22,1,.36,1);
+}
+.gi-cselect.is-open .gi-cselect__chev{
+  transform:rotate(180deg);
+}
+.gi-cselect__menu{
+  position:fixed;
+  z-index:9990;
+  min-width:168px;
+  max-height:260px;
+  overflow-y:auto;
+  padding:5px;
+  border-radius:12px;
+  border:1px solid rgba(226,202,148,.52);
+  background:linear-gradient(180deg, rgba(19,27,44,.98), rgba(12,18,31,.99));
+  box-shadow:0 18px 42px rgba(2,6,18,.62), inset 0 1px 0 rgba(255,248,224,.12);
+  backdrop-filter:blur(14px);
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  box-sizing:border-box;
+}
+.gi-cselect__menu[hidden]{ display:none !important; }
+.gi-cselect__opt{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:7px 10px;
+  border:1px solid transparent;
+  border-radius:8px;
+  background:transparent;
+  color:#e8dfd0;
+  font-family:inherit;
+  font-size:12px;
+  font-weight:500;
+  text-align:left;
+  line-height:1.25;
+  transition:background .14s ease, color .14s ease, border-color .14s ease;
+}
+.gi-cselect__opt:hover,
+.gi-cselect__opt:focus-visible{
+  background:rgba(216,195,148,.14);
+  border-color:rgba(216,195,148,.28);
+  color:#fff8e8;
+  outline:none;
+}
+.gi-cselect__opt[aria-selected="true"]{
+  background:linear-gradient(135deg, rgba(224,196,134,.24), rgba(136,226,255,.12));
+  border-color:rgba(232,208,152,.56);
+  color:#fff7e2;
+  font-weight:700;
+}
+.gi-cselect__opt[aria-selected="true"]::after{
+  content:"";
+  width:6px;
+  height:6px;
+  transform:rotate(45deg);
+  background:#f5df9c;
+  flex:none;
+}
+/* Dawn & light parchment handbook styling for custom Genshin dropdown */
+html[data-theme="dawn"] .gi-cselect__btn,
+.gi-advbook-outer:not(.is-dark-paper) .gi-cselect__btn{
+  background:linear-gradient(180deg, #fffdf8, #f3ebda);
+  border-color:rgba(154,119,54,.44);
+  color:#342817;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.92), 0 2px 6px rgba(68,52,24,.09);
+}
+html[data-theme="dawn"] .gi-cselect__chev,
+.gi-advbook-outer:not(.is-dark-paper) .gi-cselect__chev{
+  color:#8f6820;
+}
+.gi-cselect__menu.is-light{
+  background:linear-gradient(180deg, #fffdf9, #f5eee0);
+  border-color:rgba(154,119,54,.50);
+  box-shadow:0 16px 36px rgba(58,42,16,.20), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.gi-cselect__menu.is-light .gi-cselect__opt{
+  color:#382b18;
+}
+.gi-cselect__menu.is-light .gi-cselect__opt:hover,
+.gi-cselect__menu.is-light .gi-cselect__opt:focus-visible{
+  background:rgba(184,146,72,.16);
+  border-color:rgba(164,122,48,.32);
+  color:#201609;
+}
+.gi-cselect__menu.is-light .gi-cselect__opt[aria-selected="true"]{
+  background:rgba(196,156,78,.24);
+  border-color:rgba(154,114,38,.58);
+  color:#241908;
+}
+.gi-cselect__menu.is-light .gi-cselect__opt[aria-selected="true"]::after{
+  background:#a67418;
+}
+
+/* 6. SKIRK ABYSSAL CRYO CUSTOM CURSOR — ZERO WINDOWS CURSOR FALLBACK (Desktop Fine Pointer) */
 @media (hover: hover) and (pointer: fine){
-  html,
-  body{
-    cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M3%202.5%20L21.5%2013.8%20L13.2%2015.4%20L16.2%2022.8%20L13.1%2024.1%20L10.2%2016.8%20L5.2%2021.8%20Z%22%20fill%3D%22%23091126%22%20stroke%3D%22%2385ecff%22%20stroke-width%3D%221.55%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M5.4%205.8%20L17.4%2013.2%20L11.4%2014.3%20L7.0%2018.6%20Z%22%20fill%3D%22%23214678%22%20fill-opacity%3D%22.65%22%2F%3E%3Cpath%20d%3D%22M4.2%203.9%20L12.4%2014.4%22%20stroke%3D%22%23d0b2ff%22%20stroke-width%3D%221.05%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M21%205%20L21.9%207.1%20L24%208%20L21.9%208.9%20L21%2011%20L20.1%208.9%20L18%208%20L20.1%207.1%20Z%22%20fill%3D%22%23b4f5ff%22%2F%3E%3C%2Fsvg%3E") 3 3, auto;
+  :root{
+    --cur-skirk-default: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%3E%20%3Cpath%20d%3D%22M4%202.5%20L24.5%2014.8%20L15.2%2016.8%20L18.8%2025.8%20L15.2%2027.4%20L11.7%2018.4%20L6.0%2024.4%20Z%22%20fill%3D%22%23071022%22%20stroke%3D%22%238ff1ff%22%20stroke-width%3D%221.65%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M6.4%206.2%20L19.8%2014.2%20L13.1%2015.6%20L8.0%2020.6%20Z%22%20fill%3D%22%231e497a%22%20fill-opacity%3D%220.72%22%2F%3E%20%3Cpath%20d%3D%22M5.2%204.2%20L14.2%2015.8%22%20stroke%3D%22%23d8bcff%22%20stroke-width%3D%221.15%22%20stroke-linecap%3D%22round%22%2F%3E%20%3Ccircle%20cx%3D%224.8%22%20cy%3D%223.6%22%20r%3D%221.2%22%20fill%3D%22%23ffffff%22%2F%3E%20%3Cpath%20d%3D%22M24.2%204.5%20L25.2%207.1%20L27.8%208.1%20L25.2%209.1%20L24.2%2011.7%20L23.2%209.1%20L20.6%208.1%20L23.2%207.1%20Z%22%20fill%3D%22%23c7f9ff%22%2F%3E%20%3C%2Fsvg%3E") 4 3, auto;
+    --cur-skirk-pointer: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%3E%20%3Cpath%20d%3D%22M5%203%20L23.2%2012.6%20L16.2%2015.9%20L23.6%2023.4%20L20.8%2026.2%20L13.4%2018.6%20L10.2%2025.4%20Z%22%20fill%3D%22%2310254a%22%20stroke%3D%22%23cbfaff%22%20stroke-width%3D%221.75%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M5.8%204.0%20L15.4%2015.0%22%20stroke%3D%22%23f0d9ff%22%20stroke-width%3D%221.35%22%20stroke-linecap%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M14.2%2014.0%20L17.6%2010.6%20L21.0%2014.0%20L17.6%2017.4%20Z%22%20fill%3D%22%2382eeff%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%220.7%22%2F%3E%20%3Cpath%20d%3D%22M24.5%203.2%20L25.5%205.8%20L28.2%206.8%20L25.5%207.8%20L24.5%2010.4%20L23.5%207.8%20L20.8%206.8%20L23.5%205.8%20Z%22%20fill%3D%22%23e2c6ff%22%2F%3E%20%3Ccircle%20cx%3D%225.4%22%20cy%3D%223.7%22%20r%3D%221.65%22%20fill%3D%22%23ffffff%22%2F%3E%20%3C%2Fsvg%3E") 5 3, pointer;
+    --cur-skirk-active: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%3E%20%3Ccircle%20cx%3D%226.2%22%20cy%3D%224.8%22%20r%3D%224.2%22%20stroke%3D%22%238ff1ff%22%20stroke-opacity%3D%220.75%22%20stroke-width%3D%221.1%22%2F%3E%20%3Cpath%20d%3D%22M6.2%204.8%20L22.0%2013.4%20L16.0%2016.3%20L22.2%2022.6%20L19.8%2025.0%20L13.6%2018.6%20L10.8%2024.4%20Z%22%20fill%3D%22%231b3a6e%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%221.65%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M14.4%2014.2%20L17.4%2011.2%20L20.4%2014.2%20L17.4%2017.2%20Z%22%20fill%3D%22%23e5c8ff%22%2F%3E%20%3Ccircle%20cx%3D%226.2%22%20cy%3D%224.8%22%20r%3D%221.7%22%20fill%3D%22%23ffffff%22%2F%3E%20%3C%2Fsvg%3E") 6 5, pointer;
+    --cur-skirk-text: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%3E%20%3Cpath%20d%3D%22M11%205.5%20L16%208.5%20L21%205.5%20M11%2026.5%20L16%2023.5%20L21%2026.5%22%20stroke%3D%22%23081124%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3Cline%20x1%3D%2216%22%20y1%3D%228%22%20x2%3D%2216%22%20y2%3D%2224%22%20stroke%3D%22%23081124%22%20stroke-width%3D%223.6%22%2F%3E%20%3Cpath%20d%3D%22M11%205.5%20L16%208.5%20L21%205.5%20M11%2026.5%20L16%2023.5%20L21%2026.5%22%20stroke%3D%22%239bf2ff%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3Cline%20x1%3D%2216%22%20y1%3D%228.2%22%20x2%3D%2216%22%20y2%3D%2223.8%22%20stroke%3D%22%23e4faff%22%20stroke-width%3D%221.7%22%2F%3E%20%3Cpath%20d%3D%22M16%2013.2%20L18.6%2016%20L16%2018.8%20L13.4%2016%20Z%22%20fill%3D%22%23d9beff%22%20stroke%3D%22%23081124%22%20stroke-width%3D%220.8%22%2F%3E%20%3C%2Fsvg%3E") 16 16, text;
+    --cur-skirk-grab: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%3E%20%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2210.2%22%20fill%3D%22%23081124%22%20fill-opacity%3D%220.78%22%20stroke%3D%22%238ff1ff%22%20stroke-width%3D%221.5%22%2F%3E%20%3Cpath%20d%3D%22M16%204%20L18.4%208.2%20L13.6%208.2%20Z%20M16%2028%20L18.4%2023.8%20L13.6%2023.8%20Z%20M4%2016%20L8.2%2013.6%20L8.2%2018.4%20Z%20M28%2016%20L23.8%2013.6%20L23.8%2018.4%20Z%22%20fill%3D%22%23c7f9ff%22%2F%3E%20%3Cpath%20d%3D%22M16%2011.4%20L20.6%2016%20L16%2020.6%20L11.4%2016%20Z%22%20fill%3D%22%23214d80%22%20stroke%3D%22%23e2c6ff%22%20stroke-width%3D%221.25%22%2F%3E%20%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%2F%3E%20%3C%2Fsvg%3E") 16 16, grab;
+    --cur-skirk-grabbing: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%3E%20%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%228.2%22%20fill%3D%22%23173461%22%20stroke%3D%22%23e5c8ff%22%20stroke-width%3D%221.7%22%2F%3E%20%3Cpath%20d%3D%22M16%206.2%20L18%2010%20L14%2010%20Z%20M16%2025.8%20L18%2022%20L14%2022%20Z%20M6.2%2016%20L10%2014%20L10%2018%20Z%20M25.8%2016%20L22%2014%20L22%2018%20Z%22%20fill%3D%22%23ffffff%22%2F%3E%20%3Cpath%20d%3D%22M16%2012.2%20L19.8%2016%20L16%2019.8%20L12.2%2016%20Z%22%20fill%3D%22%238ff1ff%22%2F%3E%20%3C%2Fsvg%3E") 16 16, grabbing;
+    --cur-skirk-disabled: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%3E%20%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%229.2%22%20fill%3D%22%230d1526%22%20fill-opacity%3D%220.88%22%20stroke%3D%22%237d90ad%22%20stroke-width%3D%221.6%22%2F%3E%20%3Cline%20x1%3D%2210.2%22%20y1%3D%2221.8%22%20x2%3D%2221.8%22%20y2%3D%2210.2%22%20stroke%3D%22%23b9c6da%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fsvg%3E") 16 16, not-allowed;
+    --cur-skirk-zoom: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%3E%20%3Ccircle%20cx%3D%2214%22%20cy%3D%2214%22%20r%3D%228.4%22%20fill%3D%22%23081226%22%20fill-opacity%3D%220.84%22%20stroke%3D%22%238ff1ff%22%20stroke-width%3D%221.65%22%2F%3E%20%3Cline%20x1%3D%2220.2%22%20y1%3D%2220.2%22%20x2%3D%2227.2%22%20y2%3D%2227.2%22%20stroke%3D%22%23081226%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%2F%3E%20%3Cline%20x1%3D%2220.2%22%20y1%3D%2220.2%22%20x2%3D%2227.2%22%20y2%3D%2227.2%22%20stroke%3D%22%23d8bcff%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M14%2010.2%20V17.8%20M10.2%2014%20H17.8%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fsvg%3E") 14 14, zoom-in;
   }
-  a,
-  button,
-  [role="button"],
-  [role="tab"],
-  label,
-  select,
-  summary,
-  input[type="checkbox"],
-  input[type="radio"],
-  input[type="range"],
-  .tclock__wheel,
-  .tclock__med,
-  .gi-advtab__pip,
-  .gi-pcard,
-  .gi-wcard,
-  .gi-nc-item,
-  .nat-chip{
-    cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M4%203%20L19.5%2011.5%20L14.0%2014.2%20L20.5%2020.5%20L18.2%2022.8%20L12.0%2016.2%20L9.5%2021.8%20Z%22%20fill%3D%22%2313254a%22%20stroke%3D%22%23b6f6ff%22%20stroke-width%3D%221.65%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M4.5%203.6%20L13.2%2013.4%22%20stroke%3D%22%23f0d9ff%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M12.5%2012.5%20L15.5%209.5%20L18.5%2012.5%20L15.5%2015.5%20Z%22%20fill%3D%22%2382ecff%22%20fill-opacity%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M21.5%203.5%20L22.4%205.6%20L24.5%206.5%20L22.4%207.4%20L21.5%209.5%20L20.6%207.4%20L18.5%206.5%20L20.6%205.6%20Z%22%20fill%3D%22%23e0c3ff%22%2F%3E%3Ccircle%20cx%3D%224.4%22%20cy%3D%223.6%22%20r%3D%221.4%22%20fill%3D%22%23ffffff%22%2F%3E%3C%2Fsvg%3E") 4 3, pointer !important;
+  html:root,
+  html:root body,
+  html:root body *,
+  html:root body *::before,
+  html:root body *::after{
+    cursor:var(--cur-skirk-default) !important;
   }
-  input[type="text"],
-  input[type="number"],
-  input[type="search"],
-  textarea{
-    cursor:text !important;
+  html:root body :is(
+    a, a *,
+    button, button *,
+    [role="button"], [role="button"] *,
+    [role="tab"], [role="tab"] *,
+    [role="option"], [role="option"] *,
+    [role="listbox"], [role="listbox"] *,
+    label, label *,
+    select, option, optgroup,
+    summary, summary *,
+    input[type="checkbox"], input[type="radio"], input[type="range"], input[type="submit"], input[type="button"], input[type="file"],
+    .gi-cselect, .gi-cselect *,
+    .gi-cselect__menu, .gi-cselect__menu *,
+    .tclock__med, .tclock__med *,
+    .gi-advtab, .gi-advtab *,
+    .gi-advtab__pip,
+    .gi-subpill, .gi-subpill *,
+    .gi-pcard, .gi-pcard *,
+    .gi-wcard, .gi-wcard *,
+    .gi-nc-item, .gi-nc-item *,
+    .gi-ptog, .gi-ptog *,
+    .nat-chip, .nat-chip *,
+    .sc-thumb, .sc-thumb *,
+    .wsg-pill, .wsg-pill *,
+    .csg-top-tab, .csg-top-tab *,
+    .ak-card, .ak-card *,
+    .enka-slot, .enka-slot *,
+    .gi-chk-item, .gi-chk-item *,
+    .gi-folio-chk, .gi-folio-chk *,
+    .nav-hover-zone,
+    [tabindex]:not([tabindex="-1"]):not(#paimon-time-wheel)
+  ){
+    cursor:var(--cur-skirk-pointer) !important;
+  }
+  html:root body.is-pointer-down,
+  html:root body.is-pointer-down :is(a, a *, button, button *, [role="button"], [role="button"] *, [role="tab"], [role="tab"] *, [role="option"], [role="option"] *, label, label *, .gi-cselect__opt, .gi-pcard, .gi-pcard *, .gi-wcard, .gi-wcard *, .gi-nc-item, .gi-nc-item *){
+    cursor:var(--cur-skirk-active) !important;
+  }
+  html:root body :is(
+    input[type="text"],
+    input[type="number"],
+    input[type="search"],
+    input[type="email"],
+    input[type="url"],
+    input[type="password"],
+    textarea,
+    [contenteditable="true"],
+    [contenteditable=""]
+  ){
+    cursor:var(--cur-skirk-text) !important;
+  }
+  html:root body :is(
+    #paimon-time-wheel,
+    #paimon-time-wheel svg,
+    .tclock__wheel,
+    .gi-edge-zone,
+    .gi-edge-zone *,
+    .gi-curl-btn,
+    .gi-curl-btn *
+  ){
+    cursor:var(--cur-skirk-grab) !important;
+  }
+  html:root body :is(
+    .tclock__med,
+    .tclock__med *
+  ){
+    cursor:var(--cur-skirk-pointer) !important;
+  }
+  html:root body :is(
+    .tclock__wheel.is-dragging,
+    .tclock__wheel.is-dragging *,
+    .gi-advbook-scene.is-dragging,
+    .gi-advbook-scene.is-dragging *,
+    body.is-skirk-dragging,
+    body.is-skirk-dragging *
+  ){
+    cursor:var(--cur-skirk-grabbing) !important;
+  }
+  html:root body :is(
+    .gi-bm-stage img,
+    [data-zoomable]
+  ){
+    cursor:var(--cur-skirk-zoom) !important;
+  }
+  html:root body :is(
+    :disabled,
+    :disabled *,
+    [aria-disabled="true"],
+    [aria-disabled="true"] *
+  ){
+    cursor:var(--cur-skirk-disabled) !important;
+  }
+  /* Subtle Abyssal Cryo star-ring click burst */
+  .skirk-click-burst{
+    position:fixed;
+    left:0;
+    top:0;
+    width:24px;
+    height:24px;
+    margin:-12px 0 0 -12px;
+    pointer-events:none;
+    z-index:99999;
+    border:1.5px solid rgba(143,241,255,.88);
+    border-radius:3px;
+    transform:translate3d(var(--bx, -99px), var(--by, -99px), 0) rotate(45deg) scale(.28);
+    box-shadow:0 0 12px rgba(143,241,255,.55), inset 0 0 6px rgba(216,188,255,.45);
+    opacity:.95;
+    animation:skirkBurst .42s cubic-bezier(.16, 1, .3, 1) forwards;
+    will-change:transform, opacity;
+  }
+  @keyframes skirkBurst{
+    0%{
+      transform:translate3d(var(--bx), var(--by), 0) rotate(45deg) scale(.25);
+      opacity:.92;
+    }
+    100%{
+      transform:translate3d(var(--bx), var(--by), 0) rotate(135deg) scale(1.38);
+      opacity:0;
+    }
   }
 }
 
@@ -16503,9 +17393,11 @@ html[data-theme="dawn"] .gi-rpc::after{
 </svg>
 <a class="skip" href="#main">Skip to content</a>
 
+<div class="nav-hover-zone" id="nav-hover-zone" aria-hidden="true"></div>
 <header class="nav" id="site-nav">
   <div class="nav__inner">
     <a class="brand" href="#genshin" data-go-page="genshin" aria-label="LOXDPSY Home">
+      <span class="brand__pill-dot" aria-hidden="true"></span>
       <span class="brand__word">LOXDPSY</span>
     </a>
 
@@ -16586,20 +17478,21 @@ html[data-theme="dawn"] .gi-rpc::after{
       <span class="gi-subnav__dnote">3D Handbook, Wishes, Showcase &amp; DPS Calculator are available on Desktop.</span>
     </div>
     <div class="gi-subnav__inner">
-      <a class="gi-subnav__link is-active" href="#top">Overview</a>
-      <a class="gi-subnav__link gi-subnav__link--skirk" href="#skirk" data-go-page="skirk">Why Skirk</a>
-      <a class="gi-subnav__link" href="#gi-profile-book">Profile Book</a>
-      <a class="gi-subnav__link" href="#enka-showcase-wrap">Enka &amp; Akasha</a>
-      <a class="gi-subnav__link" href="#calendar" data-open-book="0">Events</a>
-      <a class="gi-subnav__link" href="#calendar" data-open-book="3">Banners</a>
-      <a class="gi-subnav__link" href="#calendar" data-open-book="5">Maint</a>
-      <a class="gi-subnav__link" href="#calendar" data-open-book="6">Stream</a>
-      <a class="gi-subnav__link" href="#calendar" data-open-book="7">Codes</a>
-      <a class="gi-subnav__link" href="#calendar" data-open-book="8">Wishes</a>
-      <a class="gi-subnav__link" href="#calendar" data-open-book="11">Domains</a>
-      <a class="gi-subnav__link" href="#calendar" data-open-book="14">Notes</a>
-      <a class="gi-subnav__link" href="#showcase">Showcase</a>
-      <a class="gi-subnav__link" href="#dps">Team DPS</a>
+      <a class="gi-subnav__link is-active" href="#top" data-spy="top" title="Overview" aria-label="Overview"><svg class="gi-subnav__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span class="gi-subnav__lbl">Overview</span></a>
+      <a class="gi-subnav__link" href="#gi-profile-book" data-spy="gi-profile-book" title="Profile Book" aria-label="Profile Book"><svg class="gi-subnav__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><circle cx="12" cy="9" r="2.2"/><path d="M9 14c.6-1.4 1.7-2 3-2s2.4.6 3 2"/></svg><span class="gi-subnav__lbl">Profile Book</span></a>
+      <a class="gi-subnav__link" href="#enka-showcase-wrap" data-spy="enka-showcase-wrap" title="Enka &amp; Akasha" aria-label="Enka and Akasha"><svg class="gi-subnav__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg><span class="gi-subnav__lbl">Enka &amp; Akasha</span></a>
+      <span class="gi-subnav__sep" aria-hidden="true"></span>
+      <a class="gi-subnav__link" href="#calendar" data-open-book="0" data-spy-book="0,1,2" title="Events" aria-label="Events"><svg class="gi-subnav__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M12 14l1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2z"/></svg><span class="gi-subnav__lbl">Events</span></a>
+      <a class="gi-subnav__link" href="#calendar" data-open-book="3" data-spy-book="3,4" title="Banners" aria-label="Banners"><svg class="gi-subnav__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg><span class="gi-subnav__lbl">Banners</span></a>
+      <a class="gi-subnav__link" href="#calendar" data-open-book="5" data-spy-book="5" title="Maintenance" aria-label="Maintenance"><svg class="gi-subnav__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span class="gi-subnav__lbl">Maint</span></a>
+      <a class="gi-subnav__link" href="#calendar" data-open-book="6" data-spy-book="6" title="Livestream" aria-label="Livestream"><svg class="gi-subnav__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14"/></svg><span class="gi-subnav__lbl">Stream</span></a>
+      <a class="gi-subnav__link" href="#calendar" data-open-book="7" data-spy-book="7" title="Redeem Codes" aria-label="Redeem Codes"><svg class="gi-subnav__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg><span class="gi-subnav__lbl">Codes</span></a>
+      <a class="gi-subnav__link" href="#calendar" data-open-book="8" data-spy-book="8,9,10" title="Wishes" aria-label="Wishes"><svg class="gi-subnav__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.4L19.6 10.6l-5.4 2.2L12 18.2l-2.2-5.4L4.4 10.6l5.4-2.2L12 3z"/><path d="M18.5 16l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"/></svg><span class="gi-subnav__lbl">Wishes</span></a>
+      <a class="gi-subnav__link" href="#calendar" data-open-book="11" data-spy-book="11,12,13" title="Domains &amp; Trackers" aria-label="Domains and Trackers"><svg class="gi-subnav__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6a3 3 0 0 1 6 0v6"/></svg><span class="gi-subnav__lbl">Domains</span></a>
+      <a class="gi-subnav__link" href="#calendar" data-open-book="14" data-spy-book="14" title="Notes" aria-label="Notes"><svg class="gi-subnav__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span class="gi-subnav__lbl">Notes</span></a>
+      <span class="gi-subnav__sep" aria-hidden="true"></span>
+      <a class="gi-subnav__link" href="#showcase" data-spy="showcase" title="Showcase" aria-label="Showcase"><svg class="gi-subnav__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg><span class="gi-subnav__lbl">Showcase</span></a>
+      <a class="gi-subnav__link" href="#dps" data-spy="dps" title="Team DPS" aria-label="Team DPS"><svg class="gi-subnav__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span class="gi-subnav__lbl">Team DPS</span></a>
     </div>
   </nav>
   <section class="hero" id="top" aria-labelledby="hero-title">
@@ -16691,9 +17584,9 @@ html[data-theme="dawn"] .gi-rpc::after{
                   <clipPath id="tc-inner-clip">
                     <circle cx="180" cy="180" r="89.4"/>
                   </clipPath>
-                  <mask id="tc-sweep-mask">
+                  <mask id="tc-sweep-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="360">
                     <rect x="0" y="0" width="360" height="360" fill="#000"/>
-                    <circle id="tclock-sweep-arc" cx="180" cy="180" r="87.8" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-dasharray="508 551.66" stroke-dashoffset="0" transform="rotate(-90 180 180)"/>
+                    <circle id="tclock-sweep-arc" cx="180" cy="180" r="87.8" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="butt" stroke-dasharray="508 551.66" stroke-dashoffset="0" transform="rotate(-90 180 180)"/>
                   </mask>
                 </defs>
 
@@ -16812,9 +17705,12 @@ html[data-theme="dawn"] .gi-rpc::after{
                 <!-- Thin crisp inner ivory highlight on active sweep -->
                 <circle cx="180" cy="180" r="86.6" fill="none" stroke="#fff8e8" stroke-opacity=".28" stroke-width=".75" aria-hidden="true"/>
 
-                <!-- Current Time start marker dot pinned cleanly on the inner ring -->
+                <!-- Day-2 (24h-48h) outer golden secondary revolution arc (Genshin v2.2+ 2-day skip) -->
+                <circle id="tclock-day2-arc" cx="180" cy="180" r="102.6" fill="none" stroke="#f7e3a8" stroke-opacity="0" stroke-width="2.4" stroke-linecap="butt" stroke-dasharray="0 644.65" transform="rotate(-90 180 180)" aria-hidden="true"/>
+
+                <!-- Current Time hairline golden start tick (visible ONLY when Wait Until != Current Time, never collides with hand!) -->
                 <g id="tclock-cur-marker" class="tclock__cur-marker" aria-hidden="true">
-                  <circle cx="180" cy="92.2" r="3.4" fill="#fff7e2" stroke="#1a2436" stroke-width="1.1"/>
+                  <line x1="180" y1="88.0" x2="180" y2="96.6" stroke="#fff6d8" stroke-width="2.1" stroke-linecap="round"/>
                 </g>
 
                 <!-- 4 Exact Moon-Phase Discs pinned directly onto the 24h track (12h Full, 6h/18h Half, 0h New) -->
@@ -16875,28 +17771,25 @@ html[data-theme="dawn"] .gi-rpc::after{
                   </g>
                 </g>
 
-                <!-- Authentic In-Game Genshin Asymmetric Hollow-Rune Key Hand (exact image-159.png, zero blur filter!) -->
+                <!-- Authentic In-Game Genshin Celestial Key-Rune Hand (exact image-159.png, single unified pointer!) -->
                 <g class="tclock__hand-wrap" id="paimon-clock-needle">
-                  <!-- Soft crisp translucent aura silhouette behind hand -->
-                  <g fill="#fff8e0" color="#fff8e0" opacity=".20" stroke="#fff8e0" stroke-width="4.2" stroke-linejoin="round">
-                  <path d="M180 100 L189.2 121.8 L185.0 124.2 L180.5 113.0 L175.6 124.0 L184.5 129.0 L182.4 134.8 L186.8 139.2 L182.4 145.6 L182.4 163.6 L177.6 163.6 L177.6 144.8 L171.6 138.8 L176.2 132.4 L170.4 127.6 L169.4 120.4 L175.2 117.4 Z" fill-rule="evenodd"/>
-                  <polygon points="180,107.8 183.2,118.2 177.0,118.2" fill="#060c17"/>
-                  <polygon points="179.4,129.6 182.6,136.8 179.4,142.2 175.2,136.8" fill="#060c17"/>
-                  <path d="M172.0 123.5 L186.6 116.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
-                  <path d="M167.2 126.2 L173.4 129.8 L170.8 134.6" fill="none" stroke="#e9dbb8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Soft ivory rim halo behind pointer -->
+                  <g fill="none" stroke="#fff6db" stroke-opacity=".22" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round">
+                    <path d="M180 93 L188.6 114.5 L180 124 L171.4 114.5 Z"/>
+                    <path d="M180 124 V164.4"/>
+                    <circle cx="180" cy="180" r="16.4"/>
                   </g>
-                  <circle cx="180" cy="180" r="18.2" fill="none" stroke="#fff8e0" stroke-opacity=".22" stroke-width="3.2"/>
-                  <!-- Crisp ivory foreground hand -->
-                  <g fill="#fcf9f0" color="#fcf9f0">
-                  <path d="M180 100 L189.2 121.8 L185.0 124.2 L180.5 113.0 L175.6 124.0 L184.5 129.0 L182.4 134.8 L186.8 139.2 L182.4 145.6 L182.4 163.6 L177.6 163.6 L177.6 144.8 L171.6 138.8 L176.2 132.4 L170.4 127.6 L169.4 120.4 L175.2 117.4 Z" fill-rule="evenodd"/>
-                  <polygon points="180,107.8 183.2,118.2 177.0,118.2" fill="#060c17"/>
-                  <polygon points="179.4,129.6 182.6,136.8 179.4,142.2 175.2,136.8" fill="#060c17"/>
-                  <path d="M172.0 123.5 L186.6 116.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
-                  <path d="M167.2 126.2 L173.4 129.8 L170.8 134.6" fill="none" stroke="#e9dbb8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </g>
+                  <!-- Sculpted lower asymmetrical scroll lattice & straight stem (image-159.png) -->
+                  <path d="M177.9 164.4 L177.9 144.2 C173.2 142.0 171.6 136.8 175.2 132.8 C177.0 130.8 178.4 128.4 178.4 123.2 L181.6 123.2 C181.6 127.8 183.0 130.6 185.0 132.8 C188.4 136.6 186.6 142.2 182.1 144.2 L182.1 164.4 Z" fill="#fcf9f0"/>
+                  <path d="M180 131.6 L183.1 137.4 L180 142.0 L176.9 137.4 Z" fill="#060c17"/>
+                  <!-- Delicate asymmetric golden side-rune wing matching image-159.png -->
+                  <path d="M170.2 117.6 L180 112.4 L191.2 121.0 M184.4 124.2 L190.4 129.4 L184.8 134.2" fill="none" stroke="#f0e2be" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Crisp hollow spearhead arrow pointing cleanly to the inner rainbow track -->
+                  <path d="M180 92.6 L189.2 114.6 L180 125.2 L170.8 114.6 Z M180 100.6 L175.1 113.8 L180 119.6 L184.9 113.8 Z" fill="#fcf9f0" fill-rule="evenodd"/>
+                  <line x1="173.6" y1="113.6" x2="186.4" y2="113.6" stroke="#fcf9f0" stroke-width="1.7" stroke-linecap="round"/>
                   <!-- Exact image-159 concentric double white pivot hub -->
-                  <circle cx="180" cy="180" r="15.6" fill="#060c17" stroke="#fcf9f0" stroke-width="4.2"/>
-                  <circle cx="180" cy="180" r="9.4" fill="none" stroke="#f0e2be" stroke-opacity=".9" stroke-width="1.4"/>
+                  <circle cx="180" cy="180" r="15.6" fill="#060c17" stroke="#fcf9f0" stroke-width="4.1"/>
+                  <circle cx="180" cy="180" r="9.4" fill="none" stroke="#f0e2be" stroke-opacity=".92" stroke-width="1.35"/>
                   <circle cx="180" cy="180" r="4.0" fill="#fcf9f0"/>
                 </g>
               </svg>
@@ -16917,6 +17810,7 @@ html[data-theme="dawn"] .gi-rpc::after{
                 <strong class="tclock__time" id="paimon-clock-time">-- : --</strong>
                 <span class="tclock__tri" aria-hidden="true">&#9662;</span>
                 <span class="tclock__lbl" id="tclock-wait-lbl">Wait Until</span>
+                <span class="tclock__day-tag" id="tclock-day-tag" hidden>Tomorrow</span>
                 <span class="tclock__tri tclock__tri--sm" aria-hidden="true">&#9662;</span>
                 <strong class="tclock__time" id="tclock-wait-time">-- : --</strong>
                 <span class="tclock__phase" id="paimon-clock-phase" aria-live="polite">NIGHT</span>
@@ -28398,9 +29292,13 @@ const CONFIG = {
     const hero = $('top');
     if (!needle) return;
 
-    const ARC_CIRC = 551.66; // 2 * PI * 87.8
-    let curOffsetMins = 0;   // Current Teyvat Time offset from local wall clock
-    let waitOffsetMins = 0;  // Target "Wait Until" offset from local wall clock
+    const ARC_CIRC = 551.66;  // 2 * PI * 87.8
+    const DAY2_CIRC = 644.65; // 2 * PI * 102.6 (Genshin v2.2+ 48h Day-2 outer arc)
+    const MAX_SKIP_MINS = 2880; // 2 full days (48 hours)
+    const day2Arc = $('tclock-day2-arc');
+    const dayTagEl = $('tclock-day-tag');
+    let curOffsetMins = 0;    // Current Teyvat Time offset from local wall clock
+    let waitOffsetMins = 0;   // Target "Wait Until" offset (>= curOffsetMins, up to +2880m)
     let manualMode = false;
     let lastRawDeg = null;
     let continuousDeg = 0;
@@ -28428,34 +29326,56 @@ const CONFIG = {
     }
 
     function applyGearTransforms(d) {
-      if (gearA && gearA.style) gearA.style.transform = 'rotate(' + (d * 0.50).toFixed(2) + 'deg)';
-      if (gearB && gearB.style) gearB.style.transform = 'rotate(' + (-d * 0.82).toFixed(2) + 'deg)';
-      if (gearC && gearC.style) gearC.style.transform = 'rotate(' + (d * 1.18).toFixed(2) + 'deg)';
-      if (gearHub && gearHub.style) gearHub.style.transform = 'rotate(' + (-d * 1.65).toFixed(2) + 'deg)';
+      // Native SVG rotate() pivots around exact local (0,0) inside each translate(cx cy) group across all browsers!
+      if (gearA && gearA.setAttribute) gearA.setAttribute('transform', 'rotate(' + (d * 0.50).toFixed(2) + ')');
+      if (gearB && gearB.setAttribute) gearB.setAttribute('transform', 'rotate(' + (-d * 0.82).toFixed(2) + ')');
+      if (gearC && gearC.setAttribute) gearC.setAttribute('transform', 'rotate(' + (d * 1.18).toFixed(2) + ')');
+      if (gearHub && gearHub.setAttribute) gearHub.setAttribute('transform', 'rotate(' + (-d * 1.65).toFixed(2) + ')');
     }
 
-    function updateSweepArc(curMins, targetMins, pendingDiff) {
+    function updateSweepArc(curMins, pendingTotal) {
       if (!sweepArc) return;
+      // 12:00 Noon = 0 deg (top), 18:00 Dusk = 90 deg (right), 00:00 Midnight = 180 deg (bottom), 06:00 Dawn = 270 deg (left)
       const startDeg = (normMod(curMins, 1440) / 1440 * 360 + 180) % 360;
-      if (curMarker && curMarker.style) {
-        curMarker.style.transform = 'rotate(' + startDeg.toFixed(2) + 'deg)';
+      if (curMarker && curMarker.setAttribute) {
+        curMarker.setAttribute('transform', 'rotate(' + startDeg.toFixed(2) + ' 180 180)');
       }
-      // When Current Time == Wait Until at rest, show authentic near-full rainbow arc with subtle gap matching image-159!
-      const isIdleSynced = pendingDiff < 2;
-      const spanFrac = isIdleSynced ? 0.90 : Math.max(0.05, pendingDiff / 1440);
-      const leadGapDeg = isIdleSynced ? 18 : 0;
-      const len = ARC_CIRC * spanFrac;
-      sweepArc.setAttribute('stroke-dasharray', len.toFixed(2) + ' ' + ARC_CIRC.toFixed(2));
-      sweepArc.setAttribute('stroke-dashoffset', '0');
-      sweepArc.setAttribute('transform', 'rotate(' + (startDeg + leadGapDeg - 90).toFixed(2) + ' 180 180)');
+      const clampedPending = Math.max(0, Math.min(MAX_SKIP_MINS, pendingTotal));
+      const isIdleSynced = clampedPending < 2;
+      if (isIdleSynced) {
+        // At rest (Current == Wait), paint iconic full 4-phase rainbow arc sweeping clockwise and ending EXACTLY at the hand tip!
+        const gapDeg = 28;
+        const len = ARC_CIRC * ((360 - gapDeg) / 360);
+        sweepArc.setAttribute('stroke-dasharray', len.toFixed(2) + ' ' + ARC_CIRC.toFixed(2));
+        sweepArc.setAttribute('stroke-dashoffset', '0');
+        sweepArc.setAttribute('transform', 'rotate(' + (startDeg + gapDeg - 90).toFixed(2) + ' 180 180)');
+      } else {
+        // Active Wait Until: arc starts at Current Time and terminates PIXEL-EXACT at the hand tip (0 overshoot!)
+        const day1Frac = Math.min(1, clampedPending / 1440);
+        const len = ARC_CIRC * day1Frac;
+        sweepArc.setAttribute('stroke-dasharray', len.toFixed(2) + ' ' + ARC_CIRC.toFixed(2));
+        sweepArc.setAttribute('stroke-dashoffset', '0');
+        sweepArc.setAttribute('transform', 'rotate(' + (startDeg - 90).toFixed(2) + ' 180 180)');
+      }
+      if (day2Arc) {
+        const isDay2 = clampedPending > 1440;
+        if (isDay2) {
+          const d2Len = DAY2_CIRC * Math.min(1, (clampedPending - 1440) / 1440);
+          day2Arc.setAttribute('stroke-dasharray', d2Len.toFixed(2) + ' ' + DAY2_CIRC.toFixed(2));
+          day2Arc.setAttribute('transform', 'rotate(' + (startDeg - 90).toFixed(2) + ' 180 180)');
+        } else {
+          day2Arc.setAttribute('stroke-dasharray', '0 ' + DAY2_CIRC.toFixed(2));
+        }
+      }
     }
 
     function renderClock(forceShortPath) {
       const realTotal = getRealTotalMins();
       const curTotal = normMod(realTotal + curOffsetMins, 1440);
       const waitTotal = normMod(realTotal + waitOffsetMins, 1440);
-      const pendingDiff = Math.round(normMod(waitOffsetMins - curOffsetMins, 1440));
-      const hasPending = pendingDiff >= 2 && pendingDiff <= 1438;
+      const rawPending = waitOffsetMins - curOffsetMins;
+      const pendingDiff = Math.max(0, Math.min(MAX_SKIP_MINS, Math.round(rawPending < 0 ? normMod(rawPending, 1440) : rawPending)));
+      const hasPending = pendingDiff >= 2;
 
       // 12:00 Noon = 0 deg (top), 18:00 Dusk = 90 deg (right), 00:00 Midnight = 180 deg (bottom), 06:00 Dawn = 270 deg (left)
       const rawDeg = (waitTotal / 1440 * 360 + 180) % 360;
@@ -28477,7 +29397,7 @@ const CONFIG = {
 
       needle.style.transform = 'rotate(' + continuousDeg.toFixed(2) + 'deg)';
       applyGearTransforms(gearDeg);
-      updateSweepArc(curTotal, waitTotal, pendingDiff);
+      updateSweepArc(curTotal, pendingDiff);
 
       const wh = Math.floor(waitTotal / 60);
       const wm = Math.floor(waitTotal % 60);
@@ -28491,6 +29411,18 @@ const CONFIG = {
 
       const [curTod] = todForMins(curTotal);
       const [waitTod, waitLabel] = todForMins(waitTotal);
+      if (dayTagEl) {
+        const dayShift = hasPending ? Math.floor((curTotal + pendingDiff) / 1440) : 0;
+        if (dayShift >= 2) {
+          dayTagEl.textContent = 'Day after tomorrow';
+          dayTagEl.hidden = false;
+        } else if (dayShift === 1) {
+          dayTagEl.textContent = 'Tomorrow';
+          dayTagEl.hidden = false;
+        } else {
+          dayTagEl.hidden = true;
+        }
+      }
       if (phaseEl) {
         if (hasPending) {
           const dh = Math.floor(pendingDiff / 60);
@@ -28503,7 +29435,10 @@ const CONFIG = {
       if (wrap) {
         wrap.setAttribute('data-cur-tod', curTod);
         wrap.setAttribute('data-tod', waitTod);
-        if (wrap.classList) wrap.classList.toggle('has-pending', hasPending);
+        if (wrap.classList) {
+          wrap.classList.toggle('has-pending', hasPending);
+          wrap.classList.toggle('is-day2', pendingDiff > 1440);
+        }
       }
       if (hero) {
         if (!manualMode && Math.abs(curOffsetMins) < 1 && !hasPending) hero.removeAttribute('data-tod');
@@ -28522,9 +29457,15 @@ const CONFIG = {
       const sCur = curOffsetMins;
       const sWait = waitOffsetMins;
       const sGear = gearDeg;
+      const finalizeOffsets = () => {
+        const nextCur = sCur + curDelta;
+        const nextWait = sWait + waitDelta;
+        const gap = Math.max(0, Math.min(MAX_SKIP_MINS, Math.round(nextWait - nextCur)));
+        curOffsetMins = normMod(nextCur, 1440);
+        waitOffsetMins = curOffsetMins + gap;
+      };
       if (reduced || typeof requestAnimationFrame !== 'function' || (Math.abs(curDelta) < 0.5 && Math.abs(waitDelta) < 0.5)) {
-        curOffsetMins = normMod(sCur + curDelta, 1440);
-        waitOffsetMins = normMod(sWait + waitDelta, 1440);
+        finalizeOffsets();
         if (onDone) onDone();
         renderClock(true);
         return;
@@ -28545,8 +29486,7 @@ const CONFIG = {
         if (t < 1) {
           clockRaf = requestAnimationFrame(step);
         } else {
-          curOffsetMins = normMod(sCur + curDelta, 1440);
-          waitOffsetMins = normMod(sWait + waitDelta, 1440);
+          finalizeOffsets();
           clockRaf = null;
           if (wrap && wrap.classList) wrap.classList.remove('is-animating');
           if (onDone) onDone();
@@ -28556,29 +29496,51 @@ const CONFIG = {
       clockRaf = requestAnimationFrame(step);
     }
 
-    function setWaitTotalMins(targetTotalMins, animateForward) {
+    function setWaitTotalMins(targetTotalMins, animateForward, isFreshClick) {
       const realTotal = getRealTotalMins();
+      const curTotal = normMod(realTotal + curOffsetMins, 1440);
       const curWaitTotal = normMod(realTotal + waitOffsetMins, 1440);
       const desired = normMod(Math.round(targetTotalMins), 1440);
       manualMode = true;
       if (animateForward) {
-        let fwd = normMod(desired - curWaitTotal, 1440);
-        if (fwd === 0) fwd = 1440;
-        animateClock({ waitDelta: fwd, durationMs: 360 + (fwd / 1440) * 560 });
+        let fwdFromCur = normMod(desired - curTotal, 1440);
+        if (fwdFromCur === 0) fwdFromCur = 1440;
+        const targetWait = curOffsetMins + fwdFromCur;
+        const delta = targetWait - waitOffsetMins;
+        animateClock({ waitDelta: delta, durationMs: 340 + (Math.abs(delta) / 1440) * 520 });
       } else {
         stopClockAnim();
-        waitOffsetMins = normMod(desired - realTotal, 1440);
+        const curGap = Math.max(0, waitOffsetMins - curOffsetMins);
+        if (isFreshClick && curGap < 2) {
+          // Clicking anywhere on the dial from idle always sweeps clockwise from Current Time (e.g. 02:27 -> 01:35 = +23h 08m, exact image-159.png!)
+          const fwd = normMod(desired - curTotal, 1440);
+          waitOffsetMins = curOffsetMins + fwd;
+        } else {
+          // Smooth unwrapped clockwise/counter-clockwise drag supporting Genshin v2.2+ 0..48h (2 days)!
+          let stepDelta = desired - curWaitTotal;
+          if (stepDelta > 720) stepDelta -= 1440;
+          if (stepDelta < -720) stepDelta += 1440;
+          const nextGap = Math.max(0, Math.min(MAX_SKIP_MINS, curGap + stepDelta));
+          waitOffsetMins = curOffsetMins + nextGap;
+        }
         renderClock(true);
       }
     }
 
     function advanceWaitMinutes(deltaMins) {
       manualMode = true;
+      const curGap = Math.max(0, waitOffsetMins - curOffsetMins);
+      const nextGap = Math.max(0, Math.min(MAX_SKIP_MINS, curGap + deltaMins));
+      const actualDelta = nextGap - curGap;
+      if (actualDelta === 0) {
+        if (typeof showToast === 'function' && nextGap >= MAX_SKIP_MINS) showToast('Maximum skip is 2 days (48 hours) in Teyvat');
+        return;
+      }
       const prevTotal = normMod(getRealTotalMins() + waitOffsetMins, 1440);
-      const nextTotal = normMod(prevTotal + deltaMins, 1440);
-      const dur = Math.abs(deltaMins) >= 300 ? 780 : 380;
+      const nextTotal = normMod(prevTotal + actualDelta, 1440);
+      const dur = Math.abs(actualDelta) >= 300 ? 740 : 360;
       animateClock({
-        waitDelta: deltaMins,
+        waitDelta: actualDelta,
         durationMs: dur,
         onDone: () => {
           const prevDay = Math.floor(prevTotal / 60) >= 6 && Math.floor(prevTotal / 60) < 18;
@@ -28604,10 +29566,16 @@ const CONFIG = {
     }
 
     function confirmFastForward() {
-      const diff = normMod(waitOffsetMins - curOffsetMins, 1440);
-      if (diff < 2 || diff > 1438) {
-        // Already aligned: sync theme to selected hour and advance +1h preview
+      const diff = Math.max(0, Math.min(MAX_SKIP_MINS, Math.round(waitOffsetMins - curOffsetMins)));
+      if (diff < 2) {
+        // Already aligned: advance +1h preview clockwise
         advanceWaitMinutes(60);
+        return;
+      }
+      if (diff < 30) {
+        // Authentic Genshin rule: minimum wait adjustment is 30 minutes forward
+        if (typeof showToast === 'function') showToast('Select a time at least 30 minutes ahead');
+        advanceWaitMinutes(30 - diff);
         return;
       }
       manualMode = true;
@@ -28615,8 +29583,8 @@ const CONFIG = {
       animateClock({
         curDelta: diff,
         waitDelta: 0,
-        durationMs: Math.min(1180, 480 + (diff / 1440) * 680),
-        gearBoost: 2.4,
+        durationMs: Math.min(1250, 480 + (diff / MAX_SKIP_MINS) * 760),
+        gearBoost: diff > 1440 ? 3.4 : 2.2,
         onDone: () => syncThemeToHour(targetTotal, true)
       });
       if (typeof GenshinSFX !== 'undefined' && GenshinSFX.click) GenshinSFX.click();
@@ -28672,7 +29640,7 @@ const CONFIG = {
     // Interactive drag-to-set right on the Teyvat clock wheel
     if (wheel) {
       let dragging = false;
-      function angleFromPointer(clientX, clientY) {
+      function angleFromPointer(clientX, clientY, isFreshClick) {
         const rect = wheel.getBoundingClientRect ? wheel.getBoundingClientRect() : null;
         if (!rect || !rect.width || !rect.height) return;
         const cx = rect.left + rect.width / 2;
@@ -28680,7 +29648,7 @@ const CONFIG = {
         const rad = Math.atan2(clientX - cx, -(clientY - cy));
         const deg = normMod((rad * 180) / Math.PI, 360);
         const mins = Math.round((normMod(deg + 180, 360) / 360) * 1440 / 5) * 5;
-        setWaitTotalMins(mins, false);
+        setWaitTotalMins(mins, false, Boolean(isFreshClick));
       }
 
       wheel.addEventListener('pointerdown', (e) => {
@@ -28688,19 +29656,21 @@ const CONFIG = {
         if (e.target && typeof e.target.closest === 'function' && e.target.closest('.tclock__med')) return;
         dragging = true;
         wheel.classList.add('is-dragging');
+        if (document.body && document.body.classList) document.body.classList.add('is-skirk-dragging');
         if (typeof wheel.setPointerCapture === 'function' && e.pointerId !== undefined) {
           try { wheel.setPointerCapture(e.pointerId); } catch {}
         }
-        angleFromPointer(e.clientX || 0, e.clientY || 0);
+        angleFromPointer(e.clientX || 0, e.clientY || 0, true);
       });
       wheel.addEventListener('pointermove', (e) => {
         if (!dragging) return;
-        angleFromPointer(e.clientX || 0, e.clientY || 0);
+        angleFromPointer(e.clientX || 0, e.clientY || 0, false);
       });
       const stopDrag = () => {
         if (!dragging) return;
         dragging = false;
         wheel.classList.remove('is-dragging');
+        if (document.body && document.body.classList) document.body.classList.remove('is-skirk-dragging');
       };
       wheel.addEventListener('pointerup', stopDrag);
       wheel.addEventListener('pointercancel', stopDrag);
@@ -34447,15 +35417,11 @@ const CONFIG = {
 
   function setupSmartAnchorScroll() {
     const getHeaderOffset = () => {
-      let off = 0;
+      const isDesk = typeof window.matchMedia === 'function' ? window.matchMedia('(min-width: 769px)').matches : true;
+      // Floating Dynamic-Island topbar floats at top:12px with height:50px (~66px safe clearance); #gi-subnav is a left floating sidebar!
+      if (isDesk) return 72;
       const nav = document.querySelector && document.querySelector('header.nav, .nav');
-      if (nav && nav.offsetHeight) off += nav.offsetHeight;
-      const sub = $('gi-subnav');
-      if (sub && sub.offsetHeight) {
-        const cs = typeof window.getComputedStyle === 'function' ? window.getComputedStyle(sub) : null;
-        if (!cs || cs.display !== 'none') off += sub.offsetHeight;
-      }
-      return off || 72;
+      return (nav && nav.offsetHeight) ? (nav.offsetHeight + 8) : 68;
     };
 
     const scrollToTargetCentered = (el, instant) => {
@@ -34536,6 +35502,319 @@ const CONFIG = {
     });
   }
 
+  function setupFloatingTopbar() {
+    const nav = $('site-nav');
+    const zone = $('nav-hover-zone');
+    if (!nav) return;
+    let peekTimer = null;
+    let pointerInsideNav = false;
+
+    const canCompact = () => {
+      const fine = typeof window.matchMedia === 'function'
+        ? window.matchMedia('(min-width: 769px) and (hover: hover)').matches
+        : true;
+      return fine;
+    };
+
+    const setPeek = (on, immediate) => {
+      if (peekTimer) { clearTimeout(peekTimer); peekTimer = null; }
+      if (on) {
+        nav.classList.add('is-peek');
+      } else if (immediate) {
+        nav.classList.remove('is-peek');
+      } else {
+        peekTimer = setTimeout(() => {
+          if (!pointerInsideNav) nav.classList.remove('is-peek');
+          peekTimer = null;
+        }, 280);
+      }
+    };
+
+    const updateCompact = () => {
+      if (!canCompact()) {
+        nav.classList.remove('is-compact', 'is-peek');
+        return;
+      }
+      const y = window.scrollY || window.pageYOffset || 0;
+      const compact = y > 56;
+      nav.classList.toggle('is-compact', compact);
+      if (y <= 36) setPeek(false, true);
+    };
+
+    nav.addEventListener('pointerenter', () => { pointerInsideNav = true; setPeek(true, true); });
+    nav.addEventListener('pointerleave', () => { pointerInsideNav = false; setPeek(false, false); });
+    nav.addEventListener('focusin', () => setPeek(true, true));
+    nav.addEventListener('focusout', () => setPeek(false, false));
+    if (zone) {
+      zone.addEventListener('pointerenter', () => setPeek(true, true));
+      zone.addEventListener('pointerleave', () => { if (!pointerInsideNav) setPeek(false, false); });
+    }
+    if (typeof window.addEventListener === 'function') {
+      window.addEventListener('mousemove', (e) => {
+        if (!nav.classList.contains('is-compact')) return;
+        const cy = e && typeof e.clientY === 'number' ? e.clientY : 999;
+        if (cy <= 72) {
+          setPeek(true, true);
+        } else if (!pointerInsideNav && cy > 96 && nav.classList.contains('is-peek')) {
+          setPeek(false, false);
+        }
+      }, { passive: true });
+      window.addEventListener('scroll', updateCompact, { passive: true });
+      window.addEventListener('resize', updateCompact, { passive: true });
+    }
+    updateCompact();
+    window.__giUpdateFloatingTopbar = updateCompact;
+  }
+
+  function setupSidebarScrollSpy() {
+    const sub = $('gi-subnav');
+    if (!sub || !sub.querySelectorAll) return;
+    const links = Array.from(sub.querySelectorAll('.gi-subnav__link'));
+    if (!links.length) return;
+    let currentBookPage = 0;
+
+    const setActiveLink = (matchEl) => {
+      if (!matchEl) return;
+      links.forEach((l) => l.classList.toggle('is-active', l === matchEl));
+    };
+
+    const syncBookHighlight = (pg) => {
+      currentBookPage = Number(pg) || 0;
+      const found = links.find((l) => {
+        const s = l.getAttribute('data-spy-book');
+        if (!s) return false;
+        return s.split(',').map(Number).includes(currentBookPage);
+      });
+      if (found) setActiveLink(found);
+    };
+
+    // Wrap window.__giSetAdvPage if available so flipping the handbook updates the active sidebar icon!
+    const origSetAdv = window.__giSetAdvPage;
+    if (typeof origSetAdv === 'function' && !origSetAdv.__spyWrapped) {
+      const wrapped = function (pg, opts) {
+        const r = origSetAdv.apply(this, arguments);
+        syncBookHighlight(pg);
+        return r;
+      };
+      wrapped.__spyWrapped = true;
+      window.__giSetAdvPage = wrapped;
+    }
+
+    const targets = ['top', 'gi-profile-book', 'enka-showcase-wrap', 'calendar', 'showcase', 'dps'];
+    let rafId = null;
+    const onScroll = () => {
+      if (rafId || sub.classList.contains('spa-hidden')) return;
+      const run = () => {
+        rafId = null;
+        const vh = window.innerHeight || 800;
+        const anchorY = vh * 0.36;
+        let bestId = 'top';
+        let bestDist = Infinity;
+        for (const id of targets) {
+          const el = $(id);
+          if (!el || typeof el.getBoundingClientRect !== 'function') continue;
+          const r = el.getBoundingClientRect();
+          if (!r.height) continue;
+          if (r.top <= anchorY && r.bottom >= anchorY) { bestId = id; bestDist = 0; break; }
+          const dist = Math.min(Math.abs(r.top - anchorY), Math.abs(r.bottom - anchorY));
+          if (dist < bestDist) { bestDist = dist; bestId = id; }
+        }
+        if (bestId === 'calendar') {
+          syncBookHighlight(currentBookPage);
+        } else {
+          const match = links.find((l) => l.getAttribute('data-spy') === bestId);
+          if (match) setActiveLink(match);
+        }
+      };
+      if (typeof requestAnimationFrame === 'function') rafId = requestAnimationFrame(run);
+      else run();
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  function setupGenshinSelects() {
+    // Replace native Win32 <select> popups on desktop fine pointers with authentic Genshin Impact DOM dropdowns so Skirk cursor NEVER falls back!
+    const isFine = typeof window.matchMedia === 'function' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!isFine || !document.querySelectorAll || !document.body) return;
+    let activeMenu = null;
+    let activeWrap = null;
+
+    const closeActive = (restoreFocus) => {
+      if (activeMenu) { activeMenu.hidden = true; activeMenu = null; }
+      if (activeWrap) {
+        activeWrap.classList.remove('is-open');
+        const b = activeWrap.querySelector('.gi-cselect__btn');
+        if (b) {
+          b.setAttribute('aria-expanded', 'false');
+          if (restoreFocus && typeof b.focus === 'function') b.focus();
+        }
+        activeWrap = null;
+      }
+    };
+
+    const selects = Array.from(document.querySelectorAll('select:not([multiple]):not([size])'));
+    selects.forEach((sel) => {
+      if (!sel.parentNode || sel.dataset.giCselect === '1') return;
+      sel.dataset.giCselect = '1';
+
+      const wrap = document.createElement('div');
+      wrap.className = 'gi-cselect';
+      if (sel.id) wrap.classList.add('gi-cselect--' + sel.id);
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'gi-cselect__btn';
+      btn.setAttribute('aria-haspopup', 'listbox');
+      btn.setAttribute('aria-expanded', 'false');
+      if (sel.getAttribute('aria-label')) btn.setAttribute('aria-label', sel.getAttribute('aria-label'));
+
+      const valSpan = document.createElement('span');
+      valSpan.className = 'gi-cselect__val';
+      const chev = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      chev.setAttribute('viewBox', '0 0 16 16');
+      chev.setAttribute('class', 'gi-cselect__chev');
+      chev.setAttribute('aria-hidden', 'true');
+      const cp = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      cp.setAttribute('d', 'M4 6l4 4 4-4');
+      cp.setAttribute('fill', 'none');
+      cp.setAttribute('stroke', 'currentColor');
+      cp.setAttribute('stroke-width', '1.8');
+      cp.setAttribute('stroke-linecap', 'round');
+      cp.setAttribute('stroke-linejoin', 'round');
+      chev.appendChild(cp);
+      btn.append(valSpan, chev);
+
+      const menu = document.createElement('div');
+      menu.className = 'gi-cselect__menu';
+      menu.setAttribute('role', 'listbox');
+      menu.hidden = true;
+      document.body.appendChild(menu);
+
+      const syncLabel = () => {
+        const opt = sel.options && sel.options[sel.selectedIndex];
+        valSpan.textContent = opt ? opt.textContent : '';
+        btn.disabled = Boolean(sel.disabled);
+        Array.from(menu.querySelectorAll('.gi-cselect__opt')).forEach((oBtn) => {
+          oBtn.setAttribute('aria-selected', String(oBtn.dataset.val === sel.value));
+        });
+      };
+
+      const rebuildOptions = () => {
+        menu.innerHTML = '';
+        Array.from(sel.options || []).forEach((opt) => {
+          const oBtn = document.createElement('button');
+          oBtn.type = 'button';
+          oBtn.className = 'gi-cselect__opt';
+          oBtn.setAttribute('role', 'option');
+          oBtn.dataset.val = opt.value;
+          oBtn.textContent = opt.textContent;
+          oBtn.disabled = Boolean(opt.disabled);
+          oBtn.setAttribute('aria-selected', String(opt.value === sel.value));
+          oBtn.addEventListener('click', (e) => {
+            if (e && e.stopPropagation) e.stopPropagation();
+            if (sel.value !== opt.value) {
+              sel.value = opt.value;
+              sel.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+            syncLabel();
+            closeActive(true);
+            if (typeof GenshinSFX !== 'undefined' && GenshinSFX.click) GenshinSFX.click();
+          });
+          menu.appendChild(oBtn);
+        });
+        syncLabel();
+      };
+
+      const openMenu = () => {
+        if (sel.disabled) return;
+        const already = activeMenu === menu;
+        closeActive(false);
+        if (already) return;
+        rebuildOptions();
+        const isDawn = document.documentElement.getAttribute('data-theme') === 'dawn';
+        const inLightBook = typeof wrap.closest === 'function' && Boolean(wrap.closest('.gi-advbook-outer:not(.is-dark-paper)'));
+        menu.classList.toggle('is-light', isDawn || inLightBook);
+        const r = btn.getBoundingClientRect();
+        const mw = Math.max(r.width, 164);
+        menu.style.width = mw + 'px';
+        menu.style.left = Math.max(10, Math.min((window.innerWidth || 1200) - mw - 10, r.left)) + 'px';
+        menu.hidden = false;
+        const mh = menu.offsetHeight || 180;
+        const spaceBelow = (window.innerHeight || 800) - r.bottom - 12;
+        menu.style.top = (spaceBelow >= Math.min(mh, 150) ? (r.bottom + 6) : Math.max(10, r.top - mh - 6)) + 'px';
+        wrap.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+        activeMenu = menu;
+        activeWrap = wrap;
+        const cur = menu.querySelector('[aria-selected="true"]');
+        if (cur && typeof cur.scrollIntoView === 'function') {
+          try { cur.scrollIntoView({ block: 'nearest' }); } catch {}
+        }
+        if (typeof GenshinSFX !== 'undefined' && GenshinSFX.tab) GenshinSFX.tab();
+      };
+
+      btn.addEventListener('click', (e) => {
+        if (e && e.stopPropagation) e.stopPropagation();
+        openMenu();
+      });
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openMenu();
+        }
+      });
+      menu.addEventListener('keydown', (e) => {
+        const opts = Array.from(menu.querySelectorAll('.gi-cselect__opt:not(:disabled)'));
+        const idx = opts.indexOf(document.activeElement);
+        if (e.key === 'Escape') { e.preventDefault(); closeActive(true); }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); (opts[(idx + 1) % opts.length] || opts[0])?.focus(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); (opts[(idx - 1 + opts.length) % opts.length] || opts[0])?.focus(); }
+      });
+
+      sel.parentNode.insertBefore(wrap, sel);
+      wrap.append(sel, btn);
+      sel.classList.add('gi-cselect-native');
+      sel.tabIndex = -1;
+      sel.addEventListener('change', syncLabel);
+      if (typeof MutationObserver === 'function') {
+        new MutationObserver(rebuildOptions).observe(sel, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled'] });
+      }
+      rebuildOptions();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!activeMenu) return;
+      if (activeWrap && activeWrap.contains(e.target)) return;
+      if (activeMenu.contains(e.target)) return;
+      closeActive(false);
+    });
+    window.addEventListener('scroll', () => { if (activeMenu) closeActive(false); }, { passive: true });
+    window.addEventListener('resize', () => { if (activeMenu) closeActive(false); }, { passive: true });
+  }
+
+  function setupSkirkCursorFX() {
+    const isFine = typeof window.matchMedia === 'function' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!isFine || !document.body) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.addEventListener('pointerdown', (e) => {
+      if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      document.body.classList.add('is-pointer-down');
+      if (!reduced && typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+        const b = document.createElement('span');
+        b.className = 'skirk-click-burst';
+        b.style.setProperty('--bx', Math.round(e.clientX) + 'px');
+        b.style.setProperty('--by', Math.round(e.clientY) + 'px');
+        document.body.appendChild(b);
+        setTimeout(() => { if (b.parentNode) b.parentNode.removeChild(b); }, 450);
+      }
+    }, { passive: true });
+    const clearDown = () => document.body.classList.remove('is-pointer-down');
+    window.addEventListener('pointerup', clearDown, { passive: true });
+    window.addEventListener('pointercancel', clearDown, { passive: true });
+    window.addEventListener('blur', clearDown, { passive: true });
+  }
+
   function bootPr14() {
     setupPageRouter();
     setupMobileSubnavDrawer();
@@ -34544,6 +35823,10 @@ const CONFIG = {
     setupProfileBook();
     setupProfileBookMaxLock();
     setupSmartAnchorScroll();
+    setupFloatingTopbar();
+    setupSidebarScrollSpy();
+    setupGenshinSelects();
+    setupSkirkCursorFX();
     setupShowcaseArchive();
     setupDpsEditorReset();
     setupLegalModal();
