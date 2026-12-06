@@ -19306,187 +19306,302 @@ html[data-theme="dawn"] .page-tab--asta[aria-selected="true"]{
 }
 
 /* ============================================================================
-   PR #39: SMALL LIEBE LOADING STATE (#asta-loader-veil)
-   Compact Atlas-sized veil in official bclover.jp obsidian / crimson / gold
+   PR #40: SKIRK-STYLE ANTI-MAGIC RIFT & SHATTER LOADER (#asta-loader-veil)
+   Fullscreen canvas shatter + black-core crimson slashes + sleek Liebe whisper
    ============================================================================ */
-#asta-loader-veil:not([hidden]){
-  position:fixed;inset:0;z-index:10050;
-  display:grid;place-items:center;padding:20px;
-  background:radial-gradient(circle at 50% 45%, rgba(110,0,2,.34), rgba(5,3,4,.92) 72%);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  opacity:0;transition:opacity .26s ease;
+#asta-loader-veil{
+  position:fixed;inset:0;z-index:99992;
+  pointer-events:none;
+}
+#asta-loader-veil:not([hidden]){display:block}
+.bc-rift-canvas{
+  position:fixed;inset:0;width:100vw;height:100vh;
+  z-index:99992;pointer-events:auto;display:block;
   cursor:pointer;
 }
-#asta-loader-veil.is-active{opacity:1}
-#asta-loader-veil.is-leaving{opacity:0;pointer-events:none;transition:opacity .32s ease}
-.bc-loader__slash{
-  position:fixed;left:-14%;right:-14%;top:50%;height:3px;
-  background:linear-gradient(90deg,transparent 0%,#C40002 22%,#fff 50%,#C40002 78%,transparent 100%);
-  box-shadow:0 0 24px #C40002,0 0 8px #fff;
-  transform:rotate(-16deg) scaleX(0);opacity:0;pointer-events:none;
+.bc-rift-whisper{
+  position:fixed;inset:0;z-index:99993;
+  display:grid;place-items:center;pointer-events:none;
+  padding:20px;
+  opacity:0;
+  transition:opacity 0.24s cubic-bezier(0.22,1,0.36,1);
 }
-#asta-loader-veil.is-leaving .bc-loader__slash{
-  animation:bcMiniSlash .36s cubic-bezier(.16,1,.3,1) forwards;
+.bc-rift-whisper.is-show{opacity:1}
+.bc-rift-whisper__box{
+  position:relative;
+  display:flex;align-items:center;gap:18px;
+  max-width:min(680px,92vw);
+  padding:16px 34px;
+  border-top:1px solid rgba(196,0,2,0.72);
+  border-bottom:1px solid rgba(216,179,76,0.58);
+  background:linear-gradient(90deg,
+    rgba(6,2,3,0) 0%,
+    rgba(10,2,4,0.84) 14%,
+    rgba(16,3,5,0.90) 50%,
+    rgba(10,2,4,0.84) 86%,
+    rgba(6,2,3,0) 100%);
+  transform:translateY(8px) scale(0.96);
+  transition:transform 0.34s cubic-bezier(0.22,1,0.36,1);
+  pointer-events:auto;
 }
-@keyframes bcMiniSlash{
-  0%{transform:rotate(-16deg) scaleX(0);opacity:1}
-  55%{transform:rotate(-16deg) scaleX(1.06);opacity:1}
-  100%{transform:rotate(-16deg) scaleX(1.2);opacity:0}
+.bc-rift-whisper.is-show .bc-rift-whisper__box{
+  transform:translateY(0) scale(1);
 }
-.bc-loader__card{
-  position:relative;width:100%;max-width:332px;
-  padding:24px 22px 20px;border-radius:20px;
-  background:linear-gradient(160deg,rgba(22,6,7,.96) 0%,rgba(8,4,5,.98) 60%,rgba(28,4,5,.95) 100%);
-  border:1px solid rgba(196,0,2,.55);
-  box-shadow:0 24px 64px rgba(0,0,0,.78),0 0 36px rgba(196,0,2,.24),inset 0 1px 0 rgba(216,179,76,.28);
-  display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;
-  transform:translateY(10px) scale(.96);
-  transition:transform .32s cubic-bezier(.22,1,.36,1);
-  cursor:default;
-}
-#asta-loader-veil.is-active .bc-loader__card{transform:translateY(0) scale(1)}
-#asta-loader-veil.is-leaving .bc-loader__card{transform:scale(1.04)}
-.bc-loader__card::before{
-  content:"";position:absolute;left:22px;right:22px;top:0;height:2px;
-  background:linear-gradient(90deg,transparent,#C40002,#d8b34c,#C40002,transparent);
-}
-.bc-loader__orbit{
-  position:relative;width:90px;height:90px;
-  display:grid;place-items:center;margin-bottom:2px;
-}
-.bc-loader__ring{
-  position:absolute;inset:0;border-radius:50%;
-  border:1.5px solid rgba(196,0,2,.32);
-  border-top-color:#C40002;border-right-color:#d8b34c;
-  animation:bcSpin 2.6s linear infinite;
-}
-.bc-loader__ring--inner{
-  inset:6px;border:1px dashed rgba(216,179,76,.42);
-  animation:bcSpin 4.8s linear infinite reverse;
-}
-@keyframes bcSpin{to{transform:rotate(360deg)}}
-.bc-loader__ava{
-  width:70px;height:70px;border-radius:50%;object-fit:cover;object-position:50% 18%;
-  border:1.5px solid rgba(255,255,255,.22);
-  background:radial-gradient(circle,#4a0002,#0a0202);
-  box-shadow:0 0 18px rgba(196,0,2,.45);
-}
-.bc-loader__clover{
-  position:absolute;right:2px;bottom:2px;width:22px;height:22px;
+.bc-rift-whisper__orbit{
+  position:relative;flex:0 0 54px;width:54px;height:54px;
   border-radius:50%;display:grid;place-items:center;
-  background:#0a0304;border:1px solid #C40002;color:#ff2c30;
-  box-shadow:0 0 10px rgba(196,0,2,.6);
 }
-.bc-loader__eyebrow{
-  font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.16em;
-  color:#d8b34c;text-transform:uppercase;
+.bc-rift-whisper__ring{
+  position:absolute;inset:-4px;border-radius:50%;
+  border:1.5px solid rgba(196,0,2,0.62);
+  border-top-color:#ffd878;border-right-color:rgba(255,66,70,0.9);
+  animation:bcRiftSpin 3.6s linear infinite;
 }
-.bc-loader__title{
-  display:flex;align-items:baseline;justify-content:center;gap:8px;
-  font-family:'Fraunces',Georgia,serif;font-size:24px;font-weight:700;
-  letter-spacing:.08em;color:#fff;line-height:1;
+.bc-rift-whisper__ava{
+  width:50px;height:50px;border-radius:50%;object-fit:cover;object-position:top center;
+  background:#0a0304;
+  border:1.5px solid rgba(216,179,76,0.55);
+  box-shadow:0 0 18px rgba(196,0,2,0.55);
 }
-.bc-loader__title small{
-  font-family:'Kolker Brush',cursive;font-size:25px;font-weight:400;
-  color:#ff4b4e;text-shadow:0 0 14px rgba(196,0,2,.75);letter-spacing:.02em;
+.bc-rift-whisper__clover{
+  position:absolute;right:-3px;bottom:-3px;width:18px;height:18px;border-radius:50%;
+  background:#090203;border:1px solid #C40002;color:#ff4548;
+  display:grid;place-items:center;
+  box-shadow:0 0 8px rgba(196,0,2,0.7);
 }
-.bc-loader__quote{
-  font-size:12.2px;line-height:1.45;color:rgba(247,243,238,.86);
-  font-style:italic;min-height:34px;margin:0;
+.bc-rift-whisper__copy{
+  display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+  min-width:0;text-align:left;
 }
-.bc-loader__bar{
-  width:100%;height:3px;border-radius:99px;overflow:hidden;
-  background:rgba(255,255,255,.10);margin-top:2px;
+.bc-rift-whisper__tag{
+  font-style:normal;font-family:var(--mono);font-size:10px;font-weight:700;
+  letter-spacing:0.28em;text-transform:uppercase;color:#f2cc72;
+  display:inline-flex;align-items:center;gap:8px;
 }
-.bc-loader__bar i{
-  display:block;height:100%;width:0%;border-radius:99px;
-  background:linear-gradient(90deg,#9b0002,#ff2a2e,#d8b34c);
-  box-shadow:0 0 10px rgba(196,0,2,.7);
-  transition:width .06s linear;
+.bc-rift-whisper__line{
+  font-family:'Fraunces',var(--serif),serif;font-weight:700;
+  font-size:clamp(16px,2.5vw,24px);line-height:1.18;letter-spacing:0.06em;
+  color:#fff8f0;
+  text-shadow:0 0 22px rgba(196,0,2,0.82),0 2px 10px rgba(0,0,0,0.95);
 }
-.bc-loader__foot{
-  width:100%;display:flex;align-items:center;justify-content:space-between;
-  gap:8px;margin-top:2px;
-  font-family:var(--mono);font-size:9.6px;color:rgba(235,222,216,.62);
+.bc-rift-whisper__sub{
+  font-family:'Noto Serif JP',var(--sans),sans-serif;font-size:11.5px;
+  letter-spacing:0.12em;color:rgba(242,204,114,0.82);
 }
-.bc-loader__mini-btn{
-  border:1px solid rgba(196,0,2,.55);background:rgba(196,0,2,.18);
-  color:#ffe9e9;font-family:var(--mono);font-size:9.5px;font-weight:700;
-  padding:4px 9px;border-radius:999px;cursor:pointer;letter-spacing:.06em;
-  transition:background .18s ease,border-color .18s ease;
+.bc-rift-whisper__actions{
+  position:fixed;left:50%;bottom:26px;transform:translateX(-50%);
+  z-index:99994;display:inline-flex;align-items:center;gap:8px;
+  pointer-events:auto;
 }
-.bc-loader__mini-btn:hover{background:#C40002;border-color:#ff5457}
-.bc-eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
-.bc-eq i{display:block;width:2px;height:3px;border-radius:2px;background:#ff3b3e}
-.bc-eq.is-playing i{animation:bcEq .62s ease-in-out infinite alternate}
-.bc-eq.is-playing i:nth-child(2){animation-delay:.12s}
-.bc-eq.is-playing i:nth-child(3){animation-delay:.24s}
-.bc-eq.is-playing i:nth-child(4){animation-delay:.36s}
-@keyframes bcEq{from{height:3px;opacity:.55}to{height:12px;opacity:1}}
+.bc-rift-whisper__btn{
+  appearance:none;cursor:pointer;
+  padding:5px 11px;border-radius:999px;
+  border:1px solid rgba(255,255,255,0.18);
+  background:rgba(10,3,4,0.74);color:rgba(255,244,236,0.86);
+  font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:0.16em;
+  text-transform:uppercase;
+  transition:border-color .16s ease,background .16s ease,color .16s ease;
+}
+.bc-rift-whisper__btn:hover{
+  border-color:#C40002;background:rgba(196,0,2,0.34);color:#fff;
+}
+.bc-rift-whisper__bar{
+  position:absolute;left:14%;right:14%;bottom:-1px;height:2px;
+  background:rgba(255,255,255,0.08);overflow:hidden;
+}
+.bc-rift-whisper__bar i{
+  display:block;height:100%;width:0%;
+  background:linear-gradient(90deg,#C40002,#ff4447,#ffd878);
+  box-shadow:0 0 10px rgba(196,0,2,0.9);
+}
+@keyframes bcRiftSpin{to{transform:rotate(360deg)}}
+.bc-eq{display:inline-flex;align-items:flex-end;gap:2px;height:11px}
+.bc-eq i{display:block;width:2px;height:3px;background:#f2cc72;border-radius:1px;transition:height .15s ease}
+.bc-eq.is-playing i:nth-child(1){animation:bcEq .48s ease-in-out infinite alternate}
+.bc-eq.is-playing i:nth-child(2){animation:bcEq .34s .1s ease-in-out infinite alternate}
+.bc-eq.is-playing i:nth-child(3){animation:bcEq .56s .05s ease-in-out infinite alternate}
+.bc-eq.is-playing i:nth-child(4){animation:bcEq .41s .16s ease-in-out infinite alternate}
+@keyframes bcEq{from{height:3px;background:#C40002}to{height:11px;background:#ffd878}}
 
 /* ============================================================================
-   ANTI-MAGIC SLASH FX OVERLAY (#bc-slash-overlay)
+   ANTI-MAGIC SLASH & ATTACK VFX OVERLAY (#bc-slash-overlay)
+   Skirk-grade canvas cleave, lightning arcs, five-leaf seal & mana shatter
    ============================================================================ */
 #bc-slash-overlay:not([hidden]){
-  position:fixed;inset:0;z-index:10040;pointer-events:none;
+  position:fixed;inset:0;z-index:99988;pointer-events:none;
   display:grid;place-items:center;overflow:hidden;
 }
-.bc-slash__canvas{position:absolute;inset:0;width:100%;height:100%}
+.bc-slash__canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .bc-slash__flash{
-  position:absolute;inset:0;opacity:0;
-  background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.32),rgba(196,0,2,.38) 45%,transparent 75%);
+  position:absolute;inset:0;opacity:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,
+    rgba(255,248,242,0.68) 0%,
+    rgba(196,0,2,0.34) 36%,
+    rgba(165,124,12,0.12) 60%,
+    transparent 76%);
 }
-#bc-slash-overlay.is-flash .bc-slash__flash{animation:bcFlash .42s ease-out forwards}
-@keyframes bcFlash{0%{opacity:1}100%{opacity:0}}
+#bc-slash-overlay.is-flash .bc-slash__flash{animation:bcSlashFlash 0.42s cubic-bezier(.16,1,.3,1) both}
+@keyframes bcSlashFlash{0%{opacity:0}14%{opacity:1}100%{opacity:0}}
 .bc-slash__kanji{
-  position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;
-  opacity:0;transform:scale(1.26);text-align:center;
+  position:relative;z-index:2;text-align:center;
+  padding:14px 44px;
+  border-top:1px solid rgba(196,0,2,0.65);
+  border-bottom:1px solid rgba(216,179,76,0.52);
+  background:linear-gradient(90deg,transparent,rgba(8,1,2,0.82) 18%,rgba(8,1,2,0.86) 82%,transparent);
+  opacity:0;transform:scale(1.18) skewX(-6deg);
 }
-#bc-slash-overlay.is-kanji .bc-slash__kanji{animation:bcKanji .92s cubic-bezier(.16,1,.3,1) forwards}
-@keyframes bcKanji{
-  0%{opacity:0;transform:scale(1.34)}
-  18%{opacity:1;transform:scale(1)}
-  72%{opacity:1;transform:scale(.98)}
-  100%{opacity:0;transform:scale(.92)}
+#bc-slash-overlay.is-kanji .bc-slash__kanji{animation:bcKanjiHit 0.96s cubic-bezier(.16,1,.3,1) both}
+@keyframes bcKanjiHit{
+  0%{opacity:0;transform:scale(1.24) skewX(-8deg)}
+  16%{opacity:1;transform:scale(1) skewX(-3deg)}
+  74%{opacity:1;transform:scale(1.01) skewX(-2deg)}
+  100%{opacity:0;transform:scale(0.95) skewX(0deg)}
 }
 .bc-slash__kanji-main{
-  font-family:'Fraunces','Noto Serif JP',serif;font-size:clamp(34px,6vw,74px);
-  font-weight:800;letter-spacing:.14em;color:#fff;text-transform:uppercase;
-  text-shadow:0 0 28px #C40002,0 0 60px rgba(196,0,2,.9),0 6px 24px #000;
+  display:block;font-family:'Fraunces',var(--serif),serif;font-weight:900;
+  font-size:clamp(26px,5.2vw,54px);letter-spacing:0.18em;padding-left:0.18em;
+  color:#fff8f0;
+  text-shadow:0 0 28px rgba(196,0,2,0.92),0 0 8px rgba(255,68,71,0.75),0 4px 18px #000;
 }
 .bc-slash__kanji-sub{
-  font-family:'Kolker Brush',cursive;font-size:clamp(32px,4.8vw,58px);
-  color:#ffd57a;margin-top:-10px;
-  text-shadow:0 0 20px #C40002,0 4px 12px #000;
+  display:block;margin-top:4px;font-family:var(--mono);
+  font-size:11px;font-weight:700;letter-spacing:0.28em;text-transform:uppercase;
+  color:#ffd878;
 }
+
+/* Splash-Art Entrance VFX (Hero, Form Evolution, Dossier Portrait & Sword Sheen) */
+.bc-splash-canvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:4;display:block;
+}
+.bc-splash-sheen{
+  position:absolute;inset:-20%;pointer-events:none;z-index:3;opacity:0;
+  background:linear-gradient(115deg,
+    transparent 36%,
+    rgba(196,0,2,0.22) 45%,
+    rgba(255,244,234,0.58) 50%,
+    rgba(216,179,76,0.26) 55%,
+    transparent 64%);
+  transform:translateX(-110%);
+}
+.bc-splash-sheen.is-sweep{animation:bcSheenSweep 0.62s cubic-bezier(.16,1,.3,1) both}
+@keyframes bcSheenSweep{
+  0%{opacity:0;transform:translateX(-95%)}
+  18%{opacity:1}
+  100%{opacity:0;transform:translateX(95%)}
+}
+.bc-splash-burst-img{animation:bcSplashImpact 0.44s cubic-bezier(.16,1,.3,1) both}
+@keyframes bcSplashImpact{
+  0%{transform:scale(1.06);filter:brightness(1.45) contrast(1.18) drop-shadow(0 0 24px rgba(196,0,2,0.85))}
+  45%{transform:scale(0.995);filter:brightness(1.12) contrast(1.06) drop-shadow(0 0 14px rgba(196,0,2,0.45))}
+  100%{transform:scale(1);filter:none}
+}
+.bc-sword{position:relative;overflow:hidden}
+.bc-sword::after{
+  content:'';position:absolute;inset:-40%;pointer-events:none;opacity:0;
+  background:linear-gradient(118deg,transparent 42%,rgba(196,0,2,0.18) 48%,rgba(255,220,140,0.26) 50%,transparent 56%);
+  transform:translateX(-80%);transition:transform 0.55s cubic-bezier(.16,1,.3,1),opacity 0.25s ease;
+}
+.bc-sword:hover::after{opacity:1;transform:translateX(80%)}
+
+/* Black Clover SFX Quick-Pad inside #bc-voice */
+.bc-sfx-bar{
+  margin-top:12px;padding:10px 12px;border-radius:10px;
+  border:1px solid rgba(196,0,2,0.28);
+  background:rgba(12,3,4,0.62);
+}
+.bc-sfx-bar__head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-bottom:8px;font-family:var(--mono);font-size:9.5px;font-weight:700;
+  letter-spacing:0.18em;text-transform:uppercase;color:#f2cc72;
+}
+.bc-sfx-bar__head small{color:rgba(220,206,200,0.58);font-weight:500;letter-spacing:0.08em}
+.bc-sfx-pad{display:flex;flex-wrap:wrap;gap:6px}
+.bc-sfx-chip{
+  appearance:none;cursor:pointer;
+  padding:5px 10px;border-radius:6px;
+  border:1px solid rgba(255,255,255,0.13);
+  background:rgba(255,255,255,0.035);
+  color:#f5ece6;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:0.06em;
+  transition:border-color .16s ease,background .16s ease,transform .12s ease,color .16s ease;
+}
+.bc-sfx-chip:hover{border-color:rgba(196,0,2,0.75);background:rgba(196,0,2,0.18);color:#fff}
+.bc-sfx-chip:active,.bc-sfx-chip.is-hit{
+  border-color:#ffd878;background:rgba(196,0,2,0.38);color:#fff8ea;transform:scale(0.96);
+}
+
+/* Inline Legal & Disclaimer Links in #asta footer */
+.bc-credit__links{
+  display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 12px;
+}
+.bc-credit__link{
+  appearance:none;background:none;border:0;padding:0;cursor:pointer;
+  font:inherit;color:#f2cc72;text-decoration:none;
+}
+.bc-credit__link:hover{color:#fff;text-decoration:underline}
 
 /* ============================================================================
    FLOATING VOICE SUBTITLE TOAST (#asta-vo-toast) & YOUTUBE MODAL (#bc-video-modal)
    ============================================================================ */
 #asta-vo-toast:not([hidden]){
-  position:fixed;right:20px;bottom:20px;z-index:10030;
-  max-width:368px;width:calc(100% - 32px);
-  display:grid;grid-template-columns:44px minmax(0,1fr) 26px;align-items:center;gap:12px;
-  padding:11px 13px;border-radius:14px;
-  background:linear-gradient(145deg,rgba(20,5,6,.96),rgba(8,4,5,.96));
-  border:1px solid rgba(196,0,2,.58);
-  box-shadow:0 16px 42px rgba(0,0,0,.68),0 0 22px rgba(196,0,2,.24);
+  position:fixed;right:20px;bottom:20px;z-index:99985;
+  display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;
+  width:min(416px,calc(100vw - 28px));
+  padding:12px 13px 14px;border-radius:12px;overflow:hidden;
+  background:rgba(11,3,5,0.95);
+  border:1px solid rgba(196,0,2,0.68);
+  box-shadow:0 18px 46px rgba(0,0,0,0.72),0 0 22px rgba(196,0,2,0.22);
+  color:#fff8f2;
   backdrop-filter:blur(10px);
 }
-.bc-toast__ava{width:44px;height:44px;border-radius:50%;overflow:hidden;border:1.5px solid #C40002;background:#190304}
-.bc-toast__ava img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.bc-toast__ava{
+  width:46px;height:46px;border-radius:50%;overflow:hidden;
+  border:1.5px solid rgba(216,179,76,0.65);background:#0c0405;
+}
+.bc-toast__ava img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
 .bc-toast__who{
-  display:flex;align-items:center;gap:7px;
-  font-family:var(--mono);font-size:9.6px;font-weight:700;letter-spacing:.08em;color:#d8b34c;
+  display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:9.6px;font-weight:700;letter-spacing:0.14em;
+  text-transform:uppercase;color:#f2cc72;
 }
-.bc-toast__line{font-size:12.8px;font-weight:600;color:#fff;line-height:1.3;margin-top:2px}
-.bc-toast__sub{font-size:11px;color:rgba(240,228,224,.72);margin-top:1px}
-.bc-toast__close{
-  width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.16);
-  background:rgba(255,255,255,.06);color:#fff;font-size:16px;line-height:1;
+.bc-toast__time{
+  margin-left:auto;font-family:var(--mono);font-size:9px;font-weight:600;
+  color:rgba(242,204,114,0.76);letter-spacing:0.04em;
+}
+.bc-toast__line{
+  margin-top:2px;font-family:'Fraunces',var(--serif),serif;font-weight:700;
+  font-size:13.5px;line-height:1.28;color:#fff;
+}
+.bc-toast__sub{
+  margin-top:2px;font-size:11px;line-height:1.3;color:rgba(226,214,208,0.76);
+}
+.bc-toast__btns{display:flex;align-items:center;gap:5px}
+.bc-toast__btn,.bc-toast__close{
+  width:28px;height:28px;border-radius:50%;
+  border:1px solid rgba(255,255,255,0.16);
+  background:rgba(255,255,255,0.06);color:#fff;font-size:14px;line-height:1;
   cursor:pointer;display:grid;place-items:center;
+  transition:background .15s ease,border-color .15s ease;
 }
+.bc-toast__btn:hover{background:rgba(216,179,76,0.28);border-color:#f2cc72;color:#fff8ea}
+.bc-toast__close{font-size:16px}
 .bc-toast__close:hover{background:#C40002;border-color:#C40002}
+.bc-toast__prog{
+  position:absolute;left:0;right:0;bottom:0;height:2.5px;
+  background:rgba(255,255,255,0.08);
+}
+.bc-toast__prog i{
+  display:block;height:100%;width:0%;
+  background:linear-gradient(90deg,#C40002,#ff4447,#ffd878);
+  transition:width 0.08s linear;
+}
+
+@media (max-width:600px){
+  .bc-rift-whisper__box{
+    flex-direction:column;text-align:center;gap:10px;padding:14px 20px;
+  }
+  .bc-rift-whisper__copy{align-items:center;text-align:center}
+}
 
 #bc-video-modal:not([hidden]){
   position:fixed;inset:0;z-index:10060;
@@ -20014,7 +20129,7 @@ html[data-theme="dawn"] .page-tab--asta[aria-selected="true"]{
 }
 @media (prefers-reduced-motion:reduce){
   .bc-loader__ring,.bc-loader__ring--inner,.bc-page__marquee span,.bc-art-rings::after,.bc-eq.is-playing i,
-  #asta-loader-veil.is-leaving .bc-loader__slash,#bc-slash-overlay.is-flash .bc-slash__flash,.bc-page.is-shaking{
+  .bc-rift-whisper__ring,.bc-splash-sheen.is-sweep,.bc-splash-burst-img,#bc-slash-overlay.is-flash .bc-slash__flash,.bc-page.is-shaking{
     animation:none !important;
   }
 }
@@ -20402,39 +20517,42 @@ html[data-theme="dawn"] .page-tab--asta[aria-selected="true"]{
 </div>
 
 <!-- Small Liebe Loading State (compact bclover.jp obsidian/crimson/gold veil) -->
-<div id="asta-loader-veil" role="dialog" aria-modal="true" aria-label="Liebe Anti-Magic Loading" aria-hidden="true" hidden>
-  <div class="bc-loader__slash" aria-hidden="true"></div>
-  <div class="bc-loader__card">
-    <div class="bc-loader__orbit">
-      <span class="bc-loader__ring" aria-hidden="true"></span>
-      <span class="bc-loader__ring bc-loader__ring--inner" aria-hidden="true"></span>
-      <img
-        id="asta-loader-liebe-img"
-        class="bc-loader__ava"
-        src="https://bclover.jp/assets/img/character/thum/main/liebe.png"
-        data-bc-fallback="https://bclover.jp/assets/img/character/full/main/liebe.png"
-        alt="Liebe — Anti-Magic Devil (official Studio Pierrot render)"
-        width="70"
-        height="70"
-        referrerpolicy="no-referrer"
-        decoding="async"
-      />
-      <span class="bc-loader__clover" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 11.4c-1.1-2.8-3.4-5.2-1.8-7.4 1-1.3 2.6-1.3 3.6 0 1.6 2.2-.7 4.6-1.8 7.4zm.5.4c2.8-1 5.6-2.5 7.4-.3 1 1.3.5 3-1 3.5-2.5.8-4.2-2-6.4-3.2zm-.2.7c2 2.2 3.8 5 1.8 7-1.2 1.1-3 .7-3.4-.9-.6-2.2 1.2-4 1.6-6.1zm-.7 0c.2 2.2-1.4 4.7-3.6 4.4-1.6-.2-2.6-1.8-2-3.3.9-2.2 3.5-1.6 5.6-1.1zm-.1-.7c-2.6-.7-5.9-1.2-6.4-3.7-.3-1.6 1-3 2.6-2.8 2.4.3 2.8 3.6 3.8 6.5z"/></svg>
-      </span>
+<div id="asta-loader-veil" role="dialog" aria-modal="true" aria-label="Asta and Liebe Anti-Magic Transition" aria-hidden="true" hidden>
+  <canvas id="asta-rift-canvas" class="bc-rift-canvas" aria-hidden="true"></canvas>
+  <div id="asta-rift-whisper" class="bc-rift-whisper" aria-live="polite" hidden>
+    <div class="bc-rift-whisper__box">
+      <div class="bc-rift-whisper__orbit">
+        <span class="bc-rift-whisper__ring" aria-hidden="true"></span>
+        <img
+          id="asta-loader-liebe-img"
+          class="bc-rift-whisper__ava"
+          src="https://bclover.jp/assets/img/character/thum/main/liebe.png"
+          data-bc-fallback="https://bclover.jp/assets/img/character/full/main/liebe.png"
+          alt="Liebe — Anti-Magic Devil (official Studio Pierrot render)"
+          width="50"
+          height="50"
+          referrerpolicy="no-referrer"
+          decoding="async"
+        />
+        <span class="bc-rift-whisper__clover" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M12 11.4c-1.1-2.8-3.4-5.2-1.8-7.4 1-1.3 2.6-1.3 3.6 0 1.6 2.2-.7 4.6-1.8 7.4zm.5.4c2.8-1 5.6-2.5 7.4-.3 1 1.3.5 3-1 3.5-2.5.8-4.2-2-6.4-3.2zm-.2.7c2 2.2 3.8 5 1.8 7-1.2 1.1-3 .7-3.4-.9-.6-2.2 1.2-4 1.6-6.1zm-.7 0c.2 2.2-1.4 4.7-3.6 4.4-1.6-.2-2.6-1.8-2-3.3.9-2.2 3.5-1.6 5.6-1.1zm-.1-.7c-2.6-.7-5.9-1.2-6.4-3.7-.3-1.6 1-3 2.6-2.8 2.4.3 2.8 3.6 3.8 6.5z"/></svg>
+        </span>
+      </div>
+      <div class="bc-rift-whisper__copy">
+        <em class="bc-rift-whisper__tag" id="asta-rift-tag">
+          <span>LIEBE &times; ASTA &middot; DEVIL UNION</span>
+          <span class="bc-eq" id="asta-loader-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span id="asta-loader-pct">0%</span>
+        </em>
+        <span class="bc-rift-whisper__line" id="asta-loader-quote">&ldquo;Devil Union &mdash; let&rsquo;s go, Asta.&rdquo;</span>
+        <small class="bc-rift-whisper__sub" id="asta-rift-sub">悪魔同化（ユナイト）――行くぞ、アスタ。</small>
+      </div>
+      <span class="bc-rift-whisper__bar" aria-hidden="true"><i id="asta-loader-bar-fill"></i></span>
     </div>
-    <span class="bc-loader__eyebrow">ANTI-MAGIC &middot; 5TH LEAF</span>
-    <div class="bc-loader__title">LIEBE <small>Unite</small></div>
-    <p class="bc-loader__quote" id="asta-loader-quote">&ldquo;Devil Union &mdash; let&rsquo;s go, Asta.&rdquo;</p>
-    <div class="bc-loader__bar"><i id="asta-loader-bar-fill"></i></div>
-    <div class="bc-loader__foot">
-      <span style="display:inline-flex;align-items:center;gap:6px;">
-        <span class="bc-eq" id="asta-loader-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span id="asta-loader-pct">0%</span>
-      </span>
-      <button class="bc-loader__mini-btn" id="asta-loader-audio-btn" type="button">PLAY VO</button>
-      <button class="bc-loader__mini-btn" id="asta-loader-skip-btn" type="button">SKIP &rarr;</button>
-    </div>
+  </div>
+  <div class="bc-rift-whisper__actions">
+    <button class="bc-rift-whisper__btn" id="asta-loader-audio-btn" type="button">PLAY VO</button>
+    <button class="bc-rift-whisper__btn" id="asta-loader-skip-btn" type="button">SKIP &middot; ESC</button>
   </div>
 </div>
 
@@ -20457,11 +20575,16 @@ html[data-theme="dawn"] .page-tab--asta[aria-selected="true"]{
     <div class="bc-toast__who">
       <span id="asta-toast-speaker">ASTA &middot; REAL ANIME AUDIO</span>
       <span class="bc-eq is-playing" id="asta-toast-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="bc-toast__time" id="asta-toast-time"></span>
     </div>
     <div class="bc-toast__line" id="asta-toast-line">&ldquo;I&rsquo;m not done yet!!&rdquo;</div>
     <div class="bc-toast__sub" id="asta-toast-sub">Mada mada madada!! &middot; CV: Gakuto Kajiwara</div>
   </div>
-  <button class="bc-toast__close" id="asta-toast-close" type="button" aria-label="Stop Black Clover audio">&times;</button>
+  <div class="bc-toast__btns">
+    <button class="bc-toast__btn" id="asta-toast-replay" type="button" title="Replay voice line" aria-label="Replay voice line">&#8635;</button>
+    <button class="bc-toast__close" id="asta-toast-close" type="button" title="Stop audio" aria-label="Stop Black Clover audio">&times;</button>
+  </div>
+  <span class="bc-toast__prog" aria-hidden="true"><i id="asta-toast-prog"></i></span>
 </div>
 
 <!-- Official YouTube Black Clover Lightbox Modal (Real English Dub & Japanese Cast Scenes) -->
@@ -24639,6 +24762,7 @@ html[data-theme="dawn"] .page-tab--asta[aria-selected="true"]{
 
         <div class="bc-hero__art">
           <div class="bc-art-rings" aria-hidden="true"></div>
+          <span class="bc-splash-sheen" id="bc-hero-sheen" aria-hidden="true"></span>
           <canvas id="bc-hero-canvas" class="bc-hero__canvas" aria-hidden="true"></canvas>
 
           <div class="bc-vis-dots" role="group" aria-label="Switch official Asta & Liebe artwork">
@@ -24856,7 +24980,16 @@ html[data-theme="dawn"] .page-tab--asta[aria-selected="true"]{
                 <span class="bc-vo-item__ico" aria-hidden="true">&#9654;</span>
                 <span>
                   <span class="bc-vo-item__title">&ldquo;Surpass Your Limits!&rdquo; (Asta Raw Cut #1)</span>
-                  <span class="bc-vo-item__sub">CV: Gakuto Kajiwara &middot; Raw anime line w/ auto failover</span>
+                  <span class="bc-vo-item__sub">CV: Gakuto Kajiwara &middot; Full play-through w/ auto failover</span>
+                </span>
+                <span class="bc-vo-item__tag">MP3 &middot; JP</span>
+              </button>
+
+              <button class="bc-vo-item" type="button" data-bc-vo="asta-cut2" data-bc-lang-cat="jp">
+                <span class="bc-vo-item__ico" aria-hidden="true">&#9654;</span>
+                <span>
+                  <span class="bc-vo-item__title">&ldquo;Never Giving Up!!&rdquo; (Asta Raw Cut #2)</span>
+                  <span class="bc-vo-item__sub">CV: Gakuto Kajiwara &middot; Full raw anime batch w/ failover</span>
                 </span>
                 <span class="bc-vo-item__tag">MP3 &middot; JP</span>
               </button>
@@ -24880,8 +25013,23 @@ html[data-theme="dawn"] .page-tab--asta[aria-selected="true"]{
               </button>
             </div>
 
+            <div class="bc-sfx-bar" aria-label="Black Clover Anti-Magic Sound Effects">
+              <div class="bc-sfx-bar__head">
+                <span>Anti-Magic SFX Board</span>
+                <small>WebAudio + CC0 Foley &middot; Zero AI</small>
+              </div>
+              <div class="bc-sfx-pad">
+                <button class="bc-sfx-chip" type="button" data-bc-sfx="riftShatter">Rift Shatter</button>
+                <button class="bc-sfx-chip" type="button" data-bc-sfx="unite">Devil Union</button>
+                <button class="bc-sfx-chip" type="button" data-bc-sfx="equinox">Equinox Cuts</button>
+                <button class="bc-sfx-chip" type="button" data-bc-sfx="zetten">Zetten Crack</button>
+                <button class="bc-sfx-chip" type="button" data-bc-sfx="divider">Black Divider</button>
+                <button class="bc-sfx-chip" type="button" data-bc-sfx="swordDraw">Sword Draw</button>
+              </div>
+            </div>
+
             <div class="bc-vo-custom">
-              <span id="bc-liebe-file-note">Auto-plays <code>assets/audio/asta-unite.mp3</code> or <code>liebe-voice.mp3</code> if added, or load a local clip:</span>
+              <span id="bc-liebe-file-note">Optional local test (runs 100% in browser memory, never uploaded):</span>
               <label for="bc-liebe-file-input">LOAD .MP3</label>
               <input id="bc-liebe-file-input" type="file" accept="audio/*" hidden />
             </div>
@@ -25012,6 +25160,8 @@ html[data-theme="dawn"] .page-tab--asta[aria-selected="true"]{
 
         <article class="bc-form-stage">
           <div class="bc-form-stage__media">
+            <canvas id="bc-form-fx-canvas" class="bc-splash-canvas" aria-hidden="true"></canvas>
+            <span class="bc-splash-sheen" id="bc-form-sheen" aria-hidden="true"></span>
             <span class="bc-form-stage__badge" id="bc-form-badge">LATEST CANON &middot; MAY&ndash;AUG 2026</span>
             <img
               id="bc-form-img"
@@ -25231,8 +25381,16 @@ html[data-theme="dawn"] .page-tab--asta[aria-selected="true"]{
       </section>
 
       <div class="bc-credit">
-        <span>&copy; Y&umacr;ki Tabata / Shueisha, TV Tokyo, Black Clover Project &middot; 100% official assets &amp; real cast clips (zero AI).</span>
-        <span>Visual palette inspired by <a href="https://bclover.jp/en/" target="_blank" rel="noopener noreferrer">bclover.jp</a> &middot; Layout paired with Skirk Dedication Page</span>
+        <span>Unofficial non-commercial fan page &middot; &copy; Y&umacr;ki Tabata / Shueisha, TV Tokyo, Black Clover Project &middot; 100% official assets &amp; real cast clips (zero AI).</span>
+        <span class="bc-credit__links">
+          <a href="https://bclover.jp/en/" target="_blank" rel="noopener noreferrer">bclover.jp</a>
+          <span aria-hidden="true">&middot;</span>
+          <button class="bc-credit__link" type="button" data-open-legal="disclaimer">Disclaimer &amp; Credits</button>
+          <span aria-hidden="true">&middot;</span>
+          <button class="bc-credit__link" type="button" data-open-legal="legal">Legal Notice</button>
+          <span aria-hidden="true">&middot;</span>
+          <button class="bc-credit__link" type="button" data-open-legal="privacy">Privacy &amp; Cookies</button>
+        </span>
       </div>
 
     </div>
@@ -25271,8 +25429,8 @@ html[data-theme="dawn"] .page-tab--asta[aria-selected="true"]{
     <div class="footer__bottom">
       <p>&copy; <span id="copy-year">2026</span> Haytam (<a href="https://github.com/loxdpsy" target="_blank" rel="noopener noreferrer">@loxdpsy</a>) &middot; Etherealmber Founder's Station</p>
       <p class="footer__disc">
-        Atlas Translation is an independent project and is not affiliated with Etherealmber.
-        Genshin Impact is a trademark of HoYoverse / COGNOSPHERE. Public profile &amp; showcase data via Enka.Network; preview artwork via nanoka.cc &amp; community wiki; elemental &amp; stat SVGs via frzyc/genshin-optimizer (MIT).
+        Unofficial, non-commercial personal fan portfolio (zero AI-generated art or AI voices). Atlas Translation is an independent project and is not affiliated with Etherealmber.
+        <em>Genshin Impact</em> &copy; HoYoverse / COGNOSPHERE; <em>Black Clover</em> &copy; Y&umacr;ki Tabata / Shueisha, TV Tokyo, Black Clover Project. Public stats via Enka.Network &amp; Akasha.cv; elemental SVGs via frzyc/genshin-optimizer (MIT).
       </p>
       <div class="footer__legal-links" aria-label="Legal and compliance notices">
         <button class="footer__legal-btn" type="button" data-open-legal="legal">Legal Notice</button>
@@ -25298,58 +25456,69 @@ html[data-theme="dawn"] .page-tab--asta[aria-selected="true"]{
     <div class="legal-modal__body">
       <div id="legal-pane-legal" role="tabpanel">
         <h4>Publisher &amp; Identity</h4>
-        <p><strong>loxdpsy.github.io/loxdpsy</strong> is a personal, non-commercial portfolio and <em>Genshin Impact</em> fan showcase published by <strong>Haytam</strong> (in-game alias <strong>Хайтэм?</strong> &middot; UID <code>675891424</code> &middot; GitHub: <a href="https://github.com/loxdpsy" target="_blank" rel="noopener noreferrer">@loxdpsy</a>), founder of <strong>Etherealmber</strong> (Morocco). No goods or services are sold on this site, and no advertisements are displayed.</p>
-        <h4>Distinct Projects Featured</h4>
+        <p><strong>loxdpsy.github.io/loxdpsy</strong> is a personal, non-commercial portfolio and fan showcase published by <strong>Haytam</strong> (in-game alias <strong>Хайтэм?</strong> &middot; Genshin UID <code>675891424</code> &middot; Discord <code>loxd_psy</code> &middot; GitHub: <a href="https://github.com/loxdpsy" target="_blank" rel="noopener noreferrer">@loxdpsy</a>), founder of <strong>Etherealmber</strong> (Morocco). No goods or services are sold on this site, no user accounts exist, and no advertisements are displayed.</p>
+        <h4>Pages &amp; Distinct Projects Featured</h4>
         <ul>
+          <li><strong>Genshin Impact &amp; Skirk Hub</strong> &mdash; Non-commercial personal fan showcase for UID <code>675891424</code>, including an interactive 24-hour Teyvat real-time clock, Adventurer&rsquo;s Handbook tools, and a Skirk dedication page.</li>
+          <li><strong>Black Clover &mdash; Asta &amp; Liebe Showcase</strong> &mdash; Non-commercial personal fan dedication page featuring official <em>Black Clover</em> 2nd Season artwork, canonical manga progression (Vol. 1&ndash;38 / Ch. 392&ndash;393), Anti-Magic visual/audio effects, and links/embeds to official video clips.</li>
           <li><strong>Etherealmber / Atlas Commerce</strong> (<a href="https://github.com/Etherealmber" target="_blank" rel="noopener noreferrer">github.com/Etherealmber</a>) &mdash; Open-source retail software organization (MIT license). Its animated monochrome sunburst mark and <em>Atlas</em> wordmark belong exclusively to Atlas Commerce.</li>
           <li><strong>Atlas Translation</strong> (<a href="https://github.com/loxdpsy/AT" target="_blank" rel="noopener noreferrer">github.com/loxdpsy/AT</a>) &mdash; Separate, independent personal browser extension (MPL-2.0 license, forked from <em>TWP &ndash; Translate Web Pages</em> by FilipePS). It is <strong>not affiliated with Etherealmber or Atlas Commerce</strong>.</li>
         </ul>
-        <h4>Hosting</h4>
-        <p>Hosted as a static site on <strong>GitHub Pages</strong> (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub General Privacy Statement</a>.</p>
-        <h4>Contact &amp; Removal Requests</h4>
-        <p>For inquiries, attribution updates, or asset/quote removal requests, open an issue at <a href="https://github.com/loxdpsy/loxdpsy/issues" target="_blank" rel="noopener noreferrer">github.com/loxdpsy/loxdpsy</a>. <strong>Last updated: December 6, 2026.</strong></p>
+        <h4>Hosting &amp; Infrastructure</h4>
+        <p>Hosted strictly as a static site on <strong>GitHub Pages</strong> with scheduled snapshot refreshes via <strong>GitHub Actions</strong> (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA) &mdash; no external visitor database is connected. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub General Privacy Statement</a>.</p>
+        <h4>Intellectual Property &amp; Takedown Contact</h4>
+        <p>No copyrighted anime/game audio files, video files, or manga volumes are stored inside this repository; third-party media is referenced or streamed directly from public/official hosts strictly for non-commercial fan appreciation. For inquiries, attribution corrections, or rightsholder removal requests, open an issue at <a href="https://github.com/loxdpsy/loxdpsy/issues" target="_blank" rel="noopener noreferrer">github.com/loxdpsy/loxdpsy/issues</a> and it will be addressed promptly. <strong>Last updated: December 6, 2026.</strong></p>
       </div>
       <div id="legal-pane-privacy" role="tabpanel" hidden>
-        <h4>Cookies, Trackers &amp; Audio</h4>
-        <p>This site sets <strong>zero tracking cookies</strong>, runs zero advertising pixels, and includes zero third-party behavioral analytics scripts. General UI sounds (page flips, clock ticks, loader chimes) are synthesized locally via the Web Audio API. On desktop (unless muted), the Skirk <em>Havoc: Ruin</em> transition streams official Skirk voice-over clips and CC0 glass-shatter/bass-impact recordings directly in your browser (no microphone access, muteable anytime).</p>
-        <h4>Local Browser Storage (<code>localStorage</code>)</h4>
-        <p>Interactive tools and display settings stay strictly on your own device. Nothing is transmitted to a personal database. Keys used:</p>
+        <h4>Zero Tracking Cookies &amp; Device-Local Features</h4>
+        <p>This site sets <strong>zero tracking cookies</strong>, runs zero advertising pixels, collects zero personal profiles, and stores zero visitor records on any backend server. Specifically:</p>
         <ul>
-          <li><code>loxdpsy_theme_v1</code>, <code>loxdpsy_sfx_v1</code> &amp; <code>loxdpsy_skirk_vo_v1</code> &mdash; Night/Dawn theme preference, SFX mute toggle, and Skirk voice language (EN/JP).</li>
-          <li><code>loxdpsy_views_cache_v1</code> &amp; <code>sessionStorage: loxdpsy_view_counted_v1</code> &mdash; Caches the anonymous global profile view total locally and deduplicates reloads within the same browser tab session.</li>
-          <li><code>loxdpsy_adv_paper_v1</code> &amp; <code>loxdpsy_fav_chars_v1</code> &mdash; Adventurer&rsquo;s Handbook parchment tone and favorited characters.</li>
-          <li><code>loxdpsy_resin_v1</code>, <code>loxdpsy_wishes_v1</code>, <code>loxdpsy_dps_v2</code> &mdash; Resin timer, wish/pity calculator, and Team DPS preset overrides.</li>
-          <li><code>loxdpsy_trackers_v1</code>, <code>loxdpsy_reset_chk_v1</code>, <code>loxdpsy_folio_v1</code> &mdash; Domain/cooldown trackers, weekly reset checklist, and field notes.</li>
+          <li><strong>Teyvat 24-Hour Clock (Local Time):</strong> Uses your browser&rsquo;s built-in <code>Date</code> and <code>Intl.DateTimeFormat</code> APIs <strong>strictly locally on your device</strong> to match your wall clock and display your timezone label. Your local time and timezone are never transmitted to any server.</li>
+          <li><strong>Local Audio File Tester (<code>LOAD .MP3</code> on Asta Page):</strong> If you choose an optional local <code>.mp3</code> clip to preview Liebe or Asta audio, the file is read <strong>100% locally in browser memory</strong> via a temporary <code>URL.createObjectURL()</code> reference. It is never uploaded anywhere and is immediately revoked when replaced or when you leave/close the tab.</li>
+          <li><strong>Synthesized Sound Effects:</strong> UI clicks, clock ticks, loader chimes, and Black Clover Anti-Magic/sword/Unite sound effects are generated locally inside your browser using the <strong>Web Audio API</strong> (no microphone access; muteable anytime via the header SFX toggle).</li>
+          <li><strong>Click-to-Load Video Embeds:</strong> Official <em>Black Clover</em> YouTube clips use privacy-enhanced <strong><code>youtube-nocookie.com</code></strong> and are loaded <strong>only when you explicitly click a clip card</strong> &mdash; zero embedded video iframes load automatically on page visit.</li>
         </ul>
-        <p>You may clear these keys at any time in your browser&rsquo;s site-storage settings.</p>
-        <h4>External Network Requests &amp; Live APIs</h4>
-        <p>When visiting this page, your browser makes direct standard requests (exposing IP address and User-Agent per normal web protocols) to these external services:</p>
+        <h4>Local Browser Storage (<code>localStorage</code> / <code>sessionStorage</code>)</h4>
+        <p>Display settings and handbook tools remain strictly in your own browser storage:</p>
         <ul>
-          <li><strong>Lanyard WebSocket</strong> (<code>wss://api.lanyard.rest/socket</code>) &mdash; Displays the publisher&rsquo;s live public Discord presence (read-only; never reads visitor Discord accounts).</li>
-          <li><strong>GitHub &amp; GitHub CDN</strong> (<code>avatars.githubusercontent.com</code>, <code>github.com</code>) &mdash; Serves the official Etherealmber organization avatar and repository links.</li>
-          <li><strong>Game Data &amp; Art Endpoints</strong> (<code>enka.network</code>, <code>akasha.cv</code>, <code>static.nanoka.cc</code>, <code>gi.yatta.moe</code>) &mdash; Serves character portraits, weapons, namecards, and public showcase stats for UID <code>675891424</code>.</li>
-          <li><strong>Abacus Counting API</strong> (<code>abacus.jasoncameron.dev</code>) &mdash; Anonymous numeric profile-view counter seeded from the public <code>guns.lol/loxdpsy</code> view baseline (no personal data or tracking cookies; increments once per browser tab session with <code>no-referrer</code>).</li>
-          <li><strong>Genshin Impact Wiki &amp; Freesound Media CDNs</strong> (<code>static.wikia.nocookie.net</code>, <code>cdn.freesound.org</code>) &mdash; Serves public wiki artwork, streams official Paimon EN companion voice lines on the Genshin loading screen &amp; page, and on desktop transitions streams Skirk&rsquo;s EN/JP combat voice lines plus CC0 glass-shatter/sub-bass SFX (sent with <code>no-referrer</code>; muteable anytime via the SFX button).</li>
-          <li><strong>Google Fonts</strong> (<code>fonts.googleapis.com</code> / <code>fonts.gstatic.com</code>) &mdash; Loads display and Cyrillic typography (including <em>Cinzel</em>, <em>Philosopher</em>, <em>Marcellus</em>, <em>Noto Sans</em>, <em>JetBrains Mono</em>).</li>
+          <li><code>loxdpsy_theme_v1</code>, <code>loxdpsy_sfx_v1</code>, <code>loxdpsy_skirk_vo_v1</code> &amp; <code>loxdpsy_asta_vo_v1</code> &mdash; Night/Dawn theme, global SFX mute toggle, Skirk voice language (EN/JP), and Asta voice language preference.</li>
+          <li><code>loxdpsy_views_cache_v1</code> &amp; <code>sessionStorage: loxdpsy_view_counted_v1</code> &mdash; Caches the anonymous profile-view number locally and deduplicates reloads within the same tab session.</li>
+          <li><code>loxdpsy_adv_paper_v1</code>, <code>loxdpsy_fav_chars_v1</code>, <code>loxdpsy_resin_v1</code>, <code>loxdpsy_wishes_v1</code>, <code>loxdpsy_dps_v2</code>, <code>loxdpsy_trackers_v1</code>, <code>loxdpsy_reset_chk_v1</code>, <code>loxdpsy_folio_v1</code> &mdash; Adventurer&rsquo;s Handbook parchment tone, favorites, resin/wish/DPS calculators, trackers, checklist, and personal field notes.</li>
+        </ul>
+        <p>Clear these anytime via your browser&rsquo;s site-storage / clear-site-data controls.</p>
+        <h4>Third-Party Network Requests</h4>
+        <p>Loading external images, fonts, audio streams, or clicking an official video sends standard direct HTTP requests from your browser (exposing IP address and User-Agent per normal web protocols, with <code>referrerpolicy=&quot;no-referrer&quot;</code> applied across external media assets) to their respective providers:</p>
+        <ul>
+          <li><strong>Black Clover Official &amp; Press Image CDNs</strong> (<code>bclover.jp</code>, <code>m.imageimg.net</code>) &mdash; Official 2nd Season key visuals, character renders (Asta &amp; Liebe), decorative textures, and Shueisha Vol. 1&ndash;38 covers (sent with <code>no-referrer</code>).</li>
+          <li><strong>Fandom Wiki Media CDN</strong> (<code>static.wikia.nocookie.net</code>) &mdash; Public wiki artwork/manga frames (Genshin Impact &amp; Black Clover) and official Paimon / Skirk voice-over streams (sent with <code>no-referrer</code>).</li>
+          <li><strong>Anime Voice Clip Hosts</strong> (<code>www.myinstants.com</code>, <code>animeclipsraw.fr</code>) &mdash; Streams real Japanese Asta anime voice cuts and the <em>Black Rover</em> drop on user interaction (sent with <code>no-referrer</code>; muteable anytime).</li>
+          <li><strong>YouTube Privacy-Enhanced Embeds</strong> (<code>i.ytimg.com</code> thumbnails; <code>www.youtube-nocookie.com</code> on click only) &mdash; Serves official Crunchyroll &amp; <code>bclover.jp</code> 2nd Season clips subject to Google/YouTube&rsquo;s privacy policy once opened.</li>
+          <li><strong>Freesound CC0 Media CDN</strong> (<code>cdn.freesound.org</code>) &mdash; Streams Public Domain (CC0) glass-shatter, bass-drop, and steel sword-strike samples for transition &amp; slash SFX (sent with <code>no-referrer</code>).</li>
+          <li><strong>Discord Live Presence</strong> (<code>wss://api.lanyard.rest/socket</code>, <code>dcdn.dstn.to</code>) &mdash; Read-only display of the publisher&rsquo;s public Discord status (never reads visitor Discord accounts).</li>
+          <li><strong>Profile Views &amp; Game Data</strong> (<code>guns.lol/loxdpsy</code> synced via GitHub Actions, <code>enka.network</code>, <code>akasha.cv</code>, <code>static.nanoka.cc</code>, <code>gi.yatta.moe</code>, optional <code>abacus.jasoncameron.dev</code>).</li>
+          <li><strong>GitHub CDN &amp; Google Fonts</strong> (<code>avatars.githubusercontent.com</code>, <code>fonts.googleapis.com</code>, <code>fonts.gstatic.com</code>) &mdash; Serves organization avatars and typography (<em>Cinzel</em>, <em>Philosopher</em>, <em>Marcellus</em>, <em>Fraunces</em>, <em>Kolker Brush</em>, <em>Noto Serif JP</em>, <em>Noto Sans</em>, <em>JetBrains Mono</em>).</li>
         </ul>
       </div>
       <div id="legal-pane-disclaimer" role="tabpanel" hidden>
+        <h4>Non-Affiliation &amp; Black Clover IP Notice</h4>
+        <p>The Asta &amp; Liebe dedication page is an unofficial, non-commercial fan project and is <strong>not affiliated with, endorsed by, sponsored by, or approved by Y&umacr;ki Tabata, Shueisha Inc., TV Tokyo Corporation, Studio Pierrot, Avex Pictures, Crunchyroll, or the Black Clover Production Committee</strong>. <em>Black Clover</em>, Asta, Liebe, The Black Bulls emblem, 2nd Season visuals, manga covers (Vol. 1&ndash;38), character renders, and terminology (<em>Anti-Magic</em>, <em>Five-Leaf Clover</em>, <em>Devil Union / Unite</em>, <em>True Devil Union</em>, <em>Zetten</em>, <em>Infinite Slash: Equinox</em>) remain the sole intellectual property of <strong>&copy; Y&umacr;ki Tabata / Shueisha, TV Tokyo, Black Clover Project</strong>. Its dark crimson-and-gold color motif is a non-commercial visual homage to the official site (<a href="https://bclover.jp/" target="_blank" rel="noopener noreferrer">bclover.jp</a>).</p>
         <h4>Non-Affiliation &amp; HoYoverse IP Notice</h4>
-        <p>This website is an unofficial, non-commercial fan project and is <strong>not affiliated with, endorsed by, sponsored by, or approved by HoYoverse / COGNOSPHERE PTE. LTD. / miHoYo</strong>. <em>Genshin Impact</em>, Paimon motifs, character names, emblems, splash artwork, weapons, namecards, game skill terminology (including <em>Havoc: Ruin</em>, <em>Havoc: Extinction</em>, <em>Seven-Phase Flash</em>, and <em>Void Rifts</em>), and Teyvat lore remain the sole intellectual property of HoYoverse / COGNOSPHERE PTE. LTD.</p>
-        <h4>Character Voice Lines &amp; Transition Audio</h4>
-        <p>The Genshin loading screen / hub and desktop-only Skirk <em>Havoc: Ruin</em> transition display brief quote excerpts and stream official voice-over clips directly from the public <em>Genshin Impact Wiki</em> media CDN (<code>static.wikia.nocookie.net</code>; Paimon EN companion &amp; dialogue voice-overs; Skirk EN: Cat Protano, JP: Noto Mamiko) strictly for non-commercial fan appreciation &mdash; zero AI-synthesized voices are used. <strong>No copyrighted HoYoverse audio files are stored or redistributed inside this repository</strong>, and all character voice rights remain with HoYoverse / COGNOSPHERE PTE. LTD. The layered glass-shatter and sub-bass impact recordings are Creative Commons 0 (CC0 / Public Domain) samples streamed from Freesound with a local Web Audio fallback.</p>
+        <p>The Genshin Impact &amp; Skirk sections are unofficial, non-commercial fan pages and are <strong>not affiliated with, endorsed by, sponsored by, or approved by HoYoverse / COGNOSPHERE PTE. LTD. / miHoYo</strong>. <em>Genshin Impact</em>, Paimon, Skirk, splash artwork, weapons, namecards, skills (<em>Havoc: Ruin</em>, <em>Seven-Phase Flash</em>, <em>Void Rifts</em>), and Teyvat lore remain the sole property of HoYoverse / COGNOSPHERE PTE. LTD.</p>
+        <h4>Zero-AI Media &amp; Official Cast Audio Notice</h4>
+        <p><strong>Zero AI-generated artwork and zero AI-cloned or synthesized character voices are used anywhere on this site.</strong> All images are official game/anime/manga releases, and all character voice clips and embedded scenes feature the real voice actors: <strong>Asta</strong> (EN: Dallas Reid, JP: Gakuto Kajiwara), <strong>Liebe</strong> (EN: Bryce Papenbrook, JP: Nobuhiko Okamoto / shadow: Kenichir&omacr; Matsuda), <strong>Skirk</strong> (EN: Cat Protano, JP: Noto Mamiko), and <strong>Paimon</strong> (EN). <strong>No copyrighted voice files or video clips are hosted in this repository</strong>; brief excerpts stream directly from public hosts with rightsholder attribution, and any embedded scenes play exclusively through official YouTube uploads.</p>
         <h4>Strict Brand Separation: Atlas Commerce vs. Atlas Translation</h4>
         <p>Despite sharing the word &ldquo;Atlas,&rdquo; <strong>Atlas Translation</strong> (<a href="https://github.com/loxdpsy/AT" target="_blank" rel="noopener noreferrer">loxdpsy/AT</a>, MPL-2.0) and <strong>Atlas Commerce</strong> (<a href="https://github.com/Etherealmber/atlas-commerce" target="_blank" rel="noopener noreferrer">Etherealmber/atlas-commerce</a>, MIT) are <strong>completely separate projects</strong> with distinct logos, repositories, licenses, loading screens, and scopes.</p>
-        <h4>Accuracy, Preview Info &amp; Community Credits</h4>
-        <p>Countdown timers, DPS calculations, and preview character notes are provided &ldquo;as is&rdquo; with no warranty of accuracy and may change with live game updates. Credits:</p>
+        <h4>Accuracy, Spoilers &amp; Credits</h4>
+        <p>The Asta page includes canonical progression through the 2026 manga finale (Chapters 392&ndash;393 / Volume 38) and TV Anime 2nd Season. Countdown timers, DPS math, and fan notes are provided &ldquo;as is&rdquo; with no warranty of accuracy. Third-party credits:</p>
         <ul>
-          <li>Public showcase &amp; artifact sync: <a href="https://enka.network/u/675891424/" target="_blank" rel="noopener noreferrer">Enka.Network</a> (UID <code>675891424</code>).</li>
-          <li>Leaderboard rankings &amp; CV math: <a href="https://akasha.cv/profile/675891424" target="_blank" rel="noopener noreferrer">Akasha System</a> (<code>loxd_psy</code>).</li>
-          <li>Voice-line clips &amp; lore reference: <a href="https://genshin-impact.fandom.com/wiki/Skirk/Voice-Overs" target="_blank" rel="noopener noreferrer">Genshin Impact Wiki (Fandom)</a> (CC-BY-SA text; game assets &copy; HoYoverse).</li>
-          <li>CC0 shatter &amp; impact SFX (<a href="https://freesound.org/" target="_blank" rel="noopener noreferrer">Freesound</a>, Public Domain): <code>Greg_Surr</code> (Glass Shatter 1), <code>bevibeldesign</code> (Slow Motion Glass Shatter), <code>AlexLane</code> (Synth Bass Drop Impact), <code>C_Rogers</code> (Glass Shattering Hit).</li>
-          <li><em>Atlas Translation</em> upstream base: <strong>TWP &ndash; Translate Web Pages</strong> by <a href="https://github.com/FilipePS" target="_blank" rel="noopener noreferrer">FilipePS</a> (MPL-2.0).</li>
-          <li>Elemental &amp; stat SVG icons: <code>frzyc/genshin-optimizer</code> (MIT).</li>
-          <li>Social hub &amp; Discord status mirror: <a href="https://guns.lol/loxdpsy" target="_blank" rel="noopener noreferrer">guns.lol/loxdpsy</a> &amp; Lanyard API.</li>
+          <li>Official <em>Black Clover</em> 2nd Season visuals, renders &amp; covers: <a href="https://bclover.jp/" target="_blank" rel="noopener noreferrer">bclover.jp</a> (&copy; Y&umacr;ki Tabata / Shueisha, TV Tokyo, Black Clover Project).</li>
+          <li><em>Black Clover</em> lore &amp; manga/anime frame references: <a href="https://blackclover.fandom.com/wiki/Asta" target="_blank" rel="noopener noreferrer">Black Clover Wiki (Fandom)</a> (CC-BY-SA text; official frames belong to respective copyright holders).</li>
+          <li>Official video scenes embedded via YouTube (<code>youtube-nocookie.com</code>): Crunchyroll, Crunchyroll Dubs &amp; official Black Clover TV Anime channel.</li>
+          <li>Genshin showcase &amp; leaderboards: <a href="https://enka.network/u/675891424/" target="_blank" rel="noopener noreferrer">Enka.Network</a> &amp; <a href="https://akasha.cv/profile/675891424" target="_blank" rel="noopener noreferrer">Akasha System</a> (UID <code>675891424</code> / <code>loxd_psy</code>).</li>
+          <li>Genshin voice references: <a href="https://genshin-impact.fandom.com/wiki/Skirk/Voice-Overs" target="_blank" rel="noopener noreferrer">Genshin Impact Wiki (Fandom)</a> (CC-BY-SA text; &copy; HoYoverse).</li>
+          <li>CC0 Public Domain SFX (<a href="https://freesound.org/" target="_blank" rel="noopener noreferrer">Freesound</a>): <code>Greg_Surr</code> (Glass Shatter 1, #203368), <code>bevibeldesign</code> (Slow Motion Glass Shatter, #554565), <code>AlexLane</code> (Synth Bass Drop Impact, #475005), <code>C_Rogers</code> (Glass Shattering Hit, #349905), and <code>Merrick079</code> (Sword sound 2, #568169).</li>
+          <li><em>Atlas Translation</em> base: <strong>TWP &ndash; Translate Web Pages</strong> by <a href="https://github.com/FilipePS" target="_blank" rel="noopener noreferrer">FilipePS</a> (MPL-2.0); Elemental SVGs: <code>frzyc/genshin-optimizer</code> (MIT).</li>
+          <li>Social profile views &amp; live status: <a href="https://guns.lol/loxdpsy" target="_blank" rel="noopener noreferrer">guns.lol/loxdpsy</a> &amp; Lanyard API.</li>
         </ul>
       </div>
     </div>
@@ -42723,17 +42892,30 @@ const CONFIG = {
 
     // Real verified direct audio URLs (ZERO AI speech!)
     let customAudioUrl = null;
+    const localRepoAudio = { unite: false, liebe: false };
+    const ASTA_VO_LANG_KEY = 'loxdpsy_asta_vo_v1';
+
+    // Verified CC0 Public Domain Freesound HQ previews (layered w/ WebAudio — zero AI)
+    const BC_CC0_SFX = {
+      crack:   'https://cdn.freesound.org/previews/203/203368_3569783-hq.mp3',
+      shatter: 'https://cdn.freesound.org/previews/554/554565_8198141-hq.mp3',
+      tail:    'https://cdn.freesound.org/previews/349/349905_4557960-hq.mp3',
+      subDrop: 'https://cdn.freesound.org/previews/475/475005_2617886-hq.mp3',
+      sword:   'https://cdn.freesound.org/previews/568/568169_12735833-hq.mp3'
+    };
+
     const BC_VOICES = {
       'asta-unite': {
         speaker: 'ASTA × LIEBE · UNITE!',
         ava: 'https://bclover.jp/assets/img/character/thum/main/asta.png',
         line: '“UNITE!! Surpass your limits right here, right now!!”',
-        sub: '悪魔同化（ユナイト）!! · Real battle roar + live Unite FX',
+        sub: '悪魔同化（ユナイト）!! · Real battle roar + Devil Union FX',
         urls: [
-          'assets/audio/asta-unite.mp3',
           'https://www.myinstants.com/media/sounds/trimmedaudio3.mp3',
           'https://www.myinstants.com/media/sounds/asta-madada.mp3'
         ],
+        localKey: 'unite',
+        localPath: 'assets/audio/asta-unite.mp3',
         fx: 'unite'
       },
       'asta-madada': {
@@ -42764,6 +42946,18 @@ const CONFIG = {
           'https://www.myinstants.com/media/sounds/asta-madada.mp3'
         ]
       },
+      'asta-cut2': {
+        speaker: 'ASTA · RAW ANIME CUT #2',
+        ava: 'https://bclover.jp/assets/img/character/thum/main/asta.png',
+        line: '“My magic is never giving up!!”',
+        sub: 'CV: Gakuto Kajiwara · Raw anime batch w/ MyInstants failover',
+        urls: [
+          'https://animeclipsraw.fr/Download/9728/?tmstv=1796552821',
+          'https://animeclipsraw.fr/Download/9730/?tmstv=1796552821',
+          'https://animeclipsraw.fr/Download/9732/?tmstv=1796552821',
+          'https://www.myinstants.com/media/sounds/trimmedaudio3.mp3'
+        ]
+      },
       'black-rover': {
         speaker: 'BLACK CLOVER · THEME DROP',
         ava: 'https://bclover.jp/assets/img/character/thum/main/asta.png',
@@ -42776,20 +42970,36 @@ const CONFIG = {
         ava: 'https://bclover.jp/assets/img/character/thum/main/liebe.png',
         line: '“Within a fifth leaf resides a devil... Devil Union — let’s go, Asta.”',
         sub: '五つ葉のクローバーには、悪魔が棲む――。 · Grimoire Resonance',
-        isLiebe: true
+        isLiebe: true,
+        localKey: 'liebe',
+        localPath: 'assets/audio/liebe-voice.mp3'
       }
     };
 
-    const LIEBE_QUOTES = [
-      '“Devil Union — let’s go, Asta.”',
-      '“Within a fifth leaf resides a devil...”',
-      '“Contract of equals. I’ll make you the Wizard King.”'
+    const LIEBE_WHISPERS = [
+      { tag: 'LIEBE × ASTA · DEVIL UNION', line: '“Unite! Devil Union — let’s go, Asta.”', sub: '悪魔同化（ユナイト）――行くぞ、アスタ。' },
+      { tag: 'FIVE-LEAF GRIMOIRE · ANTI-MAGIC', line: '“Within a fifth leaf resides a devil.”', sub: '五つ葉のクローバーには、悪魔が棲む――。' },
+      { tag: 'ASTA · BLACK BULLS / 29TH WIZARD KING', line: '“My magic is never giving up!!”', sub: '諦めないのが、俺の魔法だ!!' },
+      { tag: 'DEMON-SLASHER · ZETTEN', line: '“Surpass your limits. Slice fate open!”', sub: '今ここで、限界を超えろ――絶天。' }
     ];
 
-    let activeAudio = null;
+    // Separate retention Sets (mirrors Skirk activeSkirkAudios):
+    // Voice lines are never GC'd mid-word and never interrupted by layered SFX!
+    const activeAstaAudios = new Set();
+    const activeAstaSfxAudios = new Set();
+    const activeAstaSfxTimers = new Set();
+    let voicePlayGen = 0;
     let activeVoBtn = null;
-    let toastTimer = null;
+    let lastVoiceId = 'asta-madada';
+    let toastHideTimer = null;
+    let voSafetyTimer = null;
+    let warmedOnce = false;
+    let probedLocalOnce = false;
     let voLangPref = 'en';
+    try {
+      const savedVo = localStorage.getItem(ASTA_VO_LANG_KEY);
+      if (savedVo === 'en' || savedVo === 'jp') voLangPref = savedVo;
+    } catch {}
     let currentVis = 'asta';
     let currentChara = 'asta';
     let currentForm = 'wizard-king';
@@ -42806,188 +43016,903 @@ const CONFIG = {
       } catch { return null; }
     }
 
-    // WebAudio Anti-Magic resonance & blade impact SFX (not AI speech)
-    function playAntiMagicSfx(kind) {
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-      try {
-        const now = ctx.currentTime;
-        const master = ctx.createGain();
-        master.gain.setValueAtTime(kind === 'loader' ? 0.16 : 0.24, now);
-        master.connect(ctx.destination);
-
-        const sub = ctx.createOscillator();
-        const subG = ctx.createGain();
-        sub.type = 'sawtooth';
-        sub.frequency.setValueAtTime(kind === 'zetten' ? 140 : 92, now);
-        sub.frequency.exponentialRampToValueAtTime(28, now + (kind === 'loader' ? 0.42 : 0.48));
-        const lp = ctx.createBiquadFilter();
-        lp.type = 'lowpass';
-        lp.frequency.setValueAtTime(260, now);
-        lp.frequency.exponentialRampToValueAtTime(60, now + 0.42);
-        subG.gain.setValueAtTime(0.001, now);
-        subG.gain.linearRampToValueAtTime(0.75, now + 0.02);
-        subG.gain.exponentialRampToValueAtTime(0.001, now + (kind === 'loader' ? 0.45 : 0.52));
-        sub.connect(lp); lp.connect(subG); subG.connect(master);
-        sub.start(now); sub.stop(now + 0.55);
-
-        if (kind !== 'loader') {
-          const len = Math.floor(ctx.sampleRate * 0.30);
-          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-          const data = buf.getChannelData(0);
-          for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
-          const noise = ctx.createBufferSource();
-          noise.buffer = buf;
-          const bp = ctx.createBiquadFilter();
-          bp.type = 'bandpass';
-          bp.Q.setValueAtTime(kind === 'equinox' ? 5.2 : 2.8, now);
-          bp.frequency.setValueAtTime(2600, now);
-          bp.frequency.exponentialRampToValueAtTime(260, now + 0.28);
-          const nG = ctx.createGain();
-          nG.gain.setValueAtTime(0.58, now);
-          nG.gain.exponentialRampToValueAtTime(0.001, now + 0.30);
-          noise.connect(bp); bp.connect(nG); nG.connect(master);
-          noise.start(now);
-        }
-      } catch {}
+    function createBcAudio(url, vol, rate) {
+      const a = new Audio();
+      try { a.referrerPolicy = 'no-referrer'; } catch {}
+      a.preload = 'auto';
+      a.volume = Math.max(0, Math.min(1, vol == null ? 0.94 : vol));
+      if (rate && rate !== 1) {
+        try { a.playbackRate = rate; a.preservesPitch = false; } catch {}
+      }
+      a.src = url;
+      return a;
     }
 
-    function showVoToast(clip, note) {
+    function playCc0Layer(url, vol, rate, delayMs) {
+      if (!isSfxOn() || typeof Audio === 'undefined' || !url) return;
+      const fire = () => {
+        if (!isSfxOn()) return;
+        try {
+          const a = createBcAudio(url, vol, rate);
+          activeAstaSfxAudios.add(a);
+          const done = () => { activeAstaSfxAudios.delete(a); };
+          a.addEventListener('ended', done, { once: true });
+          a.addEventListener('error', done, { once: true });
+          const p = a.play();
+          if (p && typeof p.catch === 'function') p.catch(done);
+        } catch {}
+      };
+      if (delayMs > 0) {
+        const t = setTimeout(() => { activeAstaSfxTimers.delete(t); fire(); }, delayMs);
+        activeAstaSfxTimers.add(t);
+      } else { fire(); }
+    }
+
+    function stopAstaSfxLayers() {
+      activeAstaSfxTimers.forEach((t) => clearTimeout(t));
+      activeAstaSfxTimers.clear();
+      activeAstaSfxAudios.forEach((a) => { try { a.pause(); a.currentTime = 0; } catch {} });
+      activeAstaSfxAudios.clear();
+    }
+
+    function warmAstaAudio() {
+      if (warmedOnce || typeof Audio === 'undefined') return;
+      warmedOnce = true;
+      [
+        'https://www.myinstants.com/media/sounds/asta-madada.mp3',
+        'https://www.myinstants.com/media/sounds/trimmedaudio3.mp3',
+        BC_CC0_SFX.subDrop,
+        BC_CC0_SFX.shatter,
+        BC_CC0_SFX.sword
+      ].forEach((u) => {
+        try {
+          const a = new Audio();
+          try { a.referrerPolicy = 'no-referrer'; } catch {}
+          a.preload = 'metadata';
+          a.src = u;
+        } catch {}
+      });
+      if (!probedLocalOnce && typeof fetch === 'function' && location && location.protocol && location.protocol.startsWith('http')) {
+        probedLocalOnce = true;
+        fetch('assets/audio/asta-unite.mp3', { method: 'HEAD' }).then((r) => { if (r && r.ok) localRepoAudio.unite = true; }).catch(() => {});
+        fetch('assets/audio/liebe-voice.mp3', { method: 'HEAD' }).then((r) => { if (r && r.ok) localRepoAudio.liebe = true; }).catch(() => {});
+      }
+    }
+
+    // BlackCloverSFX — Authentic Asta & Liebe Anti-Magic WebAudio + CC0 Engine (zero AI speech)
+    function makeNoiseBuf(ctx, durSec, shapeFn) {
+      const len = Math.max(64, Math.floor(ctx.sampleRate * durSec));
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        const u = i / len;
+        data[i] = (Math.random() * 2 - 1) * (shapeFn ? shapeFn(u) : (1 - u));
+      }
+      return buf;
+    }
+
+    function synthSlash(ctx, dest, t, f0, f1, dur, vol, qVal) {
+      const src = ctx.createBufferSource();
+      src.buffer = makeNoiseBuf(ctx, dur, (u) => Math.sin(Math.min(1, u * 6) * Math.PI * 0.5) * Math.pow(1 - u, 1.35));
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.Q.setValueAtTime(qVal || 4.2, t);
+      bp.frequency.setValueAtTime(f0, t);
+      bp.frequency.exponentialRampToValueAtTime(Math.max(90, f1), t + dur);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.014);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      src.connect(bp); bp.connect(g); g.connect(dest);
+      src.start(t);
+
+      const ring = ctx.createOscillator();
+      const rg = ctx.createGain();
+      ring.type = 'triangle';
+      ring.frequency.setValueAtTime(f0 * 0.55, t);
+      ring.frequency.exponentialRampToValueAtTime(Math.max(180, f1 * 0.9), t + dur * 0.85);
+      rg.gain.setValueAtTime(0.001, t);
+      rg.gain.linearRampToValueAtTime(vol * 0.28, t + 0.008);
+      rg.gain.exponentialRampToValueAtTime(0.0008, t + dur * 0.85);
+      ring.connect(rg); rg.connect(dest);
+      ring.start(t); ring.stop(t + dur);
+    }
+
+    function synthCrackle(ctx, dest, t0, count, spanSec, vol) {
+      for (let i = 0; i < count; i++) {
+        const t = t0 + (i / Math.max(1, count)) * spanSec + Math.random() * 0.024;
+        const d = 0.022 + Math.random() * 0.030;
+        const s = ctx.createBufferSource();
+        s.buffer = makeNoiseBuf(ctx, d, (u) => Math.pow(1 - u, 2.2));
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(1900 + Math.random() * 3400, t);
+        bp.Q.setValueAtTime(5.5, t);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(vol * (0.55 + Math.random() * 0.6), t);
+        g.gain.exponentialRampToValueAtTime(0.0008, t + d);
+        s.connect(bp); bp.connect(g); g.connect(dest);
+        s.start(t);
+      }
+    }
+
+    function synthSub(ctx, dest, t, f0, f1, dur, vol, oscType) {
+      const o = ctx.createOscillator();
+      const lp = ctx.createBiquadFilter();
+      const g = ctx.createGain();
+      o.type = oscType || 'sawtooth';
+      o.frequency.setValueAtTime(f0, t);
+      o.frequency.exponentialRampToValueAtTime(Math.max(22, f1), t + dur);
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(f0 * 3.1, t);
+      lp.frequency.exponentialRampToValueAtTime(58, t + dur);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.018);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(lp); lp.connect(g); g.connect(dest);
+      o.start(t); o.stop(t + dur + 0.03);
+    }
+
+    const BlackCloverSFX = {
+      riftOpen() {
+        const ctx = getAudioCtx();
+        if (ctx) {
+          try {
+            const now = ctx.currentTime;
+            const m = ctx.createGain();
+            m.gain.setValueAtTime(0.28, now);
+            m.connect(ctx.destination);
+            const vac = ctx.createOscillator(), vlp = ctx.createBiquadFilter(), vg = ctx.createGain();
+            vac.type = 'sawtooth';
+            vac.frequency.setValueAtTime(42, now);
+            vac.frequency.exponentialRampToValueAtTime(168, now + 0.54);
+            vlp.type = 'lowpass';
+            vlp.frequency.setValueAtTime(140, now);
+            vlp.frequency.exponentialRampToValueAtTime(980, now + 0.54);
+            vg.gain.setValueAtTime(0.001, now);
+            vg.gain.linearRampToValueAtTime(0.52, now + 0.42);
+            vg.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+            vac.connect(vlp); vlp.connect(vg); vg.connect(m);
+            vac.start(now); vac.stop(now + 0.60);
+            synthSlash(ctx, m, now + 0.03, 2800, 320, 0.16, 0.55, 3.6);
+            synthSlash(ctx, m, now + 0.13, 3600, 420, 0.14, 0.50, 4.8);
+            synthSlash(ctx, m, now + 0.24, 3200, 260, 0.17, 0.58, 4.2);
+            synthSlash(ctx, m, now + 0.35, 4400, 480, 0.14, 0.52, 5.4);
+            synthCrackle(ctx, m, now + 0.06, 11, 0.48, 0.34);
+          } catch {}
+        }
+        playCc0Layer(BC_CC0_SFX.sword, 0.28, 0.88, 25);
+        playCc0Layer(BC_CC0_SFX.crack, 0.32, 0.78, 290);
+      },
+      riftShatter() {
+        const ctx = getAudioCtx();
+        if (ctx) {
+          try {
+            const now = ctx.currentTime;
+            const m = ctx.createGain();
+            m.gain.setValueAtTime(0.32, now);
+            m.connect(ctx.destination);
+            synthSub(ctx, m, now, 128, 24, 0.72, 0.90, 'sawtooth');
+            synthSub(ctx, m, now, 86, 28, 0.56, 0.75, 'sine');
+            const burst = ctx.createBufferSource();
+            burst.buffer = makeNoiseBuf(ctx, 0.36, (u) => Math.pow(1 - u, 1.9));
+            const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.setValueAtTime(1100, now);
+            const bg = ctx.createGain(); bg.gain.setValueAtTime(0.55, now); bg.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+            burst.connect(hp); hp.connect(bg); bg.connect(m);
+            burst.start(now);
+            synthCrackle(ctx, m, now + 0.04, 14, 0.55, 0.36);
+          } catch {}
+        }
+        playCc0Layer(BC_CC0_SFX.subDrop, 0.48, 0.82, 0);
+        playCc0Layer(BC_CC0_SFX.shatter, 0.40, 0.84, 10);
+        playCc0Layer(BC_CC0_SFX.tail, 0.24, 0.88, 95);
+      },
+      unite() {
+        const ctx = getAudioCtx();
+        if (ctx) {
+          try {
+            const now = ctx.currentTime;
+            const m = ctx.createGain(); m.gain.setValueAtTime(0.30, now); m.connect(ctx.destination);
+            synthSub(ctx, m, now + 0.05, 138, 26, 0.68, 0.92, 'sawtooth');
+            [110, 130.81, 164.81].forEach((f, idx) => {
+              const o = ctx.createOscillator(), g = ctx.createGain();
+              o.type = idx === 0 ? 'triangle' : 'sine';
+              o.frequency.setValueAtTime(f, now + 0.06);
+              o.frequency.exponentialRampToValueAtTime(f * 0.96, now + 0.62);
+              g.gain.setValueAtTime(0.001, now + 0.05);
+              g.gain.linearRampToValueAtTime(0.16, now + 0.08);
+              g.gain.exponentialRampToValueAtTime(0.0008, now + 0.65);
+              o.connect(g); g.connect(m); o.start(now + 0.05); o.stop(now + 0.68);
+            });
+            synthSlash(ctx, m, now + 0.02, 3100, 290, 0.24, 0.62, 3.8);
+            synthSlash(ctx, m, now + 0.14, 2600, 240, 0.22, 0.54, 4.1);
+            synthCrackle(ctx, m, now + 0.04, 12, 0.48, 0.38);
+          } catch {}
+        }
+        playCc0Layer(BC_CC0_SFX.subDrop, 0.42, 0.84, 30);
+        playCc0Layer(BC_CC0_SFX.sword, 0.30, 0.82, 0);
+      },
+      equinox() {
+        const ctx = getAudioCtx();
+        if (ctx) {
+          try {
+            const now = ctx.currentTime;
+            const m = ctx.createGain(); m.gain.setValueAtTime(0.28, now); m.connect(ctx.destination);
+            for (let i = 0; i < 6; i++) synthSlash(ctx, m, now + i * 0.058, 4600 - i * 240, 520 + i * 40, 0.15, 0.48, 7.2);
+            synthSub(ctx, m, now + 0.34, 110, 32, 0.38, 0.68, 'sine');
+            synthCrackle(ctx, m, now + 0.08, 9, 0.42, 0.28);
+          } catch {}
+        }
+        playCc0Layer(BC_CC0_SFX.sword, 0.28, 1.24, 0);
+        playCc0Layer(BC_CC0_SFX.crack, 0.28, 1.05, 310);
+      },
+      zetten() {
+        const ctx = getAudioCtx();
+        if (ctx) {
+          try {
+            const now = ctx.currentTime;
+            const m = ctx.createGain(); m.gain.setValueAtTime(0.32, now); m.connect(ctx.destination);
+            const inh = ctx.createBufferSource();
+            inh.buffer = makeNoiseBuf(ctx, 0.11, (u) => Math.pow(u, 2.2));
+            const bp = ctx.createBiquadFilter(); bp.type = 'bandpass';
+            bp.frequency.setValueAtTime(320, now); bp.frequency.exponentialRampToValueAtTime(2200, now + 0.10);
+            const ig = ctx.createGain(); ig.gain.setValueAtTime(0.45, now);
+            inh.connect(bp); bp.connect(ig); ig.connect(m); inh.start(now);
+            const hit = now + 0.11;
+            synthSub(ctx, m, hit, 195, 22, 0.66, 0.96, 'sawtooth');
+            synthSlash(ctx, m, hit, 5200, 180, 0.32, 0.78, 3.0);
+            synthCrackle(ctx, m, hit, 16, 0.50, 0.44);
+          } catch {}
+        }
+        playCc0Layer(BC_CC0_SFX.subDrop, 0.48, 0.76, 105);
+        playCc0Layer(BC_CC0_SFX.shatter, 0.30, 0.94, 110);
+      },
+      divider() {
+        const ctx = getAudioCtx();
+        if (ctx) {
+          try {
+            const now = ctx.currentTime;
+            const m = ctx.createGain(); m.gain.setValueAtTime(0.30, now); m.connect(ctx.destination);
+            synthSub(ctx, m, now, 98, 24, 0.62, 0.88, 'sawtooth');
+            synthSlash(ctx, m, now, 1650, 130, 0.36, 0.74, 2.2);
+            synthSlash(ctx, m, now + 0.10, 2200, 190, 0.28, 0.52, 2.9);
+            synthCrackle(ctx, m, now + 0.04, 8, 0.34, 0.28);
+          } catch {}
+        }
+        playCc0Layer(BC_CC0_SFX.sword, 0.36, 0.68, 0);
+      },
+      swordDraw() {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          const m = ctx.createGain(); m.gain.setValueAtTime(0.18, now); m.connect(ctx.destination);
+          synthSlash(ctx, m, now, 3400, 1450, 0.22, 0.52, 8.5);
+          synthSub(ctx, m, now, 110, 48, 0.18, 0.28, 'sine');
+        } catch {}
+      },
+      grimoireTick() {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(480, now); o.frequency.exponentialRampToValueAtTime(160, now + 0.045);
+          g.gain.setValueAtTime(0.085, now); g.gain.exponentialRampToValueAtTime(0.0008, now + 0.05);
+          o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.055);
+        } catch {}
+      },
+      play(kind) { if (typeof this[kind] === 'function') this[kind](); else this.unite(); }
+    };
+    window.BlackCloverSFX = BlackCloverSFX;
+
+    // Toast & Zero-Cutoff Voice Engine
+    function fmtTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return '0:00';
+      const s = Math.floor(sec);
+      return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    }
+
+    function setToastProgress(cur, dur) {
+      const bar = byId('asta-toast-prog');
+      const tm = byId('asta-toast-time');
+      if (bar) bar.style.width = ((Number.isFinite(dur) && dur > 0) ? Math.max(0, Math.min(100, (cur / dur) * 100)) : 0).toFixed(1) + '%';
+      if (tm) tm.textContent = (Number.isFinite(dur) && dur > 0) ? (fmtTime(cur) + ' / ' + fmtTime(dur)) : '';
+    }
+
+    function showVoToast(clip, note, autoHideMs) {
       const toast = byId('asta-vo-toast');
       if (!toast) return;
-      const ava = byId('asta-toast-ava');
-      const spk = byId('asta-toast-speaker');
-      const line = byId('asta-toast-line');
-      const sub = byId('asta-toast-sub');
-      const eq = byId('asta-toast-eq');
+      const ava = byId('asta-toast-ava'), spk = byId('asta-toast-speaker'), line = byId('asta-toast-line'), sub = byId('asta-toast-sub'), eq = byId('asta-toast-eq');
       if (ava) ava.src = clip.ava;
       if (spk) spk.textContent = clip.speaker;
       if (line) line.textContent = clip.line;
       if (sub) sub.textContent = clip.sub + (note ? ' · ' + note : '');
-      if (eq && eq.classList) eq.classList.toggle('is-playing', isSfxOn());
+      if (eq && eq.classList) eq.classList.toggle('is-playing', isSfxOn() && !autoHideMs);
       toast.hidden = false;
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { toast.hidden = true; }, 4800);
+      clearTimeout(toastHideTimer);
+      if (typeof autoHideMs === 'number' && autoHideMs > 0) {
+        toastHideTimer = setTimeout(() => { toast.hidden = true; }, autoHideMs);
+      }
     }
 
     function stopAstaAudio(hideToast) {
-      if (activeAudio) {
-        try { activeAudio.pause(); activeAudio.src = ''; } catch {}
-        activeAudio = null;
-      }
-      if (activeVoBtn && activeVoBtn.classList) {
-        activeVoBtn.classList.remove('is-playing');
-        activeVoBtn = null;
-      }
-      const eq = byId('asta-loader-eq');
-      if (eq && eq.classList) eq.classList.remove('is-playing');
+      voicePlayGen++;
+      clearTimeout(voSafetyTimer);
+      activeAstaAudios.forEach((a) => {
+        try { a.pause(); a.currentTime = 0; } catch {}
+      });
+      activeAstaAudios.clear();
+      if (hideToast) stopAstaSfxLayers();
+      if (activeVoBtn && activeVoBtn.classList) { activeVoBtn.classList.remove('is-playing'); activeVoBtn = null; }
+      const eq = byId('asta-toast-eq'); if (eq && eq.classList) eq.classList.remove('is-playing');
+      const leq = byId('asta-loader-eq'); if (leq && leq.classList) leq.classList.remove('is-playing');
       if (hideToast) {
-        clearTimeout(toastTimer);
-        const toast = byId('asta-vo-toast');
-        if (toast) toast.hidden = true;
+        clearTimeout(toastHideTimer);
+        const toast = byId('asta-vo-toast'); if (toast) toast.hidden = true;
+        setToastProgress(0, 0);
       }
     }
     window.__giStopAstaAudio = stopAstaAudio;
 
-    function playUrlChain(urls, idx, onOk, onAllFail) {
+    function playVoiceChain(urls, idx, gen, clip, onOk, onAllFail) {
+      if (gen !== voicePlayGen) return;
       if (!urls || idx >= urls.length || typeof Audio === 'undefined') {
         if (onAllFail) onAllFail();
         return;
       }
-      const a = new Audio();
-      a.referrerPolicy = 'no-referrer';
-      a.preload = 'auto';
-      a.volume = 0.88;
-      a.src = urls[idx];
-      activeAudio = a;
-      let done = false;
-      const failNext = () => {
-        if (done) return;
-        done = true;
-        if (activeAudio === a) activeAudio = null;
-        playUrlChain(urls, idx + 1, onOk, onAllFail);
+      const url = urls[idx];
+      const a = createBcAudio(url, 0.94, 1);
+      activeAstaAudios.add(a);
+
+      let settled = false;
+      let started = false;
+      let readyTimer = null;
+
+      const scheduleSafety = () => {
+        clearTimeout(voSafetyTimer);
+        if (gen !== voicePlayGen || settled) return;
+        const waitMs = (Number.isFinite(a.duration) && a.duration > 0)
+          ? Math.max(4500, Math.ceil((a.duration - (a.currentTime || 0) + 4.0) * 1000))
+          : 24000;
+        voSafetyTimer = setTimeout(() => {
+          if (gen !== voicePlayGen || settled) return;
+          if (a.ended || a.paused) finishClean();
+        }, waitMs);
       };
-      a.addEventListener('error', failNext, { once: true });
-      a.addEventListener('ended', () => {
-        if (activeAudio === a) activeAudio = null;
+
+      const finishClean = () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(readyTimer);
+        clearTimeout(voSafetyTimer);
+        activeAstaAudios.delete(a);
+        if (gen !== voicePlayGen) return;
         if (activeVoBtn && activeVoBtn.classList) { activeVoBtn.classList.remove('is-playing'); activeVoBtn = null; }
-        const eq = byId('asta-toast-eq');
-        if (eq && eq.classList) eq.classList.remove('is-playing');
-        const leq = byId('asta-loader-eq');
-        if (leq && leq.classList) leq.classList.remove('is-playing');
-      }, { once: true });
-      const p = a.play();
-      if (p && typeof p.then === 'function') {
-        p.then(() => { if (!done && onOk) onOk(urls[idx]); }).catch(failNext);
-      } else if (onOk) {
-        onOk(urls[idx]);
+        const eq = byId('asta-toast-eq'); if (eq && eq.classList) eq.classList.remove('is-playing');
+        const leq = byId('asta-loader-eq'); if (leq && leq.classList) leq.classList.remove('is-playing');
+        if (Number.isFinite(a.duration) && a.duration > 0) setToastProgress(a.duration, a.duration);
+        clearTimeout(toastHideTimer);
+        toastHideTimer = setTimeout(() => {
+          if (gen === voicePlayGen) {
+            const toast = byId('asta-vo-toast');
+            if (toast) toast.hidden = true;
+          }
+        }, 1800);
+      };
+
+      const failNext = () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(readyTimer);
+        clearTimeout(voSafetyTimer);
+        try { a.pause(); } catch {}
+        activeAstaAudios.delete(a);
+        if (gen !== voicePlayGen) return;
+        playVoiceChain(urls, idx + 1, gen, clip, onOk, onAllFail);
+      };
+
+      a.addEventListener('error', failNext, { once: true });
+      a.addEventListener('ended', finishClean, { once: true });
+      a.addEventListener('loadedmetadata', () => {
+        if (gen !== voicePlayGen || settled) return;
+        setToastProgress(a.currentTime || 0, a.duration);
+        scheduleSafety();
+      });
+      a.addEventListener('timeupdate', () => {
+        if (gen !== voicePlayGen || settled) return;
+        setToastProgress(a.currentTime || 0, a.duration);
+      });
+      a.addEventListener('waiting', () => { clearTimeout(voSafetyTimer); });
+      a.addEventListener('playing', () => { if (gen === voicePlayGen && !settled) scheduleSafety(); });
+
+      const triggerPlay = () => {
+        if (started || settled || gen !== voicePlayGen) return;
+        started = true;
+        clearTimeout(readyTimer);
+        try { a.currentTime = 0; } catch {}
+        const p = a.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            if (settled || gen !== voicePlayGen) {
+              try { a.pause(); } catch {}
+              activeAstaAudios.delete(a);
+              return;
+            }
+            scheduleSafety();
+            if (onOk) onOk(url);
+          }).catch(failNext);
+        } else {
+          scheduleSafety();
+          if (onOk) onOk(url);
+        }
+      };
+
+      if (a.readyState >= 2) triggerPlay();
+      else {
+        a.addEventListener('canplay', triggerPlay, { once: true });
+        readyTimer = setTimeout(triggerPlay, 380);
       }
     }
 
     function playAstaVoice(id, triggerBtn) {
       const clip = BC_VOICES[id];
       if (!clip) return;
+      lastVoiceId = id;
       if (typeof window.__giStopPaimonAudio === 'function') { try { window.__giStopPaimonAudio(true); } catch {} }
       if (typeof window.__giStopSkirkAudio === 'function') { try { window.__giStopSkirkAudio(); } catch {} }
       stopAstaAudio(false);
+      const gen = voicePlayGen;
 
-      if (triggerBtn && triggerBtn.classList) {
-        activeVoBtn = triggerBtn;
-        triggerBtn.classList.add('is-playing');
-      }
+      if (triggerBtn && triggerBtn.classList) { activeVoBtn = triggerBtn; triggerBtn.classList.add('is-playing'); }
+      setToastProgress(0, 0);
       if (clip.fx) triggerSlashFx(clip.fx, true);
 
       if (!isSfxOn()) {
-        showVoToast(clip, 'SFX muted');
+        showVoToast(clip, 'SFX muted', 3600);
+        if (activeVoBtn && activeVoBtn.classList) { activeVoBtn.classList.remove('is-playing'); activeVoBtn = null; }
         return;
       }
 
       if (clip.isLiebe) {
         const list = [];
         if (customAudioUrl) list.push(customAudioUrl);
-        list.push('assets/audio/liebe-voice.mp3');
+        if (localRepoAudio.liebe) list.push(clip.localPath);
+        if (!list.length) {
+          BlackCloverSFX.unite();
+          showVoToast(clip, 'Anti-Magic SFX', 4400);
+          setTimeout(() => {
+            if (gen === voicePlayGen && activeVoBtn && activeVoBtn.classList) {
+              activeVoBtn.classList.remove('is-playing');
+              activeVoBtn = null;
+            }
+          }, 720);
+          return;
+        }
         showVoToast(clip);
-        playUrlChain(list, 0, () => showVoToast(clip, 'Real Clip'), () => {
-          playAntiMagicSfx('loader');
-          if (activeVoBtn && activeVoBtn.classList) {
-            setTimeout(() => { if (activeVoBtn) activeVoBtn.classList.remove('is-playing'); }, 700);
-          }
+        playVoiceChain(list, 0, gen, clip, () => showVoToast(clip, 'Real Clip'), () => {
+          BlackCloverSFX.unite();
+          showVoToast(clip, 'Anti-Magic SFX', 4200);
         });
         return;
       }
 
-      const urls = customAudioUrl && id === 'asta-unite' ? [customAudioUrl, ...clip.urls] : clip.urls;
+      const urls = [];
+      if (customAudioUrl && id === 'asta-unite') urls.push(customAudioUrl);
+      if (clip.localKey && localRepoAudio[clip.localKey]) urls.push(clip.localPath);
+      if (clip.urls) urls.push(...clip.urls);
+
       showVoToast(clip);
-      playUrlChain(urls, 0, null, () => {
-        playAntiMagicSfx(clip.fx || 'unite');
-        showVoToast(clip, 'SFX fallback');
+      playVoiceChain(urls, 0, gen, clip, null, () => {
+        BlackCloverSFX.play(clip.fx || 'unite');
+        showVoToast(clip, 'SFX fallback', 4000);
       });
     }
     window.__giPlayAstaVoice = playAstaVoice;
 
-    // Anti-Magic Slash FX Overlay (Unite / Zetten / Equinox / Black Divider)
+    // Shared Anti-Magic Canvas Primitives
+    function makePrng(seed) {
+      let s = seed >>> 0;
+      return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+    }
+
+    function drawFiveLeafClover(ctx, x, y, r, rot, alpha, strokeCol, fillCol) {
+      if (alpha <= 0.005 || r <= 1) return;
+      ctx.save();
+      ctx.translate(x, y); ctx.rotate(rot);
+      ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+      ctx.beginPath();
+      for (let i = 0; i < 5; i++) {
+        const a = -Math.PI / 2 + (i * Math.PI * 2) / 5;
+        const lx = Math.cos(a) * r * 0.56, ly = Math.sin(a) * r * 0.56;
+        const p1 = a - 0.52, p2 = a + 0.52;
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(Math.cos(p1) * r * 0.86, Math.sin(p1) * r * 0.86, lx + Math.cos(p1) * r * 0.44, ly + Math.sin(p1) * r * 0.44, Math.cos(a) * r * 1.04, Math.sin(a) * r * 1.04);
+        ctx.bezierCurveTo(lx + Math.cos(p2) * r * 0.44, ly + Math.sin(p2) * r * 0.44, Math.cos(p2) * r * 0.86, Math.sin(p2) * r * 0.86, 0, 0);
+      }
+      if (fillCol) { ctx.fillStyle = fillCol; ctx.fill(); }
+      if (strokeCol) { ctx.strokeStyle = strokeCol; ctx.lineWidth = Math.max(1.2, r * 0.055); ctx.stroke(); }
+      ctx.restore();
+    }
+
+    function drawAntiMagicBolt(ctx, x0, y0, x1, y1, jagged, width, alpha, rng, branch) {
+      if (alpha <= 0.01) return;
+      const segs = 7, dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy) || 1;
+      const nx = -dy / len, ny = dx / len, pts = [[x0, y0]];
+      for (let i = 1; i < segs; i++) {
+        const u = i / segs, env = Math.sin(u * Math.PI);
+        const off = ((rng ? rng() : Math.random()) - 0.5) * 2 * jagged * env;
+        pts.push([x0 + dx * u + nx * off, y0 + dy * u + ny * off]);
+      }
+      pts.push([x1, y1]);
+      const st = (col, lw) => {
+        ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+        ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineJoin = 'miter'; ctx.lineCap = 'round'; ctx.stroke();
+      };
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+      st('rgba(255,34,40,0.48)', width * 4.2);
+      st('#C40002', width * 2.25);
+      st('#050102', width * 1.15);
+      st('rgba(255,244,236,0.88)', Math.max(0.8, width * 0.34));
+      if (branch && pts.length > 4) {
+        const b = pts[3], ang = Math.atan2(dy, dx) + ((rng ? rng() : Math.random()) > 0.5 ? 0.55 : -0.55), bl = len * 0.36;
+        drawAntiMagicBolt(ctx, b[0], b[1], b[0] + Math.cos(ang) * bl, b[1] + Math.sin(ang) * bl, jagged * 0.45, width * 0.58, alpha * 0.72, rng, false);
+      }
+      ctx.restore();
+    }
+
+    function drawBladeCleave(ctx, x, y, ang, len, prog, width, alpha, goldTint) {
+      if (alpha <= 0.01 || prog <= 0) return;
+      ctx.save();
+      ctx.translate(x, y); ctx.rotate(ang);
+      ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+      const x0 = -len * 0.5, x1 = x0 + len * prog, xm = (x0 + x1) * 0.5;
+      const taper = (hw, fill) => {
+        ctx.beginPath(); ctx.moveTo(x0, 0);
+        ctx.quadraticCurveTo(xm, -hw, x1, 0); ctx.quadraticCurveTo(xm, hw, x0, 0);
+        ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
+      };
+      taper(width * 2.4, 'rgba(6,1,2,0.88)');
+      taper(width * 1.45, goldTint ? 'rgba(216,179,76,0.85)' : 'rgba(196,0,2,0.92)');
+      taper(width * 0.82, '#ff3136');
+      taper(Math.max(1.2, width * 0.30), '#fff9f4');
+      ctx.restore();
+    }
+
+    function drawAntiMagicSpark(ctx, x, y, r, rot, color, alpha) {
+      if (alpha <= 0.01 || r <= 0.5) return;
+      ctx.save();
+      ctx.translate(x, y); ctx.rotate(rot);
+      ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(0, -r * 1.6); ctx.lineTo(r * 0.42, 0); ctx.lineTo(0, r * 1.6); ctx.lineTo(-r * 0.42, 0);
+      ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+
+    // Skirk-Style Fullscreen Anti-Magic Rift & Shatter Loader (#asta-loader-veil)
+    let loaderActive = false, loaderCleanup = null, loaderRaf = 0, loaderIdx = 0;
+
+    function playAstaLoader(onCommit) {
+      if (loaderActive && typeof loaderCleanup === 'function') loaderCleanup();
+      loaderActive = true;
+      if (typeof window.__giStopPaimonAudio === 'function') { try { window.__giStopPaimonAudio(true); } catch {} }
+      if (typeof window.__giStopSkirkAudio === 'function') { try { window.__giStopSkirkAudio(); } catch {} }
+
+      const canvas = byId('asta-rift-canvas'), whisper = byId('asta-rift-whisper');
+      const tagEl = byId('asta-rift-tag'), qEl = byId('asta-loader-quote'), subEl = byId('asta-rift-sub');
+      const fill = byId('asta-loader-bar-fill'), pctEl = byId('asta-loader-pct'), eq = byId('asta-loader-eq');
+
+      const wPick = LIEBE_WHISPERS[loaderIdx % LIEBE_WHISPERS.length];
+      loaderIdx++;
+      if (tagEl && tagEl.firstElementChild) tagEl.firstElementChild.textContent = wPick.tag;
+      if (qEl) qEl.textContent = wPick.line;
+      if (subEl) subEl.textContent = wPick.sub;
+      if (fill) fill.style.width = '0%';
+      if (pctEl) pctEl.textContent = '0%';
+
+      loaderEl.hidden = false;
+      loaderEl.setAttribute('aria-hidden', 'false');
+      if (whisper) { whisper.hidden = false; whisper.classList.remove('is-show'); }
+
+      if (isSfxOn()) {
+        if (eq && eq.classList) eq.classList.add('is-playing');
+        BlackCloverSFX.riftOpen();
+        if (customAudioUrl || localRepoAudio.liebe) {
+          const list = [];
+          if (customAudioUrl) list.push(customAudioUrl);
+          if (localRepoAudio.liebe) list.push('assets/audio/liebe-voice.mp3');
+          playVoiceChain(list, 0, ++voicePlayGen, BC_VOICES['liebe-fifth']);
+        }
+      }
+
+      let committed = false, shatteredSfx = false, fallbackTimer = null;
+      const fireMidpoint = () => {
+        if (committed) return;
+        committed = true;
+        if (typeof onCommit === 'function') { try { onCommit(); } catch {} }
+        startHeroEmbers();
+        burstSplashFx('hero', 'unite');
+      };
+
+      const onEsc = (e) => {
+        if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cleanup(); }
+      };
+
+      const cleanup = () => {
+        if (loaderRaf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(loaderRaf);
+        loaderRaf = 0;
+        clearTimeout(fallbackTimer);
+        document.removeEventListener('keydown', onEsc);
+        fireMidpoint();
+        if (canvas && typeof canvas.getContext === 'function') {
+          const c2 = canvas.getContext('2d');
+          if (c2) { c2.setTransform(1, 0, 0, 1, 0, 0); c2.clearRect(0, 0, canvas.width, canvas.height); }
+        }
+        if (whisper) { whisper.classList.remove('is-show'); whisper.hidden = true; }
+        if (eq && eq.classList && activeAstaAudios.size === 0) eq.classList.remove('is-playing');
+        loaderEl.setAttribute('aria-hidden', 'true');
+        loaderEl.hidden = true;
+        loaderActive = false;
+        loaderCleanup = null;
+      };
+      loaderCleanup = cleanup;
+      document.addEventListener('keydown', onEsc);
+
+      const skipBtn = byId('asta-loader-skip-btn');
+      if (skipBtn) skipBtn.onclick = (e) => { if (e) e.stopPropagation(); cleanup(); };
+      const audioBtn = byId('asta-loader-audio-btn');
+      if (audioBtn) audioBtn.onclick = (e) => { if (e) e.stopPropagation(); playAstaVoice('asta-madada'); };
+      if (canvas) canvas.onclick = () => cleanup();
+
+      const ctx = (canvas && typeof canvas.getContext === 'function') ? canvas.getContext('2d') : null;
+      if (!ctx || reducedMotion() || typeof requestAnimationFrame !== 'function') {
+        if (whisper) whisper.classList.add('is-show');
+        if (fill) fill.style.width = '100%';
+        if (pctEl) pctEl.textContent = '100%';
+        fallbackTimer = setTimeout(() => { fireMidpoint(); BlackCloverSFX.riftShatter(); cleanup(); }, reducedMotion() ? 160 : 420);
+        return true;
+      }
+
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const W = window.innerWidth || 1280, H = window.innerHeight || 720;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      const cx = W * 0.5, cy = H * 0.5, diag = Math.hypot(W, H);
+      const rng = makePrng(0xA57A05 + loaderIdx * 997);
+
+      const tearN = 20;
+      const tearJitter = Array.from({ length: tearN + 1 }, (_, i) => (i === 0 || i === tearN) ? 0 : (rng() - 0.5) * 44);
+      const skyDots = Array.from({ length: 96 }, () => ({
+        x: rng() * W, y: rng() * H, r: 0.7 + rng() * 2.1, vy: -(18 + rng() * 54), tw: rng() * Math.PI * 2,
+        col: rng() > 0.76 ? '#ffd878' : (rng() > 0.25 ? '#ff2b30' : '#ffffff')
+      }));
+      const slashes = [
+        { ang: -0.46, t0: 0.04, dur: 0.19, dy: 0, w: 14, gold: false },
+        { ang:  0.54, t0: 0.09, dur: 0.18, dy: -H * 0.10, w: 9, gold: true },
+        { ang: -0.22, t0: 0.14, dur: 0.17, dy:  H * 0.12, w: 11, gold: false },
+        { ang:  0.88, t0: 0.19, dur: 0.16, dy: -H * 0.04, w: 8, gold: false },
+        { ang: -0.78, t0: 0.24, dur: 0.16, dy:  H * 0.06, w: 10, gold: true },
+        { ang:  0.14, t0: 0.29, dur: 0.15, dy: 0, w: 16, gold: false }
+      ];
+
+      // 36 sharp asymmetric radial obsidian-crimson glass shards (12 spokes × 3 rings)
+      const spokes = 12;
+      const spokeAngs = Array.from({ length: spokes }, (_, i) => (i * Math.PI * 2) / spokes + (rng() - 0.5) * 0.20);
+      const ringRadii = [0, diag * 0.16, diag * 0.36, diag * 0.72];
+      const shards = [];
+      for (let rIdx = 0; rIdx < 3; rIdx++) {
+        for (let sIdx = 0; sIdx < spokes; sIdx++) {
+          const a0 = spokeAngs[sIdx], a1 = spokeAngs[(sIdx + 1) % spokes] + (sIdx === spokes - 1 ? Math.PI * 2 : 0);
+          const am = (a0 + a1) * 0.5, rIn = ringRadii[rIdx], rOut = ringRadii[rIdx + 1];
+          const pts = rIdx === 0
+            ? [[0, 0], [Math.cos(a0) * rOut, Math.sin(a0) * rOut], [Math.cos(a1) * rOut, Math.sin(a1) * rOut]]
+            : [[Math.cos(a0) * rIn, Math.sin(a0) * rIn], [Math.cos(a0) * rOut, Math.sin(a0) * rOut], [Math.cos(a1) * rOut, Math.sin(a1) * rOut], [Math.cos(a1) * rIn, Math.sin(a1) * rIn]];
+          const px = pts.reduce((ac, q) => ac + q[0], 0) / pts.length;
+          const py = pts.reduce((ac, q) => ac + q[1], 0) / pts.length;
+          const spd = (260 + rng() * 520) * (1 + rIdx * 0.28);
+          shards.push({
+            bx: cx + px, by: cy + py, pts: pts.map(([qx, qy]) => [qx - px, qy - py]),
+            vx: Math.cos(am) * spd + (rng() - 0.5) * 90, vy: Math.sin(am) * spd + (rng() - 0.5) * 90,
+            rot: (rng() - 0.5) * 5.2, tx: (rng() - 0.5) * 3.8, ty: (rng() - 0.5) * 3.6,
+            glintPhase: rng() * Math.PI * 2,
+            tint: rIdx === 0 ? '#190306' : (sIdx % 3 === 0 ? '#110204' : '#080102'),
+            edgeGold: (sIdx + rIdx) % 3 === 0
+          });
+        }
+      }
+      const sparks = Array.from({ length: 56 }, () => {
+        const a = rng() * Math.PI * 2, sp = 180 + rng() * 760;
+        return {
+          x: cx + (rng() - 0.5) * 60, y: cy + (rng() - 0.5) * 60, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+          r: 2.0 + rng() * 4.4, rot: rng() * Math.PI, vrot: (rng() - 0.5) * 14,
+          col: rng() > 0.72 ? '#ffd878' : (rng() > 0.22 ? '#ff2a2e' : '#ffffff')
+        };
+      });
+
+      const drawSky = (sec, alpha) => {
+        ctx.save(); ctx.globalAlpha = alpha;
+        const g = ctx.createRadialGradient(cx, cy, 10, cx, cy, diag * 0.58);
+        g.addColorStop(0, '#2a0206'); g.addColorStop(0.32, '#130104'); g.addColorStop(0.70, '#070102'); g.addColorStop(1, '#020001');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        const nb = ctx.createLinearGradient(0, H, W, 0);
+        nb.addColorStop(0, 'rgba(196,0,2,0)'); nb.addColorStop(0.45, 'rgba(196,0,2,0.16)'); nb.addColorStop(0.55, 'rgba(216,179,76,0.08)'); nb.addColorStop(1, 'rgba(196,0,2,0)');
+        ctx.fillStyle = nb; ctx.fillRect(0, 0, W, H);
+        for (const d of skyDots) {
+          const yy = ((d.y + sec * d.vy) % H + H) % H;
+          ctx.globalAlpha = alpha * (0.45 + 0.55 * Math.sin(sec * 7 + d.tw)) * 0.85;
+          ctx.fillStyle = d.col; ctx.beginPath(); ctx.arc(d.x, yy, d.r, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      };
+
+      const drawSealCore = (pulse, sec) => {
+        const rad = Math.min(W, H) * (0.11 + pulse * 0.10) * (pulse > 0.84 ? (1 - (pulse - 0.84) * 2.2) : 1);
+        if (rad <= 2) return;
+        ctx.save(); ctx.translate(cx, cy);
+        const glow = ctx.createRadialGradient(0, 0, rad * 0.15, 0, 0, rad * 2.1);
+        glow.addColorStop(0, 'rgba(255,44,48,0.52)'); glow.addColorStop(0.45, 'rgba(196,0,2,0.22)'); glow.addColorStop(1, 'rgba(196,0,2,0)');
+        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(0, 0, rad * 2.1, 0, Math.PI * 2); ctx.fill();
+        ctx.rotate(sec * 2.8);
+        ctx.strokeStyle = 'rgba(216,179,76,0.68)'; ctx.lineWidth = 1.6; ctx.setLineDash([10, 8]);
+        ctx.beginPath(); ctx.arc(0, 0, rad * 1.24, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = 'rgba(255,46,50,0.86)'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.arc(0, 0, rad * 0.96, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#040001'; ctx.beginPath(); ctx.arc(0, 0, rad * 0.72, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#fff5ee'; ctx.lineWidth = 1.8; ctx.stroke();
+        drawFiveLeafClover(ctx, 0, 0, rad * 0.56, -sec * 4.1, 0.94, '#ff3539', '#090002');
+        ctx.restore();
+      };
+
+      const TOTAL_MS = 1420, SPLIT = 0.42;
+      const startTs = performance.now ? performance.now() : Date.now();
+      let whisperShown = false;
+
+      const tick = (nowTs) => {
+        if (!loaderActive) return;
+        const cur = nowTs || (performance.now ? performance.now() : Date.now());
+        const elapsed = cur - startTs, p = Math.max(0, Math.min(1, elapsed / TOTAL_MS)), sec = elapsed / 1000;
+        if (fill) fill.style.width = (p * 100).toFixed(0) + '%';
+        if (pctEl) pctEl.textContent = Math.round(p * 100) + '%';
+        if (!whisperShown && p >= 0.08 && whisper) { whisperShown = true; whisper.classList.add('is-show'); }
+        if (p >= 0.76 && whisper && whisper.classList.contains('is-show')) whisper.classList.remove('is-show');
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+
+        if (p < SPLIT) {
+          const openT = Math.min(1, p / 0.22);
+          const easeOpen = 1 - Math.pow(1 - openT, 2.8);
+          const halfH = easeOpen < 0.84 ? (14 + Math.pow(easeOpen / 0.84, 2.15) * diag * 0.52) : diag * 0.86;
+          const traceTear = (rx) => {
+            ctx.beginPath();
+            for (let i = 0; i <= tearN; i++) {
+              const u = i / tearN, env = Math.sin(u * Math.PI);
+              const x = -rx + u * rx * 2, y = -env * halfH + tearJitter[i] * (0.4 + env * 0.9);
+              if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            for (let i = tearN; i >= 0; i--) {
+              const u = i / tearN, env = Math.sin(u * Math.PI);
+              ctx.lineTo(-rx + u * rx * 2, env * halfH + tearJitter[i] * (0.35 + env * 0.85));
+            }
+            ctx.closePath();
+          };
+          ctx.save();
+          if (openT < 0.90) {
+            ctx.translate(cx, cy); ctx.rotate(-0.46);
+            traceTear(diag * 0.70 * Math.min(1, p / 0.075));
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          } else { ctx.beginPath(); ctx.rect(0, 0, W, H); }
+          ctx.clip();
+          drawSky(sec, Math.min(1, 0.48 + p * 3.4));
+          ctx.restore();
+
+          if (openT < 0.90) {
+            ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.46);
+            traceTear(diag * 0.70 * Math.min(1, p / 0.075));
+            ctx.strokeStyle = 'rgba(196,0,2,0.95)'; ctx.lineWidth = 11 * (1 - openT * 0.35); ctx.stroke();
+            ctx.strokeStyle = 'rgba(255,216,120,0.88)'; ctx.lineWidth = 3.2 * (1 - openT * 0.35); ctx.stroke();
+            ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.4; ctx.stroke();
+            ctx.restore();
+          }
+
+          drawSealCore(Math.min(1, p / SPLIT), sec);
+
+          const frameRng = makePrng(Math.floor(elapsed / 42) * 7919 + 13);
+          const bc = p > 0.18 ? 6 : 3;
+          for (let b = 0; b < bc; b++) {
+            const ba = frameRng() * Math.PI * 2, br = diag * (0.20 + frameRng() * 0.34);
+            drawAntiMagicBolt(ctx, cx + Math.cos(ba) * 18, cy + Math.sin(ba) * 18, cx + Math.cos(ba) * br, cy + Math.sin(ba) * br, 34, 2.2 + frameRng() * 1.8, 0.78, frameRng, b % 2 === 0);
+          }
+          for (const sl of slashes) {
+            if (p < sl.t0) continue;
+            const lt = (p - sl.t0) / sl.dur;
+            drawBladeCleave(ctx, cx, cy + sl.dy, sl.ang, diag * 1.16, Math.min(1, lt * 2.4), sl.w, Math.max(0, 1 - Math.max(0, lt - 0.35) * 1.35), sl.gold);
+          }
+        } else {
+          fireMidpoint();
+          if (!shatteredSfx) { shatteredSfx = true; BlackCloverSFX.riftShatter(); }
+          const sp = (p - SPLIT) / (1 - SPLIT), easeOut = 1 - Math.pow(1 - sp, 2.2), dt = sp * 0.85, fade = Math.max(0, 1 - Math.pow(sp, 1.55));
+          if (sp < 0.65) {
+            const rf = 1 - sp / 0.65;
+            ctx.save();
+            ctx.strokeStyle = 'rgba(255,44,48,' + (rf * 0.82).toFixed(3) + ')'; ctx.lineWidth = Math.max(1.5, 10 * rf);
+            ctx.beginPath(); ctx.arc(cx, cy, diag * (0.06 + easeOut * 0.68), 0, Math.PI * 2); ctx.stroke();
+            ctx.strokeStyle = 'rgba(255,216,120,' + (rf * 0.65).toFixed(3) + ')'; ctx.lineWidth = Math.max(1, 3 * rf);
+            ctx.beginPath(); ctx.arc(cx, cy, diag * (0.04 + easeOut * 0.56), 0, Math.PI * 2); ctx.stroke();
+            ctx.restore();
+          }
+          for (const sh of shards) {
+            const glint = Math.pow(Math.max(0, Math.sin(sp * 9 + sh.glintPhase)), 6);
+            ctx.save();
+            ctx.translate(sh.bx + sh.vx * dt, sh.by + sh.vy * dt + 210 * dt * dt);
+            ctx.rotate(sh.rot * dt);
+            ctx.scale(Math.cos(sh.tx * dt * 1.6), Math.cos(sh.ty * dt * 1.4));
+            ctx.globalAlpha = fade * 0.96;
+            ctx.beginPath(); ctx.moveTo(sh.pts[0][0], sh.pts[0][1]);
+            for (let i = 1; i < sh.pts.length; i++) ctx.lineTo(sh.pts[i][0], sh.pts[i][1]);
+            ctx.closePath();
+            ctx.fillStyle = glint > 0.35 ? 'rgba(196,0,2,0.58)' : sh.tint; ctx.fill();
+            ctx.strokeStyle = sh.edgeGold ? 'rgba(255,216,120,0.88)' : 'rgba(255,42,46,0.92)'; ctx.lineWidth = 2.0; ctx.stroke();
+            ctx.strokeStyle = 'rgba(255,250,246,' + (0.35 + glint * 0.65).toFixed(2) + ')'; ctx.lineWidth = 0.8; ctx.stroke();
+            ctx.restore();
+          }
+          if (sp < 0.30) {
+            const bRng = makePrng(Math.floor(sp * 140) * 3571 + 7), ba = 1 - sp / 0.30;
+            for (let i = 0; i < 4; i++) {
+              const ang = bRng() * Math.PI * 2;
+              drawAntiMagicBolt(ctx, cx, cy, cx + Math.cos(ang) * diag * (0.32 + sp * 0.7), cy + Math.sin(ang) * diag * (0.32 + sp * 0.7), 36, 2.4, ba * 0.85, bRng, false);
+            }
+          }
+          for (const k of sparks) {
+            drawAntiMagicSpark(ctx, k.x + k.vx * dt, k.y + k.vy * dt + 140 * dt * dt, k.r * (1 - sp * 0.45), k.rot + k.vrot * dt, k.col, fade);
+          }
+          if (sp < 0.24) {
+            const ff = Math.pow(1 - sp / 0.24, 1.8);
+            const fg = ctx.createRadialGradient(cx, cy, 0, cx, cy, diag * 0.65);
+            fg.addColorStop(0, 'rgba(255,252,248,' + (ff * 0.92).toFixed(3) + ')');
+            fg.addColorStop(0.28, 'rgba(255,44,48,' + (ff * 0.56).toFixed(3) + ')');
+            fg.addColorStop(0.62, 'rgba(165,124,12,' + (ff * 0.22).toFixed(3) + ')');
+            fg.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = fg; ctx.fillRect(0, 0, W, H);
+          }
+        }
+        if (p < 1) loaderRaf = requestAnimationFrame(tick);
+        else cleanup();
+      };
+      loaderRaf = requestAnimationFrame(tick);
+      return true;
+    }
+    window.__giPlayAstaLoader = playAstaLoader;
+
+    // Attack Slash Overlay (#bc-slash-overlay)
     const FX_META = {
-      unite:   { main: 'DEVIL UNION', sub: 'Unite! · 悪魔同化', cuts: 4 },
-      zetten:  { main: 'ZETTEN', sub: 'Sky-Severing · 絶天', cuts: 2 },
-      equinox: { main: 'INFINITE SLASH', sub: 'Equinox · 無斬', cuts: 7 },
-      divider: { main: 'BLACK DIVIDER', sub: 'Demon-Slayer · 断魔', cuts: 3 }
+      unite:   { main: 'DEVIL UNION',    sub: 'Unite! · 悪魔同化',   cuts: 5, bolts: 6, shards: 18, seal: true  },
+      zetten:  { main: 'ZETTEN',         sub: 'Sky-Severing · 絶天', cuts: 2, bolts: 8, shards: 16, seal: false },
+      equinox: { main: 'INFINITE SLASH', sub: 'Equinox · 無斬',      cuts: 8, bolts: 4, shards: 20, seal: false },
+      divider: { main: 'BLACK DIVIDER',  sub: 'Demon-Slayer · 断魔', cuts: 3, bolts: 5, shards: 14, seal: true  }
     };
-    let slashTimer = null;
-    let slashRaf = null;
+    let slashTimer = null, slashRaf = 0;
 
     function triggerSlashFx(kind, silentVoice) {
-      const meta = FX_META[kind] || FX_META.unite;
-      const overlay = byId('bc-slash-overlay');
-      const canvas = byId('bc-slash-canvas');
-      const kMain = byId('bc-slash-kanji-main');
-      const kSub = byId('bc-slash-kanji-sub');
+      const k = FX_META[kind] ? kind : 'unite', meta = FX_META[k];
+      const overlay = byId('bc-slash-overlay'), canvas = byId('bc-slash-canvas');
+      const kMain = byId('bc-slash-kanji-main'), kSub = byId('bc-slash-kanji-sub');
       if (!overlay) return;
-
       if (kMain) kMain.textContent = meta.main;
       if (kSub) kSub.textContent = meta.sub;
-      playAntiMagicSfx(kind);
-      if (!silentVoice && kind === 'unite' && isSfxOn()) {
-        playUrlChain(BC_VOICES['asta-roar'].urls, 0);
+      BlackCloverSFX.play(k);
+
+      // Never cut off an already-playing Asta voice line!
+      if (!silentVoice && k === 'unite' && isSfxOn() && activeAstaAudios.size === 0) {
+        const clip = BC_VOICES['asta-roar'];
+        lastVoiceId = 'asta-roar';
+        showVoToast(clip);
+        playVoiceChain(clip.urls, 0, ++voicePlayGen, clip);
       }
 
       clearTimeout(slashTimer);
@@ -42998,251 +43923,205 @@ const CONFIG = {
       void overlay.offsetWidth;
       if (!reducedMotion()) {
         overlay.classList.add('is-flash', 'is-kanji');
-        pageEl.classList.remove('is-shaking');
-        void pageEl.offsetWidth;
-        pageEl.classList.add('is-shaking');
-        setTimeout(() => pageEl.classList.remove('is-shaking'), 350);
-      } else {
-        overlay.classList.add('is-kanji');
-      }
+        pageEl.classList.remove('is-shaking'); void pageEl.offsetWidth; pageEl.classList.add('is-shaking');
+        setTimeout(() => pageEl.classList.remove('is-shaking'), 360);
+      } else { overlay.classList.add('is-kanji'); }
 
-      if (canvas && typeof canvas.getContext === 'function' && !reducedMotion()) {
+      if (canvas && typeof canvas.getContext === 'function' && !reducedMotion() && typeof requestAnimationFrame === 'function') {
         const ctx = canvas.getContext('2d');
-        const w = canvas.width = window.innerWidth || 1280;
-        const h2 = canvas.height = window.innerHeight || 720;
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const W = window.innerWidth || 1280, H = window.innerHeight || 720;
+        canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+        const cx = W * 0.5, cy = H * 0.5, diag = Math.hypot(W, H);
         if (ctx) {
           const slashes = Array.from({ length: meta.cuts }, (_, i) => ({
-            ang: (-0.52 + Math.random() * 1.04) + (i % 2 === 0 ? -0.22 : 0.22),
-            cy: h2 * (0.25 + ((i + 0.5) / meta.cuts) * 0.5),
-            delay: i * 50,
-            width: i === 0 ? 16 : (7 + Math.random() * 9)
+            ang: k === 'zetten' ? (i === 0 ? -0.34 : -0.31) : k === 'equinox' ? (-0.75 + (i / meta.cuts) * 1.5 + (i % 2 ? 0.25 : -0.25)) : (-0.58 + Math.random() * 1.16) + (i % 2 === 0 ? -0.20 : 0.20),
+            cy: k === 'zetten' ? cy : H * (0.22 + ((i + 0.5) / meta.cuts) * 0.56),
+            delay: k === 'zetten' ? 95 + i * 28 : i * (k === 'equinox' ? 42 : 54),
+            width: k === 'zetten' ? 24 : (k === 'divider' ? 19 : (i === 0 ? 15 : 8 + Math.random() * 8)),
+            gold: i % 3 === 1
           }));
-          const sparks = Array.from({ length: 34 }, () => ({
-            x: w * 0.5 + (Math.random() - 0.5) * w * 0.42,
-            y: h2 * 0.5 + (Math.random() - 0.5) * h2 * 0.36,
-            vx: (Math.random() - 0.5) * 16,
-            vy: (Math.random() - 0.5) * 12,
-            r: 1.5 + Math.random() * 3.2,
-            c: Math.random() > 0.3 ? '#C40002' : '#ffffff'
-          }));
-          const t0 = performance.now ? performance.now() : Date.now();
+          const fxShards = Array.from({ length: meta.shards }, () => {
+            const a = Math.random() * Math.PI * 2, sp = 240 + Math.random() * 580;
+            return { x: cx + (Math.random() - 0.5) * W * 0.16, y: cy + (Math.random() - 0.5) * H * 0.14, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 10, sz: 10 + Math.random() * 24, gold: Math.random() > 0.65 };
+          });
+          const sparks = Array.from({ length: 44 }, () => {
+            const a = Math.random() * Math.PI * 2, sp = 200 + Math.random() * 720;
+            return { x: cx + (Math.random() - 0.5) * 120, y: cy + (Math.random() - 0.5) * 80, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 1.8 + Math.random() * 3.8, rot: Math.random() * Math.PI, col: Math.random() > 0.72 ? '#ffd878' : (Math.random() > 0.25 ? '#ff2a2e' : '#ffffff') };
+          });
+          const DUR = 960, t0 = performance.now ? performance.now() : Date.now();
           const draw = (now) => {
-            const elapsed = now - t0;
-            ctx.clearRect(0, 0, w, h2);
-            const fade = Math.max(0, 1 - elapsed / 880);
-            ctx.save();
-            ctx.strokeStyle = 'rgba(196,0,2,' + (fade * 0.6).toFixed(3) + ')';
-            ctx.lineWidth = Math.max(1, 4.5 * fade);
-            ctx.beginPath();
-            ctx.arc(w / 2, h2 / 2, Math.min(w, h2) * (0.08 + (elapsed / 580) * 0.58), 0, Math.PI * 2);
-            ctx.stroke();
-            ctx.restore();
-            slashes.forEach((s) => {
-              const dt = elapsed - s.delay;
-              if (dt < 0) return;
-              const prog = Math.min(1, dt / 145);
-              const sf = Math.max(0, 1 - dt / 640);
-              ctx.save();
-              ctx.translate(w / 2, s.cy);
-              ctx.rotate(s.ang);
-              const len = Math.hypot(w, h2) * 1.12;
-              const x0 = -len / 2;
-              const x1 = x0 + len * prog;
-              ctx.strokeStyle = 'rgba(0,0,0,' + (sf * 0.9).toFixed(3) + ')';
-              ctx.lineWidth = s.width * 2.2 * sf;
-              ctx.beginPath(); ctx.moveTo(x0, 0); ctx.lineTo(x1, 0); ctx.stroke();
-              ctx.strokeStyle = 'rgba(196,0,2,' + sf.toFixed(3) + ')';
-              ctx.lineWidth = s.width * 1.2 * sf;
-              ctx.beginPath(); ctx.moveTo(x0, 0); ctx.lineTo(x1, 0); ctx.stroke();
-              ctx.strokeStyle = 'rgba(255,255,255,' + (sf * 0.94).toFixed(3) + ')';
-              ctx.lineWidth = Math.max(1, s.width * 0.32 * sf);
-              ctx.beginPath(); ctx.moveTo(x0, 0); ctx.lineTo(x1, 0); ctx.stroke();
+            const elapsed = now - t0, p = Math.min(1, elapsed / DUR), dt = elapsed / 1000, fade = Math.max(0, 1 - Math.pow(p, 1.5));
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+            if (k === 'zetten' && elapsed < 120) {
+              const zp = elapsed / 120;
+              ctx.save(); ctx.strokeStyle = 'rgba(255,44,48,' + (0.85 * zp).toFixed(2) + ')'; ctx.lineWidth = 4;
+              ctx.beginPath(); ctx.arc(cx, cy, Math.min(W, H) * (0.44 * (1 - zp) + 0.04), 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+            }
+            if (k === 'divider' && p < 0.72) {
+              const dp = p / 0.72, df = 1 - dp;
+              ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.4 + dp * 0.35);
+              ctx.beginPath(); ctx.arc(0, 0, Math.min(W, H) * (0.28 + dp * 0.28), -1.1, 1.1);
+              ctx.strokeStyle = 'rgba(5,1,2,' + (df * 0.92).toFixed(2) + ')'; ctx.lineWidth = 46 * df; ctx.stroke();
+              ctx.strokeStyle = 'rgba(196,0,2,' + df.toFixed(2) + ')'; ctx.lineWidth = 22 * df; ctx.stroke();
+              ctx.strokeStyle = 'rgba(255,216,120,' + (df * 0.85).toFixed(2) + ')'; ctx.lineWidth = 5 * df; ctx.stroke();
               ctx.restore();
-            });
-            sparks.forEach((p) => {
-              p.x += p.vx; p.y += p.vy; p.vx *= 0.96; p.vy *= 0.96;
-              ctx.fillStyle = p.c; ctx.globalAlpha = fade;
-              ctx.fillRect(p.x, p.y, p.r * 2, p.r);
-            });
-            ctx.globalAlpha = 1;
-            if (elapsed < 900) slashRaf = requestAnimationFrame(draw);
-            else ctx.clearRect(0, 0, w, h2);
+            }
+            ctx.save(); ctx.strokeStyle = 'rgba(196,0,2,' + (fade * 0.68).toFixed(3) + ')'; ctx.lineWidth = Math.max(1.2, 6.5 * fade);
+            ctx.beginPath(); ctx.arc(cx, cy, Math.min(W, H) * (0.07 + Math.pow(p, 0.72) * 0.66), 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+            if (meta.seal && p < 0.62) drawFiveLeafClover(ctx, cx, cy, Math.min(W, H) * (0.12 + p * 0.24), dt * 2.4, (1 - p / 0.62) * 0.52, '#ff3136', 'rgba(8,0,2,0.35)');
+            if (p < 0.56) {
+              const bRng = makePrng(Math.floor(elapsed / 46) * 5381 + 31), ba = (1 - p / 0.56) * 0.85;
+              for (let b = 0; b < meta.bolts; b++) {
+                const ang = bRng() * Math.PI * 2, rad = Math.min(W, H) * (0.26 + bRng() * 0.42);
+                drawAntiMagicBolt(ctx, cx, cy, cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad, 30, 2.1, ba, bRng, b < 2);
+              }
+            }
+            for (const s of slashes) {
+              const sd = elapsed - s.delay; if (sd < 0) continue;
+              drawBladeCleave(ctx, cx, s.cy, s.ang, diag * 1.14, Math.min(1, sd / 135), s.width, Math.max(0, 1 - sd / 660), s.gold);
+            }
+            for (const sh of fxShards) {
+              ctx.save(); ctx.translate(sh.x + sh.vx * dt, sh.y + sh.vy * dt + 170 * dt * dt); ctx.rotate(sh.rot + sh.vr * dt); ctx.globalAlpha = fade * 0.9;
+              ctx.beginPath(); ctx.moveTo(0, -sh.sz); ctx.lineTo(sh.sz * 0.62, sh.sz * 0.72); ctx.lineTo(-sh.sz * 0.52, sh.sz * 0.45); ctx.closePath();
+              ctx.fillStyle = '#0c0103'; ctx.fill(); ctx.strokeStyle = sh.gold ? '#ffd878' : '#ff2e33'; ctx.lineWidth = 1.6; ctx.stroke(); ctx.restore();
+            }
+            for (const spk of sparks) drawAntiMagicSpark(ctx, spk.x + spk.vx * dt, spk.y + spk.vy * dt + 95 * dt * dt, spk.r, spk.rot + dt * 9, spk.col, fade);
+            if (elapsed < DUR) slashRaf = requestAnimationFrame(draw);
+            else ctx.clearRect(0, 0, W, H);
           };
-          if (typeof requestAnimationFrame === 'function') slashRaf = requestAnimationFrame(draw);
+          slashRaf = requestAnimationFrame(draw);
         }
       }
-
-      slashTimer = setTimeout(() => {
-        overlay.classList.remove('is-flash', 'is-kanji');
-        overlay.hidden = true;
-      }, 920);
+      slashTimer = setTimeout(() => { overlay.classList.remove('is-flash', 'is-kanji'); overlay.hidden = true; }, 980);
     }
 
-    // Subtle floating Anti-Magic embers inside hero art stage
-    let heroRaf = null;
+    // Splash-Art Entrance VFX (Hero Artwork + Form Stage + Ambient Embers & Arcs)
+    let heroBurst = null, formBurstRaf = 0;
+
+    function triggerSheenAndPop(sheenId, imgId) {
+      if (reducedMotion()) return;
+      if (sheenId) {
+        const sh = byId(sheenId);
+        if (sh && sh.classList) { sh.classList.remove('is-sweep'); void sh.offsetWidth; sh.classList.add('is-sweep'); }
+      }
+      const im = byId(imgId);
+      if (im && im.classList) { im.classList.remove('bc-splash-burst-img'); void im.offsetWidth; im.classList.add('bc-splash-burst-img'); }
+    }
+
+    function createLocalBurst(w, h2, kind) {
+      const cx = w * 0.5, cy = h2 * 0.5;
+      return {
+        kind: kind || 'unite', t0: performance.now ? performance.now() : Date.now(), dur: 680,
+        sparks: Array.from({ length: 24 }, () => {
+          const a = Math.random() * Math.PI * 2, sp = 110 + Math.random() * 290;
+          return { x: cx + (Math.random() - 0.5) * w * 0.24, y: cy + (Math.random() - 0.5) * h2 * 0.22, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 1.5 + Math.random() * 2.8, col: Math.random() > 0.68 ? '#ffd878' : (Math.random() > 0.22 ? '#ff2a2e' : '#ffffff') };
+        })
+      };
+    }
+
+    function renderLocalBurst(ctx, w, h2, b, now) {
+      const el = now - b.t0; if (el >= b.dur) return false;
+      const p = el / b.dur, fade = Math.max(0, 1 - Math.pow(p, 1.4)), cx = w * 0.5, cy = h2 * 0.5, dt = el / 1000;
+      drawFiveLeafClover(ctx, cx, cy, Math.min(w, h2) * (0.14 + p * 0.24), dt * 2.2, fade * 0.34, '#ff3438', null);
+      ctx.save(); ctx.strokeStyle = 'rgba(196,0,2,' + (fade * 0.62).toFixed(2) + ')'; ctx.lineWidth = Math.max(1, 3.5 * fade);
+      ctx.beginPath(); ctx.arc(cx, cy, Math.min(w, h2) * (0.08 + p * 0.50), 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+      drawBladeCleave(ctx, cx, cy, b.kind === 'equinox' ? 0.42 : -0.48, Math.hypot(w, h2) * 0.96, Math.min(1, p * 3.4), 6.5, fade * 0.85, b.kind === 'divider');
+      if (b.kind === 'unite' || b.kind === 'equinox') drawBladeCleave(ctx, cx, cy, 0.52, Math.hypot(w, h2) * 0.84, Math.min(1, Math.max(0, p - 0.08) * 3.2), 4.5, fade * 0.72, true);
+      if (p < 0.62) {
+        const rng = makePrng(Math.floor(el / 48) * 2657 + 19);
+        for (let i = 0; i < 3; i++) {
+          const a = rng() * Math.PI * 2, r = Math.min(w, h2) * (0.28 + rng() * 0.26);
+          drawAntiMagicBolt(ctx, cx, cy, cx + Math.cos(a) * r, cy + Math.sin(a) * r, 18, 1.5, (1 - p / 0.62) * 0.78, rng, false);
+        }
+      }
+      for (const s of b.sparks) drawAntiMagicSpark(ctx, s.x + s.vx * dt, s.y + s.vy * dt + 45 * dt * dt, s.r, dt * 8, s.col, fade);
+      return true;
+    }
+
+    function burstSplashFx(target, kind) {
+      if (reducedMotion()) return;
+      if (target === 'hero') {
+        triggerSheenAndPop('bc-hero-sheen', 'bc-hero-img');
+        const c = byId('bc-hero-canvas');
+        if (c) { heroBurst = createLocalBurst(c.width || 480, c.height || 420, kind || 'unite'); startHeroEmbers(); }
+        return;
+      }
+      if (target === 'form') {
+        triggerSheenAndPop('bc-form-sheen', 'bc-form-img');
+        const c = byId('bc-form-fx-canvas');
+        if (!c || typeof c.getContext !== 'function' || typeof requestAnimationFrame !== 'function') return;
+        const ctx = c.getContext('2d'); if (!ctx) return;
+        const r = c.getBoundingClientRect ? c.getBoundingClientRect() : null;
+        const w = c.width = (r && r.width) ? Math.round(r.width) : 520;
+        const h2 = c.height = (r && r.height) ? Math.round(r.height) : 340;
+        const b = createLocalBurst(w, h2, kind || 'unite');
+        if (formBurstRaf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(formBurstRaf);
+        const step = (now) => {
+          ctx.clearRect(0, 0, w, h2);
+          if (renderLocalBurst(ctx, w, h2, b, now || Date.now())) formBurstRaf = requestAnimationFrame(step);
+          else { ctx.clearRect(0, 0, w, h2); formBurstRaf = 0; }
+        };
+        formBurstRaf = requestAnimationFrame(step);
+        return;
+      }
+      if (target === 'chara') triggerSheenAndPop('', 'bc-detail-img');
+    }
+
+    let heroRaf = 0;
     function startHeroEmbers() {
       if (heroRaf || reducedMotion()) return;
       const canvas = byId('bc-hero-canvas');
       if (!canvas || typeof canvas.getContext !== 'function') return;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
+      const ctx = canvas.getContext('2d'); if (!ctx) return;
       const r = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : null;
       canvas.width = (r && r.width) ? Math.round(r.width) : 480;
-      canvas.height = (r && r.height) ? Math.round(r.height) : 400;
-      const embers = Array.from({ length: 24 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: 1.1 + Math.random() * 2.4,
-        vy: -(0.3 + Math.random() * 0.9),
-        vx: (Math.random() - 0.5) * 0.35,
-        a: 0.2 + Math.random() * 0.55,
-        gold: Math.random() > 0.78
+      canvas.height = (r && r.height) ? Math.round(r.height) : 420;
+      const embers = Array.from({ length: 28 }, () => ({
+        x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: 1.1 + Math.random() * 2.5,
+        vy: -(0.35 + Math.random() * 1.05), vx: (Math.random() - 0.5) * 0.42,
+        a: 0.22 + Math.random() * 0.58, gold: Math.random() > 0.76, rot: Math.random() * Math.PI
       }));
-      const tick = () => {
-        if (pageEl.classList.contains('spa-hidden')) { heroRaf = null; return; }
+      let nextArcAt = (performance.now ? performance.now() : Date.now()) + 1200, arcSeed = 1;
+      const tick = (nowTs) => {
+        if (pageEl.classList.contains('spa-hidden')) { heroRaf = 0; return; }
+        const now = nowTs || (performance.now ? performance.now() : Date.now());
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         for (const e of embers) {
-          e.y += e.vy;
-          e.x += e.vx + Math.sin(e.y * 0.018) * 0.2;
-          if (e.y < -10) { e.y = canvas.height + 8; e.x = Math.random() * canvas.width; }
-          ctx.beginPath();
-          ctx.fillStyle = e.gold ? ('rgba(216,179,76,' + e.a.toFixed(2) + ')') : ('rgba(196,0,2,' + e.a.toFixed(2) + ')');
-          ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
-          ctx.fill();
+          e.y += e.vy; e.x += e.vx + Math.sin(e.y * 0.018) * 0.24; e.rot += 0.03;
+          if (e.y < -12) { e.y = canvas.height + 8; e.x = Math.random() * canvas.width; }
+          drawAntiMagicSpark(ctx, e.x, e.y, e.r, e.rot, e.gold ? '#d8b34c' : '#da1014', e.a);
         }
+        if (now >= nextArcAt && now <= nextArcAt + 130) {
+          const ar = makePrng(arcSeed * 4099);
+          const ax = canvas.width * (0.28 + ar() * 0.44), ay = canvas.height * (0.22 + ar() * 0.52), ang = ar() * Math.PI * 2, al = 48 + ar() * 64;
+          drawAntiMagicBolt(ctx, ax, ay, ax + Math.cos(ang) * al, ay + Math.sin(ang) * al, 14, 1.1, 0.34, ar, false);
+        } else if (now > nextArcAt + 130) { nextArcAt = now + 1700 + Math.random() * 2400; arcSeed++; }
+        if (heroBurst && !renderLocalBurst(ctx, canvas.width, canvas.height, heroBurst, now)) heroBurst = null;
         if (typeof requestAnimationFrame === 'function') heroRaf = requestAnimationFrame(tick);
       };
       if (typeof requestAnimationFrame === 'function') heroRaf = requestAnimationFrame(tick);
     }
-    window.__giOnAstaEnter = startHeroEmbers;
+    window.__giOnAstaEnter = () => { warmAstaAudio(); startHeroEmbers(); if (!loaderActive) burstSplashFx('hero', 'unite'); };
 
-    // Small, fast Liebe Loading State (#asta-loader-veil, ~1.05s)
-    let loaderActive = false;
-    let loaderInterval = null;
-    let loaderIdx = 0;
-
-    function playAstaLoader(onCommit) {
-      if (loaderActive) return false;
-      loaderActive = true;
-      if (typeof window.__giStopPaimonAudio === 'function') { try { window.__giStopPaimonAudio(true); } catch {} }
-      if (typeof window.__giStopSkirkAudio === 'function') { try { window.__giStopSkirkAudio(); } catch {} }
-      stopAstaAudio(true);
-
-      const qEl = byId('asta-loader-quote');
-      const fill = byId('asta-loader-bar-fill');
-      const pctEl = byId('asta-loader-pct');
-      const eq = byId('asta-loader-eq');
-      if (qEl) qEl.textContent = LIEBE_QUOTES[loaderIdx % LIEBE_QUOTES.length];
-      loaderIdx++;
-      if (fill) fill.style.width = '0%';
-      if (pctEl) pctEl.textContent = '0%';
-
-      loaderEl.hidden = false;
-      loaderEl.setAttribute('aria-hidden', 'false');
-      loaderEl.classList.remove('is-leaving');
-      void loaderEl.offsetWidth;
-      loaderEl.classList.add('is-active');
-
-      if (isSfxOn()) {
-        if (eq && eq.classList) eq.classList.add('is-playing');
-        const list = customAudioUrl ? [customAudioUrl, 'assets/audio/liebe-voice.mp3'] : ['assets/audio/liebe-voice.mp3'];
-        playUrlChain(list, 0, null, () => playAntiMagicSfx('loader'));
-      }
-
-      let pct = 0;
-      let committed = false;
-      let finished = false;
-      const finish = () => {
-        if (finished) return;
-        finished = true;
-        clearInterval(loaderInterval);
-        loaderInterval = null;
-        if (fill) fill.style.width = '100%';
-        if (pctEl) pctEl.textContent = '100%';
-        if (!committed && typeof onCommit === 'function') {
-          committed = true;
-          try { onCommit(); } catch {}
-        }
-        loaderEl.classList.add('is-leaving');
-        document.removeEventListener('keydown', onEsc);
-        setTimeout(() => {
-          loaderActive = false;
-          loaderEl.classList.remove('is-active', 'is-leaving');
-          loaderEl.setAttribute('aria-hidden', 'true');
-          loaderEl.hidden = true;
-          if (eq && eq.classList) eq.classList.remove('is-playing');
-          startHeroEmbers();
-        }, reducedMotion() ? 50 : 340);
-      };
-
-      const onEsc = (e) => {
-        if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          finish();
-        }
-      };
-      document.addEventListener('keydown', onEsc);
-
-      const skipBtn = byId('asta-loader-skip-btn');
-      if (skipBtn) skipBtn.onclick = (e) => { if (e) e.stopPropagation(); finish(); };
-      const audioBtn = byId('asta-loader-audio-btn');
-      if (audioBtn) {
-        audioBtn.onclick = (e) => {
-          if (e) e.stopPropagation();
-          if (eq && eq.classList) eq.classList.add('is-playing');
-          playUrlChain(BC_VOICES['asta-madada'].urls, 0, null, () => playAntiMagicSfx('unite'));
-        };
-      }
-      loaderEl.onclick = (e) => { if (e.target === loaderEl) finish(); };
-
-      const dur = reducedMotion() ? 180 : 1050;
-      const stepMs = 40;
-      loaderInterval = setInterval(() => {
-        pct = Math.min(100, pct + (stepMs / dur) * 100);
-        if (fill) fill.style.width = pct.toFixed(0) + '%';
-        if (pctEl) pctEl.textContent = Math.round(pct) + '%';
-        if (pct >= 50 && !committed && typeof onCommit === 'function') {
-          committed = true;
-          try { onCommit(); } catch {}
-        }
-        if (pct >= 100) finish();
-      }, stepMs);
-      return true;
-    }
-    window.__giPlayAstaLoader = playAstaLoader;
-
-    // Visual switcher, Voice filter, VO lang pill, Character dossier & 7-Form switchers
+    // Switchers (Visual, Voice filter [fixed /\s+/], VO Lang, Dossier, 7 Forms)
     function selectVisual(key) {
-      const v = BC_VISUALS[key];
-      if (!v) return;
+      const v = BC_VISUALS[key]; if (!v) return;
       currentVis = key;
-      const img = byId('bc-hero-img');
-      const cap = byId('bc-art-caption');
+      const img = byId('bc-hero-img'), cap = byId('bc-art-caption');
+      BlackCloverSFX.swordDraw();
       if (img) {
-        img.classList.add('is-swapping');
-        img.setAttribute('data-bc-fallback', v.fallback);
-        setTimeout(() => {
-          img.src = v.src;
-          img.classList.toggle('is-poster', Boolean(v.poster));
-          img.classList.remove('is-swapping');
-        }, 100);
+        img.classList.add('is-swapping'); img.setAttribute('data-bc-fallback', v.fallback);
+        setTimeout(() => { img.src = v.src; img.classList.toggle('is-poster', Boolean(v.poster)); img.classList.remove('is-swapping'); burstSplashFx('hero', key === 'liebe' ? 'divider' : 'unite'); }, 85);
       }
       if (cap) cap.innerHTML = '<span>' + v.tag + '</span><em>' + v.cap + '</em>';
-      document.querySelectorAll('[data-bc-vis]').forEach((b) => {
-        const on = b.getAttribute('data-bc-vis') === key;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-pressed', String(on));
-      });
+      document.querySelectorAll('[data-bc-vis]').forEach((b) => { const on = b.getAttribute('data-bc-vis') === key; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
     }
 
     function filterVoices(cat) {
-      document.querySelectorAll('[data-bc-vofilter]').forEach((b) => {
-        const on = b.getAttribute('data-bc-vofilter') === cat;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-selected', String(on));
-      });
+      document.querySelectorAll('[data-bc-vofilter]').forEach((b) => { const on = b.getAttribute('data-bc-vofilter') === cat; b.classList.toggle('is-active', on); b.setAttribute('aria-selected', String(on)); });
       document.querySelectorAll('#bc-vo-list .bc-vo-item').forEach((item) => {
-        const cats = (item.getAttribute('data-bc-lang-cat') || '').split(/s+/);
+        const cats = (item.getAttribute('data-bc-lang-cat') || '').trim().split(/\s+/);
         item.hidden = cat !== 'all' && !cats.includes(cat);
       });
     }
@@ -43250,73 +44129,52 @@ const CONFIG = {
     function setVoLang(lang) {
       voLangPref = lang === 'jp' ? 'jp' : 'en';
       pageEl.setAttribute('data-vo-lang', voLangPref);
-      const btn = byId('bc-vo-lang-btn');
-      if (btn) btn.textContent = 'VO: ' + voLangPref.toUpperCase();
+      const btn = byId('bc-vo-lang-btn'); if (btn) btn.textContent = 'VO: ' + voLangPref.toUpperCase();
+      try { localStorage.setItem(ASTA_VO_LANG_KEY, voLangPref); } catch {}
     }
 
     function selectChara(key) {
-      const c = BC_CHARAS[key];
-      if (!c) return;
+      const c = BC_CHARAS[key]; if (!c) return;
       currentChara = key;
-      const img = byId('bc-detail-img');
-      if (img) { img.setAttribute('data-bc-fallback', c.fallback); img.src = c.img; }
+      BlackCloverSFX.grimoireTick();
+      const img = byId('bc-detail-img'); if (img) { img.setAttribute('data-bc-fallback', c.fallback); img.src = c.img; }
+      burstSplashFx('chara', 'unite');
       const nm = byId('bc-detail-name'); if (nm) nm.innerHTML = c.nameHtml;
       const cv = byId('bc-detail-cv'); if (cv) cv.textContent = c.cv;
       const bio = byId('bc-detail-bio'); if (bio) bio.textContent = c.bio;
       const tag = byId('bc-detail-tag'); if (tag) tag.textContent = c.tag;
-      const meta = byId('bc-detail-meta');
-      if (meta) meta.innerHTML = c.meta.map(([k, val]) => '<div><dt>' + k + '</dt><dd>' + val + '</dd></div>').join('');
+      const meta = byId('bc-detail-meta'); if (meta) meta.innerHTML = c.meta.map(([k, val]) => '<div><dt>' + k + '</dt><dd>' + val + '</dd></div>').join('');
       const stats = byId('bc-detail-stats');
-      if (stats) {
-        stats.innerHTML = c.stats.map(([lbl, txt, w, cls]) =>
-          '<div class="bc-meter"><small>' + lbl + '</small><div class="bc-meter__track"><i class="bc-meter__fill' +
-          (cls ? ' ' + cls : '') + '" style="width:' + w + '%"></i></div><em>' + txt + '</em></div>'
-        ).join('');
-      }
-      const vBtn = byId('bc-detail-voice-btn');
-      if (vBtn) { vBtn.textContent = c.voBtn; vBtn.setAttribute('data-target-vo', c.voId); }
-      document.querySelectorAll('[data-bc-chara]').forEach((b) => {
-        const on = b.getAttribute('data-bc-chara') === key;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-selected', String(on));
-      });
+      if (stats) stats.innerHTML = c.stats.map(([lbl, txt, w, cls]) => '<div class="bc-meter"><small>' + lbl + '</small><div class="bc-meter__track"><i class="bc-meter__fill ' + (cls || '') + '" style="width:' + w + '"></i></div><span>' + txt + '</span></div>').join('');
+      const dBtn = byId('bc-detail-voice-btn');
+      if (dBtn) { dBtn.setAttribute('data-target-vo', c.voId); dBtn.textContent = key === 'liebe' ? 'Play Liebe Resonance' : 'Play Asta Voice'; }
+      document.querySelectorAll('[data-bc-chara]').forEach((b) => { const on = b.getAttribute('data-bc-chara') === key; b.classList.toggle('is-active', on); b.setAttribute('aria-selected', String(on)); });
     }
 
     function selectForm(key, withFx) {
-      const f = BC_FORMS[key];
-      if (!f) return;
+      const f = BC_FORMS[key]; if (!f) return;
       currentForm = key;
       pageEl.setAttribute('data-form', key);
       const badge = byId('bc-form-badge'); if (badge) badge.textContent = f.badge;
       const img = byId('bc-form-img');
       if (img) {
-        img.classList.add('is-swapping');
-        img.setAttribute('data-bc-fallback', f.fallback);
-        img.alt = 'Asta — ' + f.title;
-        setTimeout(() => { img.src = f.img; img.classList.remove('is-swapping'); }, 90);
+        img.classList.add('is-swapping'); img.setAttribute('data-bc-fallback', f.fallback); img.alt = 'Asta — ' + f.title;
+        setTimeout(() => { img.src = f.img; img.classList.remove('is-swapping'); burstSplashFx('form', f.fx); }, 85);
       }
       const src = byId('bc-form-src'); if (src) src.innerHTML = f.src;
       const sub = byId('bc-form-sub'); if (sub) sub.textContent = f.sub;
       const title = byId('bc-form-title'); if (title) title.textContent = f.title;
       const desc = byId('bc-form-desc'); if (desc) desc.textContent = f.desc;
-      const specs = byId('bc-form-specs');
-      if (specs) specs.innerHTML = f.specs.map(([k, val]) => '<div><dt>' + k + '</dt><dd>' + val + '</dd></div>').join('');
-      const feats = byId('bc-form-feats');
-      if (feats) feats.innerHTML = f.feats.map((t) => '<li>' + t + '</li>').join('');
-      const fxBtn = byId('bc-form-fx-btn');
-      if (fxBtn) fxBtn.setAttribute('data-bc-fx', f.fx);
-      document.querySelectorAll('[data-bc-form]').forEach((b) => {
-        const on = b.getAttribute('data-bc-form') === key;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-selected', String(on));
-      });
+      const specs = byId('bc-form-specs'); if (specs) specs.innerHTML = f.specs.map(([k, val]) => '<div><dt>' + k + '</dt><dd>' + val + '</dd></div>').join('');
+      const feats = byId('bc-form-feats'); if (feats) feats.innerHTML = f.feats.map((t) => '<li>' + t + '</li>').join('');
+      const fxBtn = byId('bc-form-fx-btn'); if (fxBtn) fxBtn.setAttribute('data-bc-fx', f.fx);
+      document.querySelectorAll('[data-bc-form]').forEach((b) => { const on = b.getAttribute('data-bc-form') === key; b.classList.toggle('is-active', on); b.setAttribute('aria-selected', String(on)); });
       if (withFx) triggerSlashFx(f.fx, true);
+      else BlackCloverSFX.swordDraw();
     }
 
-    // YouTube official clip modal
-    const modal = byId('bc-video-modal');
-    const modalFrame = byId('bc-modal-frame');
-    const modalTitle = byId('bc-modal-title');
+    // Privacy-enhanced YouTube modal
+    const modal = byId('bc-video-modal'), modalFrame = byId('bc-modal-frame'), modalTitle = byId('bc-modal-title');
     function openVideoModal(ytId, title) {
       if (!modal || !modalFrame || !/^[A-Za-z0-9_-]{6,20}$/.test(ytId)) return;
       stopAstaAudio(true);
@@ -43328,82 +44186,72 @@ const CONFIG = {
         '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
       modal.hidden = false;
     }
-    function closeVideoModal() {
-      if (!modal || !modalFrame) return;
-      modal.hidden = true;
-      modalFrame.innerHTML = '';
-    }
+    function closeVideoModal() { if (!modal || !modalFrame) return; modal.hidden = true; modalFrame.innerHTML = ''; }
     const modalClose = byId('bc-modal-close');
     if (modalClose) modalClose.addEventListener('click', closeVideoModal);
     if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeVideoModal(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal && !modal.hidden) closeVideoModal(); });
 
+    // Pre-warm audio on pointerenter
+    const ptabAsta = byId('ptab-asta');
+    if (ptabAsta) ptabAsta.addEventListener('pointerenter', warmAstaAudio, { once: true });
+    pageEl.addEventListener('pointerenter', warmAstaAudio, { once: true });
+
     // Bind UI listeners
     document.querySelectorAll('[data-bc-vis]').forEach((b) => b.addEventListener('click', () => selectVisual(b.getAttribute('data-bc-vis'))));
-    document.querySelectorAll('[data-bc-vofilter]').forEach((b) => b.addEventListener('click', () => filterVoices(b.getAttribute('data-bc-vofilter'))));
+    document.querySelectorAll('[data-bc-vofilter]').forEach((b) => b.addEventListener('click', () => { BlackCloverSFX.grimoireTick(); filterVoices(b.getAttribute('data-bc-vofilter')); }));
     document.querySelectorAll('[data-bc-chara]').forEach((b) => b.addEventListener('click', () => selectChara(b.getAttribute('data-bc-chara'))));
     document.querySelectorAll('[data-bc-form]').forEach((b) => b.addEventListener('click', () => selectForm(b.getAttribute('data-bc-form'), true)));
-    document.querySelectorAll('[data-bc-form-next]').forEach((b) => b.addEventListener('click', () => {
-      const idx = FORM_ORDER.indexOf(currentForm);
-      selectForm(FORM_ORDER[(idx + 1) % FORM_ORDER.length], true);
-    }));
+    document.querySelectorAll('[data-bc-form-next]').forEach((b) => b.addEventListener('click', () => selectForm(FORM_ORDER[(FORM_ORDER.indexOf(currentForm) + 1) % FORM_ORDER.length], true)));
     document.querySelectorAll('[data-bc-fx]').forEach((b) => b.addEventListener('click', () => triggerSlashFx(b.getAttribute('data-bc-fx'), false)));
     document.querySelectorAll('[data-bc-vo]').forEach((b) => b.addEventListener('click', () => playAstaVoice(b.getAttribute('data-bc-vo'), b)));
     document.querySelectorAll('[data-bc-yt]').forEach((b) => b.addEventListener('click', () => openVideoModal(b.getAttribute('data-bc-yt'), b.getAttribute('data-bc-yt-title'))));
+    document.querySelectorAll('[data-bc-sfx]').forEach((b) => b.addEventListener('click', () => {
+      BlackCloverSFX.play(b.getAttribute('data-bc-sfx'));
+      b.classList.remove('is-hit'); void b.offsetWidth; b.classList.add('is-hit');
+      setTimeout(() => b.classList.remove('is-hit'), 260);
+    }));
 
     const voLangBtn = byId('bc-vo-lang-btn');
     if (voLangBtn) {
-      voLangBtn.addEventListener('click', () => {
-        const next = voLangPref === 'en' ? 'jp' : 'en';
-        setVoLang(next);
-        filterVoices(next);
-      });
+      voLangBtn.textContent = 'VO: ' + voLangPref.toUpperCase();
+      voLangBtn.addEventListener('click', () => { BlackCloverSFX.grimoireTick(); const next = voLangPref === 'en' ? 'jp' : 'en'; setVoLang(next); filterVoices(next); });
     }
     const dVoiceBtn = byId('bc-detail-voice-btn');
     if (dVoiceBtn) dVoiceBtn.addEventListener('click', () => playAstaVoice(dVoiceBtn.getAttribute('data-target-vo') || 'asta-madada'));
-    ['bc-replay-loader-btn', 'bc-detail-loader-btn'].forEach((id) => {
-      const btn = byId(id);
-      if (btn) btn.addEventListener('click', () => playAstaLoader(null));
-    });
-    const stopAllBtn = byId('bc-stop-all-vo');
-    if (stopAllBtn) stopAllBtn.addEventListener('click', () => stopAstaAudio(true));
-    const toastClose = byId('asta-toast-close');
-    if (toastClose) toastClose.addEventListener('click', () => stopAstaAudio(true));
+    ['bc-replay-loader-btn', 'bc-detail-loader-btn'].forEach((id) => { const btn = byId(id); if (btn) btn.addEventListener('click', () => playAstaLoader(null)); });
+    const stopAllBtn = byId('bc-stop-all-vo'); if (stopAllBtn) stopAllBtn.addEventListener('click', () => stopAstaAudio(true));
+    const toastClose = byId('asta-toast-close'); if (toastClose) toastClose.addEventListener('click', () => stopAstaAudio(true));
+    const toastReplay = byId('asta-toast-replay'); if (toastReplay) toastReplay.addEventListener('click', () => playAstaVoice(lastVoiceId || 'asta-madada'));
 
-    const liebeFile = byId('bc-liebe-file-input');
-    const liebeNote = byId('bc-liebe-file-note');
+    const liebeFile = byId('bc-liebe-file-input'), liebeNote = byId('bc-liebe-file-note');
     if (liebeFile) {
       liebeFile.addEventListener('change', () => {
         const f = liebeFile.files && liebeFile.files[0];
         if (!f || typeof URL === 'undefined' || !URL.createObjectURL) return;
         if (customAudioUrl) { try { URL.revokeObjectURL(customAudioUrl); } catch {} }
         customAudioUrl = URL.createObjectURL(f);
-        if (liebeNote) liebeNote.textContent = 'Loaded local clip: ' + f.name + ' (plays on Unite & Liebe Loader!)';
+        if (liebeNote) liebeNote.textContent = 'Loaded locally: ' + f.name + ' (stays in browser memory only)';
         playAstaVoice('liebe-fifth');
+      });
+    }
+    if (typeof window.addEventListener === 'function') {
+      window.addEventListener('beforeunload', () => {
+        if (customAudioUrl && typeof URL !== 'undefined' && URL.revokeObjectURL) { try { URL.revokeObjectURL(customAudioUrl); } catch {} }
       });
     }
 
     window.__giAstaApi = {
       getState: () => ({
-        voLang: voLangPref,
-        visual: currentVis,
-        chara: currentChara,
-        form: currentForm,
-        loaderActive,
-        formCount: FORM_ORDER.length,
-        hasCustomAudio: Boolean(customAudioUrl)
+        voLang: voLangPref, visual: currentVis, chara: currentChara, form: currentForm,
+        loaderActive, activeVoices: activeAstaAudios.size, activeSfx: activeAstaSfxAudios.size,
+        lastVoiceId, formCount: FORM_ORDER.length, hasCustomAudio: Boolean(customAudioUrl)
       }),
-      selectVisual,
-      filterVoices,
-      setVoLang,
-      selectChara,
-      selectForm,
-      triggerSlashFx,
-      playAstaVoice,
-      stopAstaAudio,
-      playAstaLoader,
-      openVideoModal,
-      closeVideoModal
+      selectVisual, filterVoices, setVoLang, selectChara, selectForm,
+      triggerSlashFx, burstSplashFx, playAstaVoice,
+      replayLastVoice: () => playAstaVoice(lastVoiceId || 'asta-madada'),
+      stopAstaAudio, playAstaLoader, openVideoModal, closeVideoModal,
+      sfx: BlackCloverSFX
     };
   })();
 
