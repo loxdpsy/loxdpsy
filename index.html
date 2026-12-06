@@ -14002,6 +14002,515 @@ html[data-theme="dawn"] .gi-rpc__hub-icos{
   }
 }
 
+
+
+/* ==========================================================================
+   PR #26 — Profile Book Namecard Spacing Parity (image-160),
+   Bookmark Sub-Page Pips (image-161), Wish Table Readability (image-162),
+   3-Page Domains Chapter in Topbar (image-163), In-Game Side-by-Side
+   Teyvat Clock & rAF Animation (image-158/159), Curved 3D Book Physics
+   ========================================================================== */
+
+/* 1. PROFILE BOOK NAMECARD TAB EXACT SPACING PARITY (image-160.png) */
+.gi-pbook__roster-cap{
+  margin:10px 0 8px !important;
+  font-size:11px !important;
+  line-height:1.35 !important;
+  min-height:16px;
+}
+.gi-pbook__ncgrid{
+  display:grid !important;
+  grid-template-columns:repeat(4, minmax(0, 1fr)) !important;
+  gap:8px 7px !important;
+  margin-top:0 !important;
+  align-content:start !important;
+}
+/* Darken faint white Spiral Abyss star icon on cream parchment so "11-2 | * 24" pops cleanly */
+.gi-pbook__star-img{
+  filter:brightness(.48) sepia(.9) hue-rotate(4deg) saturate(2.4) contrast(1.18) !important;
+}
+.gi-pbook__star{
+  color:#9c752b !important;
+}
+
+/* 2. LEFT-EDGE BOOKMARK MINI SUB-PAGE INDICATOR PIPS (image-161.png) */
+.gi-advtab__pips{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  margin-left:auto;
+  padding:2px 4px;
+  border-radius:999px;
+  background:rgba(0,0,0,.18);
+  flex-shrink:0;
+}
+.gi-advtab__pip{
+  display:block;
+  width:5px;
+  height:5px;
+  border-radius:999px;
+  background:rgba(255,248,232,.46);
+  cursor:pointer;
+  transition:width .22s cubic-bezier(.22,.9,.32,1), background .18s ease, transform .16s ease, box-shadow .18s ease;
+}
+.gi-advtab__pip:hover{
+  background:#ffffff;
+  transform:scale(1.25);
+}
+.gi-advtab__pip.is-on{
+  width:11px;
+  background:#fff6dc;
+  box-shadow:0 0 6px rgba(255,240,192,.72);
+}
+/* On active light parchment bookmark tab, render crisp bronze-gold pips */
+.gi-advtab[aria-selected="true"] .gi-advtab__pips,
+.gi-advtab.is-chap-active .gi-advtab__pips{
+  background:rgba(122,88,25,.12);
+}
+.gi-advtab[aria-selected="true"] .gi-advtab__pip,
+.gi-advtab.is-chap-active .gi-advtab__pip{
+  background:rgba(122,88,25,.34);
+}
+.gi-advtab[aria-selected="true"] .gi-advtab__pip.is-on,
+.gi-advtab.is-chap-active .gi-advtab__pip.is-on{
+  background:#9b6f1e;
+  box-shadow:0 0 4px rgba(155,111,30,.45);
+}
+/* Dark Ink paper parity */
+.gi-advbook-outer.is-dark-paper .gi-advtab[aria-selected="true"] .gi-advtab__pips,
+.gi-advbook-outer.is-dark-paper .gi-advtab.is-chap-active .gi-advtab__pips{
+  background:rgba(216,195,148,.16);
+}
+.gi-advbook-outer.is-dark-paper .gi-advtab[aria-selected="true"] .gi-advtab__pip,
+.gi-advbook-outer.is-dark-paper .gi-advtab.is-chap-active .gi-advtab__pip{
+  background:rgba(216,195,148,.38);
+}
+.gi-advbook-outer.is-dark-paper .gi-advtab[aria-selected="true"] .gi-advtab__pip.is-on,
+.gi-advbook-outer.is-dark-paper .gi-advtab.is-chap-active .gi-advtab__pip.is-on{
+  background:#f2d896;
+  box-shadow:0 0 6px rgba(242,216,150,.65);
+}
+/* Compact tab gap when pips + p# badge sit side by side */
+.gi-advtab .gi-advtab__cnt{
+  margin-left:3px !important;
+  flex-shrink:0 !important;
+}
+
+/* 3. HIGH-CONTRAST WISH PRIMOGEM TABLE READABILITY & SPINE CLEARANCE (image-162.png) */
+.gi-advbook-outer:not(.is-dark-paper) .wish-table,
+.gi-advbook-outer:not(.is-dark-paper) .gi-snap-pane .wish-table{
+  background:#fbf7ee !important;
+  border:1px solid #cbb78e !important;
+  border-radius:10px !important;
+  overflow:hidden !important;
+}
+.gi-advbook-outer:not(.is-dark-paper) .wish-table thead tr,
+.gi-advbook-outer:not(.is-dark-paper) .wish-table thead th{
+  background:#e6dac0 !important;
+  color:#2b1f0e !important;
+  border-bottom:1.5px solid #bfa36a !important;
+  font-weight:800 !important;
+  letter-spacing:.055em !important;
+}
+.gi-advbook-outer:not(.is-dark-paper) .wish-table tbody tr{
+  background:#fbf7ee !important;
+  transition:background .12s ease;
+}
+.gi-advbook-outer:not(.is-dark-paper) .wish-table tbody tr:nth-child(even){
+  background:#f4ecdb !important;
+}
+.gi-advbook-outer:not(.is-dark-paper) .wish-table tbody td{
+  color:#281e10 !important;
+  border-bottom:1px solid rgba(176,148,94,.28) !important;
+}
+.gi-advbook-outer:not(.is-dark-paper) .wish-table tbody tr:hover,
+.gi-advbook-outer:not(.is-dark-paper) .wish-table tbody tr:hover td{
+  background:#ebe0c6 !important;
+  color:#1a1207 !important;
+}
+.gi-advbook-outer:not(.is-dark-paper) .wish-table tfoot tr,
+.gi-advbook-outer:not(.is-dark-paper) .wish-table tfoot td{
+  background:#e2d4b4 !important;
+  color:#201607 !important;
+  border-top:1.5px solid #b59656 !important;
+  font-weight:800 !important;
+}
+/* Crisp category chips on warm parchment */
+.gi-advbook-outer:not(.is-dark-paper) .wish-table .cat-tag,
+.gi-advbook-outer:not(.is-dark-paper) .wish-table .wcat,
+.gi-advbook-outer:not(.is-dark-paper) .wish-table td:nth-child(3) span{
+  background:rgba(42,96,158,.09) !important;
+  border-color:rgba(42,96,158,.36) !important;
+  color:#1d4b80 !important;
+  font-weight:700 !important;
+}
+/* Dark Ink mode crisp table contrast */
+.gi-advbook-outer.is-dark-paper .wish-table thead tr,
+.gi-advbook-outer.is-dark-paper .wish-table thead th{
+  background:#1d283e !important;
+  color:#f4e3b8 !important;
+  border-bottom:1.5px solid rgba(216,195,148,.36) !important;
+}
+.gi-advbook-outer.is-dark-paper .wish-table tbody tr{
+  background:rgba(16,23,37,.86) !important;
+}
+.gi-advbook-outer.is-dark-paper .wish-table tbody tr:nth-child(even){
+  background:rgba(22,31,49,.86) !important;
+}
+.gi-advbook-outer.is-dark-paper .wish-table tbody td{
+  color:#efe7d6 !important;
+  border-bottom:1px solid rgba(216,195,148,.14) !important;
+}
+.gi-advbook-outer.is-dark-paper .wish-table tbody tr:hover,
+.gi-advbook-outer.is-dark-paper .wish-table tbody tr:hover td{
+  background:#283959 !important;
+  color:#ffffff !important;
+}
+.gi-advbook-outer.is-dark-paper .wish-table tfoot tr,
+.gi-advbook-outer.is-dark-paper .wish-table tfoot td{
+  background:#1b263b !important;
+  color:#f9edd0 !important;
+  border-top:1.5px solid rgba(216,195,148,.42) !important;
+  font-weight:800 !important;
+}
+/* Keep table strictly clear of the center book spine shadow in #advpane-9 & #advpane-10 */
+#advpane-9:not([hidden]) .wish-table-wrap,
+.gi-snap-pane[data-snap-id="advpane-9"] .wish-table-wrap,
+#advpane-10:not([hidden]) .wish-table-wrap,
+.gi-snap-pane[data-snap-id="advpane-10"] .wish-table-wrap{
+  overflow-x:hidden !important;
+  width:100% !important;
+  min-width:0 !important;
+  border-radius:10px !important;
+}
+#advpane-9:not([hidden]) .wish-table,
+.gi-snap-pane[data-snap-id="advpane-9"] .wish-table,
+#advpane-10:not([hidden]) .wish-table,
+.gi-snap-pane[data-snap-id="advpane-10"] .wish-table{
+  min-width:0 !important;
+  width:100% !important;
+  table-layout:fixed !important;
+}
+#advpane-9:not([hidden]) .wish-table th:nth-child(1),
+#advpane-9:not([hidden]) .wish-table td:nth-child(1),
+.gi-snap-pane[data-snap-id="advpane-9"] .wish-table th:nth-child(1),
+.gi-snap-pane[data-snap-id="advpane-9"] .wish-table td:nth-child(1){ width:32px !important; text-align:center !important; }
+#advpane-9:not([hidden]) .wish-table th:nth-child(3),
+#advpane-9:not([hidden]) .wish-table td:nth-child(3),
+.gi-snap-pane[data-snap-id="advpane-9"] .wish-table th:nth-child(3),
+.gi-snap-pane[data-snap-id="advpane-9"] .wish-table td:nth-child(3){ width:72px !important; text-align:center !important; }
+#advpane-9:not([hidden]) .wish-table th:nth-child(4),
+#advpane-9:not([hidden]) .wish-table td:nth-child(4),
+.gi-snap-pane[data-snap-id="advpane-9"] .wish-table th:nth-child(4),
+.gi-snap-pane[data-snap-id="advpane-9"] .wish-table td:nth-child(4){ width:66px !important; padding-right:8px !important; }
+#advpane-9:not([hidden]) .wish-table th:nth-child(5),
+#advpane-9:not([hidden]) .wish-table td:nth-child(5),
+.gi-snap-pane[data-snap-id="advpane-9"] .wish-table th:nth-child(5),
+.gi-snap-pane[data-snap-id="advpane-9"] .wish-table td:nth-child(5){ width:56px !important; padding-right:10px !important; }
+#advpane-9:not([hidden]) .wish-table td:nth-child(2),
+.gi-snap-pane[data-snap-id="advpane-9"] .wish-table td:nth-child(2){
+  max-width:none !important;
+  overflow:hidden !important;
+  text-overflow:ellipsis !important;
+  white-space:nowrap !important;
+}
+#advpane-9:not([hidden]) #wpanel-patch,
+.gi-snap-pane[data-snap-id="advpane-9"] [data-snap-id="wpanel-patch"],
+#advpane-10:not([hidden]) #wpanel-overall,
+.gi-snap-pane[data-snap-id="advpane-10"] [data-snap-id="wpanel-overall"]{
+  grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+  column-gap:48px !important;
+}
+
+/* 4. CHAPTER VII SPLIT INTO 3 REAL BOOK PAGES (#advpane-11, #advpane-13, #advpane-14) (image-163.png) */
+/* Hide old inline #comp-tabs switcher — now elevated into topbar Genshin pagination! */
+.gi-advbook-outer #comp-tabs,
+.gi-advbook-outer .comp-tabs,
+.gi-snap-pane [data-snap-id="comp-tabs"],
+.gi-snap-pane .comp-tabs{
+  display:none !important;
+}
+#advpane-11:not([hidden]) .comp-suite__head,
+.gi-snap-pane[data-snap-id="advpane-11"] .comp-suite__head{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  margin-bottom:6px !important;
+}
+#advpane-13:not([hidden]),
+.gi-snap-pane[data-snap-id="advpane-13"],
+#advpane-14:not([hidden]),
+.gi-snap-pane[data-snap-id="advpane-14"]{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:10px !important;
+  padding:4px 4px 14px 4px !important;
+  box-sizing:border-box !important;
+}
+#advpane-13:not([hidden]) #adv-trackers-slot,
+.gi-snap-pane[data-snap-id="advpane-13"] [data-snap-id="adv-trackers-slot"],
+#advpane-14:not([hidden]) #adv-grader-slot,
+.gi-snap-pane[data-snap-id="advpane-14"] [data-snap-id="adv-grader-slot"]{
+  flex:1 1 auto !important;
+  min-height:0 !important;
+  display:flex !important;
+  flex-direction:column !important;
+}
+#advpane-13:not([hidden]) .trk-grid,
+.gi-snap-pane[data-snap-id="advpane-13"] .trk-grid{
+  display:grid !important;
+  grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+  column-gap:46px !important;
+  row-gap:11px !important;
+  align-content:start !important;
+}
+#advpane-13:not([hidden]) .trk-card,
+.gi-snap-pane[data-snap-id="advpane-13"] .trk-card{
+  padding:12px 15px !important;
+  border-radius:11px !important;
+  box-sizing:border-box !important;
+}
+#advpane-14:not([hidden]) .grader-layout,
+.gi-snap-pane[data-snap-id="advpane-14"] .grader-layout{
+  display:grid !important;
+  grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+  column-gap:46px !important;
+  row-gap:14px !important;
+  flex:1 1 auto !important;
+  align-items:stretch !important;
+  box-sizing:border-box !important;
+}
+#advpane-14:not([hidden]) .grd-box,
+.gi-snap-pane[data-snap-id="advpane-14"] .grd-box{
+  border-radius:13px !important;
+  padding:16px 18px !important;
+  box-sizing:border-box !important;
+}
+.gi-advbook-outer:not(.is-dark-paper) #advpane-13:not([hidden]) .trk-card,
+.gi-advbook-outer:not(.is-dark-paper) .gi-snap-pane[data-snap-id="advpane-13"] .trk-card,
+.gi-advbook-outer:not(.is-dark-paper) #advpane-14:not([hidden]) .grd-box,
+.gi-advbook-outer:not(.is-dark-paper) .gi-snap-pane[data-snap-id="advpane-14"] .grd-box{
+  border:1.5px solid #c9b48a !important;
+  background:#fbf7ee !important;
+}
+.gi-advbook-outer.is-dark-paper #advpane-13:not([hidden]) .trk-card,
+.gi-advbook-outer.is-dark-paper .gi-snap-pane[data-snap-id="advpane-13"] .trk-card,
+.gi-advbook-outer.is-dark-paper #advpane-14:not([hidden]) .grd-box,
+.gi-advbook-outer.is-dark-paper .gi-snap-pane[data-snap-id="advpane-14"] .grd-box{
+  border:1.5px solid rgba(216,195,148,.42) !important;
+  background:rgba(15,22,36,.84) !important;
+}
+
+/* 5. AUTHENTIC IN-GAME SIDE-BY-SIDE TEYVAT CLOCK UI/UX (image-158 & image-159) */
+.tclock{
+  display:grid !important;
+  grid-template-columns:auto minmax(0, 1fr) !important;
+  align-items:center !important;
+  justify-items:center !important;
+  gap:14px 16px !important;
+  max-width:480px !important;
+  width:100% !important;
+}
+.tclock__hud{
+  order:1 !important;
+  min-width:128px !important;
+  padding:10px 10px !important;
+  background:transparent !important;
+  border:none !important;
+  box-shadow:none !important;
+  gap:5px !important;
+  text-align:center !important;
+}
+.tclock__wheel{
+  order:2 !important;
+  width:clamp(250px, 24.5vw, 326px) !important;
+  height:clamp(250px, 24.5vw, 326px) !important;
+}
+.tclock__stack{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+  padding:4px 0;
+}
+.tclock__lbl{
+  font-family:var(--serif) !important;
+  font-size:12px !important;
+  font-weight:700 !important;
+  color:#d9c496 !important;
+  letter-spacing:.03em !important;
+  text-shadow:0 2px 8px rgba(0,0,0,.55);
+}
+.tclock__lbl--sub{
+  font-size:11.2px !important;
+  color:#c8b68c !important;
+  opacity:.9;
+}
+.tclock__time{
+  font-family:var(--serif) !important;
+  font-size:21px !important;
+  font-weight:700 !important;
+  letter-spacing:.09em !important;
+  color:#faf6ec !important;
+  line-height:1.18 !important;
+  text-shadow:0 2px 12px rgba(0,0,0,.62), 0 0 14px rgba(244,226,182,.22);
+}
+.tclock__time--sub{
+  font-size:17.5px !important;
+  color:#e2ebf8 !important;
+  opacity:.92;
+}
+.tclock__tri{
+  font-size:9px;
+  line-height:1;
+  color:#d8c394;
+  opacity:.78;
+  margin:2px 0;
+}
+.tclock__phase{
+  margin-top:4px;
+}
+.tclock__controls{
+  margin-top:6px !important;
+  gap:5px !important;
+}
+.tclock__btn{
+  padding:4px 9.5px !important;
+  font-size:10px !important;
+}
+/* Lock hand & gear transforms to rAF engine with zero sluggish CSS lag */
+.tclock__hand-wrap,
+.tclock__gear{
+  transition:none !important;
+  will-change:transform;
+}
+.tclock.is-animating .tclock__svg{
+  filter:drop-shadow(0 18px 46px rgba(84,186,255,.28)) drop-shadow(0 14px 32px rgba(2,7,18,.72)) !important;
+}
+html[data-theme="dawn"] .tclock__hud{
+  background:rgba(251,247,238,.78) !important;
+  border:1px solid #cbb68a !important;
+  box-shadow:0 6px 18px rgba(64,48,22,.10) !important;
+  border-radius:14px !important;
+}
+html[data-theme="dawn"] .tclock__lbl,
+html[data-theme="dawn"] .tclock__lbl--sub{
+  color:#7a581c !important;
+  text-shadow:none !important;
+}
+html[data-theme="dawn"] .tclock__time,
+html[data-theme="dawn"] .tclock__time--sub{
+  color:#271d10 !important;
+  text-shadow:none !important;
+}
+html[data-theme="dawn"] .tclock__tri{ color:#9c752b; }
+
+/* 6. UPGRADED 2-HINGE FLEXIBLE CURVED PHONE 3D PAGE-TURN ANIMATION */
+.gi-mob-sheet{
+  background:transparent !important;
+  border:none !important;
+  box-shadow:none !important;
+  overflow:visible !important;
+}
+.gi-mob-half{
+  position:absolute;
+  top:0;
+  bottom:0;
+  overflow:hidden;
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  background:#f4efe2;
+  border-top:1.5px solid #c9b48a;
+  border-bottom:1.5px solid #c9b48a;
+  box-sizing:border-box;
+}
+.gi-advbook-outer.is-dark-paper .gi-mob-half{
+  background:#1b2232;
+  border-color:rgba(216,195,148,.42);
+}
+.gi-mob-half--in{
+  left:0;
+  width:52%;
+  overflow:visible !important;
+  border-left:1.5px solid #c9b48a;
+  border-top-left-radius:12px;
+  border-bottom-left-radius:12px;
+  transform-origin:0% 50%;
+  box-shadow:8px 12px 26px rgba(24,16,6,.26);
+}
+.gi-mob-clip{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  border-radius:inherit;
+}
+.gi-mob-half--out{
+  left:100%;
+  margin-left:-1px;
+  width:93%;
+  border-right:1.5px solid #c9b48a;
+  border-top-right-radius:12px;
+  border-bottom-right-radius:12px;
+  transform-origin:0% 50%;
+  box-shadow:14px 16px 34px rgba(24,16,6,.34), inset -2px 0 4px rgba(255,250,234,.75);
+}
+.gi-mob-sheet.is-next .gi-mob-half--out{
+  animation:giMobCurlNext .54s cubic-bezier(.32,.08,.22,1) forwards;
+}
+.gi-mob-sheet.is-prev .gi-mob-half--out{
+  animation:giMobCurlPrev .54s cubic-bezier(.18,.82,.26,1) forwards;
+}
+@keyframes giMobCurlNext{
+  0%{ transform:rotateY(0deg); }
+  38%{ transform:rotateY(24deg); }
+  75%{ transform:rotateY(14deg); }
+  100%{ transform:rotateY(4deg); }
+}
+@keyframes giMobCurlPrev{
+  0%{ transform:rotateY(22deg); }
+  48%{ transform:rotateY(18deg); }
+  100%{ transform:rotateY(0deg); }
+}
+
+@media (max-width: 1120px){
+  .tclock{
+    grid-template-columns:minmax(0, 1fr) !important;
+    max-width:348px !important;
+    gap:10px !important;
+  }
+  .tclock__wheel{ order:1 !important; }
+  .tclock__hud{
+    order:2 !important;
+    width:min(300px, 88vw) !important;
+    background:linear-gradient(180deg, rgba(16,24,39,.78), rgba(12,18,30,.88)) !important;
+    border:1px solid rgba(216,195,148,.28) !important;
+    border-radius:14px !important;
+    padding:9px 14px 11px !important;
+  }
+  .tclock__stack{
+    flex-direction:row !important;
+    flex-wrap:wrap !important;
+    justify-content:center !important;
+    align-items:baseline !important;
+    gap:4px 10px !important;
+  }
+  .tclock__tri{ display:none !important; }
+}
+@media (max-width: 980px){
+  #advpane-9:not([hidden]) #wpanel-patch,
+  #advpane-10:not([hidden]) #wpanel-overall,
+  #advpane-13:not([hidden]) .trk-grid,
+  #advpane-14:not([hidden]) .grader-layout{
+    grid-template-columns:minmax(0, 1fr) !important;
+    column-gap:0 !important;
+    row-gap:14px !important;
+  }
+  .gi-advtab__pips{
+    display:none !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -14581,8 +15090,19 @@ html[data-theme="dawn"] .gi-rpc__hub-icos{
                   <circle cx="205.0" cy="86.8" r="1.45" fill="#d8c394" fill-opacity="0.72"/><polygon points="228.3,93.6 231.1,96.4 228.3,99.3 225.4,96.4" fill="#f6f1e4" fill-opacity="0.95"/><circle cx="248.2" cy="111.8" r="1.45" fill="#d8c394" fill-opacity="0.72"/><polygon points="263.6,128.9 266.4,131.8 263.6,134.6 260.7,131.8" fill="#f6f1e4" fill-opacity="0.95"/><circle cx="273.2" cy="155.0" r="1.45" fill="#d8c394" fill-opacity="0.72"/><circle cx="273.2" cy="205.0" r="1.45" fill="#d8c394" fill-opacity="0.72"/><polygon points="263.6,225.4 266.4,228.3 263.6,231.1 260.7,228.3" fill="#f6f1e4" fill-opacity="0.95"/><circle cx="248.2" cy="248.2" r="1.45" fill="#d8c394" fill-opacity="0.72"/><polygon points="228.3,260.7 231.1,263.6 228.3,266.4 225.4,263.6" fill="#f6f1e4" fill-opacity="0.95"/><circle cx="205.0" cy="273.2" r="1.45" fill="#d8c394" fill-opacity="0.72"/><circle cx="155.0" cy="273.2" r="1.45" fill="#d8c394" fill-opacity="0.72"/><polygon points="131.8,260.7 134.6,263.6 131.8,266.4 128.9,263.6" fill="#f6f1e4" fill-opacity="0.95"/><circle cx="111.8" cy="248.2" r="1.45" fill="#d8c394" fill-opacity="0.72"/><polygon points="96.4,225.4 99.3,228.3 96.4,231.1 93.6,228.3" fill="#f6f1e4" fill-opacity="0.95"/><circle cx="86.8" cy="205.0" r="1.45" fill="#d8c394" fill-opacity="0.72"/><circle cx="86.8" cy="155.0" r="1.45" fill="#d8c394" fill-opacity="0.72"/><polygon points="96.4,128.9 99.3,131.8 96.4,134.6 93.6,131.8" fill="#f6f1e4" fill-opacity="0.95"/><circle cx="111.8" cy="111.8" r="1.45" fill="#d8c394" fill-opacity="0.72"/><polygon points="131.7,93.6 134.6,96.4 131.7,99.3 128.9,96.4" fill="#f6f1e4" fill-opacity="0.95"/><circle cx="155.0" cy="86.8" r="1.45" fill="#d8c394" fill-opacity="0.72"/>
                 </g>
 
-                <!-- Authentic luminous rainbow-celestial arc ring inside the 24h dial (image-159) -->
-                <g filter="url(#tc-glow-soft)" stroke-width="3.2" stroke-linecap="round" fill="none" opacity=".92" aria-hidden="true">
+                <!-- Subtle resting cosmic spectrum ring inside the 24h dial -->
+                <g stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".52" aria-hidden="true">
+                  <path d="M180 92.2 A87.8 87.8 0 0 1 267.8 180" stroke="url(#tc-arc-ne)"/>
+                  <path d="M267.8 180 A87.8 87.8 0 0 1 180 267.8" stroke="url(#tc-arc-se)"/>
+                  <path d="M180 267.8 A87.8 87.8 0 0 1 92.2 180" stroke="url(#tc-arc-sw)"/>
+                  <path d="M92.2 180 A87.8 87.8 0 0 1 180 92.2" stroke="url(#tc-arc-nw)"/>
+                </g>
+                <!-- Dynamic luminous rainbow active sweep arc (brightly traces elapsed/target jump just like image-159!) -->
+                <mask id="tc-sweep-mask">
+                  <rect x="0" y="0" width="360" height="360" fill="#000"/>
+                  <circle id="tclock-sweep-arc" cx="180" cy="180" r="87.8" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="551.66 551.66" stroke-dashoffset="0" transform="rotate(-90 180 180)"/>
+                </mask>
+                <g mask="url(#tc-sweep-mask)" filter="url(#tc-glow-soft)" stroke-width="4.4" stroke-linecap="round" fill="none" opacity=".98" aria-hidden="true">
                   <path d="M180 92.2 A87.8 87.8 0 0 1 267.8 180" stroke="url(#tc-arc-ne)"/>
                   <path d="M267.8 180 A87.8 87.8 0 0 1 180 267.8" stroke="url(#tc-arc-se)"/>
                   <path d="M180 267.8 A87.8 87.8 0 0 1 92.2 180" stroke="url(#tc-arc-sw)"/>
@@ -14659,43 +15179,55 @@ html[data-theme="dawn"] .gi-rpc__hub-icos{
 
                 <!-- Authentic In-Game Genshin Ornate Hollow-Filigree Ivory Clock Hand (0 deg = 12:00 Noon top) -->
                 <g class="tclock__hand-wrap" id="paimon-clock-needle" filter="url(#tc-glow-hand)">
-                  <!-- Ornate rune lance pointing straight UP at 0 deg (rotated to exact 24h angle in JS) -->
-                  <path d="M180 100 L189.5 124 L183.2 132 L187.5 141 L182.2 146 L182.2 164 L177.8 164 L177.8 146 L172.5 141 L176.8 132 L170.5 124 Z" fill="#f7f2e6"/>
-                  <!-- Hollow ornate diamond cutouts inside lance (exact image-159 filigree!) -->
-                  <polygon points="180,108 184.8,123 180,129 175.2,123" fill="#071120"/>
-                  <polygon points="180,134 183.2,140 180,144.5 176.8,140" fill="#071120"/>
-                  <line x1="172" y1="125" x2="188" y2="125" stroke="#f7f2e6" stroke-width="1.6"/>
-                  <!-- Subtle counterbalance tail -->
-                  <polygon points="180,196 183.5,204 180,210 176.5,204" fill="#e8ddc5" fill-opacity=".86"/>
-                  <!-- Concentric double-ring ivory pivot hub -->
-                  <circle cx="180" cy="180" r="15.5" fill="#091323" stroke="#f7f2e6" stroke-width="3.6"/>
-                  <circle cx="180" cy="180" r="9.4" fill="none" stroke="#d8c394" stroke-width="1.4"/>
-                  <circle cx="180" cy="180" r="4.6" fill="#f7f2e6"/>
+                  <!-- Authentic in-game Genshin hollow-filigree key pointer (pointing straight UP at 0 deg = 12:00 Noon) -->
+                  <path d="M180 96 L191.5 121.5 L186.2 125.5 L180 113.5 L173.8 125.5 L168.5 121.5 Z" fill="#fbf7ee"/>
+                  <path d="M172.2 124.5 L187.8 124.5 L185.2 135.5 L189.2 139.5 L182.6 146.5 L182.6 164.5 L177.4 164.5 L177.4 146.5 L170.8 139.5 L174.8 135.5 Z" fill="#fbf7ee"/>
+                  <polygon points="180,127.2 183.4,134.5 180,141.5 176.6,134.5" fill="#060f1d"/>
+                  <path d="M167.5 128.5 L173 128.5 M187 128.5 L192.5 128.5" stroke="#ead9b0" stroke-width="1.4" stroke-linecap="round"/>
+                  <line x1="180" y1="100" x2="180" y2="127" stroke="#fbf7ee" stroke-width="1.45"/>
+                  <!-- Delicate rune diamond finial below pivot -->
+                  <path d="M180 197 L184 203.5 L180 211 L176 203.5 Z" fill="#efe4ca" fill-opacity=".88"/>
+                  <!-- Authentic glowing concentric double-ring pivot hub (image-159) -->
+                  <circle cx="180" cy="180" r="16.2" fill="#07101e" stroke="#fbf7ee" stroke-width="3.8"/>
+                  <circle cx="180" cy="180" r="10.2" fill="none" stroke="#f0deaf" stroke-width="1.5" stroke-opacity=".85"/>
+                  <circle cx="180" cy="180" r="4.8" fill="#fbf7ee"/>
                 </g>
               </svg>
             </div>
 
-            <!-- Authentic In-Game Genshin "Current Time" Ornamental Readout & Controls (image-159 + image-10) -->
+            <!-- Authentic In-Game Genshin "Current Time / Wait Until" Side Readout (image-159.png) -->
             <div class="tclock__hud">
               <div class="tclock__flourish" aria-hidden="true">
-                <svg viewBox="0 0 120 12" width="104" height="10" fill="none">
-                  <path d="M6 6 H44 L52 2 L60 6 L68 2 L76 6 H114" stroke="#d8c394" stroke-opacity=".75" stroke-width="1.15" stroke-linecap="round"/>
-                  <polygon points="60,2 64,6 60,10 56,6" fill="#ece5d8"/>
-                  <circle cx="4" cy="6" r="1.4" fill="#d8c394"/>
-                  <circle cx="116" cy="6" r="1.4" fill="#d8c394"/>
+                <svg viewBox="0 0 124 14" width="102" height="12" fill="none">
+                  <path d="M8 9 C18 9 20 5 30 5 H48 L56 2 L62 7 L68 2 L76 5 H94 C104 5 106 9 116 9" stroke="#d8c394" stroke-opacity=".86" stroke-width="1.25" stroke-linecap="round"/>
+                  <polygon points="62,2.5 66.5,7 62,11.5 57.5,7" fill="none" stroke="#f0e2be" stroke-width="1.2"/>
+                  <circle cx="62" cy="7" r="1.3" fill="#f7efda"/>
                 </svg>
               </div>
-              <div class="tclock__readout">
+
+              <div class="tclock__stack">
                 <span class="tclock__lbl">Current Time</span>
                 <strong class="tclock__time" id="paimon-clock-time">-- : --</strong>
+                <span class="tclock__tri" aria-hidden="true">&#9662;</span>
+                <span class="tclock__lbl tclock__lbl--sub" id="tclock-wait-lbl">Local Time</span>
+                <strong class="tclock__time tclock__time--sub" id="tclock-wait-time">-- : --</strong>
                 <span class="tclock__phase" id="paimon-clock-phase">NIGHT</span>
               </div>
-              <div class="tclock__controls" role="group" aria-label="Adjust Teyvat time">
-                <button class="tclock__btn" id="paimon-clock-plus1" type="button" title="Advance 1 hour">+1h</button>
-                <button class="tclock__btn tclock__btn--gold" id="paimon-clock-spin" type="button" title="Advance 6 hours">+6h</button>
-                <button class="tclock__btn" id="paimon-clock-now" type="button" title="Reset to real local time">Now</button>
+
+              <div class="tclock__flourish tclock__flourish--bot" aria-hidden="true">
+                <svg viewBox="0 0 124 14" width="102" height="12" fill="none">
+                  <path d="M8 5 C18 5 20 9 30 9 H48 L56 12 L62 7 L68 12 L76 9 H94 C104 9 106 5 116 5" stroke="#d8c394" stroke-opacity=".86" stroke-width="1.25" stroke-linecap="round"/>
+                  <polygon points="62,2.5 66.5,7 62,11.5 57.5,7" fill="none" stroke="#f0e2be" stroke-width="1.2"/>
+                  <circle cx="62" cy="7" r="1.3" fill="#f7efda"/>
+                </svg>
               </div>
-              <span class="tclock__hint">Drag clock hand or tap sun / moon</span>
+
+              <div class="tclock__controls" role="group" aria-label="Adjust Teyvat time">
+                <button class="tclock__btn" id="paimon-clock-plus1" type="button" title="Pass 1 hour">+1h</button>
+                <button class="tclock__btn tclock__btn--gold" id="paimon-clock-spin" type="button" title="Pass 6 hours">+6h</button>
+                <button class="tclock__btn" id="paimon-clock-now" type="button" title="Return to live time">Now</button>
+              </div>
+              <span class="tclock__hint">Drag hand or tap sun / moon</span>
             </div>
           </div>
         </div>
@@ -15388,7 +15920,7 @@ html[data-theme="dawn"] .gi-rpc__hub-icos{
                   <div class="gi-pbook__seg gi-pbook__seg--3" role="tablist" aria-label="Profile Book right page">
                     <button type="button" role="tab" id="pbook-tab-chars" data-pbook-tab="chars" aria-selected="true">Characters (19)</button>
                     <button type="button" role="tab" id="pbook-tab-weaps" data-pbook-tab="weaps" aria-selected="false">Weapons (19)</button>
-                    <button type="button" role="tab" id="pbook-tab-cards" data-pbook-tab="cards" aria-selected="false">Namecard</button>
+                    <button type="button" role="tab" id="pbook-tab-cards" data-pbook-tab="cards" aria-selected="false">Namecards (16)</button>
                   </div>
 
                   <div class="gi-pbook__pane" id="pbook-pane-chars" role="tabpanel" aria-labelledby="pbook-tab-chars">
@@ -15402,8 +15934,8 @@ html[data-theme="dawn"] .gi-rpc__hub-icos{
                   </div>
 
                   <div class="gi-pbook__pane" id="pbook-pane-cards" role="tabpanel" aria-labelledby="pbook-tab-cards" hidden>
+                    <p class="gi-pbook__roster-cap">All <strong>16</strong> showcase namecards &middot; Tap any namecard to preview it equipped on the left profile banner</p>
                     <div class="gi-pbook__ncgrid" id="gi-pbook-ncgrid"></div>
-                    <p style="font-size:11px;color:#776956;margin:10px 0 0;text-align:center">Tap any namecard to preview it equipped on the left profile banner.</p>
                   </div>
 
                   <div class="gi-pbook__toggles" id="gi-pbook-toggles">
@@ -16332,6 +16864,7 @@ html[data-theme="dawn"] .gi-rpc__hub-icos{
           <button class="gi-advtab gi-advtab--events" id="advtab-0" type="button" role="tab" data-adv-chap="0" data-adv-page="0" aria-selected="true">
             <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M6 2v2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H8V2H6zm-2 6h12v8H4V8zm2 2v2h4v-2H6z"/></svg>
             <span>Events</span>
+            <span class="gi-advtab__pips" aria-label="Chapter sub-pages"><i class="gi-advtab__pip is-on" data-pip-page="0" title="1. Timeline"></i><i class="gi-advtab__pip" data-pip-page="1" title="2. Cards 1–6"></i><i class="gi-advtab__pip" data-pip-page="2" title="3. Cards 7+"></i></span>
             <em class="gi-advtab__cnt">p1</em>
           </button>
           <button class="gi-advtab gi-advtab--sub gi-advtab--events" id="advtab-0b" type="button" role="tab" data-adv-chap="0" data-adv-page="1" aria-selected="false">
@@ -16345,6 +16878,7 @@ html[data-theme="dawn"] .gi-rpc__hub-icos{
           <button class="gi-advtab gi-advtab--banners" id="advtab-1" type="button" role="tab" data-adv-chap="1" data-adv-page="3" aria-selected="false">
             <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M4 2.5h12v15.5l-6-3.8-6 3.8V2.5zm6 3.1L8.8 8.3 6 8.6l2.1 1.9-.6 2.7 2.5-1.4 2.5 1.4-.6-2.7L14 8.6l-2.8-.3L10 5.6z"/></svg>
             <span>Banners</span>
+            <span class="gi-advtab__pips" aria-label="Chapter sub-pages"><i class="gi-advtab__pip is-on" data-pip-page="3" title="1. Lineup"></i><i class="gi-advtab__pip" data-pip-page="4" title="2. Countdown"></i></span>
             <em class="gi-advtab__cnt">p4</em>
           </button>
           <button class="gi-advtab gi-advtab--sub gi-advtab--banners" id="advtab-1b" type="button" role="tab" data-adv-chap="1" data-adv-page="4" aria-selected="false">
@@ -16366,6 +16900,7 @@ html[data-theme="dawn"] .gi-rpc__hub-icos{
           <button class="gi-advtab gi-advtab--wishes" id="advtab-5" type="button" role="tab" data-adv-chap="5" data-adv-page="8" aria-selected="false">
             <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M10 1.5L12.3 7.7 18.5 10l-6.2 2.3L10 18.5l-2.3-6.2L1.5 10l6.2-2.3L10 1.5z"/></svg>
             <span>Wishes</span>
+            <span class="gi-advtab__pips" aria-label="Chapter sub-pages"><i class="gi-advtab__pip is-on" data-pip-page="8" title="1. Planner"></i><i class="gi-advtab__pip" data-pip-page="9" title="2. By Patch"></i><i class="gi-advtab__pip" data-pip-page="10" title="3. All Eras"></i></span>
             <em class="gi-advtab__cnt">p9</em>
           </button>
           <button class="gi-advtab gi-advtab--sub gi-advtab--wishes" id="advtab-5b" type="button" role="tab" data-adv-chap="5" data-adv-page="9" aria-selected="false">
@@ -16379,8 +16914,10 @@ html[data-theme="dawn"] .gi-rpc__hub-icos{
           <button class="gi-advtab gi-advtab--domains" id="advtab-6" type="button" role="tab" data-adv-chap="6" data-adv-page="11" aria-selected="false">
             <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M10 2L3 9v9h14V9l-7-7zm0 3.2L14.5 9.7V16H12v-4.2a2 2 0 1 0-4 0V16H5.5V9.7L10 5.2z"/></svg>
             <span>Domains</span>
+            <span class="gi-advtab__pips" aria-label="Chapter sub-pages"><i class="gi-advtab__pip is-on" data-pip-page="11" title="1. Today's Domains"></i><i class="gi-advtab__pip" data-pip-page="12" title="2. Cooldown Trackers"></i><i class="gi-advtab__pip" data-pip-page="13" title="3. Artifact Grader"></i></span>
+            <em class="gi-advtab__cnt">p12</em>
           </button>
-          <button class="gi-advtab gi-advtab--parchment" id="advtab-7" type="button" role="tab" data-adv-chap="7" data-adv-page="12" aria-selected="false">
+          <button class="gi-advtab gi-advtab--parchment" id="advtab-7" type="button" role="tab" data-adv-chap="7" data-adv-page="14" aria-selected="false">
             <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M15.8 2.7a1.8 1.8 0 0 1 2.5 2.5l-9.6 9.6-3.7 1.1 1.1-3.7 9.7-9.5zM3 17h14v1.5H3V17z"/></svg>
             <span>Parchment</span>
           </button>
@@ -16719,6 +17256,24 @@ html[data-theme="dawn"] .gi-rpc__hub-icos{
                 </div>
               </div>
 
+              <!-- P13: Chapter VII · Cooldown Trackers (Domains 2/3) -->
+              <div class="gi-advbook__pane gi-advpane--compact" id="advpane-13" role="tabpanel" aria-labelledby="advtab-6" hidden>
+                <div class="gi-book-stack gi-book-stack--tight" id="adv-trackers-slot"></div>
+                <div class="gi-inline-cta">
+                  <span>Interactive weekly &amp; daily cooldown checkboxes &middot; Saved locally in your browser &middot; Turn forward for the <strong>Artifact CV Grader</strong>.</span>
+                  <span class="gi-folio-hint">Spread 2 of 3 &middot; Domains</span>
+                </div>
+              </div>
+
+              <!-- P14: Chapter VII · Artifact Grader (Domains 3/3) -->
+              <div class="gi-advbook__pane gi-advpane--compact" id="advpane-14" role="tabpanel" aria-labelledby="advtab-6" hidden>
+                <div class="gi-book-stack gi-book-stack--tight" id="adv-grader-slot"></div>
+                <div class="gi-inline-cta">
+                  <span>Enter CRIT Rate, CRIT DMG &amp; substats to calculate exact <strong>Crit Value (CV)</strong> &amp; roll tier &middot; Benchmark: Skirk live build <strong>222.3 CV</strong>.</span>
+                  <span class="gi-folio-hint">Spread 3 of 3 &middot; Domains</span>
+                </div>
+              </div>
+
               <!-- P12: Chapter VIII · Parchment Notes & Commissions -->
               <div class="gi-advbook__pane" id="advpane-12" role="tabpanel" aria-labelledby="advtab-7" hidden>
                 <div class="gi-folio-grid gi-folio-grid--full">
@@ -16753,7 +17308,7 @@ html[data-theme="dawn"] .gi-rpc__hub-icos{
               <span class="gi-drag-hint" aria-hidden="true">Drag corners or swipe to turn</span>
               <div class="gi-advbook__pager gi-advbook__pager--unified" aria-label="Page navigation">
                 <button class="gi-page-btn" id="adv-prev-btn-b" type="button" aria-label="Previous handbook page">&larr; Prev</button>
-                <span class="gi-page-folio" id="adv-folio-lbl-b">Page 1 / 13</span>
+                <span class="gi-page-folio" id="adv-folio-lbl-b">Page 1 / 15</span>
                 <button class="gi-page-btn" id="adv-next-btn-b" type="button" aria-label="Next handbook page">Next &rarr;</button>
               </div>
             </div>
@@ -17859,10 +18414,7 @@ html[data-theme="dawn"] .gi-rpc__hub-icos{
             <span class="skirk-sec-eyebrow">PERSONAL STORY</span>
             <h2 class="skirk-sec-title" id="skirk-why-title">Why I Chose Skirk</h2>
           </div>
-          <button class="skirk-btn skirk-btn--sm" id="skirk-edit-note-btn" type="button" aria-expanded="false">
-            <svg viewBox="0 0 20 20" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M15.8 2.7a1.8 1.8 0 0 1 2.5 2.5l-9.6 9.6-3.7 1.1 1.1-3.7 9.7-9.5zM3 17h14v1.5H3V17z"/></svg>
-            Edit My Personal Note
-          </button>
+
         </div>
 
         <div class="skirk-manifesto">
@@ -17878,15 +18430,7 @@ html[data-theme="dawn"] .gi-rpc__hub-icos{
             </p>
           </div>
 
-          <div class="skirk-note-editor" id="skirk-note-editor" hidden>
-            <label for="skirk-note-input">Customize your personal closing paragraph (saved in your browser):</label>
-            <textarea id="skirk-note-input" rows="4" placeholder="Write your own reason for choosing Skirk..."></textarea>
-            <div class="skirk-note-editor__acts">
-              <button class="skirk-btn skirk-btn--primary skirk-btn--sm" id="skirk-note-save" type="button">Save Note</button>
-              <button class="skirk-btn skirk-btn--ghost skirk-btn--sm" id="skirk-note-reset" type="button">Reset Default</button>
-              <button class="skirk-btn skirk-btn--ghost skirk-btn--sm" id="skirk-note-cancel" type="button">Cancel</button>
-            </div>
-          </div>
+
         </div>
 
         <div class="skirk-pillars">
@@ -25644,6 +26188,11 @@ const CONFIG = {
     const panes = { domains: $('cpane-domains'), trackers: $('cpane-trackers'), grader: $('cpane-grader') };
     tabs.forEach((b) => b.addEventListener('click', () => {
       const key = b.dataset.ctab || 'domains';
+      const pageMap = { domains: 11, trackers: 12, grader: 13 };
+      if ($('adv-trackers-slot') && $('adv-trackers-slot').contains(panes.trackers) && typeof window.__giSetAdvPage === 'function') {
+        window.__giSetAdvPage(pageMap[key] ?? 11, { animate: true });
+        return;
+      }
       tabs.forEach((x) => x.setAttribute('aria-selected', String(x === b)));
       Object.entries(panes).forEach(([k, el]) => { if (el) el.hidden = k !== key; });
       GenshinSFX.tab();
@@ -26008,6 +26557,9 @@ const CONFIG = {
     const wheel = $('paimon-time-wheel');
     const needle = $('paimon-clock-needle');
     const timeEl = $('paimon-clock-time');
+    const waitLblEl = $('tclock-wait-lbl');
+    const waitTimeEl = $('tclock-wait-time');
+    const sweepArc = $('tclock-sweep-arc');
     const phaseEl = $('paimon-clock-phase');
     const spinBtn = $('paimon-clock-spin');
     const plus1Btn = $('paimon-clock-plus1');
@@ -26019,27 +26571,48 @@ const CONFIG = {
     const hero = $('top');
     if (!needle) return;
 
-    let offsetMins = 0; // offset from local wall clock in minutes
+    const ARC_CIRC = 551.66; // 2 * PI * 87.8
+    let offsetMins = 0;      // animated live offset from real local time (minutes, float during rAF)
+    let targetOffset = 0;    // target offset (minutes)
     let manualMode = false;
     let lastRawDeg = null;
     let continuousDeg = 0;
     let ambientSpin = 0;
+    let clockRaf = null;
+    const reduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    function getCurrentTotalMins() {
-      const now = new Date(Date.now() + offsetMins * 60000);
-      return ((now.getHours() * 60 + now.getMinutes()) % 1440 + 1440) % 1440;
+    const fmtHHMM = (mins) => {
+      const mNorm = ((Math.round(mins) % 1440) + 1440) % 1440;
+      return String(Math.floor(mNorm / 60)).padStart(2, '0') + ' : ' + String(mNorm % 60).padStart(2, '0');
+    };
+
+    function getRealTotalMins() {
+      const now = new Date();
+      return now.getHours() * 60 + now.getMinutes();
     }
 
     function applyGearTransforms(baseDeg) {
       const d = baseDeg + ambientSpin;
-      if (gearA && gearA.style) gearA.style.transform = 'rotate(' + (d * 0.52).toFixed(2) + 'deg)';
-      if (gearB && gearB.style) gearB.style.transform = 'rotate(' + (-d * 0.80).toFixed(2) + 'deg)';
-      if (gearC && gearC.style) gearC.style.transform = 'rotate(' + (d * 1.24).toFixed(2) + 'deg)';
-      if (gearHub && gearHub.style) gearHub.style.transform = 'rotate(' + (-d * 1.65).toFixed(2) + 'deg)';
+      if (gearA && gearA.style) gearA.style.transform = 'rotate(' + (d * 0.54).toFixed(2) + 'deg)';
+      if (gearB && gearB.style) gearB.style.transform = 'rotate(' + (-d * 0.84).toFixed(2) + 'deg)';
+      if (gearC && gearC.style) gearC.style.transform = 'rotate(' + (d * 1.28).toFixed(2) + 'deg)';
+      if (gearHub && gearHub.style) gearHub.style.transform = 'rotate(' + (-d * 1.72).toFixed(2) + 'deg)';
     }
 
-    function updateClock(forceShortPath) {
-      const total = getCurrentTotalMins();
+    function updateSweepArc(realMins, displayMins) {
+      if (!sweepArc) return;
+      const startDeg = ((realMins / 1440) * 360 + 180) % 360;
+      const diffMins = ((displayMins - realMins) % 1440 + 1440) % 1440;
+      const spanFrac = (!manualMode && Math.abs(offsetMins) < 1) ? 1 : Math.max(0.06, diffMins / 1440);
+      const len = ARC_CIRC * spanFrac;
+      sweepArc.setAttribute('stroke-dasharray', len.toFixed(2) + ' ' + ARC_CIRC.toFixed(2));
+      sweepArc.setAttribute('stroke-dashoffset', '0');
+      sweepArc.setAttribute('transform', 'rotate(' + (startDeg - 90).toFixed(2) + ' 180 180)');
+    }
+
+    function renderClock(forceShortPath) {
+      const realTotal = getRealTotalMins();
+      const total = ((realTotal + offsetMins) % 1440 + 1440) % 1440;
       const h = Math.floor(total / 60);
       const m = Math.floor(total % 60);
       // Authentic Genshin Paimon clock orientation (image-159):
@@ -26059,14 +26632,26 @@ const CONFIG = {
       }
       lastRawDeg = rawDeg;
 
-      needle.style.transform = 'rotate(' + continuousDeg.toFixed(1) + 'deg)';
+      needle.style.transform = 'rotate(' + continuousDeg.toFixed(2) + 'deg)';
       applyGearTransforms(continuousDeg);
+      updateSweepArc(realTotal, total);
 
       if (wheel) {
-        wheel.setAttribute('aria-valuenow', String(total));
+        wheel.setAttribute('aria-valuenow', String(Math.round(total)));
         wheel.setAttribute('aria-valuetext', String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0'));
       }
-      if (timeEl) timeEl.textContent = String(h).padStart(2, '0') + ' : ' + String(m).padStart(2, '0');
+      if (timeEl) timeEl.textContent = fmtHHMM(realTotal);
+      if (waitTimeEl) waitTimeEl.textContent = fmtHHMM(total);
+      if (waitLblEl) {
+        const diff = Math.round(((offsetMins % 1440) + 1440) % 1440);
+        if (!manualMode || diff === 0 || diff === 1440) {
+          waitLblEl.textContent = 'Teyvat Time';
+        } else {
+          const dh = Math.floor(diff / 60);
+          const dm = diff % 60;
+          waitLblEl.textContent = 'Wait Until (+' + dh + 'h' + (dm ? ' ' + dm + 'm' : '') + ')';
+        }
+      }
 
       let tod = 'night';
       let label = 'MIDNIGHT';
@@ -26078,51 +26663,100 @@ const CONFIG = {
       if (phaseEl) phaseEl.textContent = label;
       if (wrap) wrap.setAttribute('data-tod', tod);
       if (hero) {
-        if (!manualMode && offsetMins === 0) hero.removeAttribute('data-tod');
+        if (!manualMode && Math.abs(offsetMins) < 1) hero.removeAttribute('data-tod');
         else hero.setAttribute('data-tod', tod);
       }
     }
 
-    function setTargetTotalMins(targetTotalMins, forwardOnly) {
-      const now = new Date();
-      const realTotal = now.getHours() * 60 + now.getMinutes();
-      offsetMins = ((Math.round(targetTotalMins) - realTotal) % 1440 + 1440) % 1440;
+    function stopClockAnim() {
+      if (clockRaf && typeof cancelAnimationFrame === 'function') {
+        cancelAnimationFrame(clockRaf);
+      }
+      clockRaf = null;
+      if (wrap && wrap.classList) wrap.classList.remove('is-animating');
+    }
+
+    function animateOffsetDelta(deltaMins, durationMs, resetManualAfter) {
+      stopClockAnim();
+      const startOff = offsetMins;
+      const endOff = startOff + deltaMins;
+      targetOffset = ((endOff % 1440) + 1440) % 1440;
+      if (reduced || typeof requestAnimationFrame !== 'function' || Math.abs(deltaMins) < 1) {
+        offsetMins = resetManualAfter ? 0 : targetOffset;
+        if (resetManualAfter) manualMode = false;
+        renderClock(deltaMins < 0);
+        return;
+      }
+      const startTs = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+      const dur = Math.max(260, Math.min(1150, durationMs || 620));
+      if (wrap && wrap.classList) wrap.classList.add('is-animating');
+      const step = (nowTs) => {
+        const t = Math.max(0, Math.min(1, (nowTs - startTs) / dur));
+        // Authentic Genshin clock fast-forward easing: crisp acceleration -> silky glide -> soft chime detent
+        const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        offsetMins = startOff + deltaMins * ease;
+        renderClock(true);
+        if (t < 1) {
+          clockRaf = requestAnimationFrame(step);
+        } else {
+          offsetMins = resetManualAfter ? 0 : targetOffset;
+          if (resetManualAfter) manualMode = false;
+          clockRaf = null;
+          if (wrap && wrap.classList) wrap.classList.remove('is-animating');
+          renderClock(true);
+        }
+      };
+      clockRaf = requestAnimationFrame(step);
+    }
+
+    function setTargetTotalMins(targetTotalMins, animateForward) {
+      const realTotal = getRealTotalMins();
+      const curTotal = ((realTotal + offsetMins) % 1440 + 1440) % 1440;
+      const desired = ((Math.round(targetTotalMins) % 1440) + 1440) % 1440;
       manualMode = true;
-      updateClock(forwardOnly ? false : true);
+      if (animateForward) {
+        let fwd = (desired - curTotal + 1440) % 1440;
+        if (fwd === 0) fwd = 1440;
+        animateOffsetDelta(fwd, 380 + (fwd / 1440) * 620, false);
+      } else {
+        stopClockAnim();
+        offsetMins = ((desired - realTotal) % 1440 + 1440) % 1440;
+        targetOffset = offsetMins;
+        renderClock(true);
+      }
     }
 
     function advanceMinutes(deltaMins) {
-      offsetMins = (offsetMins + deltaMins) % 1440;
       manualMode = true;
-      updateClock(deltaMins > 0 ? false : true);
+      const dur = Math.abs(deltaMins) >= 300 ? 840 : 420;
+      animateOffsetDelta(deltaMins, dur, false);
       if (typeof GenshinSFX !== 'undefined' && GenshinSFX.tab) GenshinSFX.tab();
     }
 
-    updateClock(true);
-    setInterval(() => updateClock(true), 30000);
+    renderClock(true);
+    setInterval(() => { if (!clockRaf) renderClock(true); }, 30000);
 
-    // Subtle real clockwork idle gear tick (honors prefers-reduced-motion)
-    const reduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Subtle real clockwork idle gear breath (honors prefers-reduced-motion)
     if (!reduced) {
       setInterval(() => {
-        if (wheel && wheel.classList.contains('is-dragging')) return;
-        ambientSpin = (ambientSpin + 0.35) % 36000;
+        if (clockRaf || (wheel && wheel.classList.contains('is-dragging'))) return;
+        ambientSpin = (ambientSpin + 0.28) % 36000;
         applyGearTransforms(continuousDeg);
-      }, 900);
+      }, 650);
     }
 
     if (plus1Btn) plus1Btn.addEventListener('click', () => advanceMinutes(60));
     if (spinBtn) spinBtn.addEventListener('click', () => advanceMinutes(360));
     if (nowBtn) {
       nowBtn.addEventListener('click', () => {
-        offsetMins = 0;
-        manualMode = false;
-        updateClock(true);
+        const cur = ((offsetMins % 1440) + 1440) % 1440;
+        const deltaBack = cur > 720 ? (1440 - cur) : -cur;
+        animateOffsetDelta(deltaBack, 520, true);
         if (typeof GenshinSFX !== 'undefined' && GenshinSFX.click) GenshinSFX.click();
       });
     }
 
-    // Clickable Dawn / Noon / Dusk / Midnight cardinal medallions
+    // Clickable Dawn / Noon / Dusk / Midnight cardinal medallions — silky clockwise Genshin sweep!
     [
       ['tclock-med-day', 12],
       ['tclock-med-dawn', 6],
@@ -26134,7 +26768,7 @@ const CONFIG = {
       med.addEventListener('pointerdown', (e) => { if (e && e.stopPropagation) e.stopPropagation(); });
       med.addEventListener('click', (e) => {
         if (e && e.stopPropagation) e.stopPropagation();
-        setTargetTotalMins(hr * 60, false);
+        setTargetTotalMins(hr * 60, true);
         if (typeof GenshinSFX !== 'undefined' && GenshinSFX.tab) GenshinSFX.tab();
       });
     });
@@ -26147,10 +26781,8 @@ const CONFIG = {
         if (!rect || !rect.width || !rect.height) return;
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
-        // 0 deg at top (12:00 Noon), increasing clockwise
         const rad = Math.atan2(clientX - cx, -(clientY - cy));
         const deg = ((rad * 180) / Math.PI + 360) % 360;
-        // Convert clock angle (0=12:00) back to minutes (0=00:00)
         const mins = Math.round((((deg + 180) % 360) / 360) * 1440 / 5) * 5;
         setTargetTotalMins(mins % 1440, false);
       }
@@ -26179,7 +26811,7 @@ const CONFIG = {
       wheel.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); advanceMinutes(30); }
         else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); advanceMinutes(-30); }
-        else if (e.key === 'Home') { e.preventDefault(); offsetMins = 0; manualMode = false; updateClock(true); }
+        else if (e.key === 'Home') { e.preventDefault(); animateOffsetDelta(-offsetMins, 460, true); }
       });
     }
   }
@@ -29460,8 +30092,10 @@ const CONFIG = {
       { idx: 8,  chap: 5, sub: 'Planner',       badge: 'Wishes · 1/3',     title: 'Chapter VI · Personal Wish Planner' },
       { idx: 9,  chap: 5, sub: 'By Patch',      badge: 'Wishes · 2/3',     title: 'Chapter VI · Patch Primogem Income' },
       { idx: 10, chap: 5, sub: 'All Eras',      badge: 'Wishes · 3/3',     title: 'Chapter VI · All Versions Archive' },
-      { idx: 11, chap: 6, sub: 'Domains',       badge: 'Daily Companion',  title: 'Chapter VII · Daily Domains' },
-      { idx: 12, chap: 7, sub: 'Journal',       badge: 'Local Notes',      title: 'Chapter VIII · Parchment Notes' }
+      { idx: 11, chap: 6, paneId: 'advpane-11', sub: 'Domains',  badge: 'Domains · 1/3', title: "Chapter VII · Today's Domains" },
+      { idx: 12, chap: 6, paneId: 'advpane-13', sub: 'Trackers', badge: 'Domains · 2/3', title: 'Chapter VII · Cooldown Trackers' },
+      { idx: 13, chap: 6, paneId: 'advpane-14', sub: 'Grader',   badge: 'Domains · 3/3', title: 'Chapter VII · Artifact Grader' },
+      { idx: 14, chap: 7, paneId: 'advpane-12', sub: 'Journal',  badge: 'Local Notes',   title: 'Chapter VIII · Parchment Notes' }
     ];
 
     // Mount Chapter I: Split Gantt Timeline (P0) vs Event Cards (P1: 1-6, P2: 7+)
@@ -29551,12 +30185,22 @@ const CONFIG = {
       wishSec.classList.add('spa-hidden');
     }
 
-    // Mount Chapter VII: Daily Domains & Companion Tools (P11)
+    // Mount Chapter VII as 3 real handbook spreads: Domains (P11), Trackers (P12 -> #advpane-13), Grader (P13 -> #advpane-14)
     if ($('adv-domains-slot') && $('gi-companion-suite')) $('adv-domains-slot').appendChild($('gi-companion-suite'));
+    if ($('cpane-domains')) $('cpane-domains').hidden = false;
+    if ($('adv-trackers-slot') && $('cpane-trackers')) {
+      $('cpane-trackers').hidden = false;
+      $('adv-trackers-slot').appendChild($('cpane-trackers'));
+    }
+    if ($('adv-grader-slot') && $('cpane-grader')) {
+      $('cpane-grader').hidden = false;
+      $('adv-grader-slot').appendChild($('cpane-grader'));
+    }
 
     let current = 0;
     const chapTabs = Array.from(outer.querySelectorAll('.gi-advbook__tabs .gi-advtab[data-adv-page]'));
-    const panes = PAGES.map((p) => $('advpane-' + p.idx));
+    const tabPips = Array.from(outer.querySelectorAll('.gi-advbook__tabs .gi-advtab__pip[data-pip-page]'));
+    const panes = PAGES.map((p) => $(p.paneId || ('advpane-' + p.idx)));
     const heading = $('gi-advbook-heading');
     const subPillsWrap = $('adv-subpills');
     const chapBadge = $('adv-chap-badge');
@@ -29758,7 +30402,15 @@ const CONFIG = {
         const isExactPage = Number(b.dataset.advPage) === targetIdx;
         const isParentChap = !b.classList.contains('gi-advtab--sub') && Number(b.dataset.advChap) === pg.chap;
         b.setAttribute('aria-selected', String(isExactPage));
+    tabPips.forEach((pip) => pip.addEventListener('click', (e) => { if (e && e.stopPropagation) e.stopPropagation(); setPage(Number(pip.dataset.pipPage), { animate: true }); }));
         b.classList.toggle('is-chap-active', Boolean(isParentChap && !isExactPage));
+      });
+      tabPips.forEach((pip) => {
+        const pipPage = Number(pip.dataset.pipPage);
+        const parentTab = pip.closest ? pip.closest('.gi-advtab') : null;
+        const sameChap = parentTab && Number(parentTab.dataset.advChap) === pg.chap;
+        const isOn = sameChap ? (pipPage === targetIdx) : (pipPage === Number(parentTab && parentTab.dataset.advPage));
+        pip.classList.toggle('is-on', Boolean(isOn));
       });
       dotBtns.forEach((d, i) => d.setAttribute('aria-current', i === targetIdx ? 'page' : 'false'));
       panes.forEach((p, i) => {
@@ -29774,6 +30426,7 @@ const CONFIG = {
       if (chapBadge) chapBadge.textContent = pg.badge;
       renderSubPills(pg);
       if (lblB) lblB.textContent = 'Page ' + (targetIdx + 1) + ' / ' + PAGES.length;
+      window.__giSetAdvPage = setPage;
       if (prevBtn) prevBtn.disabled = targetIdx === 0;
       if (nextBtn) nextBtn.disabled = targetIdx === PAGES.length - 1;
       if (curlPrev) curlPrev.hidden = targetIdx === 0;
@@ -29793,12 +30446,12 @@ const CONFIG = {
     // ---- Compound-Hinge Curved 3D Book Physics Engine (rAF + Live Drag!) ----
     const hasRAF = typeof requestAnimationFrame === 'function';
     const easeBook = (t) => {
-      // Physical cotton-paper peel -> poised glide -> air-cushioned settle (exact 0..1)
+      // C2-continuous quintic peel -> buoyant arc glide -> air-cushioned folio settle (zero velocity snap)
       const x = Math.max(0, Math.min(1, t));
-      const p = x < 0.44
-        ? (x / 0.44) * (x / 0.44) * (3 - 2 * (x / 0.44)) * 0.40
-        : 0.40 + (1 - Math.pow(1 - (x - 0.44) / 0.56, 3.15)) * 0.60;
-      return Math.max(0, Math.min(1, p));
+      const quint = x * x * x * (x * (x * 6 - 15) + 10);
+      const settle = 1 - Math.pow(1 - x, 2.85);
+      const blend = 0.62 * quint + 0.38 * settle;
+      return Math.max(0, Math.min(1, x === 0 ? 0 : (x === 1 ? 1 : blend)));
     };
 
     let animState = null; // { dir, fromIdx, toIdx, p, targetP, dragging, startTs, dur, rafId, riffleCount, fallbackTimer }
@@ -29904,10 +30557,12 @@ const CONFIG = {
       const peelLead = env * Math.pow(1 - clamped, 0.62);
       const settleTail = env * Math.pow(clamped, 1.38);
 
-      const baseDeg = sign * (180 * clamped - env * 14.2 * Math.max(0, phase * 0.85 + 0.2));
-      const liftZ = Math.pow(arch, 0.88) * 30;
-      const cornerTwist = arch * (1.75 * yBias) * (1 - 0.48 * clamped);
-      const microSkew = sign * env * phase * (0.48 + 0.34 * yBias);
+      const baseDeg = sign * (180 * clamped - env * 15.8 * Math.max(0, phase * 0.88 + 0.18));
+      // Spine-gutter parabolic arch bulge lifts the inner crease gracefully off the binding
+      const spineBulge = Math.sin(Math.PI * Math.pow(clamped, 0.78)) * 9.5;
+      const liftZ = Math.pow(arch, 0.86) * 34 + spineBulge;
+      const cornerTwist = arch * (2.05 * yBias) * (1 - 0.44 * clamped);
+      const microSkew = sign * env * phase * (0.55 + 0.38 * yBias);
 
       // Overhead warm reading lamp & Blinn-Phong half-vector
       const Lx = -0.34, Lz = 0.94;
@@ -30099,18 +30754,33 @@ const CONFIG = {
         runTurnAnimation(dir, prevIdx, current, 0, 1, riffleCount ? 840 : 720, riffleCount);
       } else if (shouldFlipMobile) {
         teardownStage();
-        // Dedicated Phone Single-Sheet 3D Pocket-Book Flip Animation!
+        // Dedicated Phone 2-Hinge Curved 3D Paper-Curl Flip Animation!
         const snapIdx = dir === 'next' ? prevIdx : current;
         const sheetEl = document.createElement('div');
         sheetEl.className = 'gi-mob-sheet ' + (dir === 'next' ? 'is-next' : 'is-prev');
-        const cl = clonePaneClean(snapIdx);
-        cl.style.position = 'relative';
-        cl.style.width = '100%';
-        cl.style.height = '100%';
-        cl.style.pointerEvents = 'none';
+        const halfIn = document.createElement('div');
+        halfIn.className = 'gi-mob-half gi-mob-half--in';
+        const clipIn = document.createElement('div');
+        clipIn.className = 'gi-mob-clip';
+        const clIn = clonePaneClean(snapIdx);
+        clIn.style.position = 'absolute';
+        clIn.style.top = '0'; clIn.style.left = '0';
+        clIn.style.width = '192.3%'; clIn.style.height = '100%';
+        clIn.style.pointerEvents = 'none';
+        clipIn.appendChild(clIn);
+
+        const halfOut = document.createElement('div');
+        halfOut.className = 'gi-mob-half gi-mob-half--out';
+        const clOut = clonePaneClean(snapIdx);
+        clOut.style.position = 'absolute';
+        clOut.style.top = '0'; clOut.style.left = '-108%';
+        clOut.style.width = '208%'; clOut.style.height = '100%';
+        clOut.style.pointerEvents = 'none';
         const sheen = document.createElement('div');
         sheen.className = 'gi-mob-sheen';
-        sheetEl.append(cl, sheen);
+        halfOut.append(clOut, sheen);
+        halfIn.append(clipIn, halfOut);
+        sheetEl.appendChild(halfIn);
         if (bodyEl && mobStage.style) {
           const mh = Math.min(bodyEl.offsetHeight || 560, 760);
           mobStage.style.top = (bodyEl.offsetTop || 56) + 'px';
@@ -31291,56 +31961,6 @@ const CONFIG = {
       });
     }
 
-    // Editable personal closing note (persisted to localStorage)
-    const NOTE_KEY = 'loxdpsy_skirk_note_v1';
-    const noteP = $('skirk-custom-note-p');
-    const DEFAULT_NOTE_HTML = noteP ? noteP.innerHTML : '';
-    const DEFAULT_NOTE_TXT = 'Every detail on my account points back to her: my "Observing the surface." signature, her equipped namecard, Friendship Lv. 10, a crowned Elemental Skill (Lv. 10), and months spent chasing cleaner rolls inside Finale of the Deep Galleries.';
-    const editor = $('skirk-note-editor');
-    const input = $('skirk-note-input');
-    const editBtn = $('skirk-edit-note-btn');
-    try {
-      const saved = localStorage.getItem(NOTE_KEY);
-      if (saved && noteP) noteP.textContent = saved;
-    } catch {}
-    if (editBtn && editor && input) {
-      editBtn.addEventListener('click', () => {
-        const opening = editor.hidden;
-        editor.hidden = !opening;
-        editBtn.setAttribute('aria-expanded', String(opening));
-        if (opening) {
-          try { input.value = localStorage.getItem(NOTE_KEY) || DEFAULT_NOTE_TXT; } catch { input.value = DEFAULT_NOTE_TXT; }
-          input.focus();
-        }
-      });
-    }
-    if ($('skirk-note-save') && input && noteP && editor) {
-      $('skirk-note-save').addEventListener('click', () => {
-        const txt = (input.value || '').trim();
-        if (txt) {
-          noteP.textContent = txt;
-          try { localStorage.setItem(NOTE_KEY, txt); } catch {}
-          if (typeof showToast === 'function') showToast('Saved your Skirk personal note');
-        }
-        editor.hidden = true;
-        if (editBtn) editBtn.setAttribute('aria-expanded', 'false');
-      });
-    }
-    if ($('skirk-note-reset') && noteP && editor) {
-      $('skirk-note-reset').addEventListener('click', () => {
-        noteP.innerHTML = DEFAULT_NOTE_HTML;
-        try { localStorage.removeItem(NOTE_KEY); } catch {}
-        editor.hidden = true;
-        if (editBtn) editBtn.setAttribute('aria-expanded', 'false');
-        if (typeof showToast === 'function') showToast('Restored default Skirk note');
-      });
-    }
-    if ($('skirk-note-cancel') && editor) {
-      $('skirk-note-cancel').addEventListener('click', () => {
-        editor.hidden = true;
-        if (editBtn) editBtn.setAttribute('aria-expanded', 'false');
-      });
-    }
   }
 
   const DISCORD_RPC_CONFIG = {
