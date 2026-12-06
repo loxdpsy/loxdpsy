@@ -4232,6 +4232,973 @@ html[data-theme="dawn"] .csg-mat{
 html[data-theme="dawn"] .csg-mat__qty{background:rgba(36,28,18,.86) !important;color:#fff8ea !important}
 html[data-theme="dawn"] .csg-mat__fb{color:#2c2214 !important}
 
+/* ==========================================================================
+   PR #13 — Complete Paimon Dawn (Light Mode) Contrast Overhaul
+            + Authentic Enka.Network Build Card & Akasha System Hub
+   ========================================================================== */
+
+/* 1. Light Mode Tokens & Expired/Ended Badge Contrast (fixes image-59.png) */
+html[data-theme="dawn"]{
+  --ended:#a82436;
+  --ended-text:#8b1828;
+  --ended-soft:#fae6e9;
+  --border-ended:#d8949e;
+  --amber:#8a5308;
+  --amber-soft:#fcf0d5;
+}
+html[data-theme="dawn"] .badge{
+  background:#f1eadb !important;color:#3a3125 !important;border-color:#cbbba0 !important;
+}
+html[data-theme="dawn"] .badge--gold{
+  background:#f6ead0 !important;color:#6c490c !important;border-color:#c8a867 !important;
+}
+html[data-theme="dawn"] .badge--expired{
+  background:#fae6e9 !important;color:#8b1828 !important;border-color:#d8949e !important;
+}
+html[data-theme="dawn"] .stream-card.is-ended .stream-status{
+  background:#fae6e9 !important;border-color:#d8949e !important;color:#8b1828 !important;
+  font-weight:700 !important;
+}
+html[data-theme="dawn"] .stream-card.is-live .stream-status{
+  background:#fdf0d0 !important;border-color:#c99c42 !important;color:#6b4405 !important;
+}
+html[data-theme="dawn"] .stream-card--banner .stream-status{
+  background:#f5ead2 !important;border-color:#c4a568 !important;color:#5e400c !important;
+}
+html[data-theme="dawn"] .ended-notice{
+  background:#f8efec !important;border-color:#dab7bc !important;color:#3b302b !important;
+}
+html[data-theme="dawn"] .ended-notice strong{
+  color:#8f1a2b !important;font-weight:800 !important;
+}
+html[data-theme="dawn"] .codes-ended-box{
+  background:#fae9eb !important;border-color:#d89aa3 !important;color:#3b2d2e !important;
+}
+html[data-theme="dawn"] .codes-ended-box strong{color:#8b1828 !important}
+html[data-theme="dawn"] .stream-card.is-ended .stream-title{color:#2c251c !important}
+html[data-theme="dawn"] .stream-sub,
+html[data-theme="dawn"] .stream-utc,
+html[data-theme="dawn"] .cd-lbl{color:#574d3f !important}
+html[data-theme="dawn"] .cd-box{
+  background:#f7f2e7 !important;border-color:#d2c3a6 !important;
+}
+
+/* 2. Light Mode Team DPS Active Buff / Kit Effects (fixes image-58.png) */
+html[data-theme="dawn"] .dps-fx-chip{
+  background:#f3ecdc !important;border-color:#cbb892 !important;color:#272017 !important;
+  box-shadow:0 1px 2px rgba(60,44,18,.05);
+}
+html[data-theme="dawn"] .dps-fx-chip strong{
+  color:#7a4e05 !important;font-weight:800 !important;
+}
+html[data-theme="dawn"] .dps-er-card strong{color:#1f1912 !important}
+html[data-theme="dawn"] .dps-er-ok{color:#0f6647 !important;font-weight:700}
+html[data-theme="dawn"] .dps-er-warn{color:#9a3412 !important;font-weight:700}
+html[data-theme="dawn"] .dps-res-chip{
+  background:#efe5cf !important;border-color:#bfa470 !important;color:#4a330c !important;
+}
+html[data-theme="dawn"] .dps-field label,
+html[data-theme="dawn"] .dps-rot-head,
+html[data-theme="dawn"] .dps-slot__sub{color:#564b3c !important}
+html[data-theme="dawn"] .dps-field input,
+html[data-theme="dawn"] .dps-field select,
+html[data-theme="dawn"] .dps-rot-row input,
+html[data-theme="dawn"] .dps-rot-row select,
+html[data-theme="dawn"] input.ak-filter-input,
+html[data-theme="dawn"] select.ak-sort-select{
+  background:#fffdf8 !important;color:#1f1912 !important;border-color:#cab997 !important;
+}
+
+/* 3. Light Mode Cohesive Character & Weapon Showcase + Teams (fixes image-57.png) */
+html[data-theme="dawn"] .showcase-shell{
+  --parchment:#211b13;--dim:#4f4537;--mute:#6c604e;--gold:#7c5816;--sky-hi:#1f4b82;
+  background:linear-gradient(180deg, #fcfaf4 0%, #f2ebdc 100%) !important;
+  border-color:#c6b288 !important;color:#211b13 !important;
+  box-shadow:0 12px 32px rgba(60,46,24,.09) !important;
+}
+html[data-theme="dawn"] .showcase-bar{
+  border-bottom-color:#d8cab0 !important;
+}
+html[data-theme="dawn"] .showcase-heading__crest{color:#8a651a !important}
+html[data-theme="dawn"] .showcase-mode-tab{color:#665a49 !important}
+html[data-theme="dawn"] .showcase-mode-tab[aria-selected="true"]{color:#1d1710 !important}
+html[data-theme="dawn"] .showcase-shell .seg-pills{
+  background:#e9e0cc !important;border-color:#c7b590 !important;
+}
+html[data-theme="dawn"] .showcase-shell .seg-pill{color:#4e4334 !important}
+html[data-theme="dawn"] .showcase-shell .seg-pill[aria-selected="true"]{
+  background:#2d251b !important;color:#fbf7ef !important;
+}
+html[data-theme="dawn"] .csg-wrap{
+  --parchment:#211b13;--gold:#7c5816;
+  background:radial-gradient(ellipse 64% 48% at 50% 90%, color-mix(in srgb, var(--csg-el, #5a8bc4) 16%, transparent) 0%, transparent 72%),
+             linear-gradient(180deg, #fffdf9 0%, #f5efe2 56%, #ede4d1 100%) !important;
+  border-color:#c4b085 !important;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.8), 0 12px 28px rgba(56,42,20,.1) !important;
+  color:#211b13 !important;
+}
+html[data-theme="dawn"] .csg-topbar{
+  background:linear-gradient(180deg, #f3ecdc 0%, #ebe2ce 100%) !important;
+  border-bottom-color:#cfbfa0 !important;
+}
+html[data-theme="dawn"] .csg-top-tab{color:#615442 !important}
+html[data-theme="dawn"] .csg-top-tab[aria-selected="true"]{color:#1c160e !important}
+html[data-theme="dawn"] .csg-top-tab[aria-selected="true"]::after{
+  background:linear-gradient(90deg, transparent, #8c661c, transparent) !important;
+}
+html[data-theme="dawn"] .csg-roles{
+  background:#faf5ea !important;border-left-color:#9e7930 !important;border-right-color:#9e7930 !important;
+}
+html[data-theme="dawn"] .csg-role-btn{color:#554837 !important}
+html[data-theme="dawn"] .csg-role-btn[aria-selected="true"]{
+  background:#2d251b !important;border-color:#2d251b !important;color:#fffaf0 !important;
+}
+html[data-theme="dawn"] .csg-name{color:#1f1911 !important}
+html[data-theme="dawn"] .csg-fav{
+  background:#faf6ec !important;border-color:#c7b48e !important;color:#5c4f3d !important;
+}
+html[data-theme="dawn"] .csg-fav[aria-pressed="true"]{
+  color:#b0253a !important;border-color:#c94a5e !important;background:#fdebee !important;
+}
+html[data-theme="dawn"] .csg-col-title{color:#6e4d10 !important}
+html[data-theme="dawn"] .csg-col-title span:last-child,
+html[data-theme="dawn"] #csg-art-tag{color:#645744 !important}
+html[data-theme="dawn"] .csg-item-card{
+  background:#fffdf8 !important;border-color:#d4c4a4 !important;color:#211b13 !important;
+  box-shadow:0 1px 3px rgba(56,42,20,.05);
+}
+html[data-theme="dawn"] .csg-item-card:hover,
+html[data-theme="dawn"] .csg-item-card.is-active{
+  background:#f8eed8 !important;border-color:#946d22 !important;
+}
+html[data-theme="dawn"] .csg-item-ico{
+  background:radial-gradient(circle, #f3e6ca, #e3d3b1) !important;border-color:#bfa676 !important;
+}
+html[data-theme="dawn"] .csg-item-name{color:#1e1810 !important}
+html[data-theme="dawn"] .csg-item-sub{color:#594e3d !important}
+html[data-theme="dawn"] .csg-item-badge{
+  background:#2d2419 !important;color:#f7e4b8 !important;border-color:#8c6b2d !important;
+}
+html[data-theme="dawn"] .csg-eq-pill{
+  background:#daf3eb !important;color:#0e5f4b !important;border-color:#6cb8a1 !important;
+}
+html[data-theme="dawn"] .csg-or{color:#756752 !important}
+html[data-theme="dawn"] .csg-crosshair circle,
+html[data-theme="dawn"] .csg-crosshair line{stroke:#9e7d3a !important}
+html[data-theme="dawn"] .csg-mats{
+  background:#f0e7d4 !important;border-color:#c3ae83 !important;
+}
+html[data-theme="dawn"] .csg-lvl-box,
+html[data-theme="dawn"] .csg-pri-card{
+  background:#fffdf7 !important;border-color:#d2c2a1 !important;
+  box-shadow:0 1px 3px rgba(56,42,20,.04);
+}
+html[data-theme="dawn"] .csg-lvl-head{color:#714e0b !important}
+html[data-theme="dawn"] #csg-rank-pill{color:#0e6250 !important;font-weight:700}
+html[data-theme="dawn"] .csg-slider{accent-color:#8a651a !important}
+html[data-theme="dawn"] .csg-stat-bar__k{color:#5c4f3e !important}
+html[data-theme="dawn"] .csg-stat-bar__track{background:#e3d9c3 !important}
+html[data-theme="dawn"] .csg-stat-bar__fill{background:linear-gradient(90deg, #b88a2e, #7d5913) !important}
+html[data-theme="dawn"] .csg-stat-bar__v{color:#1f1911 !important}
+html[data-theme="dawn"] .csg-pri-row{color:#2c2419 !important}
+html[data-theme="dawn"] .csg-pri-row strong{color:#6f4d0e !important}
+html[data-theme="dawn"] .csg-pri-row svg{fill:#856018 !important}
+html[data-theme="dawn"] .csg-sub-list li{color:#2c241a !important}
+html[data-theme="dawn"] .csg-sub-list li::before{background:#8c661c !important}
+html[data-theme="dawn"] .csg-team-card{
+  background:linear-gradient(180deg, #fffdf9 0%, #f5efe1 100%) !important;
+  border-color:#cbb892 !important;
+  box-shadow:0 2px 8px rgba(56,42,20,.06);
+}
+html[data-theme="dawn"] .csg-team-u{
+  background:#efe7d5 !important;border-color:#d1c09d !important;color:#211b12 !important;
+}
+html[data-theme="dawn"] .csg-team-u strong{color:#1c160e !important}
+html[data-theme="dawn"] .csg-team-u small{color:#5a4e3c !important}
+html[data-theme="dawn"] .csg-team-ava{
+  background:radial-gradient(circle, #f3e8d0, #d8c6a2) !important;
+  box-shadow:0 2px 6px rgba(56,42,20,.16) !important;
+}
+html[data-theme="dawn"] .csg-footer{
+  background:#ede4d1 !important;border-top-color:#cebe9d !important;color:#4a3f30 !important;
+}
+html[data-theme="dawn"] .csg-weap-pop{
+  background:#fffdf8 !important;border-color:#9b7528 !important;color:#221b13 !important;
+  box-shadow:0 16px 36px rgba(40,28,10,.22) !important;
+}
+html[data-theme="dawn"] .csg-weap-pop__title{color:#6d4b0c !important}
+html[data-theme="dawn"] .csg-weap-pop__x{color:#5c4f3d !important}
+html[data-theme="dawn"] .csg-weap-pop__stat{color:#204c7d !important}
+html[data-theme="dawn"] .csg-weap-pop__stat strong{color:#1a140d !important}
+html[data-theme="dawn"] .csg-weap-pop__desc{color:#3c3327 !important;border-top-color:#d8c8a8 !important}
+html[data-theme="dawn"] .csg-wrap .btn,
+html[data-theme="dawn"] .showcase-shell .btn{
+  background:#efe7d6 !important;color:#221b12 !important;border-color:#c3b08b !important;
+}
+html[data-theme="dawn"] .csg-wrap .btn:hover,
+html[data-theme="dawn"] .showcase-shell .btn:hover{
+  background:#e3d7be !important;color:#140f08 !important;border-color:#967432 !important;
+}
+html[data-theme="dawn"] .csg-wrap .btn--gi-cream,
+html[data-theme="dawn"] .showcase-shell .btn--gi-cream{
+  background:#2d2419 !important;color:#fbf6ec !important;border-color:#2d2419 !important;
+}
+html[data-theme="dawn"] .csg-wrap .btn--teal,
+html[data-theme="dawn"] .showcase-shell .btn--teal{
+  background:#1f4b82 !important;color:#ffffff !important;border-color:#173964 !important;
+}
+/* Weapon-mode stage inside showcase in Dawn */
+html[data-theme="dawn"] .sc-name,
+html[data-theme="dawn"] .sc-title{color:#1f1911 !important}
+html[data-theme="dawn"] .sc-sub,
+html[data-theme="dawn"] .sc-lore,
+html[data-theme="dawn"] .sc-caption{color:#4b4133 !important}
+html[data-theme="dawn"] .sc-stat-pill{
+  background:#f5eedf !important;border-color:#cdbc98 !important;color:#221b13 !important;
+}
+html[data-theme="dawn"] .sc-nav-btn{
+  background:#efe7d6 !important;border-color:#c2b08a !important;color:#261f15 !important;
+}
+html[data-theme="dawn"] .profile__banner .banner-tag,
+html[data-theme="dawn"] .profile__banner .banner-placeholder-pill{
+  background:rgba(16,24,40,.82) !important;color:#f5efe3 !important;border-color:rgba(216,195,148,.48) !important;
+}
+html[data-theme="dawn"] .pstat,
+html[data-theme="dawn"] .psub{
+  background:#f8f3e8 !important;border-color:#d4c5a7 !important;color:#221c14 !important;
+}
+html[data-theme="dawn"] .pstat dt,
+html[data-theme="dawn"] .psub dt{color:#655947 !important}
+html[data-theme="dawn"] .pstat dd,
+html[data-theme="dawn"] .psub dd{color:#1d1710 !important}
+html[data-theme="dawn"] .uid-chip,
+html[data-theme="dawn"] .profile__nick,
+html[data-theme="dawn"] .profile__stygian{
+  background:#f1eadb !important;border-color:#cab894 !important;color:#2b2318 !important;
+}
+html[data-theme="dawn"] .code-card{
+  background:#faf6ed !important;border-color:#d3c3a4 !important;color:#221b13 !important;
+}
+html[data-theme="dawn"] .code-card__code{color:#1d1710 !important}
+html[data-theme="dawn"] .code-card__rewards{color:#524738 !important}
+html[data-theme="dawn"] .gi-party-strip__head small{color:#625645 !important}
+html[data-theme="dawn"] .nav__links a.is-active,
+html[data-theme="dawn"] .nav__links a:hover{color:#1b4b82 !important}
+
+/* ==========================================================================
+   4. AUTHENTIC ENKA.NETWORK INTERACTIVE SHOWCASE CARD (image-60, 62..68)
+   ========================================================================== */
+.enka-wrap{
+  margin-top:18px;padding-top:16px;
+  border-top:1px solid rgba(216,195,148,.22);
+}
+html[data-theme="dawn"] .enka-wrap{border-top-color:#d8cab0}
+.enka-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:12px;margin-bottom:14px;
+}
+.enka-bar__brand{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.04em;
+  color:#d9e4f5;
+}
+.enka-bar__brand svg{width:17px;height:17px;color:#8cc8ff;flex:none}
+.enka-bar__owner{
+  font-family:var(--mono);font-size:10.5px;padding:3px 9px;border-radius:6px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#cbd6e8;
+}
+html[data-theme="dawn"] .enka-bar__brand{color:#1f2836}
+html[data-theme="dawn"] .enka-bar__brand svg{color:#1e5691}
+html[data-theme="dawn"] .enka-bar__owner{
+  background:#efe8d8;border-color:#c8b692;color:#3d3326;
+}
+.enka-avatars{
+  display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+}
+.enka-ava-btn{
+  position:relative;width:54px;height:54px;border-radius:50%;padding:2px;
+  border:2px solid rgba(255,255,255,.22);
+  background:radial-gradient(circle at 50% 35%, #2b4a68, #142235);
+  cursor:pointer;transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+  flex:none;
+}
+.enka-ava-btn:hover{transform:translateY(-2px) scale(1.05);border-color:rgba(255,255,255,.68)}
+.enka-ava-btn[aria-selected="true"]{
+  border-color:#ffffff;transform:scale(1.08);
+  box-shadow:0 0 0 2.5px var(--ek-ring, #6fd3ec), 0 6px 18px rgba(0,0,0,.45);
+}
+.enka-ava-btn img{
+  width:100%;height:100%;object-fit:cover;object-position:center 12%;
+  border-radius:50%;display:block;
+}
+.enka-ava-btn__lv{
+  position:absolute;right:-3px;bottom:-3px;min-width:20px;height:16px;padding:0 4px;
+  border-radius:5px;background:rgba(16,22,34,.94);border:1px solid rgba(255,255,255,.28);
+  font-family:var(--mono);font-size:9px;font-weight:800;color:#ffffff;
+  display:inline-flex;align-items:center;justify-content:center;line-height:1;
+}
+.enka-ava-plus{
+  width:46px;height:46px;border-radius:50%;
+  border:1.5px dashed rgba(255,255,255,.28);background:rgba(255,255,255,.06);
+  color:#dce6f5;display:inline-flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:500;text-decoration:none;transition:all .15s ease;
+}
+.enka-ava-plus:hover{border-color:#d8c394;color:#ffffff;background:rgba(255,255,255,.14)}
+html[data-theme="dawn"] .enka-ava-btn{border-color:#c6b490}
+html[data-theme="dawn"] .enka-ava-btn[aria-selected="true"]{
+  border-color:#1c2536;box-shadow:0 0 0 2.5px var(--ek-ring, #1e73a8), 0 6px 14px rgba(30,40,60,.24);
+}
+html[data-theme="dawn"] .enka-ava-plus{
+  border-color:#bda983;background:#f1eadb;color:#3d3326;
+}
+html[data-theme="dawn"] .enka-ava-plus:hover{background:#e4d9c2;color:#1a140d}
+
+/* Card + left saved-build tabs shell */
+.enka-stage-row{
+  position:relative;display:flex;align-items:flex-start;gap:0;
+}
+.enka-build-tabs{
+  display:flex;flex-direction:column;gap:5px;padding-top:12px;margin-right:6px;flex:none;
+}
+.enka-build-tabs:empty{display:none}
+.enka-btab{
+  width:34px;height:34px;border-radius:7px;padding:3px;
+  border:1px solid rgba(255,255,255,.22);background:rgba(19,31,48,.86);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .15s ease;opacity:.68;position:relative;
+}
+.enka-btab:hover{opacity:1;border-color:rgba(255,255,255,.6)}
+.enka-btab[aria-selected="true"]{
+  opacity:1;border-color:#9ce5ff;background:rgba(32,68,104,.94);
+  box-shadow:0 0 12px rgba(110,208,255,.32);
+}
+.enka-btab img{width:24px;height:24px;object-fit:contain;display:block}
+html[data-theme="dawn"] .enka-btab{background:#293c54;border-color:#b5a27d}
+
+/* The Iconic Enka.Network Elemental Card */
+.enka-card{
+  position:relative;flex:1;min-width:0;border-radius:14px;overflow:hidden;
+  color:#ffffff !important;
+  background:
+    radial-gradient(ellipse 68% 85% at 18% 50%, var(--ek-hi, #2d7c98) 0%, transparent 72%),
+    radial-gradient(ellipse 55% 75% at 86% 24%, var(--ek-mid, #14536e) 0%, transparent 70%),
+    linear-gradient(112deg, var(--ek-bg1, #134e68) 0%, var(--ek-bg2, #105570) 48%, var(--ek-bg3, #0b415a) 100%);
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 18px 46px rgba(4,12,24,.52), inset 0 1px 0 rgba(255,255,255,.22);
+  display:grid;
+  grid-template-columns:minmax(255px, 1.06fr) minmax(255px, 1.04fr) minmax(305px, 1.24fr);
+  min-height:430px;
+  font-family:var(--sans);
+}
+html[data-theme="dawn"] .enka-card{
+  border-color:rgba(26,56,82,.35);
+  box-shadow:0 16px 38px rgba(24,42,66,.22), inset 0 1px 0 rgba(255,255,255,.26);
+}
+.enka-card--hydro{
+  --ek-hi:#3389d4;--ek-mid:#185ca6;--ek-bg1:#175098;--ek-bg2:#14498a;--ek-bg3:#0d376c;--ek-accent:#75c8ff;
+}
+.enka-card--cryo{
+  --ek-hi:#2a88a3;--ek-mid:#115d78;--ek-bg1:#0d4964;--ek-bg2:#105773;--ek-bg3:#0a4058;--ek-accent:#8ee8ff;
+}
+.enka-card--vodya{
+  --ek-hi:#1f7ea6;--ek-mid:#11547c;--ek-bg1:#0e4066;--ek-bg2:#0e4f74;--ek-bg3:#093756;--ek-accent:#7fe0ff;
+}
+/* Subtle Enka bokeh starlight overlay */
+.enka-card::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.45;
+  background-image:
+    radial-gradient(3px 3px at 41% 22%, rgba(255,255,255,.45), transparent),
+    radial-gradient(2px 2px at 49% 67%, rgba(255,255,255,.4), transparent),
+    radial-gradient(5px 5px at 57% 39%, rgba(255,255,255,.18), transparent),
+    radial-gradient(2px 2px at 62% 81%, rgba(255,255,255,.35), transparent),
+    radial-gradient(1.5px 1.5px at 36% 88%, rgba(255,255,255,.4), transparent),
+    radial-gradient(4px 4px at 45% 12%, rgba(255,255,255,.22), transparent);
+}
+
+/* LEFT ZONE: Splash + Name + Constellations + Talents */
+.enka-left{
+  position:relative;z-index:2;min-height:430px;overflow:hidden;
+}
+.enka-splash-wrap{
+  position:absolute;inset:-6% -22% -6% -18%;pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg, #000 0%, #000 66%, transparent 98%);
+  mask-image:linear-gradient(90deg, #000 0%, #000 66%, transparent 98%);
+}
+.enka-splash{
+  width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;
+  filter:drop-shadow(0 6px 24px rgba(0,0,0,.35));
+}
+.enka-left-scrim{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(180deg, rgba(6,16,30,.58) 0%, transparent 32%, transparent 72%, rgba(6,16,30,.62) 100%),
+    linear-gradient(90deg, rgba(6,16,30,.28) 0%, transparent 35%);
+}
+.enka-head{
+  position:relative;z-index:4;padding:18px 18px 0;
+}
+.enka-head__line{
+  display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;
+  text-shadow:0 2px 10px rgba(0,0,0,.65);
+}
+.enka-head__name{
+  font-family:var(--serif);font-size:26px;font-weight:800;line-height:1.05;
+  color:#ffffff !important;letter-spacing:-.01em;margin:0;
+}
+.enka-head__owner{
+  font-size:12.5px;font-weight:600;color:rgba(255,255,255,.86) !important;
+}
+.enka-head__meta{
+  display:flex;align-items:center;gap:12px;margin-top:4px;
+  font-family:var(--mono);font-size:13.5px;font-weight:700;color:#ffffff !important;
+  text-shadow:0 1px 6px rgba(0,0,0,.7);
+}
+.enka-head__meta span.is-dim{color:rgba(255,255,255,.68);font-weight:600}
+.enka-head__fetter{
+  display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;
+  color:#ffffff !important;margin-top:3px;text-shadow:0 1px 6px rgba(0,0,0,.7);
+}
+.enka-head__fetter svg{width:14px;height:14px;fill:currentColor;opacity:.92}
+.enka-ak-chip{
+  display:inline-flex;align-items:center;gap:5px;margin-top:6px;
+  padding:2.5px 8px;border-radius:999px;font-family:var(--mono);font-size:10px;font-weight:800;
+  background:rgba(10,18,30,.72);border:1px solid rgba(114,242,226,.55);color:#9bfcf0 !important;
+  backdrop-filter:blur(4px);text-decoration:none;
+}
+.enka-ak-chip:hover{background:rgba(14,26,42,.92);border-color:#9bfcf0}
+
+/* 6 Constellation Orbs on left edge */
+.enka-cons{
+  position:absolute;left:13px;bottom:34px;z-index:5;
+  display:flex;flex-direction:column;gap:5px;
+}
+.enka-con{
+  position:relative;width:36px;height:36px;border-radius:50%;padding:0;
+  border:1.5px solid rgba(255,255,255,.32);
+  background:radial-gradient(circle at 38% 32%, rgba(28,44,68,.86), rgba(10,16,28,.9));
+  color:#ffffff;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:transform .14s ease, border-color .14s ease, box-shadow .14s ease;
+}
+.enka-con.is-on{
+  border-color:rgba(255,255,255,.88);
+  background:radial-gradient(circle at 40% 34%, color-mix(in srgb, var(--ek-accent, #7fe0ff) 44%, #10263f), rgba(10,22,40,.92));
+  box-shadow:0 0 12px color-mix(in srgb, var(--ek-accent, #7fe0ff) 55%, transparent);
+}
+.enka-con.is-off{opacity:.68}
+.enka-con:hover,.enka-con.is-active{
+  transform:scale(1.12);border-color:#ffffff;opacity:1;
+  box-shadow:0 0 0 2px rgba(255,255,255,.45), 0 4px 14px rgba(0,0,0,.55);
+}
+.enka-con__glyph{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:-.02em}
+.enka-con__lock{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:rgba(8,12,20,.46);border-radius:50%;
+}
+.enka-con__lock svg{width:13px;height:13px;fill:#e6edf7;opacity:.92}
+
+/* 3 Talent Badges on bottom-right of splash */
+.enka-talents{
+  position:absolute;right:14px;bottom:22px;z-index:5;
+  display:flex;flex-direction:column;gap:12px;align-items:center;
+}
+.enka-tal{
+  position:relative;width:44px;height:44px;border-radius:50%;padding:6px;
+  border:1.5px solid rgba(255,255,255,.42);
+  background:rgba(12,24,42,.74);backdrop-filter:blur(4px);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:transform .14s ease, border-color .14s ease, box-shadow .14s ease;
+}
+.enka-tal:hover,.enka-tal.is-active{
+  transform:scale(1.1);border-color:#ffffff;
+  box-shadow:0 0 14px rgba(255,255,255,.35);
+}
+.enka-tal img{width:28px;height:28px;object-fit:contain;display:block;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+.enka-tal__lv{
+  position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);
+  min-width:22px;height:16px;padding:0 5px;border-radius:999px;
+  background:rgba(18,22,30,.92);border:1px solid rgba(255,255,255,.3);
+  font-family:var(--mono);font-size:10px;font-weight:800;color:#ffffff;
+  display:inline-flex;align-items:center;justify-content:center;line-height:1;
+}
+.enka-tal__lv.is-boost{
+  background:#1f95b8;border-color:#8eeaff;color:#ffffff;
+  box-shadow:0 0 8px rgba(72,216,255,.55);
+}
+.enka-tal__lv.is-crown{
+  background:rgba(28,24,18,.95);border-color:#f4cf72;color:#ffe69b;
+}
+.enka-uid-mark{
+  position:absolute;left:14px;bottom:10px;z-index:4;
+  font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.04em;
+  color:rgba(255,255,255,.78) !important;text-shadow:0 1px 4px rgba(0,0,0,.75);
+}
+
+/* CENTER ZONE: Weapon + Interactive Stat Table + Set Bonus */
+.enka-mid{
+  position:relative;z-index:3;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:16px 14px 16px 10px;gap:10px;
+}
+.enka-weap{
+  display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:10px;
+  background:transparent;border:1px solid transparent;cursor:pointer;text-align:left;
+  color:#ffffff !important;transition:background .15s ease, border-color .15s ease;
+  width:100%;
+}
+.enka-weap:hover,.enka-weap.is-active{
+  background:rgba(8,16,28,.46);border-color:rgba(255,255,255,.22);
+}
+.enka-weap__ico{
+  position:relative;width:62px;height:66px;flex:none;
+  display:flex;align-items:center;justify-content:center;
+}
+.enka-weap__ico img{
+  width:58px;height:58px;object-fit:contain;display:block;
+  filter:drop-shadow(0 4px 10px rgba(0,0,0,.48));
+}
+.enka-weap__stars{
+  position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);
+  font-size:10px;letter-spacing:-1px;color:#ffcc32;white-space:nowrap;
+  text-shadow:0 1px 4px rgba(0,0,0,.85);
+}
+.enka-weap__info{min-width:0;flex:1}
+.enka-weap__name{
+  font-family:var(--serif);font-size:15.5px;font-weight:700;line-height:1.2;
+  color:#ffffff !important;text-shadow:0 1px 4px rgba(0,0,0,.5);
+}
+.enka-weap__pills{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:5px;
+}
+.enka-wpill{
+  display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:5px;
+  background:rgba(8,18,32,.46);font-family:var(--mono);font-size:12px;font-weight:700;
+  color:#ffffff !important;
+}
+.enka-wpill svg{width:11px;height:11px;fill:currentColor;opacity:.88}
+.enka-wpill--ref{color:#ffe494 !important;background:rgba(12,20,34,.58)}
+.enka-wpill--lv{font-size:11.2px;color:rgba(255,255,255,.92) !important}
+.enka-wpill--lv span{color:rgba(255,255,255,.6)}
+
+/* Stat Rows (hover/click highlights artifact substats on the right!) */
+.enka-stats{
+  display:flex;flex-direction:column;gap:2px;margin:2px 0;
+}
+.enka-stat{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:5.5px 10px;border-radius:7px;border:0;background:transparent;
+  color:#ffffff !important;cursor:pointer;width:100%;text-align:left;
+  transition:background .13s ease, box-shadow .13s ease;
+}
+.enka-stat:hover,.enka-stat.is-hl{
+  background:rgba(7,15,26,.76);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);
+}
+.enka-stat__k{
+  display:inline-flex;align-items:center;gap:8px;font-size:12.6px;font-weight:700;
+  color:rgba(255,255,255,.95) !important;white-space:nowrap;
+}
+.enka-stat__k svg{width:13.5px;height:13.5px;fill:currentColor;opacity:.88;flex:none}
+.enka-stat__v{
+  text-align:right;line-height:1.05;font-family:var(--mono);
+}
+.enka-stat__tot{
+  display:block;font-size:13.6px;font-weight:800;color:#ffffff !important;
+}
+.enka-stat__sub{
+  display:block;font-size:9px;font-weight:600;color:rgba(255,255,255,.72);margin-top:1px;
+}
+.enka-stat__sub i{font-style:normal;color:#6ef0a8;font-weight:700}
+
+/* Artifact Set Bonus Footer Row */
+.enka-set-btn{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:7px 10px;border-radius:8px;border:1px solid transparent;
+  background:rgba(8,18,32,.26);cursor:pointer;width:100%;
+  transition:background .15s ease, border-color .15s ease;
+}
+.enka-set-btn:hover,.enka-set-btn.is-active{
+  background:rgba(8,18,32,.66);border-color:rgba(128,236,138,.45);
+}
+.enka-set-btn__ico{
+  width:24px;height:24px;border-radius:6px;background:rgba(255,255,255,.12);
+  display:inline-flex;align-items:center;justify-content:center;flex:none;color:#ffffff;
+}
+.enka-set-btn__ico svg{width:13px;height:13px;fill:currentColor}
+.enka-set-btn__name{
+  flex:1;font-size:12px;font-weight:700;color:#82ef82 !important;text-align:center;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.enka-set-btn__cnt{
+  min-width:22px;height:20px;padding:0 5px;border-radius:5px;
+  background:rgba(8,18,32,.56);font-family:var(--mono);font-size:11px;font-weight:800;
+  color:#82ef82 !important;display:inline-flex;align-items:center;justify-content:center;
+}
+
+/* RIGHT ZONE: 5 Stacked Horizontal Artifact Cards */
+.enka-arts{
+  position:relative;z-index:3;
+  display:flex;flex-direction:column;justify-content:space-between;
+  gap:8px;padding:12px 14px 12px 8px;
+}
+.enka-art{
+  position:relative;display:grid;grid-template-columns:110px 1fr;
+  align-items:center;min-height:74px;border-radius:9px;overflow:hidden;
+  background:rgba(6,19,34,.36);
+  border:1px solid rgba(255,255,255,.1);
+  transition:border-color .14s ease, background .14s ease;
+}
+.enka-art:hover{border-color:rgba(255,255,255,.26);background:rgba(6,19,34,.48)}
+.enka-art__main{
+  position:relative;height:100%;min-height:74px;
+  padding:8px 10px 7px 8px;display:flex;flex-direction:column;
+  align-items:flex-end;justify-content:space-between;
+  border-right:1px solid rgba(255,255,255,.16);overflow:hidden;
+}
+.enka-art__bg{
+  position:absolute;left:-10px;top:50%;transform:translateY(-50%);
+  width:78px;height:78px;object-fit:contain;pointer-events:none;
+  -webkit-mask-image:linear-gradient(108deg, #000 32%, transparent 88%);
+  mask-image:linear-gradient(108deg, #000 32%, transparent 88%);
+  opacity:.94;
+}
+.enka-art__mico{
+  position:relative;z-index:2;color:rgba(255,255,255,.92);line-height:1;
+}
+.enka-art__mico svg{width:13px;height:13px;fill:currentColor;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))}
+.enka-art__mval{
+  position:relative;z-index:2;font-family:var(--mono);font-size:16px;font-weight:800;
+  color:#ffffff !important;line-height:1.05;text-shadow:0 1px 6px rgba(0,0,0,.85);
+}
+.enka-art__foot{
+  position:relative;z-index:2;display:flex;align-items:center;gap:4px;
+}
+.enka-art__stars{
+  font-size:8.5px;letter-spacing:-1px;color:#ffcc32;text-shadow:0 1px 3px rgba(0,0,0,.9);
+}
+.enka-art__lv{
+  font-family:var(--mono);font-size:8.8px;font-weight:800;padding:1px 4px;border-radius:4px;
+  background:rgba(8,14,24,.88);color:#ffffff !important;line-height:1.2;
+}
+.enka-art__subs{
+  display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:4px 6px;padding:6px 10px;align-content:center;
+}
+.enka-sub{
+  position:relative;display:flex;flex-direction:column;justify-content:center;
+  padding:3px 6px 4px;border-radius:5px;border:1px solid transparent;
+  transition:background .13s ease, border-color .13s ease, opacity .13s ease;
+}
+.enka-sub__row{
+  display:flex;align-items:center;gap:5px;
+  font-family:var(--mono);font-size:12.6px;font-weight:800;color:#ffffff !important;
+  white-space:nowrap;line-height:1.15;
+}
+.enka-sub__row svg{width:11.5px;height:11.5px;fill:currentColor;opacity:.88;flex:none}
+.enka-sub.is-low .enka-sub__row{color:rgba(255,255,255,.72) !important;font-weight:700}
+.enka-sub__dots{
+  display:flex;align-items:center;gap:4px;margin-top:2px;min-height:4px;
+}
+.enka-roll-grp{
+  display:inline-flex;align-items:center;gap:1px;
+}
+.enka-roll-grp i{
+  width:2.5px;height:2.5px;border-radius:50%;display:block;
+  background:rgba(255,255,255,.55);
+}
+.enka-roll-grp.is-r4 i{background:#82f5c8}
+.enka-roll-grp.is-r3 i{background:#9cd8ff}
+.enka-roll-grp.is-r2 i{background:rgba(255,255,255,.72)}
+.enka-roll-grp.is-r1 i{background:rgba(255,255,255,.42)}
+.enka-card.no-rolls .enka-sub__dots{display:none}
+.enka-card.is-stat-hl .enka-sub:not(.is-match){opacity:.4}
+.enka-card.is-stat-hl .enka-sub.is-match{
+  opacity:1;background:rgba(7,15,26,.82);
+  border-color:rgba(255,255,255,.28);
+  box-shadow:0 2px 10px rgba(0,0,0,.35);
+}
+.enka-card.is-stat-hl .enka-sub.is-match::after{
+  content:'';position:absolute;left:4px;right:4px;bottom:0;height:1.8px;border-radius:2px;
+  background:var(--ek-accent, #8ee8ff);
+}
+.enka-art__bd{
+  grid-column:1 / -1;display:none;align-items:center;justify-content:space-between;gap:8px;
+  padding:2px 10px 4px;border-top:1px dashed rgba(255,255,255,.14);
+  background:rgba(4,12,24,.38);font-family:var(--mono);font-size:9.2px;color:rgba(255,255,255,.82);
+}
+.enka-card.show-bd .enka-art__bd{display:flex}
+.enka-art__bd b{color:#9bfcf0}
+.enka-card.no-uid .enka-uid-mark{display:none}
+.enka-card.no-owner .enka-head__owner{display:none}
+
+/* Bottom Controls matching image-63.png */
+.enka-controls{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:10px;margin-top:10px;
+}
+.enka-toggles{
+  display:flex;flex-wrap:wrap;align-items:center;gap:12px;
+}
+.enka-tog{
+  display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:3px 2px;
+  font-size:11.6px;font-weight:600;color:#cbd6e8;cursor:pointer;
+}
+.enka-tog i{
+  width:10px;height:10px;transform:rotate(45deg);border:1.5px solid #8fa4c2;
+  border-radius:1.5px;display:inline-block;transition:all .14s ease;
+}
+.enka-tog[aria-pressed="true"] i{
+  background:#8cc8ff;border-color:#8cc8ff;box-shadow:0 0 8px rgba(140,200,255,.55);
+}
+.enka-tog[aria-pressed="true"]{color:#ffffff}
+html[data-theme="dawn"] .enka-tog{color:#4d4335}
+html[data-theme="dawn"] .enka-tog i{border-color:#9e8860}
+html[data-theme="dawn"] .enka-tog[aria-pressed="true"]{color:#1c160e}
+html[data-theme="dawn"] .enka-tog[aria-pressed="true"] i{
+  background:#1f4b82;border-color:#1f4b82;box-shadow:none;
+}
+.enka-hint{
+  font-family:var(--mono);font-size:9.8px;color:#8da2bf;
+}
+html[data-theme="dawn"] .enka-hint{color:#665a48}
+
+/* Authentic Dark Floating Enka.Network Tooltip (image-62, 64, 65, 66, 68) */
+.enka-tip{
+  position:fixed;z-index:260;width:min(336px, calc(100vw - 24px));max-height:76vh;overflow-y:auto;
+  padding:15px 17px;border-radius:12px;
+  background:rgba(28,30,35,.97);border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 20px 54px rgba(0,0,0,.68);
+  color:#e8ecf2;font-size:12.2px;line-height:1.52;
+  pointer-events:auto;
+}
+.enka-tip[hidden]{display:none !important}
+.enka-tip__char{font-size:11px;font-weight:700;color:#a5b0c2;margin-bottom:2px}
+.enka-tip__title{
+  font-family:var(--serif);font-size:17px;font-weight:800;color:#ffffff;line-height:1.2;margin:0 0 8px;
+}
+.enka-tip__pills{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px}
+.enka-tip__pill{
+  display:inline-flex;align-items:center;gap:4px;padding:2.5px 8px;border-radius:5px;
+  background:#373a42;font-family:var(--mono);font-size:11px;font-weight:700;color:#ffffff;
+}
+.enka-tip__pill--on{background:rgba(46,184,126,.22);color:#7ef0be;border:1px solid rgba(126,240,190,.4)}
+.enka-tip__pill--off{background:rgba(255,255,255,.08);color:#aeb6c4}
+.enka-tip__pill--gold{background:rgba(244,207,114,.16);color:#f4cf72}
+.enka-tip__sec{margin-top:9px}
+.enka-tip__sec h5{
+  margin:0 0 2px;font-size:12px;font-weight:700;color:#f0c458;
+}
+.enka-tip__sec p{margin:0;color:#d8dee8;font-size:11.9px;line-height:1.48}
+.enka-tip__body{margin:0;color:#d8dee8;font-size:12px;line-height:1.52}
+.enka-tip__hl{color:#f0c458;font-weight:700}
+.enka-tip__num{color:#5fd6f2;font-weight:700}
+.enka-tip__set-head{
+  display:flex;align-items:center;gap:8px;margin:0 0 4px;
+  font-family:var(--serif);font-size:15.5px;font-weight:800;color:#7ef07e;
+}
+.enka-tip__set-head span{
+  padding:1px 7px;border-radius:4px;background:#3a3d45;
+  font-family:var(--mono);font-size:11.5px;color:#e8d49c;
+}
+.enka-tip__set-blk + .enka-tip__set-blk{margin-top:12px}
+.enka-tip__tbl{
+  margin-top:11px;display:flex;flex-direction:column;gap:3px;
+}
+.enka-tip__trow{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:4.5px 9px;border-radius:5px;background:rgba(255,255,255,.06);
+  font-size:11px;
+}
+.enka-tip__trow span{color:#d8c28a}
+.enka-tip__trow strong{font-family:var(--mono);color:#ffffff;font-weight:700;white-space:nowrap}
+.enka-tip__close{
+  position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;
+  border:0;background:rgba(255,255,255,.1);color:#d0d8e4;cursor:pointer;
+  font-size:14px;line-height:1;display:inline-flex;align-items:center;justify-content:center;
+}
+.enka-tip__close:hover{background:rgba(255,255,255,.22);color:#ffffff}
+
+@media (max-width:980px){
+  .enka-card{grid-template-columns:1fr;min-height:auto}
+  .enka-left{min-height:360px}
+  .enka-splash-wrap{inset:-4% -6%;-webkit-mask-image:linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);mask-image:linear-gradient(180deg, #000 0%, #000 72%, transparent 100%)}
+  .enka-mid{padding:12px 14px}
+  .enka-arts{padding:0 12px 12px}
+  .enka-stage-row{flex-direction:column}
+  .enka-build-tabs{flex-direction:row;padding-top:0;margin:0 0 8px}
+}
+@media (max-width:460px){
+  .enka-art{grid-template-columns:94px 1fr}
+  .enka-art__mval{font-size:14px}
+  .enka-sub__row{font-size:11.2px}
+}
+
+/* ==========================================================================
+   5. AKASHA SYSTEM PROFILE HUB (image-61.png) — Rank Tiles + Builds Table
+   ========================================================================== */
+.ak-profiles-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:10px;margin:10px 0 12px;
+}
+.ak-prof-pills{display:flex;flex-wrap:wrap;gap:6px}
+.ak-prof-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:4.5px 11px;border-radius:8px;
+  border:1px solid rgba(216,195,148,.24);background:rgba(16,24,40,.72);
+  font-family:var(--mono);font-size:10.5px;font-weight:700;color:#cbd6e8;
+  text-decoration:none;transition:all .15s ease;
+}
+.ak-prof-pill:hover{border-color:#d8c394;color:#ffffff}
+.ak-prof-pill.is-primary{
+  border-color:#e5a93c;background:rgba(229,169,60,.14);color:#ffd57a;
+}
+.ak-prof-pill small{font-weight:500;opacity:.78;font-size:9.2px}
+html[data-theme="dawn"] .ak-prof-pill{
+  background:#f2ebdc;border-color:#cbb994;color:#413628;
+}
+html[data-theme="dawn"] .ak-prof-pill.is-primary{
+  background:#fcf0d2;border-color:#b5811b;color:#6c4605;
+}
+.ak-tiles-strip{
+  display:grid;grid-template-columns:repeat(auto-fill, minmax(126px, 1fr));gap:8px;
+  margin-bottom:14px;
+}
+.ak-tile{
+  position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:10px 8px 9px;border-radius:10px;cursor:pointer;text-decoration:none;
+  border:1px solid rgba(255,255,255,.16);
+  background:linear-gradient(180deg, rgba(24,36,52,.92) 0%, var(--ak-tint, rgba(20,54,54,.92)) 100%);
+  color:#f5f7fb;transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.ak-tile:hover{transform:translateY(-2px);border-color:var(--ak-hi, #7ee8d8);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.ak-tile.is-top-aqua{--ak-tint:rgba(18,74,66,.92);--ak-hi:#4ee6cf;border-color:rgba(78,230,207,.55)}
+.ak-tile.is-top-gold{--ak-tint:rgba(74,60,24,.92);--ak-hi:#f2c96b;border-color:rgba(242,201,107,.5)}
+.ak-tile.is-top-blue{--ak-tint:rgba(24,48,74,.92);--ak-hi:#74b9f7;border-color:rgba(116,185,247,.42)}
+.ak-tile.is-top-green{--ak-tint:rgba(22,60,46,.92);--ak-hi:#6ee0a8;border-color:rgba(110,224,168,.42)}
+.ak-tile.is-top-purple{--ak-tint:rgba(56,34,74,.92);--ak-hi:#c898f8;border-color:rgba(200,152,248,.42)}
+.ak-tile__cat{
+  font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.07em;
+  color:#ffffff;text-transform:uppercase;line-height:1.1;
+}
+.ak-tile__var{
+  font-family:var(--mono);font-size:8.6px;color:rgba(255,255,255,.76);min-height:12px;margin-top:1px;
+}
+.ak-tile__icons{
+  position:relative;display:flex;align-items:flex-end;justify-content:center;
+  margin:5px 0 4px;height:44px;
+}
+.ak-tile__ava{
+  width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:center 12%;
+  border:1.5px solid rgba(255,255,255,.4);background:#152236;display:block;
+}
+.ak-tile__weap{
+  position:relative;margin-left:-10px;width:24px;height:24px;border-radius:50%;
+  background:rgba(10,16,28,.92);border:1px solid rgba(255,255,255,.35);
+  padding:2px;display:inline-flex;align-items:center;justify-content:center;
+}
+.ak-tile__weap img{width:100%;height:100%;object-fit:contain;display:block}
+.ak-tile__ref{
+  position:absolute;right:-5px;bottom:-3px;font-family:var(--mono);font-size:7.6px;font-weight:800;
+  padding:0 3px;border-radius:3px;background:#101724;color:#f5d68a;border:1px solid rgba(245,214,138,.45);
+}
+.ak-tile__pct{
+  font-family:var(--mono);font-size:12px;font-weight:800;color:var(--ak-hi, #ffffff);line-height:1.15;
+}
+.ak-tile__rank{
+  font-family:var(--mono);font-size:9px;color:rgba(255,255,255,.78);margin-top:1px;
+}
+.ak-tile__nm{
+  font-size:9.6px;font-weight:600;color:rgba(255,255,255,.88);margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;
+}
+html[data-theme="dawn"] .ak-tile{
+  background:linear-gradient(180deg, #fffdf8 0%, var(--ak-lt, #edf6f3) 100%) !important;
+  color:#1f1912 !important;box-shadow:0 2px 6px rgba(40,30,14,.07);
+}
+html[data-theme="dawn"] .ak-tile.is-top-aqua{--ak-lt:#d9f5ef;--ak-hi:#0a6a5e;border-color:#5bbdae !important}
+html[data-theme="dawn"] .ak-tile.is-top-gold{--ak-lt:#f8ecd0;--ak-hi:#7a5206;border-color:#cfa95a !important}
+html[data-theme="dawn"] .ak-tile.is-top-blue{--ak-lt:#e1eefc;--ak-hi:#1a4f8a;border-color:#8cb6e2 !important}
+html[data-theme="dawn"] .ak-tile.is-top-green{--ak-lt:#ddf3e8;--ak-hi:#116344;border-color:#74c2a0 !important}
+html[data-theme="dawn"] .ak-tile.is-top-purple{--ak-lt:#efe4fb;--ak-hi:#5c2b96;border-color:#b18de0 !important}
+html[data-theme="dawn"] .ak-tile__cat,
+html[data-theme="dawn"] .ak-tile__nm{color:#1f1912 !important}
+html[data-theme="dawn"] .ak-tile__var,
+html[data-theme="dawn"] .ak-tile__rank{color:#544a3c !important}
+
+/* Akasha Sortable Table Controls & Rows */
+.ak-table-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:8px;margin-bottom:8px;
+}
+.ak-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ak-filter-input,.ak-sort-select{
+  height:30px;padding:0 10px;border-radius:7px;font-family:var(--mono);font-size:11px;
+  background:#11192a;border:1px solid rgba(216,195,148,.26);color:#eef2f8;
+}
+.ak-filter-input{min-width:170px}
+.ak-tbl-wrap{
+  overflow-x:auto;border-radius:10px;border:1px solid rgba(216,195,148,.22);
+}
+html[data-theme="dawn"] .ak-tbl-wrap{border-color:#d2c3a4}
+.ak-tbl{
+  width:100%;border-collapse:collapse;font-size:11.6px;min-width:680px;
+}
+.ak-tbl th{
+  padding:8px 10px;font-family:var(--mono);font-size:9.8px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.05em;text-align:left;white-space:nowrap;
+  background:rgba(13,20,34,.92);color:#c8b68e;border-bottom:1px solid rgba(216,195,148,.22);
+}
+.ak-tbl td{
+  padding:7px 10px;border-bottom:1px solid rgba(255,255,255,.07);
+  vertical-align:middle;white-space:nowrap;color:#e8edf5;
+}
+.ak-tbl tbody tr.is-click{cursor:pointer}
+.ak-tbl tbody tr:hover td{background:rgba(216,195,148,.09)}
+html[data-theme="dawn"] .ak-tbl tbody tr:hover td{background:#f3ebda !important}
+.ak-tbl__unit{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.ak-tbl__ava{
+  width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:center 12%;
+  background:#1c2940;border:1px solid rgba(216,195,148,.4);flex:none;
+}
+.ak-tbl__art-ico{
+  width:28px;height:28px;object-fit:contain;flex:none;
+}
+.ak-tbl__tag{
+  font-family:var(--mono);font-size:8.6px;font-weight:800;padding:1px 5px;border-radius:4px;
+  background:rgba(92,226,204,.16);color:#8df8eb;border:1px solid rgba(92,226,204,.4);
+}
+.ak-tbl__tag--old{
+  background:rgba(255,255,255,.08);color:#9fb0c8;border-color:rgba(255,255,255,.16);
+}
+html[data-theme="dawn"] .ak-tbl__tag{background:#daf3ec;color:#0e5f4b;border-color:#6cb8a1}
+html[data-theme="dawn"] .ak-tbl__tag--old{background:#ede6d8;color:#5c5243;border-color:#cbbba0}
+.ak-con-pill{
+  font-family:var(--mono);font-size:10px;font-weight:800;padding:1.5px 6px;border-radius:4px;
+  background:rgba(120,145,180,.2);color:#e4ecf7;
+}
+.ak-con-pill.is-c1{background:rgba(82,162,232,.26);color:#a6d8ff}
+.ak-con-pill.is-c2{background:rgba(162,108,242,.26);color:#d7b8ff}
+html[data-theme="dawn"] .ak-con-pill{background:#e7e0d0;color:#3d3529}
+html[data-theme="dawn"] .ak-con-pill.is-c1{background:#dcebfb;color:#184a82}
+html[data-theme="dawn"] .ak-con-pill.is-c2{background:#ece1fb;color:#52248d}
+.ak-cv--aqua{color:#5ef2df;font-weight:800}
+.ak-cv--gold{color:#f4cf72;font-weight:800}
+.ak-cv--purple{color:#cda2ff;font-weight:800}
+.ak-cv--blue{color:#7cc2ff;font-weight:700}
+.ak-cv--dim{color:#9eb0c8;font-weight:600}
+html[data-theme="dawn"] .ak-cv--aqua{color:#0a6a5e}
+html[data-theme="dawn"] .ak-cv--gold{color:#7d5204}
+html[data-theme="dawn"] .ak-cv--purple{color:#5d2999}
+html[data-theme="dawn"] .ak-cv--blue{color:#174f8a}
+html[data-theme="dawn"] .ak-cv--dim{color:#5b5143}
+.ak-inline-ico{
+  display:inline-flex;align-items:center;gap:3px;font-family:var(--mono);font-size:10.5px;
+}
+.ak-inline-ico img{width:22px;height:22px;object-fit:contain;display:block}
+.ak-pane[hidden]{display:none !important}
+.ak-sync-pill{
+  font-family:var(--mono);font-size:9.8px;color:#9eb2cc;
+}
+html[data-theme="dawn"] .ak-sync-pill{color:#594e3d}
+
 </style>
 </head>
 <body>
@@ -4708,7 +5675,7 @@ html[data-theme="dawn"] .csg-mat__fb{color:#2c2214 !important}
             <i aria-hidden="true"></i> @loxdpsy <i aria-hidden="true"></i>
           </a>
           <div class="paimon-clock__bar" title="Teyvat Time Wheel — click +6h to advance the sky clock just like Paimon Menu">
-            <svg class="gi-ico gi-ico--sm" style="color:#d8c394"><use href="#gi-time-compass"/></svg>
+            <svg class="gi-ico gi-ico--sm" style="color:var(--gold)"><use href="#gi-time-compass"/></svg>
             <span id="paimon-clock-time">--:--</span>
             <span class="paimon-clock__phase" id="paimon-clock-phase">NIGHT</span>
             <button class="paimon-clock__btn" id="paimon-clock-spin" type="button">+6h</button>
@@ -5051,11 +6018,32 @@ html[data-theme="dawn"] .csg-mat__fb{color:#2c2214 !important}
             </div>
           </div>
 
-          <div class="gi-party-strip" id="gi-party-strip">
-            <div class="gi-party-strip__head">
-              <span>Equipped Showcase Party &middot; Tap to Inspect In-Game</span>
-              <small>Animated Genshin Character Screen &middot; Attributes, Weapon &amp; Orbiting Artifacts</small>
+          <div class="enka-wrap" id="enka-showcase-wrap" aria-label="Interactive Enka.Network character showcase card">
+            <div class="enka-bar">
+              <div class="enka-bar__brand">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 22 20 2 20"/><polygon points="12 9 16.5 17 7.5 17" fill="currentColor" stroke="none"/></svg>
+                <span>Enka.Network Showcase</span>
+                <span class="enka-bar__owner">Belongs to: <strong>loxd_psy</strong></span>
+              </div>
+              <div class="enka-avatars" id="enka-avatar-bar" role="tablist" aria-label="Select showcased Genshin character"></div>
             </div>
+
+            <div class="enka-stage-row">
+              <div class="enka-build-tabs" id="enka-build-tabs" role="tablist" aria-label="Saved Enka build variants"></div>
+              <div class="enka-card enka-card--cryo" id="enka-live-card" aria-live="polite"></div>
+            </div>
+
+            <div class="enka-controls">
+              <div class="enka-toggles" role="group" aria-label="Enka card display options">
+                <button class="enka-tog" id="enka-tog-uid" type="button" aria-pressed="true"><i aria-hidden="true"></i>Show UID</button>
+                <button class="enka-tog" id="enka-tog-owner" type="button" aria-pressed="true"><i aria-hidden="true"></i>Show username</button>
+                <button class="enka-tog" id="enka-tog-rolls" type="button" aria-pressed="true"><i aria-hidden="true"></i>Roll quality</button>
+                <button class="enka-tog" id="enka-tog-bd" type="button" aria-pressed="false"><i aria-hidden="true"></i>Substat breakdown</button>
+              </div>
+              <span class="enka-hint">Hover/tap stats to highlight artifact substats &middot; Click weapon, set, talents or C1&ndash;C6 for tooltips</span>
+            </div>
+          </div>
+          <div class="gi-party-strip" id="gi-party-strip" hidden>
             <div class="gi-party-grid" id="gi-party-grid"></div>
           </div>
 
@@ -5075,29 +6063,105 @@ html[data-theme="dawn"] .csg-mat__fb{color:#2c2214 !important}
         </div>
       </article>
 
-      <!-- Akasha.cv Top Leaderboard Rankings & Character Build CV -->
+      <!-- Akasha System Leaderboards, Builds (16) & Top Artifacts (20) — synced from akasha.cv/profile/loxd_psy -->
       <article class="akasha-board reveal" id="gi-akasha-board" aria-labelledby="akasha-title">
         <div class="akasha-board__head">
           <div>
-            <p class="eyebrow eyebrow--gold" style="margin-bottom:4px"><i aria-hidden="true"></i> Akasha.cv &middot; Auto-Synced 2h</p>
-            <h3 class="akasha-board__title" id="akasha-title">Character Tops &amp; Global Leaderboard Rankings</h3>
+            <p class="eyebrow eyebrow--gold" style="margin-bottom:4px"><i aria-hidden="true"></i> Akasha System API &middot; loxd_psy &middot; Auto-Synced 2h</p>
+            <h3 class="akasha-board__title" id="akasha-title">Akasha Leaderboards, Builds &amp; Top Artifacts</h3>
           </div>
           <div class="akasha-board__meta">
             <span class="badge badge--gold" id="akasha-best-badge">Best: Neuvillette Top 1.2%</span>
-            <a class="btn btn--gi-cream btn--sm" href="https://akasha.cv/profile/675891424" target="_blank" rel="noopener noreferrer">
+            <button class="btn btn--sm" id="akasha-refresh-btn" type="button" title="Fetch fresh leaderboard data from Akasha API">Refresh API</button>
+            <a class="btn btn--gi-cream btn--sm" href="https://akasha.cv/profile/loxd_psy" target="_blank" rel="noopener noreferrer">
               <span class="btn--gi-cream__dot" aria-hidden="true"><svg viewBox="0 0 12 12"><polygon points="4,2 10,6 4,10"/></svg></span>
               Open Akasha.cv
             </a>
           </div>
         </div>
-        <div class="akasha-grid" id="akasha-grid"></div>
+
+        <div class="ak-profiles-bar">
+          <div class="ak-prof-pills" aria-label="Linked Akasha System profiles">
+            <a class="ak-prof-pill is-primary" href="https://akasha.cv/profile/loxd_psy" target="_blank" rel="noopener noreferrer">loxd_psy <small>Enka &middot; 16 builds</small></a>
+            <a class="ak-prof-pill" href="https://akasha.cv/profile/675891424" target="_blank" rel="noopener noreferrer">675891424 <small>UID &middot; 18 builds</small></a>
+            <a class="ak-prof-pill" href="https://akasha.cv/profile/@loxd_psy" target="_blank" rel="noopener noreferrer">@loxd_psy <small>Combined &middot; 22 builds</small></a>
+          </div>
+          <span class="ak-sync-pill" id="akasha-sync-pill">Synced from akasha.cv/api &middot; loxd_psy</span>
+        </div>
+
+        <div class="ak-tiles-strip" id="akasha-tiles-strip" aria-label="Akasha leaderboard rank badges"></div>
+
+        <div class="ak-table-bar">
+          <div class="seg-pills" id="ak-view-pills" role="tablist" aria-label="Akasha data views">
+            <button class="seg-pill" type="button" role="tab" data-akview="builds" aria-selected="true" style="min-height:28px;padding:0 12px;font-size:11.2px">Builds (16)</button>
+            <button class="seg-pill" type="button" role="tab" data-akview="artifacts" aria-selected="false" style="min-height:28px;padding:0 12px;font-size:11.2px">Top Artifacts (20)</button>
+            <button class="seg-pill" type="button" role="tab" data-akview="cards" aria-selected="false" style="min-height:28px;padding:0 12px;font-size:11.2px">Detailed Cards</button>
+          </div>
+          <div class="ak-filter-row" id="ak-filter-row">
+            <input class="ak-filter-input" id="ak-filter-input" type="search" placeholder="Filter character / set..." aria-label="Filter Akasha builds or artifacts">
+            <select class="ak-sort-select" id="ak-sort-select" aria-label="Sort Akasha builds">
+              <option value="cv">Sort: Crit Value</option>
+              <option value="hp">Sort: Max HP</option>
+              <option value="atk">Sort: ATK</option>
+              <option value="er">Sort: Energy Recharge</option>
+              <option value="con">Sort: Constellation</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ak-pane" id="ak-pane-builds">
+          <div class="ak-tbl-wrap">
+            <table class="ak-tbl" aria-label="Akasha profile character builds">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Con</th>
+                  <th>Weapon</th>
+                  <th>Sets</th>
+                  <th>Crit Value</th>
+                  <th>Elem / Main</th>
+                  <th>Max HP</th>
+                  <th>ATK</th>
+                  <th>ER%</th>
+                </tr>
+              </thead>
+              <tbody id="akasha-builds-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="ak-pane" id="ak-pane-artifacts" hidden>
+          <div class="ak-tbl-wrap">
+            <table class="ak-tbl" aria-label="Akasha top artifacts by Crit Value">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Artifact</th>
+                  <th>Main Stat</th>
+                  <th>Substat 1</th>
+                  <th>Substat 2</th>
+                  <th>Substat 3</th>
+                  <th>Substat 4</th>
+                  <th>Crit Value</th>
+                </tr>
+              </thead>
+              <tbody id="akasha-arts-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="ak-pane" id="ak-pane-cards" hidden>
+          <div class="akasha-grid" id="akasha-grid"></div>
+        </div>
+
         <div class="akasha-ach-row" id="akasha-ach-row">
           <span class="ak-ach-chip"><strong>1&times;</strong> 40+ CV Artifact (&ldquo;The grind begins&rdquo;)</span>
           <span class="ak-ach-chip"><strong>2&times;</strong> 25%+ ER Artifacts (&ldquo;Energized&rdquo;)</span>
-          <span class="ak-ach-chip ak-ach-chip--note">Escoffier &amp; Vodyanitsa show live <strong>Enka RV% Est. Top</strong> below until indexed on Akasha.cv</span>
+          <span class="ak-ach-chip ak-ach-chip--note"><strong>Escoffier</strong> Top 2.4% (#617) &middot; <strong>Furina</strong> Top 15.5% &middot; <strong>Skirk</strong> Top 47.9% &middot; Vodyanitsa rated by live Enka RV%</span>
         </div>
         <p class="resin-note" style="margin-top:8px">
-          Ranked globally across public builds on <strong>akasha.cv</strong> for UID 675891424 (auto-synced every 2h). Showcased units not yet on an Akasha leaderboard display an honest <strong>Enka Roll-Value (RV%) Build Rating</strong>. Tap any showcased unit to open their Character Screen.
+          Powered by <strong>akasha.cv/profile/loxd_psy</strong> (Enka-linked profile for UID 675891424, auto-synced every 2h + live API refresh). Click any showcased character badge or row to inspect their interactive Enka card above.
         </p>
       </article>
 
@@ -5395,9 +6459,9 @@ html[data-theme="dawn"] .csg-mat__fb{color:#2c2214 !important}
 
           <div class="csg-grid" id="csg-pane-build">
             <div class="csg-left">
-              <h4 class="csg-col-title"><span>Artifacts</span><span id="csg-art-tag" style="font-family:var(--mono);font-size:9.5px;color:#9eb0cb">BiS Ranked</span></h4>
+              <h4 class="csg-col-title"><span>Artifacts</span><span id="csg-art-tag" style="font-family:var(--mono);font-size:9.5px;color:var(--ink-muted)">BiS Ranked</span></h4>
               <div class="csg-card-list" id="csg-art-list"></div>
-              <h4 class="csg-col-title"><span>Weapons</span><span style="font-family:var(--mono);font-size:9.5px;color:#9eb0cb">Click for specs</span></h4>
+              <h4 class="csg-col-title"><span>Weapons</span><span style="font-family:var(--mono);font-size:9.5px;color:var(--ink-muted)">Click for specs</span></h4>
               <div class="csg-card-list" id="csg-weap-list"></div>
             </div>
 
@@ -5422,7 +6486,7 @@ html[data-theme="dawn"] .csg-mat__fb{color:#2c2214 !important}
               <div class="csg-lvl-box">
                 <div class="csg-lvl-head">
                   <span id="csg-lvl-lbl">Lv. 90</span>
-                  <span id="csg-rank-pill" style="font-size:9.8px;color:#8df8eb"></span>
+                  <span id="csg-rank-pill" style="font-size:9.8px;color:var(--ok)"></span>
                 </div>
                 <input class="csg-slider" id="csg-lvl-slider" type="range" min="1" max="90" value="90" aria-label="Preview character level">
                 <div class="csg-stat-bar"><span class="csg-stat-bar__k">HP</span><div class="csg-stat-bar__track"><div class="csg-stat-bar__fill" id="csg-bar-hp"></div></div><span class="csg-stat-bar__v" id="csg-val-hp">—</span></div>
@@ -5618,7 +6682,7 @@ html[data-theme="dawn"] .csg-mat__fb{color:#2c2214 !important}
           <div class="dps-panel">
             <div class="dps-panel__title">
               <span>Enemy &amp; Team Buffs</span>
-              <span id="dps-buff-badge" style="font-family:var(--mono);font-size:10px;color:#9cc6f8">Auto-applied</span>
+              <span id="dps-buff-badge" style="font-family:var(--mono);font-size:10px;color:var(--cryo)">Auto-applied</span>
             </div>
             <div class="dps-fields" style="grid-template-columns:repeat(3,minmax(0,1fr))">
               <div class="dps-field">
@@ -5672,7 +6736,7 @@ html[data-theme="dawn"] .csg-mat__fb{color:#2c2214 !important}
         <div class="dps-panel dps-fx-panel" style="margin-top:14px">
           <div class="dps-panel__title">
             <span>Active Kit, Talent, Constellation, Weapon &amp; Artifact Set Effects</span>
-            <span id="dps-fx-count" style="font-family:var(--mono);font-size:10px;color:#f3d997">0 active</span>
+            <span id="dps-fx-count" style="font-family:var(--mono);font-size:10px;color:var(--gold)">0 active</span>
           </div>
           <div class="dps-fx-ledger" id="dps-fx-ledger"></div>
         </div>
@@ -6298,7 +7362,7 @@ html[data-theme="dawn"] .csg-mat__fb{color:#2c2214 !important}
               <svg class="gi-ico gi-ico--lg" style="margin-right:6px"><use href="#gi-fate-intertwined"/></svg>
               Active, Chronicled &amp; Upcoming Event Wish Banners
             </h3>
-            <p class="phase-banners__sub" style="font-size:12.5px;color:#9fb0ca;margin-top:2px">Live Version 7.2 Phase II banners (including the active Natlan Chronicled Wish), plus Version 7.3 Phase I &amp; II debuts and reruns. Tap any unit to inspect.</p>
+            <p class="phase-banners__sub" style="font-size:12.5px;color:var(--ink-muted);margin-top:2px">Live Version 7.2 Phase II banners (including the active Natlan Chronicled Wish), plus Version 7.3 Phase I &amp; II debuts and reruns. Tap any unit to inspect.</p>
           </div>
           <span class="badge badge--gold">Auto-Synced &middot; Chronicled Supported</span>
         </div>
@@ -6487,7 +7551,7 @@ html[data-theme="dawn"] .csg-mat__fb{color:#2c2214 !important}
               <div>
                 <span class="badge badge--teal" style="margin-bottom:5px">LIVE NOW &middot; Nov 24 &ndash; Dec 15, 2026</span>
                 <h4 class="chron-title">
-                  <svg class="gi-ico gi-ico--lg" style="margin-right:5px;color:#f5d284"><use href="#gi-nat-natlan"/></svg>
+                  <svg class="gi-ico gi-ico--lg" style="margin-right:5px;color:var(--gold)"><use href="#gi-nat-natlan"/></svg>
                   Names Forged Beneath Blazing Skies &middot; Natlan Chronicled Wish
                 </h4>
               </div>
@@ -6841,6 +7905,7 @@ html[data-theme="dawn"] .csg-mat__fb{color:#2c2214 !important}
   </div>
 </div>
 
+<div class="enka-tip" id="enka-tooltip" role="tooltip" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -6854,6 +7919,7 @@ const CONFIG = {
   regionSub: 'EU / Global',
   enkaWorkerUrl: '',
   genshinBanner: '',
+  akashaProfile: 'loxd_psy',
 
   currentVersion: '7.2',
   currentVersionName: 'Version 7.2 — Hour of Ruin',
@@ -6886,7 +7952,7 @@ const CONFIG = {
   genshinFriendship:     "21",
   genshinStygian:        "Stage 3 (44s)",
   genshinNamecardUrl:    "https://enka.network/ui/UI_NameCardPic_SkirkNew_P.png",
-  genshinSyncedAt:       "2026-12-05T13:30:00Z",
+  genshinSyncedAt:       "2026-12-06T05:35:00Z",
   genshinSyncSource:     "github-action",
   /* ENKA:END */
 
@@ -6945,6 +8011,16 @@ const CONFIG = {
               "stat": "DEF%",
               "val": "5.8%"
             }
+          ],
+          "appendPropIdList": [
+            501202,
+            501222,
+            501052,
+            501092,
+            501202,
+            501203,
+            501224,
+            501202
           ]
         },
         {
@@ -6977,6 +8053,17 @@ const CONFIG = {
               "stat": "HP%",
               "val": "11.1%"
             }
+          ],
+          "appendPropIdList": [
+            501092,
+            501201,
+            501223,
+            501033,
+            501201,
+            501034,
+            501224,
+            501222,
+            501093
           ]
         },
         {
@@ -7009,6 +8096,17 @@ const CONFIG = {
               "stat": "CRIT DMG",
               "val": "14%"
             }
+          ],
+          "appendPropIdList": [
+            501024,
+            501203,
+            501052,
+            501222,
+            501204,
+            501224,
+            501052,
+            501022,
+            501201
           ]
         },
         {
@@ -7041,6 +8139,16 @@ const CONFIG = {
               "stat": "HP",
               "val": "508"
             }
+          ],
+          "appendPropIdList": [
+            501201,
+            501224,
+            501064,
+            501021,
+            501223,
+            501221,
+            501062,
+            501024
           ]
         },
         {
@@ -7073,6 +8181,17 @@ const CONFIG = {
               "stat": "DEFENSE",
               "val": "44"
             }
+          ],
+          "appendPropIdList": [
+            501062,
+            501204,
+            501023,
+            501083,
+            501203,
+            501021,
+            501202,
+            501204,
+            501084
           ]
         }
       ],
@@ -7086,7 +8205,20 @@ const CONFIG = {
         "subStat": "CRIT DMG 44.1%",
         "iconUrl": "https://enka.network/ui/UI_EquipIcon_Sword_Samosvist.png",
         "gachaUrl": "https://static.nanoka.cc/assets/gi/UI_Gacha_EquipIcon_Sword_Samosvist.webp"
-      }
+      },
+      "baseHp": 12417,
+      "baseAtk": 1033,
+      "baseDef": 806,
+      "talentRaw": [
+        2,
+        10,
+        9
+      ],
+      "talentExtra": [
+        0,
+        1,
+        0
+      ]
     },
     {
       "id": "10000089",
@@ -7141,6 +8273,16 @@ const CONFIG = {
               "stat": "HP%",
               "val": "10.5%"
             }
+          ],
+          "appendPropIdList": [
+            501234,
+            501052,
+            501203,
+            501034,
+            501203,
+            501204,
+            501032,
+            501203
           ]
         },
         {
@@ -7173,6 +8315,17 @@ const CONFIG = {
               "stat": "CRIT Rate",
               "val": "5.8%"
             }
+          ],
+          "appendPropIdList": [
+            501233,
+            501224,
+            501021,
+            501202,
+            501224,
+            501231,
+            501201,
+            501221,
+            501022
           ]
         },
         {
@@ -7205,6 +8358,16 @@ const CONFIG = {
               "stat": "ATTACK",
               "val": "18"
             }
+          ],
+          "appendPropIdList": [
+            501093,
+            501232,
+            501223,
+            501053,
+            501232,
+            501222,
+            501231,
+            501092
           ]
         },
         {
@@ -7237,6 +8400,16 @@ const CONFIG = {
               "stat": "DEFENSE",
               "val": "42"
             }
+          ],
+          "appendPropIdList": [
+            501203,
+            501224,
+            501233,
+            501084,
+            501202,
+            501233,
+            501232,
+            501082
           ]
         },
         {
@@ -7269,6 +8442,17 @@ const CONFIG = {
               "stat": "CRIT Rate",
               "val": "3.5%"
             }
+          ],
+          "appendPropIdList": [
+            501064,
+            501084,
+            501032,
+            501203,
+            501033,
+            501032,
+            501031,
+            501032,
+            501062
           ]
         }
       ],
@@ -7282,7 +8466,20 @@ const CONFIG = {
         "subStat": "Energy Recharge 61.3%",
         "iconUrl": "https://enka.network/ui/UI_EquipIcon_Sword_Zephyrus.png",
         "gachaUrl": "https://static.nanoka.cc/assets/gi/UI_Gacha_EquipIcon_Sword_Zephyrus.webp"
-      }
+      },
+      "baseHp": 15307,
+      "baseAtk": 698,
+      "baseDef": 696,
+      "talentRaw": [
+        1,
+        9,
+        10
+      ],
+      "talentExtra": [
+        0,
+        1,
+        0
+      ]
     },
     {
       "id": "10000112",
@@ -7337,6 +8534,17 @@ const CONFIG = {
               "stat": "CRIT DMG",
               "val": "12.4%"
             }
+          ],
+          "appendPropIdList": [
+            501063,
+            501233,
+            501051,
+            501223,
+            501054,
+            501052,
+            501221,
+            501233,
+            501061
           ]
         },
         {
@@ -7369,6 +8577,16 @@ const CONFIG = {
               "stat": "CRIT DMG",
               "val": "21.8%"
             }
+          ],
+          "appendPropIdList": [
+            501023,
+            501063,
+            501233,
+            501224,
+            501023,
+            501022,
+            501222,
+            501224
           ]
         },
         {
@@ -7401,6 +8619,16 @@ const CONFIG = {
               "stat": "ATTACK",
               "val": "54"
             }
+          ],
+          "appendPropIdList": [
+            501202,
+            501082,
+            501222,
+            501053,
+            501054,
+            501053,
+            501202,
+            501084
           ]
         },
         {
@@ -7433,6 +8661,17 @@ const CONFIG = {
               "stat": "ATK%",
               "val": "10.5%"
             }
+          ],
+          "appendPropIdList": [
+            501201,
+            501224,
+            501232,
+            501062,
+            501233,
+            501064,
+            501232,
+            501221,
+            501224
           ]
         },
         {
@@ -7465,6 +8704,16 @@ const CONFIG = {
               "stat": "ATK%",
               "val": "4.1%"
             }
+          ],
+          "appendPropIdList": [
+            501241,
+            501084,
+            501204,
+            501061,
+            501204,
+            501084,
+            501083,
+            501244
           ]
         }
       ],
@@ -7478,7 +8727,20 @@ const CONFIG = {
         "subStat": "CRIT Rate 36.8%",
         "iconUrl": "https://enka.network/ui/UI_EquipIcon_Pole_Gladiator.png",
         "gachaUrl": "https://static.nanoka.cc/assets/gi/UI_Gacha_EquipIcon_Pole_Gladiator.webp"
-      }
+      },
+      "baseHp": 13348,
+      "baseAtk": 801,
+      "baseDef": 732,
+      "talentRaw": [
+        1,
+        10,
+        8
+      ],
+      "talentExtra": [
+        0,
+        1,
+        0
+      ]
     },
     {
       "id": "10000140",
@@ -7533,6 +8795,16 @@ const CONFIG = {
               "stat": "DEFENSE",
               "val": "39"
             }
+          ],
+          "appendPropIdList": [
+            501031,
+            501203,
+            501091,
+            501081,
+            501034,
+            501202,
+            501033,
+            501084
           ]
         },
         {
@@ -7565,6 +8837,16 @@ const CONFIG = {
               "stat": "ATK%",
               "val": "4.1%"
             }
+          ],
+          "appendPropIdList": [
+            501031,
+            501024,
+            501083,
+            501061,
+            501021,
+            501082,
+            501024,
+            501021
           ]
         },
         {
@@ -7597,6 +8879,16 @@ const CONFIG = {
               "stat": "DEF%",
               "val": "12.4%"
             }
+          ],
+          "appendPropIdList": [
+            501083,
+            501052,
+            501203,
+            501092,
+            501202,
+            501203,
+            501093,
+            501084
           ]
         },
         {
@@ -7629,6 +8921,16 @@ const CONFIG = {
               "stat": "HP",
               "val": "747"
             }
+          ],
+          "appendPropIdList": [
+            501202,
+            501064,
+            501244,
+            501023,
+            501022,
+            501022,
+            501204,
+            501243
           ]
         },
         {
@@ -7661,6 +8963,17 @@ const CONFIG = {
               "stat": "ATK%",
               "val": "5.8%"
             }
+          ],
+          "appendPropIdList": [
+            501233,
+            501094,
+            501021,
+            501064,
+            501092,
+            501233,
+            501023,
+            501232,
+            501232
           ]
         }
       ],
@@ -7674,7 +8987,21 @@ const CONFIG = {
         "subStat": "HP% 66.2%",
         "iconUrl": "https://enka.network/ui/UI_EquipIcon_Catalyst_Bludnye.png",
         "gachaUrl": "https://static.nanoka.cc/assets/gi/UI_Gacha_EquipIcon_Catalyst_Bludnye.webp"
-      }
+      },
+      "baseHp": 14818,
+      "baseAtk": 649,
+      "baseDef": 484,
+      "healingBonus": 4,
+      "talentRaw": [
+        1,
+        9,
+        7
+      ],
+      "talentExtra": [
+        0,
+        1,
+        0
+      ]
     }
   ],
   /* SHOWCASE:END */
@@ -7688,15 +9015,38 @@ const CONFIG = {
       "iconUrl": "https://enka.network/ui/UI_AvatarIcon_Neuvillette.png",
       "weapon": "Cashflow Supervision",
       "refinement": 1,
-      "board": "EQ3CA Without Buffs",
+      "board": "EQ3CA Without Buffs, Avg DMG",
       "short": "COMBO",
       "variant": "110% ER",
       "calcWeapon": "Sacrificial Jade R5",
+      "calcWeaponIcon": "https://enka.network/ui/UI_EquipIcon_Catalyst_Yue_Awaken.png",
+      "calcRef": 5,
+      "calcUrl": "https://akasha.cv/leaderboards/1000008701/110er",
       "result": 716861,
       "ranking": 10225,
-      "outOf": 852075,
+      "outOf": 852188,
       "topPct": 1.2,
       "sets": "4pc Marechaussee Hunter"
+    },
+    {
+      "id": "10000112",
+      "name": "Escoffier",
+      "constellation": 1,
+      "iconUrl": "https://enka.network/ui/UI_AvatarIcon_Escoffier.png",
+      "weapon": "Deathmatch",
+      "refinement": 1,
+      "board": "Skill + Burst Combo, Avg DMG",
+      "short": "FREEZE",
+      "variant": "130% ER",
+      "calcWeapon": "Deathmatch R5",
+      "calcWeaponIcon": "https://enka.network/ui/UI_EquipIcon_Pole_Gladiator_Awaken.png",
+      "calcRef": 5,
+      "calcUrl": "https://akasha.cv/leaderboards/1000011203/scroll-130er",
+      "result": 499462,
+      "ranking": 617,
+      "outOf": 25667,
+      "topPct": 2.4,
+      "sets": "4pc Scroll of the Hero of Cinder City"
     },
     {
       "id": "10000089",
@@ -7705,17 +9055,18 @@ const CONFIG = {
       "iconUrl": "https://enka.network/ui/UI_AvatarIcon_Furina.png",
       "weapon": "Favonius Sword",
       "refinement": 5,
-      "board": "Elemental Skill Avg DMG",
+      "board": "Elemental Skill, Avg DMG",
       "short": "SKILL",
-      "variant": "210% ER",
-      "calcWeapon": "Fleuve Cendre R5",
-      "result": 17771,
-      "ranking": 138103,
-      "outOf": 293246,
-      "topPct": 47.1,
-      "sets": "4pc Golden Troupe",
-      "nichePct": 29.9,
-      "nicheLabel": "Vape Top 29.9%"
+      "variant": "190% ER",
+      "calcWeapon": "Fleuve Cendre Ferryman R5",
+      "calcWeaponIcon": "https://enka.network/ui/UI_EquipIcon_Sword_Machination_Awaken.png",
+      "calcRef": 5,
+      "calcUrl": "https://akasha.cv/leaderboards/1000008904/190er",
+      "result": 21313,
+      "ranking": 94332,
+      "outOf": 609635,
+      "topPct": 15.5,
+      "sets": "4pc Golden Troupe"
     },
     {
       "id": "10000114",
@@ -7724,14 +9075,17 @@ const CONFIG = {
       "iconUrl": "https://enka.network/ui/UI_AvatarIcon_SkirkNew.png",
       "weapon": "Beyond the Chrysalis",
       "refinement": 1,
-      "board": "Double Hydro Combo",
+      "board": "Triple Cryo, Avg DMG",
       "short": "COMBO",
       "variant": "",
-      "calcWeapon": "Mistsplitter R1",
-      "result": 1265266,
-      "ranking": 568961,
-      "outOf": 788484,
-      "topPct": 72.2,
+      "calcWeapon": "Mistsplitter Reforged R1",
+      "calcWeaponIcon": "https://enka.network/ui/UI_EquipIcon_Sword_Narukami_Awaken.png",
+      "calcRef": 1,
+      "calcUrl": "https://akasha.cv/leaderboards/1000011406/",
+      "result": 2071494,
+      "ranking": 378082,
+      "outOf": 788779,
+      "topPct": 47.9,
       "sets": "4pc Finale of the Deep Galleries"
     },
     {
@@ -7741,32 +9095,18 @@ const CONFIG = {
       "iconUrl": "https://enka.network/ui/UI_AvatarIcon_Kinich.png",
       "weapon": "Wolf's Gravestone",
       "refinement": 1,
-      "board": "Burning Team Combo",
+      "board": "Burning Team Combo, Avg DMG",
       "short": "COMBO",
       "variant": "",
       "calcWeapon": "Wolf's Gravestone R1",
+      "calcWeaponIcon": "https://enka.network/ui/UI_EquipIcon_Claymore_Wolfmound_Awaken.png",
+      "calcRef": 1,
+      "calcUrl": "https://akasha.cv/leaderboards/1000010101/",
       "result": 573043,
-      "ranking": 316239,
-      "outOf": 424292,
+      "ranking": 316439,
+      "outOf": 424529,
       "topPct": 74.5,
       "sets": "4pc Obsidian Codex"
-    },
-    {
-      "id": "10000016",
-      "name": "Diluc",
-      "constellation": 2,
-      "iconUrl": "https://enka.network/ui/UI_AvatarIcon_Diluc.png",
-      "weapon": "White Iron Greatsword",
-      "refinement": 2,
-      "board": "Full Combo w/ C2 Kazuha",
-      "short": "COMBO",
-      "variant": "",
-      "calcWeapon": "Serpent Spine R5",
-      "result": 153688,
-      "ranking": 440055,
-      "outOf": 562650,
-      "topPct": 78.2,
-      "sets": "Mixed"
     },
     {
       "id": "10000109",
@@ -7775,13 +9115,16 @@ const CONFIG = {
       "iconUrl": "https://enka.network/ui/UI_AvatarIcon_Mizuki.png",
       "weapon": "Apprentice's Notes",
       "refinement": 1,
-      "board": "Premium Stellar Swirl",
+      "board": "Premium Stellar, Avg DMG",
       "short": "STELLAR",
       "variant": "",
       "calcWeapon": "Sunny Morning Sleep-In R1",
+      "calcWeaponIcon": "https://enka.network/ui/UI_EquipIcon_Catalyst_SakuraFan_Awaken.png",
+      "calcRef": 1,
+      "calcUrl": "https://akasha.cv/leaderboards/1000010900/",
       "result": 723114,
-      "ranking": 226039,
-      "outOf": 278349,
+      "ranking": 226365,
+      "outOf": 278710,
       "topPct": 81.2,
       "sets": "Mixed"
     },
@@ -7792,32 +9135,18 @@ const CONFIG = {
       "iconUrl": "https://enka.network/ui/UI_AvatarIcon_Flins.png",
       "weapon": "Prospector's Shovel",
       "refinement": 1,
-      "board": "Lunar-Charged Combo",
+      "board": "Basic Lunar-Charged Team, Avg DMG",
       "short": "LUNAR",
       "variant": "",
       "calcWeapon": "Prospector's Shovel R5",
+      "calcWeaponIcon": "https://enka.network/ui/UI_EquipIcon_Pole_Ilmarinen_Awaken.png",
+      "calcRef": 5,
+      "calcUrl": "https://akasha.cv/leaderboards/1000012004/",
       "result": 996129,
-      "ranking": 579712,
-      "outOf": 708182,
+      "ranking": 579952,
+      "outOf": 708456,
       "topPct": 81.9,
       "sets": "4pc Night of the Sky's Unveiling"
-    },
-    {
-      "id": "10000102",
-      "name": "Mualani",
-      "constellation": 0,
-      "iconUrl": "https://enka.network/ui/UI_AvatarIcon_Mualani.png",
-      "weapon": "The Widsith",
-      "refinement": 2,
-      "board": "Burnvape w/ Nahida",
-      "short": "BURNVAPE",
-      "variant": "",
-      "calcWeapon": "The Widsith R5",
-      "result": 560813,
-      "ranking": 418535,
-      "outOf": 478816,
-      "topPct": 87.4,
-      "sets": "2pc Obsidian Codex"
     }
   ],
   /* AKASHA:END */
@@ -8485,7 +9814,7 @@ const CONFIG = {
     atlasSite: 'https://loxdpsy.github.io/AT/',
     atlasRepo: 'https://github.com/loxdpsy/AT',
     genshinProfile: 'https://enka.network/u/675891424/',
-    genshinImport: 'https://akasha.cv/profile/675891424',
+    genshinImport: 'https://akasha.cv/profile/loxd_psy',
     bannerTracker: 'https://genshin-countdown.gengamer.in/',
     maintTracker: 'https://genshin-countdown.gengamer.in/maintenance',
     streamRemind: 'https://www.twitch.tv/genshinimpactofficial/schedule',
@@ -12201,7 +13530,7 @@ const CONFIG = {
           const spR = document.createElement('span');
           spR.textContent = reason;
           const refA = document.createElement('a');
-          refA.href = 'https://akasha.cv/profile/' + CONFIG.genshinUID;
+          refA.href = 'https://akasha.cv/profile/' + (CONFIG.akashaProfile || CONFIG.genshinUID);
           refA.target = '_blank';
           refA.rel = 'noopener noreferrer';
           refA.style.cssText = 'color:#9bfcf0;text-decoration:underline;white-space:nowrap;font-weight:600';
@@ -12552,7 +13881,7 @@ const CONFIG = {
         card.type = 'button';
         card.addEventListener('click', () => openCharScreen(r.name, 'attributes'));
       } else {
-        card.href = 'https://akasha.cv/profile/' + CONFIG.genshinUID;
+        card.href = r.calcUrl || ('https://akasha.cv/profile/' + (CONFIG.akashaProfile || CONFIG.genshinUID));
         card.target = '_blank';
         card.rel = 'noopener noreferrer';
       }
@@ -14450,7 +15779,7 @@ const CONFIG = {
         grid.appendChild(b);
       });
       const pick = list[selIdx] || list[0];
-      pathBar.innerHTML = '<span><strong>Chronicled Path Set:</strong> ' + pick.n + ' (' + pick.el + ') &mdash; 50% on first 5★; losing grants <strong>1/1 Fate Point</strong> guaranteeing ' + pick.n + ' next 5★.</span><span style="font-family:var(--mono);font-size:10.5px;color:#f5d284">' + (cMode === 'chars' ? '5★ Pool: Characters Only' : '5★ Pool: Weapons Only') + '</span>';
+      pathBar.innerHTML = '<span><strong>Chronicled Path Set:</strong> ' + pick.n + ' (' + pick.el + ') &mdash; 50% on first 5★; losing grants <strong>1/1 Fate Point</strong> guaranteeing ' + pick.n + ' next 5★.</span><span style="font-family:var(--mono);font-size:10.5px;color:var(--gold)">' + (cMode === 'chars' ? '5★ Pool: Characters Only' : '5★ Pool: Weapons Only') + '</span>';
     }
     if (tp) {
       const bs = Array.from(tp.querySelectorAll('[data-ctype]'));
@@ -15205,6 +16534,1343 @@ const CONFIG = {
   setupBannerRunsHub();
   setupCharBuildSheet();
   setInterval(() => { renderEventCalendar(); }, 60000);
+
+  /* ========================================================================
+     PR #13 — Authentic Enka.Network Interactive Showcase Card
+              + Akasha System Profile Hub (akasha.cv/profile/loxd_psy)
+     ======================================================================== */
+  const ENKA_STAT_ICONS = {
+    hp:   '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5C8 1.5 3.2 6.6 3.2 10.2A4.8 4.8 0 0 0 8 15a4.8 4.8 0 0 0 4.8-4.8C12.8 6.6 8 1.5 8 1.5Zm0 10.7a1.9 1.9 0 0 1-1.9-1.9c0-.9.8-2.2 1.9-3.6 1.1 1.4 1.9 2.7 1.9 3.6a1.9 1.9 0 0 1-1.9 1.9Z"/></svg>',
+    hpP:  '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.4 1.8S2.4 6.2 2.4 9.3a4 4 0 0 0 8 0c0-3.1-4-7.5-4-7.5Z"/><circle cx="12.2" cy="11.8" r="1.1"/><circle cx="14.2" cy="13.9" r="1.1"/><path d="M11.4 14.3 14.9 10.9" stroke="currentColor" stroke-width="1.2"/></svg>',
+    atk:  '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6 1.8 9.2 3.1 4.4 7.9 3 6.5 1.9 7.6l2.2 2.2-2.2 2.3 1.4 1.4 2.3-2.2 2.2 2.2 1.1-1.1-1.4-1.4 4.8-4.8 1.3-4.4Z"/></svg>',
+    atkP: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.6 1.6 7.8 2.8 3.6 7l-1.1-1.1-1 1 1.8 1.8-1.7 1.7 1.2 1.2 1.7-1.7 1.8 1.8 1-1L6.2 9.6l4.2-4.2 1.2-3.8Z"/><circle cx="12" cy="11.7" r="1"/><circle cx="14.1" cy="13.8" r="1"/><path d="M11.3 14.1 14.7 10.8" stroke="currentColor" stroke-width="1.1"/></svg>',
+    def:  '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6 2.6 3.7v4.4c0 3.3 2.3 5.8 5.4 6.7 3.1-.9 5.4-3.4 5.4-6.7V3.7L8 1.6Zm0 2 3.6 1.4v3.1c0 2.3-1.4 4-3.6 4.8V3.6Z"/></svg>',
+    defP: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.8 1.8 2.2 3.6v3.7c0 2.8 1.9 4.9 4.6 5.7 2.7-.8 4.6-2.9 4.6-5.7V3.6L6.8 1.8Z"/><circle cx="12.1" cy="11.9" r="1"/><circle cx="14.1" cy="14" r="1"/><path d="M11.4 14.2 14.7 11" stroke="currentColor" stroke-width="1.1"/></svg>',
+    em:   '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="4.4" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="4.7" cy="10.4" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="11.3" cy="10.4" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
+    cr:   '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 9.8 6.2 14.8 8 9.8 9.8 8 14.8 6.2 9.8 1.2 8 6.2 6.2Z"/><circle cx="8" cy="8" r="1.7" fill="#0d4158"/></svg>',
+    cd:   '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.4 9.7 5.6 14.2 4.6 10.6 8.3 14 12.2 9.5 10.6 8 14.8 6.5 10.6 2 12.2 5.4 8.3 1.8 4.6 6.3 5.6Z"/></svg>',
+    er:   '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2A5.8 5.8 0 1 0 13.7 9h-1.8A4 4 0 1 1 8 4v1.8L11.6 3 8 .5V2.2Z"/></svg>',
+    hb:   '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.4 2.2h3.2v4.2h4.2v3.2H9.6v4.2H6.4V9.6H2.2V6.4h4.2V2.2Z"/></svg>',
+    cryo: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1.9 4.5l12.2 7M14.1 4.5 1.9 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="8" r="2.1"/></svg>',
+    hydro:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6S3.2 6.8 3.2 10.2a4.8 4.8 0 0 0 9.6 0C12.8 6.8 8 1.6 8 1.6Z"/></svg>',
+    set:  '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2a2.2 2.2 0 0 1 2 3.1 2.2 2.2 0 0 1 3 2.7 2.2 2.2 0 0 1-2.4 2.7 2.2 2.2 0 0 1-2.6 2.9 2.2 2.2 0 0 1-2.6-2.9A2.2 2.2 0 0 1 3 8a2.2 2.2 0 0 1 3-2.7A2.2 2.2 0 0 1 8 2.2Zm0 4.3A1.5 1.5 0 1 0 9.5 8 1.5 1.5 0 0 0 8 6.5Z"/></svg>',
+    lock: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 6.8V5.2a2.8 2.8 0 0 1 5.6 0v1.6h.9c.7 0 1.3.6 1.3 1.3v4.8c0 .7-.6 1.3-1.3 1.3H4.3c-.7 0-1.3-.6-1.3-1.3V8.1c0-.7.6-1.3 1.3-1.3h.9Zm1.4 0h2.8V5.2a1.4 1.4 0 0 0-2.8 0v1.6Z"/></svg>',
+    heart:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.8S2 9.9 2 5.6A3.4 3.4 0 0 1 8 3.5a3.4 3.4 0 0 1 6 2.1c0 4.3-6 8.2-6 8.2Z"/></svg>'
+  };
+
+  function statIconKey(name) {
+    const s = String(name || '').toLowerCase();
+    if (s === 'hp%') return 'hpP';
+    if (s === 'hp') return 'hp';
+    if (s === 'atk%') return 'atkP';
+    if (s === 'atk') return 'atk';
+    if (s === 'def%') return 'defP';
+    if (s === 'def') return 'def';
+    if (s.includes('mastery') || s === 'em') return 'em';
+    if (s.includes('rate')) return 'cr';
+    if (s.includes('crit dmg')) return 'cd';
+    if (s.includes('recharge') || s === 'er') return 'er';
+    if (s.includes('heal')) return 'hb';
+    if (s.includes('cryo')) return 'cryo';
+    if (s.includes('hydro')) return 'hydro';
+    return 'cr';
+  }
+
+  function statHighlightGroup(name) {
+    const s = String(name || '').toLowerCase();
+    if (s === 'hp' || s === 'hp%') return 'hp';
+    if (s === 'atk' || s === 'atk%') return 'atk';
+    if (s === 'def' || s === 'def%') return 'def';
+    if (s.includes('mastery') || s === 'em') return 'em';
+    if (s.includes('rate')) return 'cr';
+    if (s.includes('crit dmg')) return 'cd';
+    if (s.includes('recharge') || s === 'er') return 'er';
+    return '';
+  }
+
+  // Official HoYoverse 5-star appendPropId roll-tier decoder (last digit 1=70%, 2=80%, 3=90%, 4=100%)
+  const APPEND_PREFIX_TO_STAT = {
+    50102: 'HP', 50103: 'HP%', 50105: 'ATK', 50106: 'ATK%',
+    50108: 'DEF', 50109: 'DEF%', 50120: 'CRIT Rate', 50122: 'CRIT DMG',
+    50123: 'Energy Recharge', 50124: 'Elemental Mastery'
+  };
+  function decodeRollTiers(appendPropIdList) {
+    const map = {};
+    if (!Array.isArray(appendPropIdList)) return map;
+    appendPropIdList.forEach((id) => {
+      const n = Number(id);
+      const prefix = Math.floor(n / 10);
+      const tier = Math.max(1, Math.min(4, n % 10));
+      const stat = APPEND_PREFIX_TO_STAT[prefix];
+      if (!stat) return;
+      (map[stat] ||= []).push(tier);
+    });
+    return map;
+  }
+
+  const ENKA_SETS_META = {
+    'Finale of the Deep Galleries': {
+      p2: 'Cryo DMG Bonus +15%.',
+      p4: 'When the equipping character has 0 Elemental Energy, Normal Attack DMG is increased by 60% and Elemental Burst DMG is increased by 60%. After dealing Normal Attack DMG, the Burst DMG buff stops applying for 6s; after dealing Burst DMG, the Normal Attack DMG buff stops applying for 6s. Can trigger off-field.'
+    },
+    'Golden Troupe': {
+      p2: 'Increases Elemental Skill DMG by 20%.',
+      p4: 'Increases Elemental Skill DMG by 25%. Additionally, when not on the field, Elemental Skill DMG will be further increased by 25%. This effect will be cleared 2s after taking the field.'
+    },
+    'Scroll of the Hero of Cinder City': {
+      p2: 'When a nearby party member triggers a Nightsoul Burst, the equipping character regenerates 6 Elemental Energy.',
+      p4: 'After triggering a reaction related to their Elemental Type, all nearby party members gain a 12% Elemental DMG Bonus for the involved elements for 15s (increased by an additional 28% for 20s if in Nightsoul\u2019s Blessing state). Can trigger off-field.'
+    },
+    'Tenacity of the Millelith': {
+      p2: 'HP +20%.',
+      p4: 'When an Elemental Skill hits an opponent, the ATK of all nearby party members is increased by 20% and their Shield Strength is increased by 30% for 3s. Can be triggered once every 0.5s, even off-field.'
+    },
+    'Marechaussee Hunter': {
+      p2: 'Normal and Charged Attack DMG +15%.',
+      p4: 'When current HP increases or decreases, CRIT Rate is increased by 12% for 5s. Max 3 stacks.'
+    }
+  };
+
+  const ENKA_WEAPONS_META = {
+    'Beyond the Chrysalis': {
+      passive: 'Dance of Wings Unbound',
+      desc: 'Each time the equipping character uses their Elemental Skill or Elemental Burst, they gain one of three effects in sequence: Winds of Devotion (+56% CRIT DMG for 10s), Winds of Defiance (+36% Stellar Swirl reaction DMG for 10s), and Winds of Plenty (regenerates 5 Elemental Energy, up to once every 4s). Resets on leaving the field.',
+      subLabel: 'CRIT DMG', subIcon: 'cd'
+    },
+    'Favonius Sword': {
+      passive: 'Windfall',
+      desc: 'CRIT hits have a 100% chance to generate a small amount of Elemental Particles, which will regenerate 6 Energy for the character. Can only occur once every 6s.',
+      subLabel: 'Energy Recharge', subIcon: 'er'
+    },
+    'Deathmatch': {
+      passive: 'Gladiator',
+      desc: 'If there are at least 2 opponents nearby, ATK is increased by 16% and DEF is increased by 16%. If there are fewer than 2 opponents nearby, ATK is increased by 24%.',
+      subLabel: 'CRIT Rate', subIcon: 'cr'
+    },
+    'Hymn of the Maelstrom': {
+      passive: 'Rondo of Slumber',
+      desc: 'Increases Healing Bonus by 4%. When performing healing, gains "Vatsamonga\u2019s Vatic Vintage": increases Max HP by 4% and the active party member\u2019s ATK by 0.4% per 1,000 Max HP over 40,000 (max 8% ATK per stack, 10s, max 3 stacks). Triggering Frozen or Stellar Swirl boosts these effects by 75% for 5s. Works off-field.',
+      subLabel: 'HP%', subIcon: 'hpP'
+    }
+  };
+
+  const ENKA_CHAR_META = {
+    Skirk: {
+      theme: 'cryo',
+      ring: '#82dfff',
+      splashKey: 'UI_Gacha_AvatarImg_SkirkNew',
+      iconKey: 'UI_AvatarIcon_SkirkNew',
+      talents: [
+        {
+          name: 'Havoc: Sunder', kind: 'Normal Attack', icon: 'Skill_A_01',
+          sections: [
+            { h: 'Normal Attack', p: 'Performs up to 5 consecutive attacks.' },
+            { h: 'Charged Attack', p: 'Consumes Stamina to hurl a spinning crystal spear, dealing DMG to opponents ahead.' },
+            { h: 'Plunging Attack', p: 'Plunges from mid-air to strike the ground below, dealing AoE DMG upon impact.' }
+          ],
+          rows: [
+            ['1-Hit DMG (Lv.2)', '58.9%'], ['2-Hit DMG (Lv.2)', '53.8%'],
+            ['3-Hit DMG (Lv.2)', '35.0%+35.0%'], ['4-Hit DMG (Lv.2)', '65.7%'],
+            ['5-Hit DMG (Lv.2)', '89.6%'], ['Charged Attack DMG', '72.2%×2'],
+            ['Charged Stamina Cost', '20.0'], ['Lv.10 5-Hit Ref.', '163.9%']
+          ]
+        },
+        {
+          name: 'Havoc: Warp', kind: 'Elemental Skill', icon: 'Skill_S_SkirkNew_01',
+          sections: [
+            { h: 'Tap', p: 'Gains 45 Serpent\u2019s Subtlety and switches to Seven-Phase Flash mode, converting attacks to un-overridable Cryo DMG.' },
+            { h: 'Hold', p: 'Gains 45 Serpent\u2019s Subtlety and moves continuously at high speed with increased interruption resistance and water-walking.' }
+          ],
+          rows: [
+            ['Flash 1-Hit DMG (Lv.10)', '262.6%'], ['Flash 2-Hit DMG', '236.8%'],
+            ['Flash 3-Hit DMG', '149.7%+149.7%'], ['Flash 4-Hit DMG', '159.2%+159.2%'],
+            ['Flash 5-Hit DMG', '388.7%'], ['Charged Attack DMG', '88.1%×3'],
+            ['Mode Duration / CD', '12.5s / 8.0s'], ['Boosted (+1 Passive)', 'Lv.10 + 1 = 11']
+          ]
+        },
+        {
+          name: 'Havoc: Ruin', kind: 'Elemental Burst', icon: 'Skill_E_SkirkNew_01',
+          sections: [
+            { h: 'Havoc: Ruin', p: 'Consumes at least 50 Serpent\u2019s Subtlety (no Energy required) to tear space apart with rapid AoE Cryo slashes. Scales with up to 12 points over 50.' },
+            { h: 'Havoc: Extinction (in Flash)', p: 'Absorbs nearby Void Rifts and grants "All Shall Wither" for 10 Normal Attack hits with increased DMG.' }
+          ],
+          rows: [
+            ['Slash DMG (Lv.10 Ref.)', '221.0% ×5'], ['Final Slash DMG', '368.3%'],
+            ['Subtlety Bonus', '34.78% ATK / pt'], ['0/1/2/3 Rift Bonus', '8%/12%/16%/20%'],
+            ['Cooldown', '15.0s'], ['Energy Cost', '0 (Subtlety)']
+          ]
+        }
+      ],
+      cons: [
+        { roman: 'I', name: 'Far to Fall', desc: 'Enhances Reason Beyond Reason: every Void Rift absorbed summons a crystal blade dealing 500% of Skirk\u2019s ATK as Cryo DMG (Charged Attack DMG).' },
+        { roman: 'II', name: 'Into the Abyss', desc: 'Havoc: Warp grants 10 extra Serpent\u2019s Subtlety. Havoc: Ruin counts up to 10 more points. After Havoc: Extinction in Seven-Phase Flash, ATK increases by 70% for 12.5s.' },
+        { roman: 'III', name: 'Serendipitous Sin', desc: 'Increases the Level of Havoc: Ruin by 3. Maximum upgrade level is 15.' },
+        { roman: 'IV', name: 'Fractured Flow', desc: 'Enhances Return to Oblivion: each Death\u2019s Crossing stack also increases Skirk\u2019s ATK by 10%/20%/40%.' },
+        { roman: 'V', name: 'End of Wishes', desc: 'Increases the Level of Havoc: Warp by 3. Maximum upgrade level is 15.' },
+        { roman: 'VI', name: 'To the Source', desc: 'Each absorbed Void Rift grants 1 Havoc: Sever stack (max 3, 15s), triggering 750% ATK Burst or 3×180% ATK coordinated Cryo attacks and 80% DMG reduction.' }
+      ],
+      savedBuilds: [
+        {
+          label: 'Current Build (222.3 cv)',
+          weaponIcon: 'UI_EquipIcon_Sword_Samosvist',
+          isCurrent: true
+        },
+        {
+          label: '2026-10-13 Snapshot (181.9 cv · Lv.80 weapon)',
+          weaponIcon: 'UI_EquipIcon_Sword_Samosvist',
+          override: {
+            hp: 20455, baseHp: 12417, atk: 1949, baseAtk: 949, def: 966, baseDef: 806,
+            cr: 44.3, cd: 232.0, er: 114.2, em: 0, elemDmg: 61.6, critValue: 181.9,
+            weaponLevel: 80, noteTag: '2026-10-13'
+          }
+        }
+      ]
+    },
+    Furina: {
+      theme: 'hydro',
+      ring: '#69c2ff',
+      splashKey: 'UI_Gacha_AvatarImg_Furina',
+      iconKey: 'UI_AvatarIcon_Furina',
+      talents: [
+        {
+          name: "Soloist's Solicitation", kind: 'Normal Attack', icon: 'Skill_A_01',
+          sections: [
+            { h: 'Normal Attack', p: 'Performs up to 4 consecutive strikes.' },
+            { h: 'Charged Attack', p: 'Consumes Stamina to unleash a solo dance, dealing Physical DMG and switching her Arkhe alignment between Ousia and Pneuma.' },
+            { h: 'Arkhe: Seats Sacred and Secular', p: 'At intervals, Normal Attacks summon a Spiritbreath Thorn or Surging Blade dealing aligned Hydro DMG.' }
+          ],
+          rows: [
+            ['1-Hit DMG (Lv.1)', '48.4%'], ['2-Hit DMG (Lv.1)', '43.7%'],
+            ['3-Hit DMG (Lv.1)', '55.1%'], ['4-Hit DMG (Lv.1)', '73.3%'],
+            ['Charged Attack DMG', '74.2%'], ['Charged Stamina Cost', '20.0'],
+            ['Arkhe Interval', '6.0s'], ['Lv.10 4-Hit Ref.', '144.9%']
+          ]
+        },
+        {
+          name: 'Salon Solitaire', kind: 'Elemental Skill', icon: 'Skill_S_Furina_01',
+          sections: [
+            { h: 'Salon Solitaire', p: 'Invites the guests of the Salon Solitaire to come forth and aid in Furina\u2019s performance. Summons either the Salon Members or the Singer of Many Waters based on her current Arkhe alignment.' },
+            { h: 'Ousia', p: 'Foaming bubbles dance, dealing AoE Hydro DMG based on Max HP and summoning Gentilhomme Usher, Surintendante Chevalmarin, and Mademoiselle Crabaletta. Boosts attack power to 110%/120%/130%/140% based on allies above 50% HP.' },
+            { h: 'Pneuma', p: 'Summons the Singer of Many Waters to heal nearby active characters based on Max HP at intervals.' }
+          ],
+          rows: [
+            ['Ousia Bubble DMG (Lv.10)', '14.2% Max HP'],
+            ['Gentilhomme Usher DMG', '10.73% Max HP'],
+            ['Chevalmarin DMG', '5.82% Max HP'],
+            ['Crabaletta DMG', '14.92% Max HP'],
+            ['Singer Healing', '8.64% HP + 1,017'],
+            ['Duration / CD', '30.0s / 20.0s'],
+            ['Boosted (+1 Passive)', 'Lv.9 + 1 = 10']
+          ]
+        },
+        {
+          name: 'Let the People Rejoice', kind: 'Elemental Burst', icon: 'Skill_E_Furina_01',
+          sections: [
+            { h: 'Universal Revelry', p: 'Creates a stage of foam dealing AoE Hydro DMG based on Max HP. Grants 1 Fanfare point per 1% party HP increase or decrease, boosting all nearby party members\u2019 DMG dealt and Incoming Healing Bonus.' }
+          ],
+          rows: [
+            ['Skill DMG (Lv.10 Crowned)', '20.5% Max HP'],
+            ['Duration / CD', '18.0s / 15.0s'],
+            ['Max Fanfare (w/ C1)', '400 (300 + 100)'],
+            ['DMG Bonus per Fanfare', '0.25% (max 100%)'],
+            ['Incoming Healing / pt', '0.10% (max 40%)'],
+            ['Energy Cost', '60']
+          ]
+        }
+      ],
+      cons: [
+        { roman: 'I', name: '"Love Is a Rebellious Bird That None Can Tame"', desc: 'When using Let the People Rejoice, Furina will gain 150 Fanfare. Additionally, Furina\u2019s Fanfare limit is increased by 100.' },
+        { roman: 'II', name: '"A Woman Adapts Like Duckweed in Water"', desc: 'While Let the People Rejoice lasts, Furina\u2019s Fanfare gain from increases or decreases in nearby characters\u2019 HP is increased by 250%. Each point of Fanfare above the limit will increase Furina\u2019s Max HP by 0.35%. Her maximum Max HP increase is 140%.' },
+        { roman: 'III', name: '"My Secret Is Hidden Within Me, No One Will Know My Name"', desc: 'Increases the Level of Let the People Rejoice by 3. Maximum upgrade level is 15.' },
+        { roman: 'IV', name: '"They Know Not Life, Who Dwelt in the Netherworld Not!"', desc: 'When Salon Members hit an opponent or the Singer of Many Waters heals an active character, Furina restores 4 Energy (once every 5s).' },
+        { roman: 'V', name: '"His Name I Now Know, It Is...!"', desc: 'Increases the Level of Salon Solitaire by 3. Maximum upgrade level is 15.' },
+        { roman: 'VI', name: '"Hear Me — Let Us Raise the Chalice of Love!"', desc: 'Using Salon Solitaire grants Center of Attention for 10s, infusing attacks with Hydro DMG (+18% Max HP) and granting Ousia team healing or Pneuma +25% Max HP DMG (6 hits).' }
+      ],
+      savedBuilds: [
+        {
+          label: 'Current Build · CD Circlet (164.8 cv · Top 16%)',
+          weaponIcon: 'UI_EquipIcon_Sword_Zephyrus',
+          isCurrent: true
+        },
+        {
+          label: '2026-10-13 Build · Triple HP% (44,585 HP · 235.1% ER)',
+          weaponIcon: 'UI_EquipIcon_Sword_Zephyrus',
+          override: {
+            hp: 44585, baseHp: 15307, atk: 1027, baseAtk: 698, def: 874, baseDef: 696,
+            em: 51, cr: 42.1, cd: 99.0, er: 235.1, elemDmg: 0, critValue: 84.7, noteTag: '2026-10-13',
+            artifacts: [
+              { slot:0, slotName:'Flower of Life', setName:'Golden Troupe', rarity:5, level:20, icon:'UI_RelicIcon_15032_4', mainStat:'HP', mainVal:'4,780', cv:14.0, substats:[{stat:'CRIT Rate',val:'7.0%'},{stat:'Energy Recharge',val:'6.5%'},{stat:'Elemental Mastery',val:'51'},{stat:'HP%',val:'14.0%'}] },
+              { slot:1, slotName:'Plume of Death', setName:'Golden Troupe', rarity:5, level:20, icon:'UI_RelicIcon_15032_2', mainStat:'ATK', mainVal:'311', cv:32.6, substats:[{stat:'CRIT Rate',val:'5.8%'},{stat:'Energy Recharge',val:'10.4%'},{stat:'CRIT DMG',val:'21.0%'},{stat:'HP',val:'448'}], appendPropIdList:[501233,501224,501021,501202,501224,501231,501201,501221,501022] },
+              { slot:2, slotName:'Sands of Eon', setName:'Golden Troupe', rarity:5, level:20, icon:'UI_RelicIcon_15032_5', mainStat:'HP%', mainVal:'46.6%', cv:13.2, substats:[{stat:'CRIT DMG',val:'13.2%'},{stat:'DEF%',val:'12.4%'},{stat:'Energy Recharge',val:'14.9%'},{stat:'ATK',val:'18'}], appendPropIdList:[501093,501232,501223,501053,501232,501222,501231,501092] },
+              { slot:3, slotName:'Goblet of Eonothem', setName:'Marechaussee Hunter', rarity:5, level:20, icon:'UI_RelicIcon_15031_1', mainStat:'HP%', mainVal:'46.6%', cv:21.0, substats:[{stat:'CRIT Rate',val:'6.6%'},{stat:'Energy Recharge',val:'16.8%'},{stat:'CRIT DMG',val:'7.8%'},{stat:'DEF',val:'42'}], appendPropIdList:[501203,501224,501233,501084,501202,501233,501232,501082] },
+              { slot:4, slotName:'Circlet of Logos', setName:'Golden Troupe', rarity:5, level:20, icon:'UI_RelicIcon_15032_3', mainStat:'HP%', mainVal:'46.6%', cv:10.8, substats:[{stat:'CRIT Rate',val:'5.4%'},{stat:'DEF%',val:'7.3%'},{stat:'Energy Recharge',val:'25.3%'},{stat:'HP',val:'508'}] }
+            ]
+          }
+        }
+      ]
+    },
+    Escoffier: {
+      theme: 'cryo',
+      ring: '#7ce2f5',
+      splashKey: 'UI_Gacha_AvatarImg_Escoffier',
+      iconKey: 'UI_AvatarIcon_Escoffier',
+      talents: [
+        {
+          name: 'Kitchen Skills', kind: 'Normal Attack', icon: 'Skill_A_03',
+          sections: [
+            { h: 'Normal Attack', p: 'Performs up to 3 consecutive spear strikes.' },
+            { h: 'Charged Attack', p: 'Consumes a certain amount of Stamina to perform an upward thrust.' },
+            { h: 'Plunging Attack', p: 'Plunges from mid-air to strike the ground below, damaging opponents along the path and dealing AoE DMG upon impact.' }
+          ],
+          rows: [
+            ['1-Hit DMG', '51.6%'], ['2-Hit DMG', '47.6%'],
+            ['3-Hit DMG', '33.0%+40.3%'], ['Charged Attack DMG', '115.4%'],
+            ['Charged Attack Stamina Cost', '25.0'], ['Plunge DMG', '63.9%'],
+            ['Low/High Plunge DMG', '128%/160%']
+          ]
+        },
+        {
+          name: 'Low-Temperature Cooking', kind: 'Elemental Skill', icon: 'Skill_S_Escoffier_01',
+          sections: [
+            { h: 'Tap', p: 'Activates her All-Spectrum Multi-Use Cooking Mek in Cold Storage Mode and deals AoE Cryo DMG to nearby opponents.' },
+            { h: 'Cooking Mek: Cold Storage Mode', p: 'Follows the active character and fires Frosty Parfaits at nearby opponents at intervals, dealing Cryo DMG. Pairs with A4 to shred Hydro/Cryo RES by up to 55%.' },
+            { h: 'Arkhe: Ousia', p: 'Summons a Surging Blade dealing Ousia-aligned AoE Cryo DMG at intervals.' }
+          ],
+          rows: [
+            ['Skill DMG (Lv.10)', '90.7%'], ['Frosty Parfait DMG', '216.0%'],
+            ['Cold Storage Duration', '20.0s'], ['Surging Blade DMG', '60.5%'],
+            ['Press / Hold CD', '15.0s / 6.0s'], ['Boosted (+1 Passive)', 'Lv.10 + 1 = 11']
+          ]
+        },
+        {
+          name: 'Scoring Cuts', kind: 'Elemental Burst', icon: 'Skill_E_Escoffier_01',
+          sections: [
+            { h: 'Scoring Cuts', p: 'Displays exceptional knife skills, dealing AoE Cryo DMG and restoring HP to all nearby party members based on ATK. Triggers Rehab Diet continuous active-character healing (138.24% ATK/s for 9s).' }
+          ],
+          rows: [
+            ['Skill DMG (Lv.10 Ref.)', '1,067%'], ['Team Healing (Lv.10 Ref.)', '309.7% ATK + 2,373'],
+            ['Rehab Diet HoT (A1)', '138.24% ATK / s × 9s'],
+            ['Cooldown / Cost', '15.0s / 60 Energy']
+          ]
+        }
+      ],
+      cons: [
+        { roman: 'I', name: 'Pre-Dinner Dance for Your Taste Buds', desc: 'When 4 party members are Hydro or Cryo, all nearby party members gain +60% Cryo DMG CRIT DMG for 15s after Escoffier uses Low-Temperature Cooking or Scoring Cuts.' },
+        { roman: 'II', name: 'Fresh, Fragrant Stew Is an Art', desc: 'Activating Cold Storage Mode grants 5 Cold Dish stacks (15s). Nearby allies\u2019 Cryo DMG consumes 1 stack to increase DMG by 240% of Escoffier\u2019s ATK.' },
+        { roman: 'III', name: 'The Bakery Magic of Caramel Browning', desc: 'Increases the Level of Low-Temperature Cooking by 3. Maximum upgrade level is 15.' },
+        { roman: 'IV', name: 'Secret Rosemary Recipe', desc: 'Rehab Diet lasts 6s longer and has a chance equal to Escoffier\u2019s CRIT Rate to heal +100% extra HP and restore 2 Energy (up to 7 triggers).' },
+        { roman: 'V', name: 'Symphony of a Thousand Sauces', desc: 'Increases the Level of Scoring Cuts by 3. Maximum upgrade level is 15.' },
+        { roman: 'VI', name: 'Tea Parties Bursting With Color', desc: 'Active character Normal/Charged/Plunge hits trigger extra Special-Grade Frosty Parfaits dealing 500% ATK as AoE Cryo Skill DMG (every 0.5s, up to 6 times).' }
+      ]
+    },
+    Vodyanitsa: {
+      theme: 'vodya',
+      ring: '#62d7f5',
+      splashKey: 'UI_Gacha_AvatarImg_Vodyanitsa',
+      iconKey: 'UI_AvatarIcon_Vodyanitsa',
+      talents: [
+        {
+          name: 'Psyshkhwe Arietta', kind: 'Normal Attack', icon: 'Skill_A_Catalyst_MD',
+          sections: [
+            { h: 'Normal Attack', p: 'Sings an ancient song of the Water Imps, unleashing up to 4 Hydro DMG strikes.' },
+            { h: 'Charged Attack', p: 'Consumes Stamina to hurl a water ball forward, dealing Hydro DMG.' },
+            { h: 'Plunging Attack', p: 'Plunges from mid-air to deal AoE Hydro DMG on impact.' }
+          ],
+          rows: [
+            ['1-Hit DMG (Lv.10 Ref.)', '78.1%'], ['2-Hit DMG', '72.4%'],
+            ['3-Hit DMG', '88.7%'], ['4-Hit DMG', '118.0%'],
+            ['Charged Attack DMG', '222.8%'], ['Charged Stamina Cost', '50.0']
+          ]
+        },
+        {
+          name: 'Rechitativ: Sonorous Dawn', kind: 'Elemental Skill', icon: 'Skill_S_Vodyanitsa_01',
+          sections: [
+            { h: 'Song of Ages Past', p: 'Reveals her true Water Imp form, dealing AoE Hydro DMG and summoning the Horn of Spring\u2019s Call to attack enemies every 3s. Reduces Hydro & Cryo RES by 30%, grants interruption resistance, and heals the active character every 1.5s based on Max HP.' },
+            { h: 'A4 Lead Vocal / Chorus', p: 'Grants 25 Lead Vocal (on-field) and 10 Chorus (off-field) flat Hydro/Cryo DMG stacks scaling with Max HP over 30,000.' }
+          ],
+          rows: [
+            ['Skill / Horn DMG (Lv.10)', '5.89% Max HP'],
+            ['Healing per 1.5s (Lv.10)', '5.04% HP + 593'],
+            ['Hydro / Cryo RES Shred', '-30% (6.0s)'],
+            ['Duration / CD', '16.0s / 16.0s'],
+            ['Boosted (+1 Passive)', 'Lv.9 + 1 = 10']
+          ]
+        },
+        {
+          name: 'Koda: Sink With Thee', kind: 'Elemental Burst', icon: 'Skill_E_Vodyanitsa_01',
+          sections: [
+            { h: 'Koda: Sink With Thee', p: 'Leads a song of the Water Imps dealing AoE Hydro DMG. While in the Song of Ages Past state, DMG dealt is further increased.' }
+          ],
+          rows: [
+            ['Skill DMG (Lv.10 Ref.)', '82.2% Max HP'],
+            ['Song of Ages DMG Bonus', '+86.4%'],
+            ['Cooldown / Cost', '15.0s / 60 Energy']
+          ]
+        }
+      ],
+      cons: [
+        { roman: 'I', name: 'Waters in Full Splendor', desc: 'Each time Song of Ages Past heals, increases the ATK of all nearby party members by 0.8% of Vodyanitsa\u2019s Max HP for 5s.' },
+        { roman: 'II', name: 'Echoes That Pierce the Snow', desc: 'Horn of Spring\u2019s Call grants +50% Hydro/Cryo CRIT DMG to the active character (or +60% Stellar Swirl CD) for 5s, and extends Song of Ages Past duration by 9s.' },
+        { roman: 'III', name: 'Song Lingering on a Spring Morning', desc: 'Increases the Level of Rechitativ: Sonorous Dawn by 3. Maximum upgrade level is 15.' },
+        { roman: 'IV', name: 'Melancholic Voice Upon the Gentle Waters', desc: 'Song of Ages Past healing below 40% HP gains +50% healing; at 40%+ HP, increases Vodyanitsa\u2019s Max HP by 20% for 6s (max 3 stacks).' },
+        { roman: 'V', name: 'Together, Down Into the Deep', desc: 'Increases the Level of Koda: Sink With Thee by 3. Maximum upgrade level is 15.' },
+        { roman: 'VI', name: 'Neverending Song of Revelry', desc: 'Two Voices in Black and White applies to the whole party. While Song of Ages Past is active, elevates Stellar Swirl DMG by 25% and increases Hydro/Cryo DMG by 60%.' }
+      ]
+    }
+  };
+
+  // Fresh Akasha.cv loxd_psy 16-build & Top-20 artifact snapshots (updated live via API when reachable!)
+  let akashaBuildsData = [
+    { name:'Skirk', tag:'current', con:0, icon:'UI_AvatarIcon_SkirkNew', wIcon:'UI_EquipIcon_Sword_Samosvist', wName:'Beyond the Chrysalis', ref:1, sets:[{i:'UI_RelicIcon_15040_4',n:'Finale of the Deep Galleries',c:4}], cr:50.5, cd:263.9, cv:222.3, elem:'Cryo 61.6%', hp:20097, atk:2029, er:100.0 },
+    { name:'Skirk', tag:'2026-10-13', con:0, icon:'UI_AvatarIcon_SkirkNew', wIcon:'UI_EquipIcon_Sword_Samosvist', wName:'Beyond the Chrysalis', ref:1, sets:[{i:'UI_RelicIcon_15040_4',n:'Finale of the Deep Galleries',c:4}], cr:44.3, cd:232.0, cv:181.9, elem:'Cryo 61.6%', hp:20455, atk:1949, er:114.2 },
+    { name:'Neuvillette', tag:'2026-10-13', con:1, icon:'UI_AvatarIcon_Neuvillette', wIcon:'UI_EquipIcon_Catalyst_Wheatley', wName:'Cashflow Supervision', ref:1, sets:[{i:'UI_RelicIcon_15031_4',n:'Marechaussee Hunter',c:4}], cr:50.4, cd:220.5, cv:178.8, elem:'Hydro 46.6%', hp:34569, atk:1354, er:116.8 },
+    { name:'Chasca', tag:'2026-10-13', con:1, icon:'UI_AvatarIcon_Chasca', wIcon:'UI_EquipIcon_Bow_Isikhulu', wName:'Chain Breaker', ref:1, sets:[{i:'UI_RelicIcon_15038_4',n:'Obsidian Codex',c:4}], cr:42.9, cd:186.0, cv:173.3, elem:'EM 51', hp:15712, atk:2530, er:116.8 },
+    { name:'Furina', tag:'current', con:1, icon:'UI_AvatarIcon_Furina', wIcon:'UI_EquipIcon_Sword_Zephyrus', wName:'Favonius Sword', ref:5, sets:[{i:'UI_RelicIcon_15032_4',n:'Golden Troupe',c:4}], cr:54.5, cd:154.2, cv:164.8, elem:'DEF 847', hp:39976, atk:1116, er:209.8 },
+    { name:'Escoffier', tag:'current', con:1, icon:'UI_AvatarIcon_Escoffier', wIcon:'UI_EquipIcon_Pole_Gladiator', wName:'Deathmatch', ref:1, sets:[{i:'UI_RelicIcon_15037_4',n:'Scroll of the Hero of Cinder City',c:4}], cr:77.7, cd:173.6, cv:157.0, elem:'Cryo 46.6%', hp:18905, atk:1822, er:133.7 },
+    { name:'Flins', tag:'2026-10-13', con:0, icon:'UI_AvatarIcon_Flins', wIcon:'UI_EquipIcon_Pole_Ilmarinen', wName:"Prospector's Shovel", ref:1, sets:[{i:'UI_RelicIcon_15041_4',n:"Night of the Sky's Unveiling",c:4}], cr:34.6, cd:184.0, cv:154.7, elem:'Electro 46.6%', hp:18200, atk:2195, er:100.0 },
+    { name:'Lauma', tag:'2026-10-13', con:0, icon:'UI_AvatarIcon_Lauma', wIcon:'UI_EquipIcon_Catalyst_SeeliesLute', wName:"Spindle's Lute", ref:1, sets:[{i:'UI_RelicIcon_15042_4',n:"Silken Moon's Serenade",c:4}], cr:16.3, cd:132.4, cv:105.0, elem:'EM 376', hp:16949, atk:825, er:175.6 },
+    { name:'Xianyun', tag:'2026-10-13', con:0, icon:'UI_AvatarIcon_Liuyun', wIcon:'UI_EquipIcon_Catalyst_MountainGale', wName:'Crane\u2019s Echoing Call', ref:1, sets:[{i:'UI_RelicIcon_15002_4',n:'Viridescent Venerer',c:4}], cr:21.7, cd:115.3, cv:98.7, elem:'Anemo 15.0%', hp:17693, atk:2760, er:183.5 },
+    { name:'Kinich', tag:'2026-10-13', con:0, icon:'UI_AvatarIcon_Kinich', wIcon:'UI_EquipIcon_Claymore_Wolfmound', wName:"Wolf's Gravestone", ref:1, sets:[{i:'UI_RelicIcon_15038_4',n:'Obsidian Codex',c:4}], cr:32.6, cd:124.9, cv:91.8, elem:'Dendro 46.6%', hp:19240, atk:2682, er:134.3 },
+    { name:'Furina', tag:'2026-10-13', con:1, icon:'UI_AvatarIcon_Furina', wIcon:'UI_EquipIcon_Sword_Zephyrus', wName:'Favonius Sword', ref:5, sets:[{i:'UI_RelicIcon_15032_4',n:'Golden Troupe',c:4}], cr:42.1, cd:99.0, cv:84.7, elem:'DEF 874', hp:44585, atk:1027, er:235.1 },
+    { name:'Xilonen', tag:'2026-10-13', con:0, icon:'UI_AvatarIcon_Xilonen', wIcon:'UI_EquipIcon_Sword_Isikhulu', wName:'Flute of Ezpitzal', ref:3, sets:[{i:'UI_RelicIcon_15037_4',n:'Scroll of the Hero of Cinder City',c:4}], cr:14.3, cd:113.0, cv:81.6, elem:'DEF 4,028', hp:17836, atk:1150, er:120.7 },
+    { name:'Vodyanitsa', tag:'2026-10-13', con:0, icon:'UI_AvatarIcon_Vodyanitsa', wIcon:'UI_EquipIcon_Catalyst_Bludnye', wName:'Hymn of the Maelstrom', ref:1, sets:[{i:'UI_RelicIcon_15017_4',n:'Tenacity',c:2},{i:'UI_RelicIcon_15030_4',n:"Vourukasha's Glow",c:2}], cr:7.7, cd:97.4, cv:52.8, elem:'DEF 602', hp:55362, atk:1131, er:145.3 },
+    { name:'Vodyanitsa', tag:'current', con:0, icon:'UI_AvatarIcon_Vodyanitsa', wIcon:'UI_EquipIcon_Catalyst_Bludnye', wName:'Hymn of the Maelstrom', ref:1, sets:[{i:'UI_RelicIcon_15017_4',n:'Tenacity of the Millelith',c:4}], cr:28.7, cd:50.0, cv:47.4, elem:'DEF 755', hp:62437, atk:1078, er:122.0 },
+    { name:'Citlali', tag:'2026-10-13', con:0, icon:'UI_AvatarIcon_Citlali', wIcon:'UI_EquipIcon_Catalyst_Exotic', wName:'Thrilling Tales', ref:5, sets:[{i:'UI_RelicIcon_15026_4',n:'Gilded Dreams',c:2}], cr:13.6, cd:61.7, cv:28.8, elem:'EM 961', hp:17878, atk:1259, er:149.2 },
+    { name:'Yumemizuki Mizuki', tag:'2026-10-13', con:2, icon:'UI_AvatarIcon_Mizuki', wIcon:'UI_EquipIcon_Catalyst_Apprentice', wName:"Apprentice's Notes", ref:1, sets:[], cr:5.0, cd:50.0, cv:0.0, elem:'EM 58', hp:9744, atk:188, er:100.0 }
+  ];
+
+  const AKASHA_TOP_ARTIFACTS = [
+    { name:'Reckoning of the Xenogenic', icon:'UI_RelicIcon_15038_4', main:'4,780 HP', subs:['CR 5.8%','CD 29.5%','ATK% 9.9%','ATK 16'], cv:41.2 },
+    { name:"Deep Gallery's Echoing Song", icon:'UI_RelicIcon_15040_4', main:'4,780 HP', subs:['CR 12.8%','CD 14.0%','DEF% 5.8%','ATK 16'], cv:39.7 },
+    { name:'Moment of Judgment', icon:'UI_RelicIcon_15031_5', main:'46.6% ATK', subs:['CR 10.5%','CD 13.2%','EM 40','ATK 19'], cv:34.2 },
+    { name:"Deep Gallery's Moment of Oblivion", icon:'UI_RelicIcon_15040_5', main:'46.6% ATK', subs:['CR 10.1%','CD 14.0%','ATK 31','HP 538'], cv:34.2 },
+    { name:'In Remembrance of Viridescent Fields', icon:'UI_RelicIcon_15002_4', main:'4,780 HP', subs:['CR 6.2%','CD 21.8%','ATK 16','DEF 44'], cv:34.2 },
+    { name:'Moment of Judgment', icon:'UI_RelicIcon_15031_5', main:'46.6% HP', subs:['CR 3.1%','CD 28.0%','EM 37','ATK 19'], cv:34.2 },
+    { name:'Reckoning of the Xenogenic', icon:'UI_RelicIcon_15038_4', main:'4,780 HP', subs:['CR 3.5%','CD 26.4%','ATK 19','EM 31'], cv:33.4 },
+    { name:"Golden Bird's Shedding", icon:'UI_RelicIcon_15032_2', main:'311 ATK', subs:['CR 5.8%','CD 21.0%','ER 10.4%','HP 448'], cv:32.6 },
+    { name:"Deep Gallery's Distant Pact", icon:'UI_RelicIcon_15040_2', main:'311 ATK', subs:['CR 5.4%','CD 21.0%','HP% 11.1%','DEF% 12.4%'], cv:31.9 },
+    { name:"Golden Song's Variation", icon:'UI_RelicIcon_15032_4', main:'4,780 HP', subs:['CR 14.4%','HP% 10.5%','ER 6.5%','ATK 16'], cv:28.8 },
+    { name:"Deep Gallery's Lost Crown", icon:'UI_RelicIcon_15040_3', main:'62.2% CRIT DMG', subs:['CR 14.4%','ATK% 4.7%','HP 478','DEF 44'], cv:28.8 },
+    { name:'Royal Pocket Watch', icon:'UI_RelicIcon_15007_5', main:'51.8% ER', subs:['CR 3.9%','CD 21.0%','ATK 49','DEF 46'], cv:28.8 },
+    { name:'Myths of the Night Realm', icon:'UI_RelicIcon_15038_5', main:'46.6% ATK', subs:['CR 10.5%','CD 7.0%','HP% 8.7%','DEF% 17.5%'], cv:28.0 },
+    { name:"Mystic's Gold Dial", icon:'UI_RelicIcon_15037_5', main:'46.6% ATK', subs:['CD 27.2%','ER 5.8%','ATK 29','DEF 23'], cv:27.2 },
+    { name:'Crown of the Befallen', icon:'UI_RelicIcon_15041_3', main:'62.2% CRIT DMG', subs:['CR 13.2%','ATK% 4.1%','HP% 4.1%','HP 448'], cv:26.4 },
+    { name:"Wandering Scholar's Claw Cup", icon:'UI_RelicIcon_15037_1', main:'46.6% Cryo DMG', subs:['CR 2.7%','CD 21.0%','ATK% 10.5%','ER 16.2%'], cv:26.4 },
+    { name:"Deep Gallery's Echoing Song", icon:'UI_RelicIcon_15040_4', main:'4,780 HP', subs:['CR 9.7%','CD 6.2%','ATK 39','DEF 39'], cv:25.7 },
+    { name:"Masterpiece's Overture", icon:'UI_RelicIcon_15031_2', main:'311 ATK', subs:['CR 6.6%','CD 12.4%','ATK% 14.0%','DEF 23'], cv:25.7 },
+    { name:'Root of the Spirit-Marrow', icon:'UI_RelicIcon_15038_2', main:'311 ATK', subs:['CR 6.2%','CD 13.2%','ER 12.3%','DEF 56'], cv:25.7 },
+    { name:"Deep Gallery's Bestowed Banquet", icon:'UI_RelicIcon_15040_1', main:'46.6% Cryo DMG', subs:['CR 2.7%','CD 20.2%','ATK% 10.5%','HP 508'], cv:25.6 }
+  ];
+
+  function giAssetUrls(key) {
+    const clean = String(key || '').replace(/\.(png|webp)$/i, '');
+    return [
+      'https://static.nanoka.cc/assets/gi/' + clean + '.webp',
+      'https://enka.network/ui/' + clean + '.png',
+      'https://gi.yatta.moe/assets/UI/' + clean + '.png'
+    ];
+  }
+
+  function cvClass(cv, isArt) {
+    if (isArt) {
+      if (cv >= 40) return 'ak-cv--aqua';
+      if (cv >= 34) return 'ak-cv--gold';
+      if (cv >= 28) return 'ak-cv--purple';
+      return 'ak-cv--blue';
+    }
+    if (cv >= 210) return 'ak-cv--aqua';
+    if (cv >= 175) return 'ak-cv--purple';
+    if (cv >= 145) return 'ak-cv--blue';
+    if (cv >= 80) return 'ak-cv--gold';
+    return 'ak-cv--dim';
+  }
+
+  function compactNum(n) {
+    const v = Number(n || 0);
+    if (v >= 100000) return Math.round(v / 1000) + 'k';
+    if (v >= 10000) return (v / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+    return v.toLocaleString('en-US');
+  }
+
+  let selectEnkaShowcaseChar = null;
+
+  function setupEnkaShowcaseCard() {
+    const avaBar = $('enka-avatar-bar');
+    const card = $('enka-live-card');
+    const bTabs = $('enka-build-tabs');
+    const tip = $('enka-tooltip');
+    if (!avaBar || !card) return;
+
+    let activeIdx = 0;
+    let activeVariant = 0;
+    let pinnedStat = '';
+    let tipPinned = false;
+    let tipTrigger = null;
+
+    const opts = { uid: true, owner: true, rolls: true, bd: false };
+
+    function closeTip() {
+      if (!tip) return;
+      tip.hidden = true;
+      tipPinned = false;
+      if (tipTrigger) { tipTrigger.classList.remove('is-active'); tipTrigger = null; }
+    }
+
+    function positionTip(anchorEl) {
+      if (!tip || !anchorEl || typeof anchorEl.getBoundingClientRect !== 'function') return;
+      const r = anchorEl.getBoundingClientRect();
+      const vw = typeof window !== 'undefined' ? (window.innerWidth || 1280) : 1280;
+      const vh = typeof window !== 'undefined' ? (window.innerHeight || 800) : 800;
+      const tw = 336;
+      const th = Math.min(420, tip.offsetHeight || 260);
+      let left = r.right + 12;
+      if (left + tw > vw - 12) left = r.left - tw - 12;
+      if (left < 12) left = Math.max(12, Math.min(vw - tw - 12, r.left));
+      let top = r.top - 8;
+      if (top + th > vh - 12) top = Math.max(12, vh - th - 12);
+      if (top < 12) top = 12;
+      tip.style.left = Math.round(left) + 'px';
+      tip.style.top = Math.round(top) + 'px';
+    }
+
+    function openTip(anchorEl, buildFn, pin) {
+      if (!tip) return;
+      if (tipTrigger && tipTrigger !== anchorEl) tipTrigger.classList.remove('is-active');
+      tip.innerHTML = '';
+      const xBtn = document.createElement('button');
+      xBtn.type = 'button';
+      xBtn.className = 'enka-tip__close';
+      xBtn.setAttribute('aria-label', 'Close tooltip');
+      xBtn.textContent = '×';
+      xBtn.addEventListener('click', (e) => { e.stopPropagation(); closeTip(); });
+      tip.appendChild(xBtn);
+      buildFn(tip);
+      tip.hidden = false;
+      tipTrigger = anchorEl;
+      tipTrigger.classList.add('is-active');
+      if (pin) tipPinned = true;
+      positionTip(anchorEl);
+    }
+
+    function bindTip(el, buildFn) {
+      el.addEventListener('mouseenter', () => { if (!tipPinned) openTip(el, buildFn, false); });
+      el.addEventListener('mouseleave', () => { if (!tipPinned) closeTip(); });
+      el.addEventListener('focus', () => { if (!tipPinned) openTip(el, buildFn, false); });
+      el.addEventListener('blur', () => { if (!tipPinned) closeTip(); });
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (tipPinned && tipTrigger === el) { closeTip(); return; }
+        openTip(el, buildFn, true);
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (tip && !tip.hidden && tipPinned && e.target && typeof e.target.closest === 'function') {
+        if (!e.target.closest('#enka-tooltip')) closeTip();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeTip(); applyStatHighlight(''); pinnedStat = ''; }
+    });
+
+    function appendHighlightedText(parent, text) {
+      // Safe highlighting of percentages & key multipliers (no innerHTML on untrusted text)
+      const parts = String(text || '').split(/(\b\d+(?:\.\d+)?%|\b\d+(?:,\d+)*(?:\.\d+)?s\b)/g);
+      parts.forEach((pt) => {
+        if (/^(\d+(?:\.\d+)?%|\d+(?:,\d+)*(?:\.\d+)?s)$/.test(pt)) {
+          const sp = document.createElement('span');
+          sp.className = 'enka-tip__num';
+          sp.textContent = pt;
+          parent.appendChild(sp);
+        } else {
+          parent.appendChild(document.createTextNode(pt));
+        }
+      });
+    }
+
+    function applyStatHighlight(group) {
+      card.classList.toggle('is-stat-hl', Boolean(group));
+      card.querySelectorAll('.enka-stat').forEach((row) => {
+        row.classList.toggle('is-hl', Boolean(group) && row.getAttribute('data-sgrp') === group);
+      });
+      card.querySelectorAll('.enka-sub').forEach((sub) => {
+        sub.classList.toggle('is-match', Boolean(group) && sub.getAttribute('data-sgrp') === group);
+      });
+    }
+
+    function syncToggleClasses() {
+      card.classList.toggle('no-uid', !opts.uid);
+      card.classList.toggle('no-owner', !opts.owner);
+      card.classList.toggle('no-rolls', !opts.rolls);
+      card.classList.toggle('show-bd', Boolean(opts.bd));
+    }
+
+    [
+      ['enka-tog-uid', 'uid'],
+      ['enka-tog-owner', 'owner'],
+      ['enka-tog-rolls', 'rolls'],
+      ['enka-tog-bd', 'bd']
+    ].forEach(([id, key]) => {
+      const btn = $(id);
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        opts[key] = !opts[key];
+        btn.setAttribute('aria-pressed', String(opts[key]));
+        syncToggleClasses();
+      });
+    });
+
+    function renderAvatars() {
+      const list = Array.isArray(CONFIG.enkaShowcase) ? CONFIG.enkaShowcase : [];
+      avaBar.innerHTML = '';
+      list.forEach((ch, idx) => {
+        const meta = ENKA_CHAR_META[ch.name] || {};
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'enka-ava-btn';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', String(idx === activeIdx));
+        btn.setAttribute('aria-label', 'Show ' + ch.name + ' Enka build card');
+        btn.style.setProperty('--ek-ring', meta.ring || '#7fd8f5');
+        const im = document.createElement('img');
+        im.alt = ch.name;
+        loadImgWithFallbacks(im, meta.iconKey ? giAssetUrls(meta.iconKey) : [ch.iconUrl], () => {});
+        const lv = document.createElement('span');
+        lv.className = 'enka-ava-btn__lv';
+        lv.textContent = String(ch.level || 90);
+        btn.append(im, lv);
+        btn.addEventListener('click', () => {
+          activeIdx = idx;
+          activeVariant = 0;
+          pinnedStat = '';
+          closeTip();
+          renderAvatars();
+          renderCard();
+        });
+        avaBar.appendChild(btn);
+      });
+      const plus = document.createElement('a');
+      plus.className = 'enka-ava-plus';
+      plus.href = 'https://enka.network/u/' + CONFIG.genshinUID + '/';
+      plus.target = '_blank';
+      plus.rel = 'noopener noreferrer';
+      plus.title = 'Open full profile on Enka.Network';
+      plus.setAttribute('aria-label', 'Open full profile on Enka.Network');
+      plus.textContent = '+';
+      avaBar.appendChild(plus);
+    }
+
+    function renderCard() {
+      const list = Array.isArray(CONFIG.enkaShowcase) ? CONFIG.enkaShowcase : [];
+      const baseCh = list[activeIdx];
+      if (!baseCh) return;
+      const meta = ENKA_CHAR_META[baseCh.name] || { theme: 'cryo', talents: [], cons: [] };
+
+      // Render left-edge saved-build mini weapon tabs (image-62.png)
+      if (bTabs) {
+        bTabs.innerHTML = '';
+        const variants = Array.isArray(meta.savedBuilds) ? meta.savedBuilds : [];
+        variants.forEach((vb, vi) => {
+          const tb = document.createElement('button');
+          tb.type = 'button';
+          tb.className = 'enka-btab';
+          tb.setAttribute('role', 'tab');
+          tb.setAttribute('aria-selected', String(vi === activeVariant));
+          tb.setAttribute('aria-label', vb.label);
+          tb.title = vb.label;
+          const im = document.createElement('img');
+          im.alt = '';
+          loadImgWithFallbacks(im, giAssetUrls(vb.weaponIcon), () => {});
+          tb.appendChild(im);
+          tb.addEventListener('click', () => {
+            activeVariant = vi;
+            pinnedStat = '';
+            closeTip();
+            renderCard();
+          });
+          bTabs.appendChild(tb);
+        });
+      }
+
+      const ov = (meta.savedBuilds && meta.savedBuilds[activeVariant] && meta.savedBuilds[activeVariant].override) || null;
+      const ch = ov ? { ...baseCh, ...ov, artifacts: ov.artifacts || baseCh.artifacts } : baseCh;
+
+      card.className = 'enka-card enka-card--' + (meta.theme || (ch.element === 'Hydro' ? 'hydro' : 'cryo'));
+      syncToggleClasses();
+      card.innerHTML = '';
+
+      // ── LEFT ZONE: Splash + Header + Constellations + Talents ──
+      const left = document.createElement('div');
+      left.className = 'enka-left';
+
+      const sw = document.createElement('div');
+      sw.className = 'enka-splash-wrap';
+      const spImg = document.createElement('img');
+      spImg.className = 'enka-splash';
+      spImg.alt = ch.name + ' splash artwork';
+      spImg.referrerPolicy = 'no-referrer';
+      loadImgWithFallbacks(spImg, meta.splashKey ? giAssetUrls(meta.splashKey) : [ch.splashUrl, ch.iconUrl], () => {});
+      sw.appendChild(spImg);
+
+      const scrim = document.createElement('div');
+      scrim.className = 'enka-left-scrim';
+
+      const head = document.createElement('div');
+      head.className = 'enka-head';
+      const hLine = document.createElement('div');
+      hLine.className = 'enka-head__line';
+      const hNm = document.createElement('h4');
+      hNm.className = 'enka-head__name';
+      hNm.textContent = ch.name;
+      const hOwn = document.createElement('span');
+      hOwn.className = 'enka-head__owner';
+      hOwn.textContent = '· ' + (CONFIG.akashaProfile || CONFIG.genshinNickname || 'loxd_psy') + (ch.noteTag ? (' (' + ch.noteTag + ')') : '');
+      hLine.append(hNm, hOwn);
+
+      const hMeta = document.createElement('div');
+      hMeta.className = 'enka-head__meta';
+      hMeta.innerHTML = 'Lv. ' + Number(ch.level || 90) + ' <span class="is-dim">/ 90</span>';
+
+      const hFet = document.createElement('div');
+      hFet.className = 'enka-head__fetter';
+      hFet.innerHTML = ENKA_STAT_ICONS.heart + '<span>' + Number(ch.friendship || 10) + '</span>';
+
+      head.append(hLine, hMeta, hFet);
+
+      const ak = getAkashaForName(ch.name);
+      if (ak && !ov) {
+        const akPill = document.createElement('a');
+        akPill.className = 'enka-ak-chip';
+        akPill.href = ak.calcUrl || ('https://akasha.cv/profile/' + (CONFIG.akashaProfile || 'loxd_psy'));
+        akPill.target = '_blank';
+        akPill.rel = 'noopener noreferrer';
+        akPill.textContent = 'Akasha top ' + Math.ceil(ak.topPct) + '% (' + ak.topPct.toFixed(1) + '%) · #' + compactNum(ak.ranking);
+        head.appendChild(akPill);
+      } else if (ch.name === 'Vodyanitsa') {
+        const br = computeBuildRating(ch);
+        const akPill = document.createElement('span');
+        akPill.className = 'enka-ak-chip';
+        akPill.textContent = 'Enka RV ' + br.totalRv + '% · Grade ' + br.grade;
+        head.appendChild(akPill);
+      }
+
+      // 6 Constellations vertical rail
+      const conRail = document.createElement('div');
+      conRail.className = 'enka-cons';
+      const unlockedN = Number(ch.constellation || 0);
+      (meta.cons || []).forEach((cn, ci) => {
+        const isOn = ci < unlockedN;
+        const cb = document.createElement('button');
+        cb.type = 'button';
+        cb.className = 'enka-con ' + (isOn ? 'is-on' : 'is-off');
+        cb.setAttribute('aria-label', ch.name + ' Constellation ' + cn.roman + ': ' + cn.name + (isOn ? ' (Unlocked)' : ' (Locked)'));
+        const gl = document.createElement('span');
+        gl.className = 'enka-con__glyph';
+        gl.textContent = 'C' + (ci + 1);
+        cb.appendChild(gl);
+        if (!isOn) {
+          const lk = document.createElement('span');
+          lk.className = 'enka-con__lock';
+          lk.innerHTML = ENKA_STAT_ICONS.lock;
+          cb.appendChild(lk);
+        }
+        bindTip(cb, (box) => {
+          const cLbl = document.createElement('div'); cLbl.className = 'enka-tip__char'; cLbl.textContent = ch.name;
+          const t = document.createElement('h4'); t.className = 'enka-tip__title'; t.textContent = cn.name;
+          const pills = document.createElement('div'); pills.className = 'enka-tip__pills';
+          const p1 = document.createElement('span'); p1.className = 'enka-tip__pill'; p1.textContent = 'Constellation ' + cn.roman;
+          const p2 = document.createElement('span'); p2.className = 'enka-tip__pill ' + (isOn ? 'enka-tip__pill--on' : 'enka-tip__pill--off');
+          p2.textContent = isOn ? 'Unlocked' : 'Locked';
+          pills.append(p1, p2);
+          const p = document.createElement('p'); p.className = 'enka-tip__body';
+          appendHighlightedText(p, cn.desc);
+          box.append(cLbl, t, pills, p);
+        });
+        conRail.appendChild(cb);
+      });
+
+      // 3 Talent Orbs
+      const talRail = document.createElement('div');
+      talRail.className = 'enka-talents';
+      const rawLv = Array.isArray(ch.talentRaw) ? ch.talentRaw : [1, 9, 9];
+      const extLv = Array.isArray(ch.talentExtra) ? ch.talentExtra : [0, 0, 0];
+      (meta.talents || []).forEach((tl, ti) => {
+        const eff = (rawLv[ti] || 1) + (extLv[ti] || 0);
+        const isBoost = (extLv[ti] || 0) > 0;
+        const isCrown = (rawLv[ti] || 1) >= 10 && !isBoost;
+        const tb = document.createElement('button');
+        tb.type = 'button';
+        tb.className = 'enka-tal';
+        tb.setAttribute('aria-label', ch.name + ' ' + tl.kind + ': ' + tl.name + ' Lv.' + eff);
+        const im = document.createElement('img');
+        im.alt = tl.name;
+        loadImgWithFallbacks(im, giAssetUrls(tl.icon), () => {});
+        const lvBadge = document.createElement('span');
+        lvBadge.className = 'enka-tal__lv' + (isBoost ? ' is-boost' : (isCrown ? ' is-crown' : ''));
+        lvBadge.textContent = String(eff);
+        tb.append(im, lvBadge);
+        bindTip(tb, (box) => {
+          const cLbl = document.createElement('div'); cLbl.className = 'enka-tip__char'; cLbl.textContent = ch.name;
+          const t = document.createElement('h4'); t.className = 'enka-tip__title'; t.textContent = tl.name;
+          const pills = document.createElement('div'); pills.className = 'enka-tip__pills';
+          const p1 = document.createElement('span'); p1.className = 'enka-tip__pill'; p1.textContent = tl.kind;
+          const p2 = document.createElement('span'); p2.className = 'enka-tip__pill' + (isBoost ? ' enka-tip__pill--on' : '');
+          p2.textContent = 'Lv. ' + eff + (isBoost ? (' (' + rawLv[ti] + '+' + extLv[ti] + ')') : '');
+          pills.append(p1, p2);
+          box.append(cLbl, t, pills);
+          (tl.sections || []).forEach((sec) => {
+            const sd = document.createElement('div'); sd.className = 'enka-tip__sec';
+            const sh = document.createElement('h5'); sh.textContent = sec.h;
+            const sp = document.createElement('p'); appendHighlightedText(sp, sec.p);
+            sd.append(sh, sp);
+            box.appendChild(sd);
+          });
+          if (Array.isArray(tl.rows) && tl.rows.length) {
+            const tbl = document.createElement('div'); tbl.className = 'enka-tip__tbl';
+            tl.rows.forEach(([k, v]) => {
+              const r = document.createElement('div'); r.className = 'enka-tip__trow';
+              const rk = document.createElement('span'); rk.textContent = k;
+              const rv = document.createElement('strong'); rv.textContent = v;
+              r.append(rk, rv);
+              tbl.appendChild(r);
+            });
+            box.appendChild(tbl);
+          }
+        });
+        talRail.appendChild(tb);
+      });
+
+      const uidMark = document.createElement('div');
+      uidMark.className = 'enka-uid-mark';
+      uidMark.textContent = String(CONFIG.genshinUID || '675891424');
+
+      left.append(sw, scrim, head, conRail, talRail, uidMark);
+
+      // ── CENTER ZONE: Weapon + Interactive Stat Table + Set Bonus ──
+      const mid = document.createElement('div');
+      mid.className = 'enka-mid';
+
+      const w = ch.weapon || {};
+      const wMeta = ENKA_WEAPONS_META[w.name] || { passive: 'Weapon Passive', desc: 'Equipped weapon.', subLabel: w.substat || '', subIcon: 'cr' };
+      const wBtn = document.createElement('button');
+      wBtn.type = 'button';
+      wBtn.className = 'enka-weap';
+      wBtn.setAttribute('aria-label', 'Inspect weapon ' + (w.name || ''));
+      const wIco = document.createElement('div'); wIco.className = 'enka-weap__ico';
+      const wImg = document.createElement('img'); wImg.alt = w.name || '';
+      const wKey = String(w.icon || (w.iconUrl || '').split('/').pop() || '').replace(/\.(png|webp)$/i, '');
+      loadImgWithFallbacks(wImg, wKey ? giAssetUrls(wKey) : [w.iconUrl], () => {});
+      const wStars = document.createElement('span'); wStars.className = 'enka-weap__stars';
+      wStars.textContent = '★'.repeat(Number(w.rarity || 5));
+      wIco.append(wImg, wStars);
+
+      const wInfo = document.createElement('div'); wInfo.className = 'enka-weap__info';
+      const wNm = document.createElement('div'); wNm.className = 'enka-weap__name'; wNm.textContent = w.name || 'Equipped Weapon';
+      const wPills1 = document.createElement('div'); wPills1.className = 'enka-weap__pills';
+      const pAtk = document.createElement('span'); pAtk.className = 'enka-wpill';
+      pAtk.innerHTML = ENKA_STAT_ICONS.atk + '<span>' + Number(w.baseAtk || 0) + '</span>';
+      wPills1.appendChild(pAtk);
+      if (w.subVal || w.substatVal) {
+        const sv = String(w.subVal || w.substatVal);
+        const pSub = document.createElement('span'); pSub.className = 'enka-wpill';
+        pSub.innerHTML = (ENKA_STAT_ICONS[wMeta.subIcon] || ENKA_STAT_ICONS.cr) + '<span>' + sv + '</span>';
+        wPills1.appendChild(pSub);
+      }
+      const wPills2 = document.createElement('div'); wPills2.className = 'enka-weap__pills';
+      const pRef = document.createElement('span'); pRef.className = 'enka-wpill enka-wpill--ref';
+      pRef.textContent = 'R' + Number(w.refinement || 1);
+      const pLv = document.createElement('span'); pLv.className = 'enka-wpill enka-wpill--lv';
+      pLv.innerHTML = 'Lv. ' + Number(ch.weaponLevel || w.level || 90) + '<span>/ 90</span>';
+      wPills2.append(pRef, pLv);
+      wInfo.append(wNm, wPills1, wPills2);
+      wBtn.append(wIco, wInfo);
+
+      bindTip(wBtn, (box) => {
+        const t = document.createElement('h4'); t.className = 'enka-tip__title'; t.textContent = w.name || '';
+        const pills = document.createElement('div'); pills.className = 'enka-tip__pills';
+        const lvp = document.createElement('span'); lvp.className = 'enka-tip__pill'; lvp.textContent = 'Lv. ' + Number(ch.weaponLevel || w.level || 90);
+        const atp = document.createElement('span'); atp.className = 'enka-tip__pill'; atp.textContent = 'ATK ' + Number(w.baseAtk || 0);
+        pills.append(lvp, atp);
+        if (w.subVal || w.substatVal) {
+          const sbp = document.createElement('span'); sbp.className = 'enka-tip__pill';
+          sbp.textContent = (wMeta.subLabel ? wMeta.subLabel + ' ' : '') + String(w.subVal || w.substatVal);
+          pills.appendChild(sbp);
+        }
+        const ph = document.createElement('div'); ph.className = 'enka-tip__pills';
+        const pn = document.createElement('strong'); pn.style.color = '#ffffff'; pn.textContent = wMeta.passive;
+        const pr = document.createElement('span'); pr.className = 'enka-tip__pill enka-tip__pill--gold'; pr.textContent = 'R' + Number(w.refinement || 1);
+        ph.append(pn, pr);
+        const pd = document.createElement('p'); pd.className = 'enka-tip__body';
+        appendHighlightedText(pd, wMeta.desc);
+        box.append(t, pills, ph, pd);
+      });
+
+      // Stat Rows with hover & click-to-pin highlighting!
+      const statsWrap = document.createElement('div');
+      statsWrap.className = 'enka-stats';
+      const statRows = [
+        { key: 'hp', ico: 'hp', label: 'HP', tot: Math.round(ch.hp || 0).toLocaleString('en-US'), base: ch.baseHp, bonus: ch.baseHp ? Math.round((ch.hp || 0) - ch.baseHp) : 0 },
+        { key: 'atk', ico: 'atk', label: 'ATK', tot: Math.round(ch.atk || 0).toLocaleString('en-US'), base: ch.baseAtk, bonus: ch.baseAtk ? Math.round((ch.atk || 0) - ch.baseAtk) : 0 },
+        { key: 'def', ico: 'def', label: 'DEF', tot: Math.round(ch.def || 0).toLocaleString('en-US'), base: ch.baseDef, bonus: ch.baseDef ? Math.round((ch.def || 0) - ch.baseDef) : 0 }
+      ];
+      if (Number(ch.em || 0) > 0) {
+        statRows.push({ key: 'em', ico: 'em', label: 'Elemental Mastery', tot: Math.round(ch.em).toLocaleString('en-US') });
+      }
+      statRows.push(
+        { key: 'cr', ico: 'cr', label: 'CRIT Rate', tot: Number(ch.cr || 0).toFixed(1) + '%' },
+        { key: 'cd', ico: 'cd', label: 'CRIT DMG', tot: Number(ch.cd || 0).toFixed(1) + '%' },
+        { key: 'er', ico: 'er', label: 'Energy Recharge', tot: Number(ch.er || 100).toFixed(1) + '%' }
+      );
+      if (Number(ch.healingBonus || 0) > 0) {
+        statRows.push({ key: '', ico: 'hb', label: 'Healing Bonus', tot: Number(ch.healingBonus).toFixed(1) + '%' });
+      }
+      if (Number(ch.elemDmg || 0) > 0) {
+        statRows.push({ key: '', ico: ch.element === 'Hydro' ? 'hydro' : 'cryo', label: ch.element + ' DMG Bonus', tot: Number(ch.elemDmg).toFixed(1) + '%' });
+      }
+
+      statRows.forEach((sr) => {
+        const rb = document.createElement('button');
+        rb.type = 'button';
+        rb.className = 'enka-stat';
+        if (sr.key) rb.setAttribute('data-sgrp', sr.key);
+        const k = document.createElement('span'); k.className = 'enka-stat__k';
+        k.innerHTML = (ENKA_STAT_ICONS[sr.ico] || '') + '<span></span>';
+        k.querySelector('span').textContent = sr.label;
+        const v = document.createElement('span'); v.className = 'enka-stat__v';
+        const vt = document.createElement('span'); vt.className = 'enka-stat__tot'; vt.textContent = sr.tot;
+        v.appendChild(vt);
+        if (sr.base && sr.bonus > 0) {
+          const vs = document.createElement('span'); vs.className = 'enka-stat__sub';
+          vs.appendChild(document.createTextNode(Number(sr.base).toLocaleString('en-US') + ' '));
+          const bi = document.createElement('i'); bi.textContent = '+' + Number(sr.bonus).toLocaleString('en-US');
+          vs.appendChild(bi);
+          v.appendChild(vs);
+        }
+        rb.append(k, v);
+        if (sr.key) {
+          rb.addEventListener('mouseenter', () => { if (!pinnedStat) applyStatHighlight(sr.key); });
+          rb.addEventListener('mouseleave', () => { if (!pinnedStat) applyStatHighlight(''); });
+          rb.addEventListener('click', (e) => {
+            e.stopPropagation();
+            pinnedStat = pinnedStat === sr.key ? '' : sr.key;
+            applyStatHighlight(pinnedStat);
+          });
+        }
+        statsWrap.appendChild(rb);
+      });
+
+      // Artifact Set Bonus Row
+      const setCounts = {};
+      (ch.artifacts || []).forEach((a) => { if (a.setName) setCounts[a.setName] = (setCounts[a.setName] || 0) + 1; });
+      const activeSets = Object.entries(setCounts).filter(([, c]) => c >= 2).sort((a, b) => b[1] - a[1]);
+      const mainSetName = activeSets[0] ? activeSets[0][0] : String(ch.artifactSet || '').replace(/^\dpc\s+/i, '');
+      const mainSetCnt = activeSets[0] ? (activeSets[0][1] >= 4 ? 4 : 2) : 4;
+
+      const setBtn = document.createElement('button');
+      setBtn.type = 'button';
+      setBtn.className = 'enka-set-btn';
+      setBtn.setAttribute('aria-label', 'Inspect artifact set bonus: ' + mainSetName);
+      const sIco = document.createElement('span'); sIco.className = 'enka-set-btn__ico'; sIco.innerHTML = ENKA_STAT_ICONS.set;
+      const sNm = document.createElement('span'); sNm.className = 'enka-set-btn__name'; sNm.textContent = mainSetName;
+      const sCnt = document.createElement('span'); sCnt.className = 'enka-set-btn__cnt'; sCnt.textContent = String(mainSetCnt);
+      setBtn.append(sIco, sNm, sCnt);
+
+      bindTip(setBtn, (box) => {
+        const sm = ENKA_SETS_META[mainSetName];
+        const b2 = document.createElement('div'); b2.className = 'enka-tip__set-blk';
+        const h2 = document.createElement('div'); h2.className = 'enka-tip__set-head';
+        h2.textContent = mainSetName + ' ';
+        const c2 = document.createElement('span'); c2.textContent = '2'; h2.appendChild(c2);
+        const p2 = document.createElement('p'); p2.className = 'enka-tip__body';
+        appendHighlightedText(p2, sm ? sm.p2 : '2-Piece Set Bonus active.');
+        b2.append(h2, p2);
+        box.appendChild(b2);
+        if (mainSetCnt >= 4 && sm && sm.p4) {
+          const b4 = document.createElement('div'); b4.className = 'enka-tip__set-blk';
+          const h4 = document.createElement('div'); h4.className = 'enka-tip__set-head';
+          h4.textContent = mainSetName + ' ';
+          const c4 = document.createElement('span'); c4.textContent = '4'; h4.appendChild(c4);
+          const p4 = document.createElement('p'); p4.className = 'enka-tip__body';
+          appendHighlightedText(p4, sm.p4);
+          b4.append(h4, p4);
+          box.appendChild(b4);
+        }
+      });
+
+      mid.append(wBtn, statsWrap, setBtn);
+
+      // ── RIGHT ZONE: 5 Stacked Horizontal Artifact Cards ──
+      const artsCol = document.createElement('div');
+      artsCol.className = 'enka-arts';
+      const PRIORITY_GROUPS = ch.name === 'Vodyanitsa' ? new Set(['hp', 'er'])
+        : ch.name === 'Furina' ? new Set(['cr', 'cd', 'hp', 'er'])
+        : new Set(['cr', 'cd', 'atk', 'er']);
+
+      (ch.artifacts || []).forEach((art) => {
+        const row = document.createElement('div');
+        row.className = 'enka-art';
+
+        const mainBox = document.createElement('div');
+        mainBox.className = 'enka-art__main';
+        const bg = document.createElement('img');
+        bg.className = 'enka-art__bg';
+        bg.alt = art.slotName || '';
+        bg.loading = 'lazy';
+        loadImgWithFallbacks(bg, art.icon ? giAssetUrls(art.icon) : [art.nanokaUrl, art.iconUrl], () => {});
+        const mIco = document.createElement('span'); mIco.className = 'enka-art__mico';
+        mIco.innerHTML = ENKA_STAT_ICONS[statIconKey(art.mainStat)] || ENKA_STAT_ICONS.hp;
+        const mVal = document.createElement('div'); mVal.className = 'enka-art__mval';
+        mVal.textContent = String(art.mainVal || '');
+        const mFoot = document.createElement('div'); mFoot.className = 'enka-art__foot';
+        const mStars = document.createElement('span'); mStars.className = 'enka-art__stars';
+        mStars.textContent = '★'.repeat(Number(art.rarity || 5));
+        const mLv = document.createElement('span'); mLv.className = 'enka-art__lv';
+        mLv.textContent = '+' + Number(art.level ?? 20);
+        mFoot.append(mStars, mLv);
+        mainBox.append(bg, mIco, mVal, mFoot);
+
+        const subsBox = document.createElement('div');
+        subsBox.className = 'enka-art__subs';
+        const decoded = decodeRollTiers(art.appendPropIdList);
+        let usefulRolls = 0;
+
+        (art.substats || []).forEach((sb) => {
+          const grp = statHighlightGroup(sb.stat);
+          const isUseful = PRIORITY_GROUPS.has(grp);
+          const tiers = decoded[sb.stat] || [];
+          if (isUseful) usefulRolls += (tiers.length || 1);
+          const cell = document.createElement('div');
+          cell.className = 'enka-sub' + (isUseful ? '' : ' is-low');
+          if (grp) cell.setAttribute('data-sgrp', grp);
+          cell.title = sb.stat + ' +' + sb.val + (tiers.length ? (' · ' + tiers.length + ' roll' + (tiers.length > 1 ? 's' : '') + ' (' + tiers.map((t) => (60 + t * 10) + '%').join(', ') + ')') : '');
+
+          const sRow = document.createElement('div');
+          sRow.className = 'enka-sub__row';
+          sRow.innerHTML = (ENKA_STAT_ICONS[statIconKey(sb.stat)] || '') + '<span></span>';
+          sRow.querySelector('span').textContent = '+' + String(sb.val || '').replace(/^\+/, '');
+          cell.appendChild(sRow);
+
+          if (tiers.length) {
+            const dWrap = document.createElement('div');
+            dWrap.className = 'enka-sub__dots';
+            tiers.forEach((t) => {
+              const g = document.createElement('span');
+              g.className = 'enka-roll-grp is-r' + t;
+              for (let k = 0; k < t; k++) g.appendChild(document.createElement('i'));
+              dWrap.appendChild(g);
+            });
+            cell.appendChild(dWrap);
+          }
+          subsBox.appendChild(cell);
+        });
+
+        const bd = document.createElement('div');
+        bd.className = 'enka-art__bd';
+        const bL = document.createElement('span');
+        bL.textContent = (art.slotName || '').split(' ')[0] + ' · ' + (art.setName || '');
+        const bR = document.createElement('span');
+        const totRolls = Array.isArray(art.appendPropIdList) ? art.appendPropIdList.length : 8;
+        bR.innerHTML = '<b>' + Number(art.cv || 0).toFixed(1) + ' CV</b> · ' + usefulRolls + '/' + totRolls + ' useful rolls';
+        bd.append(bL, bR);
+
+        row.append(mainBox, subsBox, bd);
+        artsCol.appendChild(row);
+      });
+
+      card.append(left, mid, artsCol);
+    }
+
+    selectEnkaShowcaseChar = (name) => {
+      const list = Array.isArray(CONFIG.enkaShowcase) ? CONFIG.enkaShowcase : [];
+      const i = list.findIndex((c) => String(c.name || '').toLowerCase() === String(name || '').toLowerCase());
+      if (i === -1) return false;
+      activeIdx = i;
+      activeVariant = 0;
+      pinnedStat = '';
+      closeTip();
+      renderAvatars();
+      renderCard();
+      const wrap = $('enka-showcase-wrap');
+      if (wrap && typeof wrap.scrollIntoView === 'function') wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      return true;
+    };
+
+    renderAvatars();
+    renderCard();
+  }
+
+  function renderAkashaTiles() {
+    const strip = $('akasha-tiles-strip');
+    if (!strip) return;
+    const rows = Array.isArray(CONFIG.akashaRankings) ? CONFIG.akashaRankings : [];
+    const shownSet = new Set((CONFIG.enkaShowcase || []).map((c) => c.name.toLowerCase()));
+    strip.innerHTML = '';
+
+    rows.forEach((r) => {
+      const pct = Number(r.topPct || 99);
+      const dispPct = Math.max(1, Math.ceil(pct));
+      const tierCls = pct <= 3 ? 'is-top-aqua'
+        : pct <= 18 ? 'is-top-gold'
+        : pct <= 50 ? 'is-top-blue'
+        : pct <= 78 ? 'is-top-green'
+        : 'is-top-purple';
+      const isShown = shownSet.has(String(r.name || '').toLowerCase());
+      const el = document.createElement(isShown ? 'button' : 'a');
+      el.className = 'ak-tile ' + tierCls;
+      if (isShown) {
+        el.type = 'button';
+        el.title = r.name + ' · ' + r.board + ' — Top ' + pct.toFixed(1) + '% (click to inspect Enka card)';
+        el.addEventListener('click', () => {
+          if (selectEnkaShowcaseChar) selectEnkaShowcaseChar(r.name);
+        });
+      } else {
+        el.href = r.calcUrl || ('https://akasha.cv/profile/' + (CONFIG.akashaProfile || 'loxd_psy'));
+        el.target = '_blank';
+        el.rel = 'noopener noreferrer';
+        el.title = r.name + ' · ' + r.board + ' — Top ' + pct.toFixed(1) + '% (open Akasha leaderboard)';
+      }
+
+      const cat = document.createElement('span'); cat.className = 'ak-tile__cat'; cat.textContent = r.short || 'COMBO';
+      const vr = document.createElement('span'); vr.className = 'ak-tile__var'; vr.textContent = r.variant || '';
+      const ic = document.createElement('div'); ic.className = 'ak-tile__icons';
+      const ava = document.createElement('img'); ava.className = 'ak-tile__ava'; ava.alt = r.name; ava.loading = 'lazy';
+      const aKey = String(r.iconUrl || '').split('/').pop().replace(/\.(png|webp)$/i, '');
+      loadImgWithFallbacks(ava, aKey ? giAssetUrls(aKey) : [r.iconUrl], () => {});
+      ic.appendChild(ava);
+      if (r.calcWeaponIcon) {
+        const wb = document.createElement('span'); wb.className = 'ak-tile__weap';
+        const wi = document.createElement('img'); wi.alt = r.calcWeapon || ''; wi.loading = 'lazy';
+        const wk = String(r.calcWeaponIcon).split('/').pop().replace(/_Awaken/i, '').replace(/\.(png|webp)$/i, '');
+        loadImgWithFallbacks(wi, [r.calcWeaponIcon, ...giAssetUrls(wk)], () => {});
+        const wr = document.createElement('span'); wr.className = 'ak-tile__ref'; wr.textContent = 'R' + Number(r.calcRef || r.refinement || 1);
+        wb.append(wi, wr);
+        ic.appendChild(wb);
+      }
+      const tp = document.createElement('span'); tp.className = 'ak-tile__pct'; tp.textContent = 'top ' + dispPct + '%';
+      const rk = document.createElement('span'); rk.className = 'ak-tile__rank';
+      rk.textContent = compactNum(r.ranking) + '/' + compactNum(r.outOf);
+      const nm = document.createElement('span'); nm.className = 'ak-tile__nm'; nm.textContent = r.name;
+      el.append(cat, vr, ic, tp, rk, nm);
+      strip.appendChild(el);
+    });
+
+    // Include Vodyanitsa live Enka RV% badge if not yet indexed on Akasha
+    const rankedNames = new Set(rows.map((r) => String(r.name || '').toLowerCase()));
+    (CONFIG.enkaShowcase || []).filter((c) => !rankedNames.has(c.name.toLowerCase())).forEach((c) => {
+      const br = computeBuildRating(c);
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'ak-tile is-top-blue';
+      el.title = c.name + ' · Live Enka Roll Value rating (no Akasha leaderboard yet)';
+      el.addEventListener('click', () => { if (selectEnkaShowcaseChar) selectEnkaShowcaseChar(c.name); });
+      const cat = document.createElement('span'); cat.className = 'ak-tile__cat'; cat.textContent = 'ENKA RV';
+      const vr = document.createElement('span'); vr.className = 'ak-tile__var'; vr.textContent = 'Grade ' + br.grade;
+      const ic = document.createElement('div'); ic.className = 'ak-tile__icons';
+      const ava = document.createElement('img'); ava.className = 'ak-tile__ava'; ava.alt = c.name; ava.loading = 'lazy';
+      loadImgWithFallbacks(ava, giAssetUrls('UI_AvatarIcon_' + c.name), () => {});
+      ic.appendChild(ava);
+      const tp = document.createElement('span'); tp.className = 'ak-tile__pct'; tp.textContent = br.totalRv + '% RV';
+      const rk = document.createElement('span'); rk.className = 'ak-tile__rank'; rk.textContent = Math.round(c.hp / 100) / 10 + 'k HP';
+      const nm = document.createElement('span'); nm.className = 'ak-tile__nm'; nm.textContent = c.name;
+      el.append(cat, vr, ic, tp, rk, nm);
+      strip.appendChild(el);
+    });
+  }
+
+  function setupAkashaSystemHub() {
+    const bTbody = $('akasha-builds-tbody');
+    const aTbody = $('akasha-arts-tbody');
+    const pills = $('ak-view-pills');
+    const fInput = $('ak-filter-input');
+    const sSel = $('ak-sort-select');
+    const refBtn = $('akasha-refresh-btn');
+    let curView = 'builds';
+
+    function renderBuildsTable() {
+      if (!bTbody) return;
+      const q = (fInput ? fInput.value : '').trim().toLowerCase();
+      const sortKey = sSel ? sSel.value : 'cv';
+      const shownSet = new Set((CONFIG.enkaShowcase || []).map((c) => c.name.toLowerCase()));
+      const list = akashaBuildsData
+        .filter((b) => !q || b.name.toLowerCase().includes(q) || (b.wName || '').toLowerCase().includes(q) || (b.sets || []).some((s) => (s.n || '').toLowerCase().includes(q)))
+        .slice()
+        .sort((a, b) => Number(b[sortKey] || 0) - Number(a[sortKey] || 0));
+
+      bTbody.innerHTML = '';
+      list.forEach((b, idx) => {
+        const tr = document.createElement('tr');
+        const isShown = shownSet.has(b.name.toLowerCase());
+        if (isShown) {
+          tr.className = 'is-click';
+          tr.title = 'Click to view ' + b.name + ' on the interactive Enka card above';
+          tr.addEventListener('click', () => { if (selectEnkaShowcaseChar) selectEnkaShowcaseChar(b.name); });
+        }
+        const td0 = document.createElement('td'); td0.textContent = String(idx + 1);
+        const td1 = document.createElement('td');
+        const uBox = document.createElement('span'); uBox.className = 'ak-tbl__unit';
+        const im = document.createElement('img'); im.className = 'ak-tbl__ava'; im.alt = b.name; im.loading = 'lazy';
+        loadImgWithFallbacks(im, giAssetUrls(b.icon), () => {});
+        const nm = document.createElement('span'); nm.textContent = b.name;
+        const tg = document.createElement('span');
+        tg.className = 'ak-tbl__tag' + (b.tag === 'current' ? '' : ' ak-tbl__tag--old');
+        tg.textContent = b.tag === 'current' ? 'LIVE' : b.tag;
+        uBox.append(im, nm, tg);
+        td1.appendChild(uBox);
+
+        const td2 = document.createElement('td');
+        const cp = document.createElement('span');
+        cp.className = 'ak-con-pill' + (b.con >= 2 ? ' is-c2' : (b.con === 1 ? ' is-c1' : ''));
+        cp.textContent = 'C' + Number(b.con || 0);
+        td2.appendChild(cp);
+
+        const td3 = document.createElement('td');
+        const wi = document.createElement('span'); wi.className = 'ak-inline-ico'; wi.title = b.wName || '';
+        const wim = document.createElement('img'); wim.alt = b.wName || ''; wim.loading = 'lazy';
+        loadImgWithFallbacks(wim, giAssetUrls(b.wIcon), () => {});
+        const wr = document.createElement('span'); wr.textContent = 'R' + Number(b.ref || 1);
+        wi.append(wim, wr);
+        td3.appendChild(wi);
+
+        const td4 = document.createElement('td');
+        (b.sets || []).forEach((st) => {
+          const si = document.createElement('span'); si.className = 'ak-inline-ico'; si.title = st.n || ''; si.style.marginRight = '5px';
+          const sim = document.createElement('img'); sim.alt = st.n || ''; sim.loading = 'lazy';
+          loadImgWithFallbacks(sim, giAssetUrls(st.i), () => {});
+          const sc = document.createElement('span'); sc.textContent = String(st.c);
+          si.append(sim, sc);
+          td4.appendChild(si);
+        });
+        if (!b.sets || !b.sets.length) td4.textContent = '—';
+
+        const td5 = document.createElement('td');
+        td5.style.fontFamily = 'var(--mono)';
+        td5.appendChild(document.createTextNode(Number(b.cr).toFixed(1) + ' : ' + Number(b.cd).toFixed(1) + ' '));
+        const cvs = document.createElement('span');
+        cvs.className = cvClass(b.cv, false);
+        cvs.textContent = Number(b.cv).toFixed(1) + ' cv';
+        td5.appendChild(cvs);
+
+        const td6 = document.createElement('td'); td6.style.fontFamily = 'var(--mono)'; td6.textContent = b.elem || '—';
+        const td7 = document.createElement('td'); td7.style.fontFamily = 'var(--mono)'; td7.textContent = Number(b.hp || 0).toLocaleString('en-US');
+        const td8 = document.createElement('td'); td8.style.fontFamily = 'var(--mono)'; td8.textContent = Number(b.atk || 0).toLocaleString('en-US');
+        const td9 = document.createElement('td'); td9.style.fontFamily = 'var(--mono)'; td9.textContent = Number(b.er || 100).toFixed(1) + '%';
+        tr.append(td0, td1, td2, td3, td4, td5, td6, td7, td8, td9);
+        bTbody.appendChild(tr);
+      });
+    }
+
+    function renderArtifactsTable() {
+      if (!aTbody) return;
+      const q = (fInput ? fInput.value : '').trim().toLowerCase();
+      const list = AKASHA_TOP_ARTIFACTS.filter((a) => !q || a.name.toLowerCase().includes(q) || a.main.toLowerCase().includes(q));
+      aTbody.innerHTML = '';
+      list.forEach((a, idx) => {
+        const tr = document.createElement('tr');
+        const td0 = document.createElement('td'); td0.textContent = String(idx + 1);
+        const td1 = document.createElement('td');
+        const ub = document.createElement('span'); ub.className = 'ak-tbl__unit';
+        const im = document.createElement('img'); im.className = 'ak-tbl__art-ico'; im.alt = a.name; im.loading = 'lazy';
+        loadImgWithFallbacks(im, giAssetUrls(a.icon), () => {});
+        const nm = document.createElement('span'); nm.textContent = a.name;
+        ub.append(im, nm);
+        td1.appendChild(ub);
+        const tdM = document.createElement('td'); tdM.style.fontFamily = 'var(--mono)'; tdM.textContent = a.main;
+        tr.append(td0, td1, tdM);
+        for (let k = 0; k < 4; k++) {
+          const ts = document.createElement('td'); ts.style.fontFamily = 'var(--mono)'; ts.textContent = a.subs[k] || '—';
+          tr.appendChild(ts);
+        }
+        const tdCv = document.createElement('td'); tdCv.style.fontFamily = 'var(--mono)';
+        const sp = document.createElement('span'); sp.className = cvClass(a.cv, true); sp.textContent = a.cv.toFixed(1);
+        tdCv.appendChild(sp);
+        tr.appendChild(tdCv);
+        aTbody.appendChild(tr);
+      });
+    }
+
+    if (pills) {
+      pills.querySelectorAll('[data-akview]').forEach((b) => {
+        b.addEventListener('click', () => {
+          curView = b.getAttribute('data-akview') || 'builds';
+          pills.querySelectorAll('[data-akview]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+          if ($('ak-pane-builds')) $('ak-pane-builds').hidden = curView !== 'builds';
+          if ($('ak-pane-artifacts')) $('ak-pane-artifacts').hidden = curView !== 'artifacts';
+          if ($('ak-pane-cards')) $('ak-pane-cards').hidden = curView !== 'cards';
+          if ($('ak-filter-row')) $('ak-filter-row').hidden = curView === 'cards';
+          if (sSel) sSel.hidden = curView !== 'builds';
+        });
+      });
+    }
+    if (fInput) fInput.addEventListener('input', () => { renderBuildsTable(); renderArtifactsTable(); });
+    if (sSel) sSel.addEventListener('change', renderBuildsTable);
+
+    async function hydrateFromAkashaApi(manual) {
+      const pill = $('akasha-sync-pill');
+      const profile = CONFIG.akashaProfile || CONFIG.genshinUID || 'loxd_psy';
+      const workerBase = String(CONFIG.enkaWorkerUrl || '').replace(/\/+$/, '');
+      if (manual && pill) pill.textContent = 'Fetching live Akasha API...';
+      const urls = workerBase && /^https:\/\//.test(workerBase)
+        ? [workerBase + '/api/akasha?uid=' + encodeURIComponent(profile)]
+        : ['https://akasha.cv/api/getCalculationsForUser/' + encodeURIComponent(profile)];
+      try {
+        const res = await fetch(urls[0], { headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const json = await res.json();
+        const calcRows = Array.isArray(json?.calculations) ? json.calculations : (Array.isArray(json?.data) ? json.data : []);
+        if (calcRows.length) {
+          const parsed = calcRows
+            .filter((r) => r?.calculations?.fit?.ranking && r?.calculations?.fit?.outOf)
+            .map((r) => {
+              const fit = r.calculations.fit;
+              const vSlug = fit.variant?.name ? (fit.variant.name) : '';
+              return {
+                id: String(r.characterId || ''),
+                name: String(r.name || ''),
+                constellation: Number(r.constellation || 0),
+                iconUrl: String(r.icon || ''),
+                weapon: String(r.weapon?.name || ''),
+                refinement: Number(r.weapon?.weaponInfo?.refinementLevel?.value || 0) + 1,
+                board: String(fit.name || fit.short || 'Leaderboard'),
+                short: String(fit.short || 'COMBO'),
+                variant: String(fit.variant?.displayName || ''),
+                calcWeapon: String(fit.weapon?.name || ''),
+                calcWeaponIcon: String(fit.weapon?.icon || ''),
+                calcRef: Number(fit.weapon?.refinement || 1),
+                calcUrl: 'https://akasha.cv/leaderboards/' + encodeURIComponent(fit.calculationId || '') + '/' + encodeURIComponent(vSlug),
+                result: Math.round(Number(fit.result || 0)),
+                ranking: Number(fit.ranking),
+                outOf: Number(fit.outOf),
+                topPct: +((Number(fit.ranking) / Number(fit.outOf)) * 100).toFixed(1),
+                sets: Object.entries(r.artifactSets || {}).filter(([, i]) => (i?.count || 0) >= 2).map(([n, i]) => (i.count >= 4 ? '4pc ' : '2pc ') + n).join(' / ') || 'Mixed'
+              };
+            })
+            .sort((a, b) => a.topPct - b.topPct);
+          if (parsed.length) {
+            CONFIG.akashaRankings = parsed;
+            renderAkashaBoard();
+            renderAkashaTiles();
+            setupEnkaShowcaseCard();
+            if (pill) pill.textContent = 'Live Akasha API · ' + parsed.length + ' boards updated just now';
+            if (manual && typeof showToast === 'function') showToast('Akasha API synced (' + parsed.length + ' rankings)');
+            return;
+          }
+        }
+        throw new Error('Empty payload');
+      } catch {
+        if (pill) pill.textContent = 'Synced snapshot (akasha.cv/' + profile + ' · 2h auto-sync)';
+        if (manual && typeof showToast === 'function') showToast('Showing cached Akasha snapshot (CORS blocked direct browser call)');
+      }
+    }
+
+    if (refBtn) refBtn.addEventListener('click', () => hydrateFromAkashaApi(true));
+    renderAkashaTiles();
+    renderBuildsTable();
+    renderArtifactsTable();
+    hydrateFromAkashaApi(false);
+  }
+
+  setupEnkaShowcaseCard();
+  setupAkashaSystemHub();
   setupBackToTopFab();
   setInterval(tickAll, 1000);
   hydrateFromWorker();

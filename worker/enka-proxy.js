@@ -385,6 +385,51 @@ export default {
       return handleCountdowns(origin, env, cache, ctx);
     }
 
+    if (url.pathname === '/api/akasha') {
+      const allowQueryUid = String(env.ALLOW_QUERY_UID || '').toLowerCase() === 'true';
+      const defaultProfile = String(env.AKASHA_PROFILE || 'loxd_psy').trim();
+      const rawTarget = (allowQueryUid ? (url.searchParams.get('uid') || defaultProfile) : defaultProfile).trim();
+      if (!/^[A-Za-z0-9_.-]{2,40}$/.test(rawTarget)) {
+        return jsonResponse({ error: 'Invalid Akasha profile or UID.' }, { status: 400, origin });
+      }
+      const akKey = new Request(`https://enka-cache.internal/v1/akasha/${encodeURIComponent(rawTarget)}`);
+      if (cache) {
+        const cached = await cache.match(akKey);
+        if (cached) {
+          const cloned = new Response(cached.body, cached);
+          Object.entries(corsHeaders(origin)).forEach(([k, v]) => cloned.headers.set(k, v));
+          cloned.headers.set('X-Cache', 'HIT');
+          return cloned;
+        }
+      }
+      const ua = env.USER_AGENT || DEFAULT_UA;
+      try {
+        const [userRes, calcRes, buildsRes] = await Promise.all([
+          fetch(`https://akasha.cv/api/user/${encodeURIComponent(rawTarget)}`, { headers: { 'User-Agent': ua, Accept: 'application/json' }, signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS) }),
+          fetch(`https://akasha.cv/api/getCalculationsForUser/${encodeURIComponent(rawTarget)}`, { headers: { 'User-Agent': ua, Accept: 'application/json' }, signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS) }),
+          fetch(`https://akasha.cv/api/builds?sort=critValue&order=-1&size=20&page=1&uid=${encodeURIComponent(rawTarget)}`, { headers: { 'User-Agent': ua, Accept: 'application/json' }, signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS) })
+        ]);
+        const userJson = userRes.ok ? await userRes.json().catch(() => null) : null;
+        const calcJson = calcRes.ok ? await calcRes.json().catch(() => null) : null;
+        const buildsJson = buildsRes.ok ? await buildsRes.json().catch(() => null) : null;
+        if (!calcJson && !userJson) {
+          return jsonResponse({ error: 'Akasha.cv upstream unavailable.' }, { status: 502, origin });
+        }
+        const payload = {
+          profile: rawTarget,
+          syncedAt: new Date().toISOString(),
+          user: userJson?.data || null,
+          calculations: Array.isArray(calcJson?.data) ? calcJson.data : [],
+          builds: Array.isArray(buildsJson?.data) ? buildsJson.data : []
+        };
+        const akResp = jsonResponse(payload, { status: 200, origin, cacheControl: 'public, max-age=300, stale-while-revalidate=900' });
+        if (cache && ctx?.waitUntil) ctx.waitUntil(cache.put(akKey, akResp.clone()));
+        return akResp;
+      } catch {
+        return jsonResponse({ error: 'Timeout contacting Akasha.cv API.' }, { status: 504, origin });
+      }
+    }
+
     if (url.pathname !== '/' && url.pathname !== '/api/genshin') {
       return jsonResponse({ error: 'Not found' }, { status: 404, origin });
     }
