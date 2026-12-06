@@ -1908,6 +1908,60 @@ async function main() {
       changed.push('countdowns-board.svg');
     }
   }
+  // ── 4b. Auto-sync exact Profile Views from guns.lol/loxdpsy (pure GitHub Actions) ──
+  const gunsUser = String(process.env.GUNS_USERNAME || 'loxdpsy').trim();
+  if (!opts.mockFile && /^[A-Za-z0-9_.-]{2,32}$/.test(gunsUser) && html.includes('/*GUNS_VIEWS_START*/')) {
+    try {
+      const gRes = await fetch(`https://guns.lol/${encodeURIComponent(gunsUser)}`, {
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (compatible; loxdpsy-github-sync/1.0; +https://github.com/loxdpsy/loxdpsy)',
+          Accept: 'text/html,application/xhtml+xml'
+        },
+        signal: AbortSignal.timeout(15000)
+      });
+      if (gRes.ok) {
+        const gHtml = await gRes.text();
+        const gPatterns = [
+          /\\"views\\"\s*:\s*(\d{1,10})/i,
+          /"views"\s*:\s*(\d{1,10})/i,
+          /\\"profileViews\\"\s*:\s*(\d{1,10})/i,
+          /"profileViews"\s*:\s*(\d{1,10})/i,
+          /aria-label="Profile Views"[^>]*>\s*([\d,]{1,12})/i,
+          /([\d,]{1,12})\s*(?:<[^>]+>\s*)*Profile\s*Views/i
+        ];
+        let gViews = null;
+        for (const re of gPatterns) {
+          const m = gHtml.match(re);
+          if (m && m[1]) {
+            const n = Number(m[1].replace(/,/g, ''));
+            if (Number.isFinite(n) && n >= 0) { gViews = Math.floor(n); break; }
+          }
+        }
+        if (gViews !== null) {
+          const prevMatch = /\/\*GUNS_VIEWS_START\*\/(\d+)\/\*GUNS_VIEWS_END\*\//.exec(html);
+          const prevViews = prevMatch ? Number(prevMatch[1]) : -1;
+          const dateStr = now.toISOString().slice(0, 10);
+          const fmtViews = gViews.toLocaleString('en-US');
+          if (gViews !== prevViews || opts.force) {
+            html = html
+              .replace(/\/\*GUNS_VIEWS_START\*\/\d+\/\*GUNS_VIEWS_END\*\//, `/*GUNS_VIEWS_START*/${gViews}/*GUNS_VIEWS_END*/`)
+              .replace(/gunsViewsSyncedAt:\s*'[^']*'/, `gunsViewsSyncedAt: '${dateStr}'`)
+              .replace(/<!--GUNS_VIEWS_TEXT_START-->[^<]*<!--GUNS_VIEWS_TEXT_END-->/, `<!--GUNS_VIEWS_TEXT_START-->${fmtViews}<!--GUNS_VIEWS_TEXT_END-->`)
+              .replace(/<!--GUNS_VIEWS_FOOT_START-->[^<]*<!--GUNS_VIEWS_FOOT_END-->/, `<!--GUNS_VIEWS_FOOT_START-->${fmtViews}<!--GUNS_VIEWS_FOOT_END-->`);
+            changed.push('index.html:GUNS_VIEWS');
+          }
+          console.log(`guns.lol OK: @${gunsUser} = ${gViews} views`);
+        } else {
+          console.warn('guns.lol sync skipped (views field not found in HTML).');
+        }
+      } else {
+        console.warn(`guns.lol sync skipped (HTTP ${gRes.status}).`);
+      }
+    } catch (err) {
+      console.warn(`guns.lol sync skipped (${err.message}).`);
+    }
+  }
+
   // ── 5. Auto-sync live Event Calendar from HoYoLAB Global Announcements ──
   let latestEvents = DEFAULT_VERSION_EVENTS;
   if (!opts.skipEvents && !opts.mockFile && html.includes(EVENTS_START)) {
