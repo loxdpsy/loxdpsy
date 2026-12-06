@@ -18949,6 +18949,176 @@ html[data-theme="dawn"] .gi-rpc__views-pill {
   font-size: 9.8px; font-weight: 600; color: rgba(255, 255, 255, 0.56);
   letter-spacing: 0.02em; margin-left: -1px;
 }
+/* PR #37: Upgraded guns.lol x Discord Real-Time WS RPC Card */
+.gi-rpc__local-time{
+  font-family:var(--mono);
+  font-size:10.6px;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+  color:#cbd9ef;
+  letter-spacing:.02em;
+  opacity:.92;
+}
+.gi-rpc__ws-pill.is-connecting{
+  border-color:rgba(126,184,247,.52);
+  background:rgba(126,184,247,.14);
+  color:#b6d9ff;
+}
+.gi-rpc__ws-pill.is-connecting .gi-rpc__ws-dot{
+  background:#7eb8f7;
+  box-shadow:0 0 8px rgba(126,184,247,.88);
+  animation:giRpcPulse 1.1s ease-in-out infinite;
+}
+.gi-rpc__ws-pill.is-setup{
+  border-color:rgba(240,178,50,.48);
+  background:rgba(240,178,50,.13);
+  color:#ffe09c;
+}
+.gi-rpc__ws-pill.is-setup .gi-rpc__ws-dot{
+  background:#f0b232;
+  box-shadow:0 0 7px rgba(240,178,50,.75);
+}
+.gi-rpc__presence{
+  position:relative;
+  overflow:hidden;
+  transition:border-color .28s ease, background .28s ease, box-shadow .28s ease;
+}
+.gi-rpc__presence::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.55;
+  background:radial-gradient(ellipse 75% 110% at 96% 12%, var(--rpc-glow, rgba(242,63,67,.10)), transparent 68%);
+  transition:opacity .3s ease;
+}
+.gi-rpc__presence > *{ position:relative; z-index:1; }
+.gi-rpc[data-status="online"] .gi-rpc__presence{ --rpc-glow:rgba(35,165,90,.16); border-color:rgba(67,227,150,.32); }
+.gi-rpc[data-status="idle"]   .gi-rpc__presence{ --rpc-glow:rgba(240,178,50,.14); border-color:rgba(240,178,50,.32); }
+.gi-rpc[data-status="dnd"]    .gi-rpc__presence{ --rpc-glow:rgba(242,63,67,.13); border-color:rgba(242,63,67,.28); }
+.gi-rpc[data-status="offline"] .gi-rpc__presence{ --rpc-glow:rgba(128,132,142,.10); border-color:rgba(216,195,148,.22); }
+.gi-rpc.is-spotify .gi-rpc__presence{ --rpc-glow:rgba(29,185,84,.22); border-color:rgba(29,185,84,.42); }
+.gi-rpc.is-spotify .gi-rpc__bar i{ background:linear-gradient(90deg, #1db954 0%, #5ef092 100%); }
+.gi-rpc__art-bg{
+  position:absolute;
+  inset:-18px;
+  background-size:cover;
+  background-position:center;
+  opacity:0;
+  filter:blur(26px) saturate(1.35);
+  transform:scale(1.14);
+  pointer-events:none;
+  z-index:0 !important;
+  transition:opacity .45s ease;
+}
+.gi-rpc__presence.has-art-bg .gi-rpc__art-bg{ opacity:.14; }
+.gi-rpc__dc-ava img#gi-rpc-dc-avatar{
+  transition:border-color .25s ease;
+}
+.gi-rpc[data-status="online"] .gi-rpc__dc-ava img#gi-rpc-dc-avatar{ border-color:rgba(35,165,90,.75); }
+.gi-rpc[data-status="idle"]   .gi-rpc__dc-ava img#gi-rpc-dc-avatar{ border-color:rgba(240,178,50,.75); }
+.gi-rpc[data-status="dnd"]    .gi-rpc__dc-ava img#gi-rpc-dc-avatar{ border-color:rgba(242,63,67,.70); }
+.gi-rpc__dc-deco{
+  position:absolute !important;
+  top:-5px; left:-5px;
+  width:58px !important; height:58px !important;
+  border-radius:0 !important;
+  border:none !important;
+  background:transparent !important;
+  pointer-events:none;
+  z-index:2;
+}
+.gi-rpc__dc-deco[hidden]{ display:none !important; }
+.gi-rpc__status-dot{ z-index:3; }
+.gi-rpc__badges{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+}
+.gi-rpc__devices{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  color:#8da6c8;
+  margin-left:1px;
+}
+.gi-rpc__devices[hidden]{ display:none !important; }
+.gi-rpc[data-status="online"] .gi-rpc__devices{ color:#4ade80; }
+.gi-rpc[data-status="idle"]   .gi-rpc__devices{ color:#f6c358; }
+.gi-rpc[data-status="dnd"]    .gi-rpc__devices{ color:#f87171; }
+.gi-rpc__act-nav{
+  margin-left:auto;
+  display:inline-flex;
+  align-items:center;
+  gap:2px;
+  padding:1px 3px;
+  border-radius:999px;
+  border:1px solid rgba(216,195,148,.28);
+  background:rgba(255,255,255,.05);
+  font-family:var(--mono);
+  font-size:9px;
+  color:#d9c69b;
+}
+.gi-rpc__act-nav[hidden]{ display:none !important; }
+.gi-rpc__act-nav button{
+  border:0; background:transparent; color:inherit; cursor:pointer;
+  padding:0 4px; font-size:11px; line-height:1.2; border-radius:999px;
+}
+.gi-rpc__act-nav button:hover{ background:rgba(216,195,148,.2); color:#fff; }
+.gi-rpc__act-emoji{
+  width:14px; height:14px; object-fit:contain; vertical-align:-2px; margin-right:4px; display:inline-block;
+}
+.gi-rpc__act-link{
+  color:inherit; text-decoration:none; border-bottom:1px dotted rgba(216,195,148,.36);
+  transition:color .16s ease, border-color .16s ease;
+}
+.gi-rpc__act-link:hover{ color:#ffffff; border-bottom-color:rgba(255,255,255,.78); }
+.gi-rpc__art-wrap{
+  position:relative;
+  overflow:visible !important;
+}
+.gi-rpc__art-sm{
+  position:absolute !important;
+  right:-4px; bottom:-4px;
+  width:21px !important; height:21px !important;
+  border-radius:50% !important;
+  border:2px solid #0e1524 !important;
+  background:#0e1524;
+  object-fit:cover;
+  box-shadow:0 2px 6px rgba(0,0,0,.55);
+}
+.gi-rpc__art-sm[hidden]{ display:none !important; }
+.gi-rpc__rpc-note.is-live svg{ color:#43e396; }
+.gi-rpc__rpc-note.is-setup svg{ color:#f0b232; }
+.gi-rpc__note-link{
+  color:#ecd59b;
+  text-decoration:none;
+  border-bottom:1px solid rgba(236,213,155,.35);
+  transition:color .16s ease, border-color .16s ease;
+}
+.gi-rpc__note-link:hover{ color:#fff8e1; border-bottom-color:#fff8e1; }
+.gi-rpc__presence.is-loading .gi-rpc__act-title,
+.gi-rpc__presence.is-loading .gi-rpc__act-sub{
+  opacity:.52;
+  animation:giRpcShimmer 1.15s ease-in-out infinite;
+}
+@keyframes giRpcShimmer{
+  0%,100%{ opacity:.38; }
+  50%{ opacity:.78; }
+}
+.gi-rpc__copy{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+.gi-rpc__copy.is-copied{
+  border-color:rgba(67,227,150,.55);
+  background:rgba(38,148,96,.20);
+  color:#8ff2c0;
+}
+html[data-theme="dawn"] .gi-rpc__local-time{ color:#4a5870; }
+html[data-theme="dawn"] .gi-rpc__note-link{ color:#7a581c; border-bottom-color:rgba(122,88,28,.4); }
+html[data-theme="dawn"] .gi-rpc__note-link:hover{ color:#3e2b09; }
 .gi-rpc__views-pill.is-synced { animation: giViewsPop 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
 @keyframes giViewsPop {
   0% { transform: scale(1); }
@@ -19950,6 +20120,8 @@ html[data-theme="dawn"] .paimon-vo-toast__head { color: #8f6415; }
                 <span id="gi-rpc-location">El Jadida</span>
               </span>
               <span class="gi-rpc__sep" aria-hidden="true">&middot;</span>
+              <span class="gi-rpc__local-time" id="gi-rpc-local-time" title="Live local time in El Jadida, Morocco (Africa/Casablanca)">--:--</span>
+              <span class="gi-rpc__sep" aria-hidden="true">&middot;</span>
               <a class="gi-rpc__views-pill" id="gi-rpc-views-pill" href="https://guns.lol/loxdpsy" target="_blank" rel="noopener noreferrer" title="27 Profile Views · from guns.lol/loxdpsy" aria-label="27 profile views on guns.lol">
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 4.5C6.8 4.5 2.4 7.6.75 12 2.4 16.4 6.8 19.5 12 19.5S21.6 16.4 23.25 12C21.6 7.6 17.2 4.5 12 4.5Zm0 11.75a4.25 4.25 0 1 1 0-8.5 4.25 4.25 0 0 1 0 8.5Zm0-6.65a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8Z"/></svg>
                 <span id="gi-rpc-views-count" data-guns-views="1"><!--GUNS_VIEWS_TEXT_START-->27<!--GUNS_VIEWS_TEXT_END--></span>
@@ -19989,8 +20161,9 @@ html[data-theme="dawn"] .paimon-vo-toast__head { color: #8f6415; }
         </div>
 
         <div class="gi-rpc__presence" id="gi-rpc-presence">
+          <div class="gi-rpc__art-bg" id="gi-rpc-art-bg" aria-hidden="true"></div>
           <div class="gi-rpc__p-top">
-            <div class="gi-rpc__dc-ava">
+            <a class="gi-rpc__dc-ava" href="https://discord.com/users/760881589944057866" target="_blank" rel="noopener noreferrer" title="Open loxd_psy on Discord" aria-label="Open loxd_psy Discord profile">
               <img
                 id="gi-rpc-dc-avatar"
                 src="https://cdn.discordapp.com/avatars/760881589944057866/746772181c356dcfda0c17bd7479edda.webp?size=512"
@@ -20001,8 +20174,9 @@ html[data-theme="dawn"] .paimon-vo-toast__head { color: #8f6415; }
                 decoding="async"
                 referrerpolicy="no-referrer"
               >
+              <img class="gi-rpc__dc-deco" id="gi-rpc-dc-deco" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" aria-hidden="true" hidden referrerpolicy="no-referrer">
               <span class="gi-rpc__status-dot is-dnd" id="gi-rpc-status-dot" title="Do Not Disturb" aria-label="Status: Do Not Disturb"></span>
-            </div>
+            </a>
 
             <div class="gi-rpc__dc-info">
               <div class="gi-rpc__dc-row">
@@ -20030,19 +20204,26 @@ html[data-theme="dawn"] .paimon-vo-toast__head { color: #8f6415; }
                   </svg>
                   <span id="gi-rpc-clan-tag">CIDR</span>
                 </span>
-                <img
-                  class="gi-rpc__badge-ico"
-                  src="https://cdn.discordapp.com/badge-icons/8a88d63823d8a71cd5e390baa45efa02.png"
-                  alt="HypeSquad Bravery"
-                  title="HypeSquad Bravery"
-                  width="16"
-                  height="16"
-                  loading="lazy"
-                  decoding="async"
-                  referrerpolicy="no-referrer"
-                >
+                <span class="gi-rpc__badges" id="gi-rpc-badges">
+                  <img
+                    class="gi-rpc__badge-ico"
+                    src="https://cdn.discordapp.com/badge-icons/8a88d63823d8a71cd5e390baa45efa02.png"
+                    alt="HypeSquad Bravery"
+                    title="HypeSquad Bravery"
+                    width="16"
+                    height="16"
+                    loading="lazy"
+                    decoding="async"
+                    referrerpolicy="no-referrer"
+                  >
+                </span>
                 <span class="gi-rpc__status-txt" id="gi-rpc-status-txt">DND</span>
                 <span class="gi-rpc__devices" id="gi-rpc-devices" hidden></span>
+                <span class="gi-rpc__act-nav" id="gi-rpc-act-nav" hidden>
+                  <button type="button" id="gi-rpc-act-prev" aria-label="Previous activity">&lsaquo;</button>
+                  <span id="gi-rpc-act-idx">1/1</span>
+                  <button type="button" id="gi-rpc-act-next" aria-label="Next activity">&rsaquo;</button>
+                </span>
               </div>
 
               <div class="gi-rpc__act-eyebrow">
@@ -20064,6 +20245,16 @@ html[data-theme="dawn"] .paimon-vo-toast__head { color: #8f6415; }
                 decoding="async"
                 referrerpolicy="no-referrer"
               >
+              <img
+                class="gi-rpc__art-sm"
+                id="gi-rpc-art-sm"
+                src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                alt=""
+                width="21"
+                height="21"
+                hidden
+                referrerpolicy="no-referrer"
+              >
             </div>
           </div>
 
@@ -20076,13 +20267,8 @@ html[data-theme="dawn"] .paimon-vo-toast__head { color: #8f6415; }
             <span class="gi-rpc__elapsed" id="gi-rpc-elapsed" hidden></span>
             <span class="gi-rpc__rpc-note" id="gi-rpc-note">
               <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M19.27 5.33A19 19 0 0 0 14.5 3.9a.07.07 0 0 0-.08.03c-.2.36-.43.84-.59 1.21a17.5 17.5 0 0 0-5.26 0c-.16-.38-.39-.85-.6-1.21a.07.07 0 0 0-.07-.03c-1.64.28-3.21.77-4.77 1.43a.06.06 0 0 0-.03.03C.06 9.88-.77 14.29-.36 18.65a.08.08 0 0 0 .03.05 19.1 19.1 0 0 0 5.76 2.91.07.07 0 0 0 .08-.03c.44-.61.84-1.25 1.18-1.92a.07.07 0 0 0-.04-.1 12.6 12.6 0 0 1-1.8-.86.07.07 0 0 1-.01-.12c.12-.09.24-.19.36-.28a.07.07 0 0 1 .07-.01c3.78 1.72 7.87 1.72 11.6 0a.07.07 0 0 1 .08.01c.12.1.24.19.36.28a.07.07 0 0 1-.01.12c-.57.34-1.17.62-1.8.86a.07.07 0 0 0-.04.1c.34.67.74 1.31 1.18 1.92a.07.07 0 0 0 .08.03 19.04 19.04 0 0 0 5.76-2.91.08.08 0 0 0 .03-.05c.49-5.04-.82-9.41-3.47-13.29a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Z"/></svg>
-              <span>Discord RPC &middot; Live WebSocket</span>
+              <span id="gi-rpc-note-text">Connecting live WebSocket&hellip;</span>
             </span>
-            <a class="gi-rpc__views-pill gi-rpc__views-pill--foot" id="gi-rpc-views-foot" href="https://guns.lol/loxdpsy" target="_blank" rel="noopener noreferrer" title="27 Profile Views · from guns.lol/loxdpsy" aria-label="27 profile views on guns.lol">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 4.5C6.8 4.5 2.4 7.6.75 12 2.4 16.4 6.8 19.5 12 19.5S21.6 16.4 23.25 12C21.6 7.6 17.2 4.5 12 4.5Zm0 11.75a4.25 4.25 0 1 1 0-8.5 4.25 4.25 0 0 1 0 8.5Zm0-6.65a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8Z"/></svg>
-              <span id="gi-rpc-views-foot-count" data-guns-views="1"><!--GUNS_VIEWS_FOOT_START-->27<!--GUNS_VIEWS_FOOT_END--></span>
-              <span class="gi-rpc__views-lbl">guns.lol</span>
-            </a>
             <button class="gi-rpc__copy" id="gi-rpc-copy-user" type="button" title="Copy Discord handle loxd_psy">Copy @loxd_psy</button>
           </div>
         </div>
@@ -37778,6 +37964,9 @@ const CONFIG = {
     clanBadge: 'https://cdn.discordapp.com/clan-badges/843954443845238864/ec60c5e6d1f14d3bbff586e2e0b9e54e.png',
     wsUrl: 'wss://api.lanyard.rest/socket',
     restUrl: 'https://api.lanyard.rest/v1/users/760881589944057866',
+    dcdnUrl: 'https://dcdn.dstn.to/profile/760881589944057866',
+    lanyardInviteUrl: 'https://discord.gg/lanyard',
+    timeZone: 'Africa/Casablanca',
     gunsUsername: 'loxdpsy',
     gunsViewsBase: /*GUNS_VIEWS_START*/27/*GUNS_VIEWS_END*/,
     gunsViewsSyncedAt: '2026-12-06',
@@ -37965,12 +38154,127 @@ const CONFIG = {
       return '';
     }
 
+    const presPane = $('gi-rpc-presence');
+    const artBgEl = $('gi-rpc-art-bg');
+    const artSmImg = $('gi-rpc-art-sm');
+    const dcDecoImg = $('gi-rpc-dc-deco');
+    const badgesEl = $('gi-rpc-badges');
+    const displayEl = $('gi-rpc-display');
+    const locEl = $('gi-rpc-location');
+    const localTimeEl = $('gi-rpc-local-time');
+    const noteTextEl = $('gi-rpc-note-text');
+    const actNavEl = $('gi-rpc-act-nav');
+    const actPrevBtn = $('gi-rpc-act-prev');
+    const actNextBtn = $('gi-rpc-act-next');
+    const actIdxEl = $('gi-rpc-act-idx');
+
+    const DEV_SVG = {
+      desktop: '<svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-label="Active on Desktop"><title>Active on Desktop</title><path d="M2 2.5A1.5 1.5 0 0 1 3.5 1h9A1.5 1.5 0 0 1 14 2.5v7A1.5 1.5 0 0 1 12.5 11H9.2l.6 1.8h1.4a.6.6 0 1 1 0 1.2H4.8a.6.6 0 1 1 0-1.2h1.4L6.8 11H3.5A1.5 1.5 0 0 1 2 9.5v-7Zm1.5 0v7h9v-7h-9Z"/></svg>',
+      mobile:  '<svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-label="Active on Mobile"><title>Active on Mobile</title><path d="M5 1.2A1.5 1.5 0 0 0 3.5 2.7v10.6A1.5 1.5 0 0 0 5 14.8h6a1.5 1.5 0 0 0 1.5-1.5V2.7A1.5 1.5 0 0 0 11 1.2H5Zm0 1.5h6v8.8H5V2.7Zm3 10.7a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Z"/></svg>',
+      web:     '<svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-label="Active on Web"><title>Active on Web</title><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm4.9 6h-2.1a11 11 0 0 0-.9-3.5A5.5 5.5 0 0 1 12.9 7ZM8 2.6c.7.9 1.3 2.5 1.5 4.4h-3c.2-1.9.8-3.5 1.5-4.4ZM6.1 3.5A11 11 0 0 0 5.2 7H3.1a5.5 5.5 0 0 1 3-3.5ZM3.1 9h2.1c.2 1.3.5 2.5.9 3.5A5.5 5.5 0 0 1 3.1 9ZM8 13.4c-.7-.9-1.3-2.5-1.5-4.4h3c-.2 1.9-.8 3.5-1.5 4.4Zm1.9-.9c.4-1 .7-2.2.9-3.5h2.1a5.5 5.5 0 0 1-3 3.5Z"/></svg>'
+    };
+
+    if (artSmImg) {
+      artSmImg.addEventListener('error', () => { artSmImg.hidden = true; });
+    }
+    if (dcDecoImg) {
+      dcDecoImg.addEventListener('error', () => { dcDecoImg.hidden = true; });
+    }
+
+    // Subtle real-time local clock for El Jadida, Morocco (always ticks live every second!)
+    let tzFmt = null;
+    try {
+      tzFmt = new Intl.DateTimeFormat('en-GB', {
+        timeZone: cfg.timeZone || 'Africa/Casablanca',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      });
+    } catch {}
+    function paintLocalClock() {
+      if (!localTimeEl || !tzFmt) return;
+      try {
+        localTimeEl.textContent = tzFmt.format(new Date());
+      } catch {}
+    }
+    paintLocalClock();
+
+    let wsMode = 'connecting'; // 'connecting' | 'live' | 'setup' | 'fallback'
+    let wsPingMs = null;
+    let lastLiveAt = 0;
+    let loadingTimer = null;
+    let currentActivities = [];
+    let selectedActIdx = 0;
+    let lastLivePayload = null;
+    let unmonitoredByLanyard = false;
+
+    function setLoading(on) {
+      if (loadingTimer) { clearTimeout(loadingTimer); loadingTimer = null; }
+      if (!presPane) return;
+      presPane.classList.toggle('is-loading', Boolean(on));
+      if (on) {
+        loadingTimer = setTimeout(() => {
+          if (presPane) presPane.classList.remove('is-loading');
+        }, 1800);
+      }
+    }
+
+    function fmtAgo(ts) {
+      if (!ts) return '';
+      const sec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+      if (sec < 5) return 'just now';
+      if (sec < 60) return sec + 's ago';
+      const min = Math.floor(sec / 60);
+      return min < 60 ? (min + 'm ago') : (Math.floor(min / 60) + 'h ago');
+    }
+
+    function paintNoteLine() {
+      if (!noteEl) return;
+      noteEl.classList.toggle('is-live', wsMode === 'live');
+      noteEl.classList.toggle('is-setup', wsMode === 'setup');
+      if (!noteTextEl) return;
+      if (wsMode === 'live') {
+        const parts = ['Live WebSocket'];
+        if (typeof wsPingMs === 'number' && Number.isFinite(wsPingMs)) parts.push(wsPingMs + 'ms');
+        if (lastLiveAt) parts.push(fmtAgo(lastLiveAt));
+        noteTextEl.textContent = parts.join(' · ');
+      } else if (wsMode === 'connecting') {
+        noteTextEl.textContent = 'Connecting wss://api.lanyard.rest/socket…';
+      } else if (wsMode === 'setup') {
+        const inv = safeUrl(cfg.lanyardInviteUrl || 'https://discord.gg/lanyard');
+        noteTextEl.innerHTML = 'Instant live WS: <a class="gi-rpc__note-link" href="' + inv + '" target="_blank" rel="noopener noreferrer">join discord.gg/lanyard &rarr;</a>';
+      } else {
+        noteTextEl.textContent = 'guns.lol snapshot · auto-retrying WS…';
+      }
+    }
+
     function setWsState(mode, text) {
+      wsMode = mode || 'fallback';
       if (wsPill) {
         wsPill.classList.toggle('is-live', mode === 'live');
+        wsPill.classList.toggle('is-connecting', mode === 'connecting');
+        wsPill.classList.toggle('is-setup', mode === 'setup');
         wsPill.classList.toggle('is-fallback', mode === 'fallback');
+        wsPill.title = mode === 'live'
+          ? ('Real-time Lanyard WebSocket connected' + (wsPingMs != null ? (' (' + wsPingMs + 'ms)') : '') + ' — click to refresh')
+          : (mode === 'setup'
+            ? 'Join discord.gg/lanyard once so Lanyard streams your live Discord RPC — click to re-check'
+            : 'Click to reconnect live Discord WebSocket');
       }
       if (wsLabel) wsLabel.textContent = text;
+      paintNoteLine();
+    }
+
+    function setArtBackdrop(url) {
+      if (!artBgEl || !presPane) return;
+      if (url) {
+        artBgEl.style.backgroundImage = 'url("' + String(url).replace(/["\\()]/g, '') + '")';
+        presPane.classList.add('has-art-bg');
+      } else {
+        artBgEl.style.backgroundImage = '';
+        presPane.classList.remove('has-art-bg');
+      }
     }
 
     function applyStatus(rawStatus) {
@@ -37989,10 +38293,12 @@ const CONFIG = {
     let tickTimer = null;
 
     function updateTimeDisplay() {
+      paintLocalClock();
       if (!activeTimestamps || !activeTimestamps.start) {
         if (progWrap) progWrap.hidden = true;
         if (elapsedEl) elapsedEl.hidden = true;
         if (noteEl) noteEl.hidden = false;
+        if (wsMode === 'live') paintNoteLine();
         return;
       }
       const now = Date.now();
@@ -38015,39 +38321,213 @@ const CONFIG = {
       }
     }
 
-    function renderFallback(reasonLabel) {
+    function setTitleContent(text, linkUrl, emojiObj) {
+      if (!actTitleEl) return;
+      actTitleEl.textContent = '';
+      if (emojiObj && emojiObj.id && typeof document.createElement === 'function') {
+        const em = document.createElement('img');
+        em.className = 'gi-rpc__act-emoji';
+        em.alt = emojiObj.name || '';
+        em.referrerPolicy = 'no-referrer';
+        em.src = safeUrl('https://cdn.discordapp.com/emojis/' + encodeURIComponent(String(emojiObj.id)) + '.' + (emojiObj.animated ? 'gif' : 'webp') + '?size=48');
+        actTitleEl.appendChild(em);
+      } else if (emojiObj && emojiObj.name && !emojiObj.id) {
+        actTitleEl.appendChild(document.createTextNode(String(emojiObj.name) + ' '));
+      }
+      if (linkUrl && typeof document.createElement === 'function') {
+        const a = document.createElement('a');
+        a.className = 'gi-rpc__act-link';
+        a.href = safeUrl(linkUrl);
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = text;
+        actTitleEl.appendChild(a);
+      } else {
+        actTitleEl.appendChild(document.createTextNode(text));
+      }
+    }
+
+    function renderFallback(mode, reasonLabel) {
       const fb = cfg.fallback;
+      currentActivities = [];
+      selectedActIdx = 0;
+      if (actNavEl) actNavEl.hidden = true;
+      card.classList.remove('is-spotify');
       applyStatus(fb.status);
       if (userEl) userEl.textContent = cfg.username;
-      if (bioEl) bioEl.textContent = cfg.bio;
       if (eqEl) eqEl.hidden = !fb.isMusic;
       if (actTypeEl) actTypeEl.textContent = fb.eyebrow;
-      if (actTitleEl) actTitleEl.textContent = fb.title;
+      setTitleContent(fb.title, '', null);
       if (actSubEl) actSubEl.textContent = fb.sub;
       if (devEl) devEl.hidden = true;
+      if (artSmImg) artSmImg.hidden = true;
       if (artWrap && artImg && fb.artUrl) {
         artImg.src = safeUrl(fb.artUrl);
         artImg.alt = fb.title + ' cover art';
         artWrap.hidden = false;
-      } else if (artWrap) {
-        artWrap.hidden = true;
+        setArtBackdrop(fb.artUrl);
+      } else {
+        if (artWrap) artWrap.hidden = true;
+        setArtBackdrop('');
       }
       card.classList.toggle('is-idle', !fb.isMusic && fb.title === 'currently doing nothing');
       activeTimestamps = null;
+      setLoading(mode === 'connecting');
+      setWsState(mode || 'fallback', reasonLabel || 'guns.lol sync');
       updateTimeDisplay();
-      setWsState('fallback', reasonLabel || 'Synced · guns.lol');
+    }
+
+    function buildActivityList(d) {
+      const list = [];
+      const acts = Array.isArray(d.activities) ? d.activities : [];
+      if (d.listening_to_spotify && d.spotify) {
+        const sp = d.spotify;
+        list.push({
+          kind: 'spotify',
+          isMusic: true,
+          eyebrow: 'Listening to Spotify',
+          title: sp.song || 'Spotify Track',
+          link: sp.track_id ? ('https://open.spotify.com/track/' + encodeURIComponent(String(sp.track_id))) : '',
+          sub: [sp.artist, sp.album].filter(Boolean).join(' · ') || 'Spotify',
+          largeImg: sp.album_art_url || '',
+          largeText: sp.album || sp.song || 'Spotify',
+          smallImg: '',
+          smallText: '',
+          timestamps: sp.timestamps && sp.timestamps.start
+            ? { start: Number(sp.timestamps.start), end: Number(sp.timestamps.end || 0), mode: 'progress' }
+            : null
+        });
+      }
+      acts.forEach((a) => {
+        if (!a || a.type === 4) return;
+        if (a.type === 2 && a.id === 'spotify:1' && d.listening_to_spotify) return;
+        const isMusic = a.type === 2;
+        const verb = a.type === 1 ? 'Streaming' : (a.type === 2 ? 'Listening to' : (a.type === 3 ? 'Watching' : (a.type === 5 ? 'Competing in' : 'Playing')));
+        const party = a.party && Array.isArray(a.party.size) && a.party.size.length === 2
+          ? (' (' + a.party.size[0] + ' of ' + a.party.size[1] + ')')
+          : '';
+        const lImg = resolveAssetUrl(a.application_id, a.assets && a.assets.large_image);
+        const sImg = resolveAssetUrl(a.application_id, a.assets && a.assets.small_image);
+        list.push({
+          kind: isMusic ? 'music' : 'app',
+          isMusic,
+          eyebrow: verb + (a.name ? (' ' + a.name) : ''),
+          title: a.details || a.name || verb,
+          link: (a.type === 1 && a.url) ? a.url : '',
+          sub: ((a.state || (a.assets && a.assets.large_text) || (a.details ? a.name : 'Live Discord Activity')) + party).trim(),
+          largeImg: lImg || sImg || '',
+          largeText: (a.assets && a.assets.large_text) || a.name || '',
+          smallImg: (lImg && sImg && sImg !== lImg) ? sImg : '',
+          smallText: (a.assets && a.assets.small_text) || '',
+          timestamps: a.timestamps && a.timestamps.start
+            ? { start: Number(a.timestamps.start), end: Number(a.timestamps.end || 0), mode: (isMusic && a.timestamps.end) ? 'progress' : 'elapsed' }
+            : null
+        });
+      });
+      return list;
+    }
+
+    function paintSelectedActivity(d) {
+      const acts = Array.isArray(d.activities) ? d.activities : [];
+      const customAct = acts.find((a) => a && a.type === 4 && (a.state || a.emoji));
+      if (currentActivities.length > 0) {
+        if (selectedActIdx >= currentActivities.length) selectedActIdx = 0;
+        if (selectedActIdx < 0) selectedActIdx = currentActivities.length - 1;
+        const item = currentActivities[selectedActIdx];
+        card.classList.toggle('is-spotify', item.kind === 'spotify');
+        card.classList.remove('is-idle');
+        if (eqEl) eqEl.hidden = !item.isMusic;
+        if (actTypeEl) actTypeEl.textContent = item.eyebrow;
+        setTitleContent(item.title, item.link, null);
+        if (actSubEl) actSubEl.textContent = item.sub;
+        if (artWrap && artImg && item.largeImg) {
+          artImg.src = safeUrl(item.largeImg);
+          artImg.alt = (item.largeText || item.title) + ' artwork';
+          artImg.title = item.largeText || '';
+          artWrap.hidden = false;
+          setArtBackdrop(item.largeImg);
+        } else {
+          if (artWrap) artWrap.hidden = true;
+          setArtBackdrop('');
+        }
+        if (artSmImg) {
+          if (item.smallImg) {
+            artSmImg.src = safeUrl(item.smallImg);
+            artSmImg.title = item.smallText || '';
+            artSmImg.alt = item.smallText || '';
+            artSmImg.hidden = false;
+          } else {
+            artSmImg.hidden = true;
+          }
+        }
+        activeTimestamps = item.timestamps;
+        if (actNavEl) {
+          actNavEl.hidden = currentActivities.length <= 1;
+          if (actIdxEl) actIdxEl.textContent = (selectedActIdx + 1) + '/' + currentActivities.length;
+        }
+      } else {
+        card.classList.remove('is-spotify');
+        if (actNavEl) actNavEl.hidden = true;
+        if (eqEl) eqEl.hidden = true;
+        if (artWrap) artWrap.hidden = true;
+        if (artSmImg) artSmImg.hidden = true;
+        setArtBackdrop('');
+        const stLabel = (STATUS_MAP[d.discord_status] || STATUS_MAP.offline).label;
+        const customText = customAct && customAct.state ? String(customAct.state).trim() : '';
+        const hasCustom = Boolean(customText || (customAct && customAct.emoji));
+        if (actTypeEl) actTypeEl.textContent = 'Discord Status · ' + stLabel;
+        setTitleContent(customText || 'currently doing nothing', '', customAct ? customAct.emoji : null);
+        if (actSubEl) actSubEl.textContent = d.discord_status === 'offline' ? 'Offline on Discord' : 'No active game or music';
+        card.classList.toggle('is-idle', !hasCustom);
+        activeTimestamps = null;
+      }
+      updateTimeDisplay();
+    }
+
+    if (actPrevBtn) {
+      actPrevBtn.addEventListener('click', () => {
+        if (!lastLivePayload || currentActivities.length <= 1) return;
+        selectedActIdx = (selectedActIdx - 1 + currentActivities.length) % currentActivities.length;
+        paintSelectedActivity(lastLivePayload);
+      });
+    }
+    if (actNextBtn) {
+      actNextBtn.addEventListener('click', () => {
+        if (!lastLivePayload || currentActivities.length <= 1) return;
+        selectedActIdx = (selectedActIdx + 1) % currentActivities.length;
+        paintSelectedActivity(lastLivePayload);
+      });
+    }
+
+    function applyAvatarDecoration(decoData) {
+      if (!dcDecoImg) return;
+      const asset = decoData && decoData.asset ? String(decoData.asset) : '';
+      if (asset) {
+        dcDecoImg.src = safeUrl('https://cdn.discordapp.com/avatar-decoration-presets/' + encodeURIComponent(asset) + '.png?size=160');
+        dcDecoImg.hidden = false;
+      } else {
+        dcDecoImg.hidden = true;
+      }
     }
 
     function renderLanyardPresence(d) {
       if (!d || typeof d !== 'object') return;
+      lastLivePayload = d;
+      lastLiveAt = Date.now();
+      unmonitoredByLanyard = false;
+      setLoading(false);
+
       const du = d.discord_user || {};
       const handle = du.username || cfg.username;
       if (userEl) userEl.textContent = handle;
-      if (copyBtn) copyBtn.textContent = 'Copy @' + handle;
+      if (copyBtn && !copyBtn.classList.contains('is-copied')) copyBtn.textContent = 'Copy @' + handle;
 
       if (dcAva && du.id && du.avatar) {
         const ext = String(du.avatar).startsWith('a_') ? 'gif' : 'webp';
         dcAva.src = safeUrl('https://cdn.discordapp.com/avatars/' + encodeURIComponent(du.id) + '/' + encodeURIComponent(du.avatar) + '.' + ext + '?size=256');
+      }
+      if (du.avatar_decoration_data !== undefined) {
+        applyAvatarDecoration(du.avatar_decoration_data);
       }
 
       const pg = du.primary_guild || du.clan;
@@ -38061,95 +38541,106 @@ const CONFIG = {
 
       applyStatus(d.discord_status || 'offline');
 
-      // Active platforms (Desktop / Mobile / Web)
-      const plats = [];
-      if (d.active_on_discord_desktop) plats.push('PC');
-      if (d.active_on_discord_mobile) plats.push('Mobile');
-      if (d.active_on_discord_web) plats.push('Web');
+      // Status-tinted inline SVG device icons (Desktop / Mobile / Web)
       if (devEl) {
-        devEl.textContent = plats.length ? ('· ' + plats.join(' / ')) : '';
-        devEl.hidden = plats.length === 0;
+        const icons = [];
+        if (d.active_on_discord_desktop) icons.push(DEV_SVG.desktop);
+        if (d.active_on_discord_mobile) icons.push(DEV_SVG.mobile);
+        if (d.active_on_discord_web) icons.push(DEV_SVG.web);
+        devEl.innerHTML = icons.join('');
+        devEl.hidden = icons.length === 0;
       }
 
+      // Support real-time Lanyard KV overrides (kv.bio, kv.location, kv.guns_views)
+      const kv = d.kv && typeof d.kv === 'object' ? d.kv : null;
       const acts = Array.isArray(d.activities) ? d.activities : [];
       const customAct = acts.find((a) => a && a.type === 4 && a.state);
-      if (bioEl) bioEl.textContent = (customAct && customAct.state) ? customAct.state : cfg.bio;
-
-      // Priority: Spotify -> Listening (type 2: Apple Music/Cider/YT Music) -> Playing/Streaming/Watching -> Fallback
-      const listenAct = acts.find((a) => a && a.type === 2);
-      const streamAct = acts.find((a) => a && a.type === 1);
-      const playAct = acts.find((a) => a && a.type === 0);
-      const watchAct = acts.find((a) => a && a.type === 3);
-
-      if (d.listening_to_spotify && d.spotify) {
-        const sp = d.spotify;
-        if (eqEl) eqEl.hidden = false;
-        if (actTypeEl) actTypeEl.textContent = 'Listening to Spotify';
-        if (actTitleEl) actTitleEl.textContent = sp.song || 'Spotify Track';
-        if (actSubEl) actSubEl.textContent = [sp.artist, sp.album].filter(Boolean).join(' · ') || 'Spotify';
-        if (artWrap && artImg && sp.album_art_url) {
-          artImg.src = safeUrl(sp.album_art_url);
-          artImg.alt = (sp.album || sp.song || 'Spotify') + ' album art';
-          artWrap.hidden = false;
-        } else if (artWrap) artWrap.hidden = true;
-        activeTimestamps = sp.timestamps && sp.timestamps.start
-          ? { start: Number(sp.timestamps.start), end: Number(sp.timestamps.end || 0), mode: 'progress' }
-          : null;
-      } else if (listenAct) {
-        if (eqEl) eqEl.hidden = false;
-        if (actTypeEl) actTypeEl.textContent = 'Listening to ' + (listenAct.name || 'Music');
-        if (actTitleEl) actTitleEl.textContent = listenAct.details || listenAct.name || 'Audio Track';
-        if (actSubEl) actSubEl.textContent = listenAct.state || (listenAct.assets && listenAct.assets.large_text) || listenAct.name || '';
-        const imgUrl = resolveAssetUrl(listenAct.application_id, listenAct.assets && (listenAct.assets.large_image || listenAct.assets.small_image));
-        if (artWrap && artImg && imgUrl) {
-          artImg.src = safeUrl(imgUrl);
-          artImg.alt = (listenAct.details || listenAct.name || 'Track') + ' cover art';
-          artWrap.hidden = false;
-        } else if (artWrap) artWrap.hidden = true;
-        activeTimestamps = listenAct.timestamps && listenAct.timestamps.start
-          ? { start: Number(listenAct.timestamps.start), end: Number(listenAct.timestamps.end || 0), mode: listenAct.timestamps.end ? 'progress' : 'elapsed' }
-          : null;
-      } else if (streamAct || playAct || watchAct) {
-        const a = streamAct || playAct || watchAct;
-        const verb = a.type === 1 ? 'Streaming' : (a.type === 3 ? 'Watching' : 'Playing');
-        if (eqEl) eqEl.hidden = true;
-        if (actTypeEl) actTypeEl.textContent = verb + ' ' + (a.name || '');
-        if (actTitleEl) actTitleEl.textContent = a.details || a.name || verb;
-        if (actSubEl) actSubEl.textContent = a.state || (a.assets && a.assets.large_text) || 'Live Discord Activity';
-        const imgUrl = resolveAssetUrl(a.application_id, a.assets && (a.assets.large_image || a.assets.small_image));
-        if (artWrap && artImg && imgUrl) {
-          artImg.src = safeUrl(imgUrl);
-          artImg.alt = (a.name || 'Activity') + ' icon';
-          artWrap.hidden = false;
-        } else if (artWrap) artWrap.hidden = true;
-        activeTimestamps = a.timestamps && a.timestamps.start
-          ? { start: Number(a.timestamps.start), end: 0, mode: 'elapsed' }
-          : null;
-      } else {
-        // Connected live on Discord with NO current Rich Presence activity (truthful idle state)
-        if (eqEl) eqEl.hidden = true;
-        const stLabel = (STATUS_MAP[d.discord_status] || STATUS_MAP.offline).label;
-        const hasCustom = Boolean(customAct && customAct.state && String(customAct.state).trim());
-        if (actTypeEl) actTypeEl.textContent = 'Discord Status · ' + stLabel;
-        if (actTitleEl) actTitleEl.textContent = hasCustom ? String(customAct.state).trim() : 'currently doing nothing';
-        if (actSubEl) actSubEl.textContent = d.discord_status === 'offline' ? 'Offline on Discord' : 'No active game or music';
-        if (artWrap) artWrap.hidden = true;
-        card.classList.toggle('is-idle', !hasCustom);
-        activeTimestamps = null;
-      }
-      if (activeTimestamps || (artWrap && !artWrap.hidden) || (eqEl && !eqEl.hidden)) {
-        card.classList.remove('is-idle');
+      if (bioEl) bioEl.textContent = (kv && kv.bio) ? String(kv.bio) : ((customAct && customAct.state) ? String(customAct.state) : cfg.bio);
+      if (locEl && kv && kv.location) locEl.textContent = String(kv.location);
+      if (kv && kv.guns_views !== undefined) {
+        const kvNum = Number(String(kv.guns_views).replace(/,/g, ''));
+        if (Number.isFinite(kvNum) && kvNum >= 0 && typeof window.__giApplyLiveGunsViews === 'function') {
+          window.__giApplyLiveGunsViews(Math.floor(kvNum));
+        }
       }
 
-      updateTimeDisplay();
+      currentActivities = buildActivityList(d);
       setWsState('live', 'Live WS');
+      paintSelectedActivity(d);
     }
 
-    // Lanyard Gateway WebSocket client (Op 1 Hello -> Op 2 Subscribe + Op 3 Heartbeat -> Op 0 Events)
+    // Zero-auth live Discord profile hydration via dcdn.dstn.to (open CORS, cached 5m in sessionStorage)
+    // Pulls live avatar, avatar decoration overlay, real Discord badges, clan tag & display info even before Lanyard WS!
+    function hydrateDcdnProfile() {
+      if (!cfg.dcdnUrl || typeof fetch !== 'function') return;
+      const CACHE_KEY = 'loxdpsy_dcdn_v1';
+      const applyDcdn = (p) => {
+        if (!p || typeof p !== 'object') return;
+        const u = p.user || {};
+        if (u.username && userEl && !gotLivePayload) {
+          userEl.textContent = u.username;
+          if (copyBtn && !copyBtn.classList.contains('is-copied')) copyBtn.textContent = 'Copy @' + u.username;
+        }
+        if (u.id && u.avatar && dcAva && !gotLivePayload) {
+          const ext = String(u.avatar).startsWith('a_') ? 'gif' : 'webp';
+          dcAva.src = safeUrl('https://cdn.discordapp.com/avatars/' + encodeURIComponent(u.id) + '/' + encodeURIComponent(u.avatar) + '.' + ext + '?size=256');
+        }
+        if (u.avatar_decoration_data) applyAvatarDecoration(u.avatar_decoration_data);
+        const pg = u.primary_guild || u.clan;
+        if (pg && pg.tag && clanWrap && clanTag && !gotLivePayload) {
+          clanTag.textContent = pg.tag;
+          if (pg.identity_guild_id && pg.badge) bindClanBadgeFallback(pg.identity_guild_id, pg.badge);
+          clanWrap.hidden = false;
+        }
+        if (badgesEl && Array.isArray(p.badges) && p.badges.length && typeof document.createElement === 'function') {
+          const icons = p.badges.filter((b) => b && b.icon).slice(0, 5);
+          if (icons.length) {
+            badgesEl.textContent = '';
+            icons.forEach((b) => {
+              const img = document.createElement('img');
+              img.className = 'gi-rpc__badge-ico';
+              img.width = 16;
+              img.height = 16;
+              img.loading = 'lazy';
+              img.decoding = 'async';
+              img.referrerPolicy = 'no-referrer';
+              img.alt = b.description || b.id || 'Discord badge';
+              img.title = b.description || b.id || 'Discord badge';
+              img.src = safeUrl('https://cdn.discordapp.com/badge-icons/' + encodeURIComponent(String(b.icon)) + '.png');
+              badgesEl.appendChild(img);
+            });
+          }
+        }
+        if (displayEl && u.global_name && displayEl.dataset.allowGlobal === '1') {
+          displayEl.textContent = u.global_name;
+        }
+      };
+      try {
+        const cached = sessionStorage.getItem(CACHE_KEY);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (parsed && parsed.ts && (Date.now() - parsed.ts) < 300000 && parsed.data) {
+            applyDcdn(parsed.data);
+            return;
+          }
+        }
+      } catch {}
+      fetch(cfg.dcdnUrl, { mode: 'cors', referrerPolicy: 'no-referrer' })
+        .then((r) => (r && r.ok ? r.json().catch(() => null) : null))
+        .then((p) => {
+          if (!p || !p.user) return;
+          try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: p })); } catch {}
+          applyDcdn(p);
+        })
+        .catch(() => {});
+    }
+
+    // Lanyard Gateway v1 WebSocket client (Op 1 Hello -> Op 2 Subscribe + Op 3 Heartbeat -> Op 0 Events + RTT latency)
     let ws = null;
     let hbTimer = null;
     let reconnTimer = null;
     let retryDelay = 2500;
+    let subSentAt = 0;
     let gotLivePayload = false;
     let destroyed = false;
 
@@ -38159,8 +38650,9 @@ const CONFIG = {
     }
 
     function scheduleReconnect() {
-      if (destroyed || reconnTimer) return;
+      if (destroyed || reconnTimer || unmonitoredByLanyard) return;
       if (typeof document !== 'undefined' && document.hidden) return;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
       const wait = retryDelay;
       retryDelay = Math.min(30000, Math.round(retryDelay * 1.7));
       reconnTimer = setTimeout(() => {
@@ -38169,22 +38661,25 @@ const CONFIG = {
       }, wait);
     }
 
-    function connectWs() {
+    function connectWs(manualRetry) {
       if (destroyed) return;
+      if (manualRetry) unmonitoredByLanyard = false;
       clearSocketTimers();
       if (ws) {
         try { ws.onclose = null; ws.onerror = null; ws.onmessage = null; ws.close(); } catch {}
         ws = null;
       }
       if (typeof window.WebSocket !== 'function') {
-        renderFallback('Synced · guns.lol');
+        renderFallback('fallback', 'guns.lol sync');
         return;
       }
-      setWsState('connecting', gotLivePayload ? 'Reconnecting...' : 'Connecting WS');
+      if (!gotLivePayload) setLoading(true);
+      setWsState('connecting', gotLivePayload ? 'Reconnecting' : 'Connecting');
       try {
         ws = new window.WebSocket(cfg.wsUrl);
       } catch {
-        renderFallback('Synced · guns.lol');
+        renderFallback('fallback', 'guns.lol sync');
+        scheduleReconnect();
         return;
       }
 
@@ -38200,31 +38695,42 @@ const CONFIG = {
               try { ws.send(JSON.stringify({ op: 3 })); } catch {}
             }
           }, interval);
+          subSentAt = Date.now();
           try {
             ws.send(JSON.stringify({ op: 2, d: { subscribe_to_id: cfg.userId } }));
           } catch {}
         } else if (msg.op === 0 && (msg.t === 'INIT_STATE' || msg.t === 'PRESENCE_UPDATE')) {
+          if (msg.t === 'INIT_STATE' && subSentAt) {
+            wsPingMs = Math.max(1, Math.min(9999, Date.now() - subSentAt));
+            subSentAt = 0;
+          }
           const payload = msg.d && msg.d.discord_user ? msg.d : (msg.d && msg.d[cfg.userId]);
           if (payload && payload.discord_user) {
             gotLivePayload = true;
             retryDelay = 2500;
             renderLanyardPresence(payload);
           } else {
-            renderFallback('Synced · guns.lol');
+            // Empty INIT_STATE => user ID is not currently in the Lanyard Discord server
+            unmonitoredByLanyard = true;
+            clearSocketTimers();
+            try { ws.onclose = null; ws.close(); } catch {}
+            ws = null;
+            renderFallback('setup', 'Enable WS');
           }
         }
       };
 
       ws.onerror = () => {
-        if (!gotLivePayload) renderFallback('Synced · guns.lol');
+        if (!gotLivePayload && !unmonitoredByLanyard) renderFallback('fallback', 'guns.lol sync');
       };
 
       ws.onclose = () => {
         clearSocketTimers();
+        if (unmonitoredByLanyard) return;
         if (!gotLivePayload) {
-          renderFallback('Synced · guns.lol');
+          renderFallback('fallback', 'guns.lol sync');
         } else {
-          setWsState('fallback', 'Reconnecting...');
+          setWsState('connecting', 'Reconnecting');
         }
         scheduleReconnect();
       };
@@ -38233,29 +38739,53 @@ const CONFIG = {
     if (wsPill) {
       wsPill.addEventListener('click', () => {
         retryDelay = 2500;
-        connectWs();
-        if (typeof showToast === 'function') showToast('Refreshing live Discord WebSocket presence...');
+        connectWs(true);
+        if (typeof showToast === 'function') showToast('Checking live Discord WebSocket presence…');
       });
     }
 
-    // Initial instant render from verified guns.lol/loxdpsy snapshot, then upgrade via live WS + REST check
-    renderFallback('Connecting WS');
+    // Copy button morph feedback polish
+    if (copyBtn) {
+      const origClick = () => {
+        copyBtn.classList.add('is-copied');
+        setTimeout(() => copyBtn.classList.remove('is-copied'), 1800);
+      };
+      copyBtn.addEventListener('click', origClick);
+    }
+
+    // Initial instant render while WebSocket + REST + dcdn hydrate in parallel
+    renderFallback('connecting', 'Connecting');
+    hydrateDcdnProfile();
     if (typeof fetch === 'function') {
-      fetch(cfg.restUrl, { mode: 'cors' })
+      fetch(cfg.restUrl, { mode: 'cors', referrerPolicy: 'no-referrer' })
         .then((r) => (r ? r.json().catch(() => null) : null))
         .then((j) => {
           if (j && j.success && j.data && j.data.discord_user) {
             gotLivePayload = true;
             renderLanyardPresence(j.data);
           } else if (!gotLivePayload) {
-            const unmonitored = j && j.error && j.error.code === 'user_not_monitored';
-            renderFallback(unmonitored ? 'guns.lol · idle' : 'Synced · guns.lol');
+            const unmonitored = Boolean(j && j.error && j.error.code === 'user_not_monitored');
+            if (unmonitored) {
+              unmonitoredByLanyard = true;
+              clearSocketTimers();
+              if (ws) { try { ws.onclose = null; ws.close(); } catch {} ws = null; }
+              renderFallback('setup', 'Enable WS');
+            }
           }
         })
-        .catch(() => {
-          if (!gotLivePayload) renderFallback('Synced · guns.lol');
-        });
+        .catch(() => {});
     }
+
+    window.__giReconnectDiscordWs = () => { retryDelay = 2500; connectWs(true); };
+    window.__giGetDiscordRpcState = () => ({
+      mode: wsMode,
+      live: gotLivePayload,
+      unmonitored: unmonitoredByLanyard,
+      pingMs: wsPingMs,
+      lastLiveAt,
+      activitiesCount: currentActivities.length,
+      selectedActIdx
+    });
 
     // PR #34: Global Live Profile Views Counter (guns.lol/loxdpsy real 27 baseline + Abacus live counter)
     const viewsPill = $('gi-rpc-views-pill');
@@ -38270,8 +38800,6 @@ const CONFIG = {
       const num = Math.max(0, Math.floor(Number(n) || 0));
       try { return num.toLocaleString('en-US'); } catch { return String(num); }
     }
-    const viewsFootPill = $('gi-rpc-views-foot');
-    const viewsFootCountEl = $('gi-rpc-views-foot-count');
     function paintViews(animatePop) {
       const gNum = Math.max(baseGunsViews, liveGunsViews);
       const formatted = formatViewsNum(gNum);
@@ -38279,20 +38807,24 @@ const CONFIG = {
       const tip = siteVisits > 0
         ? formatted + ' Profile Views on guns.lol/loxdpsy' + syncDate + ' · ' + formatViewsNum(siteVisits) + ' site visits'
         : formatted + ' Profile Views on guns.lol/loxdpsy' + syncDate;
-      [viewsCountEl, viewsFootCountEl].forEach((el) => {
-        if (el) el.textContent = formatted;
-      });
-      [viewsPill, viewsFootPill].forEach((pill) => {
-        if (!pill) return;
-        pill.title = tip;
-        pill.setAttribute('aria-label', formatted + ' profile views on guns.lol');
+      if (viewsCountEl) viewsCountEl.textContent = formatted;
+      if (viewsPill) {
+        viewsPill.title = tip;
+        viewsPill.setAttribute('aria-label', formatted + ' profile views on guns.lol');
         if (animatePop) {
-          pill.classList.remove('is-synced');
-          void pill.offsetWidth;
-          pill.classList.add('is-synced');
+          viewsPill.classList.remove('is-synced');
+          void viewsPill.offsetWidth;
+          viewsPill.classList.add('is-synced');
         }
-      });
+      }
     }
+    window.__giApplyLiveGunsViews = (n) => {
+      if (typeof n === 'number' && Number.isFinite(n) && n >= baseGunsViews) {
+        liveGunsViews = Math.floor(n);
+        writeCachedViews();
+        paintViews(true);
+      }
+    };
     function readCachedViews() {
       try {
         const raw = localStorage.getItem(VIEWS_CACHE_KEY);
@@ -38400,10 +38932,19 @@ const CONFIG = {
       });
     }
     if (typeof window !== 'undefined' && window.addEventListener) {
+      window.addEventListener('online', () => {
+        if (!destroyed && !unmonitoredByLanyard) { retryDelay = 2500; connectWs(); }
+      });
+      window.addEventListener('offline', () => {
+        clearSocketTimers();
+        if (ws) { try { ws.close(); } catch {} ws = null; }
+        setWsState('fallback', 'Offline');
+      });
       window.addEventListener('beforeunload', () => {
         destroyed = true;
         clearSocketTimers();
         if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+        if (loadingTimer) { clearTimeout(loadingTimer); loadingTimer = null; }
         if (ws) { try { ws.close(); } catch {} }
       });
     }
