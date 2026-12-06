@@ -9969,6 +9969,559 @@ html[data-theme="dawn"] .skirk-manifesto::after{ color:rgba(130,96,36,.09); }
   .skirk-meter-row{ grid-template-columns:62px minmax(0,1fr) 82px; gap:6px; }
 }
 
+
+/* ========== PR #21 BOOK SPINE 3D CURVE, 4-SEG FLIP & PAGE-END ALIGNMENT ========== */
+
+/* 1. Profile Book: Namecard tab 4x4 exact symmetrical height = Character Showcase (image-118/119) */
+@media (min-width: 860px){
+  .gi-pbook__ncgrid{
+    grid-template-columns:repeat(4, minmax(0, 1fr)) !important;
+    gap:7px !important;
+  }
+  .gi-nc-item img{
+    aspect-ratio:2.38 / 1 !important;
+    object-fit:cover !important;
+  }
+  .gi-nc-item span{
+    padding:3px 4px !important;
+    font-size:9.4px !important;
+    line-height:1.18 !important;
+  }
+  .gi-pbook__pane{
+    min-height:376px !important;
+  }
+  #pbook-pane-cards > p{
+    margin:8px 0 0 !important;
+    font-size:10.6px !important;
+  }
+  /* Subtle matching 3D curved central binding inside the Profile Book too */
+  .gi-pbook{
+    position:relative;
+  }
+  .gi-pbook::after{
+    content:'';
+    position:absolute;
+    top:0;bottom:0;left:48.54%;
+    width:46px;
+    transform:translateX(-50%);
+    pointer-events:none;
+    z-index:8;
+    background:linear-gradient(90deg,
+      rgba(255,253,248,0) 0%,
+      rgba(86,62,28,.05) 28%,
+      rgba(56,38,14,.14) 47%,
+      rgba(34,22,7,.22) 50%,
+      rgba(56,38,14,.13) 53%,
+      rgba(86,62,28,.045) 72%,
+      rgba(255,253,248,0) 100%);
+  }
+}
+
+/* 2. Uniform generous desktop book height & clean bottom margins on ALL 13 pages (image-120/121/122/123) */
+.gi-advbook__cover{
+  padding:13px 18px 18px !important;
+  box-shadow:
+    0 28px 64px rgba(3,7,18,.58),
+    inset 0 1px 0 rgba(255,234,186,.22),
+    inset 0 -3px 10px rgba(0,0,0,.45) !important;
+}
+.gi-advbook__sheet{
+  position:relative !important;
+  height:836px !important;
+  min-height:836px !important;
+  max-height:836px !important;
+  padding:18px 28px 15px !important;
+  border-radius:10px !important;
+  /* Realistic cylindrical dual-page open-book 3D arch lighting across cream parchment */
+  background:
+    radial-gradient(ellipse 38% 82% at 24% 48%, rgba(255,253,247,.52), transparent 72%),
+    radial-gradient(ellipse 38% 82% at 76% 48%, rgba(255,253,247,.52), transparent 72%),
+    linear-gradient(90deg,
+      #e6dbc3 0%,
+      #f2ebda 2.8%,
+      #f7f2e5 16%,
+      #fbf7ee 38.5%,
+      #f5eddc 44.5%,
+      #e8dac0 48.2%,
+      #d4c09c 49.6%,
+      #b79d74 50%,
+      #d4c09c 50.4%,
+      #e9dcbf 51.8%,
+      #f5eddc 55.5%,
+      #fbf7ee 61.5%,
+      #f7f2e5 84%,
+      #f2ebda 97.2%,
+      #e6dbc3 100%) !important;
+  box-shadow:
+    inset 0 2px 6px rgba(96,70,32,.09),
+    inset 0 -2px 8px rgba(84,60,24,.12),
+    0 2px 0 #ebe1cc,
+    0 4px 0 #ddd0b4,
+    0 6px 0 #cebd9a,
+    0 8px 0 #baa57c,
+    0 15px 30px rgba(18,12,5,.38) !important;
+}
+.gi-advbook-outer.is-dark-paper .gi-advbook__sheet{
+  background:
+    radial-gradient(ellipse 38% 82% at 24% 48%, rgba(120,162,230,.055), transparent 72%),
+    radial-gradient(ellipse 38% 82% at 76% 48%, rgba(120,162,230,.055), transparent 72%),
+    linear-gradient(90deg,
+      #141a28 0%,
+      #1b2335 3%,
+      #1f283b 16%,
+      #253047 38.5%,
+      #1e273a 44.5%,
+      #151c2b 48.2%,
+      #0e131e 49.6%,
+      #080b12 50%,
+      #0e131e 50.4%,
+      #151c2b 51.8%,
+      #1e273a 55.5%,
+      #253047 61.5%,
+      #1f283b 84%,
+      #1b2335 97%,
+      #141a28 100%) !important;
+  box-shadow:
+    inset 0 2px 8px rgba(0,0,0,.3),
+    inset 0 -2px 10px rgba(0,0,0,.38),
+    0 2px 0 #212a3e,
+    0 4px 0 #182030,
+    0 6px 0 #111724,
+    0 8px 0 #0b0f18,
+    0 16px 32px rgba(0,0,0,.62) !important;
+}
+
+.gi-advbook__topbar{
+  padding-bottom:8px !important;
+  margin-bottom:10px !important;
+}
+.gi-advbook__body{
+  flex:1 1 auto !important;
+  min-height:0 !important;
+  padding-bottom:6px !important;
+}
+.gi-advbook__pane{
+  padding:2px 2px 12px 2px !important;
+  box-sizing:border-box !important;
+  overflow:hidden !important;
+}
+.gi-advbook__footer{
+  margin-top:6px !important;
+  padding:9px 26px 2px !important;
+  position:relative;
+  z-index:18 !important;
+}
+
+/* Compact vertical rhythm on Codes (P7) & Wish Planner (P8) so bottom borders clear dashed line cleanly */
+#advpane-7 .code-row{ padding:8px 12px !important; gap:6px 10px !important; }
+#advpane-7 .codes-head{ margin-bottom:6px !important; }
+#advpane-7 .codes-foot{ margin-top:6px !important; padding-top:6px !important; }
+#advpane-7 .gi-folio-box,
+#advpane-7 .codes-card{ padding:12px 15px !important; }
+
+#advpane-8 .wish-topbar{ margin-bottom:8px !important; padding-bottom:6px !important; }
+#advpane-8 .planner-box{ padding:11px 14px !important; }
+#advpane-8 .wfield{ gap:2px !important; }
+#advpane-8 .wfield input,
+#advpane-8 .wfield select{ padding:6px 9px !important; font-size:12.5px !important; }
+#advpane-8 .wcheck{ padding:2px 0 !important; font-size:11.6px !important; }
+#advpane-8 .gi-pity-ref{ padding:7px 10px !important; margin-top:7px !important; }
+#advpane-8 .wchart{ gap:6px !important; margin-top:8px !important; }
+#advpane-8 .wchart-bar-track{ height:7px !important; }
+
+/* 3. FIX OVERLAP ON #advpane-11 (Domains / Trackers / Artifact Grader, image-122/123) */
+#advpane-11{
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:space-between !important;
+  gap:10px !important;
+}
+#advpane-11 #adv-domains-slot{
+  flex:0 0 auto !important;
+  min-height:auto !important;
+  width:100%;
+  display:block !important;
+}
+#advpane-11 #gi-companion-suite{
+  padding:11px 14px !important;
+  margin:0 !important;
+}
+#advpane-11 .comp-suite__head{
+  margin-bottom:8px !important;
+  padding-bottom:8px !important;
+  gap:8px !important;
+}
+#advpane-11 #cpane-trackers .trk-grid{
+  display:grid !important;
+  grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+  gap:9px 40px !important;
+}
+#advpane-11 #cpane-trackers .trk-card{
+  padding:8px 11px !important;
+}
+#advpane-11 #cpane-trackers .trk-card__top{
+  margin-bottom:4px !important;
+}
+#advpane-11 #cpane-trackers .trk-card__val{
+  font-size:17px !important;
+  margin:2px 0 !important;
+}
+#advpane-11 #cpane-trackers .trk-card__sub{
+  font-size:10.2px !important;
+  margin:4px 0 0 !important;
+  line-height:1.25 !important;
+}
+#advpane-11 #cpane-trackers .trk-checks{
+  gap:3px !important;
+}
+#advpane-11 #cpane-trackers .wcheck{
+  font-size:11.2px !important;
+  padding:2px 0 !important;
+  line-height:1.25 !important;
+}
+#advpane-11 #cpane-trackers .trk-card__actions{
+  margin-top:6px !important;
+}
+#advpane-11 #cpane-domains .dom-card{
+  padding:9px 11px !important;
+}
+#advpane-11 .gi-dom-extra{
+  flex:0 0 auto !important;
+  margin-top:auto !important;
+  padding-top:2px !important;
+  display:grid !important;
+  grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+  gap:42px !important;
+}
+#advpane-11 .gi-folio-box--sm{
+  padding:9px 12px !important;
+}
+#advpane-11 .gi-folio-box--sm h4{
+  margin:0 0 7px !important;
+  font-size:12.4px !important;
+}
+#advpane-11 .gi-reset-grid{
+  gap:6px !important;
+}
+#advpane-11 .gi-reset-item{
+  padding:5px 9px !important;
+  gap:1px !important;
+}
+#advpane-11 .gi-reset-item span{ font-size:8.6px !important; }
+#advpane-11 .gi-reset-item strong{ font-size:12.6px !important; line-height:1.2 !important; }
+#advpane-11 .gi-reset-item small{ font-size:9.7px !important; line-height:1.2 !important; }
+
+/* Symmetrical wide center-spine margin across ALL 2-page handbook spreads */
+@media (min-width: 961px){
+  .gi-advbook-outer .gi-book-spread,
+  .gi-advbook-outer .gi-folio-grid,
+  .gi-advbook-outer .planner-grid,
+  .gi-advbook-outer .phase-grid,
+  .gi-advbook-outer .overall-grid{
+    column-gap:44px !important;
+  }
+  .gi-advbook-outer .grader-layout{
+    column-gap:38px !important;
+  }
+}
+
+/* 4. Sculpted 3D Curved Center Book Spine, Stitched Seam & Dynamic Stacked Page Edges */
+.gi-advbook__gutter{
+  position:absolute !important;
+  top:0 !important;bottom:0 !important;left:50% !important;
+  width:108px !important;
+  transform:translateX(-50%) !important;
+  pointer-events:none !important;
+  z-index:22 !important;
+  opacity:1 !important;
+  mix-blend-mode:multiply;
+  background:linear-gradient(90deg,
+    rgba(255,255,255,0) 0%,
+    rgba(190,164,120,.04) 18%,
+    rgba(148,118,74,.11) 33%,
+    rgba(108,80,42,.20) 44%,
+    rgba(72,49,21,.34) 48.6%,
+    rgba(42,27,9,.46) 50%,
+    rgba(72,49,21,.32) 51.4%,
+    rgba(108,80,42,.18) 56%,
+    rgba(148,118,74,.10) 67%,
+    rgba(190,164,120,.035) 82%,
+    rgba(255,255,255,0) 100%) !important;
+}
+.gi-advbook-outer.is-dark-paper .gi-advbook__gutter{
+  mix-blend-mode:normal !important;
+  background:linear-gradient(90deg,
+    rgba(0,0,0,0) 0%,
+    rgba(2,5,12,.10) 24%,
+    rgba(2,5,12,.26) 42%,
+    rgba(0,0,0,.52) 48.8%,
+    rgba(0,0,0,.68) 50%,
+    rgba(0,0,0,.50) 51.2%,
+    rgba(2,5,12,.24) 58%,
+    rgba(2,5,12,.09) 76%,
+    rgba(0,0,0,0) 100%) !important;
+}
+/* Fine sewn signature cord right inside the 3D central valley */
+.gi-advbook__stitch{
+  position:absolute;
+  top:12px;bottom:14px;left:50%;
+  width:3px;
+  transform:translateX(-50%);
+  pointer-events:none;
+  z-index:23;
+  background:
+    repeating-linear-gradient(180deg,
+      rgba(255,244,218,.42) 0px,
+      rgba(255,244,218,.42) 5px,
+      rgba(56,37,14,.28) 5px,
+      rgba(56,37,14,.28) 13px);
+  box-shadow:-1px 0 0 rgba(48,30,10,.22), 1px 0 0 rgba(255,250,238,.36);
+  opacity:.55;
+}
+.gi-advbook-outer.is-dark-paper .gi-advbook__stitch{
+  background:
+    repeating-linear-gradient(180deg,
+      rgba(216,195,148,.28) 0px,
+      rgba(216,195,148,.28) 5px,
+      rgba(0,0,0,.55) 5px,
+      rgba(0,0,0,.55) 13px);
+  box-shadow:-1px 0 0 rgba(0,0,0,.65), 1px 0 0 rgba(216,195,148,.16);
+  opacity:.62;
+}
+
+/* Sculpted curved top & bottom 3D open-book spine V-dip arches + woven endband */
+.gi-spine-cap{
+  position:absolute;
+  left:50%;
+  width:152px;
+  transform:translateX(-50%);
+  pointer-events:none;
+  z-index:24;
+  display:block;
+}
+.gi-spine-cap--top{ top:-1px; height:13px; }
+.gi-spine-cap--bot{ bottom:-1px; height:13px; }
+.gi-spine-cap__hollow{ fill:#2c2017; opacity:.94; }
+.gi-spine-cap__band{ fill:#8c682b; opacity:.92; }
+.gi-spine-cap__rim{ stroke:#c8b083; stroke-width:1.4; opacity:.85; }
+.gi-advbook-outer.is-dark-paper .gi-spine-cap__hollow{ fill:#0c1018; }
+.gi-advbook-outer.is-dark-paper .gi-spine-cap__band{ fill:#6f5425; }
+.gi-advbook-outer.is-dark-paper .gi-spine-cap__rim{ stroke:#5a4b32; }
+
+/* Dynamic stacked multi-leaf cream paper block edges reacting to --stack-left / --stack-right */
+.gi-stack-edge{
+  position:absolute;
+  top:5px;
+  bottom:3px;
+  pointer-events:none;
+  z-index:5;
+  transition:width .35s cubic-bezier(.22,1,.36,1);
+}
+.gi-stack-edge--l{
+  right:100%;
+  width:var(--stack-left, 4px);
+  border-radius:4px 0 0 4px;
+  background:repeating-linear-gradient(90deg,
+    #d2c1a0 0px, #efe6d2 1.2px, #c5b08a 2.4px);
+  box-shadow:inset 2px 0 4px rgba(36,24,8,.34), -1px 2px 5px rgba(0,0,0,.28);
+}
+.gi-stack-edge--r{
+  left:100%;
+  width:var(--stack-right, 12px);
+  border-radius:0 4px 4px 0;
+  background:repeating-linear-gradient(90deg,
+    #c5b08a 0px, #efe6d2 1.2px, #d2c1a0 2.4px);
+  box-shadow:inset -2px 0 4px rgba(36,24,8,.34), 1px 2px 5px rgba(0,0,0,.28);
+}
+.gi-advbook-outer.is-dark-paper .gi-stack-edge--l,
+.gi-advbook-outer.is-dark-paper .gi-stack-edge--r{
+  background:repeating-linear-gradient(90deg,
+    #131926 0px, #35415a 1.2px, #0d121d 2.4px);
+}
+
+/* 5. True 4-Segment Cylindrical 3D Page-Turn Leaf + Deepened Cast Shadows */
+.gi-advbook-scene.is-turning{
+  perspective:2100px !important;
+  perspective-origin:50% 44% !important;
+}
+.gi-advbook__flipstage.is-active{
+  perspective:2000px !important;
+  perspective-origin:50% 45% !important;
+  transform-style:preserve-3d !important;
+  z-index:45 !important;
+}
+.gi-flip-spine-dyn{
+  position:absolute;
+  top:0;bottom:0;left:50%;
+  width:128px;
+  transform:translateX(-50%);
+  pointer-events:none;
+  z-index:6;
+  opacity:0;
+  background:radial-gradient(ellipse 50% 72% at 50% 50%,
+    rgba(22,13,4,.42) 0%,
+    rgba(38,24,8,.16) 46%,
+    transparent 82%);
+}
+.gi-flip-cast--l{ transform-origin:right center; }
+.gi-flip-cast--r{ transform-origin:left center; }
+
+.gi-leaf-seg{
+  position:absolute;
+  top:0;bottom:0;
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+.gi-leaf-seg--0{
+  width:12.5%;
+  z-index:12;
+}
+.gi-leaf-seg--1,
+.gi-leaf-seg--2,
+.gi-leaf-seg--3{
+  width:100%;
+}
+.gi-advbook__flipstage.is-dir-next .gi-leaf-seg--0{
+  left:50%;
+  transform-origin:left center;
+}
+.gi-advbook__flipstage.is-dir-next .gi-leaf-seg--1,
+.gi-advbook__flipstage.is-dir-next .gi-leaf-seg--2,
+.gi-advbook__flipstage.is-dir-next .gi-leaf-seg--3{
+  left:100%;
+  transform-origin:left center;
+}
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-seg--0{
+  left:37.5%;
+  transform-origin:right center;
+}
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-seg--1,
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-seg--2,
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-seg--3{
+  right:100%;
+  transform-origin:right center;
+}
+
+/* Sub-pixel overlap eliminates hairline cracks between curved cylindrical strips */
+.gi-leaf-seg .gi-lface{
+  position:absolute;
+  top:0;bottom:0;left:-0.35px;right:-0.35px;
+  overflow:hidden;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  background:#f6f0e2;
+}
+.gi-advbook-outer.is-dark-paper .gi-leaf-seg .gi-lface{ background:#1d2536; }
+.gi-leaf-seg .gi-lface--front{ transform:translateZ(0.25px); }
+.gi-leaf-seg .gi-lface--back{ transform:rotateY(180deg) translateZ(0.25px); }
+
+/* Crisp paper edge rim & outer-edge elevation shadow on segment 3 */
+.gi-advbook__flipstage.is-dir-next .gi-leaf-seg--3 .gi-lface--front{
+  border-right:1.5px solid #bfa77d;
+  border-radius:0 7px 7px 0;
+  box-shadow:10px 10px 26px rgba(24,14,4,.22);
+}
+.gi-advbook__flipstage.is-dir-next .gi-leaf-seg--3 .gi-lface--back{
+  border-left:1.5px solid #bfa77d;
+  border-radius:7px 0 0 7px;
+  box-shadow:-10px 10px 26px rgba(24,14,4,.22);
+}
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-seg--3 .gi-lface--front{
+  border-left:1.5px solid #bfa77d;
+  border-radius:7px 0 0 7px;
+  box-shadow:-10px 10px 26px rgba(24,14,4,.22);
+}
+.gi-advbook__flipstage.is-dir-prev .gi-leaf-seg--3 .gi-lface--back{
+  border-right:1.5px solid #bfa77d;
+  border-radius:0 7px 7px 0;
+  box-shadow:10px 10px 26px rgba(24,14,4,.22);
+}
+
+/* Directional cosine-lit specular highlights for both front & back cylindrical faces */
+.gi-lsheen--f{
+  transform:translateZ(0.65px);
+  background:linear-gradient(90deg,
+    rgba(52,34,12,.22) 0%,
+    rgba(255,253,246,.52) 48%,
+    rgba(52,34,12,.14) 100%);
+}
+.gi-lsheen--b{
+  transform:rotateY(180deg) translateZ(0.65px);
+  background:linear-gradient(90deg,
+    rgba(52,34,12,.16) 0%,
+    rgba(255,253,246,.48) 52%,
+    rgba(52,34,12,.24) 100%);
+}
+.gi-advbook-outer.is-dark-paper .gi-lsheen--f,
+.gi-advbook-outer.is-dark-paper .gi-lsheen--b{
+  background:linear-gradient(90deg,
+    rgba(0,0,0,.44) 0%,
+    rgba(182,210,255,.16) 50%,
+    rgba(0,0,0,.40) 100%);
+}
+
+/* Refined interactive dog-ear corner curl on hover */
+.gi-page-curl{
+  width:34px !important;
+  height:34px !important;
+  z-index:26 !important;
+  transition:width .24s cubic-bezier(.22,1,.36,1), height .24s cubic-bezier(.22,1,.36,1), filter .24s ease !important;
+}
+.gi-page-curl--next{
+  border-radius:0 0 10px 0 !important;
+  background:linear-gradient(135deg,
+    transparent 47%,
+    rgba(58,38,14,.28) 49.5%,
+    #d9c7a4 51.5%,
+    #f6efdf 62%,
+    #fffdf7 74%,
+    #e5d6b7 100%) !important;
+}
+.gi-page-curl--prev{
+  border-radius:0 0 0 10px !important;
+  background:linear-gradient(225deg,
+    transparent 47%,
+    rgba(58,38,14,.28) 49.5%,
+    #d9c7a4 51.5%,
+    #f6efdf 62%,
+    #fffdf7 74%,
+    #e5d6b7 100%) !important;
+}
+.gi-page-curl:hover{
+  width:52px !important;
+  height:52px !important;
+  filter:drop-shadow(0 -3px 8px rgba(36,22,8,.34)) !important;
+}
+
+/* Mobile & narrow tablet (single-column layout): unlock height cleanly, hide center spine notch */
+@media (max-width: 960px){
+  .gi-advbook__sheet{
+    height:auto !important;
+    min-height:560px !important;
+    max-height:none !important;
+    padding:16px 14px 14px !important;
+    background:#f6f1e4 !important;
+  }
+  .gi-advbook-outer.is-dark-paper .gi-advbook__sheet{
+    background:#1e2638 !important;
+  }
+  .gi-advbook__pane{
+    overflow:visible !important;
+    padding-bottom:8px !important;
+  }
+  .gi-advbook__gutter,
+  .gi-advbook__stitch,
+  .gi-spine-cap,
+  .gi-stack-edge{
+    display:none !important;
+  }
+  #advpane-11 #cpane-trackers .trk-grid,
+  #advpane-11 .gi-dom-extra{
+    grid-template-columns:1fr !important;
+    gap:10px !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -11965,27 +12518,57 @@ html[data-theme="dawn"] .skirk-manifesto::after{ color:rgba(130,96,36,.09); }
           <div class="gi-advbook__ribbon" id="gi-advbook-ribbon" aria-hidden="true"></div>
 
           <div class="gi-advbook__sheet" id="gi-advbook-sheet">
-            <div class="gi-advbook__gutter" aria-hidden="true"></div>
+            <!-- Sculpted 3D Open-Book Spine Valley, Sewn Thread & Arched Endband Caps -->
+            <div class="gi-advbook__gutter" id="gi-advbook-gutter" aria-hidden="true"></div>
+            <div class="gi-advbook__stitch" aria-hidden="true"></div>
+            <svg class="gi-spine-cap gi-spine-cap--top" viewBox="0 0 140 16" preserveAspectRatio="none" aria-hidden="true">
+              <path class="gi-spine-cap__hollow" d="M0,0 C34,0 56,5 70,13 C84,5 106,0 140,0 Z"/>
+              <path class="gi-spine-cap__band" d="M46,1 C56,4 64,9 70,13 C76,9 84,4 94,1 L94,0 L46,0 Z"/>
+              <path class="gi-spine-cap__rim" d="M6,0.6 C38,1.2 58,6 70,13.2 C82,6 102,1.2 134,0.6" fill="none"/>
+            </svg>
+            <svg class="gi-spine-cap gi-spine-cap--bot" viewBox="0 0 140 18" preserveAspectRatio="none" aria-hidden="true">
+              <path class="gi-spine-cap__hollow" d="M0,18 C34,18 56,12 70,3 C84,12 106,18 140,18 Z"/>
+              <path class="gi-spine-cap__band" d="M44,17 C55,13 64,8 70,3 C76,8 85,13 96,17 L96,18 L44,18 Z"/>
+              <path class="gi-spine-cap__rim" d="M4,17.2 C36,16.4 58,11 70,3.2 C82,11 104,16.4 136,17.2" fill="none"/>
+            </svg>
+            <!-- Stacked curved left/right dynamic page-block edges -->
+            <div class="gi-stack-edge gi-stack-edge--l" aria-hidden="true"></div>
+            <div class="gi-stack-edge gi-stack-edge--r" aria-hidden="true"></div>
 
-            <!-- Interactive rAF Compound-Hinge Flexible 3D Book Flip Stage -->
+            <!-- Interactive rAF 4-Segment Cylindrical Curved 3D Book Flip Stage -->
             <div class="gi-advbook__flipstage" id="gi-advbook-flipstage" aria-hidden="true">
               <div class="gi-flip-underlay gi-flip-underlay--l" id="gi-flip-under-l"></div>
               <div class="gi-flip-underlay gi-flip-underlay--r" id="gi-flip-under-r"></div>
               <div class="gi-flip-cast gi-flip-cast--l" id="gi-flip-cast-l"></div>
               <div class="gi-flip-cast gi-flip-cast--r" id="gi-flip-cast-r"></div>
+              <div class="gi-flip-spine-dyn" id="gi-flip-spine-dyn"></div>
               <!-- Lightweight parchment riffle leaves for multi-page chapter jumps -->
               <div class="gi-riffle" id="gi-riffle-1" hidden></div>
               <div class="gi-riffle" id="gi-riffle-2" hidden></div>
               <div class="gi-riffle" id="gi-riffle-3" hidden></div>
-              <!-- Compound-hinged flexible 2-segment real-content curved page leaf -->
-              <div class="gi-leaf-inner" id="gi-leaf-inner">
-                <div class="gi-lface gi-lface--front" id="gi-lf-in-f"></div>
-                <div class="gi-lface gi-lface--back" id="gi-lf-in-b"></div>
-                <div class="gi-lsheen" id="gi-lsheen-in"></div>
-                <div class="gi-leaf-outer" id="gi-leaf-outer">
-                  <div class="gi-lface gi-lface--front" id="gi-lf-out-f"></div>
-                  <div class="gi-lface gi-lface--back" id="gi-lf-out-b"></div>
-                  <div class="gi-lsheen" id="gi-lsheen-out"></div>
+              <!-- True 4-segment nested flexible cylindrical 3D curved page leaf -->
+              <div class="gi-leaf-seg gi-leaf-seg--0" id="gi-leaf-s0">
+                <div class="gi-lface gi-lface--front" id="gi-lf-0-f"></div>
+                <div class="gi-lface gi-lface--back" id="gi-lf-0-b"></div>
+                <div class="gi-lsheen gi-lsheen--f" id="gi-ls-0-f"></div>
+                <div class="gi-lsheen gi-lsheen--b" id="gi-ls-0-b"></div>
+                <div class="gi-leaf-seg gi-leaf-seg--1" id="gi-leaf-s1">
+                  <div class="gi-lface gi-lface--front" id="gi-lf-1-f"></div>
+                  <div class="gi-lface gi-lface--back" id="gi-lf-1-b"></div>
+                  <div class="gi-lsheen gi-lsheen--f" id="gi-ls-1-f"></div>
+                  <div class="gi-lsheen gi-lsheen--b" id="gi-ls-1-b"></div>
+                  <div class="gi-leaf-seg gi-leaf-seg--2" id="gi-leaf-s2">
+                    <div class="gi-lface gi-lface--front" id="gi-lf-2-f"></div>
+                    <div class="gi-lface gi-lface--back" id="gi-lf-2-b"></div>
+                    <div class="gi-lsheen gi-lsheen--f" id="gi-ls-2-f"></div>
+                    <div class="gi-lsheen gi-lsheen--b" id="gi-ls-2-b"></div>
+                    <div class="gi-leaf-seg gi-leaf-seg--3" id="gi-leaf-s3">
+                      <div class="gi-lface gi-lface--front" id="gi-lf-3-f"></div>
+                      <div class="gi-lface gi-lface--back" id="gi-lf-3-b"></div>
+                      <div class="gi-lsheen gi-lsheen--f" id="gi-ls-3-f"></div>
+                      <div class="gi-lsheen gi-lsheen--b" id="gi-ls-3-b"></div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -24392,14 +24975,13 @@ const CONFIG = {
     const underR = $('gi-flip-under-r');
     const castL = $('gi-flip-cast-l');
     const castR = $('gi-flip-cast-r');
-    const leafInner = $('gi-leaf-inner');
-    const leafOuter = $('gi-leaf-outer');
-    const lfInF = $('gi-lf-in-f');
-    const lfInB = $('gi-lf-in-b');
-    const lfOutF = $('gi-lf-out-f');
-    const lfOutB = $('gi-lf-out-b');
-    const sheenIn = $('gi-lsheen-in');
-    const sheenOut = $('gi-lsheen-out');
+    const spineDyn = $('gi-flip-spine-dyn');
+    const leafSegs = [0, 1, 2, 3].map((i) => $('gi-leaf-s' + i));
+    const leafFronts = [0, 1, 2, 3].map((i) => $('gi-lf-' + i + '-f'));
+    const leafBacks = [0, 1, 2, 3].map((i) => $('gi-lf-' + i + '-b'));
+    const sheenF = [0, 1, 2, 3].map((i) => $('gi-ls-' + i + '-f'));
+    const sheenB = [0, 1, 2, 3].map((i) => $('gi-ls-' + i + '-b'));
+    const hasLeafChain = leafSegs.every(Boolean);
     const riffles = [$('gi-riffle-1'), $('gi-riffle-2'), $('gi-riffle-3')].filter(Boolean);
     const curlPrev = $('adv-curl-prev');
     const curlNext = $('adv-curl-next');
@@ -24531,46 +25113,66 @@ const CONFIG = {
       if (cover && cover.style) cover.style.transform = '';
       if (ribbon && ribbon.style) ribbon.style.transform = '';
       if (deskShadow && deskShadow.style) { deskShadow.style.transform = ''; deskShadow.style.opacity = ''; }
-      if (leafInner && leafInner.style) leafInner.style.transform = '';
-      if (leafOuter && leafOuter.style) leafOuter.style.transform = '';
+      if (spineDyn && spineDyn.style) spineDyn.style.opacity = '0';
+      leafSegs.forEach((seg) => { if (seg && seg.style) seg.style.transform = ''; });
+      sheenF.forEach((sh) => { if (sh && sh.style) sh.style.opacity = '0'; });
+      sheenB.forEach((sh) => { if (sh && sh.style) sh.style.opacity = '0'; });
+      if (castL && castL.style) { castL.style.opacity = '0'; castL.style.transform = ''; }
+      if (castR && castR.style) { castR.style.opacity = '0'; castR.style.transform = ''; }
       riffles.forEach((r) => { r.hidden = true; if (r.style) r.style.transform = ''; });
+    }
+
+    function syncFlipStageBounds() {
+      if (!flipStage || !bodyEl || !sheet || !flipStage.style) return;
+      const bw = bodyEl.offsetWidth || 0;
+      const bh = bodyEl.offsetHeight || 0;
+      if (bw > 0 && bh > 0) {
+        flipStage.style.top = (bodyEl.offsetTop || 58) + 'px';
+        flipStage.style.left = (bodyEl.offsetLeft || 24) + 'px';
+        flipStage.style.width = bw + 'px';
+        flipStage.style.height = bh + 'px';
+        flipStage.style.right = 'auto';
+        flipStage.style.bottom = 'auto';
+      }
     }
 
     function teardownStage() {
       if (scene) scene.classList.remove('is-turning');
       if (flipStage) flipStage.classList.remove('is-active', 'is-dir-next', 'is-dir-prev');
       if (bodyEl) bodyEl.classList.remove('is-flipping');
-      [underL, underR, lfInF, lfInB, lfOutF, lfOutB].forEach((el) => { if (el) el.innerHTML = ''; });
+      [underL, underR, ...leafFronts, ...leafBacks].forEach((el) => { if (el) el.innerHTML = ''; });
       clearMovingTransforms();
     }
 
     function prepareStage(dir, fromIdx, toIdx, riffleCount) {
-      if (!flipStage || !leafInner || !leafOuter) return false;
+      if (!flipStage || !hasLeafChain) return false;
+      syncFlipStageBounds();
       if (scene) scene.classList.add('is-turning');
       flipStage.classList.remove('is-dir-next', 'is-dir-prev');
       flipStage.classList.add('is-active', dir === 'next' ? 'is-dir-next' : 'is-dir-prev');
       if (bodyEl) bodyEl.classList.add('is-flipping');
 
       if (dir === 'next') {
-        // Stationary left = outgoing left half; stationary right = incoming right half (revealed underneath!)
+        // Stationary left = outgoing [0..50%]; right = incoming [50..100%] revealed underneath
         fillSlice(underL, fromIdx, 0, 200);
         fillSlice(underR, toIdx, -100, 200);
-        // Inner segment (50%..75% of full spread): 25% total width -> pane width = 400%
-        fillSlice(lfInF, fromIdx, -200, 400);
-        fillSlice(lfInB, toIdx, -100, 400);
-        // Outer curled flap (75%..100% of full spread)
-        fillSlice(lfOutF, fromIdx, -300, 400);
-        fillSlice(lfOutB, toIdx, 0, 400);
+        // 4 seamless 12.5% segments (pane width = 800%) forming a smooth cylindrical arc
+        const fOff = [-400, -500, -600, -700];
+        const bOff = [-300, -200, -100, 0];
+        for (let i = 0; i < 4; i++) {
+          fillSlice(leafFronts[i], fromIdx, fOff[i], 800);
+          fillSlice(leafBacks[i], toIdx, bOff[i], 800);
+        }
       } else {
-        // Reverse turn (Left -> Right): stationary left = incoming left half; right = outgoing right half
+        // Reverse turn (Left -> Right): stationary left = incoming [0..50%]; right = outgoing [50..100%]
         fillSlice(underL, toIdx, 0, 200);
         fillSlice(underR, fromIdx, -100, 200);
-        // Inner segment (25%..50% of full spread)
-        fillSlice(lfInF, fromIdx, -100, 400);
-        fillSlice(lfInB, toIdx, -200, 400);
-        // Outer curled flap (0%..25% of full spread)
-        fillSlice(lfOutF, fromIdx, 0, 400);
-        fillSlice(lfOutB, toIdx, -300, 400);
+        const fOff = [-300, -200, -100, 0];
+        const bOff = [-400, -500, -600, -700];
+        for (let i = 0; i < 4; i++) {
+          fillSlice(leafFronts[i], fromIdx, fOff[i], 800);
+          fillSlice(leafBacks[i], toIdx, bOff[i], 800);
+        }
       }
 
       riffles.forEach((r, i) => {
@@ -24584,61 +25186,83 @@ const CONFIG = {
     function renderFlipFrame(dir, p, riffleCount) {
       const clamped = Math.max(0, Math.min(1, p));
       const sign = dir === 'next' ? -1 : 1;
-      const arch = Math.sin(Math.PI * clamped);          // 0 -> 1 -> 0 smoothly
-      const dragBend = Math.sin(Math.PI * clamped * 1.45) * Math.sin(Math.PI * clamped); // trails lifting edge, then kisses down!
+      const arch = Math.sin(Math.PI * clamped);
+      // Graceful S-curve wave: trails behind on lift, bows across spine, kisses flat on landing (exact 0 at p=0 & p=1!)
+      const lagWave = Math.sin(Math.PI * clamped) * Math.cos(Math.PI * clamped * 0.72);
+      const kissWave = Math.sin(Math.PI * clamped) * Math.pow(clamped, 1.8) * (1 - clamped);
 
-      const mainDeg = sign * 180 * clamped;
-      const outerBendDeg = -sign * (dragBend * 28 + arch * 10); // authentic supple paper bend!
-      const liftZ = arch * 26;
-      const pitchX = arch * 2.2;
+      const deg0 = sign * (180 * clamped - arch * 14);
+      const deg1 = -sign * (lagWave * 10.5 + arch * 7.5);
+      const deg2 = -sign * (lagWave * 14.0 + arch * 8.0);
+      const deg3 = -sign * (lagWave * 16.5 + arch * 5.0 - kissWave * 42);
+      const liftZ = Math.pow(arch, 0.85) * 32;
+      const pitchX = arch * 2.8 * (1 - 0.35 * clamped);
 
-      if (leafInner && leafInner.style) {
-        leafInner.style.transform = 'translateZ(' + liftZ.toFixed(1) + 'px) rotateX(' + pitchX.toFixed(2) + 'deg) rotateY(' + mainDeg.toFixed(2) + 'deg)';
+      if (leafSegs[0] && leafSegs[0].style) {
+        leafSegs[0].style.transform = 'translateZ(' + liftZ.toFixed(2) + 'px) rotateX(' + pitchX.toFixed(2) + 'deg) rotateY(' + deg0.toFixed(2) + 'deg)';
       }
-      if (leafOuter && leafOuter.style) {
-        leafOuter.style.transform = 'rotateY(' + outerBendDeg.toFixed(2) + 'deg)';
+      if (leafSegs[1] && leafSegs[1].style) leafSegs[1].style.transform = 'rotateY(' + deg1.toFixed(2) + 'deg)';
+      if (leafSegs[2] && leafSegs[2].style) leafSegs[2].style.transform = 'rotateY(' + deg2.toFixed(2) + 'deg)';
+      if (leafSegs[3] && leafSegs[3].style) leafSegs[3].style.transform = 'rotateY(' + deg3.toFixed(2) + 'deg)';
+
+      // Progressive cosine-lit curved sheen across all 4 front & back strips
+      const frontVis = Math.max(0, Math.cos(Math.PI * clamped * 0.92));
+      const backVis = Math.max(0, -Math.cos(Math.PI * Math.min(1, clamped * 1.04)));
+      const weights = [0.28, 0.46, 0.62, 0.52];
+      for (let i = 0; i < 4; i++) {
+        if (sheenF[i] && sheenF[i].style) sheenF[i].style.opacity = (arch * weights[i] * (0.35 + 0.65 * frontVis)).toFixed(3);
+        if (sheenB[i] && sheenB[i].style) sheenB[i].style.opacity = (arch * weights[i] * (0.35 + 0.65 * backVis)).toFixed(3);
       }
 
-      // Dynamic curvature sheen across inner & outer flexible halves
-      const sheenAlpha = (arch * 0.44).toFixed(3);
-      if (sheenIn && sheenIn.style) sheenIn.style.opacity = sheenAlpha;
-      if (sheenOut && sheenOut.style) sheenOut.style.opacity = (arch * 0.62).toFixed(3);
+      // Dynamic deepening central 3D spine valley + sweeping contact umbra on base spreads
+      if (spineDyn && spineDyn.style) spineDyn.style.opacity = (arch * 0.85).toFixed(3);
+      const sScaleR = 0.35 + (1 - clamped) * 0.65;
+      const sScaleL = 0.35 + clamped * 0.65;
+      const shadowL = dir === 'next' ? Math.max(0, (clamped - 0.12) * arch * 0.95) : Math.max(0, (1 - clamped * 0.85) * arch * 0.95);
+      const shadowR = dir === 'next' ? Math.max(0, (1 - clamped * 0.85) * arch * 0.95) : Math.max(0, (clamped - 0.12) * arch * 0.95);
+      if (castL && castL.style) {
+        castL.style.opacity = shadowL.toFixed(3);
+        castL.style.transform = 'scaleX(' + (dir === 'next' ? sScaleL : sScaleR).toFixed(3) + ')';
+      }
+      if (castR && castR.style) {
+        castR.style.opacity = shadowR.toFixed(3);
+        castR.style.transform = 'scaleX(' + (dir === 'next' ? sScaleR : sScaleL).toFixed(3) + ')';
+      }
 
-      // Dynamic cast shadows sweeping across left & right base pages
-      const shadowL = dir === 'next' ? Math.max(0, (clamped - 0.18) * arch * 0.85) : Math.max(0, (1 - clamped) * arch * 0.9);
-      const shadowR = dir === 'next' ? Math.max(0, (1 - clamped) * arch * 0.9) : Math.max(0, (clamped - 0.18) * arch * 0.85);
-      if (castL && castL.style) castL.style.opacity = shadowL.toFixed(3);
-      if (castR && castR.style) castR.style.opacity = shadowR.toFixed(3);
-
-      // MOVING BOOK: Whole leather hardcover breathes, tilts & shifts weight across the desk!
-      const bookTiltY = sign * arch * 2.1 * (clamped < 0.5 ? 1 : -0.55);
-      const bookTiltX = arch * 2.2;
-      const bookLiftY = -arch * 4;
-      const bookScale = 1 + arch * 0.005;
+      // MOVING BOOK: Whole leather hardcover breathes, counter-balances & shifts weight across the desk!
+      const shiftWeight = Math.sin(Math.PI * clamped * 2) * 0.55;
+      const bookTiltY = sign * (arch * 1.9 + shiftWeight * 1.6);
+      const bookTiltX = arch * 2.8;
+      const bookLiftY = -arch * 5.5;
+      const bookShiftX = -sign * arch * 4.5;
+      const bookScale = 1 + arch * 0.0075;
       if (cover && cover.style) {
-        cover.style.transform = 'translateY(' + bookLiftY.toFixed(2) + 'px) rotateX(' + bookTiltX.toFixed(2) + 'deg) rotateY(' + bookTiltY.toFixed(2) + 'deg) scale(' + bookScale.toFixed(4) + ')';
+        cover.style.transform =
+          'translate3d(' + bookShiftX.toFixed(2) + 'px,' + bookLiftY.toFixed(2) + 'px,0) ' +
+          'rotateX(' + bookTiltX.toFixed(2) + 'deg) rotateY(' + bookTiltY.toFixed(2) + 'deg) ' +
+          'scale(' + bookScale.toFixed(4) + ')';
       }
       if (deskShadow && deskShadow.style) {
-        const dx = -sign * arch * 16;
-        deskShadow.style.transform = 'translateX(' + dx.toFixed(1) + 'px) scale(' + (1 + arch * 0.025).toFixed(4) + ')';
-        deskShadow.style.opacity = (0.52 + arch * 0.28).toFixed(3);
+        const dx = -sign * arch * 22;
+        deskShadow.style.transform = 'translateX(' + dx.toFixed(1) + 'px) scale(' + (1 + arch * 0.038).toFixed(4) + ')';
+        deskShadow.style.opacity = (0.52 + arch * 0.34).toFixed(3);
       }
-      // Subtle silk ribbon breeze sway!
+      // Natural silk bookmark ribbon breeze sway trailing the page wave
       if (ribbon && ribbon.style) {
-        const sway = sign * Math.sin(Math.PI * clamped * 1.6) * 7.5;
+        const sway = sign * Math.sin(Math.PI * clamped * 1.85) * 9.5;
         ribbon.style.transform = 'translateX(-50%) rotate(' + sway.toFixed(2) + 'deg)';
       }
 
-      // Lightweight trailing riffle sheets on multi-page jumps
+      // Cascading curved riffle sheets on multi-page chapter jumps
       for (let i = 0; i < riffles.length; i++) {
         const r = riffles[i];
         if (i >= riffleCount) continue;
-        const offset = (i + 1) * 0.11;
+        const offset = (i + 1) * 0.095;
         const rp = Math.max(0, Math.min(1, (clamped - offset) / (1 - offset)));
         const rArch = Math.sin(Math.PI * rp);
         if (r.style) {
-          r.style.opacity = (rArch * 0.88).toFixed(3);
-          r.style.transform = 'translateZ(' + (rArch * 14).toFixed(1) + 'px) rotateY(' + (sign * 180 * rp).toFixed(1) + 'deg)';
+          r.style.opacity = (rArch * 0.92).toFixed(3);
+          r.style.transform = 'translateZ(' + (rArch * (18 - i * 3)).toFixed(1) + 'px) rotateX(' + (rArch * 1.4).toFixed(2) + 'deg) rotateY(' + (sign * 180 * rp).toFixed(1) + 'deg)';
         }
       }
     }
@@ -24704,13 +25328,13 @@ const CONFIG = {
       current = clamped;
 
       const reduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const shouldFlip = Boolean(dir && opts.animate !== false && !reduced && flipStage && leafInner && leafOuter);
+      const shouldFlip = Boolean(dir && opts.animate !== false && !reduced && flipStage && hasLeafChain);
 
       if (shouldFlip) {
         const riffleCount = delta >= 4 ? 3 : (delta >= 2 ? 2 : 0);
         prepareStage(dir, prevIdx, current, riffleCount);
         applyPageDOM(current);
-        runTurnAnimation(dir, prevIdx, current, 0, 1, riffleCount ? 780 : 660, riffleCount);
+        runTurnAnimation(dir, prevIdx, current, 0, 1, riffleCount ? 840 : 720, riffleCount);
       } else {
         teardownStage();
         applyPageDOM(current);
