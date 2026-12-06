@@ -1,0 +1,237 @@
+  (function initSiteChromePR41() {
+    const encSvg = (svg) => 'data:image/svg+xml,' + svg
+      .replace(/\s+/g, ' ').trim()
+      .replace(/#/g, '%23').replace(/"/g, '%22').replace(/</g, '%3C').replace(/>/g, '%3E');
+
+    const PAGE_CHROME = {
+      genshin: {
+        themeColor: '#12192b',
+        badge: 'Teyvat Live Station',
+        fav: encSvg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#141e34"/><stop offset="100%" stop-color="#090d18"/></linearGradient><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff0c2"/><stop offset="100%" stop-color="#b99346"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#g)"/><polygon points="32,8 56,32 32,56 8,32" fill="none" stroke="url(#a)" stroke-width="2.5"/><path d="M32 14L36.2 27.8L50 32L36.2 36.2L32 50L27.8 36.2L14 32L27.8 27.8Z" fill="url(#a)"/><circle cx="32" cy="32" r="4" fill="#0d1424"/></svg>')
+      },
+      skirk: {
+        themeColor: '#070b16',
+        badge: 'Abyssal Rift · Skirk Showcase',
+        fav: encSvg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0a1329"/><stop offset="100%" stop-color="#170f2e"/></linearGradient><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#86e2ff"/><stop offset="100%" stop-color="#b29eff"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#g)"/><circle cx="32" cy="32" r="22" fill="none" stroke="url(#a)" stroke-width="2" stroke-dasharray="10 4"/><path d="M32 7L37 26L57 32L37 38L32 57L27 38L7 32L27 26Z" fill="url(#a)"/><circle cx="32" cy="32" r="4.5" fill="#070b16"/></svg>')
+      },
+      asta: {
+        themeColor: '#070608',
+        badge: 'Black Clover Archive · bclover.jp Tribute',
+        fav: encSvg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="6" fill="#080507"/><rect x="3" y="3" width="58" height="58" rx="4" fill="none" stroke="#d8b34c" stroke-width="2.6"/><rect x="0" y="0" width="64" height="6" fill="#C40002"/><g transform="translate(32 34) scale(1.9) translate(-12 -12)" fill="#C40002" stroke="#f5d98a" stroke-width=".6"><path d="M12 11.4c-1.1-2.8-3.4-5.2-1.8-7.4 1-1.3 2.6-1.3 3.6 0 1.6 2.2-.7 4.6-1.8 7.4zm.5.4c2.8-1 5.6-2.5 7.4-.3 1 1.3.5 3-1 3.5-2.5.8-4.2-2-6.4-3.2zm-.2.7c2 2.2 3.8 5 1.8 7-1.2 1.1-3 .7-3.4-.9-.6-2.2 1.2-4 1.6-6.1zm-.7 0c.2 2.2-1.4 4.7-3.6 4.4-1.6-.2-2.6-1.8-2-3.3.9-2.2 3.5-1.6 5.6-1.1zm-.1-.7c-2.6-.7-5.9-1.2-6.4-3.7-.3-1.6 1-3 2.6-2.8 2.4.3 2.8 3.6 3.8 6.5z"/></g></svg>')
+      },
+      dontoliver: {
+        themeColor: '#0b0d11',
+        badge: 'Don Toliver · NITROUS (2026)',
+        fav: encSvg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#111214"/><rect x="4" y="4" width="56" height="56" rx="7" fill="none" stroke="#f4d03f" stroke-width="2.5"/><path d="M16 49L23 15h8.2l8.1 22.4L44 15h7L44 49h-8l-8.2-22.8L23 49H16z" fill="#ffffff"/><circle cx="52" cy="12" r="4" fill="#0a2288"/></svg>')
+      },
+      etherealmber: {
+        themeColor: '#09090b',
+        badge: 'Etherealmber · Swiss Commerce Engine',
+        fav: encSvg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#09090b"/><rect x="5" y="5" width="54" height="54" fill="none" stroke="#ffffff" stroke-width="2.4"/><path d="M20 18H44V24H27V29H41V35H27V40H44V46H20Z" fill="#ffffff"/></svg>')
+      }
+    };
+
+    window.__applyPageChrome = function applyPageChrome(pageKey) {
+      const key = PAGE_CHROME[pageKey] ? pageKey : 'genshin';
+      const meta = PAGE_CHROME[key];
+      if (document.documentElement) document.documentElement.setAttribute('data-page', key);
+      const fav = document.getElementById('site-favicon');
+      if (fav) fav.setAttribute('href', meta.fav);
+      const sFav = document.getElementById('site-shortcut-icon');
+      if (sFav) sFav.setAttribute('href', meta.fav);
+      const pill = document.getElementById('footer-service-pill');
+      if (pill) pill.textContent = meta.badge;
+      const brandEl = document.querySelector('header.nav#site-nav .brand--teyvat');
+      const shortNames = { genshin: 'GENSHIN', skirk: 'SKIRK', asta: 'ASTA', dontoliver: 'NITROUS', etherealmber: 'ETHEREAL' };
+      if (brandEl) brandEl.setAttribute('data-active-label', shortNames[key] || key.toUpperCase());
+      const introBtn = document.getElementById('replay-loader-btn');
+      const introTips = {
+        genshin: 'Replay Genshin Impact white loading screen',
+        skirk: 'Replay Skirk Havoc: Ruin void-shatter intro',
+        asta: 'Replay Black Clover Asta × Liebe anime cut-in intro (w/ Unite VO)',
+        dontoliver: 'Replay Don Toliver NITROUS pressurized intro',
+        etherealmber: 'Replay Etherealmber Atlas Commerce lockup'
+      };
+      if (introBtn) introBtn.setAttribute('data-tip', introTips[key] || 'Replay intro');
+      if (typeof window.__syncThemeLabels === 'function') window.__syncThemeLabels();
+    };
+
+    window.__syncThemeLabels = function syncThemeLabels() {
+      const key = (document.documentElement && document.documentElement.getAttribute('data-page')) || 'genshin';
+      const isDawn = Boolean(document.documentElement && document.documentElement.getAttribute('data-theme') === 'dawn');
+      const pairs = {
+        genshin:      { toLight: 'Dawn',  toDark: 'Night',    lightBg: '#f6f1e4', darkBg: '#12192b' },
+        skirk:        { toLight: 'Frost', toDark: 'Abyss',    lightBg: '#eaf4fc', darkBg: '#070b16' },
+        asta:         { toLight: 'Manga', toDark: 'Grimoire', lightBg: '#f6f1e6', darkBg: '#070608' },
+        dontoliver:   { toLight: 'Garage', toDark: 'Studio',  lightBg: '#0b0d11', darkBg: '#c2c3be' },
+        etherealmber: { toLight: 'Light', toDark: 'Noir',     lightBg: '#fafafa', darkBg: '#09090b' }
+      };
+      const cfg = pairs[key] || pairs.genshin;
+      const lbl = document.getElementById('theme-toggle-lbl');
+      if (lbl) lbl.textContent = isDawn ? cfg.toDark : cfg.toLight;
+      const tBtn = document.getElementById('theme-toggle-btn');
+      if (tBtn) tBtn.setAttribute('data-tip', 'Switch to ' + (isDawn ? cfg.toDark : cfg.toLight) + ' mode (' + key + ' theme)');
+      const tc = document.querySelector('meta[name="theme-color"]');
+      if (tc) tc.setAttribute('content', isDawn ? cfg.lightBg : cfg.darkBg);
+    };
+
+    // Sync initial chrome based on selected tab or hash
+    const activeTab = document.querySelector('[data-page-tab][aria-selected="true"]');
+    const initKey = (activeTab && activeTab.getAttribute('data-page-tab')) ||
+      ((/^#(skirk|why-skirk)/i.test(location.hash) && 'skirk') ||
+       (/^#(asta|black-clover|liebe)/i.test(location.hash) && 'asta') ||
+       (/^#atlas/i.test(location.hash) && 'atlas') ||
+       (/^#ethereal/i.test(location.hash) && 'etherealmber') || 'genshin');
+    window.__applyPageChrome(initKey);
+
+    // Custom In-Page Dialog API (zero native alert / confirm / prompt)
+    const dlg = document.getElementById('site-app-dialog');
+    const dlgTitle = document.getElementById('app-dlg-title');
+    const dlgMsg = document.getElementById('app-dlg-msg');
+    const dlgInput = document.getElementById('app-dlg-input');
+    const dlgOk = document.getElementById('app-dlg-ok');
+    const dlgCancel = document.getElementById('app-dlg-cancel');
+    const dlgClose = document.getElementById('app-dlg-close');
+    let dlgResolve = null;
+    let dlgMode = 'alert';
+
+    const closeDlg = (val) => {
+      if (!dlg) return;
+      dlg.hidden = true;
+      const fn = dlgResolve;
+      dlgResolve = null;
+      if (fn) fn(val);
+    };
+    const openDlg = (mode, opts) => new Promise((resolve) => {
+      if (!dlg) { resolve(mode === 'confirm' ? false : null); return; }
+      if (dlgResolve) closeDlg(dlgMode === 'confirm' ? false : null);
+      dlgMode = mode;
+      dlgResolve = resolve;
+      const o = typeof opts === 'string' ? { message: opts } : (opts || {});
+      if (dlgTitle) dlgTitle.textContent = o.title || (mode === 'prompt' ? 'Enter Value' : mode === 'confirm' ? 'Confirm Action' : 'Notice');
+      if (dlgMsg) dlgMsg.textContent = o.message || '';
+      if (dlgInput) {
+        dlgInput.hidden = mode !== 'prompt';
+        dlgInput.value = o.defaultValue || '';
+        dlgInput.placeholder = o.placeholder || '';
+      }
+      if (dlgCancel) {
+        dlgCancel.hidden = mode === 'alert';
+        dlgCancel.textContent = o.cancelText || 'Cancel';
+      }
+      if (dlgOk) {
+        dlgOk.textContent = o.okText || (mode === 'alert' ? 'OK' : 'Confirm');
+        dlgOk.classList.toggle('app-dlg__btn--danger', Boolean(o.danger));
+      }
+      dlg.hidden = false;
+      setTimeout(() => {
+        if (mode === 'prompt' && dlgInput && dlgInput.focus) {
+          dlgInput.focus();
+          if (dlgInput.select) dlgInput.select();
+        } else if (dlgOk && dlgOk.focus) {
+          dlgOk.focus();
+        }
+      }, 15);
+    });
+
+    if (dlgOk) dlgOk.addEventListener('click', () => {
+      if (dlgMode === 'prompt') closeDlg(dlgInput ? dlgInput.value : '');
+      else if (dlgMode === 'confirm') closeDlg(true);
+      else closeDlg(true);
+    });
+    if (dlgCancel) dlgCancel.addEventListener('click', () => closeDlg(dlgMode === 'confirm' ? false : null));
+    if (dlgClose) dlgClose.addEventListener('click', () => closeDlg(dlgMode === 'confirm' ? false : null));
+    if (dlg) dlg.addEventListener('click', (e) => { if (e.target === dlg) closeDlg(dlgMode === 'confirm' ? false : null); });
+    if (dlgInput) dlgInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); closeDlg(dlgInput.value); }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && dlg && !dlg.hidden) closeDlg(dlgMode === 'confirm' ? false : null);
+    });
+
+    window.__appDialog = {
+      alert: (opts) => openDlg('alert', opts),
+      confirm: (opts) => openDlg('confirm', opts),
+      prompt: (opts) => openDlg('prompt', opts)
+    };
+
+    // Custom Floating Tooltip Engine — auto-converts native title="" to data-tip=""
+    const tipEl = document.getElementById('site-custom-tip');
+    let tipTarget = null;
+    const stripNativeTitle = (node) => {
+      if (!node || !node.getAttribute) return '';
+      const t = node.getAttribute('title');
+      if (t) {
+        node.setAttribute('data-tip', t);
+        node.removeAttribute('title');
+      }
+      return node.getAttribute('data-tip') || '';
+    };
+    // Convert initial DOM title attributes (skip <iframe title> / <svg title> accessibility tags)
+    try {
+      document.querySelectorAll('[title]').forEach((el) => {
+        const tag = (el.tagName || '').toUpperCase();
+        if (tag === 'IFRAME' || tag === 'LINK' || tag === 'STYLE') return;
+        if (!el.getAttribute('aria-label') && (tag === 'BUTTON' || tag === 'A')) {
+          el.setAttribute('aria-label', el.getAttribute('title'));
+        }
+        stripNativeTitle(el);
+      });
+    } catch {}
+
+    const placeTip = (x, y) => {
+      if (!tipEl) return;
+      const vw = window.innerWidth || 1280;
+      const vh = window.innerHeight || 720;
+      const r = tipEl.getBoundingClientRect ? tipEl.getBoundingClientRect() : { width: 160, height: 32 };
+      const w = r.width || 160, hh = r.height || 32;
+      const left = Math.max(10, Math.min(vw - w - 10, x + 12));
+      const top = (y + 18 + hh < vh - 10) ? (y + 18) : Math.max(10, y - hh - 12);
+      tipEl.style.left = left + 'px';
+      tipEl.style.top = top + 'px';
+    };
+    const hideTip = () => {
+      tipTarget = null;
+      if (tipEl) {
+        tipEl.classList.remove('is-show');
+        tipEl.setAttribute('aria-hidden', 'true');
+      }
+    };
+    const showTipFor = (el, x, y) => {
+      if (!tipEl || !el) return;
+      const txt = stripNativeTitle(el).trim();
+      if (!txt) { hideTip(); return; }
+      tipTarget = el;
+      tipEl.textContent = txt;
+      tipEl.setAttribute('aria-hidden', 'false');
+      tipEl.classList.add('is-show');
+      placeTip(x, y);
+    };
+    document.addEventListener('pointerover', (e) => {
+      const t = e.target && e.target.closest ? e.target.closest('[data-tip], [title]') : null;
+      if (!t || (t.tagName || '').toUpperCase() === 'IFRAME') { if (tipTarget) hideTip(); return; }
+      showTipFor(t, e.clientX || 0, e.clientY || 0);
+    }, { passive: true });
+    document.addEventListener('pointermove', (e) => {
+      if (tipTarget && tipEl && tipEl.classList.contains('is-show')) placeTip(e.clientX || 0, e.clientY || 0);
+    }, { passive: true });
+    document.addEventListener('pointerout', (e) => {
+      if (tipTarget && (!e.relatedTarget || !tipTarget.contains(e.relatedTarget))) hideTip();
+    }, { passive: true });
+    document.addEventListener('scroll', hideTip, { passive: true });
+    document.addEventListener('pointerdown', hideTip, { passive: true });
+    document.addEventListener('focusin', (e) => {
+      const t = e.target && e.target.closest ? e.target.closest('[data-tip], [title]') : null;
+      if (!t || !t.getBoundingClientRect) return;
+      const br = t.getBoundingClientRect();
+      showTipFor(t, br.left + br.width / 2, br.bottom);
+    });
+    document.addEventListener('focusout', hideTip);
+  })();
+
+
+
+  /* ==========================================================================
+     PR #44: Don Toliver — NITROUS (#dontoliver) Interactive Engine
+     100% Real Official Shopify CDN Art (dontoliver.com) & CC0 Freesound Hiss
+     ========================================================================== */
