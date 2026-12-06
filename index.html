@@ -21,7 +21,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cinzel+Decorative:wght@700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Marcellus&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cinzel+Decorative:wght@700&family=JetBrains+Mono:wght@500;600;700&family=Marcellus&family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Outfit:wght@500;600;700;800&family=Philosopher:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
 <script>
   (function(){
@@ -104,9 +104,9 @@
   --shadow-sm:0 2px 10px rgba(0,0,0,.26);
   --shadow-md:0 8px 24px rgba(0,0,0,.36);
 
-  --serif:"Libre Baskerville",Georgia,"Times New Roman",serif;
-  --sans:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  --serif:"HYWenHei-85W","SDK_SC_Web Heavy","Philosopher","Cinzel","Marcellus",Georgia,serif;
+  --sans:"HYWenHei-85W","SDK_SC_Web Heavy","Noto Sans","Outfit",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"JetBrains Mono","Outfit",ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
 
   --gutter:clamp(18px,4.2vw,52px);
   --maxw:1160px;
@@ -2879,8 +2879,8 @@ html[data-theme="dawn"] .resin-btn:hover{background:#3b362e;color:#fbf9f4}
    Chronicled Wish Hub, Teyvat Script, Weapon Centering & Full Dawn Contrast
    ========================================================================== */
 :root{
-  --gi-display:'Cinzel','Marcellus','Libre Baskerville',Georgia,serif;
-  --gi-ornate:'Cinzel Decorative','Cinzel',Georgia,serif;
+  --gi-display:'HYWenHei-85W','SDK_SC_Web Heavy','Philosopher','Cinzel','Marcellus',Georgia,serif;
+  --gi-ornate:'Cinzel Decorative','Cinzel','Philosopher',Georgia,serif;
 }
 
 /* Genshin-styled titles with subtle 4-point star diamond ornament */
@@ -6297,7 +6297,8 @@ html[data-theme="dawn"] .profile--genshin .profile__grid{
   filter:drop-shadow(0 1px 3px rgba(0,0,0,.85));
 }
 
-/* D. Remove .sc-weap-switcher{
+/* D. Weapon showcase switcher bar & uniform weapon pills (comment properly closed) */
+.sc-weap-switcher{
   display:flex !important;align-items:center !important;justify-content:space-between !important;
   gap:12px !important;padding:12px 16px !important;
   border-bottom:1px solid var(--border) !important;
@@ -6660,6 +6661,736 @@ html,body{overflow-x:clip}
   .dps-er-grid{grid-template-columns:repeat(2, minmax(0,1fr)) !important}
   .legal-modal__panel{max-height:90vh}
   .legal-modal__body{padding:14px 16px 20px}
+}
+
+
+/* ==========================================================================
+   PR #16 POLISH — Global [hidden], Real 3D Book Page Flip, Uniform Weapon Bar,
+   Genshin Typography, Parchment Heading Contrast, Optical Icons & UX Guidelines
+   ========================================================================== */
+
+/* 1. Theme color-scheme & accessible focus-visible rings (WCAG 2.2 / Web Interface Guidelines) */
+html{color-scheme:dark}
+html[data-theme="dawn"]{color-scheme:light}
+:is(button, a, input, select, textarea, [tabindex], [role="tab"]):focus-visible{
+  outline:2px solid #e6cfa0 !important;
+  outline-offset:2px !important;
+  border-radius:6px;
+}
+html[data-theme="dawn"] :is(button, a, input, select, textarea, [tabindex], [role="tab"]):focus-visible{
+  outline-color:#8a6520 !important;
+}
+
+/* 2. Global [hidden] guarantee so CSS display:grid / display:flex NEVER leaves hidden tabs visible (image-96!) */
+[hidden],
+.csg-grid[hidden],
+.csg-teams[hidden],
+.csg-weap-pop[hidden],
+.sc-weap-switcher[hidden],
+.wsg-wrap[hidden],
+.sc-archive[hidden],
+.sc-archive-pane[hidden],
+.gi-advbook__pane[hidden],
+.gi-pbook__pane[hidden],
+.comp-pane[hidden],
+.wish-panel[hidden],
+.ak-pane[hidden],
+.banner-pane[hidden],
+.gi-page-curl[hidden],
+#csg-sheet[hidden]{
+  display:none !important;
+}
+
+/* Prevent accidental horizontal page overflow on desktop & mobile */
+body, main, .section{overflow-x:clip}
+
+/* 3. Genshin-style tabular numerals & crisp typography weight hierarchy */
+.pkpi__v, .prob-box__v, .wsg-snum strong, .gi-pbook__row-v, .enka-stat__val,
+.gi-page-folio, .csg-switcher__count, .csg-tab-cnt, .wsg-pill__lv, .wsg-spec dd{
+  font-variant-numeric:tabular-nums;
+}
+h1, h2, h3, .section__title, .akasha-board__title, .wsg-name, .csg-name, .gi-advbook__title{
+  font-family:var(--gi-display);
+  letter-spacing:.025em;
+}
+body, button, input, select, textarea{
+  font-family:var(--sans);
+}
+
+/* 4. Image-96: Crisp interactive Artifacts & Weapons / Recommended Teams tab bar */
+.csg-top-tabs{
+  display:inline-flex !important;align-items:center !important;gap:6px !important;
+  padding:4px;border-radius:10px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(216,195,148,.22);
+}
+html[data-theme="dawn"] .csg-top-tabs{
+  background:rgba(120,90,40,.08);border-color:#cbb893;
+}
+.csg-top-tab{
+  position:relative !important;z-index:2;
+  display:inline-flex !important;align-items:center !important;justify-content:center !important;gap:7px !important;
+  min-height:38px !important;padding:8px 14px !important;border-radius:7px !important;
+  background:transparent !important;border:1px solid transparent !important;
+  color:#a8b8d0 !important;cursor:pointer !important;pointer-events:auto !important;
+  font-family:var(--gi-display) !important;font-size:12.5px !important;font-weight:700 !important;
+  letter-spacing:.04em !important;text-transform:uppercase;
+  transition:background .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease !important;
+}
+.csg-top-tab:hover{
+  color:#f5efe3 !important;background:rgba(216,195,148,.12) !important;
+}
+.csg-top-tab[aria-selected="true"]{
+  color:#fff8ea !important;
+  background:linear-gradient(180deg, rgba(216,195,148,.24) 0%, rgba(168,136,78,.16) 100%) !important;
+  border-color:rgba(230,207,160,.55) !important;
+  box-shadow:0 2px 10px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,248,225,.22) !important;
+}
+.csg-top-tab[aria-selected="true"]::after{
+  content:'' !important;position:absolute !important;left:14px !important;right:14px !important;bottom:-1px !important;
+  height:2px !important;border-radius:2px;
+  background:linear-gradient(90deg, transparent, #f0d799, transparent) !important;
+}
+html[data-theme="dawn"] .csg-top-tab{color:#5e4f3c !important}
+html[data-theme="dawn"] .csg-top-tab:hover{color:#211910 !important;background:rgba(138,101,32,.12) !important}
+html[data-theme="dawn"] .csg-top-tab[aria-selected="true"]{
+  color:#1f160c !important;
+  background:linear-gradient(180deg, #fffbf2 0%, #ede1c6 100%) !important;
+  border-color:#9e7830 !important;
+  box-shadow:0 2px 6px rgba(68,48,14,.14) !important;
+}
+.csg-tab-cnt{
+  display:inline-flex !important;align-items:center !important;justify-content:center !important;
+  min-width:20px;height:20px;padding:0 5px;border-radius:999px;
+  font-family:var(--mono);font-size:10.5px;font-weight:700;line-height:1;
+  background:rgba(216,195,148,.2);border:1px solid rgba(216,195,148,.48);color:#f3dca0;
+}
+html[data-theme="dawn"] .csg-tab-cnt{
+  background:#e6d6b5;border-color:#a5813a;color:#4a3410;
+}
+@keyframes csgPaneFade{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+#csg-pane-build.is-tab-active,
+#csg-pane-teams.is-tab-active{
+  animation:csgPaneFade .24s cubic-bezier(.22,1,.36,1);
+}
+
+/* 5. Image-94: High-contrast parchment headings (WCAG AAA >11.5:1) & symmetric 3-card Domain Grid */
+.gi-advbook-outer:not(.is-dark-paper) .akasha-board__title,
+.gi-advbook-outer:not(.is-dark-paper) #comp-suite-title,
+.gi-advbook-outer:not(.is-dark-paper) h1,
+.gi-advbook-outer:not(.is-dark-paper) h2,
+.gi-advbook-outer:not(.is-dark-paper) h3,
+.gi-advbook-outer:not(.is-dark-paper) h4,
+.gi-advbook-outer:not(.is-dark-paper) .section__title,
+.gi-advbook-outer:not(.is-dark-paper) .card__title,
+.gi-advbook-outer:not(.is-dark-paper) .gi-advbook__title,
+.gi-advbook-outer:not(.is-dark-paper) .gi-folio-box h4,
+.gi-advbook-outer:not(.is-dark-paper) .dom-card__t,
+.gi-advbook-outer:not(.is-dark-paper) .ev-card__t,
+html[data-theme="dawn"] .akasha-board__title,
+html[data-theme="dawn"] .section__title{
+  color:#2a2015 !important;
+  text-shadow:none !important;
+}
+.gi-advbook-outer:not(.is-dark-paper) .eyebrow,
+.gi-advbook-outer:not(.is-dark-paper) .eyebrow--gold{
+  color:#7a5819 !important;
+}
+.gi-advbook-outer:not(.is-dark-paper) .eyebrow i{
+  background:#8f6820 !important;
+}
+.gi-advbook-outer.is-dark-paper .akasha-board__title,
+.gi-advbook-outer.is-dark-paper #comp-suite-title,
+.gi-advbook-outer.is-dark-paper h2,
+.gi-advbook-outer.is-dark-paper h3,
+.gi-advbook-outer.is-dark-paper h4,
+.gi-advbook-outer.is-dark-paper .gi-advbook__title{
+  color:#f5efe3 !important;
+}
+.gi-advbook-outer:not(.is-dark-paper) .comp-suite,
+.gi-advbook-outer:not(.is-dark-paper) #gi-companion-suite{
+  background:#fdf9ef !important;
+  border-color:#d4c29f !important;
+  color:#2c2217 !important;
+}
+.gi-advbook-outer:not(.is-dark-paper) .seg-pills{
+  background:#eae0ca !important;border-color:#c6b28d !important;
+}
+.gi-advbook-outer:not(.is-dark-paper) .seg-pill{
+  color:#3c2f1f !important;font-weight:600;
+}
+.gi-advbook-outer:not(.is-dark-paper) .seg-pill[aria-selected="true"],
+.gi-advbook-outer:not(.is-dark-paper) .seg-pill.is-active{
+  background:#2d241a !important;color:#fff8ea !important;border-color:#2d241a !important;
+}
+/* Symmetric full-width domain grid (eliminates awkward empty 4th column gap in image-94!) */
+.dom-grid{
+  display:grid !important;
+  grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)) !important;
+  gap:12px !important;
+  align-items:stretch !important;
+}
+.dom-card{
+  display:flex;flex-direction:column;justify-content:space-between;height:100%;
+  box-sizing:border-box;
+}
+
+/* 6. Image-95: Uniform, Leveled, Genshin-Styled Weapon Switcher Bar & 3-Column Guide Sheet */
+.sc-weap-switcher{
+  display:grid !important;
+  grid-template-columns:auto minmax(0, 1fr) auto !important;
+  align-items:center !important;
+  gap:14px !important;
+  padding:12px 18px !important;
+  border-bottom:1px solid rgba(211,188,142,.26) !important;
+  background:linear-gradient(180deg, rgba(22,29,46,.98) 0%, rgba(15,20,33,.96) 100%) !important;
+  box-sizing:border-box;width:100%;max-width:100%;overflow:hidden;
+}
+html[data-theme="dawn"] .sc-weap-switcher{
+  background:linear-gradient(180deg, #f4edde 0%, #ebe1cb 100%) !important;
+  border-bottom-color:#c8b48c !important;
+}
+.sc-weap-switcher .csg-switcher__label{
+  display:flex;flex-direction:column;gap:2px;flex:none;min-width:96px;white-space:nowrap;
+}
+.sc-weap-switcher .csg-switcher__nav{
+  display:flex !important;align-items:center !important;gap:8px !important;
+  min-width:0 !important;width:100% !important;
+}
+.sc-weap-switcher .csg-switcher__arrow{
+  flex:none !important;width:36px !important;height:36px !important;border-radius:50% !important;
+  display:inline-flex !important;align-items:center !important;justify-content:center !important;
+  background:rgba(255,255,255,.06) !important;border:1px solid rgba(211,188,142,.36) !important;
+  color:#e8d8b6 !important;cursor:pointer;padding:0 !important;
+  transition:background .16s ease, border-color .16s ease, transform .14s ease;
+}
+.sc-weap-switcher .csg-switcher__arrow:hover{
+  background:rgba(211,188,142,.18) !important;border-color:#f0d799 !important;transform:scale(1.05);
+}
+html[data-theme="dawn"] .sc-weap-switcher .csg-switcher__arrow{
+  background:#fffaf0 !important;border-color:#bea575 !important;color:#3d2f1a !important;
+}
+.sc-weap-switcher .csg-switcher__arrow svg,
+.csg-switcher__arrow svg{
+  width:17px !important;height:17px !important;fill:none !important;
+  stroke:currentColor !important;stroke-width:2.2 !important;
+  stroke-linecap:round !important;stroke-linejoin:round !important;
+  display:block;
+}
+.wsg-sync-pill{
+  display:inline-flex !important;align-items:center;justify-content:center;
+  padding:5px 10px;border-radius:999px;white-space:nowrap;flex:none;
+  font-family:var(--mono) !important;font-size:10.4px !important;font-weight:700 !important;
+  letter-spacing:.03em;color:#f1d799 !important;
+  background:rgba(211,188,142,.12);border:1px solid rgba(211,188,142,.36);
+}
+html[data-theme="dawn"] .wsg-sync-pill{
+  color:#5b4010 !important;background:#efe2c4;border-color:#b89756;
+}
+#sc-weap-thumbs-row{
+  display:grid !important;
+  grid-template-columns:repeat(4, minmax(0, 1fr)) !important;
+  grid-auto-flow:row !important;
+  gap:10px !important;
+  align-items:stretch !important;
+  margin:0 !important;padding:2px 0 !important;
+  min-height:0 !important;width:100% !important;min-width:0 !important;
+  overflow:visible !important;
+}
+.wsg-pill{
+  appearance:none !important;-webkit-appearance:none !important;
+  display:flex !important;flex-direction:row !important;align-items:center !important;gap:10px !important;
+  height:64px !important;min-height:64px !important;width:100% !important;min-width:0 !important;
+  padding:8px 11px 8px 8px !important;margin:0 !important;
+  border-radius:11px !important;box-sizing:border-box !important;
+  border:1px solid rgba(211,188,142,.26) !important;
+  background:linear-gradient(180deg, rgba(31,40,62,.88) 0%, rgba(19,25,40,.94) 100%) !important;
+  color:#f0e8d9 !important;cursor:pointer !important;text-align:left !important;
+  font-family:var(--sans) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 2px 8px rgba(0,0,0,.22) !important;
+  transition:border-color .16s ease, background .16s ease, transform .14s ease, box-shadow .16s ease !important;
+}
+.wsg-pill:hover{
+  border-color:rgba(235,210,156,.62) !important;
+  background:linear-gradient(180deg, rgba(44,54,82,.94) 0%, rgba(25,33,52,.98) 100%) !important;
+  transform:translateY(-1px);
+}
+.wsg-pill[aria-selected="true"]{
+  border-color:#ecd39c !important;
+  background:linear-gradient(180deg, rgba(211,188,142,.25) 0%, rgba(112,158,218,.14) 55%, rgba(24,33,54,.96) 100%) !important;
+  box-shadow:0 0 0 1px rgba(236,211,156,.48), 0 6px 18px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,248,225,.28) !important;
+}
+html[data-theme="dawn"] .wsg-pill{
+  background:linear-gradient(180deg, #fffdf8 0%, #f2e9d6 100%) !important;
+  border-color:#c9b58e !important;color:#261d12 !important;
+  box-shadow:0 1px 4px rgba(68,48,14,.08) !important;
+}
+html[data-theme="dawn"] .wsg-pill:hover{
+  border-color:#9e7830 !important;background:#f7efe0 !important;
+}
+html[data-theme="dawn"] .wsg-pill[aria-selected="true"]{
+  background:linear-gradient(180deg, #fff9ec 0%, #e7d6b3 100%) !important;
+  border-color:#8a6520 !important;
+  box-shadow:0 0 0 1px rgba(138,101,32,.35), 0 4px 12px rgba(68,48,14,.15) !important;
+}
+.wsg-pill__iconbox{
+  width:46px !important;height:46px !important;flex:none !important;border-radius:8px !important;
+  display:flex !important;align-items:center !important;justify-content:center !important;
+  padding:3px !important;box-sizing:border-box !important;overflow:hidden !important;
+  background:linear-gradient(145deg, rgba(214,160,72,.38) 0%, rgba(128,88,36,.52) 100%) !important;
+  border:1px solid rgba(238,205,134,.55) !important;
+  box-shadow:inset 0 1px 0 rgba(255,245,214,.3);
+}
+.wsg-pill--r4 .wsg-pill__iconbox{
+  background:linear-gradient(145deg, rgba(154,116,212,.4) 0%, rgba(84,60,128,.55) 100%) !important;
+  border-color:rgba(196,166,242,.55) !important;
+}
+.wsg-pill__img{
+  width:100% !important;height:100% !important;max-width:40px !important;max-height:40px !important;
+  object-fit:contain !important;display:block !important;border:0 !important;padding:0 !important;
+  background:transparent !important;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));
+}
+.wsg-pill__meta{
+  display:flex !important;flex-direction:column !important;justify-content:center !important;
+  min-width:0 !important;flex:1 1 auto !important;gap:2px !important;line-height:1.15 !important;
+}
+.wsg-pill__meta strong{
+  display:block !important;font-size:12.4px !important;font-weight:700 !important;color:inherit !important;
+  white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;
+  letter-spacing:.01em;
+}
+.wsg-pill__meta small{
+  display:block !important;font-family:var(--mono) !important;font-size:9.8px !important;font-weight:600 !important;
+  color:#e3c789 !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;
+}
+html[data-theme="dawn"] .wsg-pill__meta small{color:#7c5a18 !important}
+.wsg-pill__lv{
+  display:block !important;font-family:var(--mono) !important;font-size:8.8px !important;font-weight:600 !important;
+  color:rgba(216,226,242,.72) !important;letter-spacing:.02em;white-space:nowrap;
+}
+html[data-theme="dawn"] .wsg-pill__lv{color:#6d5c45 !important}
+
+/* Equal-height, leveled 3-column Weapon Guide Sheet panels matching #csg-sheet quality */
+.wsg-wrap{
+  padding:20px !important;box-sizing:border-box;
+  background:
+    radial-gradient(ellipse 46% 62% at 50% 48%, color-mix(in srgb, var(--wsg-accent, #7eb8f7) 16%, transparent), transparent 72%),
+    linear-gradient(180deg, rgba(13,18,30,.96) 0%, rgba(10,14,24,.98) 100%) !important;
+}
+html[data-theme="dawn"] .wsg-wrap{
+  background:
+    radial-gradient(ellipse 46% 62% at 50% 48%, color-mix(in srgb, var(--wsg-accent, #b0883b) 12%, transparent), transparent 72%),
+    linear-gradient(180deg, #faf5ea 0%, #f1e8d6 100%) !important;
+}
+.wsg-grid{
+  display:grid !important;
+  grid-template-columns:minmax(0, 1.04fr) minmax(260px, 0.96fr) minmax(0, 1.08fr) !important;
+  gap:16px !important;align-items:stretch !important;
+}
+.wsg-col{
+  display:flex !important;flex-direction:column !important;gap:12px !important;
+  min-width:0 !important;height:100% !important;box-sizing:border-box !important;
+  padding:16px 18px !important;border-radius:12px !important;
+  border:1px solid rgba(211,188,142,.2) !important;
+  background:linear-gradient(180deg, rgba(22,30,48,.76) 0%, rgba(15,21,35,.82) 100%) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+html[data-theme="dawn"] .wsg-col{
+  background:linear-gradient(180deg, #fffdf7 0%, #f5eddd 100%) !important;
+  border-color:#d2c09e !important;
+  box-shadow:0 2px 8px rgba(68,48,14,.06);
+}
+.wsg-col--art{
+  position:relative;justify-content:space-between !important;align-items:center !important;
+  background:
+    radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--wsg-accent, #d3bc8e) 22%, transparent), transparent 64%),
+    linear-gradient(180deg, rgba(18,25,42,.82) 0%, rgba(12,17,30,.9) 100%) !important;
+}
+html[data-theme="dawn"] .wsg-col--art{
+  background:
+    radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--wsg-accent, #b0883b) 18%, transparent), transparent 64%),
+    linear-gradient(180deg, #fcf8ee 0%, #efe4cd 100%) !important;
+}
+.wsg-art-stage{
+  position:relative;width:100%;min-height:290px;flex:1 1 auto;
+  display:flex !important;align-items:center !important;justify-content:center !important;
+}
+.wsg-art-img{
+  position:relative;z-index:2;max-height:288px !important;max-width:90% !important;
+  width:auto !important;height:auto !important;object-fit:contain !important;
+  filter:drop-shadow(0 14px 28px rgba(0,0,0,.58));
+  transition:transform .28s cubic-bezier(.22,1,.36,1);
+}
+.wsg-art-stage:hover .wsg-art-img{transform:scale(1.04) translateY(-3px)}
+.wsg-actions, .wsg-art-cap, .wsg-holders-block{margin-top:auto !important}
+.wsg-actions{
+  display:flex !important;flex-wrap:wrap !important;gap:8px !important;padding-top:6px;
+}
+.wsg-actions .btn{flex:1 1 130px;justify-content:center;white-space:nowrap}
+.wsg-lvl-presets{
+  display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:5px;margin-top:8px;
+}
+.wsg-lvl-presets button{
+  appearance:none;border:1px solid rgba(211,188,142,.26);border-radius:6px;
+  background:rgba(255,255,255,.04);color:var(--ink-muted);
+  font-family:var(--mono);font-size:10px;font-weight:700;padding:5px 2px;
+  cursor:pointer;transition:background .14s ease, color .14s ease, border-color .14s ease;
+}
+.wsg-lvl-presets button:hover{color:var(--text);border-color:rgba(211,188,142,.6)}
+.wsg-lvl-presets button[aria-pressed="true"]{
+  background:#e6cfa0;color:#1b150c;border-color:#f4e3bd;
+}
+html[data-theme="dawn"] .wsg-lvl-presets button{
+  background:#f3ebda;border-color:#cbb790;color:#4f3f2a;
+}
+html[data-theme="dawn"] .wsg-lvl-presets button[aria-pressed="true"]{
+  background:#36291a;color:#fff8ea;border-color:#36291a;
+}
+
+@media (max-width:1060px){
+  .sc-weap-switcher{grid-template-columns:1fr !important;gap:10px !important}
+  .sc-weap-switcher .csg-switcher__label{flex-direction:row;align-items:center;justify-content:space-between}
+  .wsg-sync-pill{justify-self:start}
+  #sc-weap-thumbs-row{grid-template-columns:repeat(2, minmax(0, 1fr)) !important}
+  .wsg-grid{grid-template-columns:1fr !important}
+  .wsg-col--art{order:-1}
+}
+@media (max-width:460px){
+  #sc-weap-thumbs-row{grid-template-columns:1fr !important}
+  .wsg-wrap{padding:12px !important}
+  .wsg-col{padding:13px 14px !important}
+}
+
+/* 7. Authentic Double-Sided 3D Book Page-Turn Animation (#gi-advbook-outer & #gi-profile-book) */
+.gi-advbook__cover{
+  position:relative !important;
+  padding:12px 14px 16px !important;
+  border-radius:14px !important;
+  background:linear-gradient(155deg, #544133 0%, #34271e 50%, #231912 100%) !important;
+  border:2px solid #9e8259 !important;
+  box-shadow:
+    0 28px 64px rgba(4,8,16,.62),
+    0 6px 0 #261c14,
+    0 8px 0 #7c6442,
+    inset 0 1px 0 rgba(255,244,218,.28),
+    inset 0 -3px 8px rgba(0,0,0,.45) !important;
+}
+/* Layered stacked paper block thickness edges (left, right, bottom) */
+.gi-advbook__cover::before,
+.gi-advbook__cover::after{
+  content:'';position:absolute;top:14px;bottom:18px;width:7px;pointer-events:none;z-index:2;
+}
+.gi-advbook__cover::before{
+  left:7px;border-radius:4px 0 0 4px;
+  background:repeating-linear-gradient(90deg, #dfd4bd 0px, #efe7d5 1px, #cbbba0 2px);
+  box-shadow:inset 2px 0 3px rgba(0,0,0,.22);
+}
+.gi-advbook__cover::after{
+  right:7px;border-radius:0 4px 4px 0;
+  background:repeating-linear-gradient(90deg, #cbbba0 0px, #efe7d5 1px, #dfd4bd 2px);
+  box-shadow:inset -2px 0 3px rgba(0,0,0,.22);
+}
+.gi-advbook-outer.is-dark-paper .gi-advbook__cover::before,
+.gi-advbook-outer.is-dark-paper .gi-advbook__cover::after{
+  background:repeating-linear-gradient(90deg, #1b2233 0px, #3b465e 1px, #121724 2px);
+}
+/* Woven bookmark ribbon peeking from top center spine */
+.gi-advbook__ribbon{
+  position:absolute;top:-6px;left:50%;transform:translateX(-50%);
+  width:18px;height:38px;z-index:26;pointer-events:none;
+  background:linear-gradient(180deg, #8b2828 0%, #a83333 70%, #6d1d1d 100%);
+  clip-path:polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  box-shadow:0 4px 10px rgba(0,0,0,.45);
+  border-left:1px solid rgba(240,210,145,.45);border-right:1px solid rgba(240,210,145,.45);
+}
+.gi-advbook__sheet{
+  position:relative !important;
+  perspective:2200px;
+  transform-style:preserve-3d;
+  overflow:visible !important;
+  box-shadow:
+    0 3px 0 #e6dcc6,
+    0 5px 0 #d5c7ab,
+    0 7px 0 #c2b08e,
+    0 12px 26px rgba(24,16,8,.34) !important;
+}
+.gi-advbook-outer.is-dark-paper .gi-advbook__sheet{
+  box-shadow:
+    0 3px 0 #1c2436,
+    0 5px 0 #151b29,
+    0 7px 0 #0f1420,
+    0 12px 26px rgba(0,0,0,.55) !important;
+}
+/* Soft central sewn gutter spine shadow */
+.gi-advbook__gutter{
+  position:absolute;top:0;bottom:0;left:50%;width:44px;transform:translateX(-50%);
+  pointer-events:none;z-index:3;
+  background:linear-gradient(90deg,
+    transparent 0%,
+    rgba(66,46,20,.055) 26%,
+    rgba(48,32,12,.16) 47%,
+    rgba(32,20,6,.24) 50%,
+    rgba(48,32,12,.14) 53%,
+    rgba(66,46,20,.045) 74%,
+    transparent 100%);
+}
+.gi-advbook-outer.is-dark-paper .gi-advbook__gutter{
+  background:linear-gradient(90deg,
+    transparent 0%,
+    rgba(0,0,0,.18) 32%,
+    rgba(0,0,0,.45) 50%,
+    rgba(0,0,0,.18) 68%,
+    transparent 100%);
+}
+/* Disable legacy whole-sheet squash so ONLY the 3D hinged leaf rotates realistically */
+.gi-advbook__sheet.is-flip-next,
+.gi-advbook__sheet.is-flip-prev{
+  animation:none !important;
+}
+.gi-advbook__sweep{display:none !important}
+
+/* True 3D double-sided hinged leaf turner */
+.gi-advbook__flipstage{
+  position:absolute;inset:0;z-index:30;pointer-events:none;
+  perspective:2200px;perspective-origin:50% 48%;
+  transform-style:preserve-3d;opacity:0;visibility:hidden;
+  border-radius:9px;
+}
+.gi-advbook__flipstage.is-turning-next,
+.gi-advbook__flipstage.is-turning-prev{
+  opacity:1;visibility:visible;
+}
+.gi-flip-shadow{
+  position:absolute;inset:0;border-radius:9px;pointer-events:none;opacity:0;
+}
+.gi-advbook__flipstage.is-turning-next .gi-flip-shadow{
+  animation:giBookShadowNext 740ms cubic-bezier(.645,.045,.355,1) both;
+}
+.gi-advbook__flipstage.is-turning-prev .gi-flip-shadow{
+  animation:giBookShadowPrev 740ms cubic-bezier(.645,.045,.355,1) both;
+}
+.gi-flip-leaf{
+  position:absolute;top:0;bottom:0;width:50%;
+  transform-style:preserve-3d;will-change:transform;
+}
+.gi-advbook__flipstage.is-turning-next .gi-flip-leaf{
+  left:50%;transform-origin:left center;
+  animation:giBookLeafNext 740ms cubic-bezier(.645,.045,.355,1) both;
+}
+.gi-advbook__flipstage.is-turning-prev .gi-flip-leaf{
+  left:0;transform-origin:right center;
+  animation:giBookLeafPrev 740ms cubic-bezier(.645,.045,.355,1) both;
+}
+.gi-flip-face{
+  position:absolute;inset:0;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  display:flex;align-items:center;justify-content:center;padding:28px;
+  box-sizing:border-box;overflow:hidden;
+  border:1px solid #c9b590;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 15%, rgba(255,253,246,.82), transparent 70%),
+    linear-gradient(90deg, #dfd2b8 0%, #f5efe1 14%, #f8f3e8 84%, #e5dac2 100%);
+  color:#3c2e1c;
+  box-shadow:inset 0 0 38px rgba(84,58,24,.14), 0 18px 36px rgba(18,12,5,.28);
+}
+.gi-advbook__flipstage.is-turning-next .gi-flip-face--front{border-radius:0 9px 9px 0}
+.gi-advbook__flipstage.is-turning-next .gi-flip-face--back{border-radius:9px 0 0 9px;transform:rotateY(180deg)}
+.gi-advbook__flipstage.is-turning-prev .gi-flip-face--front{border-radius:9px 0 0 9px}
+.gi-advbook__flipstage.is-turning-prev .gi-flip-face--back{border-radius:0 9px 9px 0;transform:rotateY(180deg)}
+
+/* Glossy curved-paper highlight & outer edge shade */
+.gi-flip-face::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(95deg,
+    rgba(62,42,16,.2) 0%,
+    rgba(255,252,242,.38) 28%,
+    rgba(255,255,255,0) 58%,
+    rgba(62,42,16,.18) 100%);
+}
+.gi-advbook-outer.is-dark-paper .gi-flip-face{
+  border-color:rgba(211,188,142,.42);
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 15%, rgba(62,78,112,.38), transparent 70%),
+    linear-gradient(90deg, #131926 0%, #1f273a 16%, #232c40 84%, #141a28 100%);
+  color:#eedcb4;
+  box-shadow:inset 0 0 42px rgba(0,0,0,.45), 0 18px 40px rgba(0,0,0,.55);
+}
+.gi-leaf-folio{
+  position:relative;z-index:2;width:100%;max-width:290px;
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;
+  padding:26px 22px;border-radius:8px;
+  border:1.5px double rgba(154,119,54,.5);
+}
+.gi-leaf-roman{
+  font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.22em;
+  text-transform:uppercase;color:#8a6520;
+}
+.gi-advbook-outer.is-dark-paper .gi-leaf-roman{color:#e6cfa0}
+.gi-leaf-crest{color:#9a7736;opacity:.88}
+.gi-advbook-outer.is-dark-paper .gi-leaf-crest{color:#e6cfa0}
+.gi-leaf-title{
+  font-family:var(--gi-display);font-size:19px;font-weight:700;line-height:1.2;letter-spacing:.03em;
+}
+.gi-leaf-sub{font-size:11.8px;opacity:.76}
+.gi-leaf-lines{
+  display:flex;flex-direction:column;gap:7px;width:86%;margin:10px 0 6px;
+}
+.gi-leaf-lines i{
+  display:block;height:2px;border-radius:2px;background:currentColor;opacity:.14;
+}
+.gi-leaf-lines i:nth-child(even){width:82%;align-self:center}
+.gi-leaf-lines i:last-child{width:56%;align-self:center}
+.gi-leaf-num{
+  font-family:var(--mono);font-size:9.8px;letter-spacing:.12em;text-transform:uppercase;opacity:.62;
+  margin-top:4px;
+}
+
+@keyframes giBookLeafNext{
+  0%  {transform:rotateY(0deg) skewY(0deg) translateZ(1px)}
+  28% {transform:rotateY(-46deg) skewY(-2.4deg) translateZ(14px)}
+  50% {transform:rotateY(-90deg) skewY(-3.4deg) translateZ(20px)}
+  74% {transform:rotateY(-138deg) skewY(2.1deg) translateZ(12px)}
+  100%{transform:rotateY(-180deg) skewY(0deg) translateZ(1px)}
+}
+@keyframes giBookLeafPrev{
+  0%  {transform:rotateY(0deg) skewY(0deg) translateZ(1px)}
+  28% {transform:rotateY(46deg) skewY(2.4deg) translateZ(14px)}
+  50% {transform:rotateY(90deg) skewY(3.4deg) translateZ(20px)}
+  74% {transform:rotateY(138deg) skewY(-2.1deg) translateZ(12px)}
+  100%{transform:rotateY(180deg) skewY(0deg) translateZ(1px)}
+}
+@keyframes giBookShadowNext{
+  0%  {opacity:0;background:linear-gradient(90deg, transparent 50%, rgba(30,20,8,.16) 60%, transparent 100%)}
+  50% {opacity:1;background:linear-gradient(90deg, transparent 15%, rgba(28,18,6,.36) 50%, transparent 85%)}
+  100%{opacity:0;background:linear-gradient(90deg, transparent 0%, rgba(30,20,8,.14) 40%, transparent 50%)}
+}
+@keyframes giBookShadowPrev{
+  0%  {opacity:0;background:linear-gradient(90deg, transparent 0%, rgba(30,20,8,.16) 40%, transparent 50%)}
+  50% {opacity:1;background:linear-gradient(90deg, transparent 15%, rgba(28,18,6,.36) 50%, transparent 85%)}
+  100%{opacity:0;background:linear-gradient(90deg, transparent 50%, rgba(30,20,8,.14) 60%, transparent 100%)}
+}
+@keyframes giPaneReveal{
+  from{opacity:.55}
+  to{opacity:1}
+}
+.gi-advbook__pane.is-page-reveal{animation:giPaneReveal .28s ease-out}
+
+/* Interactive dog-ear bottom corner page-curl triggers */
+.gi-page-curl{
+  position:absolute;bottom:0;width:38px;height:38px;padding:0;border:0;
+  background:transparent;cursor:pointer;z-index:14;
+  transition:width .24s cubic-bezier(.22,1,.36,1), height .24s cubic-bezier(.22,1,.36,1);
+}
+.gi-page-curl--next{
+  right:0;border-radius:0 0 9px 0;
+  background:linear-gradient(135deg, transparent 48%, rgba(62,42,16,.24) 50%, #e7dcc5 53%, #fffbf2 100%);
+  box-shadow:-2px -2px 6px rgba(42,28,10,.14);
+}
+.gi-page-curl--prev{
+  left:0;border-radius:0 0 0 9px;
+  background:linear-gradient(225deg, transparent 48%, rgba(62,42,16,.24) 50%, #e7dcc5 53%, #fffbf2 100%);
+  box-shadow:2px -2px 6px rgba(42,28,10,.14);
+}
+.gi-advbook-outer.is-dark-paper .gi-page-curl--next{
+  background:linear-gradient(135deg, transparent 48%, rgba(0,0,0,.45) 50%, #273149 53%, #3a4868 100%);
+}
+.gi-advbook-outer.is-dark-paper .gi-page-curl--prev{
+  background:linear-gradient(225deg, transparent 48%, rgba(0,0,0,.45) 50%, #273149 53%, #3a4868 100%);
+}
+.gi-page-curl:hover{width:54px;height:54px}
+
+/* Mobile single-page field-journal hinge (<= 760px) */
+@media (max-width:760px){
+  .gi-advbook__gutter, .gi-advbook__ribbon{display:none}
+  .gi-advbook__cover::before, .gi-advbook__cover::after{width:4px}
+  .gi-advbook__flipstage.is-turning-next .gi-flip-leaf,
+  .gi-advbook__flipstage.is-turning-prev .gi-flip-leaf{
+    left:0;width:100%;transform-origin:left center;
+  }
+  @keyframes giBookLeafNext{
+    0%  {transform:rotateY(0deg)}
+    100%{transform:rotateY(-112deg);opacity:.15}
+  }
+  @keyframes giBookLeafPrev{
+    0%  {transform:rotateY(-112deg);opacity:.15}
+    100%{transform:rotateY(0deg);opacity:1}
+  }
+}
+
+/* Profile Book hinged tab page turn */
+.gi-pbook__right{perspective:1400px;transform-style:preserve-3d}
+@keyframes giPbookLeaf{
+  0%  {opacity:.25;transform:rotateY(-22deg);transform-origin:left center}
+  100%{opacity:1;transform:rotateY(0deg);transform-origin:left center}
+}
+.gi-pbook__pane.is-flip{animation:giPbookLeaf .42s cubic-bezier(.22,1,.36,1)}
+
+@media (prefers-reduced-motion: reduce){
+  .gi-advbook__flipstage, .gi-flip-leaf, .gi-flip-shadow, .gi-pbook__pane.is-flip,
+  #csg-pane-build.is-tab-active, #csg-pane-teams.is-tab-active{
+    animation:none !important;transition:none !important;
+  }
+}
+
+/* 8. Optical Icon Alignment & Crisp Proportions */
+.gi-advbook__star{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:22px;height:22px;border-radius:6px;flex:none;
+  color:#9c7426;background:rgba(156,116,38,.12);border:1px solid rgba(156,116,38,.32);
+}
+.gi-advbook-outer.is-dark-paper .gi-advbook__star{
+  color:#f0d799;background:rgba(240,215,153,.12);border-color:rgba(240,215,153,.35);
+}
+.gi-advtab svg{
+  width:15px !important;height:15px !important;flex:none !important;
+  display:block;vertical-align:middle;opacity:.92;
+}
+.gi-pbook__medal{
+  width:24px !important;height:24px !important;margin-right:2px;flex:none !important;
+  display:inline-flex !important;align-items:center !important;justify-content:center !important;
+}
+.gi-pbook__medal svg{
+  width:13px !important;height:13px !important;display:block;flex:none;
+}
+.gi-pbook__row-k{
+  display:inline-flex !important;align-items:center !important;gap:8px !important;line-height:1.3;
+}
+.btn svg, .wsg-zoom-btn svg{
+  display:inline-block;vertical-align:middle;flex:none;
+}
+
+/* 9. Mobile & Touch Accessibility (WCAG 2.2 Target Size 44px + no iOS input auto-zoom) */
+@media (pointer: coarse), (max-width:640px){
+  button, .btn, .seg-pill, .gi-page-btn, .csg-top-tab, .csg-switcher__arrow,
+  .wsg-ref-pills button, .wsg-lvl-presets button, .gi-advtab, [role="tab"]{
+    min-height:44px !important;
+  }
+  .csg-switcher__arrow{min-width:44px !important;min-height:44px !important}
+  input[type="text"], input[type="number"], input[type="search"], select, textarea{
+    font-size:16px !important;
+  }
+  .gi-advbook-outer{flex-direction:column !important}
+  .gi-advbook__tabs{
+    flex-direction:row !important;width:100% !important;padding:0 4px 0 !important;
+    margin:0 0 -2px 0 !important;overflow-x:auto;scrollbar-width:none;gap:5px !important;
+  }
+  .gi-advbook__tabs::-webkit-scrollbar{display:none}
+  .gi-advtab{
+    min-width:auto !important;flex:1 0 auto !important;justify-content:center !important;
+    border-radius:8px 8px 0 0 !important;border:1px solid rgba(0,0,0,.25) !important;border-bottom:0 !important;
+    transform:translateY(3px) !important;padding:10px 12px !important;font-size:11.6px !important;
+  }
+  .gi-advtab[aria-selected="true"]{transform:translateY(0) !important}
+  .gi-advbook__topbar{flex-direction:column;align-items:stretch !important;gap:8px !important}
+  .gi-advbook__pager{justify-content:space-between;flex-wrap:wrap}
+  .csg-top-tabs{width:100% !important;display:grid !important;grid-template-columns:1fr 1fr !important}
+  .csg-top-tab{padding:8px 6px !important;font-size:10.8px !important;text-align:center}
+  .gi-page-curl{width:30px;height:30px}
+}
+@media (hover: none){
+  .wsg-zoom-btn, .card-actions{opacity:1 !important}
 }
 
 </style>
@@ -8144,7 +8875,7 @@ html,body{overflow-x:clip}
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
             </button>
           </div>
-          <span class="csg-switcher__hint">Page Mover</span>
+          <span class="csg-switcher__hint wsg-sync-pill" id="wsg-sync-pill" title="Shared level &amp; refinement applied across all weapons for fair side-by-side comparison">Sync: Lv.90 &middot; R1</span>
         </div>
 
         <!-- Modern 3-Column Interactive Weapon Guide Sheet (matches #csg-build-sheet!) -->
@@ -8175,6 +8906,13 @@ html,body{overflow-x:clip}
                   <strong id="wsg-lvl-lbl">Lv. 90 / 90</strong>
                 </div>
                 <input type="range" id="wsg-lvl-slider" min="1" max="90" value="90" aria-label="Weapon level scaling slider">
+                <div class="wsg-lvl-presets" id="wsg-lvl-presets" role="group" aria-label="Quick weapon level presets">
+                  <button type="button" data-wlv="1">Lv.1</button>
+                  <button type="button" data-wlv="50">Lv.50</button>
+                  <button type="button" data-wlv="70">Lv.70</button>
+                  <button type="button" data-wlv="80">Lv.80</button>
+                  <button type="button" data-wlv="90" aria-pressed="true">Lv.90</button>
+                </div>
                 <div class="wsg-scale-nums">
                   <div class="wsg-snum">
                     <span>Base ATK</span>
@@ -8544,12 +9282,21 @@ html,body{overflow-x:clip}
             <path d="M58 6 L28 36" stroke="#d9c698" stroke-width="1.2" stroke-opacity=".7"/>
           </svg>
 
+          <div class="gi-advbook__ribbon" aria-hidden="true"></div>
           <div class="gi-advbook__sheet" id="gi-advbook-sheet">
+            <div class="gi-advbook__gutter" aria-hidden="true"></div>
+            <div class="gi-advbook__flipstage" id="gi-advbook-flipstage" aria-hidden="true">
+              <div class="gi-flip-shadow" id="gi-flip-shadow"></div>
+              <div class="gi-flip-leaf" id="gi-flip-leaf">
+                <div class="gi-flip-face gi-flip-face--front" id="gi-flip-front"></div>
+                <div class="gi-flip-face gi-flip-face--back" id="gi-flip-back"></div>
+              </div>
+            </div>
             <div class="gi-advbook__sweep" aria-hidden="true"></div>
 
             <div class="gi-advbook__topbar">
               <div class="gi-advbook__title" id="gi-advbook-heading">
-                <span aria-hidden="true">&#9670;</span>
+                <span class="gi-advbook__star" aria-hidden="true"><svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor"><path d="M10 1.2l2.1 6.7L18.8 10l-6.7 2.1L10 18.8l-2.1-6.7L1.2 10l6.7-2.1L10 1.2z"/></svg></span>
                 <span>Chapter I &middot; Event Chronicle</span>
               </div>
               <div class="gi-advbook__pager">
@@ -8579,13 +9326,15 @@ html,body{overflow-x:clip}
             </div>
 
             <div class="gi-advbook__footer">
-              <span>Use left bookmark tabs or Prev/Next controls to turn pages with 3D curl animation &amp; paper SFX.</span>
+              <span>Click bookmark tabs, corner curls, Prev/Next, or arrow keys (&larr; / &rarr;) to flip pages.</span>
               <div class="gi-advbook__pager">
                 <button class="gi-page-btn" id="adv-prev-btn-b" type="button">&larr; Prev Page</button>
                 <span class="gi-page-folio" id="adv-folio-lbl-b">1 / 4</span>
                 <button class="gi-page-btn" id="adv-next-btn-b" type="button">Next Page &rarr;</button>
               </div>
             </div>
+            <button class="gi-page-curl gi-page-curl--prev" id="adv-curl-prev" type="button" aria-label="Turn to previous page" title="Turn to previous page"></button>
+            <button class="gi-page-curl gi-page-curl--next" id="adv-curl-next" type="button" aria-label="Turn to next page" title="Turn to next page"></button>
           </div>
         </div>
       </div>
@@ -18345,15 +19094,38 @@ const CONFIG = {
       if ($('csg-wp-desc')) $('csg-wp-desc').textContent = w.desc;
     }
 
-    // Wire buttons
-    sheet.querySelectorAll('[data-csgtab]').forEach((b) => {
-      b.addEventListener('click', () => {
-        csgTab = b.getAttribute('data-csgtab') || 'build';
-        sheet.querySelectorAll('[data-csgtab]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
-        if ($('csg-pane-build')) $('csg-pane-build').hidden = csgTab !== 'build';
-        if ($('csg-pane-teams')) $('csg-pane-teams').hidden = csgTab !== 'teams';
+    // Wire Artifacts & Weapons / Recommended Teams tabs (WAI-ARIA + keyboard + explicit display toggle)
+    const csgTabBtns = Array.from(sheet.querySelectorAll('[data-csgtab]'));
+    function setCsgTab(nextTab, playSfx) {
+      csgTab = nextTab === 'teams' ? 'teams' : 'build';
+      csgTabBtns.forEach((x) => {
+        const active = (x.getAttribute('data-csgtab') || 'build') === csgTab;
+        x.setAttribute('aria-selected', String(active));
+        x.setAttribute('tabindex', active ? '0' : '-1');
+      });
+      const pb = $('csg-pane-build');
+      const pt = $('csg-pane-teams');
+      if (pb) {
+        pb.hidden = csgTab !== 'build';
+        pb.classList.toggle('is-tab-active', csgTab === 'build');
+      }
+      if (pt) {
+        pt.hidden = csgTab !== 'teams';
+        pt.classList.toggle('is-tab-active', csgTab === 'teams');
+      }
+      if (playSfx && typeof GenshinSFX !== 'undefined' && GenshinSFX.click) GenshinSFX.click();
+    }
+    csgTabBtns.forEach((b, idx) => {
+      b.addEventListener('click', () => setCsgTab(b.getAttribute('data-csgtab') || 'build', true));
+      b.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const next = csgTabBtns[(idx + (e.key === 'ArrowRight' ? 1 : -1) + csgTabBtns.length) % csgTabBtns.length];
+          if (next) { next.focus(); setCsgTab(next.getAttribute('data-csgtab') || 'build', true); }
+        }
       });
     });
+    setCsgTab(csgTab, false);
     if ($('csg-prev-char')) $('csg-prev-char').addEventListener('click', () => {
       const list = getShowcaseItems();
       if (!list.length) return;
@@ -20166,23 +20938,87 @@ const CONFIG = {
     const prevBtns = [$('adv-prev-btn'), $('adv-prev-btn-b')].filter(Boolean);
     const nextBtns = [$('adv-next-btn'), $('adv-next-btn-b')].filter(Boolean);
 
+    const ROMANS = ['I', 'II', 'III', 'IV'];
+    const SUBTITLES = ['Version 7.3 Events & Banners', 'Primogems, Pity & Odds', 'Farming, Cooldowns & Grader', 'Commissions & Field Notes'];
+    const STAR_SVG = '<span class="gi-advbook__star" aria-hidden="true"><svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor"><path d="M10 1.2l2.1 6.7L18.8 10l-6.7 2.1L10 18.8l-2.1-6.7L1.2 10l6.7-2.1L10 1.2z"/></svg></span>';
+    const flipStage = $('gi-advbook-flipstage');
+    const flipLeaf = $('gi-flip-leaf');
+    const flipFront = $('gi-flip-front');
+    const flipBack = $('gi-flip-back');
+    const curlPrev = $('adv-curl-prev');
+    const curlNext = $('adv-curl-next');
+    let flipMidTimer = null;
+    let flipEndTimer = null;
+
+    function leafMarkup(chIdx) {
+      const ch = CHAPTERS[chIdx] || CHAPTERS[0];
+      return '<div class="gi-leaf-folio">'
+        + '<span class="gi-leaf-roman">CHAPTER ' + ROMANS[chIdx] + '</span>'
+        + '<svg class="gi-leaf-crest" viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">'
+        + '<circle cx="20" cy="20" r="16" stroke-opacity=".35"/>'
+        + '<circle cx="20" cy="20" r="11" stroke-dasharray="2.5 3.5" stroke-opacity=".4"/>'
+        + '<path d="M20 4l2.7 13.3L36 20l-13.3 2.7L20 36l-2.7-13.3L4 20l13.3-2.7L20 4z" fill="currentColor" fill-opacity=".22"/>'
+        + '</svg>'
+        + '<strong class="gi-leaf-title">' + ch.title.replace(/^Chapter [IVX]+ · /, '') + '</strong>'
+        + '<span class="gi-leaf-sub">' + (SUBTITLES[chIdx] || '') + '</span>'
+        + '<div class="gi-leaf-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>'
+        + '<span class="gi-leaf-num">Folio ' + (chIdx + 1) + ' / ' + CHAPTERS.length + '</span>'
+        + '</div>';
+    }
+
+    function applyPageDOM(targetIdx) {
+      tabs.forEach((b, i) => b.setAttribute('aria-selected', String(i === targetIdx)));
+      panes.forEach((p, i) => { if (p) p.hidden = i !== targetIdx; });
+      if (heading) heading.innerHTML = STAR_SVG + '<span>' + CHAPTERS[targetIdx].title + '</span>';
+      if (lblA) lblA.textContent = 'Page ' + (targetIdx + 1) + ' / ' + CHAPTERS.length;
+      if (lblB) lblB.textContent = (targetIdx + 1) + ' / ' + CHAPTERS.length;
+      prevBtns.forEach((b) => { b.disabled = targetIdx === 0; });
+      nextBtns.forEach((b) => { b.disabled = targetIdx === CHAPTERS.length - 1; });
+      if (curlPrev) curlPrev.hidden = targetIdx === 0;
+      if (curlNext) curlNext.hidden = targetIdx === CHAPTERS.length - 1;
+    }
+
     function setPage(nextIdx, opts = {}) {
       const clamped = Math.max(0, Math.min(CHAPTERS.length - 1, Number(nextIdx)));
-      const dir = clamped > current ? 'next' : (clamped < current ? 'prev' : '');
+      const prevIdx = current;
+      const dir = clamped > prevIdx ? 'next' : (clamped < prevIdx ? 'prev' : '');
       current = clamped;
-      tabs.forEach((b, i) => b.setAttribute('aria-selected', String(i === current)));
-      panes.forEach((p, i) => { if (p) p.hidden = i !== current; });
-      if (heading) heading.innerHTML = '<span aria-hidden="true">&#9670;</span><span>' + CHAPTERS[current].title + '</span>';
-      if (lblA) lblA.textContent = 'Page ' + (current + 1) + ' / ' + CHAPTERS.length;
-      if (lblB) lblB.textContent = (current + 1) + ' / ' + CHAPTERS.length;
-      prevBtns.forEach((b) => { b.disabled = current === 0; });
-      nextBtns.forEach((b) => { b.disabled = current === CHAPTERS.length - 1; });
 
-      if (dir && opts.animate !== false) {
+      if (flipMidTimer) { clearTimeout(flipMidTimer); flipMidTimer = null; }
+      if (flipEndTimer) { clearTimeout(flipEndTimer); flipEndTimer = null; }
+
+      const reduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const shouldFlip = Boolean(dir && opts.animate !== false && !reduced && flipStage && flipLeaf && flipFront && flipBack);
+
+      if (shouldFlip) {
+        tabs.forEach((b, i) => b.setAttribute('aria-selected', String(i === current)));
+        flipFront.innerHTML = leafMarkup(prevIdx);
+        flipBack.innerHTML = leafMarkup(current);
+        flipStage.classList.remove('is-turning-next', 'is-turning-prev');
         sheet.classList.remove('is-flip-next', 'is-flip-prev');
-        void sheet.offsetWidth;
+        void flipStage.offsetWidth;
+        flipStage.classList.add(dir === 'next' ? 'is-turning-next' : 'is-turning-prev');
         sheet.classList.add(dir === 'next' ? 'is-flip-next' : 'is-flip-prev');
+        // Swap underlying spread precisely as the 3D leaf crosses 90deg upright above the spine
+        flipMidTimer = setTimeout(() => {
+          applyPageDOM(current);
+          const activePane = panes[current];
+          if (activePane) {
+            activePane.classList.remove('is-page-reveal');
+            void activePane.offsetWidth;
+            activePane.classList.add('is-page-reveal');
+          }
+        }, 330);
+        flipEndTimer = setTimeout(() => {
+          flipStage.classList.remove('is-turning-next', 'is-turning-prev');
+          sheet.classList.remove('is-flip-next', 'is-flip-prev');
+        }, 760);
+      } else {
+        if (flipStage) flipStage.classList.remove('is-turning-next', 'is-turning-prev');
+        sheet.classList.remove('is-flip-next', 'is-flip-prev');
+        applyPageDOM(current);
       }
+
       if (dir && opts.sound !== false && typeof GenshinSFX !== 'undefined' && GenshinSFX.pageTurn) {
         GenshinSFX.pageTurn();
       }
@@ -20191,6 +21027,13 @@ const CONFIG = {
     tabs.forEach((b) => b.addEventListener('click', () => setPage(Number(b.dataset.advPage), { sound: true })));
     prevBtns.forEach((b) => b.addEventListener('click', () => setPage(current - 1, { sound: true })));
     nextBtns.forEach((b) => b.addEventListener('click', () => setPage(current + 1, { sound: true })));
+    if (curlPrev) curlPrev.addEventListener('click', () => setPage(current - 1, { sound: true }));
+    if (curlNext) curlNext.addEventListener('click', () => setPage(current + 1, { sound: true }));
+    outer.addEventListener('keydown', (e) => {
+      if (e.target && /^(INPUT|TEXTAREA|SELECT)$/i.test(e.target.tagName)) return;
+      if (e.key === 'ArrowRight' && current < CHAPTERS.length - 1) { e.preventDefault(); setPage(current + 1, { sound: true }); }
+      if (e.key === 'ArrowLeft' && current > 0) { e.preventDefault(); setPage(current - 1, { sound: true }); }
+    });
 
     const paperBtn = $('adv-paper-toggle');
     if (paperBtn) {
@@ -20281,6 +21124,16 @@ const CONFIG = {
     const srcBtns = [$('sc-src-v73'), $('sc-src-enka'), srcArchiveBtn].filter(Boolean);
     let archiveActive = false;
     let activeRef = 1;
+    let sharedWeapLv = 90;
+    function syncWeaponLevelBadges() {
+      const label = 'Lv.' + sharedWeapLv + ' · R' + activeRef;
+      const sp = $('wsg-sync-pill');
+      if (sp) sp.textContent = 'Sync: ' + label;
+      document.querySelectorAll('.wsg-pill__lv').forEach((el) => { el.textContent = label; });
+      document.querySelectorAll('#wsg-lvl-presets [data-wlv]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(Number(btn.dataset.wlv) === sharedWeapLv));
+      });
+    }
 
     const CHAR_ICON_MAP = {
       Anastasya: 'UI_AvatarIcon_Anastasya', Danica: 'UI_AvatarIcon_Danica',
@@ -20373,9 +21226,11 @@ const CONFIG = {
       }
 
       const nums = parseWeaponNums(it);
+      const sl = $('wsg-lvl-slider');
+      if (sl) sl.value = String(sharedWeapLv);
       const updateScale = () => {
-        const sl = $('wsg-lvl-slider');
-        const lv = Number(sl ? sl.value : 90);
+        const lv = Math.max(1, Math.min(90, Number(sl ? sl.value : sharedWeapLv) || 90));
+        sharedWeapLv = lv;
         if ($('wsg-lvl-lbl')) $('wsg-lvl-lbl').textContent = 'Lv. ' + lv + ' / 90';
         const atkFrac = 0.072 + 0.928 * Math.pow((lv - 1) / 89, 1.03);
         const subFrac = 0.218 + 0.782 * ((lv - 1) / 89);
@@ -20388,9 +21243,17 @@ const CONFIG = {
             ? (nums.subPct ? curSub.toFixed(1) + '%' : String(Math.round(curSub)))
             : nums.rawSub;
         }
+        syncWeaponLevelBadges();
       };
-      const sl = $('wsg-lvl-slider');
       if (sl) { sl.oninput = updateScale; }
+      document.querySelectorAll('#wsg-lvl-presets [data-wlv]').forEach((btn) => {
+        btn.onclick = () => {
+          sharedWeapLv = Number(btn.dataset.wlv || 90);
+          if (sl) sl.value = String(sharedWeapLv);
+          updateScale();
+          if (typeof GenshinSFX !== 'undefined' && GenshinSFX.click) GenshinSFX.click();
+        };
+      });
       updateScale();
 
       // Full Weapon Artwork inside Astrolabe Ring
@@ -20456,6 +21319,7 @@ const CONFIG = {
         b.onclick = () => {
           activeRef = Number(b.dataset.wref || 1);
           renderPassive();
+          syncWeaponLevelBadges();
           if (typeof GenshinSFX !== 'undefined' && GenshinSFX.click) GenshinSFX.click();
         };
       });
@@ -20528,9 +21392,13 @@ const CONFIG = {
         items.forEach((it, idx) => {
           const b = document.createElement('button');
           b.type = 'button';
-          b.className = 'wsg-pill';
+          const rar = Number(it.rarity || 5);
+          b.className = 'wsg-pill wsg-pill--r' + (rar === 4 ? '4' : '5');
           b.setAttribute('role', 'tab');
           b.setAttribute('aria-selected', String(idx === scState.index));
+          b.title = it.name + ' (' + rar + '★ ' + (it.weaponType || 'Weapon') + ')';
+          const iconWrap = document.createElement('span');
+          iconWrap.className = 'wsg-pill__iconbox';
           const img = document.createElement('img');
           img.className = 'wsg-pill__img';
           img.alt = it.name;
@@ -20538,21 +21406,30 @@ const CONFIG = {
           const urls = [];
           const pushU = (u) => { if (u && !urls.includes(u)) urls.push(u); };
           const rawKey = String(it.icon || it.artKey || (it.iconUrl || '').split('/').pop() || '').replace(/\.(png|webp)$/i, '');
-          if (rawKey) giAssetUrls(rawKey).forEach(pushU);
-          if (Array.isArray(it.artUrls)) it.artUrls.forEach(pushU);
+          if (rawKey) {
+            // Prefer centered square UI_EquipIcon_ inside compact switcher thumbnails
+            if (rawKey.startsWith('UI_Gacha_EquipIcon_')) {
+              giAssetUrls(rawKey.replace('UI_Gacha_EquipIcon_', 'UI_EquipIcon_')).forEach(pushU);
+            }
+            giAssetUrls(rawKey).forEach(pushU);
+          }
           pushU(it.iconUrl);
+          if (Array.isArray(it.artUrls)) it.artUrls.forEach(pushU);
           if (urls.length) loadImgWithFallbacks(img, urls, () => {});
+          iconWrap.appendChild(img);
           const meta = document.createElement('span');
           meta.className = 'wsg-pill__meta';
           const st = document.createElement('strong');
           st.textContent = it.name;
           const sm = document.createElement('small');
-          sm.textContent = (it.rarity || 5) + '★ · ' + (it.weaponType || 'Weapon');
-          meta.append(st, sm);
-          b.append(img, meta);
+          sm.textContent = rar + '★ · ' + (it.weaponType || 'Weapon');
+          const lvTag = document.createElement('span');
+          lvTag.className = 'wsg-pill__lv';
+          lvTag.textContent = 'Lv.' + sharedWeapLv + ' · R' + activeRef;
+          meta.append(st, sm, lvTag);
+          b.append(iconWrap, meta);
           b.addEventListener('click', () => {
             scState.index = idx;
-            activeRef = 1;
             if (typeof renderShowcase === 'function') renderShowcase();
             syncTopWeaponBar();
             if (typeof GenshinSFX !== 'undefined' && GenshinSFX.click) GenshinSFX.click();
@@ -20567,7 +21444,6 @@ const CONFIG = {
       const items = typeof getShowcaseItems === 'function' ? getShowcaseItems() : [];
       if (!items.length) return;
       scState.index = (scState.index - 1 + items.length) % items.length;
-      activeRef = 1;
       if (typeof renderShowcase === 'function') renderShowcase();
       syncTopWeaponBar();
       if (typeof GenshinSFX !== 'undefined' && GenshinSFX.click) GenshinSFX.click();
@@ -20576,7 +21452,6 @@ const CONFIG = {
       const items = typeof getShowcaseItems === 'function' ? getShowcaseItems() : [];
       if (!items.length) return;
       scState.index = (scState.index + 1) % items.length;
-      activeRef = 1;
       if (typeof renderShowcase === 'function') renderShowcase();
       syncTopWeaponBar();
       if (typeof GenshinSFX !== 'undefined' && GenshinSFX.click) GenshinSFX.click();
