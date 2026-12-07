@@ -25,6 +25,12 @@
     }
   }
 
+  function toggleSfx() {
+    const next = !isSfxOn();
+    try { localStorage.setItem(SFX_KEY, next ? 'on' : 'off'); } catch {}
+    return next;
+  }
+
   function isDesktopViewport() {
     const w = window.innerWidth || 0;
     if (w < 768) return false;
@@ -677,10 +683,15 @@
     });
   }
 
-  // Global ESC to close full-page theater
+  // Global ESC: allow active game controller to intercept (e.g. NITROUS pause modal) before closing theater
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && activeKey) {
       e.preventDefault();
+      if (activeCtrl && typeof activeCtrl.onEscape === 'function') {
+        try {
+          if (activeCtrl.onEscape() === true) return;
+        } catch {}
+      }
       closeTheater();
     }
   });
@@ -725,6 +736,7 @@
     open: openTheater,
     close: closeTheater,
     isSfxOn,
+    toggleSfx,
     isDesktopViewport,
     giUrls,
     getPaimonSrc,
