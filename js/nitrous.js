@@ -2187,7 +2187,7 @@
     if (document.documentElement.getAttribute('data-page') === 'dontoliver') startAmbOnEnter();
 
     // OG dontoliver.com mechanic: CLICK/TAP & HOLD *ANYWHERE* that is NOT a button/link/control!
-    const INTERACTIVE_BLOCK_SEL = 'a, button:not(#dt-corner-hazmat), input, select, textarea, label, summary, iframe, canvas#dt-gar-canvas, #dt-garage-race, [role="tab"], [role="button"]:not(#dt-corner-hazmat), [role="menuitem"], .dt-swatch, .dt-ed-media, .dt-ed-card, .dt-vid-card, .dt-track, .dt-modal__panel, #site-nav, #mobile-menu, #dt-dock, #dt-menu-pop, #dt-loader-veil, #legal-modal, #back-to-top-fab';
+    const INTERACTIVE_BLOCK_SEL = 'a, button:not(#dt-corner-hazmat), input, select, textarea, label, summary, iframe, #mg-theater, .mg-theater, #dt-garage-race, [role="tab"], [role="button"]:not(#dt-corner-hazmat), [role="menuitem"], .dt-swatch, .dt-ed-media, .dt-ed-card, .dt-vid-card, .dt-track, .dt-modal__panel, #site-nav, #mobile-menu, #dt-dock, #dt-menu-pop, #dt-loader-veil, #legal-modal, #back-to-top-fab';
     const UI_FX_SEL = 'button, a, .dt-swatch, .dt-ed-media, .dt-ed-card, .dt-track, .dt-vid-card, .dt-era-tab, .dt-filter-btn, .dt-vinyl, .dt-spec, .dt-pillar, .dt-grammy-card, .dt-cart-pill, [role="tab"], [role="menuitem"]';
     const UI_SCOPE_SEL = '#dontoliver, #dt-dock, #dt-menu-pop, #dt-inspect-modal, #dt-saved-modal, #dt-vid-modal, #back-to-top-fab, #site-nav, #mobile-menu';
     let lastTouchFxEl = null;
@@ -2281,7 +2281,7 @@
     // Bonus shortcut: pressing "N" on #dontoliver (outside inputs & active Garage Race) triggers a full NITROUS blast!
     document.addEventListener('keydown', (e) => {
       if (document.documentElement.getAttribute('data-page') !== 'dontoliver') return;
-      if (window.__giDtRaceRunning) return;
+      if (window.__giDtRaceRunning || document.documentElement.classList.contains('mg-theater-open')) return;
       if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key !== 'n' && e.key !== 'N') return;
       const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';

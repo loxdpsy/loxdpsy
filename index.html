@@ -61,7 +61,7 @@
   /* Zero-latency pre-paint isolation: prevents ANY flash of Genshin sidebar/sections on reload */
   html:not([data-page="genshin"]) #gi-subnav,
   html:not([data-page="genshin"]) #subnav-hover-zone,
-  html:not([data-page="genshin"]) #paimon-loader,
+  html:not([data-page="genshin"]) #paimon-loader:not(.is-quick-switch),
   html:not([data-page="genshin"]) #paimon-vo-toast,
   html:not([data-page="genshin"]) #top,
   html:not([data-page="genshin"]) #genshin,
@@ -96,11 +96,15 @@
 </style>
 <noscript><style>.paimon-loader{display:none!important}html.gi-boot-cover::after{display:none!important}</style></noscript>
 
-  <link rel="stylesheet" href="css/base.css?v=55">
-  <link rel="stylesheet" href="css/genshin.css?v=55">
-  <link rel="stylesheet" href="css/pages.css?v=55">
-  <link rel="stylesheet" href="css/fx.css?v=55">
-  <link rel="stylesheet" href="css/minigames.css?v=55">
+  <link rel="stylesheet" href="css/base.css?v=56">
+  <link rel="stylesheet" href="css/genshin.css?v=56">
+  <link rel="stylesheet" href="css/pages.css?v=56">
+  <link rel="stylesheet" href="css/fx.css?v=56">
+  <link rel="stylesheet" href="css/mg-core.css?v=56">
+  <link rel="stylesheet" href="css/mg-paimon.css?v=56">
+  <link rel="stylesheet" href="css/mg-skirk.css?v=56">
+  <link rel="stylesheet" href="css/mg-asta.css?v=56">
+  <link rel="stylesheet" href="css/mg-nitrous.css?v=56">
 </head>
 <body>
 <div class="gi-theme-veil" id="gi-theme-veil" aria-hidden="true"></div>
@@ -797,6 +801,8 @@
       <span class="gi-subnav__sep" aria-hidden="true"></span>
       <a class="gi-subnav__link" href="#showcase" data-spy="showcase" title="Showcase" aria-label="Showcase"><svg class="gi-subnav__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg><span class="gi-subnav__lbl">Showcase</span></a>
       <a class="gi-subnav__link" href="#dps" data-spy="dps" title="Team DPS" aria-label="Team DPS"><svg class="gi-subnav__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span class="gi-subnav__lbl">Team DPS</span></a>
+      <span class="gi-subnav__sep gi-subnav__link--arcade" aria-hidden="true"></span>
+      <a class="gi-subnav__link gi-subnav__link--arcade" href="#gi-paimon-arcade" data-spy="gi-paimon-arcade" title="Paimon's 3D Arcade (Desktop)" aria-label="Paimon 3D Arcade"><svg class="gi-subnav__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r="1"/><circle cx="17.5" cy="13" r="1"/></svg><span class="gi-subnav__lbl">Arcade</span></a>
     </div>
   </nav>
   <section class="hero" id="top" aria-labelledby="hero-title">
@@ -1842,67 +1848,68 @@
         <div class="dt-video-grid" id="dt-video-grid"></div>
       </section>
 
-      <!-- 5B. NITROUS GARAGE — Playable Replica of dontoliver.com/pages/garage Race -->
+      <!-- 5B. NITROUS GARAGE — Full-Page 3D WebGL Porsche Replica of dontoliver.com/pages/garage -->
       <section class="dt-sec" id="dt-garage-race" aria-labelledby="dt-gar-heading">
         <div class="dt-sec-head">
           <div>
-            <span class="dt-sec-eyebrow">INTERACTIVE TRIBUTE &middot; DONTOLIVER.COM/PAGES/GARAGE</span>
-            <h2 class="dt-sec-title" id="dt-gar-heading">NITROUS <em>Garage Race</em></h2>
+            <span class="dt-sec-eyebrow">3D WEBGL TRIBUTE &middot; DONTOLIVER.COM/PAGES/GARAGE &middot; PORSCHE</span>
+            <h2 class="dt-sec-title" id="dt-gar-heading">NITROUS <em>3D Porsche Garage</em></h2>
           </div>
           <a class="dt-chip" href="https://dontoliver.com/pages/garage" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">OFFICIAL GARAGE &nearr;</a>
         </div>
 
-        <div class="dt-gar__shell">
-          <div class="dt-gar__topbar">
-            <span class="dt-gar__brand">
-              <svg viewBox="0 0 862 911" width="13" height="14" aria-hidden="true"><polygon fill="#f4d03f" points="0,0 300,0 600,528 600,0 862,0 862,911 558,911 262,384 262,911 0,911"/></svg>
-              <span>ENGINEERED ON THE ROAD</span>
-            </span>
-            <div class="dt-gar__telemetry">
-              <span>POS <strong id="dt-gar-pos">P6</strong></span>
-              <span>LAP <strong id="dt-gar-lap">1/3</strong></span>
-              <span>SPD <strong id="dt-gar-spd">0 KM/H</strong></span>
-              <span>N&#8322;O <strong id="dt-gar-psi">980 PSI</strong></span>
-              <span>TIME <strong id="dt-gar-time">00:00.00</strong></span>
+        <div class="mg-card-wrap">
+          <article class="mg-launch">
+            <div class="mg-launch__bg" aria-hidden="true">
+              <img src="https://dontoliver.com/cdn/shop/files/nitrous_share_image.jpg?v=1794953949&width=1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
             </div>
-          </div>
+            <div class="mg-launch__scrim" aria-hidden="true"></div>
+            <div class="mg-launch__shine" aria-hidden="true"></div>
 
-          <div class="mg-stage">
-            <canvas class="mg-canvas dt-gar__canvas" id="dt-gar-canvas" aria-label="NITROUS Garage 3-lap racing mini-game"></canvas>
-            <div class="mg-overlay dt-gar__overlay" id="dt-gar-overlay">
-              <svg viewBox="0 0 862 911" width="26" height="28" aria-hidden="true"><polygon fill="#f4d03f" points="0,0 300,0 600,528 600,0 862,0 862,911 558,911 262,384 262,911 0,911"/></svg>
-              <h3 class="dt-gar__word" id="dt-gar-ov-title">NITROUS GARAGE</h3>
-              <p class="dt-gar__sub" id="dt-gar-ov-sub">ENGINEERED ON THE ROAD &middot; COMPLETE 3 LAPS TO UNLOCK BONUS TRACKS</p>
-              <div class="dt-gar__unlock" id="dt-gar-unlock" hidden>
-                <span>&#9733; UNLOCKED: <strong>OKINAWA</strong> (FT. ROY BLAIR) &amp; <strong>ORCHID</strong> (W/ TAME IMPALA)</span>
-                <a class="dt-gar__start dt-gar__start--ghost" href="https://dontoliver.com/pages/garage" target="_blank" rel="noopener noreferrer" style="padding:5px 10px;font-size:9.5px;text-decoration:none">OFFICIAL SITE &nearr;</a>
+            <div class="mg-launch__content">
+              <div>
+                <div class="mg-launch__meta">
+                  <span class="mg-launch__eyebrow">
+                    <svg viewBox="0 0 862 911" width="11" height="12" style="vertical-align:-1px;margin-right:4px" aria-hidden="true"><polygon fill="#f4d03f" points="0,0 300,0 600,528 600,0 862,0 862,911 558,911 262,384 262,911 0,911"/></svg>
+                    ENGINEERED ON THE ROAD
+                  </span>
+                  <span class="mg-launch__pill">FULL-PAGE 3D</span>
+                  <span class="mg-launch__pill">NO. 19 PORSCHE</span>
+                </div>
+                <h3 class="mg-launch__title">Open The Porsche Garage</h3>
+                <p class="mg-launch__desc">
+                  Step into a full-screen Three.js PBR Stuttgart showroom &amp; 3-lap Autobahn race inspired by <strong>dontoliver.com/pages/garage</strong>. Spin real 3D <strong>Porsche 911 GT</strong> &amp; Le Mans <strong>No. 19 Porsche 919 Hybrid</strong> specs, hit <strong>N&#8322;O</strong> with the official NITROUS voice clip, and complete 3 laps to unlock <strong>OKINAWA</strong> &amp; <strong>ORCHID</strong>.
+                </p>
               </div>
-              <div class="dt-gar__cars" role="group" aria-label="Select race car chassis">
-                <button class="dt-gar__car-btn is-active" type="button" data-dt-car="rosso"><i class="dt-gar__swatch" style="background:#dc2626"></i>Rosso F-919</button>
-                <button class="dt-gar__car-btn" type="button" data-dt-car="p919"><i class="dt-gar__swatch" style="background:#f4f4f2"></i>No. 19 Porsche 919</button>
-                <button class="dt-gar__car-btn" type="button" data-dt-car="carbon"><i class="dt-gar__swatch" style="background:#1f2228"></i>Carbon Stealth</button>
+
+              <div class="mg-launch__modes" role="group" aria-label="Launch NITROUS Garage mode">
+                <button class="mg-mode-chip" type="button" data-mg-open="nitrous" data-mg-mode="race">&#127937; 3-Lap Garage Race</button>
+                <button class="mg-mode-chip" type="button" data-mg-open="nitrous" data-mg-mode="showroom">&#128663; 360&deg; Porsche Showroom</button>
               </div>
-              <div class="dt-gar__form">
-                <input class="dt-gar__input" id="dt-gar-username" type="text" maxlength="12" placeholder="USERNAME" value="DON_19" aria-label="Driver username" />
-                <button class="dt-gar__start" id="dt-gar-start" type="button">START RACE</button>
-                <button class="dt-gar__start dt-gar__start--ghost" id="dt-gar-back" type="button">BACK TO ROOM</button>
+
+              <div class="mg-launch__actions">
+                <button class="mg-play-btn" type="button" data-mg-open="nitrous" data-mg-mode="race">
+                  <span>ENTER GARAGE &middot; FULL PAGE</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+                <span class="mg-launch__best">BEST TIME <strong data-mg-best-key="loxdpsy_dt_garage_lb_v1" data-mg-best-fmt="time">--:--.--</strong></span>
               </div>
             </div>
-          </div>
 
-          <div class="dt-gar__pedals" aria-label="Touch & click driving controls">
-            <button class="dt-gar__pedal" id="dt-gar-left" type="button">&larr; STEER LEFT</button>
-            <button class="dt-gar__pedal dt-gar__pedal--n2o" id="dt-gar-n2o" type="button">&#9889; NITROUS BOOST</button>
-            <button class="dt-gar__pedal" id="dt-gar-right" type="button">STEER RIGHT &rarr;</button>
-          </div>
-
-          <div class="dt-gar__foot">
-            <span>STEER: <kbd class="mg-kbd">A</kbd> <kbd class="mg-kbd">D</kbd> or <kbd class="mg-kbd">&larr;</kbd> <kbd class="mg-kbd">&rarr;</kbd> &middot; BRAKE: <kbd class="mg-kbd">S</kbd> / <kbd class="mg-kbd">&darr;</kbd> &middot; BOOST + VOICE: <kbd class="mg-kbd">SPACE</kbd> / <kbd class="mg-kbd">SHIFT</kbd></span>
-            <span>3 LAPS: STUTTGART &rarr; AUTOBAHN &rarr; PETERSEN NIGHT</span>
-          </div>
+            <div class="mg-launch__visual" aria-hidden="true">
+              <img
+                class="mg-launch__art"
+                src="https://cdn.shopify.com/s/files/1/0658/5309/6100/files/NITROUSDIGITALALBUM.png?v=1796344643&width=900"
+                data-mg-fallback="https://dontoliver.com/cdn/shop/files/nitrous_share_image.jpg?v=1794953949&width=1200"
+                alt="No. 19 Porsche 919 Hybrid — NITROUS"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                style="border-radius:12px;margin:18px;max-height:245px;box-shadow:0 18px 46px rgba(0,0,0,.65)"
+              />
+            </div>
+          </article>
         </div>
-
-        <div class="dt-gar__lb" id="dt-gar-lb" aria-label="Local NITROUS Garage race times"></div>
       </section>
 
       <!-- 6. Past Era Websites & 6-Album Discography Archive -->
@@ -2720,6 +2727,76 @@
           </ul>
         </div>
       </aside>
+
+      <!-- Paimon's 3D Full-Page Arcade — Relocated directly inside #genshin (STRICTLY DESKTOP ONLY!) -->
+      <section id="gi-paimon-arcade" aria-labelledby="gi-arc-title">
+        <div class="mg-card-wrap">
+          <article class="mg-launch">
+            <div class="mg-launch__bg" aria-hidden="true">
+              <img
+                src="https://enka.network/ui/UI_Codex_Scenery_MDxifengdajiaotang.png"
+                data-mg-fallback="https://gi.yatta.moe/assets/UI/UI_Codex_Scenery_MDxifengdajiaotang.png|https://static.nanoka.cc/assets/gi/UI_Codex_Scenery_MDxifengdajiaotang.webp"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="mg-launch__scrim" aria-hidden="true"></div>
+            <div class="mg-launch__shine" aria-hidden="true"></div>
+
+            <div class="mg-launch__content">
+              <div>
+                <div class="mg-launch__meta">
+                  <span class="mg-launch__eyebrow">PAIMON&rsquo;S ARCADE &middot; FAMOUS TEYVAT MINI-GAMES</span>
+                  <span class="mg-launch__pill">DESKTOP ONLY</span>
+                  <span class="mg-launch__pill mg-launch__pill--3d">FULL-PAGE 3D</span>
+                </div>
+                <h2 class="mg-launch__title" id="gi-arc-title">Paimon&rsquo;s 3D Teyvat Arcade</h2>
+                <p class="mg-launch__desc">
+                  Play <strong>4 official-art Genshin mini-games</strong> inside a full-screen Three.js 3D Mondstadt &amp; Cider Lake arena — with real in-game weapon/slime/fish/dish sprites, musical harp synthesis, and voiced Paimon reactions!
+                </p>
+              </div>
+
+              <div class="mg-launch__modes" role="group" aria-label="Choose Paimon mini-game">
+                <button class="mg-mode-chip" type="button" data-mg-open="paimon" data-mg-mode="balloons">
+                  <img src="https://enka.network/ui/UI_EquipIcon_Bow_Fleurfair_Awaken.png" data-mg-fallback="https://gi.yatta.moe/assets/UI/UI_EquipIcon_Bow_Fleurfair_Awaken.png" alt="" referrerpolicy="no-referrer" />
+                  Windblume Balloons
+                </button>
+                <button class="mg-mode-chip" type="button" data-mg-open="paimon" data-mg-mode="fishing">
+                  <img src="https://enka.network/ui/UI_ItemIcon_131017.png" data-mg-fallback="https://gi.yatta.moe/assets/UI/UI_ItemIcon_131017.png" alt="" referrerpolicy="no-referrer" />
+                  Teyvat Fishing
+                </button>
+                <button class="mg-mode-chip" type="button" data-mg-open="paimon" data-mg-mode="lyre">
+                  <img src="https://enka.network/ui/UI_ItemIcon_201.png" data-mg-fallback="https://gi.yatta.moe/assets/UI/UI_ItemIcon_201.png" alt="" referrerpolicy="no-referrer" />
+                  Ballads of Breeze
+                </button>
+                <button class="mg-mode-chip" type="button" data-mg-open="paimon" data-mg-mode="kitchen">
+                  <img src="https://enka.network/ui/UI_ItemIcon_108099.png" data-mg-fallback="https://gi.yatta.moe/assets/UI/UI_ItemIcon_108099.png" alt="" referrerpolicy="no-referrer" />
+                  Paimon&rsquo;s Kitchen
+                </button>
+              </div>
+
+              <div class="mg-launch__actions">
+                <button class="mg-play-btn" type="button" data-mg-open="paimon" data-mg-mode="balloons">
+                  <span>PLAY PAIMON&rsquo;S ARCADE &middot; FULL PAGE</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+                <span class="mg-launch__best">TOP SCORE <strong data-mg-best-key="loxdpsy_gi_mg_best_balloons,loxdpsy_gi_mg_best_fishing,loxdpsy_gi_mg_best_lyre,loxdpsy_gi_mg_best_kitchen">0</strong></span>
+              </div>
+            </div>
+
+            <div class="mg-launch__visual" aria-hidden="true">
+              <div class="mg-launch__floats">
+                <img class="mg-launch__float" style="top:14%;left:10%;animation-delay:0s" src="https://enka.network/ui/UI_MonsterIcon_Slime_Wind_02.png" data-mg-fallback="https://gi.yatta.moe/assets/UI/UI_MonsterIcon_Slime_Wind_02.png" alt="" referrerpolicy="no-referrer" />
+                <img class="mg-launch__float" style="top:16%;right:10%;width:48px;height:48px;animation-delay:1.1s" src="https://enka.network/ui/UI_ItemIcon_201.png" data-mg-fallback="https://gi.yatta.moe/assets/UI/UI_ItemIcon_201.png" alt="" referrerpolicy="no-referrer" />
+                <img class="mg-launch__float" style="bottom:16%;left:14%;width:52px;height:52px;animation-delay:2.1s" src="https://enka.network/ui/UI_ItemIcon_131017.png" data-mg-fallback="https://gi.yatta.moe/assets/UI/UI_ItemIcon_131017.png" alt="" referrerpolicy="no-referrer" />
+              </div>
+              <img class="mg-launch__art" data-mg-paimon-img alt="Paimon" style="max-height:240px;margin-bottom:14px;filter:drop-shadow(0 18px 34px rgba(126,214,255,.35))" />
+            </div>
+          </article>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -4729,50 +4806,6 @@
             </p>
           </div>
         </section>
-
-        <!-- Paimon's Arcade — Famous Teyvat Mini-Games (STRICTLY DESKTOP ONLY >= 1024px) -->
-        <section id="gi-paimon-arcade" aria-labelledby="gi-arc-title">
-          <div class="gi-arc__head">
-            <div>
-              <span class="gi-arc__eyebrow">
-                <span>PAIMON&rsquo;S ARCADE &middot; FAMOUS TEYVAT MINI-GAMES</span>
-                <span class="gi-arc__badge">DESKTOP ONLY</span>
-              </span>
-              <h2 class="gi-arc__title" id="gi-arc-title">Festival &amp; Leisure Corner</h2>
-            </div>
-            <div class="gi-arc__tabs" role="tablist" aria-label="Select Genshin Impact mini-game">
-              <button class="gi-arc__tab is-active" type="button" role="tab" aria-selected="true" data-gi-mg="balloons">&#127880; Windblume Balloons</button>
-              <button class="gi-arc__tab" type="button" role="tab" aria-selected="false" data-gi-mg="fishing">&#127907; Teyvat Fishing</button>
-              <button class="gi-arc__tab" type="button" role="tab" aria-selected="false" data-gi-mg="lyre">&#127925; Ballads of Breeze</button>
-            </div>
-          </div>
-
-          <div class="gi-arc__body">
-            <div class="mg-hud">
-              <div class="mg-hud__group">
-                <span class="mg-stat"><small>SCORE</small> <strong id="gi-mg-score">0</strong></span>
-                <span class="mg-stat"><small>COMBO</small> <strong id="gi-mg-combo">0&times;</strong></span>
-                <span class="mg-stat"><small>TIME</small> <strong id="gi-mg-time">45.0s</strong></span>
-                <span class="mg-stat"><small>BEST</small> <strong id="gi-mg-best">0</strong></span>
-              </div>
-              <div class="gi-arc__fish-tray" id="gi-mg-fish-tray" hidden aria-label="Caught fish species"></div>
-            </div>
-
-            <div class="mg-stage">
-              <canvas class="mg-canvas" id="gi-mg-canvas" aria-label="Paimon Teyvat mini-game canvas"></canvas>
-              <div class="mg-overlay" id="gi-mg-overlay">
-                <h3 style="margin:0;font-size:1.55rem;letter-spacing:.02em" id="gi-mg-ov-title">Windblume Bullseye Balloons</h3>
-                <p class="gi-arc__quote" id="gi-mg-ov-desc"></p>
-                <button class="gi-arc__btn" id="gi-mg-start" type="button">Start Mini-Game</button>
-              </div>
-            </div>
-
-            <div class="mg-controls-hint">
-              <span id="gi-mg-quote">Paimon: &ldquo;Pick a famous Teyvat mini-game and beat your high score!&rdquo;</span>
-              <span id="gi-mg-hint">Aim with mouse &amp; Left-Click to fire Anemo arrows</span>
-            </div>
-          </div>
-        </section>
       </div>
     </div>
   </section>
@@ -5136,49 +5169,73 @@
         </div>
       </section>
 
-      <!-- Skirk — Abyssal Trial Mini-Games (Unlimited Throwing Simulation v5.7 + Havoc: Ruin Slash) -->
+      <!-- Skirk — Full-Page 3D Abyssal Trial Launcher (Official v5.7 Event Art & Animated GIFs) -->
       <section id="skirk-arcade" aria-labelledby="sk-arc-title">
-        <div class="sk-arc__head">
-          <div>
-            <span class="sk-arc__eyebrow">ABYSSAL TRIAL &middot; PLAYABLE MINI-GAMES</span>
-            <h2 class="sk-arc__title" id="sk-arc-title">Seven-Shifting Serpent Arena</h2>
-          </div>
-          <div class="sk-arc__tabs" role="tablist" aria-label="Select Skirk mini-game">
-            <button class="sk-arc__tab is-active" type="button" role="tab" aria-selected="true" data-sk-mg="throw">&#128011; Unlimited Throwing Sim</button>
-            <button class="sk-arc__tab" type="button" role="tab" aria-selected="false" data-sk-mg="rift">&#10022; Havoc: Ruin Slash</button>
-          </div>
-        </div>
-
-        <div class="sk-arc__body">
-          <div class="mg-hud">
-            <div class="mg-hud__group">
-              <span class="mg-stat"><small>SCORE</small> <strong id="sk-mg-score">0</strong></span>
-              <span class="mg-stat"><small>STATUS</small> <strong id="sk-mg-gauge">0&times;</strong></span>
-              <span class="mg-stat"><small>TIME</small> <strong id="sk-mg-time">40.0s</strong></span>
-              <span class="mg-stat"><small>BEST</small> <strong id="sk-mg-best">0</strong></span>
+        <div class="mg-card-wrap">
+          <article class="mg-launch">
+            <div class="mg-launch__bg" aria-hidden="true">
+              <img
+                src="https://static.wikia.nocookie.net/gensin-impact/images/f/f9/Unlimited_Throwing_Simulation_Skirk_Wallpaper.png/revision/latest/scale-to-width-down/1400?cb=20250621011710"
+                data-mg-fallback="https://static.nanoka.cc/assets/gi/UI_NameCardPic_SkirkNew_P.webp|https://enka.network/ui/UI_NameCardPic_SkirkNew_P.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+              />
             </div>
-            <button class="sk-sup-btn" id="sk-mg-burst-btn" type="button" hidden disabled>SUBTLETY 0%</button>
-          </div>
+            <div class="mg-launch__scrim" aria-hidden="true"></div>
+            <div class="mg-launch__shine" aria-hidden="true"></div>
 
-          <div class="mg-stage">
-            <canvas class="mg-canvas" id="sk-mg-canvas" aria-label="Skirk Abyssal mini-game canvas"></canvas>
-            <div class="mg-overlay" id="sk-mg-overlay">
-              <h3 style="margin:0;font-size:1.45rem;color:#f0f9ff" id="sk-mg-ov-title">Unlimited Throwing Simulation</h3>
-              <p style="margin:0;max-width:520px;font-size:12px;color:#bfe6ff;line-height:1.48" id="sk-mg-ov-desc"></p>
-              <button class="sk-arc__btn" id="sk-mg-start" type="button">Start Trial</button>
+            <div class="mg-launch__content">
+              <div>
+                <div class="mg-launch__meta">
+                  <span class="mg-launch__eyebrow">ABYSSAL TRIAL &middot; v5.7 OFFICIAL EVENT REPLICA</span>
+                  <span class="mg-launch__pill">FULL-PAGE 3D</span>
+                  <span class="mg-launch__pill mg-launch__pill--void">REAL GIF SUPPORTS</span>
+                </div>
+                <h2 class="mg-launch__title" id="sk-arc-title">Seven-Shifting Serpent Arena</h2>
+                <p class="mg-launch__desc">
+                  Enter a full-screen 3D Primordial Sea &amp; Abyssal Void domain. Toss <strong>Hydro Slimes</strong>, piercing <strong>Tartaglia</strong>, and the <strong>All-Devouring Narwhal</strong> with official v5.7 event GIF animations — or cleave Void Rifts in <strong>Havoc: Ruin Slash</strong>.
+                </p>
+              </div>
+
+              <div class="mg-launch__modes" role="group" aria-label="Choose Skirk Abyssal mode">
+                <button class="mg-mode-chip" type="button" data-mg-open="skirk" data-mg-mode="throw">
+                  <img src="https://enka.network/ui/UI_MonsterIcon_Ptahur_Devourer.png" data-mg-fallback="https://gi.yatta.moe/assets/UI/UI_MonsterIcon_Ptahur_Devourer.png" alt="" referrerpolicy="no-referrer" />
+                  Unlimited Throwing Sim
+                </button>
+                <button class="mg-mode-chip" type="button" data-mg-open="skirk" data-mg-mode="rift">
+                  <img src="https://enka.network/ui/UI_AvatarIcon_SkirkNew.png" data-mg-fallback="https://gi.yatta.moe/assets/UI/UI_AvatarIcon_SkirkNew.png" alt="" referrerpolicy="no-referrer" />
+                  Havoc: Ruin Slash
+                </button>
+              </div>
+
+              <div class="mg-launch__actions">
+                <button class="mg-play-btn" type="button" data-mg-open="skirk" data-mg-mode="throw">
+                  <span>ENTER ABYSSAL TRIAL &middot; FULL PAGE</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+                <span class="mg-launch__best">TOP SCORE <strong data-mg-best-key="loxdpsy_sk_mg_best_throw,loxdpsy_sk_mg_best_rift">0</strong></span>
+              </div>
             </div>
-          </div>
 
-          <div class="sk-arc__supports" id="sk-mg-supports" role="group" aria-label="Select throwable support unit">
-            <span style="font-family:var(--mono,monospace);font-size:10px;letter-spacing:.12em;opacity:.72">SUPPORT:</span>
-            <button class="sk-sup-btn is-active" type="button" data-sk-sup="slime"><i class="sk-sup-dot" style="background:#38bdf8"></i><span>[1] Hydro Slime</span></button>
-            <button class="sk-sup-btn" type="button" data-sk-sup="childe"><i class="sk-sup-dot" style="background:#fb923c"></i><span>[2] Tartaglia (Pierce)</span></button>
-            <button class="sk-sup-btn is-ready" type="button" id="sk-sup-narwhal" data-sk-sup="narwhal"><i class="sk-sup-dot" style="background:#c084fc"></i><span>Narwhal (1)</span></button>
-          </div>
-
-          <div class="mg-controls-hint">
-            <span>Throw Sim: Drag &amp; release to aim at Riftwolves (3 hits = +1 Narwhal) &middot; Rift Slash: Sweep blade &amp; press <kbd class="mg-kbd">SPACE</kbd> at 100%</span>
-          </div>
+            <div class="mg-launch__visual" aria-hidden="true">
+              <div class="mg-launch__floats">
+                <img class="mg-launch__float" style="top:12%;left:8%;width:56px;height:56px;animation-delay:.2s" src="https://enka.network/ui/UI_MonsterIcon_Slime_Water_03.png" data-mg-fallback="https://gi.yatta.moe/assets/UI/UI_MonsterIcon_Slime_Water_03.png" alt="" referrerpolicy="no-referrer" />
+                <img class="mg-launch__float" style="top:14%;right:8%;width:54px;height:54px;border-radius:50%;animation-delay:1.3s" src="https://enka.network/ui/UI_AvatarIcon_Tartaglia.png" data-mg-fallback="https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Tartaglia.png" alt="" referrerpolicy="no-referrer" />
+                <img class="mg-launch__float" style="bottom:14%;right:14%;width:62px;height:62px;animation-delay:2.2s" src="https://enka.network/ui/UI_MonsterIcon_Ptahur_Devourer.png" data-mg-fallback="https://gi.yatta.moe/assets/UI/UI_MonsterIcon_Ptahur_Devourer.png" alt="" referrerpolicy="no-referrer" />
+              </div>
+              <img
+                class="mg-launch__art"
+                src="https://enka.network/ui/UI_Gacha_AvatarImg_SkirkNew.png"
+                data-mg-fallback="https://gi.yatta.moe/assets/UI/UI_Gacha_AvatarImg_SkirkNew.png|https://static.nanoka.cc/assets/gi/UI_Gacha_AvatarImg_SkirkNew.webp|https://enka.network/ui/UI_AvatarIcon_SkirkNew.png"
+                alt="Skirk"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+          </article>
         </div>
       </section>
 
@@ -5986,48 +6043,72 @@
         </div>
       </section>
 
-      <!-- Asta — Anti-Magic Trial Mini-Games (Demon-Slayer Spell Deflect + Black Meteorite) -->
+      <!-- Asta — Full-Page 3D Anti-Magic Training Ground (Spade Cathedral + Official Swords + JP Voice) -->
       <section id="bc-arcade" aria-labelledby="bc-arc-title">
-        <div class="bc-arc__head">
-          <div>
-            <span class="bc-arc__eyebrow">5-LEAF GRIMOIRE &middot; PLAYABLE MINI-GAMES</span>
-            <h2 class="bc-arc__title" id="bc-arc-title">Anti-Magic Training Ground</h2>
-          </div>
-          <div class="bc-arc__tabs" role="tablist" aria-label="Select Asta mini-game">
-            <button class="bc-arc__tab is-active" type="button" role="tab" aria-selected="true" data-bc-mg="deflect">&#9876; Spell Deflect (Zetten)</button>
-            <button class="bc-arc__tab" type="button" role="tab" aria-selected="false" data-bc-mg="meteor">&#9732; Black Meteorite</button>
-          </div>
-        </div>
-
-        <div class="bc-arc__body">
-          <div class="mg-hud">
-            <div class="mg-hud__group">
-              <span class="mg-stat"><small>SCORE</small> <strong id="bc-mg-score">0</strong></span>
-              <span class="mg-stat"><small>5-LEAF</small> <strong id="bc-mg-union">0%</strong></span>
-              <span class="mg-stat"><small>WILL</small> <strong id="bc-mg-lives">&clubs;&clubs;&clubs;</strong></span>
-              <span class="mg-stat"><small>BEST</small> <strong id="bc-mg-best">0</strong></span>
+        <div class="mg-card-wrap">
+          <article class="mg-launch">
+            <div class="mg-launch__bg" aria-hidden="true">
+              <img
+                src="https://static.wikia.nocookie.net/blackclover/images/e/ed/Zetten.png/revision/latest?cb=20221003173758"
+                data-mg-fallback="https://bclover.jp/assets/img/top/visual/visual1.jpg"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+              />
             </div>
-          </div>
+            <div class="mg-launch__scrim" aria-hidden="true"></div>
+            <div class="mg-launch__shine" aria-hidden="true"></div>
 
-          <div class="mg-stage">
-            <canvas class="mg-canvas" id="bc-mg-canvas" aria-label="Asta Anti-Magic mini-game canvas"></canvas>
-            <div class="mg-overlay" id="bc-mg-overlay">
-              <h3 style="margin:0;font-size:1.48rem" id="bc-mg-ov-title">Demon-Slayer: Spell Deflect</h3>
-              <p style="margin:0;max-width:520px;font-size:12px;color:#f3dfd9;line-height:1.48" id="bc-mg-ov-desc"></p>
-              <button class="bc-arc__btn" id="bc-mg-start" type="button">Draw Sword</button>
+            <div class="mg-launch__content">
+              <div>
+                <div class="mg-launch__meta">
+                  <span class="mg-launch__eyebrow">5-LEAF GRIMOIRE &middot; 3D SPADE CATHEDRAL</span>
+                  <span class="mg-launch__pill">FULL-PAGE 3D</span>
+                  <span class="mg-launch__pill">4 OFFICIAL SWORDS</span>
+                </div>
+                <h2 class="mg-launch__title" id="bc-arc-title">Anti-Magic Training Ground</h2>
+                <p class="mg-launch__desc">
+                  Wield <strong>Demon-Slayer</strong>, <strong>Dweller</strong>, <strong>Destroyer</strong> &amp; <strong>Demon-Slasher Katana</strong> inside a rushing 3D gothic cathedral. Time <strong>Zetten</strong> parries, unleash <strong>DEVIL UNION (UNITE!)</strong> with real Gakuto Kajiwara JP audio, or race through <strong>Black Meteorite 3D</strong>!
+                </p>
+              </div>
+
+              <div class="mg-launch__modes" role="group" aria-label="Choose Asta mini-game">
+                <button class="mg-mode-chip" type="button" data-mg-open="asta" data-mg-mode="deflect">
+                  <img src="https://bclover.jp/assets/img/character/thum/main/asta.png" alt="" referrerpolicy="no-referrer" />
+                  Spell Deflect (Zetten)
+                </button>
+                <button class="mg-mode-chip" type="button" data-mg-open="asta" data-mg-mode="meteor">
+                  <img src="https://bclover.jp/assets/img/character/thum/main/liebe.png" alt="" referrerpolicy="no-referrer" />
+                  Black Meteorite 3D
+                </button>
+              </div>
+
+              <div class="mg-launch__actions">
+                <button class="mg-play-btn" type="button" data-mg-open="asta" data-mg-mode="deflect">
+                  <span>DRAW SWORD &middot; FULL PAGE</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+                <span class="mg-launch__best">TOP SCORE <strong data-mg-best-key="loxdpsy_bc_mg_best_deflect,loxdpsy_bc_mg_best_meteor">0</strong></span>
+              </div>
             </div>
-          </div>
 
-          <div class="mg-touch-bar" id="bc-mg-touch" aria-label="Touch lane controls">
-            <button class="bc-arc__touch-btn" type="button" data-bc-lane="0">&larr; LEFT</button>
-            <button class="bc-arc__touch-btn" type="button" data-bc-lane="1">&uarr; MID</button>
-            <button class="bc-arc__touch-btn" type="button" data-bc-lane="2">RIGHT &rarr;</button>
-            <button class="bc-arc__touch-btn is-unite" type="button" data-bc-lane="unite">UNITE!</button>
-          </div>
-
-          <div class="mg-controls-hint">
-            <span>Deflect: <kbd class="mg-kbd">A</kbd> <kbd class="mg-kbd">W</kbd> <kbd class="mg-kbd">D</kbd> / Arrow keys / click lanes &middot; Overdrive: <kbd class="mg-kbd">U</kbd> at 100% &middot; Meteorite: Hold <kbd class="mg-kbd">SPACE</kbd> / Click</span>
-          </div>
+            <div class="mg-launch__visual" aria-hidden="true">
+              <div class="mg-launch__floats">
+                <img class="mg-launch__float" style="top:14%;left:10%;width:66px;height:66px;animation-delay:.1s" src="https://static.wikia.nocookie.net/blackclover/images/a/a3/Demon-Slayer_Sword.png/revision/latest?cb=20171114151754" alt="" referrerpolicy="no-referrer" />
+                <img class="mg-launch__float" style="top:18%;right:10%;width:60px;height:60px;animation-delay:1.4s" src="https://static.wikia.nocookie.net/blackclover/images/3/34/Demon-Slasher_Katana.png/revision/latest/scale-to-width-down/1200?cb=20210330141541" alt="" referrerpolicy="no-referrer" />
+              </div>
+              <img
+                class="mg-launch__art"
+                src="https://bclover.jp/assets/img/character/full/main/asta.png"
+                data-mg-fallback="https://static.wikia.nocookie.net/blackclover/images/c/c8/Asta_united_with_Liebe.png/revision/latest/scale-to-width-down/1200?cb=20261017171453"
+                alt="Asta"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+          </article>
         </div>
       </section>
 
@@ -8247,13 +8328,17 @@ const CONFIG = {
    ========================================================================== */
 window.__GUNS_VIEWS_BASE = /*GUNS_VIEWS_START*/27/*GUNS_VIEWS_END*/;
 </script>
-  <script src="js/sakuga-fx.js?v=55" defer></script>
-  <script src="js/core.js?v=55" defer></script>
-  <script src="js/skirk-rift.js?v=55" defer></script>
-  <script src="js/asta.js?v=55" defer></script>
-  <script src="js/chrome.js?v=55" defer></script>
-  <script src="js/nitrous.js?v=55" defer></script>
-  <script src="js/minigames.js?v=55" defer></script>
+  <script src="js/sakuga-fx.js?v=56" defer></script>
+  <script src="js/core.js?v=56" defer></script>
+  <script src="js/skirk-rift.js?v=56" defer></script>
+  <script src="js/asta.js?v=56" defer></script>
+  <script src="js/chrome.js?v=56" defer></script>
+  <script src="js/nitrous.js?v=56" defer></script>
+  <script src="js/mg-core.js?v=56" defer></script>
+  <script src="js/mg-paimon.js?v=56" defer></script>
+  <script src="js/mg-skirk.js?v=56" defer></script>
+  <script src="js/mg-asta.js?v=56" defer></script>
+  <script src="js/mg-nitrous.js?v=56" defer></script>
 
 <!-- Custom Per-Page Themed Tooltip (replaces native browser OS title="" popups) -->
 <div id="site-custom-tip" role="tooltip" aria-hidden="true"></div>
@@ -8279,7 +8364,7 @@ window.__GUNS_VIEWS_BASE = /*GUNS_VIEWS_START*/27/*GUNS_VIEWS_END*/;
   <div class="gi-ptr__core" id="gi-ptr-core"></div>
   <div class="gi-ptr__burst" id="gi-ptr-burst"></div>
 </div>
-  <script src="js/runtime.js?v=55" defer></script>
-  <script src="js/cursor.js?v=55" defer></script>
+  <script src="js/runtime.js?v=56" defer></script>
+  <script src="js/cursor.js?v=56" defer></script>
 </body>
 </html>

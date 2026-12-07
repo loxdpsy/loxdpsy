@@ -1,0 +1,419 @@
+/* ============================================================================
+   css/mg-nitrous.css — #dontoliver NITROUS 3D Porsche Garage Race
+   Authentic tribute to https://dontoliver.com/pages/garage — 100% PORSCHE!
+   ============================================================================ */
+
+/* ── On-Page 3D Garage Launch Card inside #dontoliver ──────────────────────── */
+#dt-garage-race .mg-launch {
+  background: linear-gradient(135deg, #101114 0%, #181a1f 52%, #0c0d10 100%);
+  border: 1.5px solid rgba(255, 255, 255, .16);
+  border-radius: 14px;
+  box-shadow: 0 24px 66px rgba(0, 0, 0, .55);
+  color: #f4f4f2;
+}
+#dt-garage-race .mg-launch:hover {
+  border-color: rgba(244, 208, 63, .65);
+  box-shadow: 0 28px 78px rgba(0, 0, 0, .7), 0 0 42px rgba(244, 208, 63, .12);
+}
+#dt-garage-race .mg-launch__scrim {
+  background:
+    radial-gradient(circle at 78% 46%, rgba(244, 208, 63, .14) 0%, transparent 48%),
+    linear-gradient(96deg, rgba(10, 11, 14, .95) 0%, rgba(14, 15, 19, .78) 56%, rgba(14, 15, 19, .24) 100%);
+}
+#dt-garage-race .mg-launch__eyebrow {
+  color: #f4d03f;
+  font-family: 'NitrousNewsCycle', var(--mono, monospace);
+  letter-spacing: .2em;
+}
+#dt-garage-race .mg-launch__title {
+  font-family: 'NitrousNewsCycle', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #ffffff;
+}
+#dt-garage-race .mg-launch__pill {
+  background: rgba(244, 208, 63, .16);
+  border: 1px solid rgba(244, 208, 63, .55);
+  color: #fef3c7;
+  border-radius: 4px;
+}
+#dt-garage-race .mg-launch__pill--porsche {
+  background: rgba(255, 255, 255, .1);
+  border-color: rgba(255, 255, 255, .36);
+  color: #ffffff;
+}
+#dt-garage-race .mg-mode-chip {
+  border-radius: 6px;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 6px 11px;
+}
+#dt-garage-race .mg-mode-chip:hover {
+  border-color: #f4d03f;
+  background: rgba(244, 208, 63, .16);
+}
+#dt-garage-race .mg-play-btn {
+  border-radius: 4px;
+  background: #f4d03f;
+  color: #0b0c0e;
+  font-family: 'NitrousNewsCycle', sans-serif;
+  font-size: 14px;
+  letter-spacing: .16em;
+  box-shadow: 0 10px 28px rgba(244, 208, 63, .3);
+}
+#dt-garage-race .mg-launch__art {
+  width: 92%;
+  max-height: 270px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: auto 18px auto 0;
+  border: 1px solid rgba(255, 255, 255, .18);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .75);
+}
+.dt-swatch-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .45);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Light concrete studio mode compatibility on #dontoliver */
+html[data-page="dontoliver"]:not([data-theme="dawn"]) #dt-garage-race .mg-launch {
+  border-color: rgba(0, 0, 0, .28);
+}
+
+/* ── Full-Page Theater Theme: dontoliver.com/pages/garage Stuttgart 3D ─────── */
+.mg-theater[data-mg-theme="nitrous"] {
+  background: #090a0c;
+  color: #f4f4f2;
+  font-family: 'NitrousNewsCycle', system-ui, sans-serif;
+}
+.mg-theater[data-mg-theme="nitrous"] .mg-theater__bar {
+  background: rgba(9, 10, 12, .88);
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+.mg-theater[data-mg-theme="nitrous"] .mg-back-btn {
+  border-radius: 3px;
+  border-color: rgba(255, 255, 255, .28);
+  background: rgba(255, 255, 255, .05);
+}
+.mg-theater[data-mg-theme="nitrous"] .mg-tab-btn {
+  border-radius: 3px;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.mg-theater[data-mg-theme="nitrous"] .mg-tab-btn.is-active {
+  background: #f4d03f;
+  color: #090a0c;
+  border-color: #f4d03f;
+}
+.mg-theater[data-mg-theme="nitrous"] .mg-stat-pill {
+  border-radius: 4px;
+  background: rgba(9, 10, 12, .78);
+  border-color: rgba(255, 255, 255, .16);
+}
+.mg-theater[data-mg-theme="nitrous"] .mg-stat-pill strong { color: #f4d03f; }
+
+/* Showroom Start Screen Header (floats over LIVE rotating 3D Porsche!) */
+.mg-dt-hero-title {
+  position: absolute;
+  top: clamp(16px, 3vh, 30px);
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+  z-index: 21;
+  width: min(92vw, 760px);
+}
+.mg-dt-hero-title__n {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 12px;
+  border: 1px solid rgba(255, 255, 255, .22);
+  background: rgba(9, 10, 12, .68);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  letter-spacing: .24em;
+  color: #f4d03f;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.mg-dt-hero-title h2 {
+  margin: 0;
+  font-size: clamp(2rem, 5.2vw, 4.1rem);
+  font-weight: 900;
+  letter-spacing: .26em;
+  text-indent: .26em;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 8px 34px rgba(0, 0, 0, .85);
+}
+.mg-dt-hero-title p {
+  margin: 6px 0 0;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  letter-spacing: .18em;
+  color: rgba(255, 255, 255, .74);
+  text-transform: uppercase;
+}
+
+/* Bottom Garage Entry Console (exact dontoliver.com/pages/garage vibe!) */
+.mg-dt-console {
+  width: min(860px, 100%);
+  padding: 18px 22px;
+  border-radius: 6px;
+  background: rgba(9, 10, 12, .86);
+  border: 1px solid rgba(255, 255, 255, .2);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 28px 84px rgba(0, 0, 0, .82);
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.mg-dt-cars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.mg-dt-car {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 11px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  background: rgba(255, 255, 255, .04);
+  color: #f4f4f2;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, transform .12s ease;
+}
+.mg-dt-car:hover { border-color: rgba(255, 255, 255, .5); transform: translateY(-2px); }
+.mg-dt-car.is-active {
+  border-color: #f4d03f;
+  background: rgba(244, 208, 63, .14);
+  box-shadow: 0 0 22px rgba(244, 208, 63, .18);
+}
+.mg-dt-car__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  letter-spacing: .1em;
+  color: #f4d03f;
+}
+.mg-dt-car strong { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; line-height: 1.15; }
+.mg-dt-car small { font-family: var(--mono, ui-monospace, monospace); font-size: 9px; opacity: .66; }
+
+.mg-dt-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.mg-dt-input {
+  height: 44px;
+  padding: 0 14px;
+  width: 190px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, .32);
+  background: rgba(255, 255, 255, .06);
+  color: #ffffff;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.mg-dt-input:focus { outline: 2px solid #f4d03f; outline-offset: 1px; }
+.mg-dt-start {
+  height: 44px;
+  padding: 0 28px;
+  border-radius: 3px;
+  border: 0;
+  background: #f4d03f;
+  color: #090a0c;
+  font-family: 'NitrousNewsCycle', sans-serif;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform .14s ease, filter .14s ease;
+}
+.mg-dt-start:hover { transform: translateY(-2px); filter: brightness(1.07); }
+.mg-dt-start--ghost {
+  background: transparent;
+  color: #f4f4f2;
+  border: 1px solid rgba(255, 255, 255, .32);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+.mg-dt-unlock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgba(244, 208, 63, .18), rgba(244, 208, 63, .06));
+  border: 1px solid #f4d03f;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: .08em;
+  color: #fef3c7;
+}
+.mg-dt-unlock[hidden] { display: none !important; }
+
+.mg-dt-credit {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9px;
+  letter-spacing: .06em;
+  color: rgba(255, 255, 255, .48);
+  text-align: center;
+}
+.mg-dt-lb {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.mg-dt-lb span {
+  padding: 4px 10px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .14);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  letter-spacing: .06em;
+}
+.mg-dt-lb strong { color: #f4d03f; }
+
+/* In-Race Porsche Tachometer & Speedometer Cluster */
+.mg-dt-tacho {
+  position: absolute;
+  right: clamp(14px, 2.2vw, 28px);
+  bottom: calc(46px + env(safe-area-inset-bottom, 0px));
+  z-index: 15;
+  width: 196px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: rgba(9, 10, 12, .8);
+  border: 1px solid rgba(255, 255, 255, .18);
+  backdrop-filter: blur(10px);
+  font-family: var(--mono, ui-monospace, monospace);
+}
+.mg-dt-tacho[hidden] { display: none !important; }
+.mg-dt-tacho__spd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.mg-dt-tacho__spd strong {
+  font-size: 38px;
+  line-height: 1;
+  font-weight: 900;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+.mg-dt-tacho__gear {
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: #f4d03f;
+  color: #090a0c;
+  font-size: 14px;
+  font-weight: 900;
+}
+.mg-dt-bar {
+  height: 7px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .12);
+  margin-top: 8px;
+  overflow: hidden;
+}
+.mg-dt-bar > i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  transition: width .06s linear;
+}
+.mg-dt-bar--rpm > i { background: linear-gradient(90deg, #f4f4f2 0%, #f4d03f 72%, #ef4444 100%); }
+.mg-dt-bar--n2o > i { background: linear-gradient(90deg, #38bdf8 0%, #e0f2fe 100%); box-shadow: 0 0 12px #38bdf8; }
+
+/* Race Countdown Lights */
+.mg-dt-lights {
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 18;
+  text-align: center;
+  pointer-events: none;
+}
+.mg-dt-lights[hidden] { display: none !important; }
+.mg-dt-lights strong {
+  font-size: clamp(3rem, 9vw, 6.2rem);
+  font-weight: 900;
+  letter-spacing: .16em;
+  color: #ffffff;
+  text-shadow: 0 0 42px rgba(244, 208, 63, .85), 0 6px 0 rgba(0, 0, 0, .7);
+}
+
+/* Touch / Click Steering Pedals */
+.mg-dt-pedals {
+  position: absolute;
+  left: clamp(12px, 2vw, 24px);
+  bottom: calc(46px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  gap: 8px;
+  z-index: 16;
+}
+.mg-dt-pedals[hidden] { display: none !important; }
+.mg-dt-pedal {
+  padding: 12px 16px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  background: rgba(9, 10, 12, .78);
+  color: #ffffff;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .08em;
+  cursor: pointer;
+  touch-action: none;
+}
+.mg-dt-pedal:active,
+.mg-dt-pedal.is-down {
+  background: rgba(255, 255, 255, .22);
+  border-color: #ffffff;
+}
+.mg-dt-pedal--n2o {
+  border-color: #38bdf8;
+  color: #bae6fd;
+  background: rgba(14, 48, 76, .82);
+}
+.mg-dt-pedal--n2o:active,
+.mg-dt-pedal--n2o.is-down {
+  background: #38bdf8;
+  color: #04101c;
+  box-shadow: 0 0 28px #38bdf8;
+}
+
+@media (max-width: 780px) {
+  .mg-dt-cars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mg-dt-tacho { width: 152px; padding: 9px 11px; }
+  .mg-dt-tacho__spd strong { font-size: 28px; }
+}

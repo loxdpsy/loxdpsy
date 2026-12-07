@@ -2466,16 +2466,17 @@ html[data-dt-fx="off"] #dt-ui-vfx-layer {
   display: none !important;
 }
 
-/* Lift spray smoke over cards ONLY while actively blasting nitro, then return behind */
+/* PR #56: Keep post-loader NITROUS spray & wordmark BEHIND foreground page content
+   so blasting N2O never covers cards, text, or interactive buttons (#dontoliver.dt-page is z-index: 3, .dt-wrap is 4) */
 html[data-page="dontoliver"].dt-is-spraying #dt-smoke-canvas {
-  z-index: 86 !important;
-  opacity: .92;
+  z-index: 1 !important;
+  opacity: .88;
 }
 
 .dt-nitro-word-fx {
   position: fixed;
   inset: 0;
-  z-index: 88;
+  z-index: 2 !important;
   display: grid;
   place-items: center;
   pointer-events: none !important;
@@ -2484,6 +2485,17 @@ html[data-page="dontoliver"].dt-is-spraying #dt-smoke-canvas {
   overflow: hidden;
   opacity: 0;
   transition: opacity .24s ease;
+}
+html:not([data-page="dontoliver"]) .dt-nitro-word-fx {
+  display: none !important;
+}
+
+/* PR #56: Ensure Genshin page-switch loader renders reliably when switching INTO #genshin */
+html.is-loading #paimon-loader.is-quick-switch:not(.is-leaving) {
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
 }
 .dt-nitro-word-fx[hidden] { display: none !important; }
 .dt-nitro-word-fx.is-open { opacity: 1; }
