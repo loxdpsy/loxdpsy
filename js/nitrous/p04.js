@@ -31,6 +31,9 @@
       const pauseModal = q('pause-modal'), pStageEl = q('p-stage'), pCityEl = q('p-city');
       const pTracksEl = q('p-tracks'), pProgEl = q('p-prog'), pTimeEl = q('p-time'), pLeftEl = q('p-left');
       const pCpsEl = q('p-cps');
+      // Crash screen dials
+      const crashSpeedEl = q('crash-speed'), crashCpEl = q('crash-cp'), crashShieldsEl = q('crash-shields');
+      const crashTitleEl = q('crash-title');
       const pSoundBtn = q('p-sound'), pauseCarCv = q('pause-car-cv');
       const prClipEl = q('pr-clip'), prDotEl = q('pr-dot');
       const crashModal = q('crash-modal'), crashDesc = q('crash-desc');
@@ -44,6 +47,7 @@
       const userInp = gateInp;
       const rewardsEl = q('rewards'), finishEl = q('finish'), finishPanel = q('finish-panel'), hintEl = q('hint');
       const radioEl = q('radio'), rSub = q('r-sub'), rTitle = q('r-title'), rEmbed = q('r-embed');
+      const progressEl = q('r-progress');
       const rQueueEl = q('r-queue'), rListEl = q('r-list');
       const rPlayBtn = radioEl.querySelector('[data-r="play"]');
       const rQueueBtn = radioEl.querySelector('[data-r="queue"]');

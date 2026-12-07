@@ -325,9 +325,28 @@
             }
 
             if (playerRig) {
+              // ── Why this is ABSOLUTE, not incremental ───────────────────
+              // The garage branch parks the car on a turntable and keeps
+              // writing `playerRig.rotation.y = turntableSpin`. Nothing ever
+              // reset that when a race started, so the first race frame set
+              // `rotation.y` to a small steer angle — a jump of however many
+              // turns the turntable had accumulated. Every frame after that
+              // added the steer on top of a stale yaw, so the car sat at a
+              // random bearing and appeared to spin. Writing the *complete*
+              // transform (yaw + pitch + roll) from scratch every frame makes
+              // racing immune to whatever the garage left behind.
               playerRig.position.set(playerX, 0, 0);
-              playerRig.rotation.y = -playerVx * 0.014;
-              playerRig.rotation.z = playerVx * 0.008;
+              // Axis convention (do not flip these again): the model's nose
+              // points -Z after the holder's half-turn, +Z is behind the car.
+              // A positive yaw about +Y turns the nose toward -X, so steering
+              // right (playerVx > 0, toward +X) needs a NEGATIVE yaw. Roll
+              // leans the opposite way: right turn, left side rises.
+              playerRig.rotation.set(
+                0,
+                -playerVx * 0.014,
+                playerVx * 0.008,
+                'YXZ'
+              );
               // Spin each corner about its OWN lateral axis. A fixed rotation.x
               // only works when the wheel's local X happens to be lateral; these
               // pivots carry the correct axis, so quaternion-rotate instead.
@@ -369,9 +388,24 @@
 
           if (renderer && camera) {
             updateHighwayGeometry();
+            // Keep the shadow-casting key light centred on the car. Its map is
+            // a finite box; leaving the light at the garage position meant the
+            // car cast no shadow at all a few seconds into a run.
+            if (window.__nitrousLights && window.__nitrousLights.key) {
+              const k = window.__nitrousLights.key;
+              k.position.set(playerX + 9, 16, 12);
+              k.target.position.set(playerX, 0.2, 0);
+              k.target.updateMatrixWorld();
+            }
             shakeT = Math.max(0, shakeT - dt);
-            const sx = shakeT > 0 ? (Math.random() - 0.5) * 0.25 : 0;
-            const sy = shakeT > 0 ? (Math.random() - 0.5) * 0.16 : 0;
+            // The crash shake is its own decay: heavier, decaying over ~0.85 s,
+            // and it keeps running while raceState is 'crash' (when the normal
+            // race branch no longer ticks).
+            crashShakeT = Math.max(0, crashShakeT - dt);
+            crashFlashT = Math.max(0, crashFlashT - dt * 1.6);
+            const shakeAmp = Math.max(shakeT > 0 ? 1 : 0, crashShakeT * 1.9);
+            const sx = shakeAmp > 0 ? (Math.random() - 0.5) * 0.25 * shakeAmp : 0;
+            const sy = shakeAmp > 0 ? (Math.random() - 0.5) * 0.16 * shakeAmp : 0;
             const targetFov = (camMode === 2 ? 64 : (camMode === 1 ? 58 : 54)) + (speedKmh / HERO_CAR.topKmh) * 14 + (boosting ? 11 : (slipstreaming ? 4 : 0)) + boostShove * 9;
             if (Math.abs(targetFov - lastFov) > 0.06) {
               camera.fov = lastFov + (targetFov - lastFov) * Math.min(1, 7 * dt);
@@ -476,6 +510,18 @@
           fx.fillStyle = vg;
           fx.fillRect(0, 0, W, H);
         }
+        // Impact frame: a hard white/red slam that fades, so the collision is
+        // felt in the viewport and not only in a dialog.
+        if (crashFlashT > 0) {
+          fx.fillStyle = 'rgba(255,255,255,' + (0.55 * crashFlashT * crashFlashT).toFixed(3) + ')';
+          fx.fillRect(0, 0, W, H);
+          const eg = fx.createRadialGradient(W * 0.5, H * 0.52, Math.min(W, H) * 0.18, W * 0.5, H * 0.52, Math.max(W, H) * 0.72);
+          eg.addColorStop(0, 'rgba(180,20,20,0)');
+          eg.addColorStop(1, 'rgba(150,12,12,' + (0.62 * crashFlashT).toFixed(3) + ')');
+          fx.fillStyle = eg;
+          fx.fillRect(0, 0, W, H);
+        }
+
         // One-shot bloom the instant NITRO is hit.
         if (boostFlash > 0 && raceState === 'go') {
           boostFlash = Math.max(0, boostFlash - dt * 2.6);

@@ -521,6 +521,21 @@
               // the rear window at z -0.92..-1.58). The race runs toward -Z, so
               // this half-turn is required — do not "fix" it away.
               holder.rotation.y = Math.PI;
+              // THE SHADOW BUG: the GLB meshes were never flagged as casters.
+              // The studio key light is a shadow-casting directional light with
+              // a 2048 map and a tighter frustum than the car's footprint, and
+              // every mesh had castShadow = false, so it projected nothing —
+              // the car appeared to float on a painted decal. Flag them here and
+              // widen the light frustum in p10.
+              m.traverse((o) => {
+                if (o.isMesh) {
+                  o.castShadow = true;
+                  o.receiveShadow = false;   // self-shadowing on a car reads as dirt
+                  if (o.material) {
+                    o.material.shadowSide = THREE.FrontSide;
+                  }
+                }
+              });
               playerWheels = applyWhiteNo19Materials(THREE, m);
               // Clean normalized template for the five highway rivals.
               cachedGlbTemplate = m.clone(true);
@@ -535,13 +550,33 @@
                   rv.wheels = [];
                 }
               });
-              // Soft contact shadow disc under the car (cheap, always correct).
+              // Contact shadow. Real light-cast shadows now exist, so this is
+              // only the ambient-occlusion dapple directly under the sills and
+              // tyres — it is deliberately small and soft rather than a hard
+              // black slab the size of the whole car.
+              const contactTex = (() => {
+                const cv = document.createElement('canvas');
+                cv.width = 128; cv.height = 256;
+                const c = cv.getContext('2d');
+                const g = c.createRadialGradient(64, 128, 8, 64, 128, 118);
+                g.addColorStop(0, 'rgba(0,0,0,0.62)');
+                g.addColorStop(0.55, 'rgba(0,0,0,0.34)');
+                g.addColorStop(1, 'rgba(0,0,0,0)');
+                c.fillStyle = g;
+                c.fillRect(0, 0, 128, 256);
+                const t = new THREE.CanvasTexture(cv);
+                return t;
+              })();
               const sh = new THREE.Mesh(
-                new THREE.PlaneGeometry(2.55, 5.15),
-                new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.5, depthWrite: false })
+                new THREE.PlaneGeometry(2.3, 5.0),
+                new THREE.MeshBasicMaterial({
+                  map: contactTex, transparent: true, opacity: 0.72,
+                  depthWrite: false, blending: THREE.NormalBlending
+                })
               );
               sh.rotation.x = -Math.PI / 2;
-              sh.position.y = 0.015;
+              sh.position.y = 0.012;
+              sh.renderOrder = 1;
               holder.add(sh);
               // N2O plume. No aero geometry is added to the car — this is exhaust
               // gas only: three nested cones per pipe (dense white core, softer

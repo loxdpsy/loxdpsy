@@ -41,6 +41,9 @@
           });
           o.material = Array.isArray(o.material) ? out : out[0];
           if (!seen.has(bodyMat)) seen.add(bodyMat);
+          // Rivals need to throw shadows too, otherwise the hero car is the
+          // only thing on the road with one.
+          o.castShadow = true;
         });
         const holder = new THREE.Group();
         holder.add(clone);

@@ -40,6 +40,8 @@
       let boostShove = 0;
       let boostFlash = 0;
       let shields = 3, crashCd = 0, checkpointZ = 0, lastHitMs = 0;
+      // Impact presentation: camera shake + white frame + deck bookmark.
+      let crashShakeT = 0, crashFlashT = 0, deckPausedByCrash = false;
       let shakeT = 0, slowFrameAvg = 16.6;
       const keys = Object.create(null);
       const pads = { left: false, right: false, n2o: false, brake: false };
@@ -371,16 +373,50 @@
       }
 
       function openCrashModal() {
+        // A crash has to *read* as a crash: the car stops dead, the deck cuts,
+        // a white impact frame flashes and a low thud plays. Previously this
+        // only un-hid a dialog while the synth engine kept droning and the
+        // music carried on, so it felt like a pause rather than a wipe-out.
+        if (raceState === 'crash') return;
+        const impactKmh = Math.round(speedKmh);
         raceState = 'crash';
         if (wasBoosting) { dtSfx('blastEnd'); wasBoosting = false; }
         boosting = false;
+        speedKmh = 0;
+        playerVx = 0;
+        boostShove = 0;
         engine.update(0, false, false);
+        crashShakeT = 0.85;
+        crashFlashT = 1.0;
+        startTones.crash();
+        // Music drops out for the impact, then the deck is left paused: you are
+        // out of the run until you choose to recover, so it should not play on.
+        try {
+          if (deckPlayer && deckPlayer.state.playing) {
+            deckPlayer.pause();
+            radioPlaying = false;
+            deckPausedByCrash = true;
+            if (rPlayBtn) rPlayBtn.textContent = 'PLAY';
+            if (radioEl) radioEl.classList.remove('is-playing');
+            if (rSub) rSub.textContent = 'PAUSED · CRASH';
+          }
+        } catch {}
         const sec = ROUTE_SECTORS[activeSectorIdx] || ROUTE_SECTORS[0];
         const got = songDiscs.filter((d) => d.collected).length;
+        if (crashTitleEl) crashTitleEl.textContent = '/// YOU CRASHED';
         if (crashDesc) {
-          crashDesc.textContent = `Heavy impact in ${sec.name} (${pad2(got)} / 16 tracks collected). Continue from checkpoint ${Math.round(checkpointZ)}M or end your run to view results.`;
+          crashDesc.textContent = `You hit a rival car in ${sec.name} at ${impactKmh} km/h with ${shields} shield${shields === 1 ? '' : 's'} left (${pad2(got)} / 16 tracks collected). Recover at the last tunnel checkpoint or end the run.`;
         }
+        if (crashSpeedEl) crashSpeedEl.textContent = impactKmh + ' KM/H';
+        if (crashCpEl) crashCpEl.textContent = Math.round(checkpointZ) + ' M';
+        if (crashShieldsEl) crashShieldsEl.textContent = String(shields);
         crashModal.hidden = false;
+        const shell = viewport.querySelector('[data-n="crash-modal"] .mg-dt-crash');
+        if (shell) {
+          shell.classList.remove('is-impact');
+          void shell.offsetWidth;   // restart the impact animation
+          shell.classList.add('is-impact');
+        }
         dtSfx('tick');
       }
 

@@ -232,6 +232,44 @@
         beep(960, 420, 0.10, 'square');
         setTimeout(() => beep(1440, 300, 0.055, 'triangle'), 90);
       },
+      // Impact: a hard low thud plus torn-metal grit, then silence. Nothing
+      // musical — a crash should interrupt the run, not score it.
+      crash() {
+        if (!hub.isSfxOn()) return;
+        const ac = ensure();
+        if (!ac) return;
+        if (ac.state === 'suspended') { try { ac.resume(); } catch {} }
+        const t0 = ac.currentTime + 0.004;
+        // Body thud: pitch-dropping sine.
+        const thud = ac.createOscillator();
+        const thudGain = ac.createGain();
+        thud.type = 'sine';
+        thud.frequency.setValueAtTime(150, t0);
+        thud.frequency.exponentialRampToValueAtTime(38, t0 + 0.42);
+        thudGain.gain.setValueAtTime(0.0001, t0);
+        thudGain.gain.exponentialRampToValueAtTime(0.22, t0 + 0.008);
+        thudGain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.55);
+        thud.connect(thudGain).connect(ac.destination);
+        thud.start(t0); thud.stop(t0 + 0.6);
+        // Metal: short noise burst through a band-pass.
+        const len = Math.floor(ac.sampleRate * 0.34);
+        const buf = ac.createBuffer(1, len, ac.sampleRate);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          const env = Math.pow(1 - i / len, 3.2);
+          ch[i] = (Math.random() * 2 - 1) * env;
+        }
+        const src = ac.createBufferSource();
+        src.buffer = buf;
+        const bp = ac.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.value = 2400;
+        bp.Q.value = 0.9;
+        const nGain = ac.createGain();
+        nGain.gain.value = 0.16;
+        src.connect(bp).connect(nGain).connect(ac.destination);
+        src.start(t0);
+      },
       // Tyre chirp + revs as the car leaves the line.
       launch() {
         beep(180, 170, 0.055, 'sawtooth');

@@ -233,6 +233,44 @@
         beep(960, 420, 0.10, 'square');
         setTimeout(() => beep(1440, 300, 0.055, 'triangle'), 90);
       },
+      // Impact: a hard low thud plus torn-metal grit, then silence. Nothing
+      // musical — a crash should interrupt the run, not score it.
+      crash() {
+        if (!hub.isSfxOn()) return;
+        const ac = ensure();
+        if (!ac) return;
+        if (ac.state === 'suspended') { try { ac.resume(); } catch {} }
+        const t0 = ac.currentTime + 0.004;
+        // Body thud: pitch-dropping sine.
+        const thud = ac.createOscillator();
+        const thudGain = ac.createGain();
+        thud.type = 'sine';
+        thud.frequency.setValueAtTime(150, t0);
+        thud.frequency.exponentialRampToValueAtTime(38, t0 + 0.42);
+        thudGain.gain.setValueAtTime(0.0001, t0);
+        thudGain.gain.exponentialRampToValueAtTime(0.22, t0 + 0.008);
+        thudGain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.55);
+        thud.connect(thudGain).connect(ac.destination);
+        thud.start(t0); thud.stop(t0 + 0.6);
+        // Metal: short noise burst through a band-pass.
+        const len = Math.floor(ac.sampleRate * 0.34);
+        const buf = ac.createBuffer(1, len, ac.sampleRate);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          const env = Math.pow(1 - i / len, 3.2);
+          ch[i] = (Math.random() * 2 - 1) * env;
+        }
+        const src = ac.createBufferSource();
+        src.buffer = buf;
+        const bp = ac.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.value = 2400;
+        bp.Q.value = 0.9;
+        const nGain = ac.createGain();
+        nGain.gain.value = 0.16;
+        src.connect(bp).connect(nGain).connect(ac.destination);
+        src.start(t0);
+      },
       // Tyre chirp + revs as the car leaves the line.
       launch() {
         beep(180, 170, 0.055, 'sawtooth');
@@ -802,6 +840,7 @@
               <div class="mg-dt-queue__tip">Drag rows or use UP / DN to move songs · Drag left dots to move player</div>
               <div class="mg-dt-queue__list" data-n="r-list"></div>
             </div>
+            <div class="mg-dt-radio__scrub" aria-hidden="true"><span data-n="r-progress"></span></div>
             <div data-n="r-embed" class="mg-dt-radio__host" aria-hidden="true"></div>
           </div>
 
@@ -911,11 +950,27 @@
           <!-- Heavy Impact Checkpoint Choice Modal -->
           <div class="mg-dt-modal" data-n="crash-modal" hidden>
             <div class="mg-dt-crash">
-              <span class="mg-dt-brief__eyebrow">CHASSIS IMPACT DETECTED</span>
-              <h2>/// CHECKPOINT RECOVERY</h2>
+              <div class="mg-dt-crash__wreck" aria-hidden="true" data-n="crash-wreck">
+                <svg viewBox="0 0 320 96" fill="none" stroke="currentColor" stroke-width="1.4">
+                  <path d="M18 74 L52 44 L96 38 L128 26 L214 26 L246 40 L288 48 L302 66 L300 78 L18 78 Z"/>
+                  <path d="M104 40 L140 30 L198 30 L226 42 L104 42 Z" opacity=".72"/>
+                  <path d="M150 22 L166 10 L196 6 L206 20" opacity=".85"/>
+                  <path d="M60 60 L84 56 M232 58 L258 54" opacity=".5"/>
+                  <circle cx="82" cy="78" r="15"/><circle cx="82" cy="78" r="6" opacity=".6"/>
+                  <circle cx="244" cy="78" r="15"/><circle cx="244" cy="78" r="6" opacity=".6"/>
+                </svg>
+                <span class="mg-dt-crash__flash"></span>
+              </div>
+              <span class="mg-dt-brief__eyebrow">CRASH · RUN INTERRUPTED</span>
+              <h2 data-n="crash-title">/// YOU CRASHED</h2>
               <p data-n="crash-desc">Heavy collision on STUTTGART sector. Recover from your last checkpoint or lock in your collected tracks.</p>
+              <div class="mg-dt-crash__stats">
+                <div><small>IMPACT SPEED</small><strong data-n="crash-speed">0 KM/H</strong></div>
+                <div><small>CHECKPOINT</small><strong data-n="crash-cp">0 M</strong></div>
+                <div><small>SHIELDS LEFT</small><strong data-n="crash-shields">0</strong></div>
+              </div>
               <div class="mg-dt-pause__btns">
-                <button type="button" class="mg-dt-slant mg-dt-slant--white" data-cr="continue"><span>CONTINUE FROM CHECKPOINT</span></button>
+                <button type="button" class="mg-dt-slant mg-dt-slant--white" data-cr="continue"><span>RECOVER AT CHECKPOINT</span></button>
                 <button type="button" class="mg-dt-slant mg-dt-slant--dark" data-cr="end"><span>END RUN &amp; VIEW RESULTS</span></button>
                 <button type="button" class="mg-dt-slant mg-dt-slant--dark" data-cr="restart"><span>RESTART RACE</span></button>
               </div>
@@ -990,6 +1045,9 @@
       const pauseModal = q('pause-modal'), pStageEl = q('p-stage'), pCityEl = q('p-city');
       const pTracksEl = q('p-tracks'), pProgEl = q('p-prog'), pTimeEl = q('p-time'), pLeftEl = q('p-left');
       const pCpsEl = q('p-cps');
+      // Crash screen dials
+      const crashSpeedEl = q('crash-speed'), crashCpEl = q('crash-cp'), crashShieldsEl = q('crash-shields');
+      const crashTitleEl = q('crash-title');
       const pSoundBtn = q('p-sound'), pauseCarCv = q('pause-car-cv');
       const prClipEl = q('pr-clip'), prDotEl = q('pr-dot');
       const crashModal = q('crash-modal'), crashDesc = q('crash-desc');
@@ -1003,6 +1061,7 @@
       const userInp = gateInp;
       const rewardsEl = q('rewards'), finishEl = q('finish'), finishPanel = q('finish-panel'), hintEl = q('hint');
       const radioEl = q('radio'), rSub = q('r-sub'), rTitle = q('r-title'), rEmbed = q('r-embed');
+      const progressEl = q('r-progress');
       const rQueueEl = q('r-queue'), rListEl = q('r-list');
       const rPlayBtn = radioEl.querySelector('[data-r="play"]');
       const rQueueBtn = radioEl.querySelector('[data-r="queue"]');
@@ -1094,12 +1153,27 @@
         const t = TRACKS[trackIdx] || TRACKS[0] || {};
         if (rPlayBtn) rPlayBtn.textContent = st.playing ? 'PAUSE' : 'PLAY';
         if (radioEl) radioEl.classList.toggle('is-playing', st.playing);
+        // The bar must name the track that is ACTUALLY on. It used to print the
+        // *sublabel* under "PLAYING", which is why the user could not tell which
+        // song was playing.
+        if (rTitle) {
+          const name = activeCustomTitle || t.title || 'NITROUS';
+          rTitle.textContent = st.playing ? name : (name || 'READY');
+        }
         if (rSub) {
-          if (st.failed) rSub.textContent = 'UNAVAILABLE';
-          else if (st.playing) rSub.textContent = 'PLAYING · ' + (activeCustomSub || t.sub || 'NITROUS');
-          else rSub.textContent = activeCustomSub || 'RADIO';
+          if (st.failed) rSub.textContent = 'UNAVAILABLE · SYNTH';
+          else if (st.playing) rSub.textContent = 'PLAYING · ' + (t.num || '01') + ' · TRACK ' + (trackIdx + 1) + '/' + TRACKS.length;
+          else rSub.textContent = 'PAUSED · TRACK ' + (trackIdx + 1) + '/' + TRACKS.length;
+        }
+        if (progressEl) {
+          progressEl.style.width = st.duration > 0 ? Math.min(100, (st.currentTime / st.duration) * 100).toFixed(1) + '%' : '0%';
         }
         if (radioEl) radioEl.classList.toggle('is-error', !!st.failed);
+      });
+      deckPlayer.on('progress', (st) => {
+        if (progressEl && st && st.duration > 0) {
+          progressEl.style.width = Math.min(100, (st.currentTime / st.duration) * 100).toFixed(1) + '%';
+        }
       });
       deckPlayer.on('error', () => {
         // Fall back to the procedural bed so the deck is audible rather than
@@ -1570,6 +1644,9 @@
           });
           o.material = Array.isArray(o.material) ? out : out[0];
           if (!seen.has(bodyMat)) seen.add(bodyMat);
+          // Rivals need to throw shadows too, otherwise the hero car is the
+          // only thing on the road with one.
+          o.castShadow = true;
         });
         const holder = new THREE.Group();
         holder.add(clone);
@@ -1611,16 +1688,21 @@
         scene.add(new THREE.HemisphereLight(0xffffff, 0xcfd0cb, 1.45));
         const keyLight = new THREE.DirectionalLight(0xfff8ee, 1.75);
         keyLight.position.set(6.5, 14, 9);
+        keyLight.target.position.set(0, 0, 0);
+        scene.add(keyLight.target);
         keyLight.castShadow = true;
         keyLight.shadow.mapSize.set(2048, 2048);
         keyLight.shadow.camera.near = 1;
-        keyLight.shadow.camera.far = 52;
-        keyLight.shadow.camera.left = -15;
-        keyLight.shadow.camera.right = 15;
-        keyLight.shadow.camera.top = 15;
-        keyLight.shadow.camera.bottom = -15;
-        keyLight.shadow.bias = -0.0006;
-        keyLight.shadow.normalBias = 0.035;
+        // The frustum has to cover the whole turntable plus the car's swing
+        // during the roll-in (~7 m), otherwise the car is half in and half out
+        // of the shadow map and its shadow gets clipped mid-body.
+        keyLight.shadow.camera.far = 70;
+        keyLight.shadow.camera.left = -22;
+        keyLight.shadow.camera.right = 22;
+        keyLight.shadow.camera.top = 22;
+        keyLight.shadow.camera.bottom = -22;
+        keyLight.shadow.bias = -0.0004;
+        keyLight.shadow.normalBias = 0.022;
         keyLight.shadow.radius = 3;
         scene.add(keyLight);
         const fillLight = new THREE.DirectionalLight(0xdfe8f5, 0.55);
@@ -2425,6 +2507,21 @@
               // the rear window at z -0.92..-1.58). The race runs toward -Z, so
               // this half-turn is required — do not "fix" it away.
               holder.rotation.y = Math.PI;
+              // THE SHADOW BUG: the GLB meshes were never flagged as casters.
+              // The studio key light is a shadow-casting directional light with
+              // a 2048 map and a tighter frustum than the car's footprint, and
+              // every mesh had castShadow = false, so it projected nothing —
+              // the car appeared to float on a painted decal. Flag them here and
+              // widen the light frustum in p10.
+              m.traverse((o) => {
+                if (o.isMesh) {
+                  o.castShadow = true;
+                  o.receiveShadow = false;   // self-shadowing on a car reads as dirt
+                  if (o.material) {
+                    o.material.shadowSide = THREE.FrontSide;
+                  }
+                }
+              });
               playerWheels = applyWhiteNo19Materials(THREE, m);
               // Clean normalized template for the five highway rivals.
               cachedGlbTemplate = m.clone(true);
@@ -2439,13 +2536,33 @@
                   rv.wheels = [];
                 }
               });
-              // Soft contact shadow disc under the car (cheap, always correct).
+              // Contact shadow. Real light-cast shadows now exist, so this is
+              // only the ambient-occlusion dapple directly under the sills and
+              // tyres — it is deliberately small and soft rather than a hard
+              // black slab the size of the whole car.
+              const contactTex = (() => {
+                const cv = document.createElement('canvas');
+                cv.width = 128; cv.height = 256;
+                const c = cv.getContext('2d');
+                const g = c.createRadialGradient(64, 128, 8, 64, 128, 118);
+                g.addColorStop(0, 'rgba(0,0,0,0.62)');
+                g.addColorStop(0.55, 'rgba(0,0,0,0.34)');
+                g.addColorStop(1, 'rgba(0,0,0,0)');
+                c.fillStyle = g;
+                c.fillRect(0, 0, 128, 256);
+                const t = new THREE.CanvasTexture(cv);
+                return t;
+              })();
               const sh = new THREE.Mesh(
-                new THREE.PlaneGeometry(2.55, 5.15),
-                new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.5, depthWrite: false })
+                new THREE.PlaneGeometry(2.3, 5.0),
+                new THREE.MeshBasicMaterial({
+                  map: contactTex, transparent: true, opacity: 0.72,
+                  depthWrite: false, blending: THREE.NormalBlending
+                })
               );
               sh.rotation.x = -Math.PI / 2;
-              sh.position.y = 0.015;
+              sh.position.y = 0.012;
+              sh.renderOrder = 1;
               holder.add(sh);
               // N2O plume. No aero geometry is added to the car — this is exhaust
               // gas only: three nested cones per pipe (dense white core, softer
@@ -2555,6 +2672,8 @@
       let boostShove = 0;
       let boostFlash = 0;
       let shields = 3, crashCd = 0, checkpointZ = 0, lastHitMs = 0;
+      // Impact presentation: camera shake + white frame + deck bookmark.
+      let crashShakeT = 0, crashFlashT = 0, deckPausedByCrash = false;
       let shakeT = 0, slowFrameAvg = 16.6;
       const keys = Object.create(null);
       const pads = { left: false, right: false, n2o: false, brake: false };
@@ -2886,16 +3005,50 @@
       }
 
       function openCrashModal() {
+        // A crash has to *read* as a crash: the car stops dead, the deck cuts,
+        // a white impact frame flashes and a low thud plays. Previously this
+        // only un-hid a dialog while the synth engine kept droning and the
+        // music carried on, so it felt like a pause rather than a wipe-out.
+        if (raceState === 'crash') return;
+        const impactKmh = Math.round(speedKmh);
         raceState = 'crash';
         if (wasBoosting) { dtSfx('blastEnd'); wasBoosting = false; }
         boosting = false;
+        speedKmh = 0;
+        playerVx = 0;
+        boostShove = 0;
         engine.update(0, false, false);
+        crashShakeT = 0.85;
+        crashFlashT = 1.0;
+        startTones.crash();
+        // Music drops out for the impact, then the deck is left paused: you are
+        // out of the run until you choose to recover, so it should not play on.
+        try {
+          if (deckPlayer && deckPlayer.state.playing) {
+            deckPlayer.pause();
+            radioPlaying = false;
+            deckPausedByCrash = true;
+            if (rPlayBtn) rPlayBtn.textContent = 'PLAY';
+            if (radioEl) radioEl.classList.remove('is-playing');
+            if (rSub) rSub.textContent = 'PAUSED · CRASH';
+          }
+        } catch {}
         const sec = ROUTE_SECTORS[activeSectorIdx] || ROUTE_SECTORS[0];
         const got = songDiscs.filter((d) => d.collected).length;
+        if (crashTitleEl) crashTitleEl.textContent = '/// YOU CRASHED';
         if (crashDesc) {
-          crashDesc.textContent = `Heavy impact in ${sec.name} (${pad2(got)} / 16 tracks collected). Continue from checkpoint ${Math.round(checkpointZ)}M or end your run to view results.`;
+          crashDesc.textContent = `You hit a rival car in ${sec.name} at ${impactKmh} km/h with ${shields} shield${shields === 1 ? '' : 's'} left (${pad2(got)} / 16 tracks collected). Recover at the last tunnel checkpoint or end the run.`;
         }
+        if (crashSpeedEl) crashSpeedEl.textContent = impactKmh + ' KM/H';
+        if (crashCpEl) crashCpEl.textContent = Math.round(checkpointZ) + ' M';
+        if (crashShieldsEl) crashShieldsEl.textContent = String(shields);
         crashModal.hidden = false;
+        const shell = viewport.querySelector('[data-n="crash-modal"] .mg-dt-crash');
+        if (shell) {
+          shell.classList.remove('is-impact');
+          void shell.offsetWidth;   // restart the impact animation
+          shell.classList.add('is-impact');
+        }
         dtSfx('tick');
       }
 
@@ -2990,6 +3143,13 @@
         shields = 3; crashCd = 0; checkpointZ = 0; lastHitMs = 0;
         boostShove = 0; boostFlash = 0; tunnelCued = [false, false, false, false];
         carRollInT = 0; turntableSpin = 0;
+        // Hand the rig back from the turntable in a known state. Without this
+        // the garage's accumulated spin leaked into the race as a stale yaw.
+        if (playerRig) {
+          playerRig.rotation.set(0, 0, 0);
+          playerRig.position.set(0, 0, 0);
+        }
+        if (turntable) turntable.rotation.y = 0;
         renderShields();
         activeSectorIdx = 0;
         if (sectorEl) sectorEl.textContent = ROUTE_SECTORS[0].name;
@@ -3288,15 +3448,27 @@
             crashModal.hidden = true;
             playerZ = Math.max(0, checkpointZ);
             playerX = 0; playerVx = 0;
-            speedKmh = 120;
-            shields = 3; crashCd = 2.6;
+            speedKmh = 130;
+            shields = 3; crashCd = 2.8;
+            crashShakeT = 0; crashFlashT = 0;
             renderShields();
             raceState = 'go';
             lastTs = performance.now();
+            // If the crash cut the deck, hand it back where it left off.
+            if (deckPausedByCrash) {
+              deckPausedByCrash = false;
+              try {
+                radioPlaying = true;
+                deckPlayer.play();
+                if (rPlayBtn) rPlayBtn.textContent = 'PAUSE';
+                if (radioEl) radioEl.classList.add('is-playing');
+              } catch {}
+            }
             dtSfx('whoosh');
           } else if (act === 'end') {
             finishRace(true);
           } else if (act === 'restart') {
+            deckPausedByCrash = false;
             startRace(true);
           }
         });
@@ -4044,9 +4216,28 @@
             }
 
             if (playerRig) {
+              // ── Why this is ABSOLUTE, not incremental ───────────────────
+              // The garage branch parks the car on a turntable and keeps
+              // writing `playerRig.rotation.y = turntableSpin`. Nothing ever
+              // reset that when a race started, so the first race frame set
+              // `rotation.y` to a small steer angle — a jump of however many
+              // turns the turntable had accumulated. Every frame after that
+              // added the steer on top of a stale yaw, so the car sat at a
+              // random bearing and appeared to spin. Writing the *complete*
+              // transform (yaw + pitch + roll) from scratch every frame makes
+              // racing immune to whatever the garage left behind.
               playerRig.position.set(playerX, 0, 0);
-              playerRig.rotation.y = -playerVx * 0.014;
-              playerRig.rotation.z = playerVx * 0.008;
+              // Axis convention (do not flip these again): the model's nose
+              // points -Z after the holder's half-turn, +Z is behind the car.
+              // A positive yaw about +Y turns the nose toward -X, so steering
+              // right (playerVx > 0, toward +X) needs a NEGATIVE yaw. Roll
+              // leans the opposite way: right turn, left side rises.
+              playerRig.rotation.set(
+                0,
+                -playerVx * 0.014,
+                playerVx * 0.008,
+                'YXZ'
+              );
               // Spin each corner about its OWN lateral axis. A fixed rotation.x
               // only works when the wheel's local X happens to be lateral; these
               // pivots carry the correct axis, so quaternion-rotate instead.
@@ -4088,9 +4279,24 @@
 
           if (renderer && camera) {
             updateHighwayGeometry();
+            // Keep the shadow-casting key light centred on the car. Its map is
+            // a finite box; leaving the light at the garage position meant the
+            // car cast no shadow at all a few seconds into a run.
+            if (window.__nitrousLights && window.__nitrousLights.key) {
+              const k = window.__nitrousLights.key;
+              k.position.set(playerX + 9, 16, 12);
+              k.target.position.set(playerX, 0.2, 0);
+              k.target.updateMatrixWorld();
+            }
             shakeT = Math.max(0, shakeT - dt);
-            const sx = shakeT > 0 ? (Math.random() - 0.5) * 0.25 : 0;
-            const sy = shakeT > 0 ? (Math.random() - 0.5) * 0.16 : 0;
+            // The crash shake is its own decay: heavier, decaying over ~0.85 s,
+            // and it keeps running while raceState is 'crash' (when the normal
+            // race branch no longer ticks).
+            crashShakeT = Math.max(0, crashShakeT - dt);
+            crashFlashT = Math.max(0, crashFlashT - dt * 1.6);
+            const shakeAmp = Math.max(shakeT > 0 ? 1 : 0, crashShakeT * 1.9);
+            const sx = shakeAmp > 0 ? (Math.random() - 0.5) * 0.25 * shakeAmp : 0;
+            const sy = shakeAmp > 0 ? (Math.random() - 0.5) * 0.16 * shakeAmp : 0;
             const targetFov = (camMode === 2 ? 64 : (camMode === 1 ? 58 : 54)) + (speedKmh / HERO_CAR.topKmh) * 14 + (boosting ? 11 : (slipstreaming ? 4 : 0)) + boostShove * 9;
             if (Math.abs(targetFov - lastFov) > 0.06) {
               camera.fov = lastFov + (targetFov - lastFov) * Math.min(1, 7 * dt);
@@ -4195,6 +4401,18 @@
           fx.fillStyle = vg;
           fx.fillRect(0, 0, W, H);
         }
+        // Impact frame: a hard white/red slam that fades, so the collision is
+        // felt in the viewport and not only in a dialog.
+        if (crashFlashT > 0) {
+          fx.fillStyle = 'rgba(255,255,255,' + (0.55 * crashFlashT * crashFlashT).toFixed(3) + ')';
+          fx.fillRect(0, 0, W, H);
+          const eg = fx.createRadialGradient(W * 0.5, H * 0.52, Math.min(W, H) * 0.18, W * 0.5, H * 0.52, Math.max(W, H) * 0.72);
+          eg.addColorStop(0, 'rgba(180,20,20,0)');
+          eg.addColorStop(1, 'rgba(150,12,12,' + (0.62 * crashFlashT).toFixed(3) + ')');
+          fx.fillStyle = eg;
+          fx.fillRect(0, 0, W, H);
+        }
+
         // One-shot bloom the instant NITRO is hit.
         if (boostFlash > 0 && raceState === 'go') {
           boostFlash = Math.max(0, boostFlash - dt * 2.6);
