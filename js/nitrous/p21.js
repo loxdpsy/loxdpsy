@@ -171,6 +171,55 @@
           layer(2, 14, 0.02, 0.07, 'rgba(18,10,14,0.98)', 'rgba(255,170,90,0.75)');
         }
 
+        // ── treeline ──────────────────────────────────────────────────────
+        // The painted sky read as a flat billboard with buildings stuck on it:
+        // there was nothing between the skyline and the road. A double band of
+        // trees in front of the skyline fixes the depth ordering, and because
+        // it is drawn with the same seeded hash as everything else it tiles
+        // seamlessly on the cylinder.
+        const treeBand = (baseY, height, color, density, seedOfs) => {
+          c.fillStyle = color;
+          const n = density;
+          for (let t = 0; t < n; t++) {
+            const r0 = rnd(t * 3.7 + seedOfs);
+            const r1 = rnd(t * 5.1 + seedOfs + 2.3);
+            const px = (t / n) * W + r0 * (W / n) * 1.4;
+            const th = height * (0.55 + r1 * 0.75);
+            const tw = th * (0.32 + r0 * 0.22);
+            // conifer-ish stack or a round crown, alternating
+            if (r1 > 0.52) {
+              c.beginPath();
+              c.moveTo(px, baseY - th);
+              c.lineTo(px - tw * 0.5, baseY);
+              c.lineTo(px + tw * 0.5, baseY);
+              c.closePath();
+              c.fill();
+              c.beginPath();
+              c.moveTo(px, baseY - th * 1.16);
+              c.lineTo(px - tw * 0.34, baseY - th * 0.5);
+              c.lineTo(px + tw * 0.34, baseY - th * 0.5);
+              c.closePath();
+              c.fill();
+            } else {
+              c.beginPath();
+              c.ellipse(px, baseY - th * 0.55, tw * 0.55, th * 0.55, 0, 0, Math.PI * 2);
+              c.fill();
+              c.fillRect(px - tw * 0.06, baseY - th * 0.22, tw * 0.12, th * 0.24);
+            }
+          }
+        };
+        if (city === 'stuttgart') {
+          treeBand(H * 0.735, H * 0.155, 'rgba(96,108,96,0.80)', 74, 31);
+          treeBand(H * 0.795, H * 0.115, 'rgba(58,68,58,0.94)', 58, 71);
+        } else if (city === 'newyork') {
+          treeBand(H * 0.80, H * 0.075, 'rgba(10,17,25,0.92)', 46, 17);
+        } else if (city === 'losangeles') {
+          treeBand(H * 0.755, H * 0.12, 'rgba(40,24,26,0.88)', 52, 53);
+          treeBand(H * 0.805, H * 0.09, 'rgba(24,14,16,0.96)', 40, 97);
+        } else {
+          treeBand(H * 0.79, H * 0.085, 'rgba(18,11,22,0.93)', 44, 43);
+        }
+
         // ── haze over the whole thing ─────────────────────────────────────
         // Pulls the silhouettes back into the sky so the layers read as depth
         // rather than three pasted cut-outs.

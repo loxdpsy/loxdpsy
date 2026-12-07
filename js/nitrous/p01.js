@@ -5,7 +5,7 @@
 /* ============================================================================
    js/mg-nitrous.js — #dontoliver NITROUS 3D Porsche Garage & Race (PR #58)
    EXACTLY ONE CAR matching dontoliver.com/pages/garage:
-     - White No. 19 Porsche (2015 Le Mans 919 Hybrid tribute livery,
+     - White Porsche (2015 Le Mans 919 Hybrid tribute livery,
        vendored Draco+WebP porsche-911.glb w/ CC-BY-SA-4.0 credit + sculpted fallback)
    Performance Rewrite (~360 draw calls -> ~24 draw calls for locked 60 FPS):
      - Single dynamic curved wet-asphalt BufferGeometry road ribbon
@@ -76,7 +76,7 @@
   const HERO_CAR = {
     id: 'no19',
     num: '19',
-    name: 'NO. 19 PORSCHE',
+    name: 'PORSCHE 911',
     sub: 'WHITE ENDURANCE LIVERY · DON TOLIVER GARAGE',
     spec: '362 KM/H · 900 HP · 2.4S 0–100',
     topKmh: 362,
@@ -130,7 +130,7 @@
     { name: 'OKINAWA_RUN', timeMs: 68140, car: HERO_CAR.name }
   ];
 
-  // Sanitize any historical cached localStorage car labels to the single No. 19 Porsche
+  // Sanitize any historical cached localStorage car labels
   function cleanCarLabel(label) {
     const s = String(label || '');
     if (!s || /rosso|f-?919|gt3|taycan|911/i.test(s)) return HERO_CAR.name;
@@ -191,6 +191,55 @@
   // Soft procedural flat-six engine bed (Web Audio).
   // Rules: low volume, filtered, and dead silent whenever the player is not
   // actually racing (garage, briefing, pause, crash, results) or SFX is off.
+  // Countdown / race-start tones. Synthesised locally (no licensed audio):
+  // three flat beeps, then a rising two-tone "go". Routed through the same
+  // Web Audio context as the engine bed so it obeys the SFX toggle.
+  function createStartTones() {
+    let ctx = null;
+    function ensure() {
+      if (ctx) return ctx;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try { ctx = new AC(); } catch { ctx = null; }
+      return ctx;
+    }
+    function beep(freq, durMs, gainPeak, type = 'square') {
+      if (!hub.isSfxOn()) return;
+      const ac = ensure();
+      if (!ac) return;
+      if (ac.state === 'suspended') { try { ac.resume(); } catch {} }
+      const t0 = ac.currentTime + 0.005;
+      const dur = Math.max(0.05, durMs / 1000);
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      const filter = ac.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 5200;
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t0);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, gainPeak), t0 + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(filter).connect(gain).connect(ac.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+    }
+    return {
+      // 3,2,1 — same pitch, one beat each.
+      count() { beep(640, 150, 0.075, 'square'); },
+      // GO — a fifth up, held longer, so the start is unmistakable.
+      go() {
+        beep(960, 420, 0.10, 'square');
+        setTimeout(() => beep(1440, 300, 0.055, 'triangle'), 90);
+      },
+      // Tyre chirp + revs as the car leaves the line.
+      launch() {
+        beep(180, 170, 0.055, 'sawtooth');
+        setTimeout(() => beep(240, 260, 0.045, 'sawtooth'), 120);
+      }
+    };
+  }
+
   function createEngineSynth() {
     let ctx = null, osc1 = null, osc2 = null, sub = null, gain = null, filter = null, master = null, active = false;
     const SILENT = 0.0001;
@@ -353,7 +402,7 @@
     let flames = null;
     if (!isRival) {
       flames = new THREE.Group();
-      const flMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.9 });
+      const flMat = new THREE.MeshBasicMaterial({ color: 0xe8e8e6, transparent: true, opacity: 0.9 });
       [-0.36, 0.36].forEach((fx) => {
         const cone = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.95, 10), flMat);
         cone.rotation.x = Math.PI / 2;
@@ -426,9 +475,67 @@
       } else if (/^Cylinder\.?\d+_0$/i.test(n)) {
         obj.material = darkRim;
       }
-      if (/^Cylinder\.?\d+$/i.test(n)) wheels.push(obj);
     });
-    return wheels;
+
+    // ── WHEEL SPIN ───────────────────────────────────────────────────────
+    // The old version collected nodes named `Cylinder.NNN`, which in this GLB
+    // are the axle assemblies (one front, one rear), and then rotated them
+    // about `rotation.x` — a fixed local axis that is not lateral for this
+    // model. Net effect: the wheels never appeared to turn.
+    //
+    // Each axle holds four meshes that span the full width of the car (the
+    // tyre, rim and hub geometry for both sides is modelled as one band), plus
+    // a brake-caliper mesh that must NOT spin. So the correct unit here is the
+    // axle, not the corner:
+    //
+    //   * one pivot per axle, re-parented at the axle's own centre,
+    //   * only the rotating meshes move into it (calipers stay on the axle),
+    //   * the pivot carries its lateral axis measured from the axle's world
+    //     quaternion, so the spin is actually around the axle whatever yaw the
+    //     model was authored with.
+    //
+    // Both sides then turn together, which is what wheels physically do.
+    const wheelPivots = [];
+    const axleNames = /^Cylinder\.?\d+$/i;
+    const CALIPER = /_3$/;
+    const axles = [];
+    model.traverse((o) => {
+      if (o.isMesh && o.parent && axleNames.test(String(o.parent.name || ''))) {
+        if (axles.indexOf(o.parent) < 0) axles.push(o.parent);
+      }
+    });
+    axles.forEach((axle) => {
+      axle.updateMatrixWorld(true);
+      const wq = new THREE.Quaternion();
+      axle.getWorldQuaternion(wq);
+      const lateral = new THREE.Vector3(1, 0, 0).applyQuaternion(wq.clone().invert()).normalize();
+
+      const spin = axle.children.filter((c) => c.isMesh && !CALIPER.test(String(c.name || '')));
+      if (!spin.length) return;
+
+      // Pivot at the centre of the spinning geometry.
+      let mnX = Infinity, mxX = -Infinity, mnY = Infinity, mxY = -Infinity, mnZ = Infinity, mxZ = -Infinity;
+      spin.forEach((k) => {
+        if (!k.geometry.boundingBox) k.geometry.computeBoundingBox();
+        const bb = k.geometry.boundingBox;
+        mnX = Math.min(mnX, bb.min.x); mxX = Math.max(mxX, bb.max.x);
+        mnY = Math.min(mnY, bb.min.y); mxY = Math.max(mxY, bb.max.y);
+        mnZ = Math.min(mnZ, bb.min.z); mxZ = Math.max(mxZ, bb.max.z);
+      });
+      const pivot = new THREE.Group();
+      pivot.name = 'wheelPivot_' + axle.name;
+      pivot.position.set((mnX + mxX) / 2, (mnY + mxY) / 2, (mnZ + mxZ) / 2);
+      pivot.userData.spinAxis = lateral.clone();
+      spin.forEach((k) => {
+        axle.remove(k);
+        k.position.sub(pivot.position);
+        pivot.add(k);
+      });
+      axle.add(pivot);
+      wheelPivots.push(pivot);
+    });
+
+    return wheelPivots.length ? wheelPivots : wheels;
   }
 
   // ── ROUTE ────────────────────────────────────────────────────────────────
@@ -443,27 +550,30 @@
   //
   // STAGE_LEN * 4 === TOTAL_DIST, so anything that already maps progress to
   // distance (HUD, sectors, minimap, rival pacing) keeps working unchanged.
-  const TOTAL_DIST = 4800; // meters (~54-60s thrilling race)
+  const TOTAL_DIST = 7200; // meters. 4 stages ~1.5x the old length so each city
+                             // gets room for its own approach, bore and exit.
   const STAGE_LEN = TOTAL_DIST / 4;
   const ROUTE_STAGES = [
     {
       key: 'stuttgart', city: 'STUTTGART', tag: 'LAUNCH TUNNEL',
-      tunnel: { at: 40, len: 300, style: 'stuttgart' },
+      // at/len in metres from the stage start. `coins` is how many track discs
+      // hang inside the bore; the bore is also a checkpoint.
+      tunnel: { at: 120, len: 420, style: 'stuttgart', coins: 4 },
       skyline: 'industrial', accent: '#d4d4d0'
     },
     {
       key: 'houston', city: 'HOUSTON', tag: 'SHIP CHANNEL BORE',
-      tunnel: { at: 380, len: 360, style: 'houston' },
+      tunnel: { at: 300, len: 460, style: 'houston', coins: 4 },
       skyline: 'refinery', accent: '#7c3aed'
     },
     {
       key: 'newyork', city: 'NEW YORK', tag: 'HUDSON TUNNEL',
-      tunnel: { at: 700, len: 420, style: 'newyork' },
-      skyline: 'midtown', accent: '#38bdf8'
+      tunnel: { at: 260, len: 520, style: 'newyork', coins: 4 },
+      skyline: 'midtown', accent: '#e8e8e6'
     },
     {
       key: 'losangeles', city: 'LOS ANGELES', tag: 'HARBOR FREEWAY',
-      tunnel: { at: 640, len: 380, style: 'losangeles' },
+      tunnel: { at: 340, len: 480, style: 'losangeles', coins: 4 },
       skyline: 'palm', accent: '#f59e0b'
     }
   ];
@@ -489,7 +599,7 @@
     theme: 'nitrous',
     desktopOnly: false,
     title: 'NITROUS GARAGE',
-    subtitle: 'NO. 19 PORSCHE · ENGINEERED ON THE ROAD · 3D',
+    subtitle: 'PORSCHE 911 · ENGINEERED ON THE ROAD · 3D',
     backLabel: 'BACK TO ROOM',
     loadingLabel: 'OPENING THE GARAGE...',
     backdrop: [SHOP_SHARE, SHOP_COVER],

@@ -5,6 +5,11 @@
       let mode = ctx.mode || 'garage';
       let destroyed = false, rafId = 0, lastTs = performance.now(), elapsed = 0;
       let orbitAng = 0.58, orbitPitch = 0.24, orbitDist = 7.4, orbiting = false, orbitPx = 0, orbitPy = 0;
+      let orbitHoldT = 0, turntableSpin = 0;
+      // 1 -> 0 over ~1.1s while the hero car rolls into the bay on load.
+      let carRollInT = 0;
+      // One-shot flags so approach banners fire once per race.
+      let tunnelCued = [false, false, false, false];
 
       // Pressurized N2O smoke plume particles (matches #dontoliver page smoke!)
       let smokePts = [];
@@ -19,7 +24,7 @@
             vy: centerBurst ? -40 - Math.random() * 90 : 35 + Math.random() * 95,
             r: centerBurst ? 26 + Math.random() * 44 : 18 + Math.random() * 26,
             life: 1.0,
-            tint: Math.random() < 0.36 ? '56,189,248' : '232,239,248'
+            tint: Math.random() < 0.5 ? '255,255,255' : '236,238,240'
           });
         }
       }
@@ -30,11 +35,16 @@
       let countT = 0, lastCountStep = 4;
       let playerZ = 0, playerX = 0, playerVx = 0, speedKmh = 0, topSpeedKmh = 0;
       let n2o = 100, boosting = false, wasBoosting = false, slamT = 0, raceMs = 0;
+      function topUpNitro(amount) { n2o = Math.min(100, n2o + Math.max(0, amount || 0)); }
+      // 0..1 ramp used for the boost surge (camera shove + streak intensity).
+      let boostShove = 0;
+      let boostFlash = 0;
       let shields = 3, crashCd = 0, checkpointZ = 0, lastHitMs = 0;
       let shakeT = 0, slowFrameAvg = 16.6;
       const keys = Object.create(null);
       const pads = { left: false, right: false, n2o: false, brake: false };
       const engine = createEngineSynth();
+      const startTones = createStartTones();
 
       // Sample points along the curved HUD & pause SVG route polyline
       function sampleMiniPt(t, large) {
@@ -123,7 +133,7 @@
         c.restore();
       }
 
-      // Draw sleek rotating monochrome white No. 19 Porsche turntable preview in Pause modal (zero extra WebGL context!)
+      // Draw sleek rotating monochrome white Porsche turntable preview in Pause modal (zero extra WebGL context!)
       function drawPauseCar(t) {
         if (!pauseCarCv || pauseModal.hidden) return;
         const c = pauseCarCv.getContext('2d');
@@ -146,7 +156,7 @@
         c.strokeStyle = 'rgba(255,255,255,0.08)';
         c.beginPath(); c.ellipse(cx, cy + 20, 118, 22, 0, 0, Math.PI * 2); c.stroke();
 
-        // 3D orthographic turntable projection of sculpted No. 19 endurance Porsche profile
+        // 3D orthographic turntable projection of sculpted endurance Porsche profile
         const proj = (x, y, z) => {
           const rx = x * cosA - z * sinA;
           const rz = x * sinA + z * cosA;
@@ -235,11 +245,38 @@
 
       function initSongDiscs() {
         songDiscs = [];
+        // 16 discs, but placed structurally rather than evenly spaced: four
+        // inside each city's bore (the part of the route that used to be dead
+        // air), plus the remainder spread along the approaches. The lane
+        // sequence alternates so a bore always has two left and two right.
         const laneSeq = [0, -3.2, 3.0, -1.5, 3.4, -3.4, 1.2, 0, -2.8, 2.8, 0.4, -3.6, 3.2, -1.2, 2.2, 0];
-        const span = TOTAL_DIST - 460;
+        const spots = [];
+        // in-bore discs first
+        ROUTE_STAGES.forEach((st, si) => {
+          const t = st.tunnel || {};
+          const n = t.coins || 4;
+          const start = stageZ(si, (t.at || 0) + 60);
+          const end = stageZ(si, (t.at || 0) + (t.len || 200) - 40);
+          for (let k = 0; k < n; k++) {
+            spots.push(Math.round(start + ((end - start) * k) / Math.max(1, n - 1)));
+          }
+        });
+        // fill the rest along the open road, avoiding the bores
+        const inBore = (z) => ROUTE_STAGES.some((st, si) => {
+          const t = st.tunnel || {};
+          const a = stageZ(si, t.at || 0);
+          return z > a - 30 && z < a + (t.len || 0) + 30;
+        });
+        let z = 200;
+        while (spots.length < 16 && z < TOTAL_DIST - 200) {
+          if (!inBore(z)) spots.push(z);
+          z += Math.max(120, TOTAL_DIST / 18);
+        }
+        spots.sort((a, b) => a - b);
+
         for (let i = 0; i < 16; i++) {
           const item = albumQueue[i] || DEFAULT_ALBUM_16[i];
-          const zPos = Math.round(240 + (i / 15) * span);
+          const zPos = spots[i] != null ? spots[i] : Math.round(240 + (i / 15) * (TOTAL_DIST - 460));
           songDiscs.push({
             idx: i,
             n: item.n,
@@ -307,6 +344,18 @@
         if (pProgEl) pProgEl.textContent = `${pct}%`;
         if (pTimeEl) pTimeEl.textContent = fmtMs(raceMs);
         if (pLeftEl) pLeftEl.textContent = `${Math.max(0, 100 - pct)}% LEFT`;
+        // Light the checkpoint strip: a bore is banked once its mouth is behind
+        // the player, which is the same condition the race loop tests.
+        if (pCpsEl) {
+          const nodes = pCpsEl.querySelectorAll('[data-cp]');
+          nodes.forEach((node) => {
+            const ci = Number(node.getAttribute('data-cp'));
+            const t = (ROUTE_STAGES[ci] && ROUTE_STAGES[ci].tunnel) || {};
+            const cpZ = stageZ(ci, (t.at || 0) + 12);
+            node.classList.toggle('is-banked', checkpointZ >= cpZ && playerZ >= cpZ);
+            node.classList.toggle('is-next', !node.classList.contains('is-banked') && stageAt(playerZ) === ci);
+          });
+        }
         updateRouteMaps(pct01);
         syncPauseSoundLabel();
         pauseModal.hidden = false;

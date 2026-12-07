@@ -83,6 +83,26 @@
           roadIdx.push(a, c, b, b, c, d);
         }
         roadGeo.setAttribute('position', new THREE.BufferAttribute(roadPos, 3));
+        // UVs, once, static: U runs across the road, V runs along it. Without
+        // this the asphalt texture had no coordinates and sampled as one flat
+        // colour, so the surface read as painted plastic. V is authored against
+        // absolute world Z so the grain is pinned to the road and streams
+        // backwards past the car (uv.y = z_local / TILE) instead of sliding.
+        roadUv = new Float32Array((ROAD_SEGS + 1) * 2 * 2);
+        roadUv[0] = 0;
+        roadUv[1] = 6 / 8;
+        roadUv[2] = 1;
+        roadUv[3] = 6 / 8;
+        let uvAcc = 0;
+        for (let i = 1; i <= ROAD_SEGS; i++) {
+          const vi = i * 4;
+          roadUv[vi] = 0;
+          roadUv[vi + 1] = (6 - i * SEG_LEN) / 8;
+          roadUv[vi + 2] = 1;
+          roadUv[vi + 3] = (6 - i * SEG_LEN) / 8;
+          uvAcc++;
+        }
+        roadGeo.setAttribute('uv', new THREE.BufferAttribute(roadUv, 2));
         roadGeo.setIndex(roadIdx);
         // Wet-asphalt with a real texture instead of a flat colour: a canvas
         // grain map plus a roughness map, so the surface has tooth under the
@@ -113,7 +133,8 @@
           const tex = new THREE.CanvasTexture(cv);
           tex.wrapS = THREE.RepeatWrapping;
           tex.wrapT = THREE.RepeatWrapping;
-          tex.repeat.set(3, 26);
+          // U across 2 lanes, V one tile per 8 m of road (see the UV block).
+          tex.repeat.set(3, 1);
           tex.anisotropy = 8;
           return tex;
         };
@@ -190,7 +211,7 @@
         // Glowing cyan N2O highway boost strips
         const padGeo = new THREE.PlaneGeometry(2.1, 5.2);
         padGeo.rotateX(-Math.PI / 2);
-        const padMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.78 });
+        const padMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.78 });
         for (let i = 0; i < 6; i++) {
           const pm = new THREE.Mesh(padGeo, padMat);
           pm.visible = false;
@@ -259,7 +280,7 @@
         // tarmac plus paired roadside billboards carrying the city name.
         const CITY_GATES = [
           { z: Math.round(TOTAL_DIST * 0.25), name: 'HOUSTON',     tag: 'NIGHT LOOP',    accent: '#7c3aed', glow: 0x4c1d95, line: 0x7c3aed },
-          { z: Math.round(TOTAL_DIST * 0.50), name: 'NEW YORK',    tag: 'TUNNEL RUN',    accent: '#38bdf8', glow: 0x0e7490, line: 0x38bdf8 },
+          { z: Math.round(TOTAL_DIST * 0.50), name: 'NEW YORK',    tag: 'TUNNEL RUN',    accent: '#e8e8e6', glow: 0x2b2f36, line: 0xe8e8e6 },
           { z: Math.round(TOTAL_DIST * 0.75), name: 'LOS ANGELES', tag: 'FINAL SPRINT',  accent: '#f59e0b', glow: 0x92400e, line: 0xf59e0b },
           { z: TOTAL_DIST,                    name: 'FINISH',      tag: 'NITROUS · BAY 19', accent: '#f8fafc', glow: 0x334155, line: 0xf8fafc }
         ];
@@ -368,7 +389,7 @@
         // Distant moon / cyan horizon glow
         const moon = new THREE.Mesh(
           new THREE.CircleGeometry(14, 24),
-          new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.18 })
+          new THREE.MeshBasicMaterial({ color: 0xe8e8e6, transparent: true, opacity: 0.18 })
         );
         moon.position.set(0, 32, -260);
         raceGroup.add(moon);
@@ -444,7 +465,7 @@
         // Real city blocks around each tunnel mouth (p19).
         if (skyLoader) dressTunnelPortals(THREE, stageTunnels, skyLoader);
 
-        // ── SINGLE HERO PLAYER CAR (No. 19 Porsche 911!) ──────────────────
+        // ── SINGLE HERO PLAYER CAR (Porsche 911) ──────────────────
         // playerRig exists immediately but stays EMPTY and invisible until the
         // real GLB has landed, so no stand-in car (box or otherwise) is ever
         // shown while the model streams. The procedural silhouette is only
@@ -466,6 +487,10 @@
             playerRig.visible = true;
             if (carVeil) carVeil.classList.add('is-done');
             playerRig.position.y = (mode === 'garage') ? 0.10 : 0;
+            // Roll the car in rather than popping it into frame: the rig is
+            // driven from the garage branch of the frame loop, so it only has
+            // to be flagged here.
+            if (mode === 'garage') { carRollInT = 1; }
             window.dispatchEvent(new CustomEvent('nitrous:car-ready'));
           } catch {}
         };
@@ -491,8 +516,10 @@
               m.position.set(-ctr.x, -box.min.y, -ctr.z);
               const holder = new THREE.Group();
               holder.add(m);
-              // Model faces +Z; the race runs toward -Z. Garage view uses the
-              // same yaw so the nose points at the camera-left hero angle.
+              // The GLB's nose points +Z (verified in world space after the
+              // root's -90deg X rotation: the windscreen sits at z +0.22..+0.88,
+              // the rear window at z -0.92..-1.58). The race runs toward -Z, so
+              // this half-turn is required — do not "fix" it away.
               holder.rotation.y = Math.PI;
               playerWheels = applyWhiteNo19Materials(THREE, m);
               // Clean normalized template for the five highway rivals.
@@ -516,15 +543,42 @@
               sh.rotation.x = -Math.PI / 2;
               sh.position.y = 0.015;
               holder.add(sh);
-              // N2O exhaust flames only; no aero geometry is added to the car.
+              // N2O plume. No aero geometry is added to the car — this is exhaust
+              // gas only: three nested cones per pipe (dense white core, softer
+              // white mid, faint grey tail) plus a pale ground glow, so it reads
+              // as a white plume the way the loader screen does rather than a
+              // flat white sticker.
               const fl = new THREE.Group();
-              const flMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.9 });
+              const plumeCone = (r, h, op, tint) => new THREE.Mesh(
+                new THREE.ConeGeometry(r, h, 12, 1, true),
+                new THREE.MeshBasicMaterial({
+                  color: tint, transparent: true, opacity: op,
+                  blending: THREE.AdditiveBlending, depthWrite: false
+                })
+              );
               [-0.38, 0.38].forEach((fx) => {
-                const cone = new THREE.Mesh(new THREE.ConeGeometry(0.10, 0.95, 10), flMat);
-                cone.rotation.x = Math.PI / 2;
-                cone.position.set(fx, 0.32, 2.42);
-                fl.add(cone);
+                const core = plumeCone(0.085, 1.15, 0.95, 0xffffff);
+                core.rotation.x = Math.PI / 2;
+                core.position.set(fx, 0.32, 2.52);
+                const mid = plumeCone(0.16, 1.65, 0.42, 0xf2f5f8);
+                mid.rotation.x = Math.PI / 2;
+                mid.position.set(fx, 0.32, 2.78);
+                const tail = plumeCone(0.26, 2.25, 0.16, 0xd8dde4);
+                tail.rotation.x = Math.PI / 2;
+                tail.position.set(fx, 0.33, 3.05);
+                fl.add(core, mid, tail);
               });
+              // Pale pool of light on the asphalt behind the pipes.
+              const glow = new THREE.Mesh(
+                new THREE.PlaneGeometry(2.4, 3.2),
+                new THREE.MeshBasicMaterial({
+                  color: 0xffffff, transparent: true, opacity: 0.22,
+                  blending: THREE.AdditiveBlending, depthWrite: false
+                })
+              );
+              glow.rotation.x = -Math.PI / 2;
+              glow.position.set(0, 0.03, 3.1);
+              fl.add(glow);
               fl.visible = false;
 
               // Swap the empty rig over to the real car.

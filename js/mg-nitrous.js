@@ -6,7 +6,7 @@
 /* ============================================================================
    js/mg-nitrous.js — #dontoliver NITROUS 3D Porsche Garage & Race (PR #58)
    EXACTLY ONE CAR matching dontoliver.com/pages/garage:
-     - White No. 19 Porsche (2015 Le Mans 919 Hybrid tribute livery,
+     - White Porsche (2015 Le Mans 919 Hybrid tribute livery,
        vendored Draco+WebP porsche-911.glb w/ CC-BY-SA-4.0 credit + sculpted fallback)
    Performance Rewrite (~360 draw calls -> ~24 draw calls for locked 60 FPS):
      - Single dynamic curved wet-asphalt BufferGeometry road ribbon
@@ -77,7 +77,7 @@
   const HERO_CAR = {
     id: 'no19',
     num: '19',
-    name: 'NO. 19 PORSCHE',
+    name: 'PORSCHE 911',
     sub: 'WHITE ENDURANCE LIVERY · DON TOLIVER GARAGE',
     spec: '362 KM/H · 900 HP · 2.4S 0–100',
     topKmh: 362,
@@ -131,7 +131,7 @@
     { name: 'OKINAWA_RUN', timeMs: 68140, car: HERO_CAR.name }
   ];
 
-  // Sanitize any historical cached localStorage car labels to the single No. 19 Porsche
+  // Sanitize any historical cached localStorage car labels
   function cleanCarLabel(label) {
     const s = String(label || '');
     if (!s || /rosso|f-?919|gt3|taycan|911/i.test(s)) return HERO_CAR.name;
@@ -192,6 +192,55 @@
   // Soft procedural flat-six engine bed (Web Audio).
   // Rules: low volume, filtered, and dead silent whenever the player is not
   // actually racing (garage, briefing, pause, crash, results) or SFX is off.
+  // Countdown / race-start tones. Synthesised locally (no licensed audio):
+  // three flat beeps, then a rising two-tone "go". Routed through the same
+  // Web Audio context as the engine bed so it obeys the SFX toggle.
+  function createStartTones() {
+    let ctx = null;
+    function ensure() {
+      if (ctx) return ctx;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try { ctx = new AC(); } catch { ctx = null; }
+      return ctx;
+    }
+    function beep(freq, durMs, gainPeak, type = 'square') {
+      if (!hub.isSfxOn()) return;
+      const ac = ensure();
+      if (!ac) return;
+      if (ac.state === 'suspended') { try { ac.resume(); } catch {} }
+      const t0 = ac.currentTime + 0.005;
+      const dur = Math.max(0.05, durMs / 1000);
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      const filter = ac.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 5200;
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t0);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, gainPeak), t0 + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(filter).connect(gain).connect(ac.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+    }
+    return {
+      // 3,2,1 — same pitch, one beat each.
+      count() { beep(640, 150, 0.075, 'square'); },
+      // GO — a fifth up, held longer, so the start is unmistakable.
+      go() {
+        beep(960, 420, 0.10, 'square');
+        setTimeout(() => beep(1440, 300, 0.055, 'triangle'), 90);
+      },
+      // Tyre chirp + revs as the car leaves the line.
+      launch() {
+        beep(180, 170, 0.055, 'sawtooth');
+        setTimeout(() => beep(240, 260, 0.045, 'sawtooth'), 120);
+      }
+    };
+  }
+
   function createEngineSynth() {
     let ctx = null, osc1 = null, osc2 = null, sub = null, gain = null, filter = null, master = null, active = false;
     const SILENT = 0.0001;
@@ -354,7 +403,7 @@
     let flames = null;
     if (!isRival) {
       flames = new THREE.Group();
-      const flMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.9 });
+      const flMat = new THREE.MeshBasicMaterial({ color: 0xe8e8e6, transparent: true, opacity: 0.9 });
       [-0.36, 0.36].forEach((fx) => {
         const cone = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.95, 10), flMat);
         cone.rotation.x = Math.PI / 2;
@@ -427,9 +476,67 @@
       } else if (/^Cylinder\.?\d+_0$/i.test(n)) {
         obj.material = darkRim;
       }
-      if (/^Cylinder\.?\d+$/i.test(n)) wheels.push(obj);
     });
-    return wheels;
+
+    // ── WHEEL SPIN ───────────────────────────────────────────────────────
+    // The old version collected nodes named `Cylinder.NNN`, which in this GLB
+    // are the axle assemblies (one front, one rear), and then rotated them
+    // about `rotation.x` — a fixed local axis that is not lateral for this
+    // model. Net effect: the wheels never appeared to turn.
+    //
+    // Each axle holds four meshes that span the full width of the car (the
+    // tyre, rim and hub geometry for both sides is modelled as one band), plus
+    // a brake-caliper mesh that must NOT spin. So the correct unit here is the
+    // axle, not the corner:
+    //
+    //   * one pivot per axle, re-parented at the axle's own centre,
+    //   * only the rotating meshes move into it (calipers stay on the axle),
+    //   * the pivot carries its lateral axis measured from the axle's world
+    //     quaternion, so the spin is actually around the axle whatever yaw the
+    //     model was authored with.
+    //
+    // Both sides then turn together, which is what wheels physically do.
+    const wheelPivots = [];
+    const axleNames = /^Cylinder\.?\d+$/i;
+    const CALIPER = /_3$/;
+    const axles = [];
+    model.traverse((o) => {
+      if (o.isMesh && o.parent && axleNames.test(String(o.parent.name || ''))) {
+        if (axles.indexOf(o.parent) < 0) axles.push(o.parent);
+      }
+    });
+    axles.forEach((axle) => {
+      axle.updateMatrixWorld(true);
+      const wq = new THREE.Quaternion();
+      axle.getWorldQuaternion(wq);
+      const lateral = new THREE.Vector3(1, 0, 0).applyQuaternion(wq.clone().invert()).normalize();
+
+      const spin = axle.children.filter((c) => c.isMesh && !CALIPER.test(String(c.name || '')));
+      if (!spin.length) return;
+
+      // Pivot at the centre of the spinning geometry.
+      let mnX = Infinity, mxX = -Infinity, mnY = Infinity, mxY = -Infinity, mnZ = Infinity, mxZ = -Infinity;
+      spin.forEach((k) => {
+        if (!k.geometry.boundingBox) k.geometry.computeBoundingBox();
+        const bb = k.geometry.boundingBox;
+        mnX = Math.min(mnX, bb.min.x); mxX = Math.max(mxX, bb.max.x);
+        mnY = Math.min(mnY, bb.min.y); mxY = Math.max(mxY, bb.max.y);
+        mnZ = Math.min(mnZ, bb.min.z); mxZ = Math.max(mxZ, bb.max.z);
+      });
+      const pivot = new THREE.Group();
+      pivot.name = 'wheelPivot_' + axle.name;
+      pivot.position.set((mnX + mxX) / 2, (mnY + mxY) / 2, (mnZ + mxZ) / 2);
+      pivot.userData.spinAxis = lateral.clone();
+      spin.forEach((k) => {
+        axle.remove(k);
+        k.position.sub(pivot.position);
+        pivot.add(k);
+      });
+      axle.add(pivot);
+      wheelPivots.push(pivot);
+    });
+
+    return wheelPivots.length ? wheelPivots : wheels;
   }
 
   // ── ROUTE ────────────────────────────────────────────────────────────────
@@ -444,27 +551,30 @@
   //
   // STAGE_LEN * 4 === TOTAL_DIST, so anything that already maps progress to
   // distance (HUD, sectors, minimap, rival pacing) keeps working unchanged.
-  const TOTAL_DIST = 4800; // meters (~54-60s thrilling race)
+  const TOTAL_DIST = 7200; // meters. 4 stages ~1.5x the old length so each city
+                             // gets room for its own approach, bore and exit.
   const STAGE_LEN = TOTAL_DIST / 4;
   const ROUTE_STAGES = [
     {
       key: 'stuttgart', city: 'STUTTGART', tag: 'LAUNCH TUNNEL',
-      tunnel: { at: 40, len: 300, style: 'stuttgart' },
+      // at/len in metres from the stage start. `coins` is how many track discs
+      // hang inside the bore; the bore is also a checkpoint.
+      tunnel: { at: 120, len: 420, style: 'stuttgart', coins: 4 },
       skyline: 'industrial', accent: '#d4d4d0'
     },
     {
       key: 'houston', city: 'HOUSTON', tag: 'SHIP CHANNEL BORE',
-      tunnel: { at: 380, len: 360, style: 'houston' },
+      tunnel: { at: 300, len: 460, style: 'houston', coins: 4 },
       skyline: 'refinery', accent: '#7c3aed'
     },
     {
       key: 'newyork', city: 'NEW YORK', tag: 'HUDSON TUNNEL',
-      tunnel: { at: 700, len: 420, style: 'newyork' },
-      skyline: 'midtown', accent: '#38bdf8'
+      tunnel: { at: 260, len: 520, style: 'newyork', coins: 4 },
+      skyline: 'midtown', accent: '#e8e8e6'
     },
     {
       key: 'losangeles', city: 'LOS ANGELES', tag: 'HARBOR FREEWAY',
-      tunnel: { at: 640, len: 380, style: 'losangeles' },
+      tunnel: { at: 340, len: 480, style: 'losangeles', coins: 4 },
       skyline: 'palm', accent: '#f59e0b'
     }
   ];
@@ -490,7 +600,7 @@
     theme: 'nitrous',
     desktopOnly: false,
     title: 'NITROUS GARAGE',
-    subtitle: 'NO. 19 PORSCHE · ENGINEERED ON THE ROAD · 3D',
+    subtitle: 'PORSCHE 911 · ENGINEERED ON THE ROAD · 3D',
     backLabel: 'BACK TO ROOM',
     loadingLabel: 'OPENING THE GARAGE...',
     backdrop: [SHOP_SHARE, SHOP_COVER],
@@ -544,7 +654,7 @@
         <canvas class="mg-layer-fx"></canvas>
         <div class="mg-dt-carveil" data-n="car-veil" aria-live="polite">
           <div class="mg-dt-carveil__spin" aria-hidden="true"></div>
-          <div class="mg-dt-carveil__lbl">PREPARING NO. 19 PORSCHE</div>
+          <div class="mg-dt-carveil__lbl">PREPARING RACE CAR</div>
         </div>
         <!-- Boost slam overlay: intentionally empty. The big outlined
              "N₂O" that used to float over the middle of the screen during a
@@ -756,7 +866,7 @@
                 <div class="mg-dt-pause__right">
                   <div class="mg-dt-pause__carbox">
                     <span class="mg-dt-pause__carbadge">LIVE 3D VIEW</span>
-                    <span class="mg-dt-pause__carlbl">NO. 19 PORSCHE · ENDURANCE SPEC</span>
+                    <span class="mg-dt-pause__carlbl" data-n="p-carlbl">RACE CAR · ENDURANCE SPEC</span>
                   </div>
                   <div class="mg-dt-pause__stats">
                     <div><small>TRACKS</small><strong data-n="p-tracks">00 / 16</strong></div>
@@ -767,6 +877,12 @@
                     <div class="mg-dt-pause__route-hd">
                       <span>YOUR ROUTE</span>
                       <b data-n="p-left">100% LEFT</b>
+                    </div>
+                    <div class="mg-dt-pause__cps" data-n="p-cps" role="list" aria-label="Tunnel checkpoints">
+                      <div class="mg-dt-pause__cp" data-cp="0" role="listitem"><i></i><span>STUTTGART</span></div>
+                      <div class="mg-dt-pause__cp" data-cp="1" role="listitem"><i></i><span>HOUSTON</span></div>
+                      <div class="mg-dt-pause__cp" data-cp="2" role="listitem"><i></i><span>NEW YORK</span></div>
+                      <div class="mg-dt-pause__cp" data-cp="3" role="listitem"><i></i><span>LOS ANGELES</span></div>
                     </div>
                     <svg viewBox="0 0 340 50" fill="none" aria-hidden="true">
                       <defs>
@@ -806,7 +922,7 @@
             </div>
           </div>
 
-          <!-- Minimal Garage Showroom Overlay (SINGLE white No. 19 Porsche!) -->
+          <!-- Minimal Garage Showroom Overlay (SINGLE white Porsche!) -->
           <div class="mg-dt-garage" data-n="garage-ui">
             <div class="mg-dt-room-tabs" role="group" aria-label="Garage views">
               <button type="button" class="mg-dt-room-btn is-active" data-cam-preset="garage">GARAGE</button>
@@ -873,6 +989,7 @@
       const briefEl = q('briefing'), briefSkipCb = q('brief-skip'), coinCv = q('coin-cv');
       const pauseModal = q('pause-modal'), pStageEl = q('p-stage'), pCityEl = q('p-city');
       const pTracksEl = q('p-tracks'), pProgEl = q('p-prog'), pTimeEl = q('p-time'), pLeftEl = q('p-left');
+      const pCpsEl = q('p-cps');
       const pSoundBtn = q('p-sound'), pauseCarCv = q('pause-car-cv');
       const prClipEl = q('pr-clip'), prDotEl = q('pr-dot');
       const crashModal = q('crash-modal'), crashDesc = q('crash-desc');
@@ -897,6 +1014,16 @@
         clearTimeout(lvBannerTimer);
         lvBannerTimer = setTimeout(() => { if (lvBanner) lvBanner.classList.remove('is-show'); }, 2200);
       };
+      // Crossing a tunnel mouth banks a checkpoint and pays out a small nitro
+      // top-up, so the bores read as progression gates rather than scenery.
+      function onTunnelCheckpoint(stageIdx) {
+        const stage = (ROUTE_STAGES && ROUTE_STAGES[stageIdx]) || {};
+        const name = stage.city || 'TUNNEL';
+        showSectorBanner('CHECKPOINT · ' + name);
+        if (typeof topUpNitro === 'function') topUpNitro(24);
+        dtSfx('tick');
+      }
+
       viewport.querySelectorAll('[data-cam-preset]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const key = btn.getAttribute('data-cam-preset');
@@ -1320,13 +1447,16 @@
         { ang: 0.92, pitch: 0.62, dist: 8.4, label: 'TOP STUDIO' }
       ];
       let playerWheels = [], playerFlames = null;
+      // Reused per-frame scratch for wheel rotation (zero allocation in the loop).
+      let WHEEL_SPIN_Q = null;
+      let WHEEL_FALLBACK_AXIS = null;
       let lastFov = 48;
 
       // Dynamic single-mesh highway ribbons (1 draw call each!)
       const ROAD_SEGS = 54;
       const SEG_LEN = 4.6;
       const ROAD_HALF = 7.4;
-      let roadPos = null, roadGeo = null;
+      let roadPos = null, roadGeo = null, roadUv = null;
       let wallLPos = null, wallLGeo = null;
       let wallRPos = null, wallRGeo = null;
       let stripeInst = null, poleInst = null, lampInst = null, towerInst = null, dummy = null;
@@ -1361,7 +1491,7 @@
       let lastAtmoStage = -1;
       let lastInsideTunnel = null;
 
-      // High-res offscreen CanvasTexture helper for crisp No. 19 Le Mans roundels & NITROUS banners
+      // High-res offscreen CanvasTexture helper for crisp race roundels & NITROUS banners
       function makeRoundelTex(numText = '19') {
         const cv = document.createElement('canvas');
         cv.width = 256; cv.height = 256;
@@ -1371,7 +1501,7 @@
         c.strokeStyle = '#ffffff';
         c.lineWidth = 10;
         c.strokeRect(12, 12, 232, 232);
-        c.fillStyle = '#38bdf8';
+        c.fillStyle = '#e8e8e6';
         c.fillRect(18, 18, 220, 26);
         c.fillStyle = '#090b10';
         c.font = '900 18px monospace';
@@ -1443,11 +1573,14 @@
         });
         const holder = new THREE.Group();
         holder.add(clone);
+        // Same half-turn as the hero car (nose points +Z, race runs toward -Z).
         holder.rotation.y = Math.PI;
         return holder;
       }
 
       if (renderer && THREE) {
+        WHEEL_SPIN_Q = new THREE.Quaternion();
+        WHEEL_FALLBACK_AXIS = new THREE.Vector3(1, 0, 0);
         // PR #64: Bright gallery-white concrete studio matching Stuttgart architectural bay
         bgGarageCol = new THREE.Color(0xe3e3df);
         bgRaceCol = new THREE.Color(0xddddda);
@@ -1854,6 +1987,26 @@
           roadIdx.push(a, c, b, b, c, d);
         }
         roadGeo.setAttribute('position', new THREE.BufferAttribute(roadPos, 3));
+        // UVs, once, static: U runs across the road, V runs along it. Without
+        // this the asphalt texture had no coordinates and sampled as one flat
+        // colour, so the surface read as painted plastic. V is authored against
+        // absolute world Z so the grain is pinned to the road and streams
+        // backwards past the car (uv.y = z_local / TILE) instead of sliding.
+        roadUv = new Float32Array((ROAD_SEGS + 1) * 2 * 2);
+        roadUv[0] = 0;
+        roadUv[1] = 6 / 8;
+        roadUv[2] = 1;
+        roadUv[3] = 6 / 8;
+        let uvAcc = 0;
+        for (let i = 1; i <= ROAD_SEGS; i++) {
+          const vi = i * 4;
+          roadUv[vi] = 0;
+          roadUv[vi + 1] = (6 - i * SEG_LEN) / 8;
+          roadUv[vi + 2] = 1;
+          roadUv[vi + 3] = (6 - i * SEG_LEN) / 8;
+          uvAcc++;
+        }
+        roadGeo.setAttribute('uv', new THREE.BufferAttribute(roadUv, 2));
         roadGeo.setIndex(roadIdx);
         // Wet-asphalt with a real texture instead of a flat colour: a canvas
         // grain map plus a roughness map, so the surface has tooth under the
@@ -1884,7 +2037,8 @@
           const tex = new THREE.CanvasTexture(cv);
           tex.wrapS = THREE.RepeatWrapping;
           tex.wrapT = THREE.RepeatWrapping;
-          tex.repeat.set(3, 26);
+          // U across 2 lanes, V one tile per 8 m of road (see the UV block).
+          tex.repeat.set(3, 1);
           tex.anisotropy = 8;
           return tex;
         };
@@ -1961,7 +2115,7 @@
         // Glowing cyan N2O highway boost strips
         const padGeo = new THREE.PlaneGeometry(2.1, 5.2);
         padGeo.rotateX(-Math.PI / 2);
-        const padMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.78 });
+        const padMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.78 });
         for (let i = 0; i < 6; i++) {
           const pm = new THREE.Mesh(padGeo, padMat);
           pm.visible = false;
@@ -2030,7 +2184,7 @@
         // tarmac plus paired roadside billboards carrying the city name.
         const CITY_GATES = [
           { z: Math.round(TOTAL_DIST * 0.25), name: 'HOUSTON',     tag: 'NIGHT LOOP',    accent: '#7c3aed', glow: 0x4c1d95, line: 0x7c3aed },
-          { z: Math.round(TOTAL_DIST * 0.50), name: 'NEW YORK',    tag: 'TUNNEL RUN',    accent: '#38bdf8', glow: 0x0e7490, line: 0x38bdf8 },
+          { z: Math.round(TOTAL_DIST * 0.50), name: 'NEW YORK',    tag: 'TUNNEL RUN',    accent: '#e8e8e6', glow: 0x2b2f36, line: 0xe8e8e6 },
           { z: Math.round(TOTAL_DIST * 0.75), name: 'LOS ANGELES', tag: 'FINAL SPRINT',  accent: '#f59e0b', glow: 0x92400e, line: 0xf59e0b },
           { z: TOTAL_DIST,                    name: 'FINISH',      tag: 'NITROUS · BAY 19', accent: '#f8fafc', glow: 0x334155, line: 0xf8fafc }
         ];
@@ -2139,7 +2293,7 @@
         // Distant moon / cyan horizon glow
         const moon = new THREE.Mesh(
           new THREE.CircleGeometry(14, 24),
-          new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.18 })
+          new THREE.MeshBasicMaterial({ color: 0xe8e8e6, transparent: true, opacity: 0.18 })
         );
         moon.position.set(0, 32, -260);
         raceGroup.add(moon);
@@ -2215,7 +2369,7 @@
         // Real city blocks around each tunnel mouth (p19).
         if (skyLoader) dressTunnelPortals(THREE, stageTunnels, skyLoader);
 
-        // ── SINGLE HERO PLAYER CAR (No. 19 Porsche 911!) ──────────────────
+        // ── SINGLE HERO PLAYER CAR (Porsche 911) ──────────────────
         // playerRig exists immediately but stays EMPTY and invisible until the
         // real GLB has landed, so no stand-in car (box or otherwise) is ever
         // shown while the model streams. The procedural silhouette is only
@@ -2237,6 +2391,10 @@
             playerRig.visible = true;
             if (carVeil) carVeil.classList.add('is-done');
             playerRig.position.y = (mode === 'garage') ? 0.10 : 0;
+            // Roll the car in rather than popping it into frame: the rig is
+            // driven from the garage branch of the frame loop, so it only has
+            // to be flagged here.
+            if (mode === 'garage') { carRollInT = 1; }
             window.dispatchEvent(new CustomEvent('nitrous:car-ready'));
           } catch {}
         };
@@ -2262,8 +2420,10 @@
               m.position.set(-ctr.x, -box.min.y, -ctr.z);
               const holder = new THREE.Group();
               holder.add(m);
-              // Model faces +Z; the race runs toward -Z. Garage view uses the
-              // same yaw so the nose points at the camera-left hero angle.
+              // The GLB's nose points +Z (verified in world space after the
+              // root's -90deg X rotation: the windscreen sits at z +0.22..+0.88,
+              // the rear window at z -0.92..-1.58). The race runs toward -Z, so
+              // this half-turn is required — do not "fix" it away.
               holder.rotation.y = Math.PI;
               playerWheels = applyWhiteNo19Materials(THREE, m);
               // Clean normalized template for the five highway rivals.
@@ -2287,15 +2447,42 @@
               sh.rotation.x = -Math.PI / 2;
               sh.position.y = 0.015;
               holder.add(sh);
-              // N2O exhaust flames only; no aero geometry is added to the car.
+              // N2O plume. No aero geometry is added to the car — this is exhaust
+              // gas only: three nested cones per pipe (dense white core, softer
+              // white mid, faint grey tail) plus a pale ground glow, so it reads
+              // as a white plume the way the loader screen does rather than a
+              // flat white sticker.
               const fl = new THREE.Group();
-              const flMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.9 });
+              const plumeCone = (r, h, op, tint) => new THREE.Mesh(
+                new THREE.ConeGeometry(r, h, 12, 1, true),
+                new THREE.MeshBasicMaterial({
+                  color: tint, transparent: true, opacity: op,
+                  blending: THREE.AdditiveBlending, depthWrite: false
+                })
+              );
               [-0.38, 0.38].forEach((fx) => {
-                const cone = new THREE.Mesh(new THREE.ConeGeometry(0.10, 0.95, 10), flMat);
-                cone.rotation.x = Math.PI / 2;
-                cone.position.set(fx, 0.32, 2.42);
-                fl.add(cone);
+                const core = plumeCone(0.085, 1.15, 0.95, 0xffffff);
+                core.rotation.x = Math.PI / 2;
+                core.position.set(fx, 0.32, 2.52);
+                const mid = plumeCone(0.16, 1.65, 0.42, 0xf2f5f8);
+                mid.rotation.x = Math.PI / 2;
+                mid.position.set(fx, 0.32, 2.78);
+                const tail = plumeCone(0.26, 2.25, 0.16, 0xd8dde4);
+                tail.rotation.x = Math.PI / 2;
+                tail.position.set(fx, 0.33, 3.05);
+                fl.add(core, mid, tail);
               });
+              // Pale pool of light on the asphalt behind the pipes.
+              const glow = new THREE.Mesh(
+                new THREE.PlaneGeometry(2.4, 3.2),
+                new THREE.MeshBasicMaterial({
+                  color: 0xffffff, transparent: true, opacity: 0.22,
+                  blending: THREE.AdditiveBlending, depthWrite: false
+                })
+              );
+              glow.rotation.x = -Math.PI / 2;
+              glow.position.set(0, 0.03, 3.1);
+              fl.add(glow);
               fl.visible = false;
 
               // Swap the empty rig over to the real car.
@@ -2333,6 +2520,11 @@
       let mode = ctx.mode || 'garage';
       let destroyed = false, rafId = 0, lastTs = performance.now(), elapsed = 0;
       let orbitAng = 0.58, orbitPitch = 0.24, orbitDist = 7.4, orbiting = false, orbitPx = 0, orbitPy = 0;
+      let orbitHoldT = 0, turntableSpin = 0;
+      // 1 -> 0 over ~1.1s while the hero car rolls into the bay on load.
+      let carRollInT = 0;
+      // One-shot flags so approach banners fire once per race.
+      let tunnelCued = [false, false, false, false];
 
       // Pressurized N2O smoke plume particles (matches #dontoliver page smoke!)
       let smokePts = [];
@@ -2347,7 +2539,7 @@
             vy: centerBurst ? -40 - Math.random() * 90 : 35 + Math.random() * 95,
             r: centerBurst ? 26 + Math.random() * 44 : 18 + Math.random() * 26,
             life: 1.0,
-            tint: Math.random() < 0.36 ? '56,189,248' : '232,239,248'
+            tint: Math.random() < 0.5 ? '255,255,255' : '236,238,240'
           });
         }
       }
@@ -2358,11 +2550,16 @@
       let countT = 0, lastCountStep = 4;
       let playerZ = 0, playerX = 0, playerVx = 0, speedKmh = 0, topSpeedKmh = 0;
       let n2o = 100, boosting = false, wasBoosting = false, slamT = 0, raceMs = 0;
+      function topUpNitro(amount) { n2o = Math.min(100, n2o + Math.max(0, amount || 0)); }
+      // 0..1 ramp used for the boost surge (camera shove + streak intensity).
+      let boostShove = 0;
+      let boostFlash = 0;
       let shields = 3, crashCd = 0, checkpointZ = 0, lastHitMs = 0;
       let shakeT = 0, slowFrameAvg = 16.6;
       const keys = Object.create(null);
       const pads = { left: false, right: false, n2o: false, brake: false };
       const engine = createEngineSynth();
+      const startTones = createStartTones();
 
       // Sample points along the curved HUD & pause SVG route polyline
       function sampleMiniPt(t, large) {
@@ -2451,7 +2648,7 @@
         c.restore();
       }
 
-      // Draw sleek rotating monochrome white No. 19 Porsche turntable preview in Pause modal (zero extra WebGL context!)
+      // Draw sleek rotating monochrome white Porsche turntable preview in Pause modal (zero extra WebGL context!)
       function drawPauseCar(t) {
         if (!pauseCarCv || pauseModal.hidden) return;
         const c = pauseCarCv.getContext('2d');
@@ -2474,7 +2671,7 @@
         c.strokeStyle = 'rgba(255,255,255,0.08)';
         c.beginPath(); c.ellipse(cx, cy + 20, 118, 22, 0, 0, Math.PI * 2); c.stroke();
 
-        // 3D orthographic turntable projection of sculpted No. 19 endurance Porsche profile
+        // 3D orthographic turntable projection of sculpted endurance Porsche profile
         const proj = (x, y, z) => {
           const rx = x * cosA - z * sinA;
           const rz = x * sinA + z * cosA;
@@ -2563,11 +2760,38 @@
 
       function initSongDiscs() {
         songDiscs = [];
+        // 16 discs, but placed structurally rather than evenly spaced: four
+        // inside each city's bore (the part of the route that used to be dead
+        // air), plus the remainder spread along the approaches. The lane
+        // sequence alternates so a bore always has two left and two right.
         const laneSeq = [0, -3.2, 3.0, -1.5, 3.4, -3.4, 1.2, 0, -2.8, 2.8, 0.4, -3.6, 3.2, -1.2, 2.2, 0];
-        const span = TOTAL_DIST - 460;
+        const spots = [];
+        // in-bore discs first
+        ROUTE_STAGES.forEach((st, si) => {
+          const t = st.tunnel || {};
+          const n = t.coins || 4;
+          const start = stageZ(si, (t.at || 0) + 60);
+          const end = stageZ(si, (t.at || 0) + (t.len || 200) - 40);
+          for (let k = 0; k < n; k++) {
+            spots.push(Math.round(start + ((end - start) * k) / Math.max(1, n - 1)));
+          }
+        });
+        // fill the rest along the open road, avoiding the bores
+        const inBore = (z) => ROUTE_STAGES.some((st, si) => {
+          const t = st.tunnel || {};
+          const a = stageZ(si, t.at || 0);
+          return z > a - 30 && z < a + (t.len || 0) + 30;
+        });
+        let z = 200;
+        while (spots.length < 16 && z < TOTAL_DIST - 200) {
+          if (!inBore(z)) spots.push(z);
+          z += Math.max(120, TOTAL_DIST / 18);
+        }
+        spots.sort((a, b) => a - b);
+
         for (let i = 0; i < 16; i++) {
           const item = albumQueue[i] || DEFAULT_ALBUM_16[i];
-          const zPos = Math.round(240 + (i / 15) * span);
+          const zPos = spots[i] != null ? spots[i] : Math.round(240 + (i / 15) * (TOTAL_DIST - 460));
           songDiscs.push({
             idx: i,
             n: item.n,
@@ -2635,6 +2859,18 @@
         if (pProgEl) pProgEl.textContent = `${pct}%`;
         if (pTimeEl) pTimeEl.textContent = fmtMs(raceMs);
         if (pLeftEl) pLeftEl.textContent = `${Math.max(0, 100 - pct)}% LEFT`;
+        // Light the checkpoint strip: a bore is banked once its mouth is behind
+        // the player, which is the same condition the race loop tests.
+        if (pCpsEl) {
+          const nodes = pCpsEl.querySelectorAll('[data-cp]');
+          nodes.forEach((node) => {
+            const ci = Number(node.getAttribute('data-cp'));
+            const t = (ROUTE_STAGES[ci] && ROUTE_STAGES[ci].tunnel) || {};
+            const cpZ = stageZ(ci, (t.at || 0) + 12);
+            node.classList.toggle('is-banked', checkpointZ >= cpZ && playerZ >= cpZ);
+            node.classList.toggle('is-next', !node.classList.contains('is-banked') && stageAt(playerZ) === ci);
+          });
+        }
         updateRouteMaps(pct01);
         syncPauseSoundLabel();
         pauseModal.hidden = false;
@@ -2752,6 +2988,8 @@
         playerZ = 0; playerX = 0; playerVx = 0; speedKmh = 0; topSpeedKmh = 0;
         n2o = 100; boosting = false; wasBoosting = false; raceMs = 0; slamT = 0;
         shields = 3; crashCd = 0; checkpointZ = 0; lastHitMs = 0;
+        boostShove = 0; boostFlash = 0; tunnelCued = [false, false, false, false];
+        carRollInT = 0; turntableSpin = 0;
         renderShields();
         activeSectorIdx = 0;
         if (sectorEl) sectorEl.textContent = ROUTE_SECTORS[0].name;
@@ -3076,7 +3314,13 @@
 
       // Orbit camera controls inside Garage Showroom
       const onDown = (e) => {
-        if (mode !== 'garage' || e.target.closest('button, input, .mg-dt-garage__card, .mg-dt-radio, .mg-lb-drawer')) return;
+        // A drag on the canvas has target === the <canvas> element, which has
+        // no .closest() — calling it threw and killed the listener, so the car
+        // could never be rotated by hand. Guard the type first.
+        const tgt = e.target;
+        if (mode !== 'garage') return;
+        if (tgt && typeof tgt.closest === 'function' &&
+            tgt.closest('button, input, .mg-dt-garage__card, .mg-dt-radio, .mg-lb-drawer')) return;
         orbiting = true; orbitPx = e.clientX; orbitPy = e.clientY;
       };
       const onMove = (e) => {
@@ -3273,6 +3517,20 @@
           wallRPos[vi + 3] = accX + ROAD_HALF + 0.12; wallRPos[vi + 4] = 0;    wallRPos[vi + 5] = zLocal;
         }
         roadGeo.attributes.position.needsUpdate = true;
+        // Re-anchor V to absolute world Z each frame. Because the geometry's
+        // vertices only move in X/Z, this rolls the asphalt grain backwards
+        // past the car instead of sliding it along with the car — that is the
+        // strongest single cue for "I am travelling forward".
+        if (roadUv && roadGeo.attributes.uv) {
+          const vBase = playerZ / 8;
+          for (let i = 0; i <= ROAD_SEGS; i++) {
+            const vi = i * 4;
+            const v = (6 - i * SEG_LEN) / 8 + vBase;
+            roadUv[vi + 1] = v;
+            roadUv[vi + 3] = v;
+          }
+          roadGeo.attributes.uv.needsUpdate = true;
+        }
         wallLGeo.attributes.position.needsUpdate = true;
         wallRGeo.attributes.position.needsUpdate = true;
 
@@ -3423,6 +3681,10 @@
             setCityBackdrop(backdrop, (ROUTE_SECTORS[stageIdxNow] || ROUTE_SECTORS[0]).name);
             if (camera) {
               backdrop.shell.position.x = camera.position.x;
+              // The camera looks toward -Z, so the horizon must be pushed that
+              // way. It was sitting at camera.z - 60 with the shell behind the
+              // viewing direction, which is why the scenery read as travelling
+              // backwards past the car.
               backdrop.shell.position.z = camera.position.z - 60;
             }
           }
@@ -3467,12 +3729,12 @@
           fx.fillStyle = g; fx.fillRect(0, 0, W, H);
           fx.strokeStyle = 'rgba(125,211,252,.55)'; fx.lineWidth = 3;
           fx.beginPath(); fx.ellipse(W * 0.5, H * 0.62, Math.min(W * 0.28, 250), 46, 0, 0, Math.PI * 2); fx.stroke();
-          // Stylized white No. 19 Porsche silhouette
+          // Stylized white Porsche silhouette
           fx.fillStyle = '#f4f6fa';
           fx.beginPath(); fx.roundRect(W * 0.5 - 120, H * 0.50, 240, 56, 22); fx.fill();
           fx.fillStyle = '#0f172a';
           fx.font = '900 22px monospace'; fx.textAlign = 'center';
-          fx.fillText('NO. 19 PORSCHE', W * 0.5, H * 0.56);
+          fx.fillText('PORSCHE 911', W * 0.5, H * 0.56);
         } else {
           g.addColorStop(0, '#040712'); g.addColorStop(0.46, '#0d1a33'); g.addColorStop(1, '#121620');
           fx.fillStyle = g; fx.fillRect(0, 0, W, H);
@@ -3519,11 +3781,35 @@
             }
           } else if (orbiting) {
             targetOrbit = null;
+            // Camera is being dragged: hold the car still under the hand.
+            orbitHoldT = 2.4;
+          } else if (orbitHoldT > 0) {
+            orbitHoldT = Math.max(0, orbitHoldT - dt);
           } else {
             orbitAng += dt * 0.20;
           }
-          if (turntable) turntable.rotation.y = elapsed * 0.16;
-          if (playerRig) playerRig.rotation.y = elapsed * 0.16;
+          // Turntable yaw is accumulated, not absolute: jumping straight to
+          // `elapsed * k` snapped the car whenever the hold released.
+          turntableSpin += dt * 0.16;
+          if (turntable) turntable.rotation.y = turntableSpin;
+          if (playerRig) {
+            // Entry: the car swings in from the left of the bay, settles onto
+            // the turntable and only then starts to rotate. Purely a transform
+            // on the existing rig, so nothing extra is loaded.
+            if (carRollInT > 0) {
+              carRollInT = Math.max(0, carRollInT - dt / 1.15);
+              const e = carRollInT * carRollInT;            // ease-in from 1 -> 0
+              playerRig.position.x = -6.4 * e;
+              playerRig.position.y = 0.10 + Math.sin((1 - carRollInT) * Math.PI) * 0.04;
+              playerRig.rotation.y = turntableSpin - e * 1.35;
+              playerRig.rotation.z = e * 0.05;
+            } else {
+              playerRig.position.x += (0 - playerRig.position.x) * Math.min(1, dt * 8);
+              playerRig.position.y = 0.10;
+              playerRig.rotation.y = turntableSpin;
+              playerRig.rotation.z += (0 - playerRig.rotation.z) * Math.min(1, dt * 8);
+            }
+          }
           if (garageGroup && garageGroup.userData.studioReels) {
             const rSpd = radioPlaying ? 3.2 : 0.65;
             garageGroup.userData.studioReels.forEach((rl) => { rl.rotation.y += rSpd * dt; });
@@ -3572,11 +3858,14 @@
               });
               if (lightsLbl) lightsLbl.textContent = lit >= 3 ? 'SET' : 'GET READY';
               dtSfx('tick');
+              startTones.count();
             }
             if (countT <= 0) {
               raceState = 'go';
               lightDots.forEach((d) => { d.className = 'is-go'; });
               if (lightsLbl) lightsLbl.textContent = 'GO';
+              startTones.go();
+              startTones.launch();
               dtSfx('whoosh');
               setTimeout(() => { if (lightsEl && raceState !== 'count') lightsEl.hidden = true; }, 620);
             }
@@ -3589,6 +3878,7 @@
 
             if (boosting && !wasBoosting) {
               dtSfx('blastStart');
+              boostFlash = 1;
               if (slamT <= 0) {
                 dtSfx('playVoice');
                 slamT = 1.1;
@@ -3603,7 +3893,14 @@
             if (boosting) {
               n2o = Math.max(0, n2o - 27 * dt);
               if (Math.random() < 0.65) spawnNitrousSmoke(2, false);
+              // Surge feel: the whole frame shoves forward for the first beat
+              // of a boost, then settles — a constant FOV bump reads as "faster
+              // camera", not "faster car".
+              boostShove = Math.min(1, boostShove + dt * 5.5);
             } else {
+              boostShove = Math.max(0, boostShove - dt * 2.2);
+            }
+            if (!boosting) {
               n2o = Math.min(100, n2o + 7.5 * dt);
             }
 
@@ -3666,9 +3963,32 @@
                 scene.fog.color.copy(fogRaceCol);
               }
             }
-            // Rolling 250m safety checkpoint
-            const cpMark = Math.floor(playerZ / 250) * 250;
-            if (cpMark > checkpointZ) checkpointZ = cpMark;
+            // Tunnel approach cue: a one-shot banner + rumble on the run-in so
+            // the bore does not just appear out of the haze at speed.
+            for (let ti = 0; ti < ROUTE_STAGES.length; ti++) {
+              const tt = ROUTE_STAGES[ti].tunnel || {};
+              const mouth = stageZ(ti, tt.at || 0);
+              if (!tunnelCued[ti] && playerZ > mouth - 170 && playerZ < mouth) {
+                tunnelCued[ti] = true;
+                const stg = ROUTE_STAGES[ti];
+                showSectorBanner((stg.tag || 'TUNNEL') + ' · ' + (stg.city || ''));
+                dtSfx('whoosh');
+                boostShove = Math.min(1, boostShove + 0.45);
+              }
+            }
+
+            // Checkpoints are the four tunnel mouths, not an arbitrary rolling
+            // 250 m timer: the bore is the only place on the route where you
+            // cannot see the road ahead, so that is exactly where a respawn
+            // should drop you.
+            for (let ci = 0; ci < ROUTE_STAGES.length; ci++) {
+              const t = ROUTE_STAGES[ci].tunnel || {};
+              const cpZ = stageZ(ci, (t.at || 0) + 12);
+              if (playerZ >= cpZ && cpZ > checkpointZ) {
+                checkpointZ = cpZ;
+                if (typeof onTunnelCheckpoint === 'function') onTunnelCheckpoint(ci);
+              }
+            }
             const rivalMul = ROUTE_SECTORS[activeSectorIdx].rivalMul;
 
             // Boost pads pickup
@@ -3727,11 +4047,38 @@
               playerRig.position.set(playerX, 0, 0);
               playerRig.rotation.y = -playerVx * 0.014;
               playerRig.rotation.z = playerVx * 0.008;
-              playerWheels.forEach((w) => { w.rotation.x -= mps * dt * 1.4; });
+              // Spin each corner about its OWN lateral axis. A fixed rotation.x
+              // only works when the wheel's local X happens to be lateral; these
+              // pivots carry the correct axis, so quaternion-rotate instead.
+              const spin = mps * dt * 0.42;   // radians per metre of travel
+              playerWheels.forEach((w) => {
+                const axis = (w.userData && w.userData.spinAxis) || WHEEL_FALLBACK_AXIS;
+                if (w.quaternion && axis) {
+                  WHEEL_SPIN_Q.setFromAxisAngle(axis, -spin);
+                  w.quaternion.multiply(WHEEL_SPIN_Q);
+                } else {
+                  w.rotation.x -= spin;
+                }
+              });
             }
             if (playerFlames) {
               playerFlames.visible = boosting;
-              if (boosting) playerFlames.scale.set(1, 1, 0.85 + Math.random() * 0.55);
+              if (boosting) {
+                // Flicker in both length and girth so the plume breathes instead
+                // of pulsing like one rigid cone.
+                const j = Math.random();
+                playerFlames.scale.set(
+                  0.86 + j * 0.28,
+                  0.86 + j * 0.28,
+                  0.80 + Math.random() * 0.75
+                );
+                playerFlames.children.forEach((c, ci) => {
+                  if (c.material && c.material.opacity != null) {
+                    const base = ci < 2 ? 0.95 : (ci < 4 ? 0.42 : (ci < 6 ? 0.16 : 0.22));
+                    c.material.opacity = base * (0.75 + Math.random() * 0.45);
+                  }
+                });
+              }
             }
 
             engine.update(speedKmh / HERO_CAR.topKmh, boosting, true);
@@ -3744,7 +4091,7 @@
             shakeT = Math.max(0, shakeT - dt);
             const sx = shakeT > 0 ? (Math.random() - 0.5) * 0.25 : 0;
             const sy = shakeT > 0 ? (Math.random() - 0.5) * 0.16 : 0;
-            const targetFov = (camMode === 2 ? 64 : (camMode === 1 ? 58 : 54)) + (speedKmh / HERO_CAR.topKmh) * 14 + (boosting ? 11 : (slipstreaming ? 4 : 0));
+            const targetFov = (camMode === 2 ? 64 : (camMode === 1 ? 58 : 54)) + (speedKmh / HERO_CAR.topKmh) * 14 + (boosting ? 11 : (slipstreaming ? 4 : 0)) + boostShove * 9;
             if (Math.abs(targetFov - lastFov) > 0.06) {
               camera.fov = lastFov + (targetFov - lastFov) * Math.min(1, 7 * dt);
               lastFov = camera.fov;
@@ -3809,29 +4156,49 @@
         fx.clearRect(0, 0, W, H);
         if (!renderer) draw2DFallback();
 
-        if (mode === 'race' && raceState === 'go' && (boosting || speedKmh > 210)) {
-          const intense = boosting ? 1.0 : Math.min(0.65, (speedKmh - 210) / 140);
+        // ── Speed surge ───────────────────────────────────────────────────
+        // Radial streaks deliberately originate OUTSIDE the screen and rush
+        // inward-to-outward: that is what motion looks like at speed. The old
+        // pass drew short fixed-length ticks near the centre, which read as a
+        // decorative starburst instead of movement.
+        const surge = (raceState === 'go') ? Math.max(boosting ? 1 : 0, boostShove) : 0;
+        if (surge > 0.02) {
+          const cx = W * 0.5, cy = H * 0.46;
+          const reach = Math.hypot(W, H) * 0.62;
           fx.save();
-          fx.strokeStyle = boosting ? `rgba(241,245,249,${(0.32 * intense).toFixed(3)})` : `rgba(226,232,240,${(0.16 * intense).toFixed(3)})`;
-          fx.lineWidth = boosting ? 1.8 : 1.1;
-          const cx = W * 0.5, cy = H * 0.44;
-          const cnt = boosting ? 24 : 12;
+          fx.lineCap = 'round';
+          const cnt = Math.round(18 + surge * 30);
           for (let i = 0; i < cnt; i++) {
-            const ang = (i / cnt) * Math.PI * 2 + Math.sin(elapsed * 9 + i) * 0.08;
-            const r0 = Math.min(W, H) * (0.34 + ((elapsed * (boosting ? 3.8 : 2.1) + i * 0.37) % 0.25));
-            const r1 = r0 + (boosting ? 110 : 56);
+            const seed = Math.sin(i * 12.9898) * 43758.5453;
+            const jitter = seed - Math.floor(seed);
+            const ang = (i / cnt) * Math.PI * 2 + jitter * 0.14;
+            // stagger each streak's phase so they do not pulse in lockstep
+            const phase = ((elapsed * (1.9 + surge * 3.4) + jitter) % 1);
+            const r0 = reach * (0.18 + phase * 0.95);
+            const len = reach * (0.10 + surge * 0.34) * (0.5 + jitter);
+            const fade = (1 - phase) * surge;
+            fx.strokeStyle = 'rgba(255,255,255,' + (0.30 * fade).toFixed(3) + ')';
+            fx.lineWidth = 0.8 + surge * 2.1;
             fx.beginPath();
             fx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0);
-            fx.lineTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1);
+            fx.lineTo(cx + Math.cos(ang) * (r0 + len), cy + Math.sin(ang) * (r0 + len));
             fx.stroke();
           }
           fx.restore();
-        }
-        if (boosting && raceState === 'go') {
-          const vg = fx.createRadialGradient(W * 0.5, H * 0.55, Math.min(W, H) * 0.28, W * 0.5, H * 0.55, Math.max(W, H) * 0.72);
+
+          // Cool white vignette that tightens with the surge, plus one soft
+          // bloom frame at the moment the boost engages.
+          const vg = fx.createRadialGradient(cx, cy, Math.min(W, H) * (0.42 - surge * 0.10), cx, cy, Math.max(W, H) * 0.74);
           vg.addColorStop(0, 'rgba(0,0,0,0)');
-          vg.addColorStop(1, 'rgba(226,232,240,0.22)');
+          vg.addColorStop(0.72, 'rgba(226,232,240,' + (0.10 * surge).toFixed(3) + ')');
+          vg.addColorStop(1, 'rgba(236,240,244,' + (0.34 * surge).toFixed(3) + ')');
           fx.fillStyle = vg;
+          fx.fillRect(0, 0, W, H);
+        }
+        // One-shot bloom the instant NITRO is hit.
+        if (boostFlash > 0 && raceState === 'go') {
+          boostFlash = Math.max(0, boostFlash - dt * 2.6);
+          fx.fillStyle = 'rgba(255,255,255,' + (0.20 * boostFlash).toFixed(3) + ')';
           fx.fillRect(0, 0, W, H);
         }
 
@@ -4395,14 +4762,44 @@
           grp.add(apron);
 
           // ── interior lighting ───────────────────────────────────────────
-          // Continuous accent strips at head height + cool ceiling lamps. The
-          // strips are what give the speed cue; the lamps light the car.
+          // Real bores are lit by a rhythm of fittings, not a continuous neon
+          // line: the strobing gap is what tells your eye how fast you are
+          // moving. So the wall band is dashes with gaps, plus a second row
+          // lower down (the LED skirting used in road tunnels) and rib arches
+          // crossing the soffit. The accent colour is used sparingly; the
+          // structure stays concrete grey so it reads as a real tunnel.
           const bandMat = new THREE.MeshBasicMaterial({ color: accentCol });
+          const warmLamp = new THREE.MeshBasicMaterial({ color: 0xfff2d4 });
+          const dashLen = 5.0, dashGap = 3.4;
+          const dashCount = Math.max(4, Math.floor(t.len / (dashLen + dashGap)));
+          const dashGeo = new THREE.BoxGeometry(0.1, 0.15, dashLen);
           [-1, 1].forEach((s) => {
-            const band = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.16, t.len - 6), bandMat);
-            band.position.set(s * (INNER - 0.02), 3.1, -t.len / 2);
-            grp.add(band);
+            for (let d = 0; d < dashCount; d++) {
+              const band = new THREE.Mesh(dashGeo, bandMat);
+              band.position.set(s * (INNER - 0.02), 3.15, -(6 + d * (dashLen + dashGap) + dashLen / 2));
+              grp.add(band);
+            }
           });
+          // Low skirting LEDs (white, no accent) along both wall bases.
+          const skirtCount = Math.max(3, Math.floor(t.len / 12));
+          const skirtGeo = new THREE.BoxGeometry(0.06, 0.07, 3.6);
+          [-1, 1].forEach((s) => {
+            for (let k = 0; k < skirtCount; k++) {
+              const led = new THREE.Mesh(skirtGeo, warmLamp);
+              led.position.set(s * (INNER - 0.28), 0.78, -(8 + k * 12));
+              grp.add(led);
+            }
+          });
+          // Structural ribs every ~24 m: a thin arch that reads as a cast
+          // concrete ring and gives the bore visible depth cues.
+          const ribCount = Math.max(3, Math.floor(t.len / 24));
+          const ribMat = new THREE.MeshStandardMaterial({ color: 0x5b6068, roughness: 0.92, metalness: 0.04 });
+          const ribGeo = new THREE.TorusGeometry(INNER + 1.3, 0.18, 5, 18, Math.PI);
+          for (let r = 0; r < ribCount; r++) {
+            const rib = new THREE.Mesh(ribGeo, ribMat);
+            rib.position.set(0, 2.9, -(10 + r * 24));
+            grp.add(rib);
+          }
           const lampCount = Math.max(4, Math.floor(t.len / 26));
           const lampGeo = new THREE.BoxGeometry(3.2, 0.1, 0.5);
           const lampMat = new THREE.MeshBasicMaterial({ color: 0xf2f7ff });
@@ -4849,6 +5246,55 @@
             }
           });
           layer(2, 14, 0.02, 0.07, 'rgba(18,10,14,0.98)', 'rgba(255,170,90,0.75)');
+        }
+
+        // ── treeline ──────────────────────────────────────────────────────
+        // The painted sky read as a flat billboard with buildings stuck on it:
+        // there was nothing between the skyline and the road. A double band of
+        // trees in front of the skyline fixes the depth ordering, and because
+        // it is drawn with the same seeded hash as everything else it tiles
+        // seamlessly on the cylinder.
+        const treeBand = (baseY, height, color, density, seedOfs) => {
+          c.fillStyle = color;
+          const n = density;
+          for (let t = 0; t < n; t++) {
+            const r0 = rnd(t * 3.7 + seedOfs);
+            const r1 = rnd(t * 5.1 + seedOfs + 2.3);
+            const px = (t / n) * W + r0 * (W / n) * 1.4;
+            const th = height * (0.55 + r1 * 0.75);
+            const tw = th * (0.32 + r0 * 0.22);
+            // conifer-ish stack or a round crown, alternating
+            if (r1 > 0.52) {
+              c.beginPath();
+              c.moveTo(px, baseY - th);
+              c.lineTo(px - tw * 0.5, baseY);
+              c.lineTo(px + tw * 0.5, baseY);
+              c.closePath();
+              c.fill();
+              c.beginPath();
+              c.moveTo(px, baseY - th * 1.16);
+              c.lineTo(px - tw * 0.34, baseY - th * 0.5);
+              c.lineTo(px + tw * 0.34, baseY - th * 0.5);
+              c.closePath();
+              c.fill();
+            } else {
+              c.beginPath();
+              c.ellipse(px, baseY - th * 0.55, tw * 0.55, th * 0.55, 0, 0, Math.PI * 2);
+              c.fill();
+              c.fillRect(px - tw * 0.06, baseY - th * 0.22, tw * 0.12, th * 0.24);
+            }
+          }
+        };
+        if (city === 'stuttgart') {
+          treeBand(H * 0.735, H * 0.155, 'rgba(96,108,96,0.80)', 74, 31);
+          treeBand(H * 0.795, H * 0.115, 'rgba(58,68,58,0.94)', 58, 71);
+        } else if (city === 'newyork') {
+          treeBand(H * 0.80, H * 0.075, 'rgba(10,17,25,0.92)', 46, 17);
+        } else if (city === 'losangeles') {
+          treeBand(H * 0.755, H * 0.12, 'rgba(40,24,26,0.88)', 52, 53);
+          treeBand(H * 0.805, H * 0.09, 'rgba(24,14,16,0.96)', 40, 97);
+        } else {
+          treeBand(H * 0.79, H * 0.085, 'rgba(18,11,22,0.93)', 44, 43);
         }
 
         // ── haze over the whole thing ─────────────────────────────────────

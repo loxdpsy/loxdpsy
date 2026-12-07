@@ -38,13 +38,16 @@
         { ang: 0.92, pitch: 0.62, dist: 8.4, label: 'TOP STUDIO' }
       ];
       let playerWheels = [], playerFlames = null;
+      // Reused per-frame scratch for wheel rotation (zero allocation in the loop).
+      let WHEEL_SPIN_Q = null;
+      let WHEEL_FALLBACK_AXIS = null;
       let lastFov = 48;
 
       // Dynamic single-mesh highway ribbons (1 draw call each!)
       const ROAD_SEGS = 54;
       const SEG_LEN = 4.6;
       const ROAD_HALF = 7.4;
-      let roadPos = null, roadGeo = null;
+      let roadPos = null, roadGeo = null, roadUv = null;
       let wallLPos = null, wallLGeo = null;
       let wallRPos = null, wallRGeo = null;
       let stripeInst = null, poleInst = null, lampInst = null, towerInst = null, dummy = null;
@@ -79,7 +82,7 @@
       let lastAtmoStage = -1;
       let lastInsideTunnel = null;
 
-      // High-res offscreen CanvasTexture helper for crisp No. 19 Le Mans roundels & NITROUS banners
+      // High-res offscreen CanvasTexture helper for crisp race roundels & NITROUS banners
       function makeRoundelTex(numText = '19') {
         const cv = document.createElement('canvas');
         cv.width = 256; cv.height = 256;
@@ -89,7 +92,7 @@
         c.strokeStyle = '#ffffff';
         c.lineWidth = 10;
         c.strokeRect(12, 12, 232, 232);
-        c.fillStyle = '#38bdf8';
+        c.fillStyle = '#e8e8e6';
         c.fillRect(18, 18, 220, 26);
         c.fillStyle = '#090b10';
         c.font = '900 18px monospace';

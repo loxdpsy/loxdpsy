@@ -44,11 +44,14 @@
         });
         const holder = new THREE.Group();
         holder.add(clone);
+        // Same half-turn as the hero car (nose points +Z, race runs toward -Z).
         holder.rotation.y = Math.PI;
         return holder;
       }
 
       if (renderer && THREE) {
+        WHEEL_SPIN_Q = new THREE.Quaternion();
+        WHEEL_FALLBACK_AXIS = new THREE.Vector3(1, 0, 0);
         // PR #64: Bright gallery-white concrete studio matching Stuttgart architectural bay
         bgGarageCol = new THREE.Color(0xe3e3df);
         bgRaceCol = new THREE.Color(0xddddda);

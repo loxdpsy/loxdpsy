@@ -30,6 +30,7 @@
       const briefEl = q('briefing'), briefSkipCb = q('brief-skip'), coinCv = q('coin-cv');
       const pauseModal = q('pause-modal'), pStageEl = q('p-stage'), pCityEl = q('p-city');
       const pTracksEl = q('p-tracks'), pProgEl = q('p-prog'), pTimeEl = q('p-time'), pLeftEl = q('p-left');
+      const pCpsEl = q('p-cps');
       const pSoundBtn = q('p-sound'), pauseCarCv = q('pause-car-cv');
       const prClipEl = q('pr-clip'), prDotEl = q('pr-dot');
       const crashModal = q('crash-modal'), crashDesc = q('crash-desc');
@@ -54,6 +55,16 @@
         clearTimeout(lvBannerTimer);
         lvBannerTimer = setTimeout(() => { if (lvBanner) lvBanner.classList.remove('is-show'); }, 2200);
       };
+      // Crossing a tunnel mouth banks a checkpoint and pays out a small nitro
+      // top-up, so the bores read as progression gates rather than scenery.
+      function onTunnelCheckpoint(stageIdx) {
+        const stage = (ROUTE_STAGES && ROUTE_STAGES[stageIdx]) || {};
+        const name = stage.city || 'TUNNEL';
+        showSectorBanner('CHECKPOINT · ' + name);
+        if (typeof topUpNitro === 'function') topUpNitro(24);
+        dtSfx('tick');
+      }
+
       viewport.querySelectorAll('[data-cam-preset]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const key = btn.getAttribute('data-cam-preset');

@@ -349,7 +349,7 @@ html[data-page="dontoliver"]:not([data-theme="dawn"]) #dt-garage-race .mg-launch
   transition: width .06s linear;
 }
 .mg-dt-bar--rpm > i { background: linear-gradient(90deg, #f4f4f2 0%, #f4d03f 72%, #ef4444 100%); }
-.mg-dt-bar--n2o > i { background: linear-gradient(90deg, #38bdf8 0%, #e0f2fe 100%); box-shadow: 0 0 12px #38bdf8; }
+.mg-dt-bar--n2o > i { background: linear-gradient(90deg, #e8e8e6 0%, #e0f2fe 100%); box-shadow: 0 0 12px #e8e8e6; }
 
 /* Race Countdown Lights */
 .mg-dt-lights {
@@ -399,15 +399,15 @@ html[data-page="dontoliver"]:not([data-theme="dawn"]) #dt-garage-race .mg-launch
   border-color: #ffffff;
 }
 .mg-dt-pedal--n2o {
-  border-color: #38bdf8;
+  border-color: #e8e8e6;
   color: #bae6fd;
   background: rgba(14, 48, 76, .82);
 }
 .mg-dt-pedal--n2o:active,
 .mg-dt-pedal--n2o.is-down {
-  background: #38bdf8;
+  background: #e8e8e6;
   color: #04101c;
-  box-shadow: 0 0 28px #38bdf8;
+  box-shadow: 0 0 28px #e8e8e6;
 }
 
 /* PR #58: Complete Garage Overlay, Race Progress Bar, Countdown & Podium styles */
@@ -440,7 +440,7 @@ html[data-page="dontoliver"]:not([data-theme="dawn"]) #dt-garage-race .mg-launch
   font-size: 9.5px;
   font-weight: 800;
   letter-spacing: .18em;
-  color: #7dd3fc;
+  color: #ffffff;
 }
 .mg-dt-garage__title {
   margin: -4px 0 0;
@@ -491,7 +491,7 @@ html[data-page="dontoliver"]:not([data-theme="dawn"]) #dt-garage-race .mg-launch
   text-transform: uppercase;
   outline: none;
 }
-.mg-dt-field input:focus { border-color: #7dd3fc; background: rgba(56, 189, 248, .08); }
+.mg-dt-field input:focus { border-color: #ffffff; background: rgba(255, 255, 255, .08); }
 .mg-dt-start-btn {
   height: 44px;
   padding: 0 26px;
@@ -507,7 +507,7 @@ html[data-page="dontoliver"]:not([data-theme="dawn"]) #dt-garage-race .mg-launch
   transition: transform .14s ease, background .14s ease;
   white-space: nowrap;
 }
-.mg-dt-start-btn:hover { background: #7dd3fc; transform: translateY(-1px); }
+.mg-dt-start-btn:hover { background: #ffffff; transform: translateY(-1px); }
 .mg-dt-ghost-btn {
   height: 36px;
   padding: 0 14px;
@@ -562,7 +562,7 @@ html[data-page="dontoliver"]:not([data-theme="dawn"]) #dt-garage-race .mg-launch
   display: block;
   width: 0%;
   height: 100%;
-  background: linear-gradient(90deg, #ffffff, #38bdf8);
+  background: linear-gradient(90deg, #ffffff, #e8e8e6);
   transition: width .08s linear;
 }
 .mg-dt-count {
@@ -598,7 +598,7 @@ html[data-page="dontoliver"]:not([data-theme="dawn"]) #dt-garage-race .mg-launch
   display: block;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, #0284c7, #7dd3fc);
+  background: linear-gradient(90deg, #6f7076, #ffffff);
 }
 .mg-dt-lb__row {
   display: grid;
@@ -668,8 +668,8 @@ html[data-page="dontoliver"]:not([data-theme="dawn"]) #dt-garage-race .mg-launch
   letter-spacing: .06em;
   line-height: 1;
   color: rgba(248, 250, 252, .18);
-  -webkit-text-stroke: 1.5px rgba(56, 189, 248, .65);
-  text-shadow: 0 0 42px rgba(56, 189, 248, .55);
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, .40);
+  text-shadow: 0 0 42px rgba(255, 255, 255, .30);
   pointer-events: none;
   z-index: 6;
   opacity: 0;
@@ -762,7 +762,7 @@ html[data-page="dontoliver"]:not([data-theme="dawn"]) #dt-garage-race .mg-launch
   width: 2.5px;
   height: 4px;
   border-radius: 1px;
-  background: #38bdf8;
+  background: #e8e8e6;
   transition: height .15s ease;
 }
 .mg-dt-radio.is-playing .mg-dt-radio__eq i:nth-child(1) { animation: mgDtEq .55s ease-in-out infinite alternate; }
@@ -775,7 +775,7 @@ html[data-page="dontoliver"]:not([data-theme="dawn"]) #dt-garage-race .mg-launch
   line-height: 1.1;
   max-width: 158px;
 }
-.mg-dt-radio__meta small { font-size: 7.5px; letter-spacing: .14em; color: #7dd3fc; }
+.mg-dt-radio__meta small { font-size: 7.5px; letter-spacing: .14em; color: #ffffff; }
 .mg-dt-radio__meta strong { font-size: 10px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mg-dt-radio button {
   height: 26px;
@@ -2241,7 +2241,7 @@ html[data-page="dontoliver"]:not([data-theme="dawn"]) #dt-garage-race .mg-launch
 
 /* Stronger now-playing cue on the native bar (embed stays hidden) */
 .mg-dt-radio.is-playing .mg-dt-radio__meta small {
-  color: #7dd3fc;
+  color: #ffffff;
   letter-spacing: .16em;
 }
 .mg-dt-radio.is-playing .mg-dt-radio__meta strong {
@@ -2482,3 +2482,44 @@ html[data-page="dontoliver"]:not([data-theme="dawn"]) #dt-garage-race .mg-launch
 
 /* Patch layer lives in css/mg-nitrous-overrides.css and is linked after this
    file in index.html (an @import here would be invalid: imports must come first). */
+
+/* ── Pause: tunnel checkpoint strip ─────────────────────────────────────
+   Four bores are the race's structure, so the pause screen shows them as
+   gates you have banked rather than a single anonymous progress bar. */
+.mg-dt-pause__cps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 10px 0 12px;
+}
+.mg-dt-pause__cp {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 7px 6px 6px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  background: rgba(255, 255, 255, .03);
+}
+.mg-dt-pause__cp i {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, .16);
+}
+.mg-dt-pause__cp span {
+  font: 700 7.5px/1 ui-monospace, monospace;
+  letter-spacing: .13em;
+  color: rgba(255, 255, 255, .52);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mg-dt-pause__cp.is-banked { border-color: rgba(255, 255, 255, .55); background: rgba(255, 255, 255, .09); }
+.mg-dt-pause__cp.is-banked i { background: #ffffff; }
+.mg-dt-pause__cp.is-banked span { color: #ffffff; }
+.mg-dt-pause__cp.is-next { border-color: rgba(255, 255, 255, .38); }
+.mg-dt-pause__cp.is-next i { background: rgba(255, 255, 255, .55); }
+.mg-dt-pause__cp.is-next span { color: #f4f4f2; }
+@media (max-width: 620px) {
+  .mg-dt-pause__cp span { font-size: 6.5px; letter-spacing: .08em; }
+}

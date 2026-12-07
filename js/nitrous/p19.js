@@ -68,14 +68,44 @@
           grp.add(apron);
 
           // ── interior lighting ───────────────────────────────────────────
-          // Continuous accent strips at head height + cool ceiling lamps. The
-          // strips are what give the speed cue; the lamps light the car.
+          // Real bores are lit by a rhythm of fittings, not a continuous neon
+          // line: the strobing gap is what tells your eye how fast you are
+          // moving. So the wall band is dashes with gaps, plus a second row
+          // lower down (the LED skirting used in road tunnels) and rib arches
+          // crossing the soffit. The accent colour is used sparingly; the
+          // structure stays concrete grey so it reads as a real tunnel.
           const bandMat = new THREE.MeshBasicMaterial({ color: accentCol });
+          const warmLamp = new THREE.MeshBasicMaterial({ color: 0xfff2d4 });
+          const dashLen = 5.0, dashGap = 3.4;
+          const dashCount = Math.max(4, Math.floor(t.len / (dashLen + dashGap)));
+          const dashGeo = new THREE.BoxGeometry(0.1, 0.15, dashLen);
           [-1, 1].forEach((s) => {
-            const band = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.16, t.len - 6), bandMat);
-            band.position.set(s * (INNER - 0.02), 3.1, -t.len / 2);
-            grp.add(band);
+            for (let d = 0; d < dashCount; d++) {
+              const band = new THREE.Mesh(dashGeo, bandMat);
+              band.position.set(s * (INNER - 0.02), 3.15, -(6 + d * (dashLen + dashGap) + dashLen / 2));
+              grp.add(band);
+            }
           });
+          // Low skirting LEDs (white, no accent) along both wall bases.
+          const skirtCount = Math.max(3, Math.floor(t.len / 12));
+          const skirtGeo = new THREE.BoxGeometry(0.06, 0.07, 3.6);
+          [-1, 1].forEach((s) => {
+            for (let k = 0; k < skirtCount; k++) {
+              const led = new THREE.Mesh(skirtGeo, warmLamp);
+              led.position.set(s * (INNER - 0.28), 0.78, -(8 + k * 12));
+              grp.add(led);
+            }
+          });
+          // Structural ribs every ~24 m: a thin arch that reads as a cast
+          // concrete ring and gives the bore visible depth cues.
+          const ribCount = Math.max(3, Math.floor(t.len / 24));
+          const ribMat = new THREE.MeshStandardMaterial({ color: 0x5b6068, roughness: 0.92, metalness: 0.04 });
+          const ribGeo = new THREE.TorusGeometry(INNER + 1.3, 0.18, 5, 18, Math.PI);
+          for (let r = 0; r < ribCount; r++) {
+            const rib = new THREE.Mesh(ribGeo, ribMat);
+            rib.position.set(0, 2.9, -(10 + r * 24));
+            grp.add(rib);
+          }
           const lampCount = Math.max(4, Math.floor(t.len / 26));
           const lampGeo = new THREE.BoxGeometry(3.2, 0.1, 0.5);
           const lampMat = new THREE.MeshBasicMaterial({ color: 0xf2f7ff });
