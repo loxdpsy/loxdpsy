@@ -426,9 +426,67 @@
       } else if (/^Cylinder\.?\d+_0$/i.test(n)) {
         obj.material = darkRim;
       }
-      if (/^Cylinder\.?\d+$/i.test(n)) wheels.push(obj);
     });
-    return wheels;
+
+    // ── WHEEL SPIN ───────────────────────────────────────────────────────
+    // The old version collected nodes named `Cylinder.NNN`, which in this GLB
+    // are the axle assemblies (one front, one rear), and then rotated them
+    // about `rotation.x` — a fixed local axis that is not lateral for this
+    // model. Net effect: the wheels never appeared to turn.
+    //
+    // Each axle holds four meshes that span the full width of the car (the
+    // tyre, rim and hub geometry for both sides is modelled as one band), plus
+    // a brake-caliper mesh that must NOT spin. So the correct unit here is the
+    // axle, not the corner:
+    //
+    //   * one pivot per axle, re-parented at the axle's own centre,
+    //   * only the rotating meshes move into it (calipers stay on the axle),
+    //   * the pivot carries its lateral axis measured from the axle's world
+    //     quaternion, so the spin is actually around the axle whatever yaw the
+    //     model was authored with.
+    //
+    // Both sides then turn together, which is what wheels physically do.
+    const wheelPivots = [];
+    const axleNames = /^Cylinder\.?\d+$/i;
+    const CALIPER = /_3$/;
+    const axles = [];
+    model.traverse((o) => {
+      if (o.isMesh && o.parent && axleNames.test(String(o.parent.name || ''))) {
+        if (axles.indexOf(o.parent) < 0) axles.push(o.parent);
+      }
+    });
+    axles.forEach((axle) => {
+      axle.updateMatrixWorld(true);
+      const wq = new THREE.Quaternion();
+      axle.getWorldQuaternion(wq);
+      const lateral = new THREE.Vector3(1, 0, 0).applyQuaternion(wq.clone().invert()).normalize();
+
+      const spin = axle.children.filter((c) => c.isMesh && !CALIPER.test(String(c.name || '')));
+      if (!spin.length) return;
+
+      // Pivot at the centre of the spinning geometry.
+      let mnX = Infinity, mxX = -Infinity, mnY = Infinity, mxY = -Infinity, mnZ = Infinity, mxZ = -Infinity;
+      spin.forEach((k) => {
+        if (!k.geometry.boundingBox) k.geometry.computeBoundingBox();
+        const bb = k.geometry.boundingBox;
+        mnX = Math.min(mnX, bb.min.x); mxX = Math.max(mxX, bb.max.x);
+        mnY = Math.min(mnY, bb.min.y); mxY = Math.max(mxY, bb.max.y);
+        mnZ = Math.min(mnZ, bb.min.z); mxZ = Math.max(mxZ, bb.max.z);
+      });
+      const pivot = new THREE.Group();
+      pivot.name = 'wheelPivot_' + axle.name;
+      pivot.position.set((mnX + mxX) / 2, (mnY + mxY) / 2, (mnZ + mxZ) / 2);
+      pivot.userData.spinAxis = lateral.clone();
+      spin.forEach((k) => {
+        axle.remove(k);
+        k.position.sub(pivot.position);
+        pivot.add(k);
+      });
+      axle.add(pivot);
+      wheelPivots.push(pivot);
+    });
+
+    return wheelPivots.length ? wheelPivots : wheels;
   }
 
   // ── ROUTE ────────────────────────────────────────────────────────────────

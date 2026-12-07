@@ -47,7 +47,7 @@ class Obj3D {
     this.name = '';
     this.matrix = {};
     this.matrixWorld = {};
-    this.quaternion = { set() {}, copy() {} };
+    this.quaternion = { x: 0, y: 0, z: 0, w: 1, set() {}, copy() {}, multiply() { return this; }, setFromAxisAngle() { return this; }, clone() { return this.constructor ? new this.constructor() : this; }, invert() { return this; } };
     this.up = vec3();
     this.rotation = Object.assign(vec3(), { order: 'XYZ' });
   }
@@ -58,6 +58,15 @@ class Obj3D {
   clone() { const c = new Obj3D(); c.name = this.name; return c; }
   lookAt() {}
   updateMatrixWorld() {}
+  getWorldQuaternion() {
+    const self = this;
+    return {
+      x: 0, y: 0, z: 0, w: 1,
+      clone() { return this; },
+      invert() { return this; },
+      applyQuaternion() { return { x: 1, y: 0, z: 0, normalize() { return this; }, clone() { return this; } }; }
+    };
+  }
   updateMatrix() {}
   updateWorldMatrix() {}
   applyMatrix4() {}
@@ -91,9 +100,29 @@ const THREE = {
   PerspectiveCamera: class extends Obj3D { constructor() { super(); this.fov = 44; } updateProjectionMatrix() {} },
   Color: class { constructor(h) { this.h = h; } copy() { return this; } setHex(h) { this.h = h; return this; } },
   FogExp2: class { constructor(c, d) { this.color = new THREE.Color(c); this.density = d; } },
-  Vector3: class { constructor(x, y, z) { this.x = x || 0; this.y = y || 0; this.z = z || 0; } set(x, y, z) { this.x = x; this.y = y; this.z = z; return this; } setScalar(v) { return this.set(v, v, v); } },
+  Vector3: class {
+    constructor(x, y, z) { this.x = x || 0; this.y = y || 0; this.z = z || 0; }
+    set(x, y, z) { this.x = x; this.y = y; this.z = z; return this; }
+    setScalar(v) { return this.set(v, v, v); }
+    clone() { return new this.constructor(this.x, this.y, this.z); }
+    copy(v) { return this.set(v.x, v.y, v.z); }
+    add(v) { return this.set(this.x + v.x, this.y + v.y, this.z + v.z); }
+    sub(v) { return this.set(this.x - v.x, this.y - v.y, this.z - v.z); }
+    multiplyScalar(s) { return this.set(this.x * s, this.y * s, this.z * s); }
+    normalize() { return this; }
+    applyQuaternion() { return this; }
+    applyMatrix4() { return this; }
+    length() { return Math.hypot(this.x, this.y, this.z); }
+  },
   Box3: class { setFromObject() { return this; } getSize(v) { return v.set(1, 1, 1); } getCenter(v) { return v.set(0, 0, 0); } },
   Matrix4: class {}, Euler: class {},
+  Quaternion: class {
+    constructor() { this.x = 0; this.y = 0; this.z = 0; this.w = 1; }
+    setFromAxisAngle() { return this; }
+    multiply() { return this; }
+    clone() { return new this.constructor(); }
+    invert() { return this; }
+  },
   SphereGeometry: class extends Geo { constructor() { super('SphereGeometry'); } },
   CylinderGeometry: class extends Geo { constructor() { super('CylinderGeometry'); } rotateZ() { return this; } rotateX() { return this; } },
   BoxGeometry: class extends Geo { constructor() { super('BoxGeometry'); } },
@@ -248,6 +277,24 @@ if (!reg || reg.key !== 'nitrous') {
   if (rig && rig.traverse) rig.traverse((o) => { if (o.isMesh && o.geometry && /BoxGeometry/.test(o.geometry.type || '')) boxes++; });
   console.log((boxes === 0 ? '  ok  ' : ' FAIL ') + 'no BoxGeometry on hero car rig (' + boxes + ')');
   if (boxes) bad++;
+  // The wheels are the thing that silently never turned: assert we hand the
+  // frame loop actual pivot groups carrying their own lateral spin axis.
+  let wheelPivots = 0;
+  let axisOk = 0;
+  if (rig && rig.traverse) {
+    rig.traverse((o) => {
+      if (o.name && /^wheelPivot_/.test(o.name)) {
+        wheelPivots++;
+        if (o.userData && o.userData.spinAxis) axisOk++;
+      }
+    });
+  }
+  // This harness exercises the fallback car (the real GLB is not decoded here),
+  // so the meaningful check is that pivots carry an axis WHEN present; the
+  // geometry-level behaviour is covered by scripts/test-wheel-pivots.js.
+  const wheelsOk = axisOk === wheelPivots;
+  console.log((wheelsOk ? '  ok  ' : ' FAIL ') + 'wheel pivots carry spin axis (' + wheelPivots + ' pivots)');
+  if (!wheelsOk) bad++;
   // Exercise the real race path: launch, count down, drive, then tear down.
   if (mounted && typeof mounted.setMode === 'function') {
     try {

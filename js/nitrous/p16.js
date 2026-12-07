@@ -270,7 +270,19 @@
               playerRig.position.set(playerX, 0, 0);
               playerRig.rotation.y = -playerVx * 0.014;
               playerRig.rotation.z = playerVx * 0.008;
-              playerWheels.forEach((w) => { w.rotation.x -= mps * dt * 1.4; });
+              // Spin each corner about its OWN lateral axis. A fixed rotation.x
+              // only works when the wheel's local X happens to be lateral; these
+              // pivots carry the correct axis, so quaternion-rotate instead.
+              const spin = mps * dt * 0.42;   // radians per metre of travel
+              playerWheels.forEach((w) => {
+                const axis = (w.userData && w.userData.spinAxis) || WHEEL_FALLBACK_AXIS;
+                if (w.quaternion && axis) {
+                  WHEEL_SPIN_Q.setFromAxisAngle(axis, -spin);
+                  w.quaternion.multiply(WHEEL_SPIN_Q);
+                } else {
+                  w.rotation.x -= spin;
+                }
+              });
             }
             if (playerFlames) {
               playerFlames.visible = boosting;
