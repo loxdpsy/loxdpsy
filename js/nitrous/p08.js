@@ -82,7 +82,7 @@
       let lastAtmoStage = -1;
       let lastInsideTunnel = null;
 
-      // High-res offscreen CanvasTexture helper for crisp No. 19 Le Mans roundels & NITROUS banners
+      // High-res offscreen CanvasTexture helper for crisp race roundels & NITROUS banners
       function makeRoundelTex(numText = '19') {
         const cv = document.createElement('canvas');
         cv.width = 256; cv.height = 256;

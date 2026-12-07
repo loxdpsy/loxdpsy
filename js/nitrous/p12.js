@@ -130,7 +130,7 @@
         c.restore();
       }
 
-      // Draw sleek rotating monochrome white No. 19 Porsche turntable preview in Pause modal (zero extra WebGL context!)
+      // Draw sleek rotating monochrome white Porsche turntable preview in Pause modal (zero extra WebGL context!)
       function drawPauseCar(t) {
         if (!pauseCarCv || pauseModal.hidden) return;
         const c = pauseCarCv.getContext('2d');
@@ -153,7 +153,7 @@
         c.strokeStyle = 'rgba(255,255,255,0.08)';
         c.beginPath(); c.ellipse(cx, cy + 20, 118, 22, 0, 0, Math.PI * 2); c.stroke();
 
-        // 3D orthographic turntable projection of sculpted No. 19 endurance Porsche profile
+        // 3D orthographic turntable projection of sculpted endurance Porsche profile
         const proj = (x, y, z) => {
           const rx = x * cosA - z * sinA;
           const rz = x * sinA + z * cosA;
@@ -341,6 +341,18 @@
         if (pProgEl) pProgEl.textContent = `${pct}%`;
         if (pTimeEl) pTimeEl.textContent = fmtMs(raceMs);
         if (pLeftEl) pLeftEl.textContent = `${Math.max(0, 100 - pct)}% LEFT`;
+        // Light the checkpoint strip: a bore is banked once its mouth is behind
+        // the player, which is the same condition the race loop tests.
+        if (pCpsEl) {
+          const nodes = pCpsEl.querySelectorAll('[data-cp]');
+          nodes.forEach((node) => {
+            const ci = Number(node.getAttribute('data-cp'));
+            const t = (ROUTE_STAGES[ci] && ROUTE_STAGES[ci].tunnel) || {};
+            const cpZ = stageZ(ci, (t.at || 0) + 12);
+            node.classList.toggle('is-banked', checkpointZ >= cpZ && playerZ >= cpZ);
+            node.classList.toggle('is-next', !node.classList.contains('is-banked') && stageAt(playerZ) === ci);
+          });
+        }
         updateRouteMaps(pct01);
         syncPauseSoundLabel();
         pauseModal.hidden = false;

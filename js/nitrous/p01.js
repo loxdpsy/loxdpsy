@@ -5,7 +5,7 @@
 /* ============================================================================
    js/mg-nitrous.js — #dontoliver NITROUS 3D Porsche Garage & Race (PR #58)
    EXACTLY ONE CAR matching dontoliver.com/pages/garage:
-     - White No. 19 Porsche (2015 Le Mans 919 Hybrid tribute livery,
+     - White Porsche (2015 Le Mans 919 Hybrid tribute livery,
        vendored Draco+WebP porsche-911.glb w/ CC-BY-SA-4.0 credit + sculpted fallback)
    Performance Rewrite (~360 draw calls -> ~24 draw calls for locked 60 FPS):
      - Single dynamic curved wet-asphalt BufferGeometry road ribbon
@@ -76,7 +76,7 @@
   const HERO_CAR = {
     id: 'no19',
     num: '19',
-    name: 'NO. 19 PORSCHE',
+    name: 'PORSCHE 911',
     sub: 'WHITE ENDURANCE LIVERY · DON TOLIVER GARAGE',
     spec: '362 KM/H · 900 HP · 2.4S 0–100',
     topKmh: 362,
@@ -130,7 +130,7 @@
     { name: 'OKINAWA_RUN', timeMs: 68140, car: HERO_CAR.name }
   ];
 
-  // Sanitize any historical cached localStorage car labels to the single No. 19 Porsche
+  // Sanitize any historical cached localStorage car labels
   function cleanCarLabel(label) {
     const s = String(label || '');
     if (!s || /rosso|f-?919|gt3|taycan|911/i.test(s)) return HERO_CAR.name;
@@ -550,7 +550,7 @@
     theme: 'nitrous',
     desktopOnly: false,
     title: 'NITROUS GARAGE',
-    subtitle: 'NO. 19 PORSCHE · ENGINEERED ON THE ROAD · 3D',
+    subtitle: 'PORSCHE 911 · ENGINEERED ON THE ROAD · 3D',
     backLabel: 'BACK TO ROOM',
     loadingLabel: 'OPENING THE GARAGE...',
     backdrop: [SHOP_SHARE, SHOP_COVER],

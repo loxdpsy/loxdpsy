@@ -16,7 +16,7 @@
         <canvas class="mg-layer-fx"></canvas>
         <div class="mg-dt-carveil" data-n="car-veil" aria-live="polite">
           <div class="mg-dt-carveil__spin" aria-hidden="true"></div>
-          <div class="mg-dt-carveil__lbl">PREPARING NO. 19 PORSCHE</div>
+          <div class="mg-dt-carveil__lbl">PREPARING RACE CAR</div>
         </div>
         <!-- Boost slam overlay: intentionally empty. The big outlined
              "N₂O" that used to float over the middle of the screen during a
@@ -228,7 +228,7 @@
                 <div class="mg-dt-pause__right">
                   <div class="mg-dt-pause__carbox">
                     <span class="mg-dt-pause__carbadge">LIVE 3D VIEW</span>
-                    <span class="mg-dt-pause__carlbl">NO. 19 PORSCHE · ENDURANCE SPEC</span>
+                    <span class="mg-dt-pause__carlbl" data-n="p-carlbl">RACE CAR · ENDURANCE SPEC</span>
                   </div>
                   <div class="mg-dt-pause__stats">
                     <div><small>TRACKS</small><strong data-n="p-tracks">00 / 16</strong></div>
@@ -239,6 +239,12 @@
                     <div class="mg-dt-pause__route-hd">
                       <span>YOUR ROUTE</span>
                       <b data-n="p-left">100% LEFT</b>
+                    </div>
+                    <div class="mg-dt-pause__cps" data-n="p-cps" role="list" aria-label="Tunnel checkpoints">
+                      <div class="mg-dt-pause__cp" data-cp="0" role="listitem"><i></i><span>STUTTGART</span></div>
+                      <div class="mg-dt-pause__cp" data-cp="1" role="listitem"><i></i><span>HOUSTON</span></div>
+                      <div class="mg-dt-pause__cp" data-cp="2" role="listitem"><i></i><span>NEW YORK</span></div>
+                      <div class="mg-dt-pause__cp" data-cp="3" role="listitem"><i></i><span>LOS ANGELES</span></div>
                     </div>
                     <svg viewBox="0 0 340 50" fill="none" aria-hidden="true">
                       <defs>
@@ -278,7 +284,7 @@
             </div>
           </div>
 
-          <!-- Minimal Garage Showroom Overlay (SINGLE white No. 19 Porsche!) -->
+          <!-- Minimal Garage Showroom Overlay (SINGLE white Porsche!) -->
           <div class="mg-dt-garage" data-n="garage-ui">
             <div class="mg-dt-room-tabs" role="group" aria-label="Garage views">
               <button type="button" class="mg-dt-room-btn is-active" data-cam-preset="garage">GARAGE</button>

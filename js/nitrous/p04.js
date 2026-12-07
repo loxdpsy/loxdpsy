@@ -30,6 +30,7 @@
       const briefEl = q('briefing'), briefSkipCb = q('brief-skip'), coinCv = q('coin-cv');
       const pauseModal = q('pause-modal'), pStageEl = q('p-stage'), pCityEl = q('p-city');
       const pTracksEl = q('p-tracks'), pProgEl = q('p-prog'), pTimeEl = q('p-time'), pLeftEl = q('p-left');
+      const pCpsEl = q('p-cps');
       const pSoundBtn = q('p-sound'), pauseCarCv = q('pause-car-cv');
       const prClipEl = q('pr-clip'), prDotEl = q('pr-dot');
       const crashModal = q('crash-modal'), crashDesc = q('crash-desc');

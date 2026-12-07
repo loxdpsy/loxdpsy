@@ -6,7 +6,7 @@
 /* ============================================================================
    js/mg-nitrous.js — #dontoliver NITROUS 3D Porsche Garage & Race (PR #58)
    EXACTLY ONE CAR matching dontoliver.com/pages/garage:
-     - White No. 19 Porsche (2015 Le Mans 919 Hybrid tribute livery,
+     - White Porsche (2015 Le Mans 919 Hybrid tribute livery,
        vendored Draco+WebP porsche-911.glb w/ CC-BY-SA-4.0 credit + sculpted fallback)
    Performance Rewrite (~360 draw calls -> ~24 draw calls for locked 60 FPS):
      - Single dynamic curved wet-asphalt BufferGeometry road ribbon
@@ -77,7 +77,7 @@
   const HERO_CAR = {
     id: 'no19',
     num: '19',
-    name: 'NO. 19 PORSCHE',
+    name: 'PORSCHE 911',
     sub: 'WHITE ENDURANCE LIVERY · DON TOLIVER GARAGE',
     spec: '362 KM/H · 900 HP · 2.4S 0–100',
     topKmh: 362,
@@ -131,7 +131,7 @@
     { name: 'OKINAWA_RUN', timeMs: 68140, car: HERO_CAR.name }
   ];
 
-  // Sanitize any historical cached localStorage car labels to the single No. 19 Porsche
+  // Sanitize any historical cached localStorage car labels
   function cleanCarLabel(label) {
     const s = String(label || '');
     if (!s || /rosso|f-?919|gt3|taycan|911/i.test(s)) return HERO_CAR.name;
@@ -551,7 +551,7 @@
     theme: 'nitrous',
     desktopOnly: false,
     title: 'NITROUS GARAGE',
-    subtitle: 'NO. 19 PORSCHE · ENGINEERED ON THE ROAD · 3D',
+    subtitle: 'PORSCHE 911 · ENGINEERED ON THE ROAD · 3D',
     backLabel: 'BACK TO ROOM',
     loadingLabel: 'OPENING THE GARAGE...',
     backdrop: [SHOP_SHARE, SHOP_COVER],
@@ -605,7 +605,7 @@
         <canvas class="mg-layer-fx"></canvas>
         <div class="mg-dt-carveil" data-n="car-veil" aria-live="polite">
           <div class="mg-dt-carveil__spin" aria-hidden="true"></div>
-          <div class="mg-dt-carveil__lbl">PREPARING NO. 19 PORSCHE</div>
+          <div class="mg-dt-carveil__lbl">PREPARING RACE CAR</div>
         </div>
         <!-- Boost slam overlay: intentionally empty. The big outlined
              "N₂O" that used to float over the middle of the screen during a
@@ -817,7 +817,7 @@
                 <div class="mg-dt-pause__right">
                   <div class="mg-dt-pause__carbox">
                     <span class="mg-dt-pause__carbadge">LIVE 3D VIEW</span>
-                    <span class="mg-dt-pause__carlbl">NO. 19 PORSCHE · ENDURANCE SPEC</span>
+                    <span class="mg-dt-pause__carlbl" data-n="p-carlbl">RACE CAR · ENDURANCE SPEC</span>
                   </div>
                   <div class="mg-dt-pause__stats">
                     <div><small>TRACKS</small><strong data-n="p-tracks">00 / 16</strong></div>
@@ -828,6 +828,12 @@
                     <div class="mg-dt-pause__route-hd">
                       <span>YOUR ROUTE</span>
                       <b data-n="p-left">100% LEFT</b>
+                    </div>
+                    <div class="mg-dt-pause__cps" data-n="p-cps" role="list" aria-label="Tunnel checkpoints">
+                      <div class="mg-dt-pause__cp" data-cp="0" role="listitem"><i></i><span>STUTTGART</span></div>
+                      <div class="mg-dt-pause__cp" data-cp="1" role="listitem"><i></i><span>HOUSTON</span></div>
+                      <div class="mg-dt-pause__cp" data-cp="2" role="listitem"><i></i><span>NEW YORK</span></div>
+                      <div class="mg-dt-pause__cp" data-cp="3" role="listitem"><i></i><span>LOS ANGELES</span></div>
                     </div>
                     <svg viewBox="0 0 340 50" fill="none" aria-hidden="true">
                       <defs>
@@ -867,7 +873,7 @@
             </div>
           </div>
 
-          <!-- Minimal Garage Showroom Overlay (SINGLE white No. 19 Porsche!) -->
+          <!-- Minimal Garage Showroom Overlay (SINGLE white Porsche!) -->
           <div class="mg-dt-garage" data-n="garage-ui">
             <div class="mg-dt-room-tabs" role="group" aria-label="Garage views">
               <button type="button" class="mg-dt-room-btn is-active" data-cam-preset="garage">GARAGE</button>
@@ -934,6 +940,7 @@
       const briefEl = q('briefing'), briefSkipCb = q('brief-skip'), coinCv = q('coin-cv');
       const pauseModal = q('pause-modal'), pStageEl = q('p-stage'), pCityEl = q('p-city');
       const pTracksEl = q('p-tracks'), pProgEl = q('p-prog'), pTimeEl = q('p-time'), pLeftEl = q('p-left');
+      const pCpsEl = q('p-cps');
       const pSoundBtn = q('p-sound'), pauseCarCv = q('pause-car-cv');
       const prClipEl = q('pr-clip'), prDotEl = q('pr-dot');
       const crashModal = q('crash-modal'), crashDesc = q('crash-desc');
@@ -1435,7 +1442,7 @@
       let lastAtmoStage = -1;
       let lastInsideTunnel = null;
 
-      // High-res offscreen CanvasTexture helper for crisp No. 19 Le Mans roundels & NITROUS banners
+      // High-res offscreen CanvasTexture helper for crisp race roundels & NITROUS banners
       function makeRoundelTex(numText = '19') {
         const cv = document.createElement('canvas');
         cv.width = 256; cv.height = 256;
@@ -2292,7 +2299,7 @@
         // Real city blocks around each tunnel mouth (p19).
         if (skyLoader) dressTunnelPortals(THREE, stageTunnels, skyLoader);
 
-        // ── SINGLE HERO PLAYER CAR (No. 19 Porsche 911!) ──────────────────
+        // ── SINGLE HERO PLAYER CAR (Porsche 911) ──────────────────
         // playerRig exists immediately but stays EMPTY and invisible until the
         // real GLB has landed, so no stand-in car (box or otherwise) is ever
         // shown while the model streams. The procedural silhouette is only
@@ -2565,7 +2572,7 @@
         c.restore();
       }
 
-      // Draw sleek rotating monochrome white No. 19 Porsche turntable preview in Pause modal (zero extra WebGL context!)
+      // Draw sleek rotating monochrome white Porsche turntable preview in Pause modal (zero extra WebGL context!)
       function drawPauseCar(t) {
         if (!pauseCarCv || pauseModal.hidden) return;
         const c = pauseCarCv.getContext('2d');
@@ -2588,7 +2595,7 @@
         c.strokeStyle = 'rgba(255,255,255,0.08)';
         c.beginPath(); c.ellipse(cx, cy + 20, 118, 22, 0, 0, Math.PI * 2); c.stroke();
 
-        // 3D orthographic turntable projection of sculpted No. 19 endurance Porsche profile
+        // 3D orthographic turntable projection of sculpted endurance Porsche profile
         const proj = (x, y, z) => {
           const rx = x * cosA - z * sinA;
           const rz = x * sinA + z * cosA;
@@ -2776,6 +2783,18 @@
         if (pProgEl) pProgEl.textContent = `${pct}%`;
         if (pTimeEl) pTimeEl.textContent = fmtMs(raceMs);
         if (pLeftEl) pLeftEl.textContent = `${Math.max(0, 100 - pct)}% LEFT`;
+        // Light the checkpoint strip: a bore is banked once its mouth is behind
+        // the player, which is the same condition the race loop tests.
+        if (pCpsEl) {
+          const nodes = pCpsEl.querySelectorAll('[data-cp]');
+          nodes.forEach((node) => {
+            const ci = Number(node.getAttribute('data-cp'));
+            const t = (ROUTE_STAGES[ci] && ROUTE_STAGES[ci].tunnel) || {};
+            const cpZ = stageZ(ci, (t.at || 0) + 12);
+            node.classList.toggle('is-banked', checkpointZ >= cpZ && playerZ >= cpZ);
+            node.classList.toggle('is-next', !node.classList.contains('is-banked') && stageAt(playerZ) === ci);
+          });
+        }
         updateRouteMaps(pct01);
         syncPauseSoundLabel();
         pauseModal.hidden = false;
@@ -3615,12 +3634,12 @@
           fx.fillStyle = g; fx.fillRect(0, 0, W, H);
           fx.strokeStyle = 'rgba(125,211,252,.55)'; fx.lineWidth = 3;
           fx.beginPath(); fx.ellipse(W * 0.5, H * 0.62, Math.min(W * 0.28, 250), 46, 0, 0, Math.PI * 2); fx.stroke();
-          // Stylized white No. 19 Porsche silhouette
+          // Stylized white Porsche silhouette
           fx.fillStyle = '#f4f6fa';
           fx.beginPath(); fx.roundRect(W * 0.5 - 120, H * 0.50, 240, 56, 22); fx.fill();
           fx.fillStyle = '#0f172a';
           fx.font = '900 22px monospace'; fx.textAlign = 'center';
-          fx.fillText('NO. 19 PORSCHE', W * 0.5, H * 0.56);
+          fx.fillText('PORSCHE 911', W * 0.5, H * 0.56);
         } else {
           g.addColorStop(0, '#040712'); g.addColorStop(0.46, '#0d1a33'); g.addColorStop(1, '#121620');
           fx.fillStyle = g; fx.fillRect(0, 0, W, H);
@@ -4628,14 +4647,44 @@
           grp.add(apron);
 
           // ── interior lighting ───────────────────────────────────────────
-          // Continuous accent strips at head height + cool ceiling lamps. The
-          // strips are what give the speed cue; the lamps light the car.
+          // Real bores are lit by a rhythm of fittings, not a continuous neon
+          // line: the strobing gap is what tells your eye how fast you are
+          // moving. So the wall band is dashes with gaps, plus a second row
+          // lower down (the LED skirting used in road tunnels) and rib arches
+          // crossing the soffit. The accent colour is used sparingly; the
+          // structure stays concrete grey so it reads as a real tunnel.
           const bandMat = new THREE.MeshBasicMaterial({ color: accentCol });
+          const warmLamp = new THREE.MeshBasicMaterial({ color: 0xfff2d4 });
+          const dashLen = 5.0, dashGap = 3.4;
+          const dashCount = Math.max(4, Math.floor(t.len / (dashLen + dashGap)));
+          const dashGeo = new THREE.BoxGeometry(0.1, 0.15, dashLen);
           [-1, 1].forEach((s) => {
-            const band = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.16, t.len - 6), bandMat);
-            band.position.set(s * (INNER - 0.02), 3.1, -t.len / 2);
-            grp.add(band);
+            for (let d = 0; d < dashCount; d++) {
+              const band = new THREE.Mesh(dashGeo, bandMat);
+              band.position.set(s * (INNER - 0.02), 3.15, -(6 + d * (dashLen + dashGap) + dashLen / 2));
+              grp.add(band);
+            }
           });
+          // Low skirting LEDs (white, no accent) along both wall bases.
+          const skirtCount = Math.max(3, Math.floor(t.len / 12));
+          const skirtGeo = new THREE.BoxGeometry(0.06, 0.07, 3.6);
+          [-1, 1].forEach((s) => {
+            for (let k = 0; k < skirtCount; k++) {
+              const led = new THREE.Mesh(skirtGeo, warmLamp);
+              led.position.set(s * (INNER - 0.28), 0.78, -(8 + k * 12));
+              grp.add(led);
+            }
+          });
+          // Structural ribs every ~24 m: a thin arch that reads as a cast
+          // concrete ring and gives the bore visible depth cues.
+          const ribCount = Math.max(3, Math.floor(t.len / 24));
+          const ribMat = new THREE.MeshStandardMaterial({ color: 0x5b6068, roughness: 0.92, metalness: 0.04 });
+          const ribGeo = new THREE.TorusGeometry(INNER + 1.3, 0.18, 5, 18, Math.PI);
+          for (let r = 0; r < ribCount; r++) {
+            const rib = new THREE.Mesh(ribGeo, ribMat);
+            rib.position.set(0, 2.9, -(10 + r * 24));
+            grp.add(rib);
+          }
           const lampCount = Math.max(4, Math.floor(t.len / 26));
           const lampGeo = new THREE.BoxGeometry(3.2, 0.1, 0.5);
           const lampMat = new THREE.MeshBasicMaterial({ color: 0xf2f7ff });
@@ -5082,6 +5131,55 @@
             }
           });
           layer(2, 14, 0.02, 0.07, 'rgba(18,10,14,0.98)', 'rgba(255,170,90,0.75)');
+        }
+
+        // ── treeline ──────────────────────────────────────────────────────
+        // The painted sky read as a flat billboard with buildings stuck on it:
+        // there was nothing between the skyline and the road. A double band of
+        // trees in front of the skyline fixes the depth ordering, and because
+        // it is drawn with the same seeded hash as everything else it tiles
+        // seamlessly on the cylinder.
+        const treeBand = (baseY, height, color, density, seedOfs) => {
+          c.fillStyle = color;
+          const n = density;
+          for (let t = 0; t < n; t++) {
+            const r0 = rnd(t * 3.7 + seedOfs);
+            const r1 = rnd(t * 5.1 + seedOfs + 2.3);
+            const px = (t / n) * W + r0 * (W / n) * 1.4;
+            const th = height * (0.55 + r1 * 0.75);
+            const tw = th * (0.32 + r0 * 0.22);
+            // conifer-ish stack or a round crown, alternating
+            if (r1 > 0.52) {
+              c.beginPath();
+              c.moveTo(px, baseY - th);
+              c.lineTo(px - tw * 0.5, baseY);
+              c.lineTo(px + tw * 0.5, baseY);
+              c.closePath();
+              c.fill();
+              c.beginPath();
+              c.moveTo(px, baseY - th * 1.16);
+              c.lineTo(px - tw * 0.34, baseY - th * 0.5);
+              c.lineTo(px + tw * 0.34, baseY - th * 0.5);
+              c.closePath();
+              c.fill();
+            } else {
+              c.beginPath();
+              c.ellipse(px, baseY - th * 0.55, tw * 0.55, th * 0.55, 0, 0, Math.PI * 2);
+              c.fill();
+              c.fillRect(px - tw * 0.06, baseY - th * 0.22, tw * 0.12, th * 0.24);
+            }
+          }
+        };
+        if (city === 'stuttgart') {
+          treeBand(H * 0.735, H * 0.155, 'rgba(96,108,96,0.80)', 74, 31);
+          treeBand(H * 0.795, H * 0.115, 'rgba(58,68,58,0.94)', 58, 71);
+        } else if (city === 'newyork') {
+          treeBand(H * 0.80, H * 0.075, 'rgba(10,17,25,0.92)', 46, 17);
+        } else if (city === 'losangeles') {
+          treeBand(H * 0.755, H * 0.12, 'rgba(40,24,26,0.88)', 52, 53);
+          treeBand(H * 0.805, H * 0.09, 'rgba(24,14,16,0.96)', 40, 97);
+        } else {
+          treeBand(H * 0.79, H * 0.085, 'rgba(18,11,22,0.93)', 44, 43);
         }
 
         // ── haze over the whole thing ─────────────────────────────────────

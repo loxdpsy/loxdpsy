@@ -10,12 +10,12 @@
           fx.fillStyle = g; fx.fillRect(0, 0, W, H);
           fx.strokeStyle = 'rgba(125,211,252,.55)'; fx.lineWidth = 3;
           fx.beginPath(); fx.ellipse(W * 0.5, H * 0.62, Math.min(W * 0.28, 250), 46, 0, 0, Math.PI * 2); fx.stroke();
-          // Stylized white No. 19 Porsche silhouette
+          // Stylized white Porsche silhouette
           fx.fillStyle = '#f4f6fa';
           fx.beginPath(); fx.roundRect(W * 0.5 - 120, H * 0.50, 240, 56, 22); fx.fill();
           fx.fillStyle = '#0f172a';
           fx.font = '900 22px monospace'; fx.textAlign = 'center';
-          fx.fillText('NO. 19 PORSCHE', W * 0.5, H * 0.56);
+          fx.fillText('PORSCHE 911', W * 0.5, H * 0.56);
         } else {
           g.addColorStop(0, '#040712'); g.addColorStop(0.46, '#0d1a33'); g.addColorStop(1, '#121620');
           fx.fillStyle = g; fx.fillRect(0, 0, W, H);
