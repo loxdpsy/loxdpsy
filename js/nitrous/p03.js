@@ -292,7 +292,7 @@
                   <span class="mg-dt-spec-num">${HERO_CAR.num}</span>
                   <div>
                     <div style="font-family:var(--mono,monospace);font-size:11px;font-weight:800;letter-spacing:.08em">ENDURANCE SPEC</div>
-                    <div style="font-size:11px;color:rgba(255,255,255,.62)">White metallic · Carbon aero · Drag to orbit 360°</div>
+                    <div class="mg-dt-spec-sub">White metallic · Carbon aero · Drag to orbit 360°</div>
                   </div>
                 </div>
                 <div class="mg-dt-spec-stats">

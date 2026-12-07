@@ -2068,7 +2068,44 @@ html[data-page="dontoliver"]:not([data-theme="dawn"]) #dt-garage-race .mg-launch
 .mg-dt-garage__eyebrow,
 .mg-dt-garage__sub,
 .mg-dt-credit {
-  color: rgba(17, 17, 17, .62) !important;
+  color: rgba(17, 17, 17, .78) !important;
+}
+.mg-dt-credit {
+  font-size: 9.5px !important;
+  line-height: 1.5;
+  letter-spacing: .03em;
+  text-align: left;
+}
+/* Reward chips: the base style is a 9.5px translucent white pill, which on the
+   gallery-white card dropped to roughly 1.2:1. Solid ink-on-paper instead. */
+.mg-dt-garage__card .mg-dt-reward {
+  font-size: 10px !important;
+  line-height: 1.35;
+  padding: 4px 9px !important;
+  background: rgba(17, 17, 17, .05) !important;
+  border: 1px solid rgba(17, 17, 17, .22) !important;
+  color: rgba(17, 17, 17, .78) !important;
+  border-radius: 2px !important;
+}
+.mg-dt-garage__card .mg-dt-reward strong {
+  font-weight: 900;
+  letter-spacing: .08em;
+  color: #111111 !important;
+}
+.mg-dt-garage__card .mg-dt-reward small {
+  font-size: 9.5px;
+  color: rgba(17, 17, 17, .66);
+}
+.mg-dt-garage__card .mg-dt-reward.is-unlocked {
+  background: #111111 !important;
+  border-color: #111111 !important;
+  color: #f7f7f5 !important;
+}
+.mg-dt-garage__card .mg-dt-reward.is-unlocked strong {
+  color: #ffffff !important;
+}
+.mg-dt-garage__card .mg-dt-reward.is-unlocked small {
+  color: rgba(255, 255, 255, .82);
 }
 .mg-dt-garage__title {
   color: #111111 !important;
@@ -2083,12 +2120,33 @@ html[data-page="dontoliver"]:not([data-theme="dawn"]) #dt-garage-race .mg-launch
 .mg-dt-spec-stats strong {
   color: #111111 !important;
 }
+/* Spec subtitle was inline rgba(255,255,255,.62): invisible on the white card. */
+.mg-dt-spec-sub {
+  font-family: var(--mono, monospace);
+  font-size: 10.5px;
+  line-height: 1.35;
+  letter-spacing: .02em;
+  color: rgba(17, 17, 17, .74) !important;
+}
+.mg-dt-spec-card .mg-dt-spec-stats small {
+  font-size: 9px !important;
+  letter-spacing: .1em !important;
+  color: rgba(17, 17, 17, .7) !important;
+  font-weight: 800 !important;
+}
+.mg-dt-spec-card .mg-dt-spec-stats strong {
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  color: #111111 !important;
+}
 .mg-dt-spec-num {
   background: #111111 !important;
   color: #f4f4f2 !important;
 }
 .mg-dt-field span {
-  color: rgba(17, 17, 17, .65) !important;
+  color: rgba(17, 17, 17, .8) !important;
+  font-size: 9.5px !important;
+  letter-spacing: .14em !important;
 }
 .mg-dt-field input {
   background: #ffffff !important;
