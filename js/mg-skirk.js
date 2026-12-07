@@ -153,8 +153,9 @@
     loadingLabel: 'TEARING PRIMORDIAL RIFT...',
     backdrop: ART.wallpaper,
     modes: [
-      { id: 'throw', label: 'Unlimited Throwing Sim', icon: ART.narwhal },
-      { id: 'rift',  label: 'Havoc: Ruin Slash',      icon: ART.skirkIcon }
+      { id: 'throw',      label: 'Unlimited Throwing Sim', icon: ART.narwhal },
+      { id: 'expedition', label: 'Abyss Expedition',       icon: ART.azurelight },
+      { id: 'rift',       label: 'Havoc: Ruin Slash',      icon: ART.skirkIcon }
     ],
     mount(ctx) {
       const { viewport, threeKit } = ctx;
@@ -195,6 +196,28 @@
           </div>
 
           <div class="mg-sk-wave" data-s="wave-banner">WAVE 1 · RIFT PACK</div>
+
+          <div class="mg-sk-exp-hud" data-s="exp-hud" hidden>
+            <div class="mg-sk-exp-hearts" data-s="exp-hearts"></div>
+            <div class="mg-sk-exp-pill"><span>CRYSTALS</span><strong data-s="exp-crys">0 / 12</strong></div>
+            <div class="mg-sk-exp-pill"><span>RELICS</span><strong data-s="exp-chests">0 / 4</strong></div>
+            <div class="mg-sk-exp-zone" data-s="exp-zone">DEEP RIFT SHELF</div>
+          </div>
+          <div class="mg-sk-exp-boss" data-s="exp-boss" hidden>
+            <span>ABYSS HERALD · SOVEREIGN</span>
+            <div><i data-s="exp-bossfill"></i></div>
+          </div>
+          <div class="mg-sk-exp-pad" data-s="exp-pad" hidden>
+            <div class="mg-sk-exp-pad__g">
+              <button type="button" data-epad="left">&larr;</button>
+              <button type="button" data-epad="right">&rarr;</button>
+            </div>
+            <div class="mg-sk-exp-pad__g">
+              <button type="button" data-epad="jump">JUMP</button>
+              <button type="button" data-epad="slash" class="is-cryo">SLASH</button>
+              <button type="button" data-epad="dash" class="is-void">PHASE</button>
+            </div>
+          </div>
 
           <div class="mg-sk-cutin" data-s="cutin" aria-hidden="true">
             <img data-s="cutin-img" alt="" referrerpolicy="no-referrer" decoding="async" />
@@ -256,6 +279,10 @@
       let skLevel = 1;
       const riftsEl = q('rifts'), waveEl = q('wave'), timeEl = q('time'), bestEl = q('best');
       const burstBtn = q('burst'), supportsBar = q('supports'), hintEl = q('hint');
+      const skillsDock = q('skills');
+      const expHud = q('exp-hud'), expHeartsEl = q('exp-hearts'), expCrysEl = q('exp-crys');
+      const expChestsEl = q('exp-chests'), expZoneEl = q('exp-zone');
+      const expBossEl = q('exp-boss'), expBossFill = q('exp-bossfill'), expPad = q('exp-pad');
       const screenEl = q('screen'), panelEl = q('panel'), waveBanner = q('wave-banner');
       const voBar = q('vo-bar'), voTag = q('vo-tag'), voEn = q('vo-en'), voSub = q('vo-sub');
       const cutinEl = q('cutin'), cutinImg = q('cutin-img'), cutinLbl = q('cutin-lbl'), cutinKey = q('cutin-key');
@@ -510,7 +537,639 @@
       let fxCracks = [];
       let particles = [];
       let slashPts = [];
-      let dragging = false, dragX = 0, dragY = 0, spawnCd = 0, hazardCd = 6.5;
+      let dragging = false, dragX = 0, dragY = 0, throwCharge = 0, spawnCd = 0, hazardCd = 6.5;
+      let supStats = {
+        slime:   { throws: 0, hits: 0, kills: 0 },
+        childe:  { throws: 0, hits: 0, kills: 0 },
+        narwhal: { throws: 0, hits: 0, kills: 0 }
+      };
+      function resetSupStats() {
+        supStats = {
+          slime:   { throws: 0, hits: 0, kills: 0 },
+          childe:  { throws: 0, hits: 0, kills: 0 },
+          narwhal: { throws: 0, hits: 0, kills: 0 }
+        };
+      }
+      function getMvpSupport() {
+        let bestId = 'slime', bestVal = -1;
+        Object.entries(supStats).forEach(([id, st]) => {
+          const val = st.kills * 5 + st.hits * 2 + st.throws * 0.25;
+          if (val > bestVal) { bestVal = val; bestId = id; }
+        });
+        return { spec: SUPPORTS[bestId], stats: supStats[bestId] };
+      }
+
+      // ── PR #61: Abyss Expedition (Classic 2D Side-Scrolling Skirk & Childe Mode!) ──
+      const expPads = { left: false, right: false };
+      const loadExpImg = (urls) => {
+        const list = Array.isArray(urls) ? urls : [urls];
+        const im = new Image();
+        im.crossOrigin = 'anonymous';
+        im.referrerPolicy = 'no-referrer';
+        let i = 0;
+        const step = () => { if (i < list.length) im.src = list[i++]; };
+        im.onerror = step;
+        step();
+        return im;
+      };
+      const expImgs = {
+        skirk: loadExpImg(ART.skirkIcon),
+        childe: loadExpImg(ART.childe),
+        sword: loadExpImg(ART.azurelight),
+        whelpRock: loadExpImg(ART.whelpRock),
+        whelpElec: loadExpImg(ART.whelpElec),
+        hound: loadExpImg(ART.houndElec),
+        herald: loadExpImg(ART.heraldWater),
+        slime: loadExpImg(ART.slimeWater),
+        narwhal: loadExpImg(ART.narwhal)
+      };
+      const EXP_ZONES = [
+        { lv: 1, x0: 0,    name: 'DEEP RIFT SHELF',      top: '#38bdf8', body: '#131d36', rim: '#050814', line: 'Keep pace, Childe. Observe the edge of the rift.' },
+        { lv: 2, x0: 1180, name: 'PRIMORDIAL TIDE',      top: '#818cf8', body: '#1b173c', rim: '#070616', line: 'Whoa! Master, these currents could launch a whale!' },
+        { lv: 3, x0: 2380, name: 'SUNKEN CONSTELLATION', top: '#c084fc', body: '#231438', rim: '#090514', line: 'Stars born outside Teyvat obey no false sky.' },
+        { lv: 4, x0: 3560, name: 'NARWHAL MAW',          top: '#67e8f9', body: '#122036', rim: '#040812', line: 'An Abyss Herald blocks the portal. Ready your blade!' }
+      ];
+      const EXP_WORLD_W = 4780;
+      let exp = null;
+
+      function syncExpHud() {
+        if (!exp) return;
+        if (expHeartsEl) {
+          let h = '';
+          for (let i = 0; i < exp.maxHp; i++) {
+            h += `<span class="mg-sk-exp-star ${i < exp.hp ? 'is-on' : ''}"></span>`;
+          }
+          expHeartsEl.innerHTML = h;
+        }
+        if (expCrysEl) expCrysEl.textContent = `${exp.crystals} / 12`;
+        if (expChestsEl) expChestsEl.textContent = `${exp.relics} / 4`;
+        if (expZoneEl) expZoneEl.textContent = (EXP_ZONES[exp.zoneIdx] || EXP_ZONES[0]).name;
+        if (lvEl) lvEl.textContent = `LV ${exp.zoneIdx + 1}`;
+        if (expBossEl && expBossFill) {
+          const b = exp.boss;
+          const show = Boolean(running && mode === 'expedition' && b && b.alive && exp.camX > 3480);
+          expBossEl.hidden = !show;
+          if (show) expBossFill.style.width = `${Math.max(0, (b.hp / b.maxHp) * 100).toFixed(1)}%`;
+        }
+      }
+
+      function buildExpWorld() {
+        const plats = [
+          { x: 250, y: 92, w: 155, h: 22 }, { x: 490, y: 160, w: 155, h: 22 },
+          { x: 760, y: 108, w: 165, h: 22 }, { x: 980, y: 178, w: 145, h: 22 },
+          { x: 1320, y: 112, w: 155, h: 22 }, { x: 1560, y: 192, w: 170, h: 22 },
+          { x: 1840, y: 130, w: 150, h: 22 }, { x: 2070, y: 202, w: 165, h: 22 },
+          { x: 2520, y: 110, w: 180, h: 22 }, { x: 2790, y: 180, w: 165, h: 22 },
+          { x: 3040, y: 126, w: 175, h: 22 }, { x: 3290, y: 194, w: 160, h: 22 },
+          { x: 3720, y: 114, w: 155, h: 22 }, { x: 4030, y: 166, w: 150, h: 22 },
+          { x: 4410, y: 166, w: 150, h: 22 }
+        ];
+        const currents = [{ x: 660, w: 72 }, { x: 1745, w: 76 }, { x: 2965, w: 76 }, { x: 3910, w: 78 }];
+        const gates = [{ x: 1180, on: false }, { x: 2380, on: false }, { x: 3560, on: false }];
+        const relics = [
+          { x: 568, y: 160, open: false, pts: 380 },
+          { x: 1645, y: 192, open: false, pts: 450 },
+          { x: 2872, y: 180, open: false, pts: 520 },
+          { x: 3798, y: 114, open: false, pts: 600 }
+        ];
+        const items = [];
+        [
+          [328, 148], [842, 162], [1052, 232],
+          [1398, 168], [1915, 186], [2152, 256],
+          [2610, 166], [3128, 182], [3370, 248],
+          [3855, 182], [4105, 222], [4485, 222]
+        ].forEach(([x, y]) => items.push({ kind: 'crystal', x, y, got: false, ph: x * 0.03 }));
+        for (let x = 210; x < 3920; x += 225) {
+          items.push({ kind: 'shard', x, y: 44 + ((x * 7) % 3) * 14, got: false, ph: x * 0.02 });
+        }
+        [[1260, 44], [2450, 44], [3640, 44], [4095, 210]].forEach(([x, y]) => {
+          items.push({ kind: 'heal', x, y, got: false, ph: x * 0.01 });
+        });
+        const mobs = [
+          { kind: 'whelpRock', x: 430,  minX: 300,  maxX: 600,  hp: 2, maxHp: 2, vx: 72,  pts: 160, sz: 54, hitT: 0, alive: true, ph: 0.3 },
+          { kind: 'whelpElec', x: 870,  minX: 710,  maxX: 1080, hp: 2, maxHp: 2, vx: -80, pts: 180, sz: 56, hitT: 0, alive: true, ph: 1.5 },
+          { kind: 'hound',     x: 1490, minX: 1290, maxX: 1700, hp: 3, maxHp: 3, vx: 90,  pts: 260, sz: 64, hitT: 0, alive: true, ph: 2.2 },
+          { kind: 'whelpElec', x: 1960, minX: 1810, maxX: 2240, hp: 3, maxHp: 3, vx: -92, pts: 200, sz: 56, hitT: 0, alive: true, ph: 0.7 },
+          { kind: 'hound',     x: 2690, minX: 2490, maxX: 2910, hp: 3, maxHp: 3, vx: 100, pts: 280, sz: 64, hitT: 0, alive: true, ph: 1.1 },
+          { kind: 'whelpRock', x: 3160, minX: 3010, maxX: 3420, hp: 3, maxHp: 3, vx: -102,pts: 220, sz: 58, hitT: 0, alive: true, ph: 2.8 },
+          { kind: 'hound',     x: 3460, minX: 3250, maxX: 3550, hp: 4, maxHp: 4, vx: -110,pts: 320, sz: 68, hitT: 0, alive: true, ph: 0.4 },
+          { kind: 'whelpElec', x: 3860, minX: 3680, maxX: 4030, hp: 3, maxHp: 3, vx: 104, pts: 260, sz: 58, hitT: 0, alive: true, ph: 1.9 }
+        ];
+        const boss = {
+          x: 4290, y: 0, vy: 0, vx: -124, minX: 3960, maxX: 4590,
+          hp: 18, maxHp: 18, sz: 112, hitT: 0, hopCd: 1.5, alive: true
+        };
+        exp = {
+          px: 110, py: 0, vx: 0, vy: 0, facing: 1,
+          onGround: true, jumpsLeft: 2,
+          hp: 5, maxHp: 5, invuln: 0, revives: 1, cpX: 110,
+          slashT: 0, slashCd: 0, slashHits: new Set(),
+          dashT: 0, dashCd: 0,
+          allyX: 48, allyY: 74,
+          camX: 0, zoneIdx: 0,
+          crystals: 0, relics: 0, defeated: 0,
+          goalOpen: false, goalX: 4650,
+          chat: { who: 'SKIRK', text: EXP_ZONES[0].line, t: 3.8 },
+          trails: [],
+          plats, currents, gates, relics, items, mobs, boss
+        };
+        syncExpHud();
+      }
+
+      function expJump() {
+        if (!exp || !running || mode !== 'expedition') return;
+        if (exp.jumpsLeft > 0) {
+          const dbl = !exp.onGround;
+          exp.vy = dbl ? 545 : 605;
+          exp.onGround = false;
+          exp.jumpsLeft--;
+          playGiUi('type', 0.22, dbl ? 1.3 : 1.0);
+          if (dbl) emitBurst(exp.px - exp.camX, (H - 108) - exp.py, '#c084fc', 7);
+        }
+      }
+      function expSlash() {
+        if (!exp || !running || mode !== 'expedition' || exp.slashCd > 0) return;
+        exp.slashT = 0.22;
+        exp.slashCd = 0.27;
+        exp.slashHits.clear();
+        playShatter('crack', 0.2, 1.35);
+        emitBurst(exp.px - exp.camX + exp.facing * 48, (H - 108) - exp.py - 36, '#7dd3fc', 6);
+      }
+      function expDash() {
+        if (!exp || !running || mode !== 'expedition' || exp.dashCd > 0) return;
+        exp.dashT = 0.2;
+        exp.dashCd = 0.95;
+        exp.invuln = Math.max(exp.invuln, 0.3);
+        exp.vx = exp.facing * 680;
+        exp.vy = Math.max(exp.vy, 65);
+        playGiUi('tab', 0.26, 1.25);
+        emitBurst(exp.px - exp.camX, (H - 108) - exp.py - 32, '#c084fc', 12);
+      }
+      if (expPad) {
+        expPad.querySelectorAll('[data-epad]').forEach((btn) => {
+          const act = btn.getAttribute('data-epad');
+          btn.addEventListener('pointerdown', (e) => {
+            e.preventDefault(); e.stopPropagation();
+            if (act === 'left' || act === 'right') expPads[act] = true;
+            else if (act === 'jump') expJump();
+            else if (act === 'slash') expSlash();
+            else if (act === 'dash') expDash();
+            btn.classList.add('is-down');
+          });
+          const rel = () => {
+            if (act === 'left' || act === 'right') expPads[act] = false;
+            btn.classList.remove('is-down');
+          };
+          btn.addEventListener('pointerup', rel);
+          btn.addEventListener('pointerleave', rel);
+          btn.addEventListener('pointercancel', rel);
+        });
+      }
+
+      function hitExpPlayer(pushDir) {
+        if (!exp || exp.invuln > 0) return;
+        exp.hp = Math.max(0, exp.hp - 1);
+        exp.invuln = 1.25;
+        exp.vx = pushDir * 300;
+        exp.vy = 320;
+        combo = 0;
+        shakeT = 0.22;
+        playShatter('crack', 0.28, 0.72);
+        hub.spawnPop(uiLayer, exp.px - exp.camX, (H - 108) - exp.py - 74, '-1 SHARD', '#fda4af', 16);
+        exp.chat = { who: 'CHILDE', text: 'Careful, Master! Wait — you are fine, right?!', t: 2.5 };
+        syncExpHud(); syncHud();
+        if (exp.hp <= 0) {
+          if (exp.revives > 0) {
+            exp.revives--; exp.hp = 4; exp.px = exp.cpX; exp.py = 40;
+            exp.vx = 0; exp.vy = 0; exp.invuln = 2.0;
+            syncExpHud();
+            hub.spawnPop(uiLayer, W * 0.5, H * 0.36, 'RIFT ANCHOR REVIVE', '#c084fc', 22);
+          } else {
+            finishGame('KO');
+          }
+        }
+      }
+
+      function updateExpedition(dt) {
+        if (!exp) return;
+        const groundY = H - 108;
+        if (exp.invuln > 0) exp.invuln = Math.max(0, exp.invuln - dt);
+        if (exp.slashT > 0) exp.slashT = Math.max(0, exp.slashT - dt);
+        if (exp.slashCd > 0) exp.slashCd = Math.max(0, exp.slashCd - dt);
+        if (exp.dashT > 0) exp.dashT = Math.max(0, exp.dashT - dt);
+        if (exp.dashCd > 0) exp.dashCd = Math.max(0, exp.dashCd - dt);
+        if (exp.chat && exp.chat.t > 0) exp.chat.t -= dt;
+
+        const dir = ((keys['d'] || keys['arrowright'] || expPads.right) ? 1 : 0)
+                  - ((keys['a'] || keys['arrowleft'] || expPads.left) ? 1 : 0);
+        if (dir !== 0 && exp.dashT <= 0) exp.facing = dir;
+        if (exp.dashT > 0) {
+          exp.trails.push({ x: exp.px, y: exp.py, life: 1 });
+        } else {
+          exp.vx += (dir * 335 - exp.vx) * Math.min(1, 14 * dt);
+        }
+
+        const prevPy = exp.py;
+        exp.vy -= 1420 * dt;
+        exp.px = Math.max(36, Math.min(EXP_WORLD_W - 44, exp.px + exp.vx * dt));
+        exp.py += exp.vy * dt;
+        exp.onGround = false;
+        if (exp.vy <= 0) {
+          for (const pl of exp.plats) {
+            if (exp.px >= pl.x - 16 && exp.px <= pl.x + pl.w + 16 && prevPy >= pl.y - 6 && exp.py <= pl.y) {
+              exp.py = pl.y; exp.vy = 0; exp.onGround = true; exp.jumpsLeft = 2; break;
+            }
+          }
+        }
+        if (exp.py <= 0) { exp.py = 0; exp.vy = 0; exp.onGround = true; exp.jumpsLeft = 2; }
+        for (const cu of exp.currents) {
+          if (Math.abs(exp.px - (cu.x + cu.w * 0.5)) < cu.w * 0.52 && exp.py < 230) {
+            exp.vy = Math.min(550, exp.vy + 2000 * dt);
+            exp.jumpsLeft = 2;
+          }
+        }
+        const wantCam = Math.max(0, Math.min(EXP_WORLD_W - W, exp.px - W * 0.36));
+        exp.camX += (wantCam - exp.camX) * Math.min(1, 8.5 * dt);
+        exp.allyX += (exp.px - exp.facing * 68 - exp.allyX) * Math.min(1, 5 * dt);
+        exp.allyY += (exp.py + 78 + Math.sin(elapsed * 3.4) * 11 - exp.allyY) * Math.min(1, 5 * dt);
+
+        let zIdx = 0;
+        for (let i = EXP_ZONES.length - 1; i >= 0; i--) {
+          if (exp.px >= EXP_ZONES[i].x0 - 40) { zIdx = i; break; }
+        }
+        if (zIdx !== exp.zoneIdx) {
+          exp.zoneIdx = zIdx;
+          const z = EXP_ZONES[zIdx];
+          showWaveBanner(`LV ${z.lv} · ${z.name}`);
+          exp.chat = { who: zIdx % 2 === 1 ? 'CHILDE' : 'SKIRK', text: z.line, t: 3.6 };
+          syncExpHud();
+        }
+        for (const g of exp.gates) {
+          if (!g.on && Math.abs(exp.px - g.x) < 48 && exp.py < 95) {
+            g.on = true; exp.cpX = g.x; exp.hp = Math.min(exp.maxHp, exp.hp + 1);
+            score += 220; absorbedRifts++;
+            emitBurst(g.x - exp.camX, groundY - 54, '#c084fc', 16);
+            hub.spawnPop(uiLayer, g.x - exp.camX, groundY - 94, 'RIFT ANCHOR +220', '#d8b4fe', 16);
+            syncExpHud(); syncHud();
+          }
+        }
+        for (const rl of exp.relics) {
+          if (!rl.open && Math.abs(exp.px - rl.x) < 48 && Math.abs(exp.py - rl.y) < 52) {
+            rl.open = true; exp.relics++; combo++; maxCombo = Math.max(maxCombo, combo);
+            score += rl.pts;
+            playGiUi('open', 0.28, 1.24);
+            emitBurst(rl.x - exp.camX, groundY - rl.y - 24, '#7dd3fc', 20);
+            hub.spawnPop(uiLayer, rl.x - exp.camX, groundY - rl.y - 60, `RELIQUARY +${rl.pts}`, '#7dd3fc', 18);
+            syncExpHud(); syncHud();
+          }
+        }
+        for (const it of exp.items) {
+          if (it.got) continue;
+          if (Math.abs(exp.px - it.x) < 40 && Math.abs((exp.py + 34) - it.y) < 42) {
+            it.got = true;
+            const sx = it.x - exp.camX, sy = groundY - it.y;
+            if (it.kind === 'crystal') {
+              exp.crystals++; combo++; maxCombo = Math.max(maxCombo, combo);
+              score += 280; absorbedRifts++;
+              playGiUi('type', 0.22, 1.32);
+              emitBurst(sx, sy, '#c084fc', 14);
+              hub.spawnPop(uiLayer, sx, sy - 16, 'VOID CRYSTAL +280', '#e9d5ff', 15);
+            } else if (it.kind === 'heal') {
+              exp.hp = Math.min(exp.maxHp, exp.hp + 1); score += 110;
+              emitBurst(sx, sy, '#7dd3fc', 12);
+              hub.spawnPop(uiLayer, sx, sy - 16, 'HYDRO ESSENCE +1', '#7dd3fc', 14);
+            } else {
+              score += 55; emitBurst(sx, sy, '#bae6fd', 6);
+            }
+            syncExpHud(); syncHud();
+          }
+        }
+
+        const scx = exp.px + exp.facing * 58, scy = exp.py + 36;
+        exp.mobs.forEach((m, mi) => {
+          if (!m.alive) return;
+          if (m.hitT > 0) m.hitT = Math.max(0, m.hitT - dt);
+          m.x += m.vx * dt;
+          if (m.x < m.minX) { m.x = m.minX; m.vx = Math.abs(m.vx); }
+          if (m.x > m.maxX) { m.x = m.maxX; m.vx = -Math.abs(m.vx); }
+          const bob = Math.sin(elapsed * 4.5 + m.ph) * 10 + 10;
+          if (exp.slashT > 0 && !exp.slashHits.has(mi) && Math.abs(scx - m.x) < 66 && Math.abs(scy - (bob + 28)) < 56) {
+            exp.slashHits.add(mi); m.hp--; m.hitT = 0.2;
+            m.x = Math.max(m.minX, Math.min(m.maxX, m.x + exp.facing * 28));
+            const sx = m.x - exp.camX, sy = groundY - bob - 32;
+            emitBurst(sx, sy, '#7dd3fc', 10);
+            if (m.hp <= 0) {
+              m.alive = false; exp.defeated++; combo++; maxCombo = Math.max(maxCombo, combo);
+              const pts = m.pts + Math.min(140, combo * 14);
+              score += pts; totalDmg += 24500;
+              emitBurst(sx, sy, '#c084fc', 18);
+              hub.spawnPop(uiLayer, sx, sy - 18, `+${pts}`, '#7dd3fc', 17);
+              syncHud();
+            }
+            return;
+          }
+          if (Math.abs(exp.px - m.x) < 34 && Math.abs(exp.py - bob) < 40) {
+            if (exp.vy < -60 && exp.py > bob + 12) {
+              exp.vy = 480; exp.jumpsLeft = 2; m.hp -= 2; m.hitT = 0.22;
+              if (m.hp <= 0) {
+                m.alive = false; exp.defeated++; combo++; maxCombo = Math.max(maxCombo, combo);
+                score += m.pts + 50;
+                emitBurst(m.x - exp.camX, groundY - bob - 32, '#c084fc', 16);
+                hub.spawnPop(uiLayer, m.x - exp.camX, groundY - bob - 50, `PLUNGE +${m.pts + 50}`, '#d8b4fe', 16);
+                syncHud();
+              }
+            } else if (exp.dashT <= 0) {
+              hitExpPlayer(exp.px < m.x ? -1 : 1);
+            }
+          }
+        });
+
+        const b = exp.boss;
+        if (b && b.alive && exp.camX > 3420) {
+          if (b.hitT > 0) b.hitT = Math.max(0, b.hitT - dt);
+          b.hopCd -= dt;
+          if (b.y <= 0 && b.hopCd <= 0) {
+            b.vy = 540;
+            b.vx = (exp.px < b.x ? -1 : 1) * (148 + (1 - b.hp / b.maxHp) * 95);
+            b.hopCd = 1.75 - (1 - b.hp / b.maxHp) * 0.5;
+            playShatter('subDrop', 0.22, 1.15);
+          }
+          b.vy -= 1200 * dt;
+          b.x = Math.max(b.minX, Math.min(b.maxX, b.x + b.vx * dt));
+          b.y += b.vy * dt;
+          if (b.y <= 0) { b.y = 0; b.vy = 0; b.vx *= 0.85; }
+          if (exp.slashT > 0 && !exp.slashHits.has('boss') && Math.abs(scx - b.x) < 88 && Math.abs(scy - (b.y + 54)) < 80) {
+            exp.slashHits.add('boss'); b.hp--; b.hitT = 0.2;
+            combo++; maxCombo = Math.max(maxCombo, combo); score += 110; totalDmg += 42000;
+            emitBurst(b.x - exp.camX, groundY - b.y - 54, '#c084fc', 12);
+            syncExpHud(); syncHud();
+          }
+          if (b.alive && Math.abs(exp.px - b.x) < 56 && Math.abs(exp.py - b.y) < 62) {
+            if (exp.vy < -60 && exp.py > b.y + 28) {
+              exp.vy = 550; exp.jumpsLeft = 2; b.hp -= 2; b.hitT = 0.22; score += 160;
+              syncExpHud(); syncHud();
+            } else if (exp.dashT <= 0) {
+              hitExpPlayer(exp.px < b.x ? -1 : 1);
+            }
+          }
+          if (b.hp <= 0 && b.alive) {
+            b.alive = false; exp.goalOpen = true;
+            const bonus = 1600 + exp.crystals * 120 + exp.hp * 140;
+            score += bonus; shatterFlash = 0.45;
+            playShatter('shatter', 0.4, 1.0);
+            emitBurst(b.x - exp.camX, groundY - 60, '#c084fc', 36);
+            hub.spawnPop(uiLayer, b.x - exp.camX, groundY - 122, `SOVEREIGN SEVERED! +${bonus}`, '#e9d5ff', 22);
+            exp.chat = { who: 'SKIRK', text: 'Adequate. Step into the Abyssal Gate.', t: 5.0 };
+            syncExpHud(); syncHud();
+          }
+        }
+        for (let i = exp.trails.length - 1; i >= 0; i--) {
+          exp.trails[i].life -= dt * 5;
+          if (exp.trails[i].life <= 0) exp.trails.splice(i, 1);
+        }
+        if (exp.goalOpen && exp.px >= exp.goalX - 55) {
+          score += Math.round(Math.max(0, timeLeft) * 20);
+          finishGame('VICTORY');
+        }
+      }
+
+      function drawExpSprite(im, cx, bottomY, sz, flipX = false, flash = false) {
+        fx.save();
+        fx.translate(cx, bottomY - sz * 0.5);
+        if (flipX) fx.scale(-1, 1);
+        if (flash) fx.filter = 'brightness(2.2)';
+        if (im && im.complete && im.naturalWidth > 0) {
+          fx.drawImage(im, -sz * 0.5, -sz * 0.5, sz, sz);
+        } else {
+          fx.fillStyle = '#c084fc';
+          fx.beginPath(); fx.arc(0, 0, sz * 0.34, 0, Math.PI * 2); fx.fill();
+        }
+        fx.restore();
+      }
+
+      function drawExpedition() {
+        if (!exp) return;
+        const groundY = H - 108, camX = exp.camX;
+        const z = EXP_ZONES[exp.zoneIdx] || EXP_ZONES[0];
+
+        // Distant Primordial Narwhal silhouette drifting across the cosmic sky
+        const nwX = W * 0.72 - (camX * 0.08) % (W * 0.8);
+        fx.save();
+        fx.globalAlpha = 0.22;
+        drawExpSprite(expImgs.narwhal, nwX, groundY - 220 + Math.sin(elapsed * 0.9) * 16, 210, true);
+        fx.restore();
+
+        // Cosmic abyssal silhouettes
+        fx.fillStyle = 'rgba(10, 14, 34, 0.52)';
+        fx.beginPath(); fx.moveTo(0, groundY);
+        for (let sx = -40; sx <= W + 80; sx += 80) {
+          const wx = sx + camX * 0.25;
+          fx.lineTo(sx, groundY - 64 - Math.sin(wx * 0.004) * 34 - Math.cos(wx * 0.011) * 18);
+        }
+        fx.lineTo(W, H); fx.lineTo(0, H); fx.closePath(); fx.fill();
+
+        // Primordial Sea updraft currents
+        for (const cu of exp.currents) {
+          const ux = cu.x - camX;
+          if (ux < -100 || ux > W + 100) continue;
+          const cg = fx.createLinearGradient(0, groundY - 240, 0, groundY);
+          cg.addColorStop(0, 'rgba(192,132,252,0)');
+          cg.addColorStop(1, 'rgba(125,211,252,0.3)');
+          fx.fillStyle = cg; fx.fillRect(ux, groundY - 240, cu.w, 240);
+          fx.strokeStyle = 'rgba(192,132,252,0.72)'; fx.lineWidth = 2;
+          for (let k = 0; k < 3; k++) {
+            const ry = groundY - ((elapsed * 155 + k * 78) % 220);
+            fx.beginPath(); fx.ellipse(ux + cu.w * 0.5, ry, cu.w * 0.38, 6, 0, 0, Math.PI * 2); fx.stroke();
+          }
+        }
+
+        // Bold inked Abyssal stone floor
+        fx.fillStyle = z.body; fx.fillRect(0, groundY + 10, W, H - groundY);
+        fx.fillStyle = z.top; fx.fillRect(0, groundY, W, 12);
+        fx.strokeStyle = z.rim; fx.lineWidth = 3;
+        fx.beginPath(); fx.moveTo(0, groundY); fx.lineTo(W, groundY); fx.stroke();
+
+        // Floating crystalline platforms
+        for (const pl of exp.plats) {
+          const sx = pl.x - camX;
+          if (sx + pl.w < -20 || sx > W + 20) continue;
+          const sy = groundY - pl.y;
+          fx.save();
+          fx.fillStyle = z.body; fx.strokeStyle = z.top; fx.lineWidth = 2.4;
+          fx.beginPath(); fx.roundRect(sx, sy, pl.w, pl.h, 8); fx.fill(); fx.stroke();
+          fx.fillStyle = z.top; fx.globalAlpha = 0.65;
+          fx.beginPath(); fx.roundRect(sx + 2, sy + 2, pl.w - 4, 5, 4); fx.fill();
+          fx.restore();
+        }
+
+        // Rift Anchor Checkpoints
+        for (const g of exp.gates) {
+          const sx = g.x - camX;
+          if (sx < -70 || sx > W + 70) continue;
+          fx.save();
+          fx.strokeStyle = g.on ? '#c084fc' : 'rgba(255,255,255,0.36)';
+          fx.lineWidth = 3.5;
+          fx.beginPath(); fx.ellipse(sx, groundY - 46, 18, 34, 0, 0, Math.PI * 2); fx.stroke();
+          if (g.on) {
+            fx.fillStyle = 'rgba(192,132,252,0.32)'; fx.fill();
+          }
+          fx.fillStyle = g.on ? '#e9d5ff' : '#cbd5e1';
+          fx.font = '800 9px monospace'; fx.textAlign = 'center';
+          fx.fillText(g.on ? 'ANCHORED' : 'RIFT', sx, groundY - 88);
+          fx.restore();
+        }
+
+        // Finish Portal Gate
+        const gx = exp.goalX - camX;
+        if (gx > -120 && gx < W + 120) {
+          fx.save();
+          fx.strokeStyle = exp.goalOpen ? '#7dd3fc' : 'rgba(192,132,252,0.45)';
+          fx.lineWidth = 7;
+          fx.beginPath(); fx.ellipse(gx, groundY - 72, 34, 66, 0, 0, Math.PI * 2); fx.stroke();
+          if (exp.goalOpen) { fx.fillStyle = 'rgba(125,211,252,0.28)'; fx.fill(); }
+          fx.fillStyle = '#e0f2fe'; fx.font = '900 10px monospace'; fx.textAlign = 'center';
+          fx.fillText(exp.goalOpen ? 'ENTER ABYSS GATE' : 'DEFEAT HERALD', gx, groundY - 150);
+          fx.restore();
+        }
+
+        // Primordial Reliquary Chests
+        for (const rl of exp.relics) {
+          const sx = rl.x - camX;
+          if (sx < -60 || sx > W + 60) continue;
+          const sy = groundY - rl.y;
+          fx.save();
+          fx.globalAlpha = rl.open ? 0.35 : 1;
+          fx.fillStyle = '#1e1b4b'; fx.strokeStyle = '#7dd3fc'; fx.lineWidth = 2.6;
+          fx.beginPath(); fx.roundRect(sx - 20, sy - 30, 40, 28, 6); fx.fill(); fx.stroke();
+          fx.fillStyle = '#c084fc';
+          fx.beginPath(); fx.moveTo(sx, sy - 23); fx.lineTo(sx + 7, sy - 16); fx.lineTo(sx, sy - 9); fx.lineTo(sx - 7, sy - 16); fx.closePath(); fx.fill();
+          fx.restore();
+        }
+
+        // Void Crystals, Starlight Shards & Hydro Heal Orbs
+        for (const it of exp.items) {
+          if (it.got) continue;
+          const sx = it.x - camX;
+          if (sx < -40 || sx > W + 40) continue;
+          const sy = groundY - it.y + Math.sin(elapsed * 4 + it.ph) * 6;
+          fx.save();
+          if (it.kind === 'crystal') {
+            fx.fillStyle = '#d8b4fe'; fx.strokeStyle = '#ffffff'; fx.lineWidth = 2;
+            fx.beginPath();
+            fx.moveTo(sx, sy - 17); fx.lineTo(sx + 11, sy); fx.lineTo(sx, sy + 17); fx.lineTo(sx - 11, sy);
+            fx.closePath(); fx.fill(); fx.stroke();
+          } else if (it.kind === 'heal') {
+            drawExpSprite(expImgs.slime, sx, sy + 14, 30);
+          } else {
+            fx.fillStyle = '#7dd3fc';
+            fx.beginPath(); fx.arc(sx, sy, 6, 0, Math.PI * 2); fx.fill();
+          }
+          fx.restore();
+        }
+
+        // Enemies
+        for (const m of exp.mobs) {
+          if (!m.alive) continue;
+          const sx = m.x - camX;
+          if (sx < -80 || sx > W + 80) continue;
+          const bob = Math.sin(elapsed * 4.5 + m.ph) * 10 + 10;
+          drawExpSprite(expImgs[m.kind] || expImgs.whelpRock, sx, groundY - bob + 4, m.sz, m.vx < 0, m.hitT > 0);
+          if (m.hp < m.maxHp) {
+            fx.fillStyle = 'rgba(0,0,0,0.65)'; fx.fillRect(sx - 20, groundY - bob - m.sz - 8, 40, 5);
+            fx.fillStyle = '#c084fc'; fx.fillRect(sx - 19, groundY - bob - m.sz - 7, 38 * (m.hp / m.maxHp), 3);
+          }
+        }
+
+        // Abyss Herald Sovereign Mini-Boss
+        const b = exp.boss;
+        if (b && b.alive) {
+          const bx = b.x - camX;
+          if (bx > -140 && bx < W + 140) {
+            drawExpSprite(expImgs.herald, bx, groundY - b.y + 8, b.sz, b.vx < 0, b.hitT > 0);
+          }
+        }
+
+        // Phase dash trails
+        for (const tr of exp.trails) {
+          fx.save(); fx.globalAlpha = tr.life * 0.38; fx.fillStyle = '#c084fc';
+          fx.beginPath(); fx.arc(tr.x - camX, groundY - tr.y - 36, 28, 0, Math.PI * 2); fx.fill();
+          fx.restore();
+        }
+
+        // Floating Tartaglia (Childe) companion!
+        const ax = exp.allyX - camX, ay = groundY - exp.allyY;
+        fx.save();
+        fx.beginPath(); fx.arc(ax, ay - 16, 20, 0, Math.PI * 2); fx.clip();
+        if (expImgs.childe && expImgs.childe.complete && expImgs.childe.naturalWidth > 0) {
+          fx.drawImage(expImgs.childe, ax - 20, ay - 36, 40, 40);
+        }
+        fx.restore();
+        fx.strokeStyle = '#60a5fa'; fx.lineWidth = 2.6;
+        fx.beginPath(); fx.arc(ax, ay - 16, 20, 0, Math.PI * 2); fx.stroke();
+
+        // Playable Skirk character medallion + Azurelight sword + cosmic scarf!
+        const sx = exp.px - camX, sy = groundY - exp.py;
+        const bob = exp.onGround && Math.abs(exp.vx) > 25 ? Math.abs(Math.sin(elapsed * 14)) * 5 : 0;
+        fx.save();
+        if (exp.invuln > 0 && Math.floor(elapsed * 18) % 2 === 0) fx.globalAlpha = 0.5;
+        // Flowing cosmic void ribbon cape
+        fx.fillStyle = '#4c1d95'; fx.strokeStyle = '#c084fc'; fx.lineWidth = 2;
+        fx.beginPath();
+        fx.moveTo(sx - exp.facing * 8, sy - 28 - bob);
+        fx.quadraticCurveTo(sx - exp.facing * 36, sy - 20 - bob + Math.sin(elapsed * 9) * 6, sx - exp.facing * 44, sy - 6 - bob);
+        fx.lineTo(sx - exp.facing * 12, sy - 14 - bob); fx.closePath(); fx.fill(); fx.stroke();
+        fx.fillStyle = '#0f172a'; fx.strokeStyle = '#7dd3fc'; fx.lineWidth = 2.2;
+        fx.beginPath(); fx.roundRect(sx - 14, sy - 34 - bob, 28, 22, 8); fx.fill(); fx.stroke();
+        // Official Skirk portrait medallion
+        const avY = sy - 54 - bob;
+        fx.save();
+        fx.beginPath(); fx.arc(sx, avY, 27, 0, Math.PI * 2); fx.clip();
+        if (expImgs.skirk && expImgs.skirk.complete && expImgs.skirk.naturalWidth > 0) {
+          fx.translate(sx, avY); if (exp.facing < 0) fx.scale(-1, 1);
+          fx.drawImage(expImgs.skirk, -27, -27, 54, 54);
+        }
+        fx.restore();
+        fx.strokeStyle = '#c084fc'; fx.lineWidth = 3.2;
+        fx.beginPath(); fx.arc(sx, avY, 27, 0, Math.PI * 2); fx.stroke();
+        // Azurelight sword swing + Cryo-Void crescent arc
+        fx.save();
+        fx.translate(sx + exp.facing * 20, sy - 34 - bob);
+        fx.scale(exp.facing, 1);
+        fx.rotate(exp.slashT > 0 ? (-1.35 + (1 - exp.slashT / 0.22) * 2.65) : -0.3);
+        if (expImgs.sword && expImgs.sword.complete && expImgs.sword.naturalWidth > 0) {
+          fx.drawImage(expImgs.sword, -6, -46, 46, 46);
+        }
+        fx.restore();
+        if (exp.slashT > 0) {
+          const p = exp.slashT / 0.22;
+          fx.save();
+          fx.translate(sx + exp.facing * 22, sy - 38 - bob); fx.scale(exp.facing, 1);
+          fx.strokeStyle = `rgba(192,132,252,${p.toFixed(2)})`; fx.lineWidth = 11 * p; fx.lineCap = 'round';
+          fx.beginPath(); fx.arc(0, 0, 56, -1.15, 0.98); fx.stroke();
+          fx.strokeStyle = `rgba(125,211,252,${p.toFixed(2)})`; fx.lineWidth = 4.5 * p;
+          fx.beginPath(); fx.arc(0, 0, 60, -0.95, 0.8); fx.stroke();
+          fx.restore();
+        }
+        fx.restore();
+
+        // Master–Disciple comic dialogue bubble
+        if (exp.chat && exp.chat.t > 0) {
+          const txt = `${exp.chat.who}: ${exp.chat.text}`;
+          const clip = txt.length > 46 ? txt.slice(0, 45) + '...' : txt;
+          fx.save();
+          fx.font = '700 10.5px system-ui, sans-serif';
+          const tw = Math.min(280, fx.measureText(clip).width + 22);
+          const bx = Math.max(12, Math.min(W - tw - 12, (exp.chat.who === 'CHILDE' ? ax : sx) - tw * 0.5));
+          const by = Math.max(74, (exp.chat.who === 'CHILDE' ? ay - 62 : sy - 118));
+          fx.globalAlpha = Math.min(1, exp.chat.t * 2);
+          fx.fillStyle = 'rgba(12, 18, 38, 0.94)';
+          fx.strokeStyle = exp.chat.who === 'CHILDE' ? '#60a5fa' : '#c084fc'; fx.lineWidth = 2.2;
+          fx.beginPath(); fx.roundRect(bx, by, tw, 29, 10); fx.fill(); fx.stroke();
+          fx.fillStyle = '#e0f2fe'; fx.textAlign = 'center'; fx.textBaseline = 'middle';
+          fx.fillText(clip, bx + tw * 0.5, by + 14.5);
+          fx.restore();
+        }
+      }
 
       function emitBurst(x, y, col, n = 14) {
         for (let i = 0; i < n; i++) {
@@ -641,18 +1300,28 @@
       }
 
       function configureModeChrome() {
+        const isExp = mode === 'expedition';
         supportsBar.hidden = mode !== 'throw';
         burstBtn.hidden = mode !== 'rift';
+        if (skillsDock) skillsDock.hidden = isExp;
+        if (casterImg) casterImg.hidden = isExp;
+        if (expHud) expHud.hidden = !isExp;
+        if (expPad) expPad.hidden = !isExp || !running;
+        if (expBossEl) expBossEl.hidden = true;
         skX = mode === 'throw' ? 0.16 : 0.50;
         skFacing = 1;
         syncCasterTransform();
         hintEl.textContent = mode === 'throw'
-          ? 'A/D move · SHIFT Void Step (dodge crimson rings!) · Click or Drag to fling · [1/2/3] Support · [E] Flash · [C] Lance · [Q] Ruin Ult'
-          : 'A/D move · Swipe/Click to Void-Slash foes · Absorb 3D Void Rifts · SHIFT Perfect Evade · [E] Flash · [C] Lance · [Q/Space] Ruin Ult';
+          ? 'HOLD & DRAG to aim parabolic arc + charge (+35% overcharge!) · Release to fling · Tartaglia bounces! · [1/2/3] Support · [E/C/Q] Skills'
+          : (isExp
+            ? 'A / D Move · W / SPACE Double-Jump · J / Click Azurelight Slash · SHIFT / E Rift Phase · Collect 12 Void Crystals & defeat Abyss Herald!'
+            : 'A/D move · Swipe/Click to Void-Slash foes · Absorb 3D Void Rifts · SHIFT Perfect Evade · [E] Flash · [C] Lance · [Q/Space] Ruin Ult');
       }
 
       function renderStartPanel(endSummary = null) {
         screenEl.hidden = false;
+        if (expPad) expPad.hidden = true;
+        if (expBossEl) expBossEl.hidden = true;
         const best = hub.getBest(BEST_KEY(mode), 0);
         panelEl.innerHTML = '';
 
@@ -660,7 +1329,7 @@
         h.style.cssText = 'margin:0;font-size:clamp(1.38rem,2.4vw,1.95rem);color:#eef8ff;letter-spacing:.02em';
         h.textContent = endSummary
           ? `${endSummary.banner} · ${Math.round(score).toLocaleString()} PTS`
-          : (mode === 'throw' ? 'Unlimited Throwing Simulation' : 'Havoc: Ruin — Void Slash');
+          : (mode === 'throw' ? 'Unlimited Throwing Simulation' : (mode === 'expedition' ? 'Abyss Expedition · Skirk & Childe' : 'Havoc: Ruin — Void Slash'));
         panelEl.appendChild(h);
 
         const p = document.createElement('p');
@@ -668,9 +1337,23 @@
         p.textContent = endSummary
           ? `${endSummary.detail} · Best: ${best.toLocaleString()} · Toggle EN/JP voice anytime in the top bar.`
           : (mode === 'throw'
-            ? 'Move Skirk with A/D, dodge crimson Abyss rings with SHIFT (Void Step), and fling official Hydro Slimes, Tartaglia, and the All-Devouring Narwhal. Unleash [E] Seven-Phase Flash, [C] Abyssal Lance, and [Q] Havoc: Ruin with live in-game talent cut-ins and EN/JP voice.'
-            : 'Glide across the 3D Primordial Sea and Void-Slash waves of Rifthounds and Abyss Heralds. Absorb spinning 3D Void Rifts with SHIFT or [C] Abyssal Lance to charge [Q] Havoc: Ruin.');
+            ? 'Official v5.7 Event Edition: Hold & drag for a dotted parabolic arc + overcharged impact blast ring! Tartaglia ricochet-bounces between foes, Narwhal unleashes a secondary void chain wave, and your MVP throwable is crowned on the D–S result plate.'
+            : (mode === 'expedition'
+              ? 'Classic side-scrolling Abyss exploration! Traverse Deep Rift Shelf, Primordial Tide, Sunken Constellation & Narwhal Maw alongside Tartaglia. Slash with Azurelight, double-jump Primordial currents, collect 12 Void Crystals & sever the Abyss Herald Sovereign.'
+              : 'Glide across the 3D Primordial Sea and Void-Slash waves of Rifthounds and Abyss Heralds. Absorb spinning 3D Void Rifts with SHIFT or [C] Abyssal Lance to charge [Q] Havoc: Ruin.'));
         panelEl.appendChild(p);
+
+        if (endSummary && mode === 'throw') {
+          const mvp = getMvpSupport();
+          const mvpRow = document.createElement('div');
+          mvpRow.className = 'mg-sk-mvp';
+          const mImg = hub.makeImg(mvp.spec.sprite, mvp.spec.name);
+          mvpRow.appendChild(mImg);
+          const mTxt = document.createElement('div');
+          mTxt.innerHTML = `<small>MVP THROWABLE · ${endSummary.tier || 'S'}-RANK PLATE</small><strong>${mvp.spec.name}</strong><span>${mvp.stats.throws} Throws · ${mvp.stats.hits} Hits · ${mvp.stats.kills} Defeated</span>`;
+          mvpRow.appendChild(mTxt);
+          panelEl.appendChild(mvpRow);
+        }
 
         // Compact 3-column horizontal card grid (uses official animated v5.7 GIFs — never overflows!)
         const grid = document.createElement('div');
@@ -685,6 +1368,23 @@
             const body = document.createElement('div');
             body.className = 'mg-sk-gif-card__body';
             body.innerHTML = `<strong>${s.name}</strong><small>${s.tag}</small>`;
+            card.append(media, body);
+            grid.appendChild(card);
+          });
+        } else if (mode === 'expedition') {
+          [
+            { name: 'Skirk · Azurelight', tag: 'SLASH & PHASE DASH', urls: ART.azurelight },
+            { name: 'Tartaglia Ally',     tag: 'COSMIC SIDEKICK',    urls: ART.gifChilde },
+            { name: 'Abyss Herald Boss',  tag: 'LV 4 NARWHAL MAW',   urls: ART.heraldWater }
+          ].forEach((pr) => {
+            const card = document.createElement('div');
+            card.className = 'mg-sk-gif-card';
+            const media = document.createElement('div');
+            media.className = 'mg-sk-gif-card__media';
+            media.appendChild(hub.makeImg(pr.urls, pr.name));
+            const body = document.createElement('div');
+            body.className = 'mg-sk-gif-card__body';
+            body.innerHTML = `<strong>${pr.name}</strong><small>${pr.tag}</small>`;
             card.append(media, body);
             grid.appendChild(card);
           });
@@ -984,7 +1684,8 @@
         wrap.appendChild(orb);
         bbLayer.appendChild(wrap);
 
-        const pr = { x: ox, y: oy, z: -2.0, vx, vy, vz: -2.6, spec, el: wrap, rot: 0 };
+        const pr = { x: ox, y: oy, z: -2.0, vx, vy, vz: -2.6, spec, el: wrap, rot: 0, charge: throwCharge };
+        if (supStats[spec.id]) supStats[spec.id].throws++;
         const aura3d = make3DProjAura(spec);
         if (aura3d) projMeshMap.set(pr, aura3d);
         projectiles.push(pr);
@@ -1006,16 +1707,27 @@
 
       function startGame() {
         clearEntities();
+        resetSupStats();
+        throwCharge = 0;
         score = 0; totalDmg = 0; combo = 0; maxCombo = 0; kills = 0; wave = 1; skLevel = 1;
         if (lvEl) lvEl.textContent = 'LV 1';
         absorbedRifts = 0; perfectEvades = 0;
-        timeLeft = mode === 'throw' ? 40 : 45;
+        timeLeft = mode === 'throw' ? 40 : (mode === 'expedition' ? 150 : 45);
         narwhalCharges = 2; hitsForWhale = 0; subtlety = 0;
         cdDash = 0; cdE = 0; cdC = 0; hazardCd = 7.8;
         activeSup = 'slime';
         running = true;
         screenEl.hidden = true;
         configureModeChrome();
+        if (mode === 'expedition') {
+          buildExpWorld();
+          if (expPad) expPad.hidden = false;
+          syncHud();
+          showWaveBanner('LV 1 · DEEP RIFT SHELF');
+          playGiUi('open', 0.30, 1.0);
+          triggerSkirkVo('skill', { force: true });
+          return;
+        }
         for (let i = 0; i < (mode === 'throw' ? 4 : 3); i++) {
           spawnEnemy(mode === 'throw' ? (-0.6 + i * 3.1) : null);
         }
@@ -1026,25 +1738,34 @@
         triggerSkirkVo('skill', { force: true });
       }
 
-      function finishGame() {
+      function finishGame(expOutcome = null) {
         running = false;
         const nb = hub.setBest(BEST_KEY(mode), score);
         const simTier = throwingSimTier(score);
         if (score > 0) {
-          hub.recordScore('skirk', mode, Math.round(score), {
+          // Schema-safe Supabase mode: map 'expedition' -> 'rift' with submode metadata
+          const dbMode = mode === 'expedition' ? 'rift' : mode;
+          hub.recordScore('skirk', dbMode, Math.round(score), {
             combo: maxCombo,
-            meta: { rank: mode === 'throw' ? simTier.tier : rankFor(maxCombo).lbl, wave, lv: skLevel, rifts: absorbedRifts, evades: perfectEvades }
+            meta: mode === 'expedition' && exp
+              ? { submode: 'expedition', crystals: exp.crystals, relics: exp.relics, outcome: expOutcome || 'TIME' }
+              : { rank: mode === 'throw' ? simTier.tier : rankFor(maxCombo).lbl, wave, lv: skLevel, rifts: absorbedRifts, evades: perfectEvades, mvp: mode === 'throw' ? getMvpSupport().spec.id : undefined }
           });
         }
         triggerSkirkVo('victory', { force: true });
         syncHud();
         renderStartPanel({
+          tier: simTier.tier,
           banner: mode === 'throw'
             ? `TIER ${simTier.tier} · ${simTier.title.toUpperCase()}`
-            : (score > 0 && Math.round(score) >= nb ? 'NEW RECORD' : 'TRIAL COMPLETE'),
+            : (mode === 'expedition'
+              ? (expOutcome === 'VICTORY' ? 'ABYSS GATE CLEARED' : (expOutcome === 'KO' ? 'CONSUMED BY RIFT' : 'EXPEDITION COMPLETE'))
+              : (score > 0 && Math.round(score) >= nb ? 'NEW RECORD' : 'TRIAL COMPLETE')),
           detail: mode === 'throw'
             ? `“${simTier.quote}” — Skirk · Score ${Math.round(score)} · LV ${skLevel} · Max Combo ${maxCombo}× · Rifts ${absorbedRifts} · Evades ${perfectEvades}`
-            : `Rank ${rankFor(maxCombo).lbl} · LV ${skLevel} · Wave ${wave} · Max Combo ${maxCombo}× · Rifts ${absorbedRifts} · Cryo DMG ${(totalDmg / 1000).toFixed(0)}k`
+            : (mode === 'expedition' && exp
+              ? `Skirk & Childe · Crystals ${exp.crystals}/12 · Relics ${exp.relics}/4 · Foes ${exp.defeated} · Max Combo ${maxCombo}×`
+              : `Rank ${rankFor(maxCombo).lbl} · LV ${skLevel} · Wave ${wave} · Max Combo ${maxCombo}× · Rifts ${absorbedRifts} · Cryo DMG ${(totalDmg / 1000).toFixed(0)}k`)
         });
       }
 
@@ -1092,12 +1813,14 @@
       }
 
       const onDown = (e) => {
-        if (!running || e.target.closest('button, input, .mg-screen, .mg-skill-dock, .mg-sk-supports, .mg-lb-drawer')) return;
+        if (!running || e.target.closest('button, input, .mg-screen, .mg-skill-dock, .mg-sk-supports, .mg-sk-exp-pad, .mg-lb-drawer')) return;
+        if (mode === 'expedition') { expSlash(); return; }
         if (e.button === 2) { e.preventDefault(); castVoidStep(); return; }
         const r = viewport.getBoundingClientRect();
         dragX = e.clientX - r.left;
         dragY = e.clientY - r.top;
         dragging = true;
+        throwCharge = 0;
         if (mode === 'throw') {
           casterImg.classList.add('is-charging');
           skFacing = dragX >= skX * W ? 1 : -1;
@@ -1116,13 +1839,21 @@
         dragging = false;
         if (running && mode === 'throw') launchSupport(dragX, dragY);
         else casterImg.classList.remove('is-charging');
+        throwCharge = 0;
       };
-      const onCtxMenu = (e) => { if (running) { e.preventDefault(); castVoidStep(); } };
+      const onCtxMenu = (e) => { if (running) { e.preventDefault(); if (mode === 'expedition') expDash(); else castVoidStep(); } };
       const onKeyDown = (e) => {
         if (e.target && e.target.tagName === 'INPUT') return;
         const k = e.key.toLowerCase();
         keys[k] = true;
         if (!running || e.repeat) return;
+        if (mode === 'expedition') {
+          if (k === ' ' || k === 'w' || k === 'arrowup') { e.preventDefault(); expJump(); }
+          else if (k === 'j' || k === 'x' || k === 'f') { e.preventDefault(); expSlash(); }
+          else if (k === 'shift' || k === 'e' || k === 'k') { e.preventDefault(); expDash(); }
+          else if (k === 'arrowleft' || k === 'arrowright') e.preventDefault();
+          return;
+        }
         if (k === 'shift') { e.preventDefault(); castVoidStep(); return; }
         if (k === 'e') { e.preventDefault(); castSevenPhaseFlash(); return; }
         if (k === 'c') { e.preventDefault(); castAbyssalLance(); return; }
@@ -1245,28 +1976,41 @@
           fx.beginPath(); fx.ellipse(af.x, af.y, 44, 92, 0, 0, Math.PI * 2); fx.fill();
         }
 
+        if (mode === 'expedition' && !exp) buildExpWorld();
+        if (running && mode === 'throw' && dragging) {
+          throwCharge = Math.min(1, throwCharge + dt * 1.45);
+        }
+
         if (running) {
           timeLeft -= dt;
-          const totalRound = mode === 'throw' ? 40 : 45;
-          const nextLv = Math.min(5, 1 + Math.floor(Math.max(0, totalRound - timeLeft) / (totalRound / 5)));
-          if (nextLv !== skLevel) {
-            skLevel = nextLv;
-            if (lvEl) lvEl.textContent = `LV ${skLevel}`;
-            const lvNames = ['', 'WHELP PACK', 'LV 2 · RIFTHOUND HUNT', 'LV 3 · ABYSSAL SURGE', 'LV 4 · VOID CONVERGENCE', 'LV 5 · ALL-DEVOURING CLIMAX'];
-            showWaveBanner(lvNames[skLevel] || `LEVEL ${skLevel}`);
-            playGiUi('tab', 0.28, 0.96 + skLevel * 0.05);
-          }
-          if (timeLeft <= 0) { timeLeft = 0; finishGame(); }
-          else {
-            spawnCd -= dt;
-            const cap = Math.min(9, 4 + skLevel);
-            if (spawnCd <= 0 && enemies.length < cap) {
-              spawnEnemy();
-              spawnCd = Math.max(0.46, (mode === 'throw' ? 1.12 : 0.92) - (skLevel - 1) * 0.14);
+          if (mode === 'expedition') {
+            if (timeLeft <= 0) { timeLeft = 0; finishGame('TIME'); }
+            else {
+              updateExpedition(dt);
+              hudTickAccum += dt;
+              if (hudTickAccum >= 0.1) { hudTickAccum = 0; syncHud(); }
             }
+          } else {
+            const totalRound = mode === 'throw' ? 40 : 45;
+            const nextLv = Math.min(5, 1 + Math.floor(Math.max(0, totalRound - timeLeft) / (totalRound / 5)));
+            if (nextLv !== skLevel) {
+              skLevel = nextLv;
+              if (lvEl) lvEl.textContent = `LV ${skLevel}`;
+              const lvNames = ['', 'WHELP PACK', 'LV 2 · RIFTHOUND HUNT', 'LV 3 · ABYSSAL SURGE', 'LV 4 · VOID CONVERGENCE', 'LV 5 · ALL-DEVOURING CLIMAX'];
+              showWaveBanner(lvNames[skLevel] || `LEVEL ${skLevel}`);
+              playGiUi('tab', 0.28, 0.96 + skLevel * 0.05);
+            }
+            if (timeLeft <= 0) { timeLeft = 0; finishGame(); }
+            else {
+              spawnCd -= dt;
+              const cap = Math.min(9, 4 + skLevel);
+              if (spawnCd <= 0 && enemies.length < cap) {
+                spawnEnemy();
+                spawnCd = Math.max(0.46, (mode === 'throw' ? 1.12 : 0.92) - (skLevel - 1) * 0.14);
+              }
 
-            // Telegraphed Abyssal Corrosion ring at Skirk's feet (dodge with SHIFT for Perfect Evade!)
-            hazardCd -= dt;
+              // Telegraphed Abyssal Corrosion ring at Skirk's feet (dodge with SHIFT for Perfect Evade!)
+              hazardCd -= dt;
             if (hazardCd <= 0 && hazards.length < 1) {
               hazardCd = Math.max(4.5, 7.6 - wave * 0.5);
               hazards.push({ x: skX * W, y: H - 96, rad: 68, t: 1.55, maxT: 1.55 });
@@ -1377,17 +2121,62 @@
                 if (exploded) {
                   const radPx = pr.spec.rad * 34;
                   fxRings.push({ x: impactP.x, y: impactP.y, r: 12, maxR: radPx, col: pr.spec.col, life: 1 });
+                  const overcharged = (pr.charge || 0) >= 0.45;
+                  const radEff = radPx * (overcharged ? 1.24 : 1.0);
+                  const dmgEff = Math.round(pr.spec.dmg * (overcharged ? 1.35 : 1.0));
                   emitBurst(impactP.x, impactP.y, pr.spec.col, pr.spec.id === 'narwhal' ? 24 : 12);
-                  shakeT = pr.spec.id === 'narwhal' ? 0.34 : 0.12;
-                  playShatter(pr.spec.id === 'narwhal' ? 'shatter' : 'crack', pr.spec.id === 'narwhal' ? 0.42 : 0.24, 1.15);
-                  let killed = 0;
+                  shakeT = pr.spec.id === 'narwhal' ? 0.34 : (overcharged ? 0.19 : 0.12);
+                  playShatter(pr.spec.id === 'narwhal' ? 'shatter' : 'crack', pr.spec.id === 'narwhal' ? 0.42 : 0.24, overcharged ? 1.28 : 1.15);
+                  let killed = 0, hitCnt = 0;
                   for (let j = enemies.length - 1; j >= 0; j--) {
-                    if (Math.hypot(enemies[j].sx - impactP.x, enemies[j].sy - impactP.y) <= radPx) {
-                      if (damageEnemy(enemies[j], pr.spec.dmg, pr.spec.col, pr.spec.id === 'narwhal' ? 1.8 : 1.0)) {
+                    if (Math.hypot(enemies[j].sx - impactP.x, enemies[j].sy - impactP.y) <= radEff) {
+                      hitCnt++;
+                      if (damageEnemy(enemies[j], dmgEff, pr.spec.col, (pr.spec.id === 'narwhal' ? 1.8 : 1.0) * (overcharged ? 1.25 : 1.0))) {
                         enemies.splice(j, 1); killed++;
                       }
                     }
                   }
+                  if (supStats[pr.spec.id]) {
+                    supStats[pr.spec.id].hits += hitCnt;
+                    supStats[pr.spec.id].kills += killed;
+                  }
+                  // v5.7 Signature: Tartaglia Ricochet Bounce to nearest foe!
+                  if (pr.spec.id === 'childe' && hitCnt > 0 && enemies.length > 0) {
+                    let bestIdx = -1, bestDist = 340;
+                    for (let k = 0; k < enemies.length; k++) {
+                      const d = Math.hypot(enemies[k].sx - impactP.x, enemies[k].sy - impactP.y);
+                      if (d > 24 && d < bestDist) { bestDist = d; bestIdx = k; }
+                    }
+                    if (bestIdx >= 0) {
+                      const bt = enemies[bestIdx];
+                      fxBeams.push({ x1: impactP.x, y1: impactP.y, x2: bt.sx, y2: bt.sy, col: '#60a5fa', life: 0.75 });
+                      fxRings.push({ x: bt.sx, y: bt.sy, r: 8, maxR: 72, col: '#60a5fa', life: 1 });
+                      score += 110;
+                      supStats.childe.hits++;
+                      if (damageEnemy(bt, 3, '#60a5fa', 1.2)) {
+                        enemies.splice(bestIdx, 1);
+                        killed++;
+                        supStats.childe.kills++;
+                      }
+                      hub.spawnPop(uiLayer, bt.sx, bt.sy - 36, 'AGAIN, MASTER?! +110', '#93c5fd', 15);
+                    }
+                  }
+                  // v5.7 Signature: Narwhal Secondary Primordial Chain Burst!
+                  if (pr.spec.id === 'narwhal' && enemies.length > 0) {
+                    fxRings.push({ x: impactP.x, y: impactP.y, r: 24, maxR: radEff * 1.48, col: '#e879f9', life: 1.0 });
+                    let chainHits = 0;
+                    for (let j = enemies.length - 1; j >= 0; j--) {
+                      if (Math.hypot(enemies[j].sx - impactP.x, enemies[j].sy - impactP.y) <= radEff * 1.45) {
+                        chainHits++;
+                        supStats.narwhal.hits++;
+                        if (damageEnemy(enemies[j], 3, '#d8b4fe', 1.4)) {
+                          enemies.splice(j, 1); killed++; supStats.narwhal.kills++;
+                        }
+                      }
+                    }
+                    if (chainHits > 0) hub.spawnPop(uiLayer, impactP.x, impactP.y - 62, `NARWHAL CHAIN ×${chainHits}`, '#e879f9', 18);
+                  }
+                  if (overcharged && hitCnt > 0) hub.spawnPop(uiLayer, impactP.x, impactP.y - 26, 'OVERCHARGE!', '#fef08a', 14);
                   if (killed >= 2) hub.spawnPop(uiLayer, impactP.x, impactP.y - 42, `MULTI-CLEAR ×${killed}`, '#fde047', 19);
                 }
                 if (aura && scene) scene.remove(aura);
@@ -1398,35 +2187,60 @@
               }
             }
 
-            // Live dashed parabolic aiming arc + landing AoE ring while dragging
+            // Live v5.7 e20250620skk parabolic dashed trajectory arc + dotted pulsating impact blast ring!
             if (mode === 'throw' && dragging) {
               const spec = SUPPORTS[activeSup] || SUPPORTS.slime;
+              const over = throwCharge >= 0.45;
+              const ringCol = over ? '#fef08a' : spec.col;
+              const blastR = spec.rad * 16 * (over ? 1.24 : 1.0 + throwCharge * 0.16);
               const { ox, oy, vx, vy } = computeThrowVel(dragX, dragY);
               fx.save();
-              fx.strokeStyle = spec.col;
-              fx.lineWidth = 2.6;
-              fx.setLineDash([7, 7]);
+              // Soft trajectory glow + dotted beads
+              fx.strokeStyle = ringCol;
+              fx.lineWidth = over ? 3.2 : 2.4;
+              fx.setLineDash([6, 8]);
+              fx.lineDashOffset = -elapsed * 64;
               fx.beginPath();
-              for (let s = 0; s <= 14; s++) {
-                const t = (s / 14) * 0.62;
+              for (let s = 0; s <= 18; s++) {
+                const t = (s / 18) * 0.62;
                 const pt = proj(ox + vx * t, oy + vy * t - 0.5 * 14.5 * t * t, -2 - 2.6 * t);
                 if (!pt) continue;
                 if (s === 0) fx.moveTo(pt.x, pt.y); else fx.lineTo(pt.x, pt.y);
               }
               fx.stroke();
+              // Dotted outer impact blast ring
+              fx.fillStyle = over ? 'rgba(254,240,138,0.12)' : 'rgba(125,211,252,0.1)';
+              fx.beginPath(); fx.arc(dragX, dragY, blastR, 0, Math.PI * 2); fx.fill();
+              fx.setLineDash([4, 6]);
+              fx.lineDashOffset = elapsed * 32;
+              fx.strokeStyle = ringCol;
+              fx.lineWidth = 2.4;
+              fx.beginPath(); fx.arc(dragX, dragY, blastR, 0, Math.PI * 2); fx.stroke();
+              // Inner charge arc gauge
               fx.setLineDash([]);
-              fx.strokeStyle = spec.col;
-              fx.lineWidth = 2;
-              fx.beginPath(); fx.arc(dragX, dragY, spec.rad * 16, 0, Math.PI * 2); fx.stroke();
+              fx.strokeStyle = '#ffffff';
+              fx.lineWidth = 3;
+              fx.beginPath();
+              fx.arc(dragX, dragY, 16, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * throwCharge);
+              fx.stroke();
               fx.fillStyle = '#ffffff';
               fx.beginPath(); fx.arc(dragX, dragY, 4, 0, Math.PI * 2); fx.fill();
+              if (over) {
+                fx.fillStyle = '#fef08a';
+                fx.font = '900 10px monospace';
+                fx.textAlign = 'center';
+                fx.fillText('OVERCHARGE +35%', dragX, dragY - blastR - 8);
+              }
               fx.restore();
             }
 
             hudTickAccum += dt;
             if (hudTickAccum >= 0.1) { hudTickAccum = 0; syncHud(); }
+            }
           }
         }
+
+        if (mode === 'expedition' && exp) drawExpedition();
 
         // Void Slash twin-blade ribbon trail
         for (let i = slashPts.length - 1; i >= 0; i--) {

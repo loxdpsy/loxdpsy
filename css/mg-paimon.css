@@ -346,3 +346,159 @@ html[data-theme="dawn"] #gi-paimon-arcade .mg-launch {
   background: rgba(255, 255, 255, .07);
   border: 1px solid rgba(236, 211, 155, .24);
 }
+
+/* PR #61 — Teyvat Adventure (Traveler & Paimon Storybook Side-Scroller) */
+.mg-adv-hud {
+  position: absolute;
+  top: clamp(12px, 2vw, 22px);
+  right: clamp(12px, 2vw, 24px);
+  z-index: 18;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  pointer-events: auto;
+}
+.mg-adv-hud[hidden] { display: none !important; }
+.mg-adv-hearts {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(16, 24, 38, .86);
+  border: 2px solid rgba(253, 230, 138, .55);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .4);
+}
+.mg-adv-heart svg path {
+  fill: rgba(255, 255, 255, .18);
+  stroke: #1b1917;
+  stroke-width: 1.4;
+  transition: fill .18s ease, transform .18s ease;
+}
+.mg-adv-heart.is-full svg path {
+  fill: #fb7185;
+}
+.mg-adv-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px 4px 6px;
+  border-radius: 999px;
+  background: rgba(16, 24, 38, .86);
+  border: 2px solid rgba(94, 234, 212, .5);
+  color: #fef9c3;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 800;
+}
+.mg-adv-badge img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+.mg-adv-zone {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 251, 235, .94);
+  border: 2px solid #1b1917;
+  color: #1b1917;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .09em;
+}
+.mg-adv-twin-btn {
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fde68a, #eab308);
+  border: 2px solid #1b1917;
+  color: #1b1917;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: .1em;
+  cursor: pointer;
+}
+.mg-adv-twin-btn:hover { filter: brightness(1.08); }
+.mg-adv-twin-pick {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.mg-adv-bossbar {
+  position: absolute;
+  top: 68px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 18;
+  width: min(380px, 80vw);
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, .88);
+  border: 2px solid #fde047;
+  text-align: center;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .14em;
+  color: #fef08a;
+}
+.mg-adv-bossbar[hidden] { display: none !important; }
+.mg-adv-bossbar div {
+  margin-top: 5px;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .14);
+  overflow: hidden;
+}
+.mg-adv-bossbar i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #5eead4, #fde047);
+  transition: width .16s ease;
+}
+.mg-adv-pad {
+  position: absolute;
+  left: clamp(14px, 2.2vw, 28px);
+  right: clamp(14px, 2.2vw, 28px);
+  bottom: 40px;
+  z-index: 18;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.mg-adv-pad[hidden] { display: none !important; }
+.mg-adv-pad__grp {
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+.mg-adv-pad button {
+  height: 44px;
+  min-width: 56px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 2.5px solid #1b1917;
+  background: rgba(255, 253, 245, .92);
+  color: #1b1917;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .08em;
+  box-shadow: 0 4px 0 #1b1917;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.mg-adv-pad button.is-gold { background: #fde047; }
+.mg-adv-pad button.is-anemo { background: #5eead4; }
+.mg-adv-pad button.is-down,
+.mg-adv-pad button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #1b1917;
+}
+

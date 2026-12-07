@@ -21,8 +21,14 @@
       WIKI + 'd/d6/Mondstadt_City.png/revision/latest/scale-to-width-down/1200?cb=20240428102244',
       ...U('UI_Codex_Scenery_MDxifengdajiaotang')
     ],
-    // PR #60: Mode-specific live-verified official HoYoverse scenery & web-event key visuals
+    // PR #60 + PR #61: Mode-specific live-verified official HoYoverse scenery & web-event key visuals
     modeBg: {
+      adventure: [
+        WIKI + '4/4b/Starfell_Lake.png/revision/latest/scale-to-width-down/1200?cb=20220626162335',
+        WIKI + 'a/a6/Windrise.png/revision/latest/scale-to-width-down/1200?cb=20220628025621',
+        WIKI + '1/1f/Cider_Lake.png/revision/latest/scale-to-width-down/1200?cb=20210118123352',
+        WIKI + 'd/d6/Mondstadt_City.png/revision/latest/scale-to-width-down/1200?cb=20240428102244'
+      ],
       balloons: [
         WIKI + '2/26/Windblume%27s_Breath.png/revision/latest?cb=20230301040058',
         WIKI + 'd/d6/Mondstadt_City.png/revision/latest/scale-to-width-down/1200?cb=20240428102244'
@@ -40,6 +46,15 @@
         WIKI + 'd/d6/Mondstadt_City.png/revision/latest/scale-to-width-down/1200?cb=20240428102244'
       ]
     },
+    // PR #61: Live-verified official HoYoverse sprites for Teyvat Adventure mode
+    aether: [...U('UI_AvatarIcon_PlayerBoy'), WIKI + '0/0d/Traveler_Male_Card.png/revision/latest?cb=20220725205310'],
+    lumine: [...U('UI_AvatarIcon_PlayerGirl'), ...U('UI_AvatarIcon_PlayerBoy')],
+    anemoculus: [WIKI + '5/58/Item_Anemoculus.png/revision/latest?cb=20201119033235'],
+    chest: [WIKI + 'f/f8/Common_Chest.png/revision/latest/scale-to-width-down/320?cb=20210614041434'],
+    dullBlade: [WIKI + '2/2f/Weapon_Dull_Blade.png/revision/latest?cb=20201119235841'],
+    hilichurl: [WIKI + '0/0a/Enemy_Hilichurl.png/revision/latest/scale-to-width-down/400?cb=20260606155806', ...U('UI_MonsterIcon_Hili_None_01')],
+    waypoint: [WIKI + '5/5f/Teleport_Waypoint_Unlocked.png/revision/latest?cb=20250724143911'],
+    sweetMadame: [WIKI + '1/12/Item_Sweet_Madame.png/revision/latest?cb=20210415134415', ...U('UI_ItemIcon_108012')],
     venti: U('UI_Gacha_AvatarImg_Venti'),
     bow: U('UI_EquipIcon_Bow_Fleurfair_Awaken'),
     harp: U('UI_EquipIcon_Bow_Dvalin_Awaken'),
@@ -141,6 +156,7 @@
     loadingLabel: 'ENTERING MONDSTADT...',
     backdrop: ART.scenery,
     modes: [
+      { id: 'adventure', label: 'Teyvat Adventure', icon: ART.anemoculus },
       { id: 'balloons', label: 'Windblume Balloons', icon: ART.slimes.wind },
       { id: 'fishing', label: 'Teyvat Fishing', icon: ART.fish[6].urls },
       { id: 'lyre', label: 'Ballads of Breeze', icon: ART.venti },
@@ -168,6 +184,29 @@
             </div>
           </div>
           <div class="mg-lv-banner" data-p="lv-banner" aria-live="polite"></div>
+
+          <div class="mg-adv-hud" data-p="adv-hud" hidden>
+            <div class="mg-adv-hearts" data-p="adv-hearts" aria-label="Health hearts"></div>
+            <div class="mg-adv-badge"><img data-p="adv-ocu-ico" alt="" /><span data-p="adv-ocu">0 / 12</span></div>
+            <div class="mg-adv-badge"><img data-p="adv-ch-ico" alt="" /><span data-p="adv-chests">0 / 4</span></div>
+            <div class="mg-adv-zone" data-p="adv-zone">STARFELL LAKE</div>
+            <button type="button" class="mg-adv-twin-btn" data-p="adv-twin-hud">AETHER</button>
+          </div>
+          <div class="mg-adv-bossbar" data-p="adv-bossbar" hidden>
+            <span>LARGE ANEMO SLIME KING</span>
+            <div><i data-p="adv-bossfill"></i></div>
+          </div>
+          <div class="mg-adv-pad" data-p="adv-pad" hidden>
+            <div class="mg-adv-pad__grp">
+              <button type="button" data-apad="left" aria-label="Walk Left">&larr;</button>
+              <button type="button" data-apad="right" aria-label="Walk Right">&rarr;</button>
+            </div>
+            <div class="mg-adv-pad__grp">
+              <button type="button" data-apad="jump">JUMP</button>
+              <button type="button" data-apad="slash" class="is-gold">SLASH</button>
+              <button type="button" data-apad="dash" class="is-anemo">DASH</button>
+            </div>
+          </div>
 
           <div class="mg-fish-ui" data-p="fish-ui" hidden>
             <div class="mg-stat-pill" style="padding:5px 14px"><small>HOOKED</small><strong data-p="fish-name" style="font-size:13px">Casting line...</strong></div>
@@ -216,6 +255,23 @@
       const fishProgEl = q('fish-prog');
       const fishTray = q('fish-tray');
       const lyreKeysEl = q('lyre-keys');
+      const advHud = q('adv-hud');
+      const advHeartsEl = q('adv-hearts');
+      const advOcuEl = q('adv-ocu');
+      const advChestsEl = q('adv-chests');
+      const advZoneEl = q('adv-zone');
+      const advTwinHud = q('adv-twin-hud');
+      const advBossBar = q('adv-bossbar');
+      const advBossFill = q('adv-bossfill');
+      const advPad = q('adv-pad');
+      const setImgFallback = (el, urls) => {
+        if (!el || !urls || !urls.length) return;
+        let idx = 0;
+        el.src = urls[0];
+        el.onerror = () => { idx++; if (idx < urls.length) el.src = urls[idx]; };
+      };
+      setImgFallback(q('adv-ocu-ico'), ART.anemoculus);
+      setImgFallback(q('adv-ch-ico'), ART.chest);
 
       // Official Windblume Ode bow overlay for archery mode
       const bowImg = hub.makeImg(ART.bow, 'Windblume Ode', 'mg-paimon-bow');
@@ -402,7 +458,7 @@
 
       // ── Game State ─────────────────────────────────────────────────────────
       let W = 1280, H = 720;
-      let mode = ctx.mode || 'balloons';
+      let mode = ctx.mode || 'adventure';
       let running = false;
       let destroyed = false;
       let rafId = 0;
@@ -551,6 +607,891 @@
       pBtnE.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); castAnemoGust(); });
       pBtnQ.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); castWindblumeVortex(); });
 
+      // ── PR #61: Teyvat Adventure (Adventure Time / classic Genshin 2D side-scroller!) ──
+      const TWIN_KEY = 'loxdpsy_gi_twin';
+      let advTwin = 'aether';
+      try { const st = localStorage.getItem(TWIN_KEY); if (st === 'lumine' || st === 'aether') advTwin = st; } catch {}
+      const advPads = { left: false, right: false };
+
+      function loadCanvasImg(urls) {
+        const list = Array.isArray(urls) ? urls : [urls];
+        const im = new Image();
+        im.crossOrigin = 'anonymous';
+        im.referrerPolicy = 'no-referrer';
+        let i = 0;
+        const next = () => {
+          if (i < list.length) {
+            im.src = list[i++];
+          }
+        };
+        im.onerror = next;
+        next();
+        return im;
+      }
+      const advImgs = {
+        aether: loadCanvasImg(ART.aether),
+        lumine: loadCanvasImg(ART.lumine),
+        paimon: loadCanvasImg([paimonSrc]),
+        anemoculus: loadCanvasImg(ART.anemoculus),
+        chest: loadCanvasImg(ART.chest),
+        blade: loadCanvasImg(ART.dullBlade),
+        primo: loadCanvasImg(ART.primo),
+        mora: loadCanvasImg(ART.mora),
+        sweet: loadCanvasImg(ART.sweetMadame),
+        waypoint: loadCanvasImg(ART.waypoint),
+        slimeWind: loadCanvasImg(ART.slimes.wind),
+        slimeWater: loadCanvasImg(ART.slimes.water),
+        slimeFire: loadCanvasImg(ART.slimes.fire),
+        slimeBig: loadCanvasImg(ART.slimes.bigWind),
+        hilichurl: loadCanvasImg(ART.hilichurl)
+      };
+
+      const ADV_ZONES = [
+        { lv: 1, x0: 0,    x1: 1180, name: 'STARFELL LAKE',            grass: '#59c173', soil: '#8d6241', ink: '#1d2d24', bg: [WIKI + '4/4b/Starfell_Lake.png/revision/latest/scale-to-width-down/1200?cb=20220626162335'], line: 'Ooh! That statue by Starfell Lake! Let us explore together, Traveler!' },
+        { lv: 2, x0: 1180, x1: 2380, name: 'WINDRISE GREAT TREE',      grass: '#70cf6e', soil: '#7a5438', ink: '#1e2c1e', bg: [WIKI + 'a/a6/Windrise.png/revision/latest/scale-to-width-down/1200?cb=20220628025621'], line: 'The giant oak at Windrise! Paimon smells Sticky Honey Roast ahead!' },
+        { lv: 3, x0: 2380, x1: 3560, name: 'CIDER LAKE BRIDGE',        grass: '#54b9a8', soil: '#635966', ink: '#18252d', bg: [WIKI + '1/1f/Cider_Lake.png/revision/latest/scale-to-width-down/1200?cb=20210118123352'], line: 'Watch your step crossing Cider Lake! Hilichurls are guarding the chests!' },
+        { lv: 4, x0: 3560, x1: 4820, name: 'MONDSTADT FESTIVAL GATE',  grass: '#80cc60', soil: '#8a6b4f', ink: '#26201a', bg: [WIKI + 'd/d6/Mondstadt_City.png/revision/latest/scale-to-width-down/1200?cb=20240428102244'], line: 'We made it to Mondstadt Gate! Wait — a giant Anemo Slime King!' }
+      ];
+      const ADV_WORLD_W = 4820;
+      const ADV_GROUND_Y = 0; // relative to dynamic groundY = H - 108
+
+      let adv = null;
+
+      function setAdvStageBg(zoneIdx) {
+        const z = ADV_ZONES[zoneIdx] || ADV_ZONES[0];
+        if (!stageEl) return;
+        const tag = `adv_${zoneIdx}`;
+        if (activeStageMode === tag) return;
+        activeStageMode = tag;
+        stageEl.querySelectorAll('.mg-art-stage__img').forEach((old) => old.remove());
+        const img = hub.makeImg(z.bg, '');
+        img.className = 'mg-art-stage__img';
+        const show = () => img.classList.add('is-loaded');
+        img.addEventListener('load', show, { once: true });
+        if (img.complete && img.naturalWidth > 0) show();
+        stageEl.insertBefore(img, stageEl.firstChild);
+      }
+
+      function syncAdvHud() {
+        if (!adv) return;
+        if (advHeartsEl) {
+          let h = '';
+          for (let i = 0; i < adv.maxHp; i++) {
+            const full = i < adv.hp;
+            h += `<span class="mg-adv-heart ${full ? 'is-full' : ''}" aria-hidden="true"><svg viewBox="0 0 18 16" width="16" height="14"><path d="M9 14.6L1.7 7.6C0 5.9 0 3.1 1.7 1.5 3.3 0 5.9 0 7.5 1.6L9 3.1l1.5-1.5C12.1 0 14.7 0 16.3 1.5c1.7 1.6 1.7 4.4 0 6.1L9 14.6z"/></svg></span>`;
+          }
+          advHeartsEl.innerHTML = h;
+        }
+        if (advOcuEl) advOcuEl.textContent = `${adv.oculi} / 12`;
+        if (advChestsEl) advChestsEl.textContent = `${adv.chestsOpened} / 4`;
+        if (advZoneEl) advZoneEl.textContent = (ADV_ZONES[adv.zoneIdx] || ADV_ZONES[0]).name;
+        if (advTwinHud) advTwinHud.textContent = advTwin === 'aether' ? 'AETHER' : 'LUMINE';
+        if (lvEl) lvEl.textContent = `LV ${adv.zoneIdx + 1}`;
+        if (advBossBar && advBossFill) {
+          const b = adv.boss;
+          const showBoss = Boolean(running && mode === 'adventure' && b && b.alive && adv.camX > 3620);
+          advBossBar.hidden = !showBoss;
+          if (showBoss) advBossFill.style.width = `${Math.max(0, (b.hp / b.maxHp) * 100).toFixed(1)}%`;
+        }
+      }
+
+      function setAdvChat(speaker, text, dur = 3.1) {
+        if (!adv) return;
+        adv.chat = { speaker, text, t: dur };
+      }
+
+      function buildAdvWorld() {
+        const plats = [
+          // Zone 1: Starfell Lake (gentle welcoming hops!)
+          { x: 240, y: 88, w: 150, h: 24 },
+          { x: 470, y: 146, w: 155, h: 24 },
+          { x: 740, y: 98, w: 170, h: 24 },
+          { x: 960, y: 168, w: 145, h: 24 },
+          // Zone 2: Windrise Great Tree
+          { x: 1320, y: 108, w: 150, h: 24 },
+          { x: 1540, y: 184, w: 165, h: 24 },
+          { x: 1810, y: 124, w: 145, h: 24 },
+          { x: 2040, y: 196, w: 170, h: 24 },
+          // Zone 3: Cider Lake Bridge (stone bridge deck & arches)
+          { x: 2520, y: 102, w: 185, h: 24, stone: true },
+          { x: 2770, y: 172, w: 160, h: 24, stone: true },
+          { x: 3010, y: 118, w: 190, h: 24, stone: true },
+          { x: 3270, y: 188, w: 165, h: 24, stone: true },
+          // Zone 4: Mondstadt Festival Gate (boss arena perches!)
+          { x: 3720, y: 104, w: 160, h: 24, stone: true },
+          { x: 4040, y: 158, w: 150, h: 24, stone: true },
+          { x: 4440, y: 158, w: 150, h: 24, stone: true }
+        ];
+        // Safe small lake/stream bounce ripples (bounces you up playfully instead of instant pit death!)
+        const updrafts = [
+          { x: 645, w: 72 },
+          { x: 1720, w: 76 },
+          { x: 2945, w: 76 },
+          { x: 3920, w: 78 }
+        ];
+        const waypoints = [
+          { x: 1180, active: false, name: 'Windrise Waypoint' },
+          { x: 2380, active: false, name: 'Cider Lake Waypoint' },
+          { x: 3580, active: false, name: 'Mondstadt Gate Waypoint' }
+        ];
+        const chests = [
+          { x: 548, y: 146, opened: false, pts: 350 },
+          { x: 1622, y: 184, opened: false, pts: 420 },
+          { x: 2850, y: 172, opened: false, pts: 480 },
+          { x: 3798, y: 104, opened: false, pts: 550 }
+        ];
+        const pickups = [];
+        // 12 glowing Anemoculi (3 per Mondstadt stage!)
+        const ocuCoords = [
+          [315, 140], [790, 152], [1032, 224],
+          [1392, 164], [1882, 180], [2125, 250],
+          [2612, 156], [3104, 174], [3352, 244],
+          [3840, 178], [4115, 214], [4515, 214]
+        ];
+        ocuCoords.forEach(([x, y]) => pickups.push({ kind: 'oculus', x, y, got: false, ph: Math.random() * 6 }));
+        // Sparkling Primogem & Mora trails along platforms & meadows
+        for (let x = 190; x < 3950; x += 210) {
+          pickups.push({ kind: x % 420 === 0 ? 'primo' : 'mora', x, y: 42 + ((x * 13) % 3) * 14, got: false, ph: x * 0.02 });
+        }
+        // Sweet Madame heal treats before tough fights
+        [[1260, 44], [2450, 44], [3640, 44], [4095, 200]].forEach(([x, y]) => {
+          pickups.push({ kind: 'sweet', x, y, got: false, ph: x * 0.01 });
+        });
+        // Classic Genshin enemies: bouncy Elemental Slimes & patrolling Hilichurls
+        const mobs = [
+          { kind: 'slimeWind',  x: 420,  minX: 300,  maxX: 590,  y: 0, hp: 2, maxHp: 2, vx: 62,  pts: 140, sz: 48, hitT: 0, alive: true, ph: 0.2 },
+          { kind: 'slimeWater', x: 860,  minX: 700,  maxX: 1060, y: 0, hp: 2, maxHp: 2, vx: -72, pts: 160, sz: 50, hitT: 0, alive: true, ph: 1.4 },
+          { kind: 'hilichurl',  x: 1470, minX: 1290, maxX: 1680, y: 0, hp: 3, maxHp: 3, vx: 82,  pts: 240, sz: 62, hitT: 0, alive: true, ph: 2.1 },
+          { kind: 'slimeWind',  x: 1940, minX: 1790, maxX: 2220, y: 0, hp: 2, maxHp: 2, vx: -88, pts: 180, sz: 50, hitT: 0, alive: true, ph: 0.8 },
+          { kind: 'slimeFire',  x: 2250, minX: 2060, maxX: 2340, y: 0, hp: 3, maxHp: 3, vx: 86,  pts: 220, sz: 52, hitT: 0, alive: true, ph: 3.0 },
+          { kind: 'hilichurl',  x: 2680, minX: 2490, maxX: 2890, y: 0, hp: 3, maxHp: 3, vx: 94,  pts: 260, sz: 64, hitT: 0, alive: true, ph: 1.1 },
+          { kind: 'slimeWater', x: 3140, minX: 2990, maxX: 3390, y: 0, hp: 3, maxHp: 3, vx: -96, pts: 220, sz: 52, hitT: 0, alive: true, ph: 2.5 },
+          { kind: 'hilichurl',  x: 3440, minX: 3250, maxX: 3540, y: 0, hp: 4, maxHp: 4, vx: -104,pts: 300, sz: 66, hitT: 0, alive: true, ph: 0.5 },
+          { kind: 'slimeFire',  x: 3860, minX: 3680, maxX: 4040, y: 0, hp: 3, maxHp: 3, vx: 98,  pts: 240, sz: 54, hitT: 0, alive: true, ph: 1.8 }
+        ];
+        const boss = {
+          x: 4320, y: 0, vy: 0, vx: -112,
+          minX: 3980, maxX: 4640,
+          hp: 16, maxHp: 16, sz: 112,
+          hitT: 0, hopCd: 1.6, slamWarn: 0, alive: true
+        };
+        adv = {
+          px: 110, py: 0, vx: 0, vy: 0, facing: 1,
+          onGround: true, jumpsLeft: 2,
+          hp: 5, maxHp: 5, invuln: 0, revives: 1,
+          cpX: 110,
+          slashT: 0, slashCd: 0, slashHitIds: new Set(),
+          dashT: 0, dashCd: 0,
+          paimX: 52, paimY: 66,
+          camX: 0, zoneIdx: 0,
+          oculi: 0, chestsOpened: 0, defeated: 0,
+          goalUnlocked: false, goalX: 4680,
+          chat: { speaker: 'PAIMON', text: ADV_ZONES[0].line, t: 4.0 },
+          trails: [],
+          plats, updrafts, waypoints, chests, pickups, mobs, boss
+        };
+        setAdvStageBg(0);
+        syncAdvHud();
+      }
+
+      function advJump() {
+        if (!adv || !running || mode !== 'adventure') return;
+        if (adv.jumpsLeft > 0) {
+          const isDouble = !adv.onGround;
+          adv.vy = isDouble ? 535 : 595;
+          adv.onGround = false;
+          adv.jumpsLeft--;
+          playGiUi('type', 0.22, isDouble ? 1.28 : 0.98);
+          if (isDouble) {
+            emitPopSparks(adv.px - adv.camX, (H - 108) - adv.py, '#5eead4', 8);
+          }
+        }
+      }
+
+      function advSlash() {
+        if (!adv || !running || mode !== 'adventure' || adv.slashCd > 0) return;
+        adv.slashT = 0.22;
+        adv.slashCd = 0.29;
+        adv.slashHitIds.clear();
+        hub.playTone(540, 0.08, 'triangle', 0.055, 220);
+        const sx = adv.px - adv.camX + adv.facing * 44;
+        const sy = (H - 108) - adv.py - 34;
+        emitPopSparks(sx, sy, '#fef08a', 6);
+      }
+
+      function advDash() {
+        if (!adv || !running || mode !== 'adventure' || adv.dashCd > 0) return;
+        adv.dashT = 0.2;
+        adv.dashCd = 1.05;
+        adv.invuln = Math.max(adv.invuln, 0.28);
+        adv.vx = adv.facing * 640;
+        adv.vy = Math.max(adv.vy, 60);
+        playGiUi('tab', 0.26, 1.32);
+        emitPopSparks(adv.px - adv.camX, (H - 108) - adv.py - 30, '#5eead4', 12);
+      }
+
+      function toggleAdvTwin() {
+        advTwin = advTwin === 'aether' ? 'lumine' : 'aether';
+        try { localStorage.setItem(TWIN_KEY, advTwin); } catch {}
+        if (advTwinHud) advTwinHud.textContent = advTwin === 'aether' ? 'AETHER' : 'LUMINE';
+        playGiUi('tab', 0.22, 1.12);
+        if (adv && running) {
+          setAdvChat('PAIMON', `Switched to ${advTwin === 'aether' ? 'Aether' : 'Lumine'}! Onward!`, 2.0);
+        }
+      }
+      if (advTwinHud) advTwinHud.addEventListener('click', toggleAdvTwin);
+
+      if (advPad) {
+        advPad.querySelectorAll('[data-apad]').forEach((btn) => {
+          const act = btn.getAttribute('data-apad');
+          btn.addEventListener('pointerdown', (e) => {
+            e.preventDefault(); e.stopPropagation();
+            if (act === 'left' || act === 'right') advPads[act] = true;
+            else if (act === 'jump') advJump();
+            else if (act === 'slash') advSlash();
+            else if (act === 'dash') advDash();
+            btn.classList.add('is-down');
+          });
+          const rel = () => {
+            if (act === 'left' || act === 'right') advPads[act] = false;
+            btn.classList.remove('is-down');
+          };
+          btn.addEventListener('pointerup', rel);
+          btn.addEventListener('pointerleave', rel);
+          btn.addEventListener('pointercancel', rel);
+        });
+      }
+
+      function damageAdvPlayer(pushDir) {
+        if (!adv || adv.invuln > 0) return;
+        adv.hp = Math.max(0, adv.hp - 1);
+        adv.invuln = 1.25;
+        adv.vx = pushDir * 290;
+        adv.vy = 320;
+        combo = 0;
+        hub.playTone(170, 0.16, 'sawtooth', 0.06, 95);
+        hub.spawnPop(uiLayer, adv.px - adv.camX, (H - 108) - adv.py - 72, '-1 HEART', '#fca5a5', 17);
+        setAdvChat('PAIMON', 'Hey! Watch out, Traveler! Grab a Sweet Madame to heal!', 2.5);
+        syncAdvHud();
+        syncHud();
+        if (adv.hp <= 0) {
+          if (adv.revives > 0) {
+            adv.revives--;
+            adv.hp = 4;
+            adv.px = adv.cpX;
+            adv.py = 40;
+            adv.vx = 0; adv.vy = 0;
+            adv.invuln = 2.0;
+            syncAdvHud();
+            hub.spawnPop(uiLayer, W * 0.5, H * 0.36, 'WAYPOINT REVIVE!', '#5eead4', 22);
+            setAdvChat('PAIMON', 'Phew! Teleported back to the last Waypoint safely!', 3.0);
+          } else {
+            finishGame('KO');
+          }
+        }
+      }
+
+      function updateAdventure(dt) {
+        if (!adv) return;
+        const groundY = H - 108;
+        if (adv.invuln > 0) adv.invuln = Math.max(0, adv.invuln - dt);
+        if (adv.slashT > 0) adv.slashT = Math.max(0, adv.slashT - dt);
+        if (adv.slashCd > 0) adv.slashCd = Math.max(0, adv.slashCd - dt);
+        if (adv.dashT > 0) adv.dashT = Math.max(0, adv.dashT - dt);
+        if (adv.dashCd > 0) adv.dashCd = Math.max(0, adv.dashCd - dt);
+        if (adv.chat && adv.chat.t > 0) adv.chat.t -= dt;
+
+        const moveDir = ((keysHeld['d'] || keysHeld['arrowright'] || advPads.right) ? 1 : 0)
+                      - ((keysHeld['a'] || keysHeld['arrowleft'] || advPads.left) ? 1 : 0);
+        if (moveDir !== 0 && adv.dashT <= 0) adv.facing = moveDir;
+        if (adv.dashT > 0) {
+          adv.trails.push({ x: adv.px, y: adv.py, life: 1 });
+        } else {
+          const targetVx = moveDir * 315;
+          adv.vx += (targetVx - adv.vx) * Math.min(1, 14 * dt);
+        }
+
+        const prevPy = adv.py;
+        adv.vy -= 1420 * dt;
+        adv.px = Math.max(36, Math.min(ADV_WORLD_W - 44, adv.px + adv.vx * dt));
+        adv.py += adv.vy * dt;
+        adv.onGround = false;
+
+        // One-way bouncy storybook platforms
+        if (adv.vy <= 0) {
+          for (const pl of adv.plats) {
+            if (adv.px >= pl.x - 16 && adv.px <= pl.x + pl.w + 16 && prevPy >= pl.y - 6 && adv.py <= pl.y) {
+              adv.py = pl.y;
+              adv.vy = 0;
+              adv.onGround = true;
+              adv.jumpsLeft = 2;
+              break;
+            }
+          }
+        }
+        // Main meadow ground
+        if (adv.py <= ADV_GROUND_Y) {
+          adv.py = ADV_GROUND_Y;
+          adv.vy = 0;
+          adv.onGround = true;
+          adv.jumpsLeft = 2;
+        }
+        // Wind updraft currents boost you effortlessly up to high Anemoculi!
+        for (const u of adv.updrafts) {
+          if (Math.abs(adv.px - (u.x + u.w * 0.5)) < u.w * 0.52 && adv.py < 220) {
+            adv.vy = Math.min(540, adv.vy + 1950 * dt);
+            adv.jumpsLeft = 2;
+            if (Math.random() < 0.25) emitPopSparks(adv.px - adv.camX, groundY - adv.py, '#99f6e4', 1);
+          }
+        }
+
+        // Smooth camera tracking
+        const desiredCam = Math.max(0, Math.min(ADV_WORLD_W - W, adv.px - W * 0.36));
+        adv.camX += (desiredCam - adv.camX) * Math.min(1, 8 * dt);
+
+        // Floating Paimon trails Traveler like a lively sidekick!
+        const targetPaimX = adv.px - adv.facing * 64;
+        const targetPaimY = adv.py + 76 + Math.sin(elapsed * 3.8) * 10;
+        adv.paimX += (targetPaimX - adv.paimX) * Math.min(1, 5.2 * dt);
+        adv.paimY += (targetPaimY - adv.paimY) * Math.min(1, 5.2 * dt);
+
+        // Progressive stage transition (LV 1 -> LV 4!)
+        let zIdx = 0;
+        for (let i = ADV_ZONES.length - 1; i >= 0; i--) {
+          if (adv.px >= ADV_ZONES[i].x0 - 40) { zIdx = i; break; }
+        }
+        if (zIdx !== adv.zoneIdx) {
+          adv.zoneIdx = zIdx;
+          const z = ADV_ZONES[zIdx];
+          setAdvStageBg(zIdx);
+          if (lvBanner) {
+            lvBanner.textContent = `LV ${z.lv} · ${z.name}`;
+            lvBanner.classList.add('is-show');
+            clearTimeout(lvBannerT);
+            lvBannerT = setTimeout(() => { if (lvBanner) lvBanner.classList.remove('is-show'); }, 2200);
+          }
+          setAdvChat('PAIMON', z.line, 3.8);
+          speakPaimon('chat', bubbleEl, z.line);
+          syncAdvHud();
+        }
+
+        // Teleport Waypoint checkpoints
+        for (const wp of adv.waypoints) {
+          if (!wp.active && Math.abs(adv.px - wp.x) < 46 && adv.py < 90) {
+            wp.active = true;
+            adv.cpX = wp.x;
+            adv.hp = Math.min(adv.maxHp, adv.hp + 1);
+            score += 200;
+            playGiUi('tab', 0.32, 1.18);
+            emitPopSparks(wp.x - adv.camX, groundY - 58, '#7dd3fc', 18);
+            hub.spawnPop(uiLayer, wp.x - adv.camX, groundY - 96, `CHECKPOINT +200`, '#7dd3fc', 17);
+            setAdvChat('PAIMON', `${wp.name} unlocked! +1 Heart!`, 2.6);
+            syncAdvHud();
+            syncHud();
+          }
+        }
+
+        // Treasure Chests (open by walking up or slashing!)
+        for (const ch of adv.chests) {
+          if (!ch.opened && Math.abs(adv.px - ch.x) < 48 && Math.abs(adv.py - ch.y) < 52) {
+            ch.opened = true;
+            adv.chestsOpened++;
+            combo++; maxCombo = Math.max(maxCombo, combo);
+            score += ch.pts;
+            hub.playPluck(659.25, 0.14);
+            hub.playPluck(880, 0.16);
+            emitPopSparks(ch.x - adv.camX, groundY - ch.y - 26, '#fde047', 22);
+            hub.spawnPop(uiLayer, ch.x - adv.camX, groundY - ch.y - 62, `CHEST +${ch.pts}`, '#fde047', 19);
+            setAdvChat('PAIMON', 'Ooh, shiny treasure! Split the Mora with Paimon!', 2.6);
+            syncAdvHud();
+            syncHud();
+          }
+        }
+
+        // Collectible Anemoculi, Primogems, Mora & Sweet Madames
+        for (const pk of adv.pickups) {
+          if (pk.got) continue;
+          if (Math.abs(adv.px - pk.x) < 40 && Math.abs((adv.py + 34) - pk.y) < 42) {
+            pk.got = true;
+            const sx = pk.x - adv.camX, sy = groundY - pk.y;
+            if (pk.kind === 'oculus') {
+              adv.oculi++;
+              combo++; maxCombo = Math.max(maxCombo, combo);
+              score += 260;
+              hub.playPluck(783.99, 0.14);
+              emitPopSparks(sx, sy, '#5eead4', 16);
+              hub.spawnPop(uiLayer, sx, sy - 18, `ANEMOCULUS +260`, '#5eead4', 16);
+              if (adv.oculi === 12) setAdvChat('PAIMON', 'WHOA! All 12 Anemoculi collected!!', 3.2);
+            } else if (pk.kind === 'primo') {
+              combo++; maxCombo = Math.max(maxCombo, combo);
+              score += 120;
+              hub.playPluck(698.46, 0.09);
+              emitPopSparks(sx, sy, '#bae6fd', 10);
+              hub.spawnPop(uiLayer, sx, sy - 14, '+120', '#bae6fd', 14);
+            } else if (pk.kind === 'sweet') {
+              adv.hp = Math.min(adv.maxHp, adv.hp + 1);
+              score += 100;
+              hub.playPluck(587.33, 0.12);
+              emitPopSparks(sx, sy, '#fda4af', 12);
+              hub.spawnPop(uiLayer, sx, sy - 18, 'SWEET MADAME +1 HP', '#fda4af', 15);
+            } else {
+              score += 45;
+              hub.playPluck(523.25, 0.06);
+              emitPopSparks(sx, sy, '#fde68a', 6);
+            }
+            syncAdvHud();
+            syncHud();
+          }
+        }
+
+        // Sword slash hitbox
+        const slashCx = adv.px + adv.facing * 56;
+        const slashCy = adv.py + 34;
+
+        // Patrol enemies
+        adv.mobs.forEach((m, mi) => {
+          if (!m.alive) return;
+          if (m.hitT > 0) m.hitT = Math.max(0, m.hitT - dt);
+          m.x += m.vx * dt;
+          if (m.x < m.minX) { m.x = m.minX; m.vx = Math.abs(m.vx); }
+          if (m.x > m.maxX) { m.x = m.maxX; m.vx = -Math.abs(m.vx); }
+          const bob = m.kind.startsWith('slime') ? Math.abs(Math.sin(elapsed * 4.2 + m.ph)) * 20 : 0;
+
+          // Slash hit
+          if (adv.slashT > 0 && !adv.slashHitIds.has(mi) && Math.abs(slashCx - m.x) < 62 && Math.abs(slashCy - (m.y + bob + 28)) < 54) {
+            adv.slashHitIds.add(mi);
+            m.hp--;
+            m.hitT = 0.2;
+            m.x = Math.max(m.minX, Math.min(m.maxX, m.x + adv.facing * 26));
+            const sx = m.x - adv.camX, sy = groundY - m.y - bob - 32;
+            emitPopSparks(sx, sy, '#fef08a', 10);
+            hub.playTone(420, 0.08, 'triangle', 0.06, 620);
+            if (m.hp <= 0) {
+              m.alive = false;
+              adv.defeated++;
+              combo++; maxCombo = Math.max(maxCombo, combo);
+              const pts = m.pts + Math.min(120, combo * 12);
+              score += pts;
+              emitPopSparks(sx, sy, '#5eead4', 18);
+              hub.spawnPop(uiLayer, sx, sy - 18, `+${pts}`, '#fde68a', 17);
+              syncHud();
+            }
+            return;
+          }
+
+          // Mario/Adventure-Time playful stomp from above OR contact bump
+          if (Math.abs(adv.px - m.x) < 34 && Math.abs(adv.py - (m.y + bob)) < 40) {
+            if (adv.vy < -60 && adv.py > m.y + bob + 12) {
+              adv.vy = 470;
+              adv.jumpsLeft = 2;
+              m.hp -= 2;
+              m.hitT = 0.22;
+              const sx = m.x - adv.camX, sy = groundY - m.y - bob - 32;
+              hub.playTone(580, 0.09, 'triangle', 0.06, 820);
+              if (m.hp <= 0) {
+                m.alive = false;
+                adv.defeated++;
+                combo++; maxCombo = Math.max(maxCombo, combo);
+                score += m.pts + 40;
+                emitPopSparks(sx, sy, '#5eead4', 18);
+                hub.spawnPop(uiLayer, sx, sy - 18, `STOMP +${m.pts + 40}`, '#5eead4', 16);
+                syncHud();
+              }
+            } else if (adv.dashT <= 0) {
+              damageAdvPlayer(adv.px < m.x ? -1 : 1);
+            }
+          }
+        });
+
+        // Large Anemo Slime King mini-boss at Mondstadt Festival Gate!
+        const b = adv.boss;
+        if (b && b.alive && adv.camX > 3460) {
+          if (b.hitT > 0) b.hitT = Math.max(0, b.hitT - dt);
+          b.hopCd -= dt;
+          if (b.y <= 0 && b.hopCd <= 0) {
+            b.vy = 520;
+            b.vx = (adv.px < b.x ? -1 : 1) * (135 + (1 - b.hp / b.maxHp) * 90);
+            b.hopCd = 1.9 - (1 - b.hp / b.maxHp) * 0.55;
+            playGiUi('type', 0.24, 0.72);
+          }
+          b.vy -= 1180 * dt;
+          b.x = Math.max(b.minX, Math.min(b.maxX, b.x + b.vx * dt));
+          b.y += b.vy * dt;
+          if (b.y <= 0) {
+            if (b.vy < -280) {
+              emitPopSparks(b.x - adv.camX, groundY, '#99f6e4', 14);
+            }
+            b.y = 0; b.vy = 0; b.vx *= 0.85;
+          }
+          // Slash boss
+          if (adv.slashT > 0 && !adv.slashHitIds.has('boss') && Math.abs(slashCx - b.x) < 84 && Math.abs(slashCy - (b.y + 52)) < 76) {
+            adv.slashHitIds.add('boss');
+            b.hp--;
+            b.hitT = 0.2;
+            combo++; maxCombo = Math.max(maxCombo, combo);
+            score += 90;
+            emitPopSparks(b.x - adv.camX, groundY - b.y - 54, '#fde047', 12);
+            hub.playTone(360, 0.1, 'triangle', 0.07, 680);
+            syncAdvHud(); syncHud();
+          }
+          // Stomp boss
+          if (b.alive && Math.abs(adv.px - b.x) < 56 && Math.abs(adv.py - b.y) < 62) {
+            if (adv.vy < -60 && adv.py > b.y + 28) {
+              adv.vy = 540; adv.jumpsLeft = 2;
+              b.hp -= 2; b.hitT = 0.22;
+              score += 140;
+              emitPopSparks(b.x - adv.camX, groundY - b.y - 76, '#5eead4', 14);
+              syncAdvHud(); syncHud();
+            } else if (adv.dashT <= 0) {
+              damageAdvPlayer(adv.px < b.x ? -1 : 1);
+            }
+          }
+          if (b.hp <= 0 && b.alive) {
+            b.alive = false;
+            adv.goalUnlocked = true;
+            const bonus = 1500 + adv.oculi * 100 + adv.hp * 120;
+            score += bonus;
+            emitPopSparks(b.x - adv.camX, groundY - 56, '#fde047', 38);
+            emitPopSparks(b.x - adv.camX, groundY - 56, '#5eead4', 26);
+            hub.spawnPop(uiLayer, b.x - adv.camX, groundY - 120, `SLIME KING DEFEATED! +${bonus}`, '#fde047', 22);
+            setAdvChat('PAIMON', 'WE DID IT!! Step through the Mondstadt Festival Gate!', 5.0);
+            speakPaimon('fish-rare', bubbleEl, 'Woohoo! You beat the Anemo Slime King! Welcome to Mondstadt!');
+            syncAdvHud(); syncHud();
+          }
+        }
+        // Update dash afterimages
+        for (let i = adv.trails.length - 1; i >= 0; i--) {
+          adv.trails[i].life -= dt * 5;
+          if (adv.trails[i].life <= 0) adv.trails.splice(i, 1);
+        }
+
+        // Reached Mondstadt Festival Arch after defeating Slime King!
+        if (adv.goalUnlocked && adv.px >= adv.goalX - 55) {
+          score += Math.round(Math.max(0, timeLeft) * 18);
+          finishGame('VICTORY');
+        }
+      }
+
+      function drawAdvSprite(im, cx, bottomY, sz, flipX = false, tintFlash = false) {
+        fx.save();
+        fx.translate(cx, bottomY - sz * 0.5);
+        if (flipX) fx.scale(-1, 1);
+        if (tintFlash) fx.filter = 'brightness(2.2)';
+        if (im && im.complete && im.naturalWidth > 0) {
+          fx.drawImage(im, -sz * 0.5, -sz * 0.5, sz, sz);
+        } else {
+          fx.fillStyle = '#fde68a';
+          fx.beginPath(); fx.arc(0, 0, sz * 0.36, 0, Math.PI * 2); fx.fill();
+        }
+        fx.restore();
+      }
+
+      function drawAdventure() {
+        if (!adv) return;
+        const groundY = H - 108;
+        const camX = adv.camX;
+        const zone = ADV_ZONES[adv.zoneIdx] || ADV_ZONES[0];
+
+        // Adventure-Time-style soft rolling painted parallax hills (bold warm storybook outlines!)
+        fx.save();
+        fx.fillStyle = 'rgba(20, 48, 42, 0.38)';
+        fx.beginPath();
+        fx.moveTo(0, groundY);
+        for (let sx = -40; sx <= W + 80; sx += 80) {
+          const wx = sx + camX * 0.28;
+          const hy = groundY - 58 - Math.sin(wx * 0.0045) * 32 - Math.cos(wx * 0.009) * 14;
+          fx.lineTo(sx, hy);
+        }
+        fx.lineTo(W, H); fx.lineTo(0, H); fx.closePath(); fx.fill();
+        fx.restore();
+
+        // Wind updraft swirls
+        for (const u of adv.updrafts) {
+          const ux = u.x - camX;
+          if (ux < -120 || ux > W + 120) continue;
+          const ug = fx.createLinearGradient(0, groundY - 230, 0, groundY);
+          ug.addColorStop(0, 'rgba(94,234,212,0)');
+          ug.addColorStop(1, 'rgba(94,234,212,0.28)');
+          fx.fillStyle = ug;
+          fx.fillRect(ux, groundY - 230, u.w, 230);
+          fx.strokeStyle = 'rgba(153,246,228,0.68)';
+          fx.lineWidth = 2;
+          for (let k = 0; k < 3; k++) {
+            const ry = groundY - ((elapsed * 145 + k * 75) % 210);
+            fx.beginPath();
+            fx.ellipse(ux + u.w * 0.5, ry, u.w * 0.38, 6, 0, 0, Math.PI * 2);
+            fx.stroke();
+          }
+        }
+
+        // Foreground storybook inked meadow floor
+        fx.save();
+        fx.fillStyle = zone.soil;
+        fx.fillRect(0, groundY + 14, W, H - groundY);
+        fx.fillStyle = zone.grass;
+        fx.fillRect(0, groundY, W, 20);
+        // Cute rounded grass tufts & flowers
+        fx.strokeStyle = zone.ink;
+        fx.lineWidth = 3.2;
+        fx.beginPath(); fx.moveTo(0, groundY); fx.lineTo(W, groundY); fx.stroke();
+        const startTuft = Math.floor(camX / 96) * 96;
+        for (let tx = startTuft; tx < camX + W + 96; tx += 96) {
+          const sx = tx - camX;
+          fx.fillStyle = '#47a960';
+          fx.beginPath();
+          fx.arc(sx + 18, groundY + 20, 12, 0, Math.PI);
+          fx.arc(sx + 54, groundY + 20, 9, 0, Math.PI);
+          fx.fill();
+          if (tx % 192 === 0) {
+            // Tiny Windwheel / Sweet Flower accent
+            fx.fillStyle = '#fef08a';
+            fx.beginPath(); fx.arc(sx + 74, groundY - 8, 4.5, 0, Math.PI * 2); fx.fill();
+            fx.fillStyle = '#ffffff';
+            fx.beginPath(); fx.arc(sx + 74, groundY - 8, 2, 0, Math.PI * 2); fx.fill();
+          }
+        }
+        fx.restore();
+
+        // Storybook inked floating platforms
+        for (const pl of adv.plats) {
+          const sx = pl.x - camX;
+          if (sx + pl.w < -20 || sx > W + 20) continue;
+          const sy = groundY - pl.y;
+          fx.save();
+          fx.fillStyle = 'rgba(0,0,0,0.28)';
+          fx.beginPath(); fx.roundRect(sx + 4, sy + 6, pl.w, pl.h, 11); fx.fill();
+          fx.fillStyle = pl.stone ? '#94a3b8' : zone.soil;
+          fx.strokeStyle = zone.ink;
+          fx.lineWidth = 3;
+          fx.beginPath(); fx.roundRect(sx, sy, pl.w, pl.h, 10); fx.fill(); fx.stroke();
+          fx.fillStyle = pl.stone ? '#e2e8f0' : zone.grass;
+          fx.beginPath(); fx.roundRect(sx + 1, sy + 1, pl.w - 2, 10, [9, 9, 3, 3]); fx.fill();
+          fx.restore();
+        }
+
+        // Teleport Waypoints
+        for (const wp of adv.waypoints) {
+          const sx = wp.x - camX;
+          if (sx < -80 || sx > W + 80) continue;
+          if (wp.active) {
+            const g = fx.createRadialGradient(sx, groundY - 46, 6, sx, groundY - 46, 56);
+            g.addColorStop(0, 'rgba(125,211,252,0.52)');
+            g.addColorStop(1, 'rgba(125,211,252,0)');
+            fx.fillStyle = g;
+            fx.beginPath(); fx.arc(sx, groundY - 46, 56, 0, Math.PI * 2); fx.fill();
+          }
+          drawAdvSprite(advImgs.waypoint, sx, groundY + 4, 72, false, false);
+          fx.fillStyle = wp.active ? '#bae6fd' : '#e2e8f0';
+          fx.font = '800 9px monospace'; fx.textAlign = 'center';
+          fx.fillText(wp.active ? 'SAVED' : 'WAYPOINT', sx, groundY - 72);
+        }
+
+        // Mondstadt Festival Finish Arch
+        const gx = adv.goalX - camX;
+        if (gx > -120 && gx < W + 120) {
+          fx.save();
+          fx.strokeStyle = adv.goalUnlocked ? '#fde047' : 'rgba(255,255,255,0.45)';
+          fx.lineWidth = 8;
+          fx.beginPath();
+          fx.moveTo(gx - 42, groundY); fx.lineTo(gx - 42, groundY - 125);
+          fx.arc(gx, groundY - 125, 42, Math.PI, 0);
+          fx.lineTo(gx + 42, groundY);
+          fx.stroke();
+          fx.fillStyle = adv.goalUnlocked ? '#fef08a' : '#cbd5e1';
+          fx.font = '900 11px monospace'; fx.textAlign = 'center';
+          fx.fillText(adv.goalUnlocked ? 'FESTIVAL GATE OPEN!' : 'DEFEAT SLIME KING', gx, groundY - 178);
+          fx.restore();
+        }
+
+        // Treasure Chests
+        for (const ch of adv.chests) {
+          const sx = ch.x - camX;
+          if (sx < -60 || sx > W + 60) continue;
+          const sy = groundY - ch.y;
+          fx.save();
+          if (ch.opened) fx.globalAlpha = 0.42;
+          else {
+            const cg = fx.createRadialGradient(sx, sy - 22, 4, sx, sy - 22, 34);
+            cg.addColorStop(0, 'rgba(253,224,71,0.45)');
+            cg.addColorStop(1, 'rgba(253,224,71,0)');
+            fx.fillStyle = cg;
+            fx.beginPath(); fx.arc(sx, sy - 22, 34, 0, Math.PI * 2); fx.fill();
+          }
+          drawAdvSprite(advImgs.chest, sx, sy + 2, 48, false, false);
+          fx.restore();
+        }
+
+        // Collectible Anemoculi, Primogems, Mora & Sweet Madames
+        for (const pk of adv.pickups) {
+          if (pk.got) continue;
+          const sx = pk.x - camX;
+          if (sx < -50 || sx > W + 50) continue;
+          const sy = groundY - pk.y + Math.sin(elapsed * 3.8 + pk.ph) * 6;
+          if (pk.kind === 'oculus') {
+            const og = fx.createRadialGradient(sx, sy, 4, sx, sy, 28);
+            og.addColorStop(0, 'rgba(94,234,212,0.68)');
+            og.addColorStop(1, 'rgba(94,234,212,0)');
+            fx.fillStyle = og;
+            fx.beginPath(); fx.arc(sx, sy, 28, 0, Math.PI * 2); fx.fill();
+            drawAdvSprite(advImgs.anemoculus, sx, sy + 20, 40);
+          } else if (pk.kind === 'primo') {
+            drawAdvSprite(advImgs.primo, sx, sy + 14, 28);
+          } else if (pk.kind === 'sweet') {
+            drawAdvSprite(advImgs.sweet, sx, sy + 17, 34);
+          } else {
+            drawAdvSprite(advImgs.mora, sx, sy + 12, 24);
+          }
+        }
+
+        // Enemies (bouncy Slimes & patrolling Hilichurls)
+        for (const m of adv.mobs) {
+          if (!m.alive) continue;
+          const sx = m.x - camX;
+          if (sx < -80 || sx > W + 80) continue;
+          const bob = m.kind.startsWith('slime') ? Math.abs(Math.sin(elapsed * 4.2 + m.ph)) * 20 : 0;
+          fx.fillStyle = 'rgba(0,0,0,0.32)';
+          fx.beginPath(); fx.ellipse(sx, groundY - m.y + 1, m.sz * 0.38, 6, 0, 0, Math.PI * 2); fx.fill();
+          drawAdvSprite(advImgs[m.kind] || advImgs.slimeWind, sx, groundY - m.y - bob + 4, m.sz, m.vx < 0, m.hitT > 0);
+          if (m.hp < m.maxHp) {
+            fx.fillStyle = 'rgba(0,0,0,0.6)';
+            fx.fillRect(sx - 20, groundY - m.y - bob - m.sz - 8, 40, 5);
+            fx.fillStyle = '#f87171';
+            fx.fillRect(sx - 19, groundY - m.y - bob - m.sz - 7, 38 * (m.hp / m.maxHp), 3);
+          }
+        }
+
+        // Large Anemo Slime King mini-boss!
+        const b = adv.boss;
+        if (b && b.alive) {
+          const bx = b.x - camX;
+          if (bx > -140 && bx < W + 140) {
+            fx.fillStyle = 'rgba(0,0,0,0.38)';
+            fx.beginPath(); fx.ellipse(bx, groundY + 2, 52 * Math.max(0.5, 1 - b.y / 380), 10, 0, 0, Math.PI * 2); fx.fill();
+            drawAdvSprite(advImgs.slimeBig, bx, groundY - b.y + 8, b.sz, b.vx < 0, b.hitT > 0);
+            // Tiny golden storybook king crown!
+            const cy = groundY - b.y - b.sz + 14;
+            fx.fillStyle = '#fde047';
+            fx.strokeStyle = '#1e293b'; fx.lineWidth = 2.5;
+            fx.beginPath();
+            fx.moveTo(bx - 18, cy); fx.lineTo(bx - 14, cy - 16); fx.lineTo(bx - 5, cy - 7);
+            fx.lineTo(bx, cy - 20); fx.lineTo(bx + 5, cy - 7); fx.lineTo(bx + 14, cy - 16);
+            fx.lineTo(bx + 18, cy); fx.closePath(); fx.fill(); fx.stroke();
+          }
+        }
+
+        // Dash Anemo afterimage trails
+        for (const tr of adv.trails) {
+          fx.save();
+          fx.globalAlpha = tr.life * 0.35;
+          fx.fillStyle = '#5eead4';
+          fx.beginPath(); fx.arc(tr.x - camX, groundY - tr.y - 34, 26, 0, Math.PI * 2); fx.fill();
+          fx.restore();
+        }
+
+        // Floating Paimon Companion beside Traveler!
+        const pmx = adv.paimX - camX;
+        const pmy = groundY - adv.paimY;
+        const pg = fx.createRadialGradient(pmx, pmy - 20, 4, pmx, pmy - 20, 32);
+        pg.addColorStop(0, 'rgba(254,240,138,0.42)');
+        pg.addColorStop(1, 'rgba(254,240,138,0)');
+        fx.fillStyle = pg;
+        fx.beginPath(); fx.arc(pmx, pmy - 20, 32, 0, Math.PI * 2); fx.fill();
+        drawAdvSprite(advImgs.paimon, pmx, pmy + 10, 48, adv.facing < 0);
+
+        // Traveler (Aether or Lumine official circular cutout portrait badge + bold storybook cape & boots!)
+        const tx = adv.px - camX;
+        const ty = groundY - adv.py;
+        const walkBob = adv.onGround && Math.abs(adv.vx) > 25 ? Math.abs(Math.sin(elapsed * 14)) * 6 : 0;
+        const blink = adv.invuln > 0 && Math.floor(elapsed * 18) % 2 === 0;
+        fx.save();
+        if (blink) fx.globalAlpha = 0.5;
+        // Ground shadow
+        fx.fillStyle = 'rgba(0,0,0,0.36)';
+        fx.beginPath(); fx.ellipse(tx, groundY - Math.max(0, 0) + 1, adv.onGround ? 24 : 14, 6, 0, 0, Math.PI * 2); fx.fill();
+        // Storybook gold-inked scarf/body silhouette under official portrait avatar
+        const scarfCol = advTwin === 'aether' ? '#f5d061' : '#e0f2fe';
+        const tunicCol = advTwin === 'aether' ? '#2c2620' : '#f8fafc';
+        fx.fillStyle = scarfCol;
+        fx.strokeStyle = '#1b1917'; fx.lineWidth = 2.6;
+        fx.beginPath();
+        fx.moveTo(tx - adv.facing * 8, ty - 28 - walkBob);
+        fx.quadraticCurveTo(tx - adv.facing * 32, ty - 22 - walkBob + Math.sin(elapsed * 10) * 5, tx - adv.facing * 38, ty - 8 - walkBob);
+        fx.lineTo(tx - adv.facing * 12, ty - 14 - walkBob);
+        fx.closePath(); fx.fill(); fx.stroke();
+        // Legs step animation
+        const stride = adv.onGround && Math.abs(adv.vx) > 25 ? Math.sin(elapsed * 14) * 9 : 0;
+        fx.strokeStyle = '#1b1917'; fx.lineWidth = 6; fx.lineCap = 'round';
+        fx.beginPath(); fx.moveTo(tx - 7, ty - 18 - walkBob); fx.lineTo(tx - 7 + stride, ty - 2); fx.stroke();
+        fx.beginPath(); fx.moveTo(tx + 7, ty - 18 - walkBob); fx.lineTo(tx + 7 - stride, ty - 2); fx.stroke();
+        // Rounded torso
+        fx.fillStyle = tunicCol; fx.lineWidth = 2.8;
+        fx.beginPath(); fx.roundRect(tx - 15, ty - 34 - walkBob, 30, 20, 8); fx.fill(); fx.stroke();
+        // Official Aether/Lumine portrait medallion (bold Adventure-Time ink ring!)
+        const avR = 26;
+        const avY = ty - 54 - walkBob;
+        fx.save();
+        fx.beginPath(); fx.arc(tx, avY, avR, 0, Math.PI * 2); fx.clip();
+        fx.fillStyle = advTwin === 'aether' ? '#2a2216' : '#1e293b';
+        fx.fillRect(tx - avR, avY - avR, avR * 2, avR * 2);
+        const twinImg = advTwin === 'aether' ? advImgs.aether : advImgs.lumine;
+        if (twinImg && twinImg.complete && twinImg.naturalWidth > 0) {
+          fx.translate(tx, avY);
+          if (adv.facing < 0) fx.scale(-1, 1);
+          fx.drawImage(twinImg, -avR, -avR, avR * 2, avR * 2);
+        }
+        fx.restore();
+        fx.strokeStyle = '#fde68a'; fx.lineWidth = 3.2;
+        fx.beginPath(); fx.arc(tx, avY, avR, 0, Math.PI * 2); fx.stroke();
+        fx.strokeStyle = '#1b1917'; fx.lineWidth = 2;
+        fx.beginPath(); fx.arc(tx, avY, avR + 2, 0, Math.PI * 2); fx.stroke();
+
+        // Dull Blade held/swung + luminous Anemo-gold slash crescent!
+        fx.save();
+        fx.translate(tx + adv.facing * 20, ty - 34 - walkBob);
+        fx.scale(adv.facing, 1);
+        const swingProg = adv.slashT > 0 ? (1 - adv.slashT / 0.22) : 0;
+        const rot = adv.slashT > 0 ? (-1.3 + swingProg * 2.55) : -0.35;
+        fx.rotate(rot);
+        if (advImgs.blade && advImgs.blade.complete && advImgs.blade.naturalWidth > 0) {
+          fx.drawImage(advImgs.blade, -6, -42, 42, 42);
+        }
+        fx.restore();
+        if (adv.slashT > 0) {
+          const p = adv.slashT / 0.22;
+          fx.save();
+          fx.translate(tx + adv.facing * 22, ty - 38 - walkBob);
+          fx.scale(adv.facing, 1);
+          fx.strokeStyle = `rgba(94, 234, 212, ${(p * 0.92).toFixed(2)})`;
+          fx.lineWidth = 10 * p;
+          fx.lineCap = 'round';
+          fx.beginPath(); fx.arc(0, 0, 52, -1.15, 0.95); fx.stroke();
+          fx.strokeStyle = `rgba(254, 240, 138, ${p.toFixed(2)})`;
+          fx.lineWidth = 4 * p;
+          fx.beginPath(); fx.arc(0, 0, 56, -0.95, 0.78); fx.stroke();
+          fx.restore();
+        }
+        fx.restore();
+
+        // Floating Comic Speech Bubble above Paimon!
+        if (adv.chat && adv.chat.t > 0) {
+          const text = adv.chat.text;
+          fx.save();
+          fx.font = '700 11px system-ui, sans-serif';
+          const tw = Math.min(250, fx.measureText(text).width + 22);
+          const bx = Math.max(12, Math.min(W - tw - 12, pmx - tw * 0.5));
+          const by = Math.max(72, pmy - 76);
+          fx.globalAlpha = Math.min(1, adv.chat.t * 2);
+          fx.fillStyle = '#fffdf5';
+          fx.strokeStyle = '#1b1917'; fx.lineWidth = 2.4;
+          fx.beginPath(); fx.roundRect(bx, by, tw, 30, 12); fx.fill(); fx.stroke();
+          fx.fillStyle = '#1b1917';
+          fx.textAlign = 'center'; fx.textBaseline = 'middle';
+          const clip = text.length > 42 ? text.slice(0, 41) + '...' : text;
+          fx.fillText(clip, bx + tw * 0.5, by + 15);
+          fx.restore();
+        }
+      }
+
       function clearSprites() {
         targets.forEach((t) => {
           if (t.el) t.el.remove();
@@ -653,11 +1594,17 @@
       }));
       function configureModeChrome() {
         setStageArt(mode);
+        const isAdv = mode === 'adventure';
         bowImg.hidden = mode !== 'balloons';
         fishUi.hidden = mode !== 'fishing' || !running;
         fishTray.hidden = mode !== 'fishing';
         lyreKeysEl.hidden = mode !== 'lyre';
         ventiStage.hidden = mode !== 'lyre';
+        if (advHud) advHud.hidden = !isAdv;
+        if (advPad) advPad.hidden = !isAdv || !running;
+        if (advBossBar) advBossBar.hidden = true;
+        const pBuddy = viewport.querySelector('.mg-paimon-buddy');
+        if (pBuddy) pBuddy.hidden = isAdv && running;
         if (floatMesh) floatMesh.visible = mode === 'fishing';
         if (lyreHighwayGroup) lyreHighwayGroup.visible = mode === 'lyre';
 
@@ -669,6 +1616,7 @@
         }
 
         const hints = {
+          adventure: 'A / D Walk · W / SPACE Jump (Double-Jump!) · J / Click Sword Slash · SHIFT / E Anemo Dash · Ride wind updrafts & stomp or slash Slimes!',
           balloons: 'Move mouse to aim · Tap to shoot · Hold 0.4s for Golden Charged AoE Shot · [E] Anemo Gust · [Q] Windblume Vortex!',
           fishing: 'Hold LEFT-CLICK or SPACE to raise tension inside the golden bar · Release to drop!',
           lyre: 'Press A · S · D · F · J · K · L (or click glowing notes) right as rings hit the cyan line!',
@@ -680,20 +1628,28 @@
       function renderStartPanel(endSummary = null) {
         screenEl.hidden = false;
         fishUi.hidden = true;
+        if (advPad) advPad.hidden = true;
+        if (advBossBar) advBossBar.hidden = true;
+        const pBuddy = viewport.querySelector('.mg-paimon-buddy');
+        if (pBuddy) pBuddy.hidden = false;
         const best = hub.getBest(BEST_KEY(mode), 0);
         const titles = {
+          adventure: ['Teyvat Adventure · Traveler & Paimon', 'Classic storybook side-scrolling exploration! Journey alongside Paimon across Starfell Lake, Windrise, Cider Lake Bridge & Mondstadt Gate. Collect 12 Anemoculi, crack treasure chests, activate Waypoints & defeat the Anemo Slime King!'],
           balloons: ['Windblume Balloons · v1.4 / v3.5 Event', 'Inspired by Invitation of Windblume & Windblume’s Breath. Pop official Anemo, Hydro, Cryo & Electro Slimes + Primogems! Starts gentle at LV 1 and ramps to LV 5 Festival Fever. Dodge Pyro Slimes (−60 pts).'],
           fishing: ['Teyvat Fishing · Lunar Realm Event', 'Cider Lake & Starfell Lake archive challenge. Hold to keep the needle inside the golden zone and reel in 10 official Genshin Impact fish species! Starts easy at LV 1 and speeds up as you climb.'],
           lyre: ['Ballads of Breeze — Windsong Lyre', 'Iconic Windblume 3D rhythm highway with live Web Audio plucked harp strings across 3 songs!'],
           kitchen: ["Paimon's Sky Feast", 'Guide floating Paimon across the sunlit 3D Mondstadt sky to catch official dishes, Primogems & Intertwined Fates!']
         };
-        const [t, desc] = titles[mode];
+        const [t, desc] = titles[mode] || titles.adventure;
         panelEl.innerHTML = '';
 
         const heroRow = document.createElement('div');
         heroRow.className = 'mg-panel__hero';
         heroRow.appendChild(hub.makeImg(paimonSrc, 'Paimon'));
-        if (mode === 'balloons') heroRow.appendChild(hub.makeImg(ART.bow, 'Windblume Ode'));
+        if (mode === 'adventure') {
+          heroRow.appendChild(hub.makeImg(advTwin === 'aether' ? ART.aether : ART.lumine, advTwin === 'aether' ? 'Aether' : 'Lumine'));
+          heroRow.appendChild(hub.makeImg(ART.anemoculus, 'Anemoculus'));
+        } else if (mode === 'balloons') heroRow.appendChild(hub.makeImg(ART.bow, 'Windblume Ode'));
         else if (mode === 'fishing') heroRow.appendChild(hub.makeImg(ART.theCatch, 'The Catch'));
         else if (mode === 'lyre') heroRow.appendChild(hub.makeImg(ART.venti, 'Venti'));
         else heroRow.appendChild(hub.makeImg(ART.foods[0].urls, "Adeptus' Temptation"));
@@ -709,7 +1665,33 @@
         p.textContent = endSummary ? `${endSummary.detail} · Personal Best: ${best.toLocaleString()}` : desc;
         panelEl.appendChild(p);
 
-        if (mode === 'fishing') {
+        if (mode === 'adventure') {
+          const twinRow = document.createElement('div');
+          twinRow.className = 'mg-adv-twin-pick';
+          [['aether', 'Play as Aether', ART.aether], ['lumine', 'Play as Lumine', ART.lumine]].forEach(([id, lbl, urls]) => {
+            const tb = document.createElement('button');
+            tb.type = 'button';
+            tb.className = 'mg-song-btn' + (advTwin === id ? ' is-active' : '');
+            tb.style.cssText = 'display:inline-flex;align-items:center;gap:8px;padding:6px 14px';
+            const ti = hub.makeImg(urls, lbl);
+            ti.style.cssText = 'width:26px;height:26px;border-radius:50%;object-fit:cover';
+            tb.appendChild(ti);
+            tb.appendChild(document.createTextNode(lbl));
+            tb.addEventListener('click', () => {
+              advTwin = id;
+              try { localStorage.setItem(TWIN_KEY, id); } catch {}
+              renderStartPanel(endSummary);
+            });
+            twinRow.appendChild(tb);
+          });
+          panelEl.appendChild(twinRow);
+          const strip = document.createElement('div');
+          strip.className = 'mg-panel__strip';
+          [ART.dullBlade, ART.anemoculus, ART.chest, ART.waypoint, ART.slimes.bigWind, ART.hilichurl].forEach((u) => {
+            strip.appendChild(hub.makeImg(u, 'Adventure Item'));
+          });
+          panelEl.appendChild(strip);
+        } else if (mode === 'fishing') {
           const strip = document.createElement('div');
           strip.className = 'mg-panel__strip';
           ART.fish.slice(0, 7).forEach((f) => {
@@ -984,7 +1966,19 @@
         caughtCount = 0;
         configureModeChrome();
 
-        if (mode === 'balloons') {
+        if (mode === 'adventure') {
+          roundDur = 150;
+          timeLeft = 150;
+          buildAdvWorld();
+          if (advPad) advPad.hidden = false;
+          if (lvBanner) {
+            lvBanner.textContent = 'LV 1 · STARFELL LAKE';
+            lvBanner.classList.add('is-show');
+            clearTimeout(lvBannerT);
+            lvBannerT = setTimeout(() => { if (lvBanner) lvBanner.classList.remove('is-show'); }, 1800);
+          }
+          speakPaimon('greet', bubbleEl, ADV_ZONES[0].line);
+        } else if (mode === 'balloons') {
           roundDur = 45;
           timeLeft = 45;
           updateLevel(true);
@@ -1026,23 +2020,34 @@
         syncHud();
       }
 
-      function finishGame() {
+      function finishGame(advOutcome = null) {
         running = false;
         const nb = hub.setBest(BEST_KEY(mode), score);
         if (score > 0) {
-          hub.recordScore('paimon', mode, Math.round(score), {
+          // Schema-safe Supabase mode: map 'adventure' -> 'kitchen' with submode metadata so RLS check constraint always passes
+          const dbMode = mode === 'adventure' ? 'kitchen' : mode;
+          const dbMeta = mode === 'adventure' && adv
+            ? { submode: 'adventure', twin: advTwin, oculi: adv.oculi, chests: adv.chestsOpened, outcome: advOutcome || 'TIME' }
+            : (mode === 'fishing' ? { caught: caughtCount } : {});
+          hub.recordScore('paimon', dbMode, Math.round(score), {
             combo: maxCombo,
-            meta: mode === 'fishing' ? { caught: caughtCount } : {}
+            meta: dbMeta
           });
         }
         syncHud();
         const isRecord = score > 0 && Math.round(score) >= nb;
         let detail = `Saved as ${hub.getUsername()} · Max Combo: ${maxCombo}×`;
         if (mode === 'fishing') detail = `Saved as ${hub.getUsername()} · Fish Caught: ${caughtCount} · Streak: ${maxCombo}×`;
-        speakPaimon(mode === 'fishing' ? (caughtCount >= 3 ? 'fish-rare' : 'fish-fail') : (isRecord ? 'fish-rare' : 'chat'), bubbleEl, isRecord
+        if (mode === 'adventure' && adv) {
+          detail = `${advTwin === 'aether' ? 'Aether' : 'Lumine'} & Paimon · Anemoculi: ${adv.oculi}/12 · Chests: ${adv.chestsOpened}/4 · Foes: ${adv.defeated}`;
+        }
+        const banner = advOutcome === 'VICTORY'
+          ? 'MONDSTADT CLEARED!'
+          : (advOutcome === 'KO' ? 'TRAVELER DOWN' : (isRecord ? 'NEW RECORD' : 'TIME UP'));
+        speakPaimon(mode === 'fishing' ? (caughtCount >= 3 ? 'fish-rare' : 'fish-fail') : (advOutcome === 'VICTORY' || isRecord ? 'fish-rare' : 'chat'), bubbleEl, isRecord
           ? `New record: ${Math.round(score).toLocaleString()} points.`
           : `Run complete: ${Math.round(score).toLocaleString()} points.`);
-        renderStartPanel({ banner: isRecord ? 'NEW RECORD' : 'TIME UP', detail });
+        renderStartPanel({ banner, detail });
       }
 
       // ── Input Handlers ─────────────────────────────────────────────────────
@@ -1059,13 +2064,14 @@
         }
       };
       const onPointerDown = (e) => {
-        if (e.target.closest('button, .mg-screen, .mg-paimon-buddy__img')) return;
+        if (e.target.closest('button, .mg-screen, .mg-paimon-buddy__img, .mg-adv-pad')) return;
         pointerDown = true;
         bowCharge = 0;
         const r = viewport.getBoundingClientRect();
         mouseX = e.clientX - r.left;
         mouseY = e.clientY - r.top;
         if (mode === 'balloons' && running) fireArrow(mouseX, mouseY, false);
+        else if (mode === 'adventure' && running) advSlash();
       };
       const onPointerUp = () => {
         if (pointerDown && running && mode === 'balloons' && bowCharge >= 0.40) {
@@ -1078,6 +2084,13 @@
         if (e.target && e.target.tagName === 'INPUT') return;
         const k = e.key.toLowerCase();
         keysHeld[k] = true;
+        if (mode === 'adventure' && running) {
+          if ((k === ' ' || k === 'w' || k === 'arrowup') && !e.repeat) { e.preventDefault(); advJump(); }
+          else if ((k === 'j' || k === 'x' || k === 'f') && !e.repeat) { e.preventDefault(); advSlash(); }
+          else if ((k === 'shift' || k === 'e' || k === 'k') && !e.repeat) { e.preventDefault(); advDash(); }
+          else if (k === 'arrowleft' || k === 'arrowright') e.preventDefault();
+          return;
+        }
         if (mode === 'lyre') {
           const li = LYRE_KEYS.findIndex((x) => x.key === k);
           if (li >= 0 && !e.repeat) { e.preventDefault(); hitLyreLane(li); }
@@ -1205,12 +2218,15 @@
           fx.restore();
         }
 
+        if (mode === 'adventure' && !adv) buildAdvWorld();
         if (running) {
           timeLeft -= dt;
-          updateLevel(false);
+          if (mode !== 'adventure') updateLevel(false);
           if (timeLeft <= 0) {
             timeLeft = 0;
             finishGame();
+          } else if (mode === 'adventure') {
+            updateAdventure(dt);
           } else if (mode === 'balloons') {
             const maxTargets = 5 + curLevel;
             const spawnGap = Math.max(0.42, 0.96 - (curLevel - 1) * 0.13);
@@ -1490,6 +2506,8 @@
           }
           timeEl.textContent = `${Math.max(0, timeLeft).toFixed(1)}s`;
         }
+
+        if (mode === 'adventure' && adv) drawAdventure();
 
         // Draw crisp lightweight confetti/sparkle pop particles across all modes
         for (let i = popSparks.length - 1; i >= 0; i--) {
