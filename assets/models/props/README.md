@@ -35,6 +35,33 @@ Catalog wiring lives in [`js/mg-nitrous-props.js`](../../js/mg-nitrous-props.js)
 | `Textures/colormap.png` | palette atlas | City Kit sample | Kenney | CC0-1.0 |
 | `Textures/colormap-racing.png` | palette atlas | Racing Kit sample | Kenney | CC0-1.0 |
 
+## Studio kit — built in code, not vendored
+
+There is no CC0 GLB of a DJ deck, laptop, reference monitor or pair of
+headphones anywhere reachable (the CC0 interior packs are beds, mugs and
+planters), so the studio kit is modelled as real geometry in
+[`js/nitrous/p24.js`](../../js/nitrous/p24.js) and
+[`js/nitrous/p25.js`](../../js/nitrous/p25.js), with canvas-drawn textures for
+the parts that carry the eye (deck waveform, telemetry screen, keyboard legend,
+drawer labels, jacket quilting).
+
+| id | file to drop in later | currently |
+|----|----------------------|-----------|
+| `deck` | `props/djdeck.glb` | two lathed platters, mixer, lit OLED |
+| `laptop` | `props/laptop.glb` | open lid, emissive telemetry screen |
+| `monitor` | `props/monitor.glb` | panel, VESA column, weighted base |
+| `casque` | `props/headphones.glb` | band, cups, foam, coiled lead |
+| `desk` | `props/desk.glb` | 1.6 m top on a square-tube frame |
+| `drawer` | `props/drawers.glb` | six labelled drawer fronts on castors |
+| `crate` | `props/crate.glb` | flight case, lid open, ball corners |
+| `jacket` | `props/jacket.glb` | lofted shell hung on a wall hook |
+
+**Upload wins.** p23 tries `<id>.glb` first; if it loads, the procedural builder
+is never called. Sizes are metres — author a replacement at true scale and it
+drops straight in. Guarded by `scripts/test-studio-props.js` (scale, floor
+contact, shadows) and `scripts/test-studio-layout.js` (fits the bay, clear of
+the turntable, nothing intersecting).
+
 - Full legal text: [`LICENSE-cc0.txt`](LICENSE-cc0.txt) (CC0-1.0) and
   [`LICENSE-kenney.txt`](LICENSE-kenney.txt) (MIT, as shipped with the Kenney
   starter kits).
