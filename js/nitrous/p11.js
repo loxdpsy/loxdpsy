@@ -398,6 +398,9 @@
         const stageSkylines = skyLoader ? buildStageSkylines(THREE, raceGroup, skyLoader) : {};
         raceGroup.userData.stageSkylines = stageSkylines;
 
+        // Real city blocks around each tunnel mouth (p19).
+        if (skyLoader) dressTunnelPortals(THREE, stageTunnels, skyLoader);
+
         // ── SINGLE HERO PLAYER CAR (No. 19 Porsche 911!) ──────────────────
         // playerRig exists immediately but stays EMPTY and invisible until the
         // real GLB has landed, so no stand-in car (box or otherwise) is ever

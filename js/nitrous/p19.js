@@ -113,30 +113,47 @@
             return tex;
           })();
 
+          // ── portal architecture ───────────────────────────────────────
+          // Real buildings frame the mouth instead of three grey slabs: city
+          // blocks stacked either side and above, so the bore opens out of a
+          // built-up street the way a real tunnel does.
+          const PORTAL_BLOCKS = [
+            // [catalogId, x, height, zRot]
+            ['tower2', -(INNER + 7.5), 26],
+            ['tower2', INNER + 7.5, 26],
+            ['blockC', -(INNER + 3.2), 15],
+            ['blockC', INNER + 3.2, 15],
+            ['blockD', -(INNER + 12.5), 19],
+            ['blockD', INNER + 12.5, 19]
+          ];
+
           [0, -t.len].forEach((zz, pi) => {
             const face = new THREE.Group();
             face.position.z = zz;
-            // Top lintel
-            const lintel = new THREE.Mesh(new THREE.BoxGeometry(INNER * 2 + 6.4, 1.5, 1.1), concreteLite);
-            lintel.position.set(0, 9.25, 0);
+            // Structural ring: lintel + jambs. Thinner than before so it reads
+            // as a portal lip, not a wall.
+            const lintel = new THREE.Mesh(new THREE.BoxGeometry(INNER * 2 + 4.0, 1.05, 0.9), concreteLite);
+            lintel.position.set(0, 9.05, 0);
             face.add(lintel);
-            // Side jambs
-            [-1, 1].forEach((s) => {
-              const jamb = new THREE.Mesh(new THREE.BoxGeometry(2.6, 10, 1.1), concreteLite);
-              jamb.position.set(s * (INNER + 1.75), 5, 0);
+            [-1, 1].forEach((sd) => {
+              const jamb = new THREE.Mesh(new THREE.BoxGeometry(1.5, 10, 0.9), concreteLite);
+              jamb.position.set(sd * (INNER + 0.75), 5, 0);
               face.add(jamb);
             });
-            // Signs only face the oncoming driver, so skip the exit face of
-            // the bore (pi === 1 is the far end seen from behind).
+            // Overhead sign on the approach face only.
             if (pi === 0) {
               const sign = new THREE.Mesh(
                 new THREE.PlaneGeometry(9.2, 2.3),
                 new THREE.MeshBasicMaterial({ map: portalTex })
               );
-              sign.position.set(0, 9.28, 0.6);
+              sign.position.set(0, 9.06, 0.52);
               face.add(sign);
             }
+            // City blocks around the mouth, resolved later once GLBs land.
+            face.userData.portalBlocks = PORTAL_BLOCKS;
             grp.add(face);
+            grp.userData.faces = grp.userData.faces || [];
+            grp.userData.faces.push(face);
           });
 
           raceGroup.add(grp);
@@ -144,6 +161,40 @@
         });
 
         return tunnels;
+      }
+
+      // Portals are authored before the GLBs finish streaming, so the blocks
+      // around each mouth are added here once (idempotent, guarded).
+      function dressTunnelPortals(THREE, tunnels, loader) {
+        if (!loader || !window.__NITROUS_LOAD_PROP) return;
+        const cat = window.__NITROUS_PROP_CATALOG || [];
+        const entryOf = (id) => cat.find((p) => p.id === id);
+        tunnels.forEach((grp) => {
+          if (!grp.userData.faces || grp.userData.portalsDressed) return;
+          grp.userData.portalsDressed = true;
+          grp.userData.faces.forEach((face) => {
+            (face.userData.portalBlocks || []).forEach(([id, x, height], bi) => {
+              const entry = entryOf(id);
+              if (!entry) return;
+              window.__NITROUS_LOAD_PROP(THREE, loader, entry, (raw) => {
+                if (!raw) return;
+                const obj = raw.clone(true);
+                obj.updateMatrixWorld(true);
+                const b = new THREE.Box3().setFromObject(obj);
+                const sz = b.getSize(new THREE.Vector3());
+                if (sz.y > 0.001) obj.scale.multiplyScalar(height / sz.y);
+                obj.updateMatrixWorld(true);
+                const b2 = new THREE.Box3().setFromObject(obj);
+                const inner = new THREE.Group();
+                obj.position.set(-(b2.min.x + b2.max.x) / 2, -b2.min.y, -(b2.min.z + b2.max.z) / 2);
+                inner.add(obj);
+                inner.position.set(x, 0, bi % 2 === 0 ? 2.5 : -3.5);
+                inner.rotation.y = x < 0 ? Math.PI / 2 : -Math.PI / 2;
+                face.add(inner);
+              }, () => {});
+            });
+          });
+        });
       }
 
       // Called from the frame loop. Only the bore the player is inside (or

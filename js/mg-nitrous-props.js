@@ -28,10 +28,21 @@
     // kit doubles as garage architecture (planters, kerbs, back-lot blocks).
     { id: 'planter',  label: 'Concrete planter',    url: LOCAL + 'pavement.glb',  scale: 1.0,  where: 'garage' },
     { id: 'block',    label: 'Back-lot block',      url: LOCAL + 'building-b.glb',scale: 1.0,  where: 'garage' },
+    { id: 'bush',     label: 'Bay greenery',        url: LOCAL + 'bush.glb',      scale: 1.0,  where: 'garage' },
     { id: 'pitpad',   label: 'Pit-lane pad',        url: LOCAL + 'road-straight.glb', scale: 1.0, where: 'garage' },
+    // Route dressing. Real CC0 trees replace the stylised Kenney "grass-trees"
+    // blobs, and the city blocks come from four distinct building models so a
+    // skyline is not the same box repeated.
     { id: 'trees',    label: 'Roadside trees',      url: LOCAL + 'trees.glb',     scale: 1.0,  where: 'route' },
+    { id: 'pine',     label: 'Pine',                url: LOCAL + 'tree-pine.glb', scale: 1.0,  where: 'route' },
+    { id: 'oak',      label: 'Broadleaf tree',      url: LOCAL + 'tree-common.glb', scale: 1.0, where: 'route' },
+    { id: 'palm',     label: 'Palm',                url: LOCAL + 'tree-palm.glb', scale: 1.0,  where: 'route' },
+    { id: 'bush',     label: 'Roadside bush',       url: LOCAL + 'bush.glb',      scale: 1.0,  where: 'route' },
     { id: 'building', label: 'City block',          url: LOCAL + 'building.glb',  scale: 1.0,  where: 'route' },
+    { id: 'blockA',   label: 'City block A',        url: LOCAL + 'building-a.glb',scale: 1.0,  where: 'route' },
     { id: 'tower2',   label: 'City tower',          url: LOCAL + 'building-b.glb',scale: 1.0,  where: 'route' },
+    { id: 'blockC',   label: 'City block C',        url: LOCAL + 'building-c.glb',scale: 1.0,  where: 'route' },
+    { id: 'blockD',   label: 'City block D',        url: LOCAL + 'building-d.glb',scale: 1.0,  where: 'route' },
     { id: 'pavement', label: 'Kerbed pavement',     url: LOCAL + 'pavement.glb',  scale: 1.0,  where: 'route' },
     { id: 'roadseg',  label: 'Road segment',        url: LOCAL + 'road-straight.glb', scale: 1.0, where: 'route' }
   ];
@@ -43,6 +54,7 @@
   window.__NITROUS_PROP_CREDITS = [
     'Studio props: Quaternius Ultimate House Interior Pack (CC0-1.0)',
     'City + support vehicles: Kenney City Kit / Racing Kit (CC0 / MIT)',
+    'Trees + foliage: Quaternius Nature Pack (CC0-1.0)',
     'Hero car: Porsche 911 Carrera 4S by Karol Miklas (CC-BY-SA-4.0)'
   ];
 
