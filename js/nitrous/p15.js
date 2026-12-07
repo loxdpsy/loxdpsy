@@ -151,6 +151,24 @@
           if (gg.visible) gg.position.set(curveOffset(dz), 0, -dz);
         });
 
+        // Position visible city gates (HOUSTON / NEW YORK / LOS ANGELES / FINISH)
+        const cityMarks = (raceGroup && raceGroup.userData && raceGroup.userData.cityMarks) || [];
+        cityMarks.forEach((gg) => {
+          const dz = gg.userData.cityZ - playerZ;
+          gg.visible = dz > -14 && dz < 260;
+          if (gg.visible) gg.position.set(curveOffset(dz), 0, -dz);
+        });
+
+        // Repeat roadside dressing along the lane (GLB trees / buildings once
+        // loaded; instanced box stands-in only until then).
+        for (let i = 0; i < routeDressing.length; i++) {
+          const rd = routeDressing[i];
+          const dz = rd.absZ - playerZ;
+          const onScreen = dz > -20 && dz < 250;
+          rd.obj.visible = onScreen;
+          if (onScreen) rd.obj.position.set(curveOffset(dz) + rd.x, 0, -dz);
+        }
+
         // Position visible rival cars
         rivals.forEach((rv) => {
           if (!rv.mesh) return;

@@ -205,14 +205,100 @@
           discMeshes.push(dg);
         }
 
-        // PR #59: 3D Highway Checkpoint Gantry Arches (1000M..4000M + FINISH!)
+        // ── ROUTE CITY GATES ──────────────────────────────────────────────
+        // Four readable "arrival moments" that line up with ROUTE_SECTORS
+        // (0 / 25 / 50 / 75 % of TOTAL_DIST): a painted start-line across the
+        // tarmac plus paired roadside billboards carrying the city name.
+        const CITY_GATES = [
+          { z: Math.round(TOTAL_DIST * 0.25), name: 'HOUSTON',     tag: 'NIGHT LOOP',    accent: '#7c3aed', glow: 0x4c1d95, line: 0x7c3aed },
+          { z: Math.round(TOTAL_DIST * 0.50), name: 'NEW YORK',    tag: 'TUNNEL RUN',    accent: '#38bdf8', glow: 0x0e7490, line: 0x38bdf8 },
+          { z: Math.round(TOTAL_DIST * 0.75), name: 'LOS ANGELES', tag: 'FINAL SPRINT',  accent: '#f59e0b', glow: 0x92400e, line: 0xf59e0b },
+          { z: TOTAL_DIST,                    name: 'FINISH',      tag: 'NITROUS · BAY 19', accent: '#f8fafc', glow: 0x334155, line: 0xf8fafc }
+        ];
+        const cityMarks = [];
+
+        function makeGateTex(name, tag, accent) {
+          const cv = document.createElement('canvas');
+          cv.width = 512; cv.height = 160;
+          const c = cv.getContext('2d');
+          c.fillStyle = '#080b11';
+          c.fillRect(0, 0, 512, 160);
+          c.fillStyle = accent;
+          c.fillRect(0, 0, 512, 8);
+          c.fillRect(0, 152, 512, 8);
+          c.fillStyle = '#f8fafc';
+          c.font = '900 62px "Arial Black", Impact, sans-serif';
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.fillText(name, 256, 78);
+          c.fillStyle = accent;
+          c.font = '700 24px ui-monospace, monospace';
+          c.fillText(tag, 256, 126);
+          const tex = new THREE.CanvasTexture(cv);
+          tex.colorSpace = THREE.SRGBColorSpace;
+          return tex;
+        }
+
+        CITY_GATES.forEach((gate) => {
+          const gg = new THREE.Group();
+          gg.userData = { cityZ: gate.z };
+
+          // Painted city start line across the road (emissive, no lighting cost).
+          const line = new THREE.Mesh(
+            new THREE.PlaneGeometry(ROAD_HALF * 2, 1.5),
+            new THREE.MeshBasicMaterial({ color: gate.line, transparent: true, opacity: 0.72 })
+          );
+          line.rotation.x = -Math.PI / 2;
+          line.position.y = 0.022;
+          gg.add(line);
+
+          // Two roadside billboard towers, one each side of the tarmac.
+          const panelTex = makeGateTex(gate.name, gate.tag, gate.accent);
+          const poleMat = new THREE.MeshStandardMaterial({ color: 0x1c2430, roughness: 0.55, metalness: 0.55 });
+          [-1, 1].forEach((side) => {
+            const tower = new THREE.Group();
+            tower.position.set(side * (ROAD_HALF + 3.4), 0, 0);
+            const p1 = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.16, 4.6, 8), poleMat);
+            p1.position.set(-1.9, 2.3, 0);
+            const p2 = p1.clone();
+            p2.position.x = 1.9;
+            const panel = new THREE.Mesh(
+              new THREE.PlaneGeometry(5.0, 1.56),
+              new THREE.MeshBasicMaterial({ map: panelTex, transparent: true, side: THREE.DoubleSide })
+            );
+            panel.position.set(0, 4.9, 0);
+            panel.rotation.y = side > 0 ? -0.42 : 0.42;
+            const cap = new THREE.Mesh(
+              new THREE.BoxGeometry(5.3, 0.16, 0.2),
+              new THREE.MeshStandardMaterial({ color: gate.glow, emissive: gate.glow, emissiveIntensity: 0.9, roughness: 0.6 })
+            );
+            cap.position.set(0, 4.06, 0);
+            tower.add(p1, p2, panel, cap);
+            gg.add(tower);
+          });
+
+          // Low glow kerb so the sector change is visible through fog.
+          const kerb = new THREE.Mesh(
+            new THREE.BoxGeometry(ROAD_HALF * 2 + 2.4, 0.22, 0.7),
+            new THREE.MeshBasicMaterial({ color: gate.line, transparent: true, opacity: 0.5 })
+          );
+          kerb.position.set(0, 0.11, 0.9);
+          gg.add(kerb);
+
+          gg.visible = false;
+          raceGroup.add(gg);
+          cityMarks.push(gg);
+        });
+        raceGroup.userData.cityMarks = cityMarks;
+
+        // Checkpoint gantries now sit on the city boundaries so each horizon
+        // sign names the sector the player is about to enter.
         const pillarGeo = new THREE.BoxGeometry(0.45, 7.6, 0.45);
         const pillarMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4, metalness: 0.7 });
         const gantryMarks = [
-          { z: 1000, lbl: '1000M · SECTOR 1', fg: '#7dd3fc' },
-          { z: 2000, lbl: '2000M · SECTOR 2', fg: '#7dd3fc' },
-          { z: 3000, lbl: '3000M · SECTOR 3', fg: '#7dd3fc' },
-          { z: 4000, lbl: '4000M · FINAL SPRINT', fg: '#fde047' },
+          { z: Math.round(TOTAL_DIST * 0.25), lbl: 'HOUSTON · NIGHT LOOP', fg: '#c4b5fd' },
+          { z: Math.round(TOTAL_DIST * 0.50), lbl: 'NEW YORK · TUNNEL RUN', fg: '#7dd3fc' },
+          { z: Math.round(TOTAL_DIST * 0.75), lbl: 'LOS ANGELES · FINAL SPRINT', fg: '#fde047' },
           { z: TOTAL_DIST, lbl: 'FINISH · NITROUS', fg: '#ffffff' }
         ];
         gantryMarks.forEach((gm) => {
@@ -240,6 +326,49 @@
         raceGroup.add(moon);
 
         scene.add(raceGroup);
+
+        // ── ROADSIDE DRESSING (real CC0 GLB trees + city blocks) ──────────
+        // Placed at fixed distances so each city sector gets its own skyline
+        // density: open trees out of Stuttgart, dense blocks into LA.
+        function layoutRouteDressing() {
+          if (!threeKit || !threeKit.GLTFLoader || !window.__NITROUS_LOAD_PROP) return;
+          const cat = window.__NITROUS_PROP_CATALOG || [];
+          const entryOf = (id) => cat.find((p) => p.id === id);
+          const loader = new threeKit.GLTFLoader();
+          // [catalogId, height, count, firstZ, spacing, lateralMin, lateralMax]
+          const rows = [
+            ['trees', 7.5, 14, 260, 190, 13.5, 26],
+            ['building', 22, 9, 700, 430, 30, 52]
+          ];
+          rows.forEach(([id, height, count, firstZ, spacing, latMin, latMax]) => {
+            const entry = entryOf(id);
+            if (!entry) return;
+            window.__NITROUS_LOAD_PROP(THREE, loader, entry, (raw) => {
+              if (!raw) return;
+              for (let i = 0; i < count; i++) {
+                const absZ = firstZ + i * spacing + (i % 3) * 37;
+                if (absZ > TOTAL_DIST + 300) break;
+                const side = i % 2 === 0 ? -1 : 1;
+                const lat = latMin + ((i * 7) % 100) / 100 * (latMax - latMin);
+                const obj = raw.clone(true);
+                obj.updateMatrixWorld(true);
+                const b = new THREE.Box3().setFromObject(obj);
+                const sz = b.getSize(new THREE.Vector3());
+                if (sz.y > 0.001 && height > 0) obj.scale.multiplyScalar(height / sz.y);
+                obj.updateMatrixWorld(true);
+                const b2 = new THREE.Box3().setFromObject(obj);
+                const inner = new THREE.Group();
+                obj.position.set(-(b2.min.x + b2.max.x) / 2, -b2.min.y, -(b2.min.z + b2.max.z) / 2);
+                inner.add(obj);
+                inner.rotation.y = (i * 1.7) % (Math.PI * 2);
+                inner.visible = false;
+                raceGroup.add(inner);
+                routeDressing.push({ absZ, x: side * (ROAD_HALF + lat), obj: inner });
+              }
+            }, () => {});
+          });
+        }
+        layoutRouteDressing();
 
         // ── SINGLE HERO PLAYER CAR (No. 19 Porsche 911!) ──────────────────
         // playerRig exists immediately but stays EMPTY and invisible until the

@@ -61,6 +61,8 @@
       let boostPadMeshes = [];
       let discMeshes = [];
       let gantryMeshes = [];
+      // Roadside dressing ({ absZ, x, obj }) driven by updateHighwayGeometry().
+      let routeDressing = [];
       let envTarget = null;
       let cachedGlbTemplate = null;
       let camMode = 0; // 0 = CHASE, 1 = LOW, 2 = HOOD
