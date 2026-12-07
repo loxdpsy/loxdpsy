@@ -2028,28 +2028,32 @@ html[data-page="dontoliver"]:not([data-theme="dawn"]) #dt-garage-race .mg-launch
   to { transform: scaleX(1); }
 }
 
-/* Reliable on-screen mini YouTube player so browser autoplay never blocks music! */
+/* Hidden YouTube host — audio only. Native NITROUS radio bar is the only visible UI. */
+.mg-dt-radio__host,
 [data-n="r-embed"] {
-  display: none;
-  margin-top: 6px;
-  border-top: 1px solid rgba(255, 255, 255, .14);
-  padding-top: 6px;
-}
-[data-n="r-embed"].is-open {
-  display: block;
+  position: fixed !important;
+  width: 1px !important;
+  height: 1px !important;
+  left: -9999px !important;
+  top: -9999px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
 }
 .mg-dt-radio__frame {
-  position: static !important;
-  width: 240px !important;
-  height: 74px !important;
-  left: auto !important;
-  top: auto !important;
-  opacity: 1 !important;
-  pointer-events: auto !important;
-  display: block;
-  border: 0;
-  border-radius: 3px;
-  background: #0a0a0c;
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  left: 0 !important;
+  top: 0 !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 /* Gallery-white USERNAME + slanted black START card (matches image-262) */
@@ -2176,3 +2180,12 @@ html[data-page="dontoliver"]:not([data-theme="dawn"]) #dt-garage-race .mg-launch
   border: 1px solid rgba(17, 17, 17, .12);
 }
 
+
+/* Stronger now-playing cue on the native bar (embed stays hidden) */
+.mg-dt-radio.is-playing .mg-dt-radio__meta small {
+  color: #7dd3fc;
+  letter-spacing: .16em;
+}
+.mg-dt-radio.is-playing .mg-dt-radio__meta strong {
+  color: #f8fafc;
+}
