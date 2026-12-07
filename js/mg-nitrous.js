@@ -1108,20 +1108,35 @@
           }
         } catch {}
       }
+      // Grip drag (mouse + touch) AND whole-bar drag for touch users. Both
+      // funnel into the same radioDragging state so saved position stays in sync.
+      const startRadioDrag = (e) => {
+        if (!radioEl) return;
+        const vr = viewport.getBoundingClientRect();
+        const rr = radioEl.getBoundingClientRect();
+        radioDragging = true;
+        rDragOffX = e.clientX - rr.left;
+        rDragOffY = e.clientY - rr.top;
+        radioEl.classList.add('is-custom-pos', 'is-dragging-pill');
+        radioEl.style.left = `${rr.left - vr.left}px`;
+        radioEl.style.top = `${rr.top - vr.top}px`;
+        radioEl.style.right = 'auto';
+        radioEl.style.bottom = 'auto';
+      };
+      const radioBarEl = radioEl ? radioEl.querySelector('.mg-dt-radio__bar') : null;
+      if (radioBarEl) {
+        radioBarEl.addEventListener('pointerdown', (e) => {
+          if (e.target && e.target.closest &&
+              e.target.closest('button, input, a, [data-r="drag"], .mg-dt-queue')) return;
+          e.preventDefault();
+          startRadioDrag(e);
+        });
+      }
       if (rDragHandle) {
         rDragHandle.addEventListener('pointerdown', (e) => {
           e.preventDefault();
           e.stopPropagation();
-          const vr = viewport.getBoundingClientRect();
-          const rr = radioEl.getBoundingClientRect();
-          radioDragging = true;
-          rDragOffX = e.clientX - rr.left;
-          rDragOffY = e.clientY - rr.top;
-          radioEl.classList.add('is-custom-pos', 'is-dragging-pill');
-          radioEl.style.left = `${rr.left - vr.left}px`;
-          radioEl.style.top = `${rr.top - vr.top}px`;
-          radioEl.style.right = 'auto';
-          radioEl.style.bottom = 'auto';
+          startRadioDrag(e);
         });
       }
       const onRadioDragMove = (e) => {
