@@ -209,12 +209,6 @@
 
         // Carbon swan-neck rear GT/LMP endurance wing
         poly([[-114, 50, -45], [-92, 48, -45], [-92, 48, 45], [-114, 50, 45]], '#0d1017', 'rgba(255,255,255,0.75)', 1.1);
-        // Subtle "19" endurance number stamp near center roof/hood
-        const [nx, ny] = proj(74, 30, 0);
-        c.fillStyle = '#090b10';
-        c.font = '900 11px monospace';
-        c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillText('19', nx, ny);
       }
 
       function initBoostPads() {
