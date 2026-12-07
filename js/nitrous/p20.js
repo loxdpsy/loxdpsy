@@ -130,6 +130,9 @@
           if (lights.key) lights.key.intensity = a.key * insideMul;
           if (lights.fill) lights.fill.intensity = a.fill * insideMul;
           if (lights.rim) lights.rim.intensity = a.rim * (tunnelInside ? 1.5 : 1);
+          // The bounce only exists to fill a roofed space. On the open highway
+          // it would wash out the sky, so it fades out as the stage darkens.
+          if (lights.bounce) lights.bounce.intensity = (stageIdx === 0 ? 0.30 : 0.16) * insideMul;
         }
       }
 

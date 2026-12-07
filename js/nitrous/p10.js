@@ -41,9 +41,18 @@
 
         // Expose the rig so the race can re-balance it per city (p20). The
         // garage keeps the studio values; only the highway swaps atmosphere.
+        // Ceiling bounce: one broad downward key that stands in for the light
+        // coming back off the slab in p17. Without it the car's roof and the
+        // tops of the props sat in dead shadow while the floor was bright,
+        // which is what made the bay read flat.
+        const bounceLight = new THREE.DirectionalLight(0xffffff, 0.42);
+        bounceLight.position.set(0, 18, 2.5);
+        bounceLight.target.position.set(0, 0, 0);
+        scene.add(bounceLight, bounceLight.target);
+
         const studioLights = {
           hemi: scene.children.find((o) => o.isHemisphereLight) || null,
-          key: keyLight, fill: fillLight, rim: rimLight
+          key: keyLight, fill: fillLight, rim: rimLight, bounce: bounceLight
         };
         window.__nitrousLights = studioLights;
 
@@ -70,10 +79,12 @@
           garageGroup.add(lz);
         }
 
-        // Matte-white gallery back wall with embossed NITROUS wordmark
+        // NITROUS wordmark wall. It used to be a free-standing 24m slab at
+        // z=-9.2 floating in an open studio; with the bay closed in (p17) it is
+        // now a panelled feature wall hung on the real back wall instead.
         const wallMat = new THREE.MeshStandardMaterial({ color: 0xeeeeea, roughness: 0.88, metalness: 0.02 });
-        const backWall = new THREE.Mesh(new THREE.BoxGeometry(24, 8.2, 0.4), wallMat);
-        backWall.position.set(0, 4.1, -9.2);
+        const backWall = new THREE.Mesh(new THREE.BoxGeometry(15.6, 5.6, 0.24), wallMat);
+        backWall.position.set(0, 3.6, -15.62);
         garageGroup.add(backWall);
 
         const signCv = document.createElement('canvas');
@@ -87,7 +98,7 @@
         sg.fillText('STUTTGART  ·  ENGINEERED ON THE ROAD', 512, 204);
         const signTex = new THREE.CanvasTexture(signCv);
         const signMesh = new THREE.Mesh(new THREE.PlaneGeometry(11.4, 2.85), new THREE.MeshBasicMaterial({ map: signTex }));
-        signMesh.position.set(0, 4.35, -8.96);
+        signMesh.position.set(0, 3.85, -15.48);
         garageGroup.add(signMesh);
 
         // 3 tall glass vitrine collection cases (right wall — COLLECTION preset!)
@@ -96,7 +107,7 @@
         const frameMat = new THREE.MeshStandardMaterial({ color: 0x1a1a1c, roughness: 0.35, metalness: 0.7 });
         [-2.2, 0.2, 2.6].forEach((vz, vi) => {
           const vit = new THREE.Group();
-          vit.position.set(6.4, 0, vz - 1.2);
+          vit.position.set(6.9, 0, vz - 1.2);
           const base = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.9, 1.15), pedMat);
           base.position.y = 0.45; vit.add(base);
           const cap = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.08, 1.18), frameMat);
@@ -192,6 +203,9 @@
         window.__nitrousPropRoot = propRoot;
 
         // [catalog id, x, z, target height (m), yaw]
+        // The ring is wider now that the bay is a closed room: the inner radius
+        // stays clear of the turntable (r 3.65) and the outer edge stops short
+        // of the walls/mezzanine from p17.
         const GARAGE_PROP_PLAN = [
           ['bookshelf', -6.10, -3.40, 2.30,  0.55],
           ['couch',     -5.55,  3.90, 0.95, -2.35],
@@ -200,7 +214,16 @@
           ['plant',      6.30, -2.60, 1.80,  0.90],
           ['lamp',       7.20,  0.60, 1.90,  0.00],
           ['shelf',     -7.40,  0.20, 2.05,  1.30],
-          ['chair',      3.30, -5.90, 1.02, -0.80]
+          ['chair',      3.30, -5.90, 1.02, -0.80],
+          // second pass: the things that make it a working bay
+          ['block',     -9.60, -7.20, 3.20,  0.62],
+          ['planter',   -9.10,  6.80, 0.80,  0.30],
+          ['planter',    9.10,  6.80, 0.80, -0.30],
+          ['planter',   -9.10, -9.10, 0.80,  0.10],
+          ['pitpad',     0.00, 11.40, 0.06,  0.00],
+          ['shelf',      8.90, -6.10, 2.05, -1.10],
+          ['table',     -4.20, -8.40, 0.76,  0.20],
+          ['chair',     -5.60, -8.10, 1.02,  1.90]
         ];
 
         function placeGarageProp(base, x, z, height, yaw) {
@@ -286,7 +309,7 @@
         );
         for (let i = 0; i < 6; i++) {
           const a = (i / 6) * Math.PI * 2 + 0.3;
-          dummy.position.set(Math.cos(a) * 11.5, 4.75, Math.sin(a) * 11.5);
+          dummy.position.set(Math.cos(a) * 12.6, 4.75, Math.sin(a) * 12.6);
           dummy.rotation.set(0, 0, 0);
           dummy.scale.set(1, 1, 1);
           dummy.updateMatrix();

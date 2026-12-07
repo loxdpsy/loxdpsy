@@ -5,13 +5,9 @@
         colInst.instanceMatrix.needsUpdate = true;
         garageGroup.add(colInst);
 
-        // Curved light architectural concrete gallery perimeter wall
-        const wall = new THREE.Mesh(
-          new THREE.CylinderGeometry(16.5, 16.5, 10, 36, 1, true),
-          new THREE.MeshStandardMaterial({ color: 0xe6e6e2, roughness: 0.9, side: THREE.BackSide })
-        );
-        wall.position.y = 5;
-        garageGroup.add(wall);
+        // The old open cyclorama cylinder is gone: p17 builds real walls with a
+        // shutter and an office, and a backside-only cylinder inside them just
+        // z-fought the panelling.
 
         scene.add(garageGroup);
 

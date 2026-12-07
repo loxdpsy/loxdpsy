@@ -119,7 +119,14 @@ const THREE = {
   MeshPhysicalMaterial: class { constructor(o) { Object.assign(this, o); } },
   MeshBasicMaterial: class { constructor(o) { Object.assign(this, o); } },
   HemisphereLight: class extends Obj3D {},
-  DirectionalLight: class extends Obj3D { constructor() { super(); this.shadow = { mapSize: { set() {} }, camera: {}, bias: 0, normalBias: 0 }; } },
+  DirectionalLight: class extends Obj3D {
+    constructor() {
+      super();
+      this.shadow = { mapSize: { set() {} }, camera: {}, bias: 0, normalBias: 0 };
+      // real three.js lights carry a target Object3D; the mock needs one too
+      this.target = { position: { set() {} }, matrixWorld: {} };
+    }
+  },
   PointLight: class extends Obj3D {},
   AmbientLight: class extends Obj3D {},
   PCFSoftShadowMap: 2,

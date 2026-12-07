@@ -217,6 +217,18 @@
         });
         grp.add(mez);
 
+        // Real light sources for the fixtures above. Two ceiling points plus a
+        // warm office spill; kept to 3 lights so the per-material cost stays
+        // negligible next to the existing key/fill/rim rig.
+        const ceilA = new THREE.PointLight(0xffffff, 22, 26, 2);
+        ceilA.position.set(-4.5, H - 1.1, 1.5);
+        const ceilB = new THREE.PointLight(0xffffff, 18, 24, 2);
+        ceilB.position.set(5.0, H - 1.1, -3.0);
+        const officeSpill = new THREE.PointLight(0xffe7c2, 12, 18, 2);
+        officeSpill.position.set(half - 1.6, 2.6, -3.2);
+        grp.add(ceilA, ceilB, officeSpill);
+        grp.userData.lights = { ceilA, ceilB, officeSpill };
+
         garageGroup.add(grp);
         garageGroup.userData.shell = grp;
         return grp;

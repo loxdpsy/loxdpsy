@@ -187,7 +187,7 @@
         // actually changes so nothing churns per frame.
         const skylines = (raceGroup && raceGroup.userData && raceGroup.userData.stageSkylines) || null;
         if (skylines) updateStageSkylines(skylines, stageIdxNow, playerZ, curveOffset);
-        if (stageIdxNow !== lastAtmoStage || insideTunnel !== lastInsideTunnel) {
+        if (mode !== 'garage' && (stageIdxNow !== lastAtmoStage || insideTunnel !== lastInsideTunnel)) {
           lastAtmoStage = stageIdxNow;
           lastInsideTunnel = insideTunnel;
           if (window.__nitrousLights) {
