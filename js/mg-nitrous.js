@@ -770,7 +770,7 @@
 
               <div class="mg-dt-garage__foot">
                 <div class="mg-dt-rewards" data-n="rewards"></div>
-                <div class="mg-dt-credit">3D model: Porsche 911 Carrera 4S by Karol Miklas (CC-BY-SA-4.0)</div>
+                <div class="mg-dt-credit">3D car: Porsche 911 Carrera 4S by Karol Miklas (CC-BY-SA-4.0) · Props: Quaternius &amp; Kenney (CC0)</div>
               </div>
             </div>
           </div>
