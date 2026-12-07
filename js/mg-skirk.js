@@ -95,7 +95,19 @@
             <button class="mg-sk-sup is-narwhal-ready" type="button" data-sup="narwhal"></button>
           </div>
 
-          <div class="mg-foot-hint" data-s="hint">Drag &amp; release anywhere to fling along the 3D arc · Keys 1 / 2 / 3 switch support!</div>
+          <div class="mg-skill-dock" data-s="skills">
+            <button class="mg-skill-btn is-ready" type="button" data-sk="e" style="--sk-col:#38bdf8">
+              <strong>[E]</strong><small data-s="e-lbl">7-PHASE FLASH</small>
+            </button>
+            <button class="mg-skill-btn is-ready" type="button" data-sk="c" style="--sk-col:#c084fc">
+              <strong>[C]</strong><small data-s="c-lbl">ABYSS LANCE CA</small>
+            </button>
+            <button class="mg-skill-btn mg-skill-btn--ult" type="button" data-sk="q" style="--sk-col:#f4d03f" disabled>
+              <strong>[Q]</strong><small data-s="q-lbl">ULT 0%</small>
+            </button>
+          </div>
+
+          <div class="mg-foot-hint" data-s="hint">Drag &amp; fling · [1/2/3] Support · [E] Seven-Phase Flash · [C] Charged Lance · [Q/Space] Havoc: Ruin Ult!</div>
         </div>
 
         <div class="mg-screen" data-s="screen">
@@ -140,7 +152,23 @@
 
       // ── Three.js r160 3D Primordial Sea / Abyssal Void ─────────────────────
       const THREE = threeKit && threeKit.THREE;
-      let renderer = THREE ? hub.createRenderer(THREE, c3d, { alpha: true, toneMapping: true, exposure: 1.18 }) : null;
+      let renderer = THREE ? hub.createRenderer(THREE, c3d, { alpha: true, toneMapping: true, exposure: 1.24, maxDpr: 1.3 }) : null;
+      let cdE = 0, cdC = 0, skTotalDmg = 0;
+      const btnSkE = viewport.querySelector('[data-sk="e"]');
+      const btnSkC = viewport.querySelector('[data-sk="c"]');
+      const btnSkQ = viewport.querySelector('[data-sk="q"]');
+      const lblSkE = q('e-lbl'), lblSkC = q('c-lbl'), lblSkQ = q('q-lbl');
+      function updateSkSkillBar() {
+        const eOk = running && cdE <= 0;
+        const cOk = running && cdC <= 0;
+        const qOk = running && (subtlety >= 100 || (mode === 'throw' && hitsForWhale >= 4));
+        if (btnSkE) { btnSkE.disabled = !eOk; btnSkE.classList.toggle('is-ready', eOk); }
+        if (lblSkE) lblSkE.textContent = cdE > 0 ? `CD ${cdE.toFixed(1)}s` : '7-PHASE FLASH';
+        if (btnSkC) { btnSkC.disabled = !cOk; btnSkC.classList.toggle('is-ready', cOk); }
+        if (lblSkC) lblSkC.textContent = cdC > 0 ? `CD ${cdC.toFixed(1)}s` : 'ABYSS LANCE';
+        if (btnSkQ) { btnSkQ.disabled = !qOk; btnSkQ.classList.toggle('is-ready', qOk); }
+        if (lblSkQ) lblSkQ.textContent = qOk ? '★ RUIN ULT ★' : `ULT ${Math.min(100, Math.round(mode === 'throw' ? Math.max(subtlety, (hitsForWhale / 4) * 100) : subtlety))}%`;
+      }
       let scene = null, camera = null, portalRing = null, portalInner = null, shards = [], stars = null, seaMesh = null;
 
       if (renderer && THREE) {
@@ -341,26 +369,37 @@
           panelEl.appendChild(strip);
         }
 
+        const row = document.createElement('div');
+        row.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;justify-content:center';
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'mg-skirk-btn';
         btn.textContent = endSummary ? 'RETRY TRIAL' : 'START ABYSSAL TRIAL';
         btn.addEventListener('click', startGame);
-        panelEl.appendChild(btn);
+        row.appendChild(btn);
+        if (endSummary) {
+          const lbBtn = document.createElement('button');
+          lbBtn.type = 'button';
+          lbBtn.className = 'mg-back-btn';
+          lbBtn.textContent = '🏆 VIEW TOP 10';
+          lbBtn.addEventListener('click', () => hub.openLeaderboard());
+          row.appendChild(lbBtn);
+        }
+        panelEl.appendChild(row);
       }
 
       function spawnEnemy() {
         const isThrow = mode === 'throw';
         const r = Math.random();
-        let isWhelp = true, hp = 2, pts = 60, urls = r < 0.5 ? ART.whelpRock : ART.whelpElec, basePx = 88;
+        let isWhelp = true, hp = 2, pts = 60, urls = r < 0.5 ? ART.whelpRock : ART.whelpElec, basePx = 96;
         if (!isThrow && r > 0.78) {
-          isWhelp = false; hp = 3; pts = 220; urls = r > 0.89 ? ART.heraldWater : ART.heraldIce; basePx = 118;
+          isWhelp = false; hp = 3; pts = 220; urls = r > 0.89 ? ART.heraldWater : ART.heraldIce; basePx = 124;
         } else if (r > 0.56) {
-          isWhelp = false; hp = isThrow ? 5 : 2; pts = 120; urls = r > 0.78 ? ART.houndElec : ART.houndRock; basePx = 112;
+          isWhelp = false; hp = isThrow ? 5 : 2; pts = 120; urls = r > 0.78 ? ART.houndElec : ART.houndRock; basePx = 118;
         }
-        const x = isThrow ? (10 + Math.random() * 6) : ((Math.random() - 0.5) * 18);
-        const y = isThrow ? (-1.2 + Math.random() * 5.6) : (8.5 - Math.random() * 2);
-        const z = isThrow ? (-2 - Math.random() * 10) : (-4 - Math.random() * 12);
+        const x = isThrow ? (6.5 + Math.random() * 8.5) : ((Math.random() - 0.5) * 16.5);
+        const y = isThrow ? (-0.6 + Math.random() * 5.2) : (8.0 - Math.random() * 2);
+        const z = isThrow ? (-1 - Math.random() * 8) : (-3 - Math.random() * 10);
 
         const wrap = document.createElement('div');
         wrap.className = 'mg-sprite';
@@ -487,27 +526,82 @@
 
       burstBtn.addEventListener('click', triggerHavocRuin);
 
+      // PR #57: Skirk [E] Seven-Phase Flash (Skill) & [C] Abyssal Lance (Charged Attack)
+      function castSkirkSkillE() {
+        if (!running || cdE > 0) return;
+        cdE = 4.2;
+        shatterFlash = 0.45; shakeT = 0.2;
+        hub.playTone(390, 0.22, 'triangle', 0.12, 760);
+        let hits = 0;
+        for (let i = enemies.length - 1; i >= 0; i--) {
+          if (damageEnemy(enemies[i], 2, '#7dd3fc')) enemies.splice(i, 1);
+          hits++;
+        }
+        const dealt = 38400 + hits * 19200;
+        skTotalDmg += dealt;
+        subtlety = Math.min(100, subtlety + 22);
+        hitsForWhale = Math.min(4, hitsForWhale + 1);
+        hub.spawnPop(uiLayer, W * 0.5, H * 0.48, `SEVEN-PHASE FLASH [E]! ${(dealt / 1000).toFixed(1)}k CRYO`, '#7dd3fc', 22);
+        syncHud(); updateSkSkillBar();
+      }
+      function castSkirkChargedC() {
+        if (!running || cdC > 0) return;
+        cdC = 5.8;
+        shatterFlash = 0.6; shakeT = 0.28;
+        hub.playTone(220, 0.28, 'sawtooth', 0.13, 520);
+        let hits = 0;
+        for (let i = enemies.length - 1; i >= 0; i--) {
+          if (damageEnemy(enemies[i], 4, '#c084fc')) enemies.splice(i, 1);
+          hits++;
+        }
+        const dealt = 72500 + hits * 24600;
+        skTotalDmg += dealt;
+        subtlety = Math.min(100, subtlety + 30);
+        hitsForWhale = Math.min(4, hitsForWhale + 2);
+        hub.spawnPop(uiLayer, W * 0.5, H * 0.40, `ABYSSAL LANCE [CA]! ${(dealt / 1000).toFixed(1)}k CRIT!`, '#e9d5ff', 25);
+        syncHud(); updateSkSkillBar();
+      }
+      function castSkirkUltQ() {
+        if (!running) return;
+        if (subtlety >= 100 || (mode === 'throw' && hitsForWhale >= 4)) {
+          subtlety = 100; hitsForWhale = 0;
+          skTotalDmg += 186000;
+          triggerHavocRuin();
+          updateSkSkillBar();
+        }
+      }
+      if (btnSkE) btnSkE.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); castSkirkSkillE(); });
+      if (btnSkC) btnSkC.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); castSkirkChargedC(); });
+      if (btnSkQ) btnSkQ.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); castSkirkUltQ(); });
+
       function startGame() {
         clearEntities();
-        score = 0; combo = 0; maxCombo = 0;
+        score = 0; combo = 0; maxCombo = 0; skTotalDmg = 0;
+        cdE = 0; cdC = 0;
         timeLeft = 40;
         narwhalCharges = 2; hitsForWhale = 0; subtlety = 0;
         activeSup = 'slime';
         running = true;
         screenEl.hidden = true;
         configureModeChrome();
-        for (let i = 0; i < (mode === 'throw' ? 5 : 4); i++) spawnEnemy();
+        for (let i = 0; i < (mode === 'throw' ? 5 : 4); i++) {
+          spawnEnemy();
+          if (mode === 'throw' && enemies[i]) enemies[i].x = -2 + i * 3.1;
+        }
         spawnCd = 0.85;
-        syncHud();
+        syncHud(); updateSkSkillBar();
       }
 
       function finishGame() {
         running = false;
         const nb = hub.setBest(BEST_KEY(mode), score);
-        syncHud();
+        if (score > 0) {
+          hub.recordScore('skirk', mode, Math.round(score), { combo: maxCombo, meta: { dmg: skTotalDmg } });
+        }
+        syncHud(); updateSkSkillBar();
         renderStartPanel({
           banner: score > 0 && Math.round(score) >= nb ? '✦ NEW RECORD' : 'TRIAL COMPLETE',
-          detail: `Max Combo: ${maxCombo}×`
+          detail: `Saved as ${hub.getUsername()} · Max Combo: ${maxCombo}×${skTotalDmg > 0 ? ` · Skill DMG: ${(skTotalDmg / 1000).toFixed(0)}k` : ''}`
         });
       }
 
@@ -515,7 +609,7 @@
         const r = viewport.getBoundingClientRect();
         W = Math.max(320, Math.round(r.width));
         H = Math.max(240, Math.round(r.height));
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.35);
         cfx.width = Math.round(W * dpr);
         cfx.height = Math.round(H * dpr);
         fx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -563,11 +657,18 @@
         else casterImg.classList.remove('is-charging');
       };
       const onKey = (e) => {
+        if (e.target && e.target.tagName === 'INPUT') return;
+        const k = e.key.toLowerCase();
+        if (running && !e.repeat) {
+          if (k === 'e') { e.preventDefault(); castSkirkSkillE(); return; }
+          if (k === 'c') { e.preventDefault(); castSkirkChargedC(); return; }
+          if (k === 'q') { e.preventDefault(); castSkirkUltQ(); return; }
+        }
         if (mode === 'throw') {
-          if (e.key === '1') selectSupport('slime');
-          else if (e.key === '2') selectSupport('childe');
-          else if (e.key === '3') selectSupport('narwhal');
-        } else if (e.key === ' ' && running) {
+          if (k === '1') selectSupport('slime');
+          else if (k === '2') selectSupport('childe');
+          else if (k === '3') selectSupport('narwhal');
+        } else if (k === ' ' && running) {
           e.preventDefault();
           triggerHavocRuin();
         }
@@ -588,6 +689,9 @@
         elapsed += dt;
         shatterFlash = Math.max(0, shatterFlash - dt * 2.4);
         shakeT = Math.max(0, shakeT - dt);
+        const pSkE = Math.ceil(cdE * 10), pSkC = Math.ceil(cdC * 10);
+        cdE = Math.max(0, cdE - dt); cdC = Math.max(0, cdC - dt);
+        if (running && (Math.ceil(cdE * 10) !== pSkE || Math.ceil(cdC * 10) !== pSkC)) updateSkSkillBar();
 
         if (THREE && scene && renderer && camera) {
           if (portalRing) portalRing.rotation.z = elapsed * 0.45;
@@ -606,6 +710,21 @@
         }
 
         fx.clearRect(0, 0, W, H);
+        if (!renderer) {
+          // Crisp Primordial Sea perspective fallback grid when WebGL is disabled
+          const hg = fx.createRadialGradient(W * 0.56, H * 0.34, 20, W * 0.56, H * 0.34, Math.max(W, H) * 0.65);
+          hg.addColorStop(0, 'rgba(139,92,246,.32)');
+          hg.addColorStop(0.5, 'rgba(14,22,56,.62)');
+          hg.addColorStop(1, 'rgba(4,7,20,.88)');
+          fx.fillStyle = hg; fx.fillRect(0, 0, W, H);
+          fx.strokeStyle = 'rgba(125,211,252,.22)'; fx.lineWidth = 1.5;
+          for (let g = 1; g <= 7; g++) {
+            const gy = H * (0.48 + (g / 7) * 0.52);
+            fx.beginPath(); fx.moveTo(0, gy); fx.lineTo(W, gy); fx.stroke();
+          }
+          fx.strokeStyle = 'rgba(192,132,252,.45)'; fx.lineWidth = 3;
+          fx.beginPath(); fx.arc(W * 0.56, H * 0.32, Math.min(W, H) * 0.14, 0, Math.PI * 2); fx.stroke();
+        }
 
         if (running) {
           timeLeft -= dt;

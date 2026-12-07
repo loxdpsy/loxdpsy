@@ -5220,28 +5220,38 @@
       };
     });
 
-    // 4. Evaluate each rotation step with per-hit damage type, talent scaling, independent multipliers, Void Rifts & Lead Vocal stacks
+    // 4. Evaluate each rotation step with per-hit damage type (NA/CA/PA/E/Q), talent scaling, independent multipliers, Void Rifts & Lead Vocal stacks
+    const byType = {
+      Q:  { key: 'Q',  label: 'Burst / Ult (Q)',  dpr: 0, hits: 0, casts: 0, col: '#f59e0b' },
+      E:  { key: 'E',  label: 'Skill (E)',        dpr: 0, hits: 0, casts: 0, col: '#38bdf8' },
+      NA: { key: 'NA', label: 'Normal Atk (NA)',  dpr: 0, hits: 0, casts: 0, col: '#a78bfa' },
+      CA: { key: 'CA', label: 'Charged Atk (CA)', dpr: 0, hits: 0, casts: 0, col: '#fb7185' },
+      PA: { key: 'PA', label: 'Plunge Atk (PA)',  dpr: 0, hits: 0, casts: 0, col: '#34d399' }
+    };
+    perMember.forEach((p) => { p.byType = { Q: 0, E: 0, NA: 0, CA: 0, PA: 0 }; p.ultCasts = 0; p.eCasts = 0; });
+    const stepResults = [];
+
     let remOnVocal = leadVocalOnStacks;
     let remOffVocal = leadVocalOffStacks;
     let remSkirkExtinction = useKit ? 10 : 0;
     const voidRiftAddPct = [8, 12, 16, 20][voidRifts] || 20;
 
-    rot.forEach((st) => {
+    rot.forEach((st, sIdx) => {
       const mIdx = Number(st.charIdx || 0);
       const pm = perMember[mIdx];
-      if (!pm) return;
+      if (!pm) { stepResults[sIdx] = { totalStep: 0, hitAvg: 0, critHit: 0 }; return; }
       const rawMv = Number(st.mv || 0) / 100;
       const hits = Math.max(1, Number(st.hits || 1));
       const rx = st.react || 'none';
-      const dtype = st.dtype || 'auto';
+      const dtype = st.dtype || 'NA';
       const isOff = Boolean(st.offField);
 
       // Talent level multiplier (only scales steps when useKit enabled & member has explicit talent levels)
       let tMult = 1.0;
       if (useKit && members[mIdx]?.tE !== undefined) {
-        if (pm.name === 'Skirk' && (dtype === 'NA' || dtype === 'CA')) {
+        if (pm.name === 'Skirk' && (dtype === 'NA' || dtype === 'CA' || dtype === 'PA')) {
           tMult = talentScale(pm.effTE); // Skirk Seven-Phase Flash scales on Elemental Skill talent!
-        } else if (dtype === 'NA' || dtype === 'CA') {
+        } else if (dtype === 'NA' || dtype === 'CA' || dtype === 'PA') {
           tMult = talentScale(pm.effTNA);
         } else if (dtype === 'E') {
           tMult = talentScale(pm.effTE);
@@ -5263,6 +5273,7 @@
       let typeDmgPct = 0;
       if (dtype === 'NA') typeDmgPct = pm.selfDmgNA;
       else if (dtype === 'CA') typeDmgPct = pm.selfDmgCA;
+      else if (dtype === 'PA') typeDmgPct = pm.selfDmgPA || 0;
       else if (dtype === 'E') typeDmgPct = isOff ? pm.selfDmgEOff : pm.selfDmgE;
       else if (dtype === 'Q') typeDmgPct = pm.selfDmgQ;
 
@@ -5317,12 +5328,22 @@
       }
 
       const baseHit = pm.statVal * (rawMv * tMult) * indepMult + avgVocalFlat + addFlat;
-      const hitAvg = (baseHit * stepDmgMult * pm.critMult * pm.defM * pm.resM * reactMult) + transBonus;
+      const nonCrit = baseHit * stepDmgMult * pm.defM * pm.resM * reactMult;
+      const hitAvg = (nonCrit * pm.critMult) + transBonus;
+      const critHit = (nonCrit * (1 + Math.max(0, Number(members[mIdx]?.cd || 50)) / 100)) + transBonus;
       const totalStep = hitAvg * hits;
       const aoeScale = st.singleTarget ? 1 : targets;
       pm.dpr += totalStep;
       pm.aoeDpr += totalStep * aoeScale;
       pm.hits += hits;
+      const tk = byType[dtype] ? dtype : 'NA';
+      byType[tk].dpr += totalStep;
+      byType[tk].hits += hits;
+      byType[tk].casts += 1;
+      pm.byType[tk] = (pm.byType[tk] || 0) + totalStep;
+      if (tk === 'Q') pm.ultCasts++;
+      if (tk === 'E') pm.eCasts++;
+      stepResults[sIdx] = { totalStep, hitAvg, critHit, dtype: tk };
     });
 
     // Automatic Skirk C1 bonus: 3 Void Rifts × 500% ATK Cryo CA blades!
@@ -5333,6 +5354,9 @@
         const c1Dm = (sk.statVal * 5.0 * (1 + (sk.baseElemDmg + sk.selfDmgCA) / 100) * sk.critMult * sk.defM * sk.resM) * voidRifts;
         sk.dpr += c1Dm;
         sk.aoeDpr += c1Dm * targets;
+        sk.byType.CA += c1Dm;
+        byType.CA.dpr += c1Dm;
+        byType.CA.hits += voidRifts;
         activeEffects.push({ tag: 'Skirk C1 Blades', val: voidRifts + '×500% ATK (+' + Math.round(c1Dm / rotLen).toLocaleString('en-US') + '/s)' });
       }
       // Automatic Nicole Burst 4 Arcane Projections (180% active ally's ATK!)
@@ -5343,6 +5367,9 @@
         const projTot = projHit * 4;
         carry.dpr += projTot;
         carry.aoeDpr += projTot * targets;
+        carry.byType.Q += projTot;
+        byType.Q.dpr += projTot;
+        byType.Q.hits += 4;
         activeEffects.push({ tag: 'Nicole Q Projections', val: '4×180% carry ATK (+' + Math.round(projTot / rotLen).toLocaleString('en-US') + '/s)' });
       }
     }
@@ -5364,6 +5391,11 @@
       }
     });
 
+    Object.values(byType).forEach((bt) => {
+      bt.dps = bt.dpr / rotLen;
+      bt.share = totalDpr > 0 ? (bt.dpr / totalDpr) * 100 : 0;
+    });
+
     return {
       rotLen,
       totalDpr,
@@ -5374,7 +5406,9 @@
       avgDefM: perMember[0]?.defM ?? 0.487,
       avgResM: perMember[0]?.resM ?? 1.0,
       avgShred: perMember[0]?.shred ?? 0,
-      perMember
+      perMember,
+      byType,
+      stepResults
     };
   }
   window.__calcTeamDps = computeTeamDps;
@@ -5776,7 +5810,65 @@
         });
       }
 
-      // Editable rotation rows (with Damage Type selector NA/CA/E/Q!)
+      // PR #57: Ult (Q) / Skill (E) / Normal (NA) / Charged (CA) / Plunge (PA) Usage & Damage Breakdown
+      const fmtK = (v) => v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : (v >= 1000 ? (v / 1000).toFixed(1) + 'k' : String(Math.round(v)));
+      const tBar = $('dps-type-bar');
+      const tGrid = $('dps-type-grid');
+      const mKits = $('dps-member-kits');
+      const tOrder = ['Q', 'E', 'NA', 'CA', 'PA'];
+      if (tBar && tGrid && res.byType) {
+        tBar.innerHTML = '';
+        tGrid.innerHTML = '';
+        tOrder.forEach((tk) => {
+          const bt = res.byType[tk];
+          if (!bt) return;
+          if (bt.share > 0.2) {
+            const seg = document.createElement('div');
+            seg.className = 'dps-type-seg';
+            seg.style.width = bt.share.toFixed(2) + '%';
+            seg.style.background = bt.col;
+            seg.title = `${bt.label}: ${Math.round(bt.dpr).toLocaleString('en-US')} (${bt.share.toFixed(1)}%)`;
+            tBar.appendChild(seg);
+          }
+          const card = document.createElement('div');
+          card.className = 'dps-type-card';
+          card.style.setProperty('--dt-col', bt.col);
+          card.innerHTML = `
+            <div class="dps-type-card__head"><span>${bt.label}</span><span>${bt.share.toFixed(1)}%</span></div>
+            <strong>${fmtK(bt.dpr)}</strong>
+            <small>${fmtK(bt.dps)}/s · ${bt.casts} cast${bt.casts === 1 ? '' : 's'} · ${bt.hits} hit${bt.hits === 1 ? '' : 's'}</small>
+          `;
+          tGrid.appendChild(card);
+        });
+      }
+      if (mKits) {
+        mKits.innerHTML = '';
+        res.perMember.forEach((p, mi) => {
+          const curEr = Number(state.members[mi]?.er || 100);
+          const ready = p.burstCost <= 0 || curEr >= p.reqEr;
+          const ultLbl = p.burstCost <= 0
+            ? (p.name === 'Skirk' ? 'SUBTLETY ULT' : '0 COST')
+            : (ready ? `Q READY (${p.burstCost}E)` : `NEED ${p.reqEr}% ER`);
+          const card = document.createElement('div');
+          card.className = 'dps-mkit';
+          card.innerHTML = `
+            <div class="dps-mkit__top">
+              <strong>${p.name}</strong>
+              <span class="dps-mkit__ult ${ready ? 'is-ok' : 'is-warn'}">${ultLbl}</span>
+            </div>
+            <div class="dps-mkit__nums">
+              <span>Q: ${fmtK(p.byType?.Q || 0)}</span>
+              <span>E: ${fmtK(p.byType?.E || 0)}</span>
+              <span>NA: ${fmtK(p.byType?.NA || 0)}</span>
+              <span>CA: ${fmtK(p.byType?.CA || 0)}</span>
+              ${(p.byType?.PA || 0) > 0 ? `<span>PA: ${fmtK(p.byType.PA)}</span>` : ''}
+            </div>
+          `;
+          mKits.appendChild(card);
+        });
+      }
+
+      // Editable rotation rows (with Damage Type selector NA/CA/PA/E/Q + live Step DMG!)
       const rRows = $('dps-rot-rows');
       if ($('dps-rot-steps-count')) $('dps-rot-steps-count').textContent = String(state.rotation.length);
       if (rRows) {
@@ -5798,8 +5890,8 @@
           lblIn.addEventListener('input', () => { st.label = lblIn.value; persist(); });
 
           const dtSel = document.createElement('select');
-          dtSel.title = 'Damage Type (determines Talent & 4pc bonus)';
-          [['NA','NA'], ['CA','CA'], ['E','Skill'], ['Q','Burst']].forEach(([dv, dl]) => {
+          dtSel.title = 'Damage Type (NA / CA / PA / E Skill / Q Burst Ult)';
+          [['NA','NA'], ['CA','CA'], ['E','Skill E'], ['Q','Ult Q'], ['PA','Plunge']].forEach(([dv, dl]) => {
             const o = document.createElement('option'); o.value = dv; o.textContent = dl;
             if ((st.dtype || 'NA') === dv) o.selected = true;
             dtSel.appendChild(o);
@@ -5825,7 +5917,7 @@
           [
             ['none','No React'], ['melt2','Melt 2×'], ['melt15','RevMelt'],
             ['vape2','Vape 2×'], ['vape15','RevVape'], ['aggravate','Aggravate'],
-            ['spread','Spread'], ['swirl','Swirl'], ['ec','Electro-Chg']
+            ['spread','Spread'], ['swirl','Swirl'], ['ec','Electro-Chg'], ['overload','Overload']
           ].forEach(([rv, rl]) => {
             const o = document.createElement('option'); o.value = rv; o.textContent = rl;
             if ((st.react || 'none') === rv) o.selected = true;
@@ -5833,11 +5925,17 @@
           });
           rxSel.addEventListener('change', () => { st.react = rxSel.value; persist(); renderDps(); });
 
+          const sr = (res.stepResults && res.stepResults[idx]) || { totalStep: 0, hitAvg: 0, critHit: 0 };
+          const dmgEl = document.createElement('span');
+          dmgEl.className = 'dps-step-dmg';
+          dmgEl.textContent = fmtK(sr.totalStep);
+          dmgEl.setAttribute('data-tip', `Total: ${Math.round(sr.totalStep).toLocaleString('en-US')} · Avg/hit: ${Math.round(sr.hitAvg).toLocaleString('en-US')} · CRIT: ${Math.round(sr.critHit).toLocaleString('en-US')}`);
+
           const del = document.createElement('button');
           del.type = 'button'; del.className = 'dps-rot-del'; del.textContent = '×'; del.title = 'Remove step';
           del.addEventListener('click', () => { state.rotation.splice(idx, 1); persist(); renderDps(); });
 
-          row.append(cSel, lblIn, dtSel, mvIn, hitIn, durIn, rxSel, del);
+          row.append(cSel, lblIn, dtSel, mvIn, hitIn, durIn, rxSel, dmgEl, del);
           rRows.appendChild(row);
         });
       }
@@ -5874,9 +5972,27 @@
     });
 
     $('dps-add-step-btn')?.addEventListener('click', () => {
-      state.rotation.push({ charIdx: activeSlot, label: 'Skill / NA', dtype: 'NA', mv: 215, hits: 2, dur: 1.5, react: 'none', offField: false });
+      const nm = state.members[activeSlot]?.name || 'Active';
+      state.rotation.push({ charIdx: activeSlot, label: `${nm} NA Combo`, dtype: 'NA', mv: 215, hits: 4, dur: 1.8, react: 'none', offField: false });
       persist();
       renderDps();
+    });
+    document.querySelectorAll('[data-dps-qadd]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const dt = btn.getAttribute('data-dps-qadd') || 'NA';
+        const nm = state.members[activeSlot]?.name || 'Active';
+        const tpl = {
+          NA: { label: `${nm} N5 Combo`, mv: 198, hits: 5, dur: 2.4, offField: false },
+          CA: { label: `${nm} Charged Atk`, mv: 245, hits: 2, dur: 1.2, offField: false },
+          E:  { label: `${nm} Skill (E)`, mv: 340, hits: 2, dur: 1.0, offField: false },
+          Q:  { label: `${nm} Burst Ult (Q)`, mv: 890, hits: 1, dur: 2.0, offField: false },
+          PA: { label: `${nm} High Plunge`, mv: 365, hits: 1, dur: 1.1, offField: false }
+        }[dt] || { label: `${nm} Action`, mv: 200, hits: 1, dur: 1.0, offField: false };
+        state.rotation.push({ charIdx: activeSlot, dtype: dt, react: 'none', ...tpl });
+        if (typeof GenshinSFX !== 'undefined' && GenshinSFX.tab) GenshinSFX.tab();
+        persist();
+        renderDps();
+      });
     });
 
     $('dps-inspect-active-btn')?.addEventListener('click', () => {

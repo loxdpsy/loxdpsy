@@ -1,10 +1,15 @@
 /* ============================================================================
-   js/mg-asta.js — #asta 3D Anti-Magic Full-Page Arena (PR #56)
-   Real Three.js r160 Spade Kingdom / Shadow Palace Cathedral + Official
-   Studio Pierrot / Black Clover Wiki Artwork + Real Gakuto Kajiwara JP .wav!
+   js/mg-asta.js — #asta 3D Anti-Magic Full-Page Arena (PR #57)
+   Real Three.js r160 Spade Kingdom Gothic Cathedral + Guaranteed 60 FPS
+   Perspective 2D Canvas Engine + Official Studio Pierrot Artwork + JP Voice!
+   Abilities:
+     - [A/W/D] or Click Lanes: Sword Deflect (Zetten Timing Parry)
+     - [E] Black Slash (4.5s CD): 3-Lane Anti-Magic Crescent Wave
+     - [C] Black Divider (6.5s CD): Charged Colossal Greatsword Cleave
+     - [Q / U] Devil Union (100% 5-Leaf): Full-Screen Overdrive + Real JP VO
    Modes:
-     1. deflect — Demon-Slayer: Spell Deflect (3D Zetten + 4 Real Swords + UNITE!)
-     2. meteor  — Black Meteorite: 3D Anti-Magic Tunnel Flight & Homing Smash
+     1. deflect — Demon-Slayer: Spell Deflect (Zetten)
+     2. meteor  — Black Meteorite: 3D Anti-Magic Tunnel Flight
    ============================================================================ */
 (() => {
   'use strict';
@@ -27,18 +32,18 @@
   };
 
   const SWORDS = [
-    { id: 'slayer', name: 'Demon-Slayer', sub: 'WIDE DEFLECT', window: 2.35, bonus: 1.0, col: 0xff2a30, img: BCW + 'a/a3/Demon-Slayer_Sword.png/revision/latest?cb=20171114151754' },
-    { id: 'dweller', name: 'Demon-Dweller', sub: 'BLACK SLASH +20%', window: 2.05, bonus: 1.2, col: 0xf59e0b, img: BCW + 'a/a7/Demon-Dweller_Sword.png/revision/latest?cb=20190312184206' },
-    { id: 'destroyer', name: 'Demon-Destroyer', sub: 'CAUSALITY +5-LEAF', window: 2.15, bonus: 1.1, col: 0xef4444, img: BCW + '2/2f/Demon-Destroyer_Sword.png/revision/latest/scale-to-width-down/1200?cb=20261024202226' },
-    { id: 'slasher', name: 'Demon-Slasher', sub: 'ZETTEN ×1.35', window: 1.85, bonus: 1.35, col: 0xd8b34c, img: BCW + '3/34/Demon-Slasher_Katana.png/revision/latest/scale-to-width-down/1200?cb=20210330141541' }
+    { id: 'slayer', name: 'Demon-Slayer', sub: 'WIDE DEFLECT', window: 2.6, bonus: 1.0, col: 0xff2a30, img: BCW + 'a/a3/Demon-Slayer_Sword.png/revision/latest?cb=20171114151754' },
+    { id: 'dweller', name: 'Demon-Dweller', sub: 'BLACK SLASH +20%', window: 2.25, bonus: 1.2, col: 0xf59e0b, img: BCW + 'a/a7/Demon-Dweller_Sword.png/revision/latest?cb=20190312184206' },
+    { id: 'destroyer', name: 'Demon-Destroyer', sub: 'CAUSALITY +5-LEAF', window: 2.35, bonus: 1.12, col: 0xef4444, img: BCW + '2/2f/Demon-Destroyer_Sword.png/revision/latest/scale-to-width-down/1200?cb=20261024202226' },
+    { id: 'slasher', name: 'Demon-Slasher', sub: 'ZETTEN ×1.35', window: 2.05, bonus: 1.35, col: 0xd8b34c, img: BCW + '3/34/Demon-Slasher_Katana.png/revision/latest/scale-to-width-down/1200?cb=20210330141541' }
   ];
 
   const SPELL_TYPES = [
-    { name: 'Wind Lance', col: 0x34d399, hex: '#34d399' },
-    { name: 'Flame Meteor', col: 0xf97316, hex: '#fb923c' },
-    { name: 'Spatial Rupture', col: 0xa855f7, hex: '#c084fc' },
-    { name: 'Gravity Singularity', col: 0xef4444, hex: '#ff4d52' },
-    { name: 'Mercury Spear', col: 0x94a3b8, hex: '#cbd5e1' }
+    { name: 'Wind Lance', col: 0x34d399, hex: '#34d399', glow: 'rgba(52,211,153,.45)' },
+    { name: 'Flame Meteor', col: 0xf97316, hex: '#fb923c', glow: 'rgba(251,146,60,.45)' },
+    { name: 'Spatial Rupture', col: 0xa855f7, hex: '#c084fc', glow: 'rgba(192,132,252,.45)' },
+    { name: 'Gravity Orb', col: 0xef4444, hex: '#ff4d52', glow: 'rgba(255,77,82,.5)' },
+    { name: 'Mercury Spear', col: 0x38bdf8, hex: '#7dd3fc', glow: 'rgba(125,211,252,.45)' }
   ];
 
   const BEST_KEY = (m) => `loxdpsy_bc_mg_best_${m}`;
@@ -79,6 +84,7 @@
           <div class="mg-hud-top">
             <div class="mg-hud-cluster">
               <div class="mg-stat-pill"><small>SCORE</small><strong data-a="score">0</strong></div>
+              <div class="mg-stat-pill"><small>DMG</small><strong data-a="dmg">0</strong></div>
               <div class="mg-stat-pill"><small>COMBO</small><strong data-a="combo">0×</strong></div>
               <div class="mg-stat-pill"><small>5-LEAF</small><strong data-a="union">0%</strong></div>
               <div class="mg-stat-pill"><small>WILL</small><strong data-a="lives">♣♣♣</strong></div>
@@ -90,14 +96,25 @@
             <button class="mg-bc-lane-btn" type="button" data-lane="0">← [A] LEFT</button>
             <button class="mg-bc-lane-btn" type="button" data-lane="1">↑ [W] MID</button>
             <button class="mg-bc-lane-btn" type="button" data-lane="2">[D] RIGHT →</button>
-            <button class="mg-bc-lane-btn mg-bc-lane-btn--unite" type="button" data-lane="unite">[U] UNITE!</button>
+          </div>
+
+          <div class="mg-skill-dock" data-a="skills">
+            <button class="mg-skill-btn is-ready" type="button" data-sk="e" style="--sk-col:#ff3b3e">
+              <strong>[E]</strong><small data-a="e-lbl">BLACK SLASH</small>
+            </button>
+            <button class="mg-skill-btn is-ready" type="button" data-sk="c" style="--sk-col:#fb923c">
+              <strong>[C]</strong><small data-a="c-lbl">DIVIDER CA</small>
+            </button>
+            <button class="mg-skill-btn mg-skill-btn--ult" type="button" data-sk="q" style="--sk-col:#f4d03f" disabled>
+              <strong>[Q/U]</strong><small data-a="q-lbl">UNITE 0%</small>
+            </button>
           </div>
 
           <div class="mg-bc-union-flash" data-a="uflash">
             <span>UNITE!! 悪魔同化</span>
           </div>
 
-          <div class="mg-foot-hint" data-a="hint">A / W / D or Arrow keys (or click lanes) to deflect magic · U for Devil Union!</div>
+          <div class="mg-foot-hint" data-a="hint">A / W / D deflect · E Black Slash · C Charged Divider · Q/U Devil Union Ult!</div>
         </div>
 
         <div class="mg-screen" data-a="screen">
@@ -108,131 +125,154 @@
       const c3d = viewport.querySelector('.mg-layer-3d');
       const cfx = viewport.querySelector('.mg-layer-fx');
       const fx = cfx.getContext('2d');
-      const bbLayer = viewport.querySelector('.mg-layer-billboards');
       const uiLayer = viewport.querySelector('.mg-layer-ui');
       const q = (k) => viewport.querySelector(`[data-a="${k}"]`);
 
-      const scoreEl = q('score');
-      const comboEl = q('combo');
-      const unionEl = q('union');
-      const livesEl = q('lives');
-      const bestEl = q('best');
-      const lanesBar = q('lanes');
-      const uFlash = q('uflash');
-      const hintEl = q('hint');
-      const screenEl = q('screen');
-      const panelEl = q('panel');
-      const uniteBtn = lanesBar.querySelector('[data-lane="unite"]');
+      const scoreEl = q('score'), dmgEl = q('dmg'), comboEl = q('combo');
+      const unionEl = q('union'), livesEl = q('lives'), bestEl = q('best');
+      const lanesBar = q('lanes'), uFlash = q('uflash'), hintEl = q('hint');
+      const screenEl = q('screen'), panelEl = q('panel');
+      const btnE = viewport.querySelector('[data-sk="e"]');
+      const btnC = viewport.querySelector('[data-sk="c"]');
+      const btnQ = viewport.querySelector('[data-sk="q"]');
+      const lblE = q('e-lbl'), lblC = q('c-lbl'), lblQ = q('q-lbl');
 
-      // Add real Devil Union splash inside the overdrive flash overlay
       uFlash.prepend(hub.makeImg([ART.unite, ART.trueUnion, ART.blackAsta], 'Devil Union'));
 
-      // Foreground real Studio Pierrot Asta character stance (swaps during Devil Union!)
       const heroRig = hub.makeImg([ART.astaFull, ART.astaThumb], 'Asta', 'mg-bc-hero-rig');
       uiLayer.appendChild(heroRig);
 
       // ── Three.js r160 3D Spade Kingdom Gothic Cathedral ────────────────────
       const THREE = threeKit && threeKit.THREE;
-      const renderer = THREE ? hub.createRenderer(THREE, c3d, { alpha: true, toneMapping: true, exposure: 1.2 }) : null;
-      let scene = null, camera = null, pillars = [], gateRing = null, floorSeal = null, embers = null, laneRails = null;
+      const renderer = THREE ? hub.createRenderer(THREE, c3d, { alpha: true, toneMapping: true, exposure: 1.25, maxDpr: 1.3 }) : null;
+      let scene = null, camera = null, pillars = [], arches = [], gateRing = null, floorSeal = null, embers = null, laneRails = null;
 
       if (renderer && THREE) {
         scene = new THREE.Scene();
-        scene.fog = new THREE.FogExp2(0x0c0204, 0.025);
-        camera = new THREE.PerspectiveCamera(60, 16 / 9, 0.1, 180);
-        camera.position.set(0, 4.2, 11.5);
-        camera.lookAt(0, 1.4, -14);
+        scene.fog = new THREE.FogExp2(0x120307, 0.019);
+        camera = new THREE.PerspectiveCamera(60, 16 / 9, 0.1, 160);
+        camera.position.set(0, 4.3, 11.4);
+        camera.lookAt(0, 1.5, -16);
 
-        scene.add(new THREE.HemisphereLight(0xffb4b6, 0x160306, 1.1));
-        const redKey = new THREE.PointLight(0xff1e26, 6, 55);
-        redKey.position.set(0, 9, -6);
+        scene.add(new THREE.HemisphereLight(0xffd0d0, 0x200509, 1.35));
+        const redKey = new THREE.PointLight(0xff262e, 9, 65);
+        redKey.position.set(0, 10, -4);
         scene.add(redKey);
-        const goldBack = new THREE.PointLight(0xd8b34c, 4.5, 65);
-        goldBack.position.set(0, 6, -30);
+        const goldBack = new THREE.PointLight(0xf4d03f, 7, 75);
+        goldBack.position.set(0, 6.5, -28);
         scene.add(goldBack);
 
-        // Obsidian mirrored cathedral floor
+        // Obsidian cathedral floor + luminous grid seams
         const floor = new THREE.Mesh(
-          new THREE.PlaneGeometry(46, 120),
-          new THREE.MeshStandardMaterial({ color: 0x0b0406, roughness: 0.16, metalness: 0.85 })
+          new THREE.PlaneGeometry(44, 120),
+          new THREE.MeshStandardMaterial({ color: 0x110508, roughness: 0.22, metalness: 0.78 })
         );
         floor.rotation.x = -Math.PI / 2;
         floor.position.set(0, 0, -26);
         scene.add(floor);
 
-        // 3 perspective Anti-Magic lane guide rails
+        // 3 perspective Anti-Magic lane guide rails & glowing Zetten rings
         laneRails = new THREE.Group();
         for (let i = 0; i < 3; i++) {
           const lx = (i - 1) * 3.8;
           const strip = new THREE.Mesh(
-            new THREE.PlaneGeometry(2.6, 56),
-            new THREE.MeshBasicMaterial({ color: 0x5c060a, transparent: true, opacity: 0.28 })
+            new THREE.PlaneGeometry(2.75, 58),
+            new THREE.MeshBasicMaterial({ color: 0x7a0810, transparent: true, opacity: 0.34 })
           );
           strip.rotation.x = -Math.PI / 2;
           strip.position.set(lx, 0.04, -18);
           laneRails.add(strip);
 
-          // Glowing gold Zetten parry ring at z = 4.6
+          // Outer edge rails
+          [-1.38, 1.38].forEach((ox) => {
+            const line = new THREE.Mesh(
+              new THREE.PlaneGeometry(0.08, 58),
+              new THREE.MeshBasicMaterial({ color: 0xff3b3e, transparent: true, opacity: 0.55 })
+            );
+            line.rotation.x = -Math.PI / 2;
+            line.position.set(lx + ox, 0.06, -18);
+            laneRails.add(line);
+          });
+
+          // Crisp double gold Zetten parry pad at z = 4.6
           const pad = new THREE.Mesh(
-            new THREE.RingGeometry(0.92, 1.18, 28),
-            new THREE.MeshBasicMaterial({ color: 0xd8b34c, side: THREE.DoubleSide, transparent: true, opacity: 0.8 })
+            new THREE.RingGeometry(0.95, 1.32, 28),
+            new THREE.MeshBasicMaterial({ color: 0xf4d03f, side: THREE.DoubleSide, transparent: true, opacity: 0.92 })
           );
           pad.rotation.x = -Math.PI / 2;
-          pad.position.set(lx, 0.08, 4.6);
+          pad.position.set(lx, 0.09, 4.6);
           laneRails.add(pad);
         }
         scene.add(laneRails);
 
-        // Spinning crimson 5-leaf seal under Asta
         floorSeal = new THREE.Mesh(
-          new THREE.TorusGeometry(6.8, 0.07, 6, 40),
-          new THREE.MeshBasicMaterial({ color: 0xff2a30, transparent: true, opacity: 0.52 })
+          new THREE.TorusGeometry(6.8, 0.09, 6, 40),
+          new THREE.MeshBasicMaterial({ color: 0xff2a30, transparent: true, opacity: 0.65 })
         );
         floorSeal.rotation.x = Math.PI / 2;
         floorSeal.position.set(0, 0.06, 4.6);
         scene.add(floorSeal);
 
-        // Towering gothic obsidian pillars lining the corridor
-        const pGeo = new THREE.CylinderGeometry(0.68, 0.88, 16, 6);
-        const pMat = new THREE.MeshStandardMaterial({ color: 0x1a0a0d, roughness: 0.55, metalness: 0.45 });
-        const trimGeo = new THREE.TorusGeometry(0.95, 0.08, 6, 12);
-        const trimMat = new THREE.MeshBasicMaterial({ color: 0xff2a30 });
-        for (let i = 0; i < 12; i++) {
-          const z = 4 - i * 6.8;
+        // Gothic pillars + overhead cathedral rib arches
+        const pGeo = new THREE.CylinderGeometry(0.66, 0.88, 15, 6);
+        const pMat = new THREE.MeshStandardMaterial({ color: 0x260d12, roughness: 0.48, metalness: 0.45 });
+        const trimGeo = new THREE.TorusGeometry(0.98, 0.09, 6, 12);
+        const trimMat = new THREE.MeshBasicMaterial({ color: 0xff3036 });
+        const archGeo = new THREE.TorusGeometry(8.8, 0.24, 6, 20, Math.PI);
+        const archMat = new THREE.MeshStandardMaterial({ color: 0x2a0f15, emissive: 0x45060a, roughness: 0.5 });
+
+        for (let i = 0; i < 10; i++) {
+          const z = 4 - i * 7.2;
+          const rowG = new THREE.Group();
           [-8.8, 8.8].forEach((px) => {
-            const g = new THREE.Group();
             const col = new THREE.Mesh(pGeo, pMat);
-            col.position.y = 8;
+            col.position.set(px, 7.5, 0);
             const ring = new THREE.Mesh(trimGeo, trimMat);
             ring.rotation.x = Math.PI / 2;
-            ring.position.y = 4.5;
-            g.add(col, ring);
-            g.position.set(px, 0, z);
-            scene.add(g);
-            pillars.push(g);
+            ring.position.set(px, 4.2, 0);
+            rowG.add(col, ring);
           });
+          const arch = new THREE.Mesh(archGeo, archMat);
+          arch.position.set(0, 6.2, 0);
+          rowG.add(arch);
+          rowG.position.set(0, 0, z);
+          scene.add(rowG);
+          pillars.push(rowG);
         }
 
-        // Giant Devil Gate spinning magic circle at corridor horizon
+        // Giant Devil Gate spinning 5-leaf portal at horizon
         gateRing = new THREE.Group();
-        const g1 = new THREE.Mesh(new THREE.TorusGeometry(7.2, 0.16, 10, 48), new THREE.MeshBasicMaterial({ color: 0xff2a30, transparent: true, opacity: 0.72 }));
-        const g2 = new THREE.Mesh(new THREE.TorusGeometry(5.2, 0.1, 8, 5), new THREE.MeshBasicMaterial({ color: 0xd8b34c, transparent: true, opacity: 0.78 }));
-        gateRing.add(g1, g2);
-        gateRing.position.set(0, 4.6, -42);
+        const g1 = new THREE.Mesh(new THREE.TorusGeometry(7.6, 0.2, 8, 42), new THREE.MeshBasicMaterial({ color: 0xff2a30 }));
+        const g2 = new THREE.Mesh(new THREE.TorusGeometry(5.4, 0.14, 6, 5), new THREE.MeshBasicMaterial({ color: 0xf4d03f }));
+        const g3 = new THREE.Mesh(new THREE.CircleGeometry(4.9, 28), new THREE.MeshBasicMaterial({ color: 0x2b0308, transparent: true, opacity: 0.72 }));
+        gateRing.add(g1, g2, g3);
+        gateRing.position.set(0, 4.8, -44);
         scene.add(gateRing);
 
-        // Rising crimson Anti-Magic embers
-        const ec = 340;
+        // Lean crimson Anti-Magic ember field (180 pts for silky 60fps)
+        const ec = 180;
         const ep = new Float32Array(ec * 3);
         for (let i = 0; i < ec; i++) {
-          ep[i * 3] = (Math.random() - 0.5) * 32;
-          ep[i * 3 + 1] = Math.random() * 14;
-          ep[i * 3 + 2] = 10 - Math.random() * 62;
+          ep[i * 3] = (Math.random() - 0.5) * 30;
+          ep[i * 3 + 1] = Math.random() * 13;
+          ep[i * 3 + 2] = 10 - Math.random() * 58;
         }
         const eg = new THREE.BufferGeometry();
         eg.setAttribute('position', new THREE.BufferAttribute(ep, 3));
-        embers = new THREE.Points(eg, new THREE.PointsMaterial({ color: 0xff3b3e, size: 0.22, transparent: true, opacity: 0.85 }));
+        embers = new THREE.Points(eg, new THREE.PointsMaterial({ color: 0xff4c50, size: 0.28, transparent: true, opacity: 0.9 }));
         scene.add(embers);
+      }
+
+      // ── Simple 3D->2D camera projection helper (works BOTH with & without WebGL!)
+      function proj(wx, wy, wz) {
+        const dz = 11.4 - wz;
+        if (dz < 0.8) return null;
+        const f = (H * 0.78) / dz;
+        return {
+          x: W * 0.5 + wx * f,
+          y: H * 0.44 - (wy - 2.6) * f,
+          s: f
+        };
       }
 
       // ── Game State ─────────────────────────────────────────────────────────
@@ -242,51 +282,81 @@
       let running = false, destroyed = false, rafId = 0;
       let lastTs = performance.now(), elapsed = 0;
 
-      let score = 0, combo = 0, maxCombo = 0, unionGauge = 0, unionTimer = 0, lives = 3;
-      let playerLane = 1, shakeT = 0, slashFx = [];
-      let spells = []; // { lane, z, spd, reflected, spec, mesh }
+      let score = 0, totalDmg = 0, combo = 0, maxCombo = 0, unionGauge = 0, unionTimer = 0, lives = 3;
+      let cdE = 0, cdC = 0;
+      let playerLane = 1, shakeT = 0, tunnelOffset = 0;
+      let slashFx = [], sparks = [], waveFx = [];
+      let spells = [];    // { lane, z, spd, reflected, spec, mesh }
+      let obstacles = []; // { x, y, z, kind:'wall'|'core', mesh }
       let spawnCd = 0;
 
       // Mode 2: Black Meteorite 3D flight
-      let flyerX = 0, flyerY = 2.6, homing = false;
-      let obstacles = []; // { x, y, z, kind:'wall'|'core', mesh, el }
+      let flyerX = 0, flyerY = 2.6, prevFlyerX = 0, flyerTilt = 0, homing = false;
       const keysHeld = Object.create(null);
+
+      // Shared Three.js geometries (zero per-spawn allocation lag!)
+      const spellGeo = THREE ? new THREE.IcosahedronGeometry(0.95, 1) : null;
+      const coreGeo = THREE ? new THREE.OctahedronGeometry(1.05, 0) : null;
+      const wallGeo = THREE ? new THREE.BoxGeometry(3.8, 1.45, 0.75) : null;
+
+      function emitSparks(x, y, col, count = 12) {
+        for (let i = 0; i < count; i++) {
+          if (sparks.length > 90) sparks.shift();
+          const a = Math.random() * Math.PI * 2;
+          const sp = 90 + Math.random() * 240;
+          sparks.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, col, sz: 2 + Math.random() * 4 });
+        }
+      }
 
       function clearEntities() {
         spells.forEach((s) => s.mesh && scene && scene.remove(s.mesh));
         spells = [];
-        obstacles.forEach((o) => {
-          o.mesh && scene && scene.remove(o.mesh);
-          o.el && o.el.remove();
-        });
+        obstacles.forEach((o) => o.mesh && scene && scene.remove(o.mesh));
         obstacles = [];
-        slashFx = [];
+        slashFx = []; sparks = []; waveFx = [];
       }
 
       function syncHeroRig() {
         if (mode === 'deflect') {
           const pct = playerLane === 0 ? 28 : (playerLane === 2 ? 72 : 50);
           heroRig.style.left = `${pct}%`;
-          heroRig.style.bottom = '18px';
+          heroRig.style.bottom = '16px';
+          heroRig.style.height = 'clamp(145px, 26vh, 240px)';
+          heroRig.style.transform = `translateX(-50%)`;
           heroRig.src = unionTimer > 0 ? ART.blackAsta : ART.astaFull;
         } else {
-          const sx = (flyerX / 7 * 0.4 + 0.5) * 100;
-          const sy = Math.max(8, Math.min(72, (flyerY / 6.5) * 62));
-          heroRig.style.left = `${sx}%`;
-          heroRig.style.bottom = `${sy}%`;
-          heroRig.src = unionTimer > 0 ? ART.blackAsta : ART.astaFull;
+          const p = proj(flyerX, flyerY, 5.2) || { x: W * 0.5, y: H * 0.6 };
+          heroRig.style.left = `${p.x}px`;
+          heroRig.style.bottom = `${Math.max(48, H - p.y - 68)}px`;
+          heroRig.style.height = homing ? 'clamp(132px, 21vh, 195px)' : 'clamp(120px, 19vh, 178px)';
+          const tiltDeg = Math.max(-28, Math.min(28, flyerTilt * 11));
+          heroRig.style.transform = `translateX(-50%) rotate(${tiltDeg.toFixed(1)}deg) scale(${homing ? 1.12 : 1})`;
+          heroRig.src = (unionTimer > 0 || homing) ? ART.blackAsta : ART.astaFull;
         }
+      }
+
+      function fmtDmg(v) {
+        return v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : (v >= 1000 ? (v / 1000).toFixed(1) + 'k' : String(Math.round(v)));
       }
 
       function syncHud() {
         scoreEl.textContent = Math.round(score).toLocaleString();
+        dmgEl.textContent = fmtDmg(totalDmg);
         comboEl.textContent = `${combo}×`;
         unionEl.textContent = unionTimer > 0 ? `UNITE ${unionTimer.toFixed(1)}s` : `${Math.min(100, Math.round(unionGauge))}%`;
         livesEl.textContent = lives > 0 ? '♣'.repeat(lives) : '✕';
         bestEl.textContent = hub.getBest(BEST_KEY(mode), 0).toLocaleString();
-        const ready = unionGauge >= 100 && unionTimer <= 0;
-        uniteBtn.classList.toggle('is-ready', ready);
-        uniteBtn.textContent = unionTimer > 0 ? `DEVIL UNION ${unionTimer.toFixed(0)}s` : (ready ? '★ [U] UNITE! ★' : `[U] UNITE ${Math.round(unionGauge)}%`);
+
+        const eOk = running && cdE <= 0;
+        const cOk = running && cdC <= 0;
+        const qOk = running && unionGauge >= 100 && unionTimer <= 0;
+        btnE.disabled = !eOk; btnE.classList.toggle('is-ready', eOk);
+        lblE.textContent = cdE > 0 ? `CD ${cdE.toFixed(1)}s` : 'BLACK SLASH';
+        btnC.disabled = !cOk; btnC.classList.toggle('is-ready', cOk);
+        lblC.textContent = cdC > 0 ? `CD ${cdC.toFixed(1)}s` : 'DIVIDER CA';
+        btnQ.disabled = !qOk; btnQ.classList.toggle('is-ready', qOk);
+        lblQ.textContent = unionTimer > 0 ? `${unionTimer.toFixed(1)}s` : (qOk ? '★ UNITE! ★' : `ULT ${Math.round(unionGauge)}%`);
+
         theater.classList.toggle('is-union-mode', unionTimer > 0);
       }
 
@@ -295,8 +365,8 @@
         if (laneRails) laneRails.visible = mode === 'deflect';
         ctx.setBackdrop(mode === 'deflect' ? [ART.zetten, ART.unite, ART.bgVisual] : [ART.meteor, ART.surf, ART.bgVisual]);
         hintEl.textContent = mode === 'deflect'
-          ? 'Deflect: A / W / D or ← ↑ → (or click lanes) · Press U at 100% for DEVIL UNION overdrive!'
-          : 'Steer: Mouse or WASD / Arrows · Hold SPACE or CLICK for Black Meteorite anti-magic lock-on dash!';
+          ? 'A / W / D or ← ↑ → deflect · [E] Black Slash · [C] Charged Divider · [Q/U] DEVIL UNION Ult!'
+          : 'Mouse / WASD steer · Hold SPACE/Click homing dash · [E] Black Slash · [C] Divider · [Q/U] DEVIL UNION!';
       }
 
       function renderStartPanel(endSummary = null) {
@@ -312,12 +382,12 @@
         panelEl.appendChild(h);
 
         const p = document.createElement('p');
-        p.style.cssText = 'margin:0;max-width:56ch;font-size:12.5px;line-height:1.5;color:#f3dfd9';
+        p.style.cssText = 'margin:0;max-width:58ch;font-size:12.5px;line-height:1.5;color:#f3dfd9';
         p.textContent = endSummary
-          ? `${endSummary.detail} · Personal Best: ${best.toLocaleString()}`
+          ? `${endSummary.detail} · Total DMG: ${fmtDmg(totalDmg)} · Best: ${best.toLocaleString()}`
           : (mode === 'deflect'
-            ? 'Choose your official Anti-Magic Sword! Deflect 3D spells hurling down the Spade Cathedral right as they hit the gold Zetten rings. Fill your 5-Leaf Grimoire to trigger UNITE!! with real JP battle voice!'
-            : 'Blast through the rushing 3D Shadow Palace corridor! Dodge spinning crimson mana gates and hold SPACE / Click to smash dark devil cores with Black Meteorite!');
+            ? 'Wield an official Anti-Magic Sword! Deflect 3D spells on the gold Zetten rings, unleash [E] Black Slash & [C] Charged Black Divider, and trigger [Q/U] DEVIL UNION with real JP battle voice!'
+            : 'Blast down the 3D Shadow Palace cathedral! Collect golden-crimson Devil Cores, slice purple Mana Barriers with [E] Black Slash / [C] Divider, and hold SPACE or Click to lock-on!');
         panelEl.appendChild(p);
 
         if (mode === 'deflect') {
@@ -328,10 +398,8 @@
             b.type = 'button';
             b.className = 'mg-bc-sword-btn' + (i === swordIdx ? ' is-active' : '');
             b.appendChild(hub.makeImg([sw.img, ART.astaThumb], sw.name));
-            const st = document.createElement('strong');
-            st.textContent = sw.name;
-            const sm = document.createElement('small');
-            sm.textContent = sw.sub;
+            const st = document.createElement('strong'); st.textContent = sw.name;
+            const sm = document.createElement('small'); sm.textContent = sw.sub;
             b.append(st, sm);
             b.addEventListener('click', () => {
               swordIdx = i;
@@ -346,20 +414,106 @@
           strip.className = 'mg-panel__strip';
           [ART.surf, ART.meteor, ART.blackAsta, ART.unite].forEach((u) => {
             const im = hub.makeImg(u, 'Black Meteorite');
-            im.style.width = '106px'; im.style.height = '62px'; im.style.objectFit = 'cover';
+            im.style.cssText = 'width:106px;height:62px;object-fit:cover;border-radius:8px';
             strip.appendChild(im);
           });
           panelEl.appendChild(strip);
         }
 
+        const btnRow = document.createElement('div');
+        btnRow.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;justify-content:center';
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'mg-asta-btn';
         btn.textContent = endSummary ? 'SURPASS YOUR LIMITS AGAIN' : 'DRAW SWORD · START';
         btn.addEventListener('click', startGame);
-        panelEl.appendChild(btn);
+        btnRow.appendChild(btn);
+
+        if (endSummary) {
+          const lbBtn = document.createElement('button');
+          lbBtn.type = 'button';
+          lbBtn.className = 'mg-back-btn';
+          lbBtn.textContent = '🏆 VIEW TOP 10';
+          lbBtn.addEventListener('click', () => hub.openLeaderboard());
+          btnRow.appendChild(lbBtn);
+        }
+        panelEl.appendChild(btnRow);
       }
 
+      // ── [E] Skill: Black Slash (3-Lane Crescent Wave!) ─────────────────────
+      function castBlackSlash() {
+        if (!running || cdE > 0) return;
+        cdE = 4.5;
+        shakeT = 0.2;
+        const sw = SWORDS[swordIdx] || SWORDS[0];
+        playSwordSfx('swordDraw');
+        hub.playTone(210, 0.22, 'sawtooth', 0.13, 520);
+        waveFx.push({ y: H * 0.78, col: '#ff2a30', t: 0, label: 'BLACK SLASH' });
+
+        let hits = 0;
+        if (mode === 'deflect') {
+          spells.forEach((s) => {
+            if (!s.reflected && s.z > -18) {
+              s.reflected = true; s.spd = -58;
+              if (s.mesh) { s.mesh.material.color.setHex(0x111111); s.mesh.material.emissive.setHex(0xff2a30); }
+              hits++;
+            }
+          });
+        } else {
+          for (let i = obstacles.length - 1; i >= 0; i--) {
+            if (obstacles[i].z > -26) {
+              if (obstacles[i].mesh && scene) scene.remove(obstacles[i].mesh);
+              obstacles.splice(i, 1);
+              hits++;
+            }
+          }
+        }
+        const dealt = Math.round((28400 + hits * 14200) * (sw.id === 'dweller' ? 1.2 : 1) * (unionTimer > 0 ? 1.8 : 1));
+        const gain = 180 + hits * 165;
+        totalDmg += dealt; score += gain;
+        if (hits > 0) { combo += hits; maxCombo = Math.max(maxCombo, combo); }
+        if (unionTimer <= 0) unionGauge = Math.min(100, unionGauge + 12 + hits * 5);
+        emitSparks(W * 0.5, H * 0.58, '#ff3b3e', 18);
+        hub.spawnPop(uiLayer, W * 0.5, H * 0.52, `BLACK SLASH [E]! ${fmtDmg(dealt)} DMG (+${gain})`, '#ff6b6f', 22);
+        syncHud();
+      }
+
+      // ── [C] Charged Attack: Black Divider (Colossal Cleave!) ───────────────
+      function castBlackDivider() {
+        if (!running || cdC > 0) return;
+        cdC = 6.5;
+        shakeT = 0.34;
+        playSwordSfx('swordDraw');
+        hub.playTone(130, 0.32, 'sawtooth', 0.15, 65);
+        slashFx.push({ x: W * 0.5, y: H * 0.55, ang: 0, t: 0, col: '#fb923c', big: true });
+
+        let hits = 0;
+        if (mode === 'deflect') {
+          spells.forEach((s) => {
+            if (!s.reflected) {
+              s.reflected = true; s.spd = -68;
+              if (s.mesh) { s.mesh.material.color.setHex(0x111111); s.mesh.material.emissive.setHex(0xfb923c); }
+              hits++;
+            }
+          });
+        } else {
+          for (let i = obstacles.length - 1; i >= 0; i--) {
+            if (obstacles[i].mesh && scene) scene.remove(obstacles[i].mesh);
+            obstacles.splice(i, 1);
+            hits++;
+          }
+        }
+        const dealt = Math.round((64500 + hits * 19800) * (unionTimer > 0 ? 2.0 : 1));
+        const gain = 260 + hits * 210;
+        totalDmg += dealt; score += gain;
+        if (hits > 0) { combo += hits; maxCombo = Math.max(maxCombo, combo); }
+        if (unionTimer <= 0) unionGauge = Math.min(100, unionGauge + 18);
+        emitSparks(W * 0.5, H * 0.5, '#fbbf24', 24);
+        hub.spawnPop(uiLayer, W * 0.5, H * 0.42, `BLACK DIVIDER [CA]! ${fmtDmg(dealt)} CRIT!`, '#fde047', 25);
+        syncHud();
+      }
+
+      // ── [Q / U] Ult: Devil Union (UNITE!! + Real JP Voice!) ────────────────
       function activateDevilUnion() {
         if (!running || unionGauge < 100 || unionTimer > 0) return;
         unionGauge = 0;
@@ -370,17 +524,26 @@
         uFlash.classList.add('is-on');
         setTimeout(() => uFlash.classList.remove('is-on'), 680);
 
-        // Reflect EVERY active spell immediately in Devil Union shockwave!
+        let cleared = 0;
         spells.forEach((s) => {
           if (!s.reflected) {
-            s.reflected = true;
-            s.spd = -48;
+            s.reflected = true; s.spd = -62;
             if (s.mesh) s.mesh.material.color.setHex(0xff2a30);
-            score += 220;
-            combo++;
+            cleared++;
           }
         });
+        for (let i = obstacles.length - 1; i >= 0; i--) {
+          if (obstacles[i].mesh && scene) scene.remove(obstacles[i].mesh);
+          obstacles.splice(i, 1);
+          cleared++;
+        }
+        const dealt = 148000 + cleared * 28000;
+        totalDmg += dealt;
+        score += 420 + cleared * 240;
+        combo += Math.max(1, cleared);
         maxCombo = Math.max(maxCombo, combo);
+        emitSparks(W * 0.5, H * 0.45, '#fde047', 28);
+        hub.spawnPop(uiLayer, W * 0.5, H * 0.36, `★ DEVIL UNION ULT! ${fmtDmg(dealt)} DMG! ★`, '#ffe58f', 27);
         syncHeroRig();
         syncHud();
       }
@@ -400,10 +563,8 @@
 
         const sw = SWORDS[swordIdx] || SWORDS[0];
         const hitWin = unionTimer > 0 ? sw.window * 1.45 : sw.window;
-        const popX = W * (lane === 0 ? 0.28 : (lane === 2 ? 0.72 : 0.5));
-        const popY = H * 0.68;
-
-        slashFx.push({ x: popX, y: popY, ang: lane === 0 ? -0.55 : (lane === 2 ? 0.55 : 0), t: 0, col: unionTimer > 0 ? '#ffd46a' : '#ff2a30' });
+        const pPad = proj((lane - 1) * 3.8, 1.0, 4.6) || { x: W * (lane === 0 ? 0.28 : (lane === 2 ? 0.72 : 0.5)), y: H * 0.7 };
+        slashFx.push({ x: pPad.x, y: pPad.y, ang: lane === 0 ? -0.52 : (lane === 2 ? 0.52 : 0), t: 0, col: unionTimer > 0 ? '#ffd46a' : '#ff2a30' });
 
         let best = null, bestDiff = Infinity;
         for (const s of spells) {
@@ -414,23 +575,24 @@
 
         if (best && bestDiff <= hitWin) {
           best.reflected = true;
-          best.spd = -52;
+          best.spd = -58;
           if (best.mesh) {
             best.mesh.material.color.setHex(0x111111);
             best.mesh.material.emissive.setHex(0xff1e26);
-            best.mesh.scale.setScalar(1.35);
+            best.mesh.scale.setScalar(1.38);
           }
-          combo++;
-          maxCombo = Math.max(maxCombo, combo);
-          const zetten = bestDiff < 0.85;
-          const mult = (unionTimer > 0 ? 2.0 : 1.0) * sw.bonus * (1 + Math.min(1.5, combo * 0.06));
-          const gain = Math.round((zetten ? 180 : 110) * mult);
-          score += gain;
-          const gaugeAdd = sw.id === 'destroyer' ? 16 : (zetten ? 14 : 9);
+          combo++; maxCombo = Math.max(maxCombo, combo);
+          const zetten = bestDiff < 1.0;
+          const mult = (unionTimer > 0 ? 2.0 : 1.0) * sw.bonus * (1 + Math.min(1.6, combo * 0.06));
+          const gain = Math.round((zetten ? 190 : 115) * mult);
+          const dealt = Math.round((zetten ? 32400 : 18200) * mult);
+          score += gain; totalDmg += dealt;
+          const gaugeAdd = sw.id === 'destroyer' ? 17 : (zetten ? 15 : 10);
           if (unionTimer <= 0) unionGauge = Math.min(100, unionGauge + gaugeAdd);
           shakeT = zetten ? 0.14 : 0.06;
-          hub.playTone(zetten ? 180 : 280, 0.13, 'sawtooth', 0.11, zetten ? 620 : 140);
-          hub.spawnPop(uiLayer, popX, popY - 26, zetten ? `絶天 ZETTEN! +${gain}` : `DEFLECT +${gain}`, zetten ? '#ffe28c' : '#ff6266', zetten ? 23 : 18);
+          emitSparks(pPad.x, pPad.y, zetten ? '#fde047' : best.spec.hex, zetten ? 16 : 10);
+          hub.playTone(zetten ? 180 : 280, 0.13, 'sawtooth', 0.11, zetten ? 640 : 140);
+          hub.spawnPop(uiLayer, pPad.x, pPad.y - 30, zetten ? `絶天 ZETTEN! ${fmtDmg(dealt)}` : `DEFLECT ${fmtDmg(dealt)}`, zetten ? '#ffe28c' : '#ff6266', zetten ? 22 : 17);
           syncHud();
         } else {
           hub.playTone(170, 0.07, 'triangle', 0.05, 90);
@@ -440,63 +602,75 @@
       lanesBar.querySelectorAll('[data-lane]').forEach((btn) => {
         btn.addEventListener('pointerdown', (e) => {
           e.preventDefault();
-          const v = btn.getAttribute('data-lane');
-          if (v === 'unite') activateDevilUnion();
-          else swingLane(Number(v));
+          swingLane(Number(btn.getAttribute('data-lane')));
         });
       });
+      btnE.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); castBlackSlash(); });
+      btnC.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); castBlackDivider(); });
+      btnQ.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); activateDevilUnion(); });
 
       function spawnSpell() {
         const lane = Math.floor(Math.random() * 3);
         const spec = SPELL_TYPES[Math.floor(Math.random() * SPELL_TYPES.length)];
-        const spd = Math.min(34, 15.5 + score / 1400);
+        const spd = Math.min(34, 15.5 + score / 1500);
         let mesh = null;
-        if (THREE && scene) {
-          const g = new THREE.Mesh(
-            new THREE.IcosahedronGeometry(0.85, 1),
+        if (THREE && scene && spellGeo) {
+          mesh = new THREE.Mesh(
+            spellGeo,
             new THREE.MeshStandardMaterial({
-              color: spec.col, emissive: spec.col, emissiveIntensity: 0.9, roughness: 0.15, metalness: 0.4
+              color: spec.col, emissive: spec.col, emissiveIntensity: 1.15, roughness: 0.15, metalness: 0.3
             })
           );
-          g.position.set((lane - 1) * 3.8, 1.3, -40);
-          scene.add(g);
-          mesh = g;
+          mesh.position.set((lane - 1) * 3.8, 1.35, -40);
+          scene.add(mesh);
         }
         spells.push({ lane, z: -40, spd, reflected: false, spec, mesh });
       }
 
       function spawnObstacle() {
-        const isCore = Math.random() < 0.62;
-        const x = (Math.random() - 0.5) * 12.5;
-        const y = 1.1 + Math.random() * 4.5;
+        const isCore = Math.random() < 0.64;
+        const x = (Math.random() - 0.5) * 11.8;
+        const y = 1.15 + Math.random() * 4.3;
         let mesh = null;
         if (THREE && scene) {
-          if (isCore) {
+          if (isCore && coreGeo) {
             mesh = new THREE.Mesh(
-              new THREE.OctahedronGeometry(0.92, 0),
-              new THREE.MeshStandardMaterial({ color: 0xff2a30, emissive: 0xd8b34c, emissiveIntensity: 1.0, roughness: 0.15 })
+              coreGeo,
+              new THREE.MeshStandardMaterial({ color: 0xff2a30, emissive: 0xf4d03f, emissiveIntensity: 1.2, roughness: 0.12 })
             );
-          } else {
+          } else if (wallGeo) {
             mesh = new THREE.Mesh(
-              new THREE.BoxGeometry(3.4, 1.4, 0.7),
-              new THREE.MeshStandardMaterial({ color: 0x3b0764, emissive: 0x9333ea, emissiveIntensity: 0.75, roughness: 0.25 })
+              wallGeo,
+              new THREE.MeshStandardMaterial({ color: 0x581c87, emissive: 0xc084fc, emissiveIntensity: 0.95, roughness: 0.2 })
             );
           }
-          mesh.position.set(x, y, -46);
-          scene.add(mesh);
+          if (mesh) { mesh.position.set(x, y, -46); scene.add(mesh); }
         }
         obstacles.push({ x, y, z: -46, kind: isCore ? 'core' : 'wall', mesh });
       }
 
       function startGame() {
         clearEntities();
-        score = 0; combo = 0; maxCombo = 0;
+        score = 0; totalDmg = 0; combo = 0; maxCombo = 0;
         unionGauge = 0; unionTimer = 0; lives = 3;
-        playerLane = 1; flyerX = 0; flyerY = 2.6; homing = false;
-        spawnCd = 0.45;
+        cdE = 0; cdC = 0;
+        playerLane = 1; flyerX = 0; prevFlyerX = 0; flyerY = 2.6; flyerTilt = 0; homing = false;
+        spawnCd = 0.25;
         running = true;
         screenEl.hidden = true;
         configureModeChrome();
+        // Pre-seed visible incoming targets immediately so arena is action-packed from frame 1!
+        if (mode === 'deflect') {
+          spawnSpell();
+          spells[0].z = -20;
+          if (spells[0].mesh) spells[0].mesh.position.z = -20;
+        } else {
+          for (let i = 0; i < 3; i++) {
+            spawnObstacle();
+            obstacles[i].z = -14 - i * 11;
+            if (obstacles[i].mesh) obstacles[i].mesh.position.z = obstacles[i].z;
+          }
+        }
         syncHeroRig();
         syncHud();
         playSwordSfx('swordDraw');
@@ -506,10 +680,14 @@
         running = false;
         unionTimer = 0;
         const nb = hub.setBest(BEST_KEY(mode), score);
+        const sw = SWORDS[swordIdx] || SWORDS[0];
+        if (score > 0) {
+          hub.recordScore('asta', mode, Math.round(score), { combo: maxCombo, meta: { sword: sw.name, dmg: totalDmg } });
+        }
         syncHud();
         renderStartPanel({
           banner: score > 0 && Math.round(score) >= nb ? '♣ NEW RECORD' : 'NEVER GIVE UP!',
-          detail: `Max Combo: ${maxCombo}× · "My magic is never giving up!"`
+          detail: `Saved as ${hub.getUsername()} · Max Combo: ${maxCombo}×`
         });
       }
 
@@ -517,7 +695,7 @@
         const r = viewport.getBoundingClientRect();
         W = Math.max(320, Math.round(r.width));
         H = Math.max(240, Math.round(r.height));
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.35);
         cfx.width = Math.round(W * dpr);
         cfx.height = Math.round(H * dpr);
         fx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -529,18 +707,19 @@
       }
 
       const onKeyDown = (e) => {
+        if (e.target && e.target.tagName === 'INPUT') return;
         const k = e.key.toLowerCase();
         keysHeld[k] = true;
         if (!running || e.repeat) return;
+        if (k === 'e') { e.preventDefault(); castBlackSlash(); return; }
+        if (k === 'c') { e.preventDefault(); castBlackDivider(); return; }
+        if (k === 'q' || k === 'u') { e.preventDefault(); activateDevilUnion(); return; }
         if (mode === 'deflect') {
           if (k === 'a' || k === 'arrowleft') { e.preventDefault(); swingLane(0); }
           else if (k === 'w' || k === 'arrowup' || k === 's' || k === ' ') { e.preventDefault(); swingLane(1); }
           else if (k === 'd' || k === 'arrowright') { e.preventDefault(); swingLane(2); }
-          else if (k === 'u') { e.preventDefault(); activateDevilUnion(); }
         } else if (k === ' ') {
           e.preventDefault(); homing = true;
-        } else if (k === 'u') {
-          activateDevilUnion();
         }
       };
       const onKeyUp = (e) => {
@@ -549,7 +728,7 @@
         if (k === ' ') homing = false;
       };
       const onPointerDown = (e) => {
-        if (!running || e.target.closest('button, .mg-screen')) return;
+        if (!running || e.target.closest('button, input, .mg-screen, .mg-skill-dock, .mg-lb-drawer')) return;
         if (mode === 'deflect') {
           const r = viewport.getBoundingClientRect();
           const nx = (e.clientX - r.left) / r.width;
@@ -561,8 +740,8 @@
       const onPointerMove = (e) => {
         if (!running || mode !== 'meteor') return;
         const r = viewport.getBoundingClientRect();
-        flyerX = Math.max(-6.2, Math.min(6.2, ((e.clientX - r.left) / r.width - 0.5) * 14));
-        flyerY = Math.max(0.8, Math.min(5.6, (1 - (e.clientY - r.top) / r.height) * 6.4));
+        flyerX = Math.max(-6.0, Math.min(6.0, ((e.clientX - r.left) / r.width - 0.5) * 13.5));
+        flyerY = Math.max(0.85, Math.min(5.5, (1 - (e.clientY - r.top) / r.height) * 6.2));
       };
       const onPointerUp = () => { homing = false; };
 
@@ -573,6 +752,62 @@
       window.addEventListener('pointerup', onPointerUp);
       window.addEventListener('resize', resize);
 
+      // ── Crisp Perspective 2D Cathedral Fallback (runs ONLY if WebGL unavailable)
+      function drawFallbackCorridor() {
+        const vpX = W * 0.5, vpY = H * 0.38;
+        const bg = fx.createRadialGradient(vpX, vpY, 20, vpX, vpY, Math.max(W, H) * 0.7);
+        bg.addColorStop(0, 'rgba(140,12,20,.48)');
+        bg.addColorStop(0.45, 'rgba(24,4,9,.72)');
+        bg.addColorStop(1, 'rgba(6,2,4,.92)');
+        fx.fillStyle = bg;
+        fx.fillRect(0, 0, W, H);
+
+        // Spinning Devil Gate portal at vanishing point
+        fx.save();
+        fx.translate(vpX, vpY);
+        fx.strokeStyle = 'rgba(255,42,48,.75)'; fx.lineWidth = 3;
+        fx.beginPath(); fx.arc(0, 0, Math.min(W, H) * 0.11, 0, Math.PI * 2); fx.stroke();
+        fx.rotate(elapsed * 1.1);
+        fx.strokeStyle = 'rgba(244,208,63,.78)'; fx.lineWidth = 2;
+        fx.beginPath();
+        for (let i = 0; i < 5; i++) {
+          const a = (i * 4 * Math.PI) / 5;
+          const r = Math.min(W, H) * 0.095;
+          if (i === 0) fx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+          else fx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        }
+        fx.closePath(); fx.stroke();
+        fx.restore();
+
+        // Perspective scrolling cathedral rib arches
+        for (let i = 0; i < 9; i++) {
+          const z = -42 + ((i * 5.8 + tunnelOffset) % 52);
+          const pl = proj(-8.8, 0, z), pr = proj(8.8, 0, z), pt = proj(0, 9.5, z);
+          if (!pl || !pr || !pt) continue;
+          const al = Math.max(0.08, Math.min(0.65, (z + 44) / 48));
+          fx.strokeStyle = `rgba(255,58,64,${al * 0.55})`;
+          fx.lineWidth = Math.max(1.5, pl.s * 0.14);
+          fx.beginPath();
+          fx.moveTo(pl.x, pl.y);
+          fx.lineTo(pl.x, pt.y + (pl.y - pt.y) * 0.42);
+          fx.quadraticCurveTo(pt.x, pt.y, pr.x, pt.y + (pr.y - pt.y) * 0.42);
+          fx.lineTo(pr.x, pr.y);
+          fx.stroke();
+        }
+
+        if (mode === 'deflect') {
+          for (let i = 0; i < 3; i++) {
+            const lx = (i - 1) * 3.8;
+            const pFar = proj(lx, 0, -40), pNear = proj(lx, 0, 7.5), pPad = proj(lx, 0, 4.6);
+            if (!pFar || !pNear || !pPad) continue;
+            fx.strokeStyle = 'rgba(255,48,54,.45)'; fx.lineWidth = 2;
+            fx.beginPath(); fx.moveTo(pFar.x, pFar.y); fx.lineTo(pNear.x, pNear.y); fx.stroke();
+            fx.strokeStyle = '#f4d03f'; fx.lineWidth = 3.5;
+            fx.beginPath(); fx.ellipse(pPad.x, pPad.y, pPad.s * 1.25, pPad.s * 0.42, 0, 0, Math.PI * 2); fx.stroke();
+          }
+        }
+      }
+
       function tick(now) {
         if (destroyed) return;
         rafId = requestAnimationFrame(tick);
@@ -580,26 +815,33 @@
         lastTs = now;
         elapsed += dt;
         shakeT = Math.max(0, shakeT - dt);
+        const prevE = Math.ceil(cdE * 10), prevC = Math.ceil(cdC * 10);
+        cdE = Math.max(0, cdE - dt);
+        cdC = Math.max(0, cdC - dt);
+        if (running && (Math.ceil(cdE * 10) !== prevE || Math.ceil(cdC * 10) !== prevC)) syncHud();
+
+        const scrollSpd = mode === 'meteor' ? (homing ? 42 : 25) : (unionTimer > 0 ? 18 : 7.5);
+        tunnelOffset = (tunnelOffset + scrollSpd * dt) % 52;
 
         if (THREE && scene && renderer && camera) {
-          const scrollSpd = mode === 'meteor' ? (homing ? 44 : 26) : (unionTimer > 0 ? 16 : 6);
           pillars.forEach((p) => {
             p.position.z += scrollSpd * dt;
-            if (p.position.z > 12) p.position.z -= 12 * 6.8;
+            if (p.position.z > 12) p.position.z -= 10 * 7.2;
           });
           if (gateRing) {
-            gateRing.children[0].rotation.z = elapsed * 0.8;
-            gateRing.children[1].rotation.z = -elapsed * 1.4;
+            gateRing.children[0].rotation.z = elapsed * 0.85;
+            gateRing.children[1].rotation.z = -elapsed * 1.45;
           }
           if (floorSeal) floorSeal.rotation.z = elapsed * (unionTimer > 0 ? 3.2 : 0.7);
           if (embers) embers.rotation.z = Math.sin(elapsed * 0.4) * 0.12;
-          const sx = shakeT > 0 ? (Math.random() - 0.5) * 0.5 : 0;
-          const sy = shakeT > 0 ? (Math.random() - 0.5) * 0.4 : 0;
-          camera.position.set(sx, 4.2 + sy, 11.5);
-          camera.lookAt(0, 1.4, -14);
+          const sx = shakeT > 0 ? (Math.random() - 0.5) * 0.45 : 0;
+          const sy = shakeT > 0 ? (Math.random() - 0.5) * 0.35 : 0;
+          camera.position.set(sx, 4.3 + sy, 11.4);
+          camera.lookAt(0, 1.5, -16);
         }
 
         fx.clearRect(0, 0, W, H);
+        if (!renderer) drawFallbackCorridor();
 
         if (running) {
           if (unionTimer > 0) {
@@ -612,7 +854,7 @@
             spawnCd -= dt;
             if (spawnCd <= 0) {
               spawnSpell();
-              spawnCd = Math.max(0.32, 0.92 - score / 7500);
+              spawnCd = Math.max(0.34, 0.90 - score / 8500);
             }
             for (let i = spells.length - 1; i >= 0; i--) {
               const s = spells[i];
@@ -622,20 +864,36 @@
                 s.mesh.rotation.x += 4.5 * dt;
                 s.mesh.rotation.y += 3.5 * dt;
               }
+              // Draw crisp timing ring / orb halo on 2D FX layer (enhances 3D readability AND powers 2D fallback!)
+              const pp = proj((s.lane - 1) * 3.8, 1.35, s.z);
+              if (pp) {
+                const rad = Math.max(7, pp.s * (s.reflected ? 1.15 : 0.92));
+                if (!renderer) {
+                  fx.fillStyle = s.reflected ? '#140406' : s.spec.hex;
+                  fx.beginPath(); fx.arc(pp.x, pp.y, rad, 0, Math.PI * 2); fx.fill();
+                  fx.strokeStyle = '#ffffff'; fx.lineWidth = 2;
+                  fx.stroke();
+                }
+                const inWin = !s.reflected && Math.abs(s.z - 4.6) < 2.6;
+                if (inWin) {
+                  fx.strokeStyle = Math.abs(s.z - 4.6) < 1.0 ? '#fde047' : '#ff4d52';
+                  fx.lineWidth = 3.5;
+                  fx.beginPath(); fx.arc(pp.x, pp.y, rad * 1.45, 0, Math.PI * 2); fx.stroke();
+                }
+              }
+
               if (s.reflected && s.z < -42) {
                 if (s.mesh && scene) scene.remove(s.mesh);
                 spells.splice(i, 1);
                 continue;
               }
-              if (!s.reflected && s.z > 8.2) {
+              if (!s.reflected && s.z > 8.4) {
                 if (s.mesh && scene) scene.remove(s.mesh);
                 spells.splice(i, 1);
                 if (unionTimer > 0) {
-                  // Devil Union auto-negates stray spells!
-                  score += 60;
+                  score += 80;
                 } else {
-                  combo = 0; lives--;
-                  shakeT = 0.28;
+                  combo = 0; lives--; shakeT = 0.28;
                   hub.playTone(95, 0.28, 'sawtooth', 0.14, 42);
                   hub.spawnPop(uiLayer, W * 0.5, H * 0.55, 'BREACHED! −1 ♣', '#ff4d52', 24);
                   if (lives <= 0) { gameOver(); break; }
@@ -645,26 +903,48 @@
             }
           } else {
             // Black Meteorite 3D flight
-            if (keysHeld['a'] || keysHeld['arrowleft']) flyerX = Math.max(-6.2, flyerX - 11 * dt);
-            if (keysHeld['d'] || keysHeld['arrowright']) flyerX = Math.min(6.2, flyerX + 11 * dt);
-            if (keysHeld['w'] || keysHeld['arrowup']) flyerY = Math.min(5.6, flyerY + 8 * dt);
-            if (keysHeld['s'] || keysHeld['arrowdown']) flyerY = Math.max(0.8, flyerY - 8 * dt);
-            // Homing assist pulls toward nearest devil core when holding SPACE / Click!
-            if (homing) {
-              const near = obstacles.find((o) => o.kind === 'core' && o.z > -28 && o.z < 5);
-              if (near) {
-                flyerX += (near.x - flyerX) * Math.min(1, 6.5 * dt);
-                flyerY += (near.y - flyerY) * Math.min(1, 6.5 * dt);
+            prevFlyerX = flyerX;
+            if (keysHeld['a'] || keysHeld['arrowleft']) flyerX = Math.max(-6.0, flyerX - 11.5 * dt);
+            if (keysHeld['d'] || keysHeld['arrowright']) flyerX = Math.min(6.0, flyerX + 11.5 * dt);
+            if (keysHeld['w'] || keysHeld['arrowup']) flyerY = Math.min(5.5, flyerY + 8.5 * dt);
+            if (keysHeld['s'] || keysHeld['arrowdown']) flyerY = Math.max(0.85, flyerY - 8.5 * dt);
+
+            const nearCore = obstacles.find((o) => o.kind === 'core' && o.z > -32 && o.z < 5.5);
+            if (homing && nearCore) {
+              flyerX += (nearCore.x - flyerX) * Math.min(1, 6.8 * dt);
+              flyerY += (nearCore.y - flyerY) * Math.min(1, 6.8 * dt);
+            }
+            flyerTilt += (((flyerX - prevFlyerX) / Math.max(0.01, dt)) * 0.18 - flyerTilt) * 0.18;
+            syncHeroRig();
+
+            // Swirling Anti-Magic jet-stream wings behind Asta!
+            const hp = proj(flyerX, flyerY, 5.2);
+            if (hp) {
+              const g = fx.createRadialGradient(hp.x, hp.y + 8, 8, hp.x, hp.y + 8, homing ? 92 : 58);
+              g.addColorStop(0, unionTimer > 0 ? 'rgba(253,224,71,.58)' : 'rgba(255,34,42,.55)');
+              g.addColorStop(0.55, 'rgba(12,2,5,.48)');
+              g.addColorStop(1, 'rgba(0,0,0,0)');
+              fx.fillStyle = g;
+              fx.beginPath(); fx.arc(hp.x, hp.y + 8, homing ? 92 : 58, 0, Math.PI * 2); fx.fill();
+
+              if (homing && nearCore) {
+                const cp = proj(nearCore.x, nearCore.y, nearCore.z);
+                if (cp) {
+                  fx.strokeStyle = 'rgba(253,224,71,.78)'; fx.lineWidth = 2.5;
+                  fx.setLineDash([8, 6]);
+                  fx.beginPath(); fx.moveTo(hp.x, hp.y); fx.lineTo(cp.x, cp.y); fx.stroke();
+                  fx.setLineDash([]);
+                }
               }
             }
-            syncHeroRig();
-            score += dt * (homing ? 42 : 18);
+
+            score += dt * (homing ? 45 : 20);
             spawnCd -= dt;
             if (spawnCd <= 0) {
               spawnObstacle();
-              spawnCd = Math.max(0.28, 0.62 - score / 12000);
+              spawnCd = Math.max(0.28, 0.58 - score / 12000);
             }
-            const spd = homing ? 44 : 26;
+            const spd = homing ? 42 : 25;
             for (let i = obstacles.length - 1; i >= 0; i--) {
               const o = obstacles[i];
               o.z += spd * dt;
@@ -672,26 +952,52 @@
                 o.mesh.position.z = o.z;
                 if (o.kind === 'core') { o.mesh.rotation.y += 4 * dt; o.mesh.rotation.x += 2 * dt; }
               }
-              if (o.z > 3.2 && o.z < 6.4) {
+              const op = proj(o.x, o.y, o.z);
+              if (op) {
+                if (o.kind === 'core') {
+                  const r = Math.max(7, op.s * 1.0);
+                  if (!renderer) {
+                    fx.fillStyle = '#ff2a30';
+                    fx.beginPath();
+                    fx.moveTo(op.x, op.y - r); fx.lineTo(op.x + r, op.y);
+                    fx.lineTo(op.x, op.y + r); fx.lineTo(op.x - r, op.y);
+                    fx.closePath(); fx.fill();
+                  }
+                  fx.strokeStyle = 'rgba(253,224,71,.85)'; fx.lineWidth = 2;
+                  fx.beginPath(); fx.arc(op.x, op.y, r * 1.25, 0, Math.PI * 2); fx.stroke();
+                } else {
+                  const bw = Math.max(22, op.s * 3.8), bh = Math.max(9, op.s * 1.45);
+                  if (!renderer) {
+                    fx.fillStyle = 'rgba(126,34,206,.78)';
+                    fx.fillRect(op.x - bw / 2, op.y - bh / 2, bw, bh);
+                  }
+                  fx.strokeStyle = '#e879f9'; fx.lineWidth = 2;
+                  fx.strokeRect(op.x - bw / 2, op.y - bh / 2, bw, bh);
+                }
+              }
+
+              if (o.z > 3.2 && o.z < 6.5) {
                 const hit = o.kind === 'core'
-                  ? Math.hypot(o.x - flyerX, o.y - flyerY) < (homing ? 2.4 : 1.7)
-                  : (Math.abs(o.x - flyerX) < 2.1 && Math.abs(o.y - flyerY) < 1.15);
+                  ? Math.hypot(o.x - flyerX, o.y - flyerY) < (homing ? 2.65 : 1.85)
+                  : (Math.abs(o.x - flyerX) < 2.15 && Math.abs(o.y - flyerY) < 1.15);
                 if (hit) {
                   if (o.mesh && scene) scene.remove(o.mesh);
                   obstacles.splice(i, 1);
+                  const px = op ? op.x : W * 0.5, py = op ? op.y : H * 0.48;
                   if (o.kind === 'core' || unionTimer > 0) {
                     combo++; maxCombo = Math.max(maxCombo, combo);
-                    const gain = (o.kind === 'core' ? 160 : 90) + Math.min(150, combo * 10);
-                    score += gain;
-                    unionGauge = Math.min(100, unionGauge + 12);
+                    const gain = (o.kind === 'core' ? 175 : 110) + Math.min(180, combo * 12);
+                    const dealt = Math.round((o.kind === 'core' ? 29500 : 18400) * (1 + combo * 0.05));
+                    score += gain; totalDmg += dealt;
+                    unionGauge = Math.min(100, unionGauge + 13);
+                    emitSparks(px, py, '#fde047', 14);
                     hub.playTone(300, 0.12, 'sawtooth', 0.1, 680);
-                    hub.spawnPop(uiLayer, W * 0.5, H * 0.45, `+${gain} SMASH!`, '#ffe28c', 21);
-                    if (unionGauge >= 100 && unionTimer <= 0) activateDevilUnion();
+                    hub.spawnPop(uiLayer, px, py - 18, `SMASH! ${fmtDmg(dealt)}`, '#ffe28c', 20);
                   } else {
-                    combo = 0; lives--;
-                    shakeT = 0.3;
+                    combo = 0; lives--; shakeT = 0.3;
+                    emitSparks(px, py, '#e879f9', 16);
                     hub.playTone(90, 0.25, 'sawtooth', 0.13, 40);
-                    hub.spawnPop(uiLayer, W * 0.5, H * 0.5, 'MANA BARRIER! −1 ♣', '#ff4d52', 24);
+                    hub.spawnPop(uiLayer, px, py, 'BARRIER! −1 ♣', '#ff4d52', 23);
                     if (lives <= 0) { gameOver(); break; }
                   }
                   syncHud();
@@ -703,37 +1009,67 @@
                 obstacles.splice(i, 1);
               }
             }
-            if (Math.random() < 0.3) scoreEl.textContent = Math.round(score).toLocaleString();
+            if (Math.floor(elapsed * 8) !== Math.floor((elapsed - dt) * 8)) {
+              scoreEl.textContent = Math.round(score).toLocaleString();
+            }
           }
         }
 
-        // Draw manga X-slash arcs & Devil Union speedlines
+        // Black Slash expanding crescent wave
+        for (let i = waveFx.length - 1; i >= 0; i--) {
+          const wv = waveFx[i];
+          wv.t += dt * 3.1;
+          const al = Math.max(0, 1 - wv.t);
+          const wy = H * (0.78 - wv.t * 0.56);
+          const rx = W * (0.24 + wv.t * 0.32);
+          fx.save();
+          fx.globalAlpha = al;
+          fx.strokeStyle = wv.col; fx.lineWidth = 14 * al;
+          fx.beginPath(); fx.ellipse(W * 0.5, wy, rx, 26 * al, 0, Math.PI, Math.PI * 2); fx.stroke();
+          fx.strokeStyle = '#ffffff'; fx.lineWidth = 4 * al;
+          fx.stroke();
+          fx.restore();
+          if (wv.t >= 1) waveFx.splice(i, 1);
+        }
+
+        // Manga slash arcs
         for (let i = slashFx.length - 1; i >= 0; i--) {
           const sf = slashFx[i];
-          sf.t += dt * 4.8;
+          sf.t += dt * (sf.big ? 2.6 : 4.8);
           const al = Math.max(0, 1 - sf.t);
+          const r = (sf.big ? Math.min(W, H) * 0.28 : 74) + sf.t * (sf.big ? 140 : 48);
           fx.save();
           fx.translate(sf.x, sf.y);
           fx.rotate(sf.ang);
-          fx.strokeStyle = sf.col;
           fx.globalAlpha = al;
-          fx.lineWidth = 12 * al;
-          fx.beginPath(); fx.arc(0, 0, 74 + sf.t * 48, -Math.PI * 0.85, -Math.PI * 0.15); fx.stroke();
-          fx.strokeStyle = '#ffffff';
-          fx.lineWidth = 4 * al;
-          fx.beginPath(); fx.arc(0, 0, 74 + sf.t * 48, -Math.PI * 0.8, -Math.PI * 0.2); fx.stroke();
+          fx.strokeStyle = sf.col; fx.lineWidth = (sf.big ? 24 : 12) * al;
+          fx.beginPath(); fx.arc(0, 0, r, -Math.PI * 0.85, -Math.PI * 0.15); fx.stroke();
+          fx.strokeStyle = '#ffffff'; fx.lineWidth = (sf.big ? 8 : 4) * al;
+          fx.stroke();
           fx.restore();
           if (sf.t >= 1) slashFx.splice(i, 1);
         }
 
+        // Impact sparks
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const sp = sparks[i];
+          sp.x += sp.vx * dt; sp.y += sp.vy * dt;
+          sp.life -= dt * 2.6;
+          if (sp.life <= 0) { sparks.splice(i, 1); continue; }
+          fx.globalAlpha = sp.life;
+          fx.fillStyle = sp.col;
+          fx.fillRect(sp.x, sp.y, sp.sz, sp.sz);
+        }
+        fx.globalAlpha = 1;
+
         if (unionTimer > 0 || (running && mode === 'meteor' && homing)) {
-          fx.strokeStyle = unionTimer > 0 ? 'rgba(255, 42, 48, 0.34)' : 'rgba(255, 226, 140, 0.24)';
+          fx.strokeStyle = unionTimer > 0 ? 'rgba(255,42,48,.32)' : 'rgba(253,224,71,.24)';
           fx.lineWidth = 2;
-          for (let i = 0; i < 14; i++) {
-            const a = (i / 14) * Math.PI * 2 + elapsed * 3;
+          for (let i = 0; i < 12; i++) {
+            const a = (i / 12) * Math.PI * 2 + elapsed * 3.5;
             fx.beginPath();
-            fx.moveTo(W / 2 + Math.cos(a) * W * 0.28, H / 2 + Math.sin(a) * H * 0.28);
-            fx.lineTo(W / 2 + Math.cos(a) * W * 0.65, H / 2 + Math.sin(a) * H * 0.65);
+            fx.moveTo(W / 2 + Math.cos(a) * W * 0.3, H / 2 + Math.sin(a) * H * 0.3);
+            fx.lineTo(W / 2 + Math.cos(a) * W * 0.66, H / 2 + Math.sin(a) * H * 0.66);
             fx.stroke();
           }
         }
@@ -776,6 +1112,9 @@
           viewport.removeEventListener('pointermove', onPointerMove);
           window.removeEventListener('pointerup', onPointerUp);
           window.removeEventListener('resize', resize);
+          if (spellGeo) spellGeo.dispose();
+          if (coreGeo) coreGeo.dispose();
+          if (wallGeo) wallGeo.dispose();
           if (renderer) { try { renderer.dispose(); } catch {} }
         }
       };
