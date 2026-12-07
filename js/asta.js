@@ -1101,13 +1101,13 @@
             playingNow = true;
             clearTimeout(stallTimer);
             scheduleSafety();
-            if (onOk) onOk(url);
+            if (onOk) onOk(url, a);
           }).catch(failNext);
         } else {
           playingNow = true;
           clearTimeout(stallTimer);
           scheduleSafety();
-          if (onOk) onOk(url);
+          if (onOk) onOk(url, a);
         }
       };
 
@@ -1182,10 +1182,13 @@
         0,
         gen,
         clip,
-        (usedUrl) => {
+        (usedUrl, audioEl) => {
           if (usedUrl && usedUrl.startsWith('assets/audio/asta/')) {
             const fname = usedUrl.split('/').pop().replace(/^bt_Voice_235-\d+-/, '');
             showVoToast(clip, (pinnedWav === usedUrl ? '★ Pinned · ' : 'Studio JP · ') + fname);
+          }
+          if (audioEl && typeof syncActiveSlashToAudio === 'function') {
+            syncActiveSlashToAudio(audioEl);
           }
         },
         () => {
@@ -1421,6 +1424,10 @@
         if (typeof onCommit === 'function') { try { onCommit(); } catch {} }
       };
 
+      const rm = isRm();
+      const timers = [];
+      let activeDuration = rm ? 820 : 4200;
+
       const playLoaderLiebeVoice = () => {
         if (myLoaderGen !== loaderRunGen || !isSfxOn()) return;
         // Stop any residual audio before firing Liebe's line + sword unsheathe
@@ -1442,7 +1449,31 @@
         if (qEl) qEl.textContent = pair.astaLine;
         if (subEl) subEl.textContent = pair.astaSub;
         if (avaEl) avaEl.src = 'https://bclover.jp/assets/img/character/thum/main/asta.png';
-        if (!isSfxOn()) return;
+        // Fire massive Devil Union anime/manga Sakuga smash right with the UNITE!! title & Asta's voice!
+        const fireUniteShock = (audioEl) => {
+          if (rm || myLoaderGen !== loaderRunGen) return;
+          if (typeof window.__giAstaSakugaImpact === 'function') {
+            try { window.__giAstaSakugaImpact('unite', { durationMs: 2100, audio: audioEl, tailMs: 360 }); } catch {}
+          }
+          if (audioEl && startTs !== null) {
+            const stretchLoader = () => {
+              if (!loaderActive || myLoaderGen !== loaderRunGen) return;
+              if (Number.isFinite(audioEl.duration) && audioEl.duration > 0.25) {
+                const nowMs = performance.now ? performance.now() : Date.now();
+                const needed = Math.round((nowMs - startTs) + audioEl.duration * 1000 + 520);
+                if (needed > activeDuration) {
+                  activeDuration = Math.min(5900, needed);
+                }
+              }
+            };
+            audioEl.addEventListener('loadedmetadata', stretchLoader, { once: true });
+            stretchLoader();
+          }
+        };
+        if (!isSfxOn()) {
+          fireUniteShock(null);
+          return;
+        }
         // HARD STOP previous voice (e.g. Liebe or prior spam click) before starting new spoken line!
         stopAstaAudio(false);
         const gen = voicePlayGen;
@@ -1456,15 +1487,20 @@
         if (pair.voId === 'asta-unite' && localRepoAudio.unite) list.push('assets/audio/asta-unite.mp3');
         if (uClip && uClip.poolId) pickFromAstaPool(uClip.poolId).forEach((u) => { if (!list.includes(u)) list.push(u); });
         if (uClip && uClip.urls) uClip.urls.forEach((u) => { if (!list.includes(u)) list.push(u); });
-        if (list.length) playVoiceChain(list, 0, gen, uClip);
+        if (list.length) {
+          let shocked = false;
+          const onceShock = (a) => { if (!shocked) { shocked = true; fireUniteShock(a); } else if (a && typeof window.__giSyncSakugaAudio === 'function') { try { window.__giSyncSakugaAudio(a, { tailMs: 360 }); } catch {} } };
+          playVoiceChain(list, 0, gen, uClip, (_u, a) => onceShock(a), () => onceShock(null));
+          timers.push(setTimeout(() => onceShock(null), 260));
+        } else {
+          fireUniteShock(null);
+        }
       };
 
       playLoaderLiebeVoice();
-      // PR #50: staged anime/manga Sakuga loader bursts (white/black -> purple -> devil union crimson!)
+      // PR #51: Phase 1 (Five-Leaf Grimoire awaken) opening impact — timers cleanly initialized above!
       if (!rm && typeof window.__giAstaSakugaImpact === 'function') {
-        timers.push(setTimeout(() => { try { window.__giAstaSakugaImpact('grimoire'); } catch {} }, 160));
-        timers.push(setTimeout(() => { try { window.__giAstaSakugaImpact('meteorite'); } catch {} }, 980));
-        timers.push(setTimeout(() => { try { window.__giAstaSakugaImpact('unite'); } catch {} }, 1780));
+        timers.push(setTimeout(() => { if (loaderActive && myLoaderGen === loaderRunGen) try { window.__giAstaSakugaImpact('grimoire', { durationMs: 880 }); } catch {} }, 90));
       }
 
       const ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
@@ -1491,12 +1527,11 @@
         delay: 0.18 + (i % 9) * 0.045
       }));
 
-      const DURATION = isRm() ? 820 : 4050;
+      const DURATION = activeDuration;
       let startTs = null;
       let cutinTriggered = false;
       let uniteTriggered = false;
       let wipeTriggered = false;
-      const timers = [];
 
       const onKey = (e) => { if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); cleanup(true); } };
       const onSkip = (e) => { if (e && e.stopPropagation) e.stopPropagation(); cleanup(true); };
@@ -1541,40 +1576,46 @@
       };
       loaderCleanup = cleanup;
 
-      timers.push(setTimeout(() => { if (myLoaderGen === loaderRunGen) cleanup(false); }, DURATION + 950));
+      timers.push(setTimeout(() => { if (myLoaderGen === loaderRunGen) cleanup(false); }, rm ? 1100 : 6200));
 
       const tick = (now) => {
         if (!loaderActive || myLoaderGen !== loaderRunGen) return;
         if (startTs === null) startTs = now;
-        const p = Math.min(1, Math.max(0, (now - startTs) / DURATION));
+        const p = Math.min(1, Math.max(0, (now - startTs) / activeDuration));
         const pct = Math.round(p * 100);
         if (fill) fill.style.width = pct + '%';
         if (pctEl) pctEl.textContent = pct + '%';
 
-        // Phase 2 (~0.90s): Dual Asta x Liebe cut-in panels + real crossed Anti-Magic swords slam in
-        if (!cutinTriggered && p >= 0.22) {
+        // Phase 2 (~0.92s): Dual Asta x Liebe cut-in panels + real crossed Anti-Magic swords slam in + purple/invert shock!
+        if (!cutinTriggered && p >= 0.21) {
           cutinTriggered = true;
           if (loaderEl) {
             loaderEl.classList.add('is-phase-cutin', 'is-impact');
-            timers.push(setTimeout(() => { if (loaderEl && myLoaderGen === loaderRunGen) loaderEl.classList.remove('is-impact'); }, 95));
+            timers.push(setTimeout(() => { if (loaderEl && myLoaderGen === loaderRunGen) loaderEl.classList.remove('is-impact'); }, 150));
           }
-          if (isSfxOn()) playCc0Layer(BC_CC0_SFX.swordClash, 0.26, 0.92, 0);
+          if (!rm && typeof window.__giAstaSakugaImpact === 'function') {
+            try { window.__giAstaSakugaImpact('meteorite', { durationMs: 1150 }); } catch {}
+          }
+          if (isSfxOn()) playCc0Layer(BC_CC0_SFX.swordClash, 0.30, 0.92, 0);
           fireCommit();
         }
-        // Phase 2B (~2.15s): UNITE!! title banner + official S2 splash + pure spoken Asta voice!
-        if (!uniteTriggered && p >= 0.53) {
+        // Phase 2B (~1.95s): UNITE!! title banner + official S2 splash + pure spoken Asta voice (live audio-synced!)
+        if (!uniteTriggered && p >= 0.46) {
           uniteTriggered = true;
           if (loaderEl) {
             loaderEl.classList.add('is-phase-unite', 'is-impact');
-            timers.push(setTimeout(() => { if (loaderEl && myLoaderGen === loaderRunGen) loaderEl.classList.remove('is-impact'); }, 95));
+            timers.push(setTimeout(() => { if (loaderEl && myLoaderGen === loaderRunGen) loaderEl.classList.remove('is-impact'); }, 180));
           }
           playLoaderAstaVoice();
         }
-        // Phase 3 (~3.40s): Dual Anti-Magic broadsword sweep wipe (metallic slash only — preserves voice!)
-        if (!wipeTriggered && p >= 0.84) {
+        // Phase 3 (~86%): Dual Anti-Magic broadsword sweep wipe + crimson guillotine flash (preserves voice!)
+        if (!wipeTriggered && p >= 0.86) {
           wipeTriggered = true;
           if (loaderEl) loaderEl.classList.add('is-phase-wipe');
-          if (isSfxOn()) playCc0Layer(BC_CC0_SFX.swordSlash, 0.28, 0.72, 0);
+          if (!rm && typeof window.__giAstaSakugaImpact === 'function') {
+            try { window.__giAstaSakugaImpact('divider', { durationMs: 680 }); } catch {}
+          }
+          if (isSfxOn()) playCc0Layer(BC_CC0_SFX.swordSlash, 0.30, 0.72, 0);
         }
 
         if (ctx) {
@@ -1698,8 +1739,8 @@
         if (p >= 1) { cleanup(false); return; }
         loaderRaf = requestAnimationFrame(tick);
       };
-      // PR #50: wall-clock deadline so throttled RAF during reload/background tab can NEVER freeze Asta loader!
-      timers.push(setTimeout(() => cleanup(false), rm ? 850 : 3950));
+      // PR #51: wall-clock deadline (allows voice-synced loader up to ~5.9s while still freeze-proof!)
+      timers.push(setTimeout(() => cleanup(false), rm ? 950 : 6400));
       window.__giCleanupAstaLoader = () => cleanup(true);
       loaderRaf = requestAnimationFrame(tick);
       return true;
@@ -1719,7 +1760,18 @@
       equinox:       { main: 'INFINITE SLASH',      sub: 'Demon-Slasher Equinox · 斬魔・無限斬り', sfxJp: '無限斬り!!',   dur: 2350, dual: false, artL: 'https://bclover.jp/assets/img/character/full/main/asta.png', splash: BC_SWORD_ART.equinox,    splashFb: BC_SWORD_ART.fusion388, sfx: 'equinox' },
       'wizard-king': { main: '29TH WIZARD KING',    sub: 'Final Chapter 392 · 魔法帝アスタ',     sfxJp: '魔法帝!!',     dur: 2600, dual: true,  artL: 'https://bclover.jp/assets/img/character/full/main/asta.png', artR: 'https://bclover.jp/assets/img/character/full/main/liebe.png', splash: BC_SWORD_ART.wk392,        splashFb: BC_SWORD_ART.visual2, sfx: 'unite' }
     };
-    let slashTimer = null, slashRaf = 0, slashSubTimers = [];
+    let slashTimer = null, slashOutTimer = null, slashRaf = 0, slashSubTimers = [];
+    let slashRunGen = 0, activeSlashSync = null;
+
+    function syncActiveSlashToAudio(audioEl) {
+      if (!audioEl) return;
+      if (typeof window.__giSyncSakugaAudio === 'function') {
+        try { window.__giSyncSakugaAudio(audioEl, { tailMs: 360 }); } catch {}
+      }
+      if (typeof activeSlashSync === 'function') {
+        try { activeSlashSync(audioEl); } catch {}
+      }
+    }
 
     function triggerSlashFx(kind, silentVoice) {
       const k = FX_META[kind] ? kind : 'unite', meta = FX_META[k];
@@ -1729,15 +1781,13 @@
       const bgSplash = byId('bc-slash-bg-splash'), sw1 = byId('bc-slash-sword'), sw2 = byId('bc-slash-sword-2');
       if (!overlay) return;
 
+      const mySlashGen = ++slashRunGen;
       const rm = isRm();
-      const DUR = rm ? 580 : (meta.dur || 2300);
+      let liveDur = rm ? 580 : (meta.dur || 2350);
+      const launchTs = performance.now ? performance.now() : Date.now();
       overlay.setAttribute('data-fx', k);
-      // PR #50: trigger distinct anime/manga Sakuga multi-frame screen shock per form/line!
-      if (typeof window.__giAstaSakugaImpact === 'function') {
-        try { window.__giAstaSakugaImpact(k); } catch {}
-      }
       if (overlay.style && overlay.style.setProperty) {
-        overlay.style.setProperty('--bc-fx-dur', (DUR / 1000).toFixed(2) + 's');
+        overlay.style.setProperty('--bc-fx-dur', (liveDur / 1000).toFixed(2) + 's');
       }
       if (kMain) kMain.textContent = meta.main;
       if (kSub) kSub.textContent = meta.sub;
@@ -1782,15 +1832,48 @@
       if (sfxJpEl) sfxJpEl.textContent = meta.sfxJp || 'ズバッ!!';
 
       clearTimeout(slashTimer);
+      clearTimeout(slashOutTimer);
       slashSubTimers.forEach((t) => clearTimeout(t));
       slashSubTimers = [];
       if (slashRaf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(slashRaf);
 
+      const scheduleSlashClose = (totalMs) => {
+        if (mySlashGen !== slashRunGen) return;
+        liveDur = Math.max(rm ? 520 : 1550, Math.min(6200, Math.round(totalMs)));
+        if (overlay.style && overlay.style.setProperty) {
+          overlay.style.setProperty('--bc-fx-dur', (liveDur / 1000).toFixed(2) + 's');
+        }
+        const elapsed = (performance.now ? performance.now() : Date.now()) - launchTs;
+        const rem = Math.max(260, liveDur - elapsed);
+        clearTimeout(slashOutTimer);
+        clearTimeout(slashTimer);
+        slashOutTimer = setTimeout(() => {
+          if (mySlashGen !== slashRunGen) return;
+          overlay.classList.remove('is-cutin');
+          overlay.classList.add('is-cutin-out');
+        }, Math.max(120, Math.round(rem * 0.80)));
+        slashTimer = setTimeout(() => {
+          if (mySlashGen !== slashRunGen) return;
+          activeSlashSync = null;
+          overlay.classList.remove('is-flash', 'is-kanji', 'is-cutin', 'is-cutin-out', 'is-invert-frame', 'is-whiteout', 'is-sakuga-shake');
+          overlay.hidden = true;
+        }, rem + 90);
+      };
+
+      let boundAudio = null;
       let apexFired = false;
-      const fireSakugaApex = () => {
-        if (apexFired) return;
+      const fireSakugaApex = (audioEl) => {
+        if (audioEl) boundAudio = audioEl;
+        if (apexFired) {
+          if (audioEl) syncActiveSlashToAudio(audioEl);
+          return;
+        }
         apexFired = true;
         BlackCloverSFX.play(meta.sfx || k);
+        // PR #51: fire full-strength anime/manga Sakuga screen shock RIGHT at voice onset, synced to live audio!
+        if (typeof window.__giAstaSakugaImpact === 'function') {
+          try { window.__giAstaSakugaImpact(k, { durationMs: liveDur, audio: boundAudio, tailMs: 360 }); } catch {}
+        }
         if (rm) return;
         // True anime multi-frame impact strobe: white-out -> negative halftone -> crimson blackout -> crisp shake!
         overlay.classList.remove('is-sakuga-shake', 'is-whiteout', 'is-invert-frame');
@@ -1799,17 +1882,39 @@
         slashSubTimers.push(setTimeout(() => {
           overlay.classList.remove('is-whiteout');
           overlay.classList.add('is-invert-frame');
-        }, 65));
+        }, 72));
         slashSubTimers.push(setTimeout(() => {
           overlay.classList.remove('is-invert-frame');
-        }, k === 'zetten' || k === 'true-union' ? 195 : 145));
+        }, k === 'zetten' || k === 'true-union' ? 225 : 168));
         slashSubTimers.push(setTimeout(() => {
           overlay.classList.add('is-whiteout');
-          slashSubTimers.push(setTimeout(() => overlay.classList.remove('is-whiteout'), 48));
-        }, Math.round(DUR * 0.24)));
+          slashSubTimers.push(setTimeout(() => overlay.classList.remove('is-whiteout'), 58));
+        }, Math.round(liveDur * 0.24)));
         slashSubTimers.push(setTimeout(() => {
           overlay.classList.remove('is-sakuga-shake');
-        }, 420));
+        }, 520));
+      };
+
+      activeSlashSync = (audioEl) => {
+        if (!audioEl || mySlashGen !== slashRunGen) return;
+        boundAudio = audioEl;
+        if (!apexFired) fireSakugaApex(audioEl);
+        const applyDur = () => {
+          if (mySlashGen !== slashRunGen) return;
+          if (!Number.isFinite(audioEl.duration) || audioEl.duration <= 0.15) return;
+          const elapsed = (performance.now ? performance.now() : Date.now()) - launchTs;
+          const remVo = Math.max(0, (audioEl.duration - (audioEl.currentTime || 0)) * 1000);
+          scheduleSlashClose(Math.max(meta.dur || 2200, elapsed + remVo + 420));
+        };
+        const onVoEnd = () => {
+          if (mySlashGen !== slashRunGen) return;
+          const elapsed = (performance.now ? performance.now() : Date.now()) - launchTs;
+          scheduleSlashClose(Math.max(1550, elapsed + 380));
+        };
+        audioEl.addEventListener('loadedmetadata', applyDur, { once: true });
+        audioEl.addEventListener('durationchange', applyDur, { once: true });
+        audioEl.addEventListener('ended', onVoEnd, { once: true });
+        applyDur();
       };
 
       overlay.hidden = false;
@@ -1817,11 +1922,11 @@
       void overlay.offsetWidth;
       overlay.classList.add('is-flash', 'is-kanji', 'is-cutin');
 
-      // Stop prior voice when launching directly (non-silent); sync apex impact flash to real voice onset (340ms deadline!)
+      // Stop prior voice when launching directly (non-silent); sync apex impact flash & duration to real voice onset!
       if (!silentVoice && isSfxOn()) {
         if (typeof window.__giStopPaimonAudio === 'function') { try { window.__giStopPaimonAudio(true); } catch {} }
         if (typeof window.__giStopSkirkAudio === 'function') { try { window.__giStopSkirkAudio(); } catch {} }
-      if (typeof window.__giStopDonToliverAudio === 'function') { try { window.__giStopDonToliverAudio(); } catch {} }
+        if (typeof window.__giStopDonToliverAudio === 'function') { try { window.__giStopDonToliverAudio(); } catch {} }
         stopAstaAudio(false);
         const voKey = BC_SLASH_VOICE_MAP[k] || 'asta-madada';
         const clip = BC_VOICES[voKey] || BC_VOICES['asta-madada'];
@@ -1829,23 +1934,24 @@
           lastVoiceId = voKey;
           const list = [];
           if (clip.localKey && customAudioUrls[clip.localKey]) list.push(customAudioUrls[clip.localKey]);
+          const pin = getPinnedAstaClip(voKey);
+          if (pin) list.push(pin);
           if (clip.localKey && localRepoAudio[clip.localKey]) list.push(clip.localPath);
-          if (clip.urls) list.push(...clip.urls);
+          if (clip.poolId) pickFromAstaPool(clip.poolId).forEach((u) => { if (!list.includes(u)) list.push(u); });
+          if (clip.urls) clip.urls.forEach((u) => { if (!list.includes(u)) list.push(u); });
           const gen = voicePlayGen;
           showVoToast(clip, 'Spoken JP VO');
-          playVoiceChain(list, 0, gen, clip, () => fireSakugaApex(), () => fireSakugaApex());
-          slashSubTimers.push(setTimeout(fireSakugaApex, 340));
+          playVoiceChain(list, 0, gen, clip, (_u, a) => { fireSakugaApex(a); if (a) syncActiveSlashToAudio(a); }, () => fireSakugaApex(null));
+          slashSubTimers.push(setTimeout(() => fireSakugaApex(null), 280));
         } else {
-          fireSakugaApex();
+          fireSakugaApex(null);
         }
       } else {
-        fireSakugaApex();
+        // Called from playAstaVoice: short 160ms window to snap onto actual audio start, then sync live duration!
+        slashSubTimers.push(setTimeout(() => fireSakugaApex(null), 140));
       }
 
-      slashSubTimers.push(setTimeout(() => {
-        overlay.classList.remove('is-cutin');
-        overlay.classList.add('is-cutin-out');
-      }, Math.round(DUR * 0.78)));
+      scheduleSlashClose(liveDur);
 
       if (pageEl && !rm) {
         pageEl.classList.remove('is-shaking');
@@ -1875,8 +1981,9 @@
 
         let t0 = null;
         const drawFrame = (ts) => {
+          if (mySlashGen !== slashRunGen) return;
           if (t0 === null) t0 = ts;
-          const p = Math.min(1, Math.max(0, (ts - t0) / DUR));
+          const p = Math.min(1, Math.max(0, (ts - t0) / liveDur));
           const env = p < 0.12 ? p / 0.12 : (p > 0.80 ? (1 - p) / 0.20 : 1);
           ctx.clearRect(0, 0, vw, vh);
 
@@ -2143,11 +2250,6 @@
         };
         slashRaf = requestAnimationFrame(drawFrame);
       }
-
-      slashTimer = setTimeout(() => {
-        overlay.classList.remove('is-flash', 'is-kanji', 'is-cutin', 'is-cutin-out', 'is-invert-frame');
-        overlay.hidden = true;
-      }, DUR + 80);
     }
 
     // Splash-Art Entrance VFX (Hero Artwork + Form Stage + Ambient Embers & Arcs)

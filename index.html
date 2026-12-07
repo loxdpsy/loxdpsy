@@ -52,16 +52,16 @@
         } else {
           r.classList.remove('is-loading', 'gi-veil-active');
         }
-      }, 6500);
+      }, 7400);
     }
   })();
 </script>
 <noscript><style>.paimon-loader{display:none!important}</style></noscript>
 
-  <link rel="stylesheet" href="css/base.css?v=50">
-  <link rel="stylesheet" href="css/genshin.css?v=50">
-  <link rel="stylesheet" href="css/pages.css?v=50">
-  <link rel="stylesheet" href="css/fx.css?v=50">
+  <link rel="stylesheet" href="css/base.css?v=51">
+  <link rel="stylesheet" href="css/genshin.css?v=51">
+  <link rel="stylesheet" href="css/pages.css?v=51">
+  <link rel="stylesheet" href="css/fx.css?v=51">
 </head>
 <body>
 <div class="gi-theme-veil" id="gi-theme-veil" aria-hidden="true"></div>
@@ -1333,12 +1333,12 @@
         </div>
       </dl>
 
-      <div class="nations-ribbon" id="nations-ribbon" aria-label="Regions and Realms of Teyvat">
+      <div class="nations-ribbon" id="nations-ribbon" aria-label="Nations of Teyvat">
         <div class="nations-ribbon__head">
-          <span><svg class="gi-ico gi-ico--sm" style="margin-right:6px"><use href="#gi-waypoint"/></svg>Regions &amp; Realms of Teyvat</span>
+          <span><svg class="gi-ico gi-ico--sm" style="margin-right:6px"><use href="#gi-waypoint"/></svg>Nations of Teyvat</span>
           <span class="gi-rune-strip" data-teyvat="TEYVAT"></span>
         </div>
-        <div class="nations-ribbon__row" id="nations-ribbon-row" role="group" aria-label="Select a Teyvat region">
+        <div class="nations-ribbon__row" id="nations-ribbon-row" role="group" aria-label="Select a Teyvat nation">
           <button class="nat-chip" type="button" data-nat="mondstadt" style="--nat-col:#70f0cb" aria-pressed="false">
             <span class="nat-chip__crest nat-chip__crest--webp" aria-hidden="true">
               <img class="nat-chip__img" src="assets/regions/mondstadt.webp" data-fallbacks="https://static.nanoka.cc/assets/gi/UI_ChapterIcon_Mengde.webp|https://static.nanoka.cc/assets/gi/UI_LoadingPic_MengDe.webp|https://gi.yatta.moe/assets/UI/UI_ChapterIcon_Mengde.png" alt="" width="44" height="44" loading="lazy" decoding="async">
@@ -1394,13 +1394,6 @@
               <svg class="nat-chip__fb" viewBox="0 0 64 64" width="38" height="38" hidden><use href="#gi-nat-snezhnaya"/></svg>
             </span>
             <span>Snezhnaya</span><small class="nat-chip__sub">Cryo</small>
-          </button>
-          <button class="nat-chip" type="button" data-nat="teapot" style="--nat-col:#e6cf98" aria-pressed="false">
-            <span class="nat-chip__crest nat-chip__crest--webp" aria-hidden="true">
-              <img class="nat-chip__img is-color-icon" src="assets/regions/teapot-item.webp" data-fallbacks="https://static.nanoka.cc/assets/gi/UI_LoadingPic_Homeworld.webp|https://static.nanoka.cc/assets/gi/UI_MarkSwitch_Homeworld.webp" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-              <svg class="nat-chip__fb" viewBox="0 0 64 64" width="38" height="38" hidden><use href="#gi-nat-teapot"/></svg>
-            </span>
-            <span>Teapot</span><small class="nat-chip__sub">Realm</small>
           </button>
         </div>
         <div class="nations-ribbon__lore" id="nations-ribbon-lore" aria-live="polite">
@@ -1885,8 +1878,7 @@
   </section>
 
   <!-- Signature dontoliver.com Bottom-Left Floating Frosted Utility Bar -->
-  <button id="dt-corner-hazmat" type="button" title="Click and hold anywhere to spray N₂O" aria-label="Hazmat spray technician — click and hold anywhere to spray nitrous">
-    <span class="dt-corner-hazmat__tip" id="dt-spray-hint" aria-hidden="true">CLICK AND HOLD TO SPRAY</span>
+  <button id="dt-corner-hazmat" type="button" title="Click and hold anywhere to spray N₂O" aria-label="Hazmat spray technician — click and hold anywhere to spray nitrous" hidden>
     <span class="dt-man-rig" id="dt-man-rig" aria-hidden="true">
       <img
         id="dt-man-body"
@@ -1916,6 +1908,7 @@
         draggable="false"
       />
     </span>
+    <span class="dt-corner-hazmat__tip" id="dt-spray-hint" aria-hidden="true">CLICK AND HOLD TO SPRAY</span>
   </button>
 
   <div id="dt-dock" role="toolbar" aria-label="NITROUS page controls">
@@ -7970,12 +7963,12 @@ const CONFIG = {
    ========================================================================== */
 window.__GUNS_VIEWS_BASE = /*GUNS_VIEWS_START*/27/*GUNS_VIEWS_END*/;
 </script>
-  <script src="js/sakuga-fx.js?v=50" defer></script>
-  <script src="js/core.js?v=50" defer></script>
-  <script src="js/skirk-rift.js?v=50" defer></script>
-  <script src="js/asta.js?v=50" defer></script>
-  <script src="js/chrome.js?v=50" defer></script>
-  <script src="js/nitrous.js?v=50" defer></script>
+  <script src="js/sakuga-fx.js?v=51" defer></script>
+  <script src="js/core.js?v=51" defer></script>
+  <script src="js/skirk-rift.js?v=51" defer></script>
+  <script src="js/asta.js?v=51" defer></script>
+  <script src="js/chrome.js?v=51" defer></script>
+  <script src="js/nitrous.js?v=51" defer></script>
 
 <!-- Custom Per-Page Themed Tooltip (replaces native browser OS title="" popups) -->
 <div id="site-custom-tip" role="tooltip" aria-hidden="true"></div>
@@ -8001,7 +7994,7 @@ window.__GUNS_VIEWS_BASE = /*GUNS_VIEWS_START*/27/*GUNS_VIEWS_END*/;
   <div class="gi-ptr__core" id="gi-ptr-core"></div>
   <div class="gi-ptr__burst" id="gi-ptr-burst"></div>
 </div>
-  <script src="js/runtime.js?v=50" defer></script>
-  <script src="js/cursor.js?v=50" defer></script>
+  <script src="js/runtime.js?v=51" defer></script>
+  <script src="js/cursor.js?v=51" defer></script>
 </body>
 </html>
