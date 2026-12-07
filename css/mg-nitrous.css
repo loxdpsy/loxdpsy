@@ -1265,6 +1265,12 @@ html[data-page="dontoliver"]:not([data-theme="dawn"]) #dt-garage-race .mg-launch
   font-style: italic;
   letter-spacing: .16em;
 }
+/* Boost glyph: three slashes instead of the word. Monochrome, no colour. */
+.mg-dt-boost-btn__glyph {
+  color: #ffffff;
+  letter-spacing: .02em;
+  opacity: .92;
+}
 .mg-dt-boost-btn__inner small {
   font-family: var(--mono, ui-monospace, monospace);
   font-size: 8px;
