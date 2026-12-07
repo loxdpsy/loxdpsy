@@ -75,36 +75,51 @@
       }
 
       // Draw crisp rotating monochrome N-DISC coin in briefing modal
+      // Rotating N-DISC coin in the briefing modal, drawn from the same photo
+      // cut-out the road pickups use (assets/models/props/ndisc-coin.png) so the
+      // card and the thing you collect are literally the same object.
+      let briefCoinTex = null, briefCoinReady = false;
+      function ensureBriefCoinTex() {
+        if (briefCoinTex) return briefCoinTex;
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = () => { briefCoinReady = true; };
+        img.onerror = () => {};
+        img.src = new URL((window.__NITROUS_COIN_PNG) || 'assets/models/props/ndisc-coin.png', document.baseURI || location.href).href;
+        briefCoinTex = img;
+        return img;
+      }
+
       function drawBriefCoin(t) {
         if (!coinCv || briefEl.hidden) return;
         const c = coinCv.getContext('2d');
         const cw = coinCv.width, ch = coinCv.height;
         c.clearRect(0, 0, cw, ch);
-        const spinX = Math.max(0.18, Math.abs(Math.cos(t * 2.1)));
+        const img = ensureBriefCoinTex();
+        // Horizontal squash = the coin turning about its vertical axis. Never
+        // fully edge-on: at 0.16 the printed face still reads.
+        const spinX = Math.max(0.16, Math.abs(Math.cos(t * 1.9)));
         const cx = cw * 0.5, cy = ch * 0.5;
         c.save();
         // Ground shadow
-        c.fillStyle = 'rgba(255,255,255,0.12)';
-        c.beginPath(); c.ellipse(cx, cy + 36, 26 * spinX + 8, 5, 0, 0, Math.PI * 2); c.fill();
-        // Rotating metallic rim
-        c.translate(cx, cy - 2 + Math.sin(t * 3.2) * 3);
+        c.fillStyle = 'rgba(17,17,17,0.10)';
+        c.beginPath();
+        c.ellipse(cx, cy + ch * 0.38, ch * 0.26 * spinX + ch * 0.09, ch * 0.05, 0, 0, Math.PI * 2);
+        c.fill();
+        c.translate(cx, cy - 2 + Math.sin(t * 3.2) * 2.5);
         c.scale(spinX, 1);
-        const grad = c.createRadialGradient(-10, -12, 4, 0, 0, 34);
-        grad.addColorStop(0, '#ffffff');
-        grad.addColorStop(0.55, '#cbd5e1');
-        grad.addColorStop(1, '#334155');
-        c.fillStyle = '#090b10';
-        c.beginPath(); c.arc(0, 0, 34, 0, Math.PI * 2); c.fill();
-        c.strokeStyle = grad;
-        c.lineWidth = 4.5;
-        c.beginPath(); c.arc(0, 0, 31, 0, Math.PI * 2); c.stroke();
-        c.strokeStyle = 'rgba(255,255,255,0.35)';
-        c.lineWidth = 1.4;
-        c.beginPath(); c.arc(0, 0, 23, 0, Math.PI * 2); c.stroke();
-        c.fillStyle = '#ffffff';
-        c.font = '900 32px system-ui, sans-serif';
-        c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillText('N', 0, 2);
+        if (briefCoinReady) {
+          const d = ch * 0.86;
+          c.drawImage(img, -d / 2, -d / 2, d, d);
+        } else {
+          // First frames before decode: a plain metal disc, never a blank hole.
+          const g = c.createRadialGradient(-ch * 0.1, -ch * 0.12, 2, 0, 0, ch * 0.42);
+          g.addColorStop(0, '#e6e8ea');
+          g.addColorStop(0.6, '#b9bfc6');
+          g.addColorStop(1, '#5d646c');
+          c.fillStyle = g;
+          c.beginPath(); c.arc(0, 0, ch * 0.42, 0, Math.PI * 2); c.fill();
+        }
         c.restore();
       }
 
