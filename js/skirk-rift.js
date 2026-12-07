@@ -492,6 +492,7 @@
       veil.onclick = finish;
       if (sub) sub.textContent = label || 'ETHEREALMBER · ATLAS COMMERCE';
       veil.hidden = false;
+      if (document.documentElement) document.documentElement.classList.remove('gi-boot-cover');
       veil.classList.remove('is-playing', 'is-open');
       void veil.offsetWidth;
       veil.classList.add('is-open', 'is-playing');
@@ -569,9 +570,9 @@
           } catch {}
         }
       };
-      let skirkImpactTimer = setTimeout(fireSkirkImpact, 1120);
+      let skirkImpactTimer = setTimeout(fireSkirkImpact, 1020);
       let skirkHardTimer = 0;
-      let totalMs = 2850;
+      let totalMs = 2450;
       let skirkCleaned = false;
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -581,7 +582,11 @@
       canvas.height = Math.round(H * dpr);
       canvas.style.width = W + 'px';
       canvas.style.height = H + 'px';
+      // Solid Abyssal backing ONLY during pre-shatter on reload; dropped immediately at glass shatter so live #skirk shows through!
+      const isInitialCover = document.documentElement && document.documentElement.classList.contains('gi-boot-cover');
+      canvas.classList.toggle('is-pre-shatter', Boolean(isInitialCover));
       canvas.hidden = false;
+      if (document.documentElement) document.documentElement.classList.remove('gi-boot-cover');
 
       const cx = W * 0.5;
       const cy = H * 0.5;
@@ -701,12 +706,12 @@
         activeVoChained = clipIdx + 1 < totalClips;
         if (audioEl && Number.isFinite(audioEl.duration) && audioEl.duration > 0.2) {
           const elMs = (performance.now ? performance.now() : Date.now()) - startTs;
-          const chainPad = activeVoChained ? 1150 : 620;
-          const desired = Math.max(2650, Math.min(4600, Math.round(elMs + audioEl.duration * 1000 + chainPad)));
+          const chainPad = activeVoChained ? 850 : 460;
+          const desired = Math.max(2400, Math.min(3700, Math.round(elMs + audioEl.duration * 1000 + chainPad)));
           if (desired > totalMs) {
             totalMs = desired;
             if (skirkHardTimer) clearTimeout(skirkHardTimer);
-            skirkHardTimer = setTimeout(cleanup, Math.min(5800, totalMs + 900));
+            skirkHardTimer = setTimeout(cleanup, Math.min(4600, totalMs + 800));
           }
         }
         if (skirkImpactFired && typeof window.__giSyncSakugaAudio === 'function') {
@@ -879,6 +884,7 @@
         fireMidpoint();
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.clearRect(0, 0, canvas.width, canvas.height);
+        canvas.classList.remove('is-pre-shatter');
         canvas.hidden = true;
         if (whisper) {
           whisper.classList.remove('is-show');
@@ -1005,7 +1011,8 @@
             fireMidpoint();
           }
         } else {
-          // PHASE 3: HIT-STOP FLASH + 36 PRISMATIC GLASS SHARDS SHATTERING INTO REALITY
+          // PHASE 3: HIT-STOP FLASH + 36 PRISMATIC GLASS SHARDS SHATTERING INTO LIVE PAGE UNDERNEATH!
+          if (canvas.classList.contains('is-pre-shatter')) canvas.classList.remove('is-pre-shatter');
           fireMidpoint();
           triggerImpactShake();
           if (whisper && !whisper.hidden) {

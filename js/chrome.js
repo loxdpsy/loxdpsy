@@ -206,6 +206,7 @@
       tipEl.setAttribute('aria-hidden', 'false');
       tipEl.classList.add('is-show');
       placeTip(x, y);
+      if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => placeTip(x, y));
     };
     document.addEventListener('pointerover', (e) => {
       const t = e.target && e.target.closest ? e.target.closest('[data-tip], [title]') : null;
