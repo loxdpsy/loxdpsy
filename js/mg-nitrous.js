@@ -1,3 +1,8 @@
+/* GENERATED FILE — do not edit by hand.
+ * Source of truth: js/nitrous/p01..p16.js
+ * Rebuild with: node scripts/build-nitrous-bundle.js
+ * This bundle is only the offline fallback for js/mg-nitrous-entry.js.
+ */
 /* ============================================================================
    js/mg-nitrous.js — #dontoliver NITROUS 3D Porsche Garage & Race (PR #58)
    EXACTLY ONE CAR matching dontoliver.com/pages/garage:
@@ -170,9 +175,13 @@
     }
   }
 
-  // Crisp procedural Porsche flat-six engine hum (Web Audio, muted when SFX off)
+  // Soft procedural flat-six engine bed (Web Audio).
+  // Rules: low volume, filtered, and dead silent whenever the player is not
+  // actually racing (garage, briefing, pause, crash, results) or SFX is off.
   function createEngineSynth() {
-    let ctx = null, osc1 = null, osc2 = null, gain = null, filter = null, active = false;
+    let ctx = null, osc1 = null, osc2 = null, sub = null, gain = null, filter = null, master = null, active = false;
+    const SILENT = 0.0001;
+
     function start() {
       if (active || !hub.isSfxOn()) return;
       try {
@@ -181,158 +190,190 @@
         ctx = new AC();
         osc1 = ctx.createOscillator();
         osc2 = ctx.createOscillator();
+        sub = ctx.createOscillator();
         filter = ctx.createBiquadFilter();
         gain = ctx.createGain();
-        // Softer waveform mix — less harsh than pure sawtooth
-        osc1.type = 'triangle';
-        osc2.type = 'sine';
-        osc1.frequency.value = 52;
-        osc2.frequency.value = 104;
         filter.type = 'lowpass';
-        filter.frequency.value = 220;
-        filter.Q.value = 0.7;
-        gain.gain.value = 0.0001;
+        filter.frequency.value = 180;
+        filter.Q.value = 0.6;
+        // Sub sine carries the body, triangle adds the harmonic "six" texture.
+        osc1.type = 'sine';
+        osc2.type = 'triangle';
+        sub.type = 'sine';
+        osc1.frequency.value = 46;
+        osc2.frequency.value = 92;
+        sub.frequency.value = 23;
+        gain.gain.value = SILENT;
         osc1.connect(filter);
         osc2.connect(filter);
+        sub.connect(filter);
         filter.connect(gain);
-        gain.connect(ctx.destination);
+        // Soft-knee limiter so boost swells can never clip or spike.
+        master = ctx.createDynamicsCompressor();
+        master.threshold.value = -28;
+        master.knee.value = 24;
+        master.ratio.value = 8;
+        master.attack.value = 0.02;
+        master.release.value = 0.22;
+        gain.connect(master);
+        master.connect(ctx.destination);
         osc1.start();
         osc2.start();
+        sub.start();
         active = true;
       } catch {}
     }
+
     function update(speedRatio, boosting, inRace) {
       if (!active || !ctx || !gain) return;
       const now = ctx.currentTime;
       if (!hub.isSfxOn() || !inRace) {
-        // Fast, clean silence when not racing
-        gain.gain.setTargetAtTime(0.0001, now, 0.04);
+        // Immediate, click-free silence outside the race itself.
+        gain.gain.setTargetAtTime(SILENT, now, 0.03);
         return;
       }
-      // Gentle pitch curve; boost adds a little presence without screech
-      const baseHz = 48 + speedRatio * 110 + (boosting ? 28 : 0);
-      osc1.frequency.setTargetAtTime(baseHz, now, 0.08);
-      osc2.frequency.setTargetAtTime(baseHz * 2.0, now, 0.08);
-      filter.frequency.setTargetAtTime(180 + speedRatio * 420 + (boosting ? 180 : 0), now, 0.1);
-      // Much quieter overall — was ~0.022–0.06, now ~0.008–0.018
-      const vol = 0.008 + speedRatio * 0.008 + (boosting ? 0.006 : 0);
-      gain.gain.setTargetAtTime(vol, now, 0.08);
+      const r = Math.max(0, Math.min(1, Number(speedRatio) || 0));
+      const baseHz = 42 + r * 74 + (boosting ? 14 : 0);
+      osc1.frequency.setTargetAtTime(baseHz, now, 0.1);
+      osc2.frequency.setTargetAtTime(baseHz * 2.01, now, 0.1);
+      sub.frequency.setTargetAtTime(baseHz * 0.5, now, 0.12);
+      filter.frequency.setTargetAtTime(150 + r * 260 + (boosting ? 110 : 0), now, 0.14);
+      // Deliberately quiet: ~0.004 idle to ~0.013 flat out.
+      const vol = 0.004 + r * 0.006 + (boosting ? 0.003 : 0);
+      gain.gain.setTargetAtTime(vol, now, 0.1);
     }
+
     function stop() {
       if (!active) return;
       active = false;
       try {
-        if (gain) gain.gain.setValueAtTime(0.0001, ctx.currentTime);
-        osc1.stop(); osc2.stop(); ctx.close();
+        if (gain) gain.gain.setTargetAtTime(SILENT, ctx.currentTime, 0.02);
+        [osc1, osc2, sub].forEach((o) => { try { o && o.stop(); } catch {} });
+        try { ctx.close(); } catch {}
       } catch {}
-      ctx = osc1 = osc2 = gain = filter = null;
+      ctx = osc1 = osc2 = sub = gain = filter = master = null;
     }
+
     return { start, update, stop };
   }
 
-  // Sculpted white No. 19 Porsche 919 Hybrid fallback (instant display while GLB streams)
+  // Procedural low-poly 911 silhouette. This is ONLY a loading placeholder and
+  // a no-WebGL-GLB safety net: it is a curved, tapered sports-car shape (no
+  // boxes, no bolted-on wings) so nothing box-like can ever appear on screen.
+  // The hero car is the vendored porsche-911.glb — this yields to it instantly.
   function buildFallbackPorsche(THREE, isRival = false) {
     const g = new THREE.Group();
     const wheels = [];
     const bodyCol = isRival ? 0x1c212c : 0xf4f6fa;
-    const bodyMat = new THREE.MeshStandardMaterial({ color: bodyCol, roughness: 0.22, metalness: 0.55 });
-    const carbonMat = new THREE.MeshStandardMaterial({ color: 0x111419, roughness: 0.45, metalness: 0.4 });
-    const glassMat = new THREE.MeshStandardMaterial({ color: 0x0b1019, roughness: 0.1, metalness: 0.9 });
+    const bodyMat = new THREE.MeshStandardMaterial({ color: bodyCol, roughness: 0.26, metalness: 0.62 });
+    const carbonMat = new THREE.MeshStandardMaterial({ color: 0x0f1218, roughness: 0.5, metalness: 0.45 });
+    const glassMat = new THREE.MeshPhysicalMaterial({
+      color: 0x0a0f18, roughness: 0.06, metalness: 0.2, transparent: true, opacity: 0.9,
+      clearcoat: 1, clearcoatRoughness: 0.05
+    });
     const redMat = new THREE.MeshBasicMaterial({ color: 0xff2233 });
     const headMat = new THREE.MeshBasicMaterial({ color: 0xeef8ff });
-    const rimMat = new THREE.MeshStandardMaterial({ color: 0x20252f, roughness: 0.3, metalness: 0.85 });
 
-    // Lower monocoque chassis
-    const lower = new THREE.Mesh(new THREE.BoxGeometry(1.96, 0.36, 4.46), bodyMat);
-    lower.position.y = 0.42;
-    g.add(lower);
-    // Carbon front splitter & rear diffuser
-    const split = new THREE.Mesh(new THREE.BoxGeometry(2.04, 0.08, 4.64), carbonMat);
-    split.position.y = 0.22;
-    g.add(split);
-    // Raised endurance front fenders
-    [-0.72, 0.72].forEach((fx) => {
-      const f = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.24, 1.55), bodyMat);
-      f.position.set(fx, 0.64, -1.25);
-      g.add(f);
+    // Side profile of a 911 (rear-engine coupe) as a lathe-free extruded shape:
+    // long hood, upright screen, fastback roofline, short tail. Extruded on Z
+    // then laid flat so the silhouette reads from every garage angle.
+    const profile = new THREE.Shape();
+    profile.moveTo(-2.10, 0.16);            // nose tip
+    profile.lineTo(-1.86, 0.44);            // front bumper rise
+    profile.lineTo(-1.20, 0.60);            // hood
+    profile.lineTo(-0.52, 0.66);            // cowl
+    profile.lineTo(-0.16, 1.06);            // windscreen base
+    profile.lineTo(0.62, 1.16);             // roof peak
+    profile.lineTo(1.34, 0.74);             // fastback
+    profile.lineTo(1.92, 0.62);             // rear deck
+    profile.lineTo(2.12, 0.34);             // tail
+    profile.lineTo(2.06, 0.18);             // rear bumper
+    profile.lineTo(-2.10, 0.16);
+    const bodyGeo = new THREE.ExtrudeGeometry(profile, {
+      depth: 1.72, bevelEnabled: true, bevelThickness: 0.10, bevelSize: 0.10, bevelSegments: 2, steps: 1, curveSegments: 6
     });
-    // Teardrop Le Mans LMP1 canopy
-    const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.42, 2.02), glassMat);
-    cabin.position.set(0, 0.78, -0.05);
+    bodyGeo.translate(0, 0, -0.86);
+    bodyGeo.computeVertexNormals();
+    const body = new THREE.Mesh(bodyGeo, bodyMat);
+    body.castShadow = true; body.receiveShadow = true;
+    g.add(body);
+
+    // Glasshouse: a smaller extruded greenhouse inset into the fastback.
+    const glass = new THREE.Shape();
+    glass.moveTo(-0.14, 0.98);
+    glass.lineTo(0.10, 1.24);
+    glass.lineTo(0.66, 1.26);
+    glass.lineTo(1.24, 0.86);
+    glass.lineTo(0.90, 0.80);
+    glass.lineTo(-0.14, 0.98);
+    const glassGeo = new THREE.ExtrudeGeometry(glass, {
+      depth: 1.44, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 1, steps: 1, curveSegments: 4
+    });
+    glassGeo.translate(0, 0.02, -0.72);
+    glassGeo.computeVertexNormals();
+    const cabin = new THREE.Mesh(glassGeo, glassMat);
+    cabin.castShadow = true;
     g.add(cabin);
-    // White dorsal shark fin (signature Porsche 919 No. 19 silhouette!)
-    const fin = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.40, 1.38), isRival ? carbonMat : bodyMat);
-    fin.position.set(0, 0.86, 1.15);
-    g.add(fin);
-    // Black contrast endurance stripe
-    if (!isRival) {
-      const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.015, 2.1), carbonMat);
-      stripe.position.set(0, 0.61, -1.15);
-      g.add(stripe);
-    }
-    // Wide rear carbon wing
-    const wing = new THREE.Mesh(new THREE.BoxGeometry(1.98, 0.07, 0.44), carbonMat);
-    wing.position.set(0, 0.96, 1.98);
-    g.add(wing);
-    [-0.96, 0.96].forEach((ex) => {
-      const ep = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.44, 0.56), isRival ? carbonMat : bodyMat);
-      ep.position.set(ex, 0.78, 1.96);
-      g.add(ep);
-    });
-    // Porsche continuous full-width LED tailbar
-    const tail = new THREE.Mesh(new THREE.BoxGeometry(1.80, 0.08, 0.05), redMat);
-    tail.position.set(0, 0.54, 2.24);
+
+    // Carbon rockers + underside shadow tray (aero without bolted boxes).
+    const rocker = new THREE.Mesh(new THREE.CapsuleGeometry(0.06, 3.10, 3, 6), carbonMat);
+    rocker.rotation.z = Math.PI / 2;
+    rocker.position.set(0.88, 0.20, 0);
+    g.add(rocker);
+    const rocker2 = rocker.clone();
+    rocker2.position.x = -0.88;
+    g.add(rocker2);
+
+    const tail = new THREE.Mesh(new THREE.CapsuleGeometry(0.035, 1.42, 3, 6), redMat);
+    tail.rotation.z = Math.PI / 2;
+    tail.position.set(0, 0.52, 1.98);
     g.add(tail);
-    // Quad LED front headlights
-    [-0.72, 0.72].forEach((hx) => {
-      const hl = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.08, 0.06), headMat);
-      hl.position.set(hx, 0.66, -2.04);
+
+    [-0.62, 0.62].forEach((hx) => {
+      const hl = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 8), headMat);
+      hl.scale.set(1.5, 0.5, 0.6);
+      hl.position.set(hx, 0.46, -2.02);
       g.add(hl);
     });
-    // Twin N2O flame cones (player only)
+
+    // Twin exhaust-only N2O flames (player only).
     let flames = null;
     if (!isRival) {
       flames = new THREE.Group();
       const flMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.9 });
       [-0.36, 0.36].forEach((fx) => {
-        const cone = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.95, 8), flMat);
+        const cone = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.95, 10), flMat);
         cone.rotation.x = Math.PI / 2;
-        cone.position.set(fx, 0.36, 2.75);
+        cone.position.set(fx, 0.34, 2.40);
         flames.add(cone);
       });
       flames.visible = false;
       g.add(flames);
     }
-    // Wheels (shared geometry)
-    const wGeo = new THREE.CylinderGeometry(0.34, 0.34, 0.30, 14);
+
+    // Wheels: shared geometry, treaded cylinders with dark rims.
+    const wGeo = new THREE.CylinderGeometry(0.36, 0.36, 0.30, 18);
     wGeo.rotateZ(Math.PI / 2);
-    const rGeo = new THREE.CylinderGeometry(0.22, 0.22, 0.32, 10);
+    const rGeo = new THREE.CylinderGeometry(0.23, 0.23, 0.32, 12);
     rGeo.rotateZ(Math.PI / 2);
-    [[-0.92, -1.36], [0.92, -1.36], [-0.92, 1.32], [0.92, 1.32]].forEach(([wx, wz]) => {
+    const tyreMat = new THREE.MeshStandardMaterial({ color: 0x14161b, roughness: 0.85, metalness: 0.1 });
+    const rimMat = new THREE.MeshStandardMaterial({ color: 0x30363f, roughness: 0.25, metalness: 0.9 });
+    [[-0.86, -1.34], [0.86, -1.34], [-0.86, 1.34], [0.86, 1.34]].forEach(([wx, wz]) => {
       const wg = new THREE.Group();
-      wg.position.set(wx, 0.34, wz);
-      wg.add(new THREE.Mesh(wGeo, carbonMat));
-      wg.add(new THREE.Mesh(rGeo, rimMat));
+      wg.position.set(wx, 0.36, wz);
+      const tyre = new THREE.Mesh(wGeo, tyreMat); tyre.castShadow = true;
+      wg.add(tyre, new THREE.Mesh(rGeo, rimMat));
       g.add(wg);
       wheels.push(wg);
     });
-    // PR #64: Sculpted white LMP1 shark fin & rear endurance wing on immediate fallback silhouette
-    if (!isRival) {
-      const fW = new THREE.MeshStandardMaterial({ color: 0xf7f7f5, roughness: 0.18, metalness: 0.16 });
-      const fFin = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.42, 1.4), fW);
-      fFin.position.set(0, 1.15, 1.08);
-      g.add(fFin);
-      const fWing = new THREE.Mesh(new THREE.BoxGeometry(1.96, 0.05, 0.44), fW);
-      fWing.position.set(0, 1.22, 1.98);
-      g.add(fWing);
-    }
-    // Crisp dark contact shadow disc (zero dynamic shadow-map GPU overhead!)
+
+    // Contact shadow disc (no dynamic shadow-map cost).
     const sh = new THREE.Mesh(
-      new THREE.PlaneGeometry(2.55, 5.15),
-      new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.56, depthWrite: false })
+      new THREE.PlaneGeometry(2.35, 4.9),
+      new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.42, depthWrite: false })
     );
     sh.rotation.x = -Math.PI / 2;
-    sh.position.y = 0.025;
+    sh.position.y = 0.02;
     g.add(sh);
 
     return { group: g, wheels, flames };
@@ -431,6 +472,10 @@
         </div>
         <canvas class="mg-layer-3d"></canvas>
         <canvas class="mg-layer-fx"></canvas>
+        <div class="mg-dt-carveil" data-n="car-veil" aria-live="polite">
+          <div class="mg-dt-carveil__spin" aria-hidden="true"></div>
+          <div class="mg-dt-carveil__lbl">PREPARING NO. 19 PORSCHE</div>
+        </div>
         <div class="mg-dt-slam" data-n="slam" aria-hidden="true">N₂O</div>
         <div class="mg-layer-ui">
           <!-- Monochrome Motorsport Top HUD (matches reference pause/race layout) -->
@@ -1174,6 +1219,8 @@
       let boostPadMeshes = [];
       let discMeshes = [];
       let gantryMeshes = [];
+      // Roadside dressing ({ absZ, x, obj }) driven by updateHighwayGeometry().
+      let routeDressing = [];
       let envTarget = null;
       let cachedGlbTemplate = null;
       let camMode = 0; // 0 = CHASE, 1 = LOW, 2 = HOOD
@@ -1220,68 +1267,76 @@
         tex.colorSpace = THREE.SRGBColorSpace;
         return tex;
       }
-
-      function attachNo19AeroAndDecals(holder) {
-        const carbon = new THREE.MeshStandardMaterial({ color: 0x11141a, roughness: 0.32, metalness: 0.55 });
-        const roundelMat = new THREE.MeshBasicMaterial({ map: makeRoundelTex('19'), polygonOffset: true, polygonOffsetFactor: -2 });
-
-        // Hood No. 19 endurance number box
-        const hoodDecal = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 0.66), roundelMat);
-        hoodDecal.rotation.x = -Math.PI / 2 + 0.14;
-        hoodDecal.position.set(0, 0.77, 1.32);
-        holder.add(hoodDecal);
-
-        // Sculpted carbon swan-neck rear GT/LMP endurance wing + endplates
-        const wingBlade = new THREE.Mesh(new THREE.BoxGeometry(1.88, 0.055, 0.34), carbon);
-        wingBlade.position.set(0, 1.18, -1.96);
-        wingBlade.rotation.x = 0.09;
-        holder.add(wingBlade);
-        [-0.46, 0.46].forEach((sx) => {
-          const strut = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.36, 0.18), carbon);
-          strut.position.set(sx, 0.99, -1.90);
-          holder.add(strut);
+      // Clean livery only. The 911 GLB keeps its own sculpted silhouette: we
+      // paint number roundels with decals and NEVER bolt BoxGeometry wings,
+      // struts, endplates or fins onto the model.
+      //
+      // Positions are derived from the normalized model bounds (not hardcoded
+      // guesses) so the roundels land on the hood and both doors no matter how
+      // the GLB is authored. Everything is expressed in MODEL space; the
+      // caller's holder applies the final yaw.
+      function attachNo19Livery(holder, model) {
+        if (!holder) return;
+        const roundelMat = new THREE.MeshBasicMaterial({
+          map: makeRoundelTex('19'), transparent: true,
+          polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4,
+          depthWrite: false, side: THREE.DoubleSide
         });
-        [-0.95, 0.95].forEach((ex) => {
-          const ep = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.24, 0.44), carbon);
-          ep.position.set(ex, 1.16, -1.96);
-          holder.add(ep);
-        });
+        const box = new THREE.Box3().setFromObject(model || holder);
+        const size = box.getSize(new THREE.Vector3());
+        const min = box.min, max = box.max;
+        const W = Math.max(0.01, size.x);
+        const H = Math.max(0.01, size.y);
+        const L = Math.max(0.01, size.z);
+        const eps = Math.max(W, L) * 0.004;
 
-        // Full-width glowing crimson rear LED tail lightbar (Porsche 911/919 signature!)
-        const tailBar = new THREE.Mesh(
-          new THREE.BoxGeometry(1.52, 0.055, 0.04),
-          new THREE.MeshBasicMaterial({ color: 0xff1e2d })
-        );
-        tailBar.position.set(0, 0.66, -2.18);
-        holder.add(tailBar);
+        const add = (geoSize, pos, rot, renderOrder) => {
+          const d = new THREE.Mesh(new THREE.PlaneGeometry(geoSize, geoSize), roundelMat);
+          d.position.set(pos[0], pos[1], pos[2]);
+          d.rotation.set(rot[0], rot[1], rot[2]);
+          d.renderOrder = renderOrder || 3;
+          holder.add(d);
+          return d;
+        };
 
-        // Roof dorsal shark-fin strip (919 Hybrid tribute accent)
-        const fin = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.16, 0.85), carbon);
-        fin.position.set(0, 1.16, -0.78);
-        holder.add(fin);
-
-        // Frontal sunstrip removed — cleaner nose matching showroom reference
+        const hoodSize = W * 0.36;
+        // Hood: front deck (model +Z is the nose), lying almost flat.
+        add(hoodSize, [0, min.y + H * 0.60, max.z - L * 0.26], [-Math.PI / 2 + 0.10, 0, 0]);
+        // Doors: mid-body, facing outward on both sides.
+        const doorSize = W * 0.26;
+        add(doorSize, [W * 0.5 + eps, min.y + H * 0.50, L * 0.02], [0, Math.PI / 2, 0]);
+        add(doorSize, [-W * 0.5 - eps, min.y + H * 0.50, L * 0.02], [0, -Math.PI / 2, 0]);
       }
 
+      // Back-compat alias for older hotfix snippets that call the old name.
+      const attachNo19AeroAndDecals = attachNo19Livery;
+
+      // Rivals reuse the normalized GLB. They are paint-swapped by MATERIAL
+      // name (never by mesh name) so glass, wheels, lights and trim survive and
+      // each rival reads as a complete car instead of a flat-coloured blob.
       function buildRivalCarFromGlb(rivalIdx) {
         if (!cachedGlbTemplate || !THREE) return null;
         const clone = cachedGlbTemplate.clone(true);
-        const paints = [0x1c212c, 0x3b4252, 0x94a3b8, 0x1e293b, 0x0f172a];
+        const paints = [0x20242c, 0x39414f, 0x8d97a4, 0x1b2430, 0x0d1218];
         const bodyCol = paints[rivalIdx % paints.length];
-        const bodyMat = new THREE.MeshStandardMaterial({ color: bodyCol, roughness: 0.20, metalness: 0.78 });
+        const bodyMat = new THREE.MeshStandardMaterial({ color: bodyCol, roughness: 0.24, metalness: 0.70 });
+        const seen = new Set();
         clone.traverse((o) => {
-          if (!o.isMesh) return;
-          const nm = (o.name || '').toLowerCase();
-          if (nm.includes('paint') || nm.includes('body') || nm.includes('hood') || nm.includes('door') || nm.includes('boot') || nm.includes('bumper')) {
-            o.material = bodyMat;
-          }
+          if (!o.isMesh || !o.material) return;
+          const mats = Array.isArray(o.material) ? o.material : [o.material];
+          const out = mats.map((mm) => {
+            const mn = String(mm && mm.name || '');
+            if (/paint|body|carrosserie|shell/i.test(mn) && !/glass|window|light|lamp|chrome|tyre|tire|rim|wheel|interior|seat/i.test(mn)) {
+              return bodyMat;
+            }
+            return mm;
+          });
+          o.material = Array.isArray(o.material) ? out : out[0];
+          if (!seen.has(bodyMat)) seen.add(bodyMat);
         });
         const holder = new THREE.Group();
         holder.add(clone);
         holder.rotation.y = Math.PI;
-        const tl = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.06, 0.05), new THREE.MeshBasicMaterial({ color: 0xff2233 }));
-        tl.position.set(0, 0.66, -2.18);
-        holder.add(tl);
         return holder;
       }
 
@@ -1401,51 +1456,10 @@
           garageGroup.add(vit);
         });
 
-        // Foreground studio mixing console + monitor speakers + reel-to-reel deck (STUDIO preset!)
-        const desk = new THREE.Group();
-        desk.position.set(-5.6, 0, 1.8);
-        desk.rotation.y = 0.65;
-        const dBody = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.92, 1.05), new THREE.MeshStandardMaterial({ color: 0x222226, roughness: 0.45, metalness: 0.4 }));
-        dBody.position.y = 0.46; desk.add(dBody);
-        const faderDeck = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.08, 0.72), new THREE.MeshStandardMaterial({ color: 0x34343b, roughness: 0.35, metalness: 0.6 }));
-        faderDeck.position.set(0, 0.95, 0.08); faderDeck.rotation.x = 0.18; desk.add(faderDeck);
-        const meterBar = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.05, 0.04), new THREE.MeshBasicMaterial({ color: 0x22c55e }));
-        meterBar.position.set(0, 1.02, -0.22); desk.add(meterBar);
-        // Twin studio monitor speakers
-        [-1.18, 1.18].forEach((sx) => {
-          const spk = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.64, 0.4), new THREE.MeshStandardMaterial({ color: 0x16161a, roughness: 0.5 }));
-          spk.position.set(sx, 1.24, -0.28); desk.add(spk);
-          const woofer = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.04, 16), new THREE.MeshStandardMaterial({ color: 0xf4f4f0, roughness: 0.3 }));
-          woofer.rotation.x = Math.PI / 2; woofer.position.set(sx, 1.15, -0.07); desk.add(woofer);
-        });
-        // Reel-to-reel tape machine beside desk
-        const reelCab = new THREE.Mesh(new THREE.BoxGeometry(0.76, 1.18, 0.44), new THREE.MeshStandardMaterial({ color: 0xd0d0cc, roughness: 0.3, metalness: 0.6 }));
-        reelCab.position.set(1.9, 0.59, -0.1); desk.add(reelCab);
-        const studioReels = [];
-        [-0.19, 0.19].forEach((rx) => {
-          const reel = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.05, 16), new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.2, metalness: 0.85 }));
-          reel.rotation.x = Math.PI / 2; reel.position.set(1.9 + rx, 0.95, 0.14);
-          desk.add(reel);
-          studioReels.push(reel);
-        });
-        garageGroup.add(desk);
-        garageGroup.userData.studioReels = studioReels;
-
-        // 3 minimalist matte-white helmeted studio crew figures
-        const crewMat = new THREE.MeshStandardMaterial({ color: 0xf3f3ef, roughness: 0.52 });
-        [[-4.4, -4.6, 0.35], [-6.0, -3.2, 0.85], [4.6, -5.2, -0.45]].forEach(([cx, cz, cr]) => {
-          const fig = new THREE.Group();
-          fig.position.set(cx, 0, cz); fig.rotation.y = cr;
-          const legs = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.88, 10), crewMat);
-          legs.position.y = 0.44; fig.add(legs);
-          const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.18, 0.66, 12), crewMat);
-          torso.position.y = 1.18; fig.add(torso);
-          const head = new THREE.Mesh(new THREE.SphereGeometry(0.17, 14, 12), crewMat);
-          head.position.y = 1.66; fig.add(head);
-          const visor = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.09, 0.14), frameMat);
-          visor.position.set(0, 1.67, 0.12); fig.add(visor);
-          garageGroup.add(fig);
-        });
+        // Studio reels animation hook is kept but no longer backed by a box
+        // desk: the mixing console was replaced by real CC0 furniture GLBs
+        // (see the prop layout below). The reels just stay empty/static.
+        garageGroup.userData.studioReels = [];
 
         // Sleek elevated circular white gallery turntable
         turntable = new THREE.Group();
@@ -1496,6 +1510,79 @@
         });
         turntable.add(garageBeams);
         garageGroup.add(turntable);
+
+        // ── REAL CC0 GLB PROPS AROUND THE TURNTABLE ───────────────────────
+        // Loaded from assets/models/props/ via the catalog in
+        // js/mg-nitrous-props.js. Positions sit on a ~5.9m radius so nothing
+        // intersects the turntable (r 3.65) or the perimeter wall (r 16.5).
+        const propRoot = new THREE.Group();
+        propRoot.name = 'nitrous-garage-props';
+        garageGroup.add(propRoot);
+        window.__nitrousPropRoot = propRoot;
+
+        // [catalog id, x, z, target height (m), yaw]
+        const GARAGE_PROP_PLAN = [
+          ['bookshelf', -6.10, -3.40, 2.30,  0.55],
+          ['couch',     -5.55,  3.90, 0.95, -2.35],
+          ['chair',     -3.95,  5.50, 1.02, -2.60],
+          ['table',      5.10,  4.30, 0.76,  2.30],
+          ['plant',      6.30, -2.60, 1.80,  0.90],
+          ['lamp',       7.20,  0.60, 1.90,  0.00],
+          ['shelf',     -7.40,  0.20, 2.05,  1.30],
+          ['chair',      3.30, -5.90, 1.02, -0.80]
+        ];
+
+        function placeGarageProp(base, x, z, height, yaw) {
+          const inst = base.clone(true);
+          inst.updateMatrixWorld(true);
+          const box = new THREE.Box3().setFromObject(inst);
+          const size = box.getSize(new THREE.Vector3());
+          if (size.y > 0.001 && height > 0) inst.scale.multiplyScalar(height / size.y);
+          inst.updateMatrixWorld(true);
+          const b2 = new THREE.Box3().setFromObject(inst);
+          inst.position.set(x - (b2.min.x + b2.max.x) / 2, -b2.min.y, z - (b2.min.z + b2.max.z) / 2);
+          inst.rotation.y = yaw;
+          inst.traverse((o) => {
+            if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
+          });
+          propRoot.add(inst);
+          return inst;
+        }
+
+        function layoutGarageProps() {
+          if (!threeKit || !threeKit.GLTFLoader) return;
+          const cat = window.__NITROUS_PROP_CATALOG || [];
+          const loadProp = window.__NITROUS_LOAD_PROP;
+          if (!loadProp) return;
+          const byId = new Map();
+          cat.filter((p) => p.where === 'garage').forEach((p) => byId.set(p.id, p));
+          const ids = [];
+          GARAGE_PROP_PLAN.forEach(([id]) => { if (byId.has(id) && ids.indexOf(id) < 0) ids.push(id); });
+          if (!ids.length) return;
+          const loader = new threeKit.GLTFLoader();
+          let done = 0;
+          ids.forEach((id) => {
+            const entry = byId.get(id);
+            loadProp(THREE, loader, entry, (obj) => {
+              done++;
+              if (obj) {
+                GARAGE_PROP_PLAN.forEach(([pid, x, z, h, yaw]) => {
+                  if (pid !== id) return;
+                  const inst = placeGarageProp(obj, x, z, h, yaw);
+                  if (window.__nitrousProps) window.__nitrousProps.push({ id, obj: inst });
+                });
+              }
+              if (done === ids.length) {
+                try { window.dispatchEvent(new CustomEvent('nitrous:props-ready')); } catch {}
+              }
+            }, (err) => {
+              done++;
+              console.info('[nitrous] prop "' + id + '" unavailable', err && err.message);
+            });
+          });
+        }
+        window.__nitrousProps = [];
+        layoutGarageProps();
 
         // Overhead Porsche studio softbox ceiling ring + 3 architectural linear light strips
         const softRing = new THREE.Mesh(
@@ -1737,14 +1824,100 @@
           discMeshes.push(dg);
         }
 
-        // PR #59: 3D Highway Checkpoint Gantry Arches (1000M..4000M + FINISH!)
+        // ── ROUTE CITY GATES ──────────────────────────────────────────────
+        // Four readable "arrival moments" that line up with ROUTE_SECTORS
+        // (0 / 25 / 50 / 75 % of TOTAL_DIST): a painted start-line across the
+        // tarmac plus paired roadside billboards carrying the city name.
+        const CITY_GATES = [
+          { z: Math.round(TOTAL_DIST * 0.25), name: 'HOUSTON',     tag: 'NIGHT LOOP',    accent: '#7c3aed', glow: 0x4c1d95, line: 0x7c3aed },
+          { z: Math.round(TOTAL_DIST * 0.50), name: 'NEW YORK',    tag: 'TUNNEL RUN',    accent: '#38bdf8', glow: 0x0e7490, line: 0x38bdf8 },
+          { z: Math.round(TOTAL_DIST * 0.75), name: 'LOS ANGELES', tag: 'FINAL SPRINT',  accent: '#f59e0b', glow: 0x92400e, line: 0xf59e0b },
+          { z: TOTAL_DIST,                    name: 'FINISH',      tag: 'NITROUS · BAY 19', accent: '#f8fafc', glow: 0x334155, line: 0xf8fafc }
+        ];
+        const cityMarks = [];
+
+        function makeGateTex(name, tag, accent) {
+          const cv = document.createElement('canvas');
+          cv.width = 512; cv.height = 160;
+          const c = cv.getContext('2d');
+          c.fillStyle = '#080b11';
+          c.fillRect(0, 0, 512, 160);
+          c.fillStyle = accent;
+          c.fillRect(0, 0, 512, 8);
+          c.fillRect(0, 152, 512, 8);
+          c.fillStyle = '#f8fafc';
+          c.font = '900 62px "Arial Black", Impact, sans-serif';
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.fillText(name, 256, 78);
+          c.fillStyle = accent;
+          c.font = '700 24px ui-monospace, monospace';
+          c.fillText(tag, 256, 126);
+          const tex = new THREE.CanvasTexture(cv);
+          tex.colorSpace = THREE.SRGBColorSpace;
+          return tex;
+        }
+
+        CITY_GATES.forEach((gate) => {
+          const gg = new THREE.Group();
+          gg.userData = { cityZ: gate.z };
+
+          // Painted city start line across the road (emissive, no lighting cost).
+          const line = new THREE.Mesh(
+            new THREE.PlaneGeometry(ROAD_HALF * 2, 1.5),
+            new THREE.MeshBasicMaterial({ color: gate.line, transparent: true, opacity: 0.72 })
+          );
+          line.rotation.x = -Math.PI / 2;
+          line.position.y = 0.022;
+          gg.add(line);
+
+          // Two roadside billboard towers, one each side of the tarmac.
+          const panelTex = makeGateTex(gate.name, gate.tag, gate.accent);
+          const poleMat = new THREE.MeshStandardMaterial({ color: 0x1c2430, roughness: 0.55, metalness: 0.55 });
+          [-1, 1].forEach((side) => {
+            const tower = new THREE.Group();
+            tower.position.set(side * (ROAD_HALF + 3.4), 0, 0);
+            const p1 = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.16, 4.6, 8), poleMat);
+            p1.position.set(-1.9, 2.3, 0);
+            const p2 = p1.clone();
+            p2.position.x = 1.9;
+            const panel = new THREE.Mesh(
+              new THREE.PlaneGeometry(5.0, 1.56),
+              new THREE.MeshBasicMaterial({ map: panelTex, transparent: true, side: THREE.DoubleSide })
+            );
+            panel.position.set(0, 4.9, 0);
+            panel.rotation.y = side > 0 ? -0.42 : 0.42;
+            const cap = new THREE.Mesh(
+              new THREE.BoxGeometry(5.3, 0.16, 0.2),
+              new THREE.MeshStandardMaterial({ color: gate.glow, emissive: gate.glow, emissiveIntensity: 0.9, roughness: 0.6 })
+            );
+            cap.position.set(0, 4.06, 0);
+            tower.add(p1, p2, panel, cap);
+            gg.add(tower);
+          });
+
+          // Low glow kerb so the sector change is visible through fog.
+          const kerb = new THREE.Mesh(
+            new THREE.BoxGeometry(ROAD_HALF * 2 + 2.4, 0.22, 0.7),
+            new THREE.MeshBasicMaterial({ color: gate.line, transparent: true, opacity: 0.5 })
+          );
+          kerb.position.set(0, 0.11, 0.9);
+          gg.add(kerb);
+
+          gg.visible = false;
+          raceGroup.add(gg);
+          cityMarks.push(gg);
+        });
+        raceGroup.userData.cityMarks = cityMarks;
+
+        // Checkpoint gantries now sit on the city boundaries so each horizon
+        // sign names the sector the player is about to enter.
         const pillarGeo = new THREE.BoxGeometry(0.45, 7.6, 0.45);
         const pillarMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4, metalness: 0.7 });
         const gantryMarks = [
-          { z: 1000, lbl: '1000M · SECTOR 1', fg: '#7dd3fc' },
-          { z: 2000, lbl: '2000M · SECTOR 2', fg: '#7dd3fc' },
-          { z: 3000, lbl: '3000M · SECTOR 3', fg: '#7dd3fc' },
-          { z: 4000, lbl: '4000M · FINAL SPRINT', fg: '#fde047' },
+          { z: Math.round(TOTAL_DIST * 0.25), lbl: 'HOUSTON · NIGHT LOOP', fg: '#c4b5fd' },
+          { z: Math.round(TOTAL_DIST * 0.50), lbl: 'NEW YORK · TUNNEL RUN', fg: '#7dd3fc' },
+          { z: Math.round(TOTAL_DIST * 0.75), lbl: 'LOS ANGELES · FINAL SPRINT', fg: '#fde047' },
           { z: TOTAL_DIST, lbl: 'FINISH · NITROUS', fg: '#ffffff' }
         ];
         gantryMarks.forEach((gm) => {
@@ -1773,24 +1946,86 @@
 
         scene.add(raceGroup);
 
-        // ── SINGLE HERO PLAYER CAR (No. 19 Porsche!) ───────────────────────
-        playerRig = new THREE.Group();
-        playerFallback = buildFallbackPorsche(THREE, false);
-        playerRig.add(playerFallback.group);
-        playerWheels = playerFallback.wheels;
-        playerFlames = playerFallback.flames;
-        scene.add(playerRig);
+        // ── ROADSIDE DRESSING (real CC0 GLB trees + city blocks) ──────────
+        // Placed at fixed distances so each city sector gets its own skyline
+        // density: open trees out of Stuttgart, dense blocks into LA.
+        function layoutRouteDressing() {
+          if (!threeKit || !threeKit.GLTFLoader || !window.__NITROUS_LOAD_PROP) return;
+          const cat = window.__NITROUS_PROP_CATALOG || [];
+          const entryOf = (id) => cat.find((p) => p.id === id);
+          const loader = new threeKit.GLTFLoader();
+          // [catalogId, height, count, firstZ, spacing, lateralMin, lateralMax]
+          const rows = [
+            ['trees', 7.5, 14, 260, 190, 13.5, 26],
+            ['building', 22, 9, 700, 430, 30, 52]
+          ];
+          rows.forEach(([id, height, count, firstZ, spacing, latMin, latMax]) => {
+            const entry = entryOf(id);
+            if (!entry) return;
+            window.__NITROUS_LOAD_PROP(THREE, loader, entry, (raw) => {
+              if (!raw) return;
+              for (let i = 0; i < count; i++) {
+                const absZ = firstZ + i * spacing + (i % 3) * 37;
+                if (absZ > TOTAL_DIST + 300) break;
+                const side = i % 2 === 0 ? -1 : 1;
+                const lat = latMin + ((i * 7) % 100) / 100 * (latMax - latMin);
+                const obj = raw.clone(true);
+                obj.updateMatrixWorld(true);
+                const b = new THREE.Box3().setFromObject(obj);
+                const sz = b.getSize(new THREE.Vector3());
+                if (sz.y > 0.001 && height > 0) obj.scale.multiplyScalar(height / sz.y);
+                obj.updateMatrixWorld(true);
+                const b2 = new THREE.Box3().setFromObject(obj);
+                const inner = new THREE.Group();
+                obj.position.set(-(b2.min.x + b2.max.x) / 2, -b2.min.y, -(b2.min.z + b2.max.z) / 2);
+                inner.add(obj);
+                inner.rotation.y = (i * 1.7) % (Math.PI * 2);
+                inner.visible = false;
+                raceGroup.add(inner);
+                routeDressing.push({ absZ, x: side * (ROAD_HALF + lat), obj: inner });
+              }
+            }, () => {});
+          });
+        }
+        layoutRouteDressing();
 
-        // Stream vendored real 3D white Porsche 911 GLB asynchronously via Draco (non-blocking!)
-        if (threeKit && threeKit.GLTFLoader && threeKit.DRACOLoader) {
+        // ── SINGLE HERO PLAYER CAR (No. 19 Porsche 911!) ──────────────────
+        // playerRig exists immediately but stays EMPTY and invisible until the
+        // real GLB has landed, so no stand-in car (box or otherwise) is ever
+        // shown while the model streams. The procedural silhouette is only
+        // used as a last-resort fallback if the GLB cannot load at all.
+        playerRig = new THREE.Group();
+        playerRig.visible = false;
+        playerWheels = [];
+        playerFlames = null;
+        scene.add(playerRig);
+        // Exposed for runtime fixes / prop placement.
+        window.__nitrousPlayerRig = playerRig;
+        window.__nitrousScene = scene;
+        window.__nitrousGarage = garageGroup;
+        window.__nitrousRace = raceGroup;
+
+        const carVeil = viewport.querySelector('[data-n="car-veil"]');
+        const glbReady = () => {
+          try {
+            playerRig.visible = true;
+            if (carVeil) carVeil.classList.add('is-done');
+            playerRig.position.y = (mode === 'garage') ? 0.10 : 0;
+            window.dispatchEvent(new CustomEvent('nitrous:car-ready'));
+          } catch {}
+        };
+
+        if (threeKit && threeKit.GLTFLoader) {
           try {
             const loader = new threeKit.GLTFLoader();
-            const draco = new threeKit.DRACOLoader();
-            draco.setDecoderPath(new URL('assets/models/draco/', document.baseURI || window.location.href).href);
-            loader.setDRACOLoader(draco);
+            if (threeKit.DRACOLoader) {
+              const draco = new threeKit.DRACOLoader();
+              draco.setDecoderPath(new URL('assets/models/draco/', document.baseURI || window.location.href).href);
+              loader.setDRACOLoader(draco);
+            }
             const glbUrl = new URL(PORSCHE_GLB_REL, document.baseURI || window.location.href).href;
             loader.load(glbUrl, (gltf) => {
-              if (destroyed || !gltf || !gltf.scene) { try { draco.dispose(); } catch {} return; }
+              if (destroyed || !gltf || !gltf.scene) return;
               const m = gltf.scene;
               const box = new THREE.Box3().setFromObject(m);
               const sz = box.getSize(new THREE.Vector3());
@@ -1801,12 +2036,14 @@
               m.position.set(-ctr.x, -box.min.y, -ctr.z);
               const holder = new THREE.Group();
               holder.add(m);
-              holder.rotation.y = Math.PI; // face -Z down the highway
-              const glbWheels = applyWhiteNo19Materials(THREE, m);
-              // Cache clean normalized GLB template for upgrading highway rivals to real 3D Porsches!
+              // Model faces +Z; the race runs toward -Z. Garage view uses the
+              // same yaw so the nose points at the camera-left hero angle.
+              holder.rotation.y = Math.PI;
+              playerWheels = applyWhiteNo19Materials(THREE, m);
+              // Clean normalized template for the five highway rivals.
               cachedGlbTemplate = m.clone(true);
-              attachNo19AeroAndDecals(holder);
-              // Upgrade any already-spawned highway rivals in place
+              attachNo19Livery(holder, m);
+              // Upgrade any already-spawned highway rivals in place.
               rivals.forEach((rv, ri) => {
                 const upgraded = buildRivalCarFromGlb(ri);
                 if (upgraded && raceGroup) {
@@ -1816,55 +2053,53 @@
                   rv.wheels = [];
                 }
               });
+              // Soft contact shadow disc under the car (cheap, always correct).
               const sh = new THREE.Mesh(
                 new THREE.PlaneGeometry(2.55, 5.15),
-                new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.58, depthWrite: false })
+                new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.5, depthWrite: false })
               );
               sh.rotation.x = -Math.PI / 2;
-              sh.position.y = 0.02;
+              sh.position.y = 0.015;
               holder.add(sh);
+              // N2O exhaust flames only; no aero geometry is added to the car.
               const fl = new THREE.Group();
-              const flMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.92 });
-              [-0.42, 0.42].forEach((fx) => {
-                const cone = new THREE.Mesh(new THREE.ConeGeometry(0.11, 1.0, 8), flMat);
+              const flMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.9 });
+              [-0.38, 0.38].forEach((fx) => {
+                const cone = new THREE.Mesh(new THREE.ConeGeometry(0.10, 0.95, 10), flMat);
                 cone.rotation.x = Math.PI / 2;
-                cone.position.set(fx, 0.34, 2.55);
+                cone.position.set(fx, 0.32, 2.42);
                 fl.add(cone);
               });
               fl.visible = false;
-              // PR #64: Endurance LMP1 aero package (white shark fin + elevated twin-plane white rear wing, matches image-265 silhouette)
-              const aeroWhite = new THREE.MeshStandardMaterial({ color: 0xf7f7f5, roughness: 0.16, metalness: 0.18 });
-              const aeroCarbon = new THREE.MeshStandardMaterial({ color: 0x141418, roughness: 0.42, metalness: 0.45 });
-              const sharkFin = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.42, 1.48), aeroWhite);
-              sharkFin.position.set(0, 1.18, 1.15);
-              holder.add(sharkFin);
-              const wingDeck = new THREE.Mesh(new THREE.BoxGeometry(1.94, 0.05, 0.44), aeroWhite);
-              wingDeck.position.set(0, 1.24, 2.02);
-              wingDeck.rotation.x = 0.09;
-              holder.add(wingDeck);
-              [-0.96, 0.96].forEach((wx) => {
-                const ep = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.34, 0.56), aeroWhite);
-                ep.position.set(wx, 1.18, 2.04);
-                holder.add(ep);
-              });
-              [-0.44, 0.44].forEach((sx) => {
-                const strut = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.44, 0.2), aeroCarbon);
-                strut.position.set(sx, 1.0, 1.96);
-                holder.add(strut);
-              });
-              const frontSplit = new THREE.Mesh(new THREE.BoxGeometry(1.98, 0.05, 0.48), aeroCarbon);
-              frontSplit.position.set(0, 0.12, -2.14);
-              holder.add(frontSplit);
 
-              playerRig.remove(playerFallback.group);
+              // Swap the empty rig over to the real car.
+              playerRig.clear();
               playerRig.add(holder);
               playerRig.add(fl);
-              playerWheels = glbWheels;
               playerFlames = fl;
-              try { draco.dispose(); } catch {}
-            }, undefined, () => { try { draco.dispose(); } catch {} });
-          } catch {}
+              glbReady();
+            }, undefined, (err) => {
+              console.warn('[nitrous] porsche-911.glb failed, using procedural silhouette', err);
+              if (!playerRig || playerRig.children.length) return;
+              playerFallback = buildFallbackPorsche(THREE, false);
+              playerRig.clear();
+              playerRig.add(playerFallback.group);
+              playerWheels = playerFallback.wheels;
+              playerFlames = playerFallback.flames;
+              glbReady();
+            });
+          } catch (err) {
+            console.warn('[nitrous] car loader unavailable', err);
+          }
+        } else {
+          playerFallback = buildFallbackPorsche(THREE, false);
+          playerRig.add(playerFallback.group);
+          playerWheels = playerFallback.wheels;
+          playerFlames = playerFallback.flames;
+          glbReady();
         }
+        // Safety: never leave the veil up if the loader silently stalls.
+        setTimeout(() => { if (carVeil && !playerRig.children.length) carVeil.classList.add('is-done'); }, 12000);
       }
 
       // ── Race, Showroom Orbit & Smoke Plume VFX State ───────────────────────
@@ -2824,6 +3059,24 @@
           gg.visible = dz > -10 && dz < 235;
           if (gg.visible) gg.position.set(curveOffset(dz), 0, -dz);
         });
+
+        // Position visible city gates (HOUSTON / NEW YORK / LOS ANGELES / FINISH)
+        const cityMarks = (raceGroup && raceGroup.userData && raceGroup.userData.cityMarks) || [];
+        cityMarks.forEach((gg) => {
+          const dz = gg.userData.cityZ - playerZ;
+          gg.visible = dz > -14 && dz < 260;
+          if (gg.visible) gg.position.set(curveOffset(dz), 0, -dz);
+        });
+
+        // Repeat roadside dressing along the lane (GLB trees / buildings once
+        // loaded; instanced box stands-in only until then).
+        for (let i = 0; i < routeDressing.length; i++) {
+          const rd = routeDressing[i];
+          const dz = rd.absZ - playerZ;
+          const onScreen = dz > -20 && dz < 250;
+          rd.obj.visible = onScreen;
+          if (onScreen) rd.obj.position.set(curveOffset(dz) + rd.x, 0, -dz);
+        }
 
         // Position visible rival cars
         rivals.forEach((rv) => {
