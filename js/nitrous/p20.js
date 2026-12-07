@@ -1,5 +1,5 @@
 /* js/nitrous/p20.js — per-city scenery + atmosphere
-   SPLIT PART 20 of 20 (closes the IIFE) — do not close/reopen the IIFE here.
+   SPLIT PART 20 of 21 — do not close/reopen the IIFE here.
    Loaded by js/mg-nitrous-entry.js (concatenated p01..p20 inside the
    existing mg-nitrous IIFE). Keep edits inside that closure. */
 
@@ -135,5 +135,3 @@
           if (lights.bounce) lights.bounce.intensity = (stageIdx === 0 ? 0.30 : 0.16) * insideMul;
         }
       }
-
-})();

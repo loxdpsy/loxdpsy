@@ -14,10 +14,12 @@
       })();
 
       const ROUTE_SECTORS = [
-        { lv: 1, name: 'STUTTGART',   at: 0.00, rivalMul: 0.78, fogHex: 0xd4d4d0, bgHex: 0xddddda, label: 'STAGE 1 / 4 · STUTTGART LAUNCH TUNNEL' },
-        { lv: 2, name: 'HOUSTON',     at: 0.25, rivalMul: 0.90, fogHex: 0x16141d, bgHex: 0x0e0c14, label: 'STAGE 2 / 4 · HOUSTON NIGHT LOOP' },
-        { lv: 3, name: 'NEW YORK',    at: 0.50, rivalMul: 1.02, fogHex: 0x101722, bgHex: 0x090e17, label: 'STAGE 3 / 4 · NEW YORK TUNNEL RUN' },
-        { lv: 4, name: 'LOS ANGELES', at: 0.75, rivalMul: 1.12, fogHex: 0x1d1720, bgHex: 0x120e16, label: 'STAGE 4 / 4 · LOS ANGELES FINAL SPRINT' }
+        // bgHex is the horizon tint the sky image is graded toward, so the
+        // backdrop photo and the 3D haze agree per city.
+        { lv: 1, name: 'STUTTGART',   at: 0.00, rivalMul: 0.78, fogHex: 0xd4d4d0, bgHex: 0xc9ccd2, label: 'STAGE 1 / 4 · STUTTGART LAUNCH TUNNEL' },
+        { lv: 2, name: 'HOUSTON',     at: 0.25, rivalMul: 0.90, fogHex: 0x16141d, bgHex: 0x191325, label: 'STAGE 2 / 4 · HOUSTON NIGHT LOOP' },
+        { lv: 3, name: 'NEW YORK',    at: 0.50, rivalMul: 1.02, fogHex: 0x101722, bgHex: 0x0b1420, label: 'STAGE 3 / 4 · NEW YORK TUNNEL RUN' },
+        { lv: 4, name: 'LOS ANGELES', at: 0.75, rivalMul: 1.12, fogHex: 0x1d1720, bgHex: 0x241a1c, label: 'STAGE 4 / 4 · LOS ANGELES FINAL SPRINT' }
       ];
       let activeSectorIdx = 0;
       let garagePreset = 'garage';

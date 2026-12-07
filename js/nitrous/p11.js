@@ -381,6 +381,15 @@
         const stageTunnels = buildStageTunnels(THREE, raceGroup, { roadHalf: ROAD_HALF });
         raceGroup.userData.stageTunnels = stageTunnels;
 
+        // ── CITY SKY BACKDROPS ────────────────────────────────────────────
+        // Painted horizon per stage (p21). Painted, not photographic: no
+        // third-party imagery is bundled, and each city gets its own palette
+        // and silhouette so the highway is never a flat colour at the end.
+        const cityBackdrop = buildCityBackdrops(THREE, scene, CITY_GATES.length ? [
+          { name: 'STUTTGART' }, { name: 'HOUSTON' }, { name: 'NEW YORK' }, { name: 'LOS ANGELES' }
+        ] : []);
+        raceGroup.userData.cityBackdrop = cityBackdrop;
+
         // ── PER-CITY SKYLINES ─────────────────────────────────────────────
         // Four dressing sets (p20) instead of one shared tree/building pass, so
         // Houston reads as refinery towers, New York as a midtown canyon, LA as

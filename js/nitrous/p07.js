@@ -74,11 +74,15 @@
       function setRoomAmbience() {}
 
       // Sync username input with shared hub player name
-      userInp.addEventListener('input', () => {
-        const clean = userInp.value.toUpperCase().replace(/[^A-Z0-9_ -]/g, '').slice(0, 14);
-        if (userInp.value !== clean) userInp.value = clean;
-        try { localStorage.setItem(STORE_USER, clean || 'DRIVER'); } catch {}
-        if (typeof hub.setUsername === 'function') hub.setUsername(clean || 'DRIVER');
-      });
+      // Sanitise the gate field live: uppercase A-Z, 0-9, _ - and space only,
+      // capped at 14 so the leaderboard column never reflows.
+      if (userInp) {
+        userInp.addEventListener('input', () => {
+          const clean = userInp.value.toUpperCase().replace(/[^A-Z0-9_ -]/g, '').slice(0, 14);
+          if (userInp.value !== clean) userInp.value = clean;
+          try { localStorage.setItem(STORE_USER, clean || 'DRIVER'); } catch {}
+          if (typeof hub.setUsername === 'function') hub.setUsername(clean || 'DRIVER');
+        });
+      }
 
       function renderRewards() {
