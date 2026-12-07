@@ -330,8 +330,28 @@
     mount(ctx) {
       const { viewport, threeKit } = ctx;
       const savedName = (() => {
-        try { return localStorage.getItem(STORE_USER) || 'DRIVER'; } catch { return 'DRIVER'; }
+        try {
+          const g = localStorage.getItem(STORE_USER);
+          if (g && g !== 'DRIVER') return g;
+        } catch {}
+        const u = hub.getUsername ? hub.getUsername() : '';
+        return (u && u !== 'Traveler') ? u.toUpperCase().slice(0, 14) : 'DRIVER';
       })();
+
+      const ROUTE_SECTORS = [
+        { lv: 1, name: 'STUTTGART',   at: 0.00, rivalMul: 0.80, fogHex: 0x0a1020, bgHex: 0x070b15, label: 'LV 1 · STUTTGART AUTOBAHN' },
+        { lv: 2, name: 'HOUSTON',     at: 0.25, rivalMul: 0.92, fogHex: 0x160f24, bgHex: 0x0d0917, label: 'LV 2 · HOUSTON NIGHT LOOP' },
+        { lv: 3, name: 'LOS ANGELES', at: 0.50, rivalMul: 1.03, fogHex: 0x1f1122, bgHex: 0x140a16, label: 'LV 3 · LOS ANGELES PCH' },
+        { lv: 4, name: 'NEW YORK',    at: 0.75, rivalMul: 1.13, fogHex: 0x091726, bgHex: 0x050e19, label: 'LV 4 · NEW YORK FINAL SPRINT' }
+      ];
+      let activeSectorIdx = 0;
+      let garagePreset = 'garage';
+      const GARAGE_PRESETS = {
+        studio:     { ang: -0.78, pitch: 0.22, dist: 5.2 },
+        garage:     { ang:  0.42, pitch: 0.28, dist: 5.9 },
+        collection: { ang:  1.15, pitch: 0.44, dist: 6.7 }
+      };
+      let targetOrbit = null;
 
       viewport.innerHTML = `
         <canvas class="mg-layer-3d"></canvas>
@@ -342,6 +362,7 @@
           <div class="mg-hud-top" data-n="race-hud" hidden>
             <div class="mg-hud-cluster">
               <div class="mg-stat-pill"><small>POS</small><strong data-n="pos">1 / 6</strong></div>
+              <div class="mg-stat-pill mg-lv-pill"><small data-n="sector">STUTTGART</small><strong data-n="lv">LV 1</strong></div>
               <div class="mg-stat-pill"><small>TIME</small><strong data-n="timer">00:00.00</strong></div>
               <div class="mg-stat-pill"><small>DIST</small><strong data-n="dist">0%</strong></div>
               <div class="mg-stat-pill"><small>BEST</small><strong data-n="best">--:--.--</strong></div>
@@ -355,6 +376,7 @@
 
           <!-- Progress Track Bar -->
           <div class="mg-dt-prog" data-n="prog" hidden><i data-n="prog-fill"></i></div>
+          <div class="mg-lv-banner" data-n="lv-banner" aria-live="polite"></div>
 
           <!-- Big Countdown 3-2-1-GO -->
           <div class="mg-dt-count" data-n="count" hidden></div>
@@ -374,7 +396,7 @@
             <button class="mg-dt-pedal" type="button" data-pad="brake">BRK</button>
           </div>
 
-          <!-- Integrated Don Toliver Official Track Deck (same songs as #dontoliver) -->
+          <!-- Integrated Don Toliver Official Track Deck (auto-repositions top-left during race so pedals never overlap!) -->
           <div class="mg-dt-radio" data-n="radio">
             <span class="mg-dt-radio__eq" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="mg-dt-radio__meta">
@@ -389,6 +411,11 @@
 
           <!-- Minimal Garage Showroom Overlay (SINGLE white No. 19 Porsche!) -->
           <div class="mg-dt-garage" data-n="garage-ui">
+            <div class="mg-dt-room-tabs" role="group" aria-label="Camera angle presets">
+              <button type="button" class="mg-dt-room-btn" data-cam-preset="studio">STUDIO</button>
+              <button type="button" class="mg-dt-room-btn is-active" data-cam-preset="garage">GARAGE</button>
+              <button type="button" class="mg-dt-room-btn" data-cam-preset="collection">COLLECTION</button>
+            </div>
             <div class="mg-dt-garage__card">
               <div class="mg-dt-garage__eyebrow">N · ENGINEERED ON THE ROAD · STUTTGART BAY 19</div>
               <h2 class="mg-dt-garage__title">${HERO_CAR.name}</h2>
@@ -442,11 +469,30 @@
       const slamEl = q('slam'), raceHud = q('race-hud'), progEl = q('prog'), progFill = q('prog-fill');
       const countEl = q('count'), tachoEl = q('tacho'), pedalsEl = q('pedals');
       const posEl = q('pos'), timerEl = q('timer'), distEl = q('dist'), bestEl = q('best');
+      const sectorEl = q('sector'), lvEl = q('lv'), lvBanner = q('lv-banner');
       const kmhEl = q('kmh'), gearEl = q('gear'), n2oTxt = q('n2o-txt'), n2oFill = q('n2o-fill');
       const garageUi = q('garage-ui'), userInp = q('username'), startBtn = q('start-race');
       const rewardsEl = q('rewards'), finishEl = q('finish'), finishPanel = q('finish-panel'), hintEl = q('hint');
       const radioEl = q('radio'), rSub = q('r-sub'), rTitle = q('r-title'), rEmbed = q('r-embed');
       const rPlayBtn = radioEl.querySelector('[data-r="play"]');
+      let lvBannerTimer = null;
+      const showSectorBanner = (text) => {
+        if (!lvBanner) return;
+        lvBanner.textContent = text;
+        lvBanner.classList.add('is-show');
+        clearTimeout(lvBannerTimer);
+        lvBannerTimer = setTimeout(() => { if (lvBanner) lvBanner.classList.remove('is-show'); }, 2200);
+      };
+      viewport.querySelectorAll('[data-cam-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-cam-preset');
+          if (!GARAGE_PRESETS[key]) return;
+          garagePreset = key;
+          targetOrbit = { ...GARAGE_PRESETS[key] };
+          viewport.querySelectorAll('[data-cam-preset]').forEach((b) => b.classList.toggle('is-active', b === btn));
+          dtSfx('tick');
+        });
+      });
 
       // ── Opt-in Official Don Toliver Track Deck (YouTube nocookie embed) ────
       let trackIdx = 0, radioPlaying = false;
@@ -1048,12 +1094,14 @@
         progEl.hidden = isGarage;
         tachoEl.hidden = isGarage;
         pedalsEl.hidden = isGarage;
+        if (radioEl) radioEl.classList.toggle('is-race-mode', !isGarage);
+        if (lvBanner) lvBanner.classList.remove('is-show');
         finishEl.hidden = true;
         countEl.hidden = true;
         slamEl.classList.remove('is-active');
         hintEl.textContent = isGarage
-          ? 'Drag to orbit No. 19 Porsche 360° · Use NITROUS Radio pill bottom-left · Click START RACE'
-          : 'Auto-throttle (W/Up) · A/D steer · SPACE/SHIFT N2O · Draft behind rivals for +N2O · [V] Camera view';
+          ? 'Drag to orbit No. 19 Porsche 360° · Switch STUDIO / GARAGE / COLLECTION · Click START RACE'
+          : 'Auto-throttle (W/Up) · A/D steer · SPACE/SHIFT N2O · 4 Cities: Stuttgart -> Houston -> LA -> NY · [V] Cam';
 
         if (THREE && scene) {
           scene.background = isGarage ? bgGarageCol : bgRaceCol;
@@ -1078,6 +1126,15 @@
         dtSfx('whoosh');
         playerZ = 0; playerX = 0; playerVx = 0; speedKmh = 0; topSpeedKmh = 0;
         n2o = 100; boosting = false; wasBoosting = false; raceMs = 0; slamT = 0;
+        activeSectorIdx = 0;
+        if (sectorEl) sectorEl.textContent = ROUTE_SECTORS[0].name;
+        if (lvEl) lvEl.textContent = 'LV 1';
+        if (THREE && scene) {
+          bgRaceCol.setHex(ROUTE_SECTORS[0].bgHex);
+          fogRaceCol.setHex(ROUTE_SECTORS[0].fogHex);
+          scene.background = bgRaceCol;
+          scene.fog.color.copy(fogRaceCol);
+        }
         initBoostPads();
         spawnRivals();
         raceState = 'count';
@@ -1398,7 +1455,19 @@
         }
 
         if (mode === 'garage') {
-          if (!orbiting) orbitAng += dt * 0.24;
+          if (targetOrbit && !orbiting) {
+            const ease = Math.min(1, dt * 4.5);
+            orbitAng += (targetOrbit.ang - orbitAng) * ease;
+            orbitPitch += (targetOrbit.pitch - orbitPitch) * ease;
+            orbitDist += (targetOrbit.dist - orbitDist) * ease;
+            if (Math.abs(targetOrbit.ang - orbitAng) < 0.01 && Math.abs(targetOrbit.dist - orbitDist) < 0.02) {
+              targetOrbit = null;
+            }
+          } else if (orbiting) {
+            targetOrbit = null;
+          } else {
+            orbitAng += dt * 0.20;
+          }
           if (turntable) turntable.rotation.y = elapsed * 0.16;
           if (playerRig) playerRig.rotation.y = elapsed * 0.16;
           if (camera) {
@@ -1492,9 +1561,29 @@
               shakeT = 0.08;
             }
 
-            // Advance along track
+            // Advance along track + 4-city progressive difficulty ramp (easy start -> fast final sprint)
             const mps = (speedKmh / 3.6) * 0.92;
             playerZ += mps * dt;
+            const pct01 = Math.min(1, playerZ / TOTAL_DIST);
+            let nextSec = 0;
+            for (let si = ROUTE_SECTORS.length - 1; si >= 0; si--) {
+              if (pct01 >= ROUTE_SECTORS[si].at) { nextSec = si; break; }
+            }
+            if (nextSec !== activeSectorIdx) {
+              activeSectorIdx = nextSec;
+              const sec = ROUTE_SECTORS[nextSec];
+              if (sectorEl) sectorEl.textContent = sec.name;
+              if (lvEl) lvEl.textContent = `LV ${sec.lv}`;
+              showSectorBanner(sec.label);
+              dtSfx('whoosh');
+              if (THREE && scene) {
+                bgRaceCol.setHex(sec.bgHex);
+                fogRaceCol.setHex(sec.fogHex);
+                scene.background = bgRaceCol;
+                scene.fog.color.copy(fogRaceCol);
+              }
+            }
+            const rivalMul = ROUTE_SECTORS[activeSectorIdx].rivalMul;
 
             // Boost pads pickup
             for (const bp of boostPads) {
@@ -1508,11 +1597,11 @@
               }
             }
 
-            // Rivals motion & clean bump avoidance
+            // Rivals motion & clean bump avoidance (scaled smoothly by city level!)
             for (const rv of rivals) {
-              const rubber = Math.max(-24, Math.min(28, (playerZ - rv.z) * 0.14));
-              rv.z += ((rv.spdKmh + rubber) / 3.6) * 0.92 * dt;
-              rv.x = rv.baseX + Math.sin(elapsed * 0.8 + rv.ph) * 0.9;
+              const rubber = Math.max(-20, Math.min(26, (playerZ - rv.z) * (0.08 + activeSectorIdx * 0.03)));
+              rv.z += ((rv.spdKmh * rivalMul + rubber) / 3.6) * 0.92 * dt;
+              rv.x = rv.baseX + Math.sin(elapsed * (0.55 + activeSectorIdx * 0.22) + rv.ph) * (0.6 + activeSectorIdx * 0.18);
               if (Math.abs(rv.z - playerZ) < 3.9 && Math.abs(rv.x - playerX) < 1.85) {
                 const push = playerX >= rv.x ? 1 : -1;
                 playerX += push * 0.42;

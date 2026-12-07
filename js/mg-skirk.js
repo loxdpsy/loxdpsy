@@ -133,12 +133,22 @@
     return { lbl: 'D', cls: '' };
   }
 
+  // PR #60: Official Genshin Impact v5.7 "Unlimited Throwing Simulation" Web Event tier titles & Skirk quotes
+  function throwingSimTier(score) {
+    if (score >= 1260) return { tier: 'S', title: 'The Inimitable Throne of Throw-manship', quote: 'Perfection is the fruit of practice!' };
+    if (score >= 1020) return { tier: 'A', title: 'Sea-Severing Sovereign', quote: 'One step closer to perfection!' };
+    if (score >= 840)  return { tier: 'B', title: 'Show of Nascent Strength', quote: "You've gotten the hang of it." };
+    if (score >= 540)  return { tier: 'C', title: 'A Yet-Untempered', quote: 'A passable result.' };
+    return { tier: 'D', title: 'All My Aura... Gone', quote: 'You need more practice.' };
+  }
+
   hub.register('skirk', {
     page: 'skirk',
     theme: 'skirk',
     desktopOnly: false,
+    useThree: false,
     title: 'Abyssal Trial',
-    subtitle: 'SKIRK · V5.7 COMBAT SUITE · OFFICIAL EN/JP VOICE',
+    subtitle: 'SKIRK · V5.7 UNLIMITED THROWING SIM · OFFICIAL EN/JP VOICE',
     backLabel: 'BACK TO SKIRK',
     loadingLabel: 'TEARING PRIMORDIAL RIFT...',
     backdrop: ART.wallpaper,
@@ -151,7 +161,10 @@
       const initLang = typeof window.__giGetSkirkVoLang === 'function' ? window.__giGetSkirkVoLang() : 'en';
 
       viewport.innerHTML = `
-        <canvas class="mg-layer-3d"></canvas>
+        <div class="mg-art-stage" data-s="stage">
+          <div class="mg-art-stage__vignette"></div>
+        </div>
+        <canvas class="mg-layer-3d" hidden></canvas>
         <canvas class="mg-layer-fx"></canvas>
         <div class="mg-layer-billboards"></div>
         <div class="mg-layer-ui">
@@ -159,10 +172,11 @@
             <div class="mg-hud-cluster">
               <div class="mg-sk-rank" data-s="rank" title="Combat Style Rank">D</div>
               <div class="mg-stat-pill"><small>SCORE</small><strong data-s="score">0</strong></div>
+              <div class="mg-stat-pill mg-lv-pill"><small>LEVEL</small><strong data-s="lv">LV 1</strong></div>
               <div class="mg-stat-pill"><small data-s="g-lbl">COMBO</small><strong data-s="gauge">0×</strong></div>
               <div class="mg-stat-pill"><small>RIFTS</small><strong data-s="rifts">0</strong></div>
               <div class="mg-stat-pill"><small>WAVE</small><strong data-s="wave">1</strong></div>
-              <div class="mg-stat-pill"><small>TIME</small><strong data-s="time">45.0s</strong></div>
+              <div class="mg-stat-pill"><small>TIME</small><strong data-s="time">40.0s</strong></div>
               <div class="mg-stat-pill"><small>BEST</small><strong data-s="best">0</strong></div>
             </div>
             <div class="mg-hud-cluster">
@@ -223,7 +237,23 @@
       const uiLayer = viewport.querySelector('.mg-layer-ui');
       const q = (k) => viewport.querySelector(`[data-s="${k}"]`);
 
-      const rankEl = q('rank'), scoreEl = q('score'), gLblEl = q('g-lbl'), gaugeEl = q('gauge');
+      const rankEl = q('rank'), scoreEl = q('score'), lvEl = q('lv'), stageEl = q('stage');
+      const gLblEl = q('g-lbl'), gaugeEl = q('gauge');
+      // PR #60: Mount official HoYoverse v5.7 Unlimited Throwing Simulation full-screen artwork
+      if (stageEl) {
+        const bgImg = hub.makeImg(ART.wallpaper, '');
+        bgImg.className = 'mg-art-stage__img';
+        const showBg = () => bgImg.classList.add('is-loaded');
+        bgImg.addEventListener('load', showBg, { once: true });
+        if (bgImg.complete && bgImg.naturalWidth > 0) showBg();
+        stageEl.insertBefore(bgImg, stageEl.firstChild);
+      }
+      const ambStars = Array.from({ length: 28 }, (_, i) => ({
+        x: Math.random(), y: Math.random(), r: 1.1 + (i % 4) * 0.75,
+        spd: 0.008 + (i % 5) * 0.004, ph: i * 0.9,
+        col: i % 2 === 0 ? 'rgba(186,230,253,.55)' : 'rgba(196,181,253,.48)'
+      }));
+      let skLevel = 1;
       const riftsEl = q('rifts'), waveEl = q('wave'), timeEl = q('time'), bestEl = q('best');
       const burstBtn = q('burst'), supportsBar = q('supports'), hintEl = q('hint');
       const screenEl = q('screen'), panelEl = q('panel'), waveBanner = q('wave-banner');
@@ -724,18 +754,16 @@
         const orb = document.createElement('div');
         orb.className = 'mg-sk-orb-wrap';
         const im = hub.makeImg(urls, name);
-        im.style.filter = isWhelp
-          ? 'drop-shadow(0 8px 16px rgba(0,0,0,.72)) drop-shadow(0 0 12px rgba(125,211,252,.42))'
-          : 'drop-shadow(0 12px 22px rgba(0,0,0,.8)) drop-shadow(0 0 18px rgba(192,132,252,.72))';
         orb.appendChild(im);
         wrap.appendChild(orb);
         bbLayer.appendChild(wrap);
 
-        const spdMult = 1 + (wave - 1) * 0.14;
+        // PR #60: Progressive difficulty — LV 1 starts easy & readable, ramps cleanly to LV 5
+        const spdMult = 0.66 + (skLevel - 1) * 0.19 + (wave - 1) * 0.06;
         enemies.push({
           x, y, z,
-          vx: isThrow ? -(1.4 + Math.random() * 1.35) * spdMult : (Math.random() - 0.5) * 2.1 * spdMult,
-          vy: isThrow ? 0 : -(1.5 + Math.random() * 1.3) * spdMult,
+          vx: isThrow ? -(1.15 + Math.random() * 1.05) * spdMult : (Math.random() - 0.5) * 1.7 * spdMult,
+          vy: isThrow ? 0 : -(1.15 + Math.random() * 1.0) * spdMult,
           bobPh: Math.random() * Math.PI * 2,
           hp, maxHp: hp, pts, isWhelp, basePx,
           el: wrap, hpFill, slashCd: 0, knockVx: 0,
@@ -978,21 +1006,22 @@
 
       function startGame() {
         clearEntities();
-        score = 0; totalDmg = 0; combo = 0; maxCombo = 0; kills = 0; wave = 1;
+        score = 0; totalDmg = 0; combo = 0; maxCombo = 0; kills = 0; wave = 1; skLevel = 1;
+        if (lvEl) lvEl.textContent = 'LV 1';
         absorbedRifts = 0; perfectEvades = 0;
-        timeLeft = 45;
+        timeLeft = mode === 'throw' ? 40 : 45;
         narwhalCharges = 2; hitsForWhale = 0; subtlety = 0;
-        cdDash = 0; cdE = 0; cdC = 0; hazardCd = 6.0;
+        cdDash = 0; cdE = 0; cdC = 0; hazardCd = 7.8;
         activeSup = 'slime';
         running = true;
         screenEl.hidden = true;
         configureModeChrome();
-        for (let i = 0; i < (mode === 'throw' ? 5 : 4); i++) {
-          spawnEnemy(mode === 'throw' ? (-1.2 + i * 2.9) : null);
+        for (let i = 0; i < (mode === 'throw' ? 4 : 3); i++) {
+          spawnEnemy(mode === 'throw' ? (-0.6 + i * 3.1) : null);
         }
-        spawnCd = 0.82;
+        spawnCd = 1.05;
         syncHud();
-        showWaveBanner('WAVE 1 · WHELP PACK');
+        showWaveBanner('LV 1 · WHELP PACK (WARM-UP)');
         playGiUi('open', 0.30, 1.05);
         triggerSkirkVo('skill', { force: true });
       }
@@ -1000,17 +1029,22 @@
       function finishGame() {
         running = false;
         const nb = hub.setBest(BEST_KEY(mode), score);
+        const simTier = throwingSimTier(score);
         if (score > 0) {
           hub.recordScore('skirk', mode, Math.round(score), {
             combo: maxCombo,
-            meta: { rank: rankFor(maxCombo).lbl, wave, rifts: absorbedRifts, evades: perfectEvades }
+            meta: { rank: mode === 'throw' ? simTier.tier : rankFor(maxCombo).lbl, wave, lv: skLevel, rifts: absorbedRifts, evades: perfectEvades }
           });
         }
         triggerSkirkVo('victory', { force: true });
         syncHud();
         renderStartPanel({
-          banner: score > 0 && Math.round(score) >= nb ? 'NEW RECORD' : 'TRIAL COMPLETE',
-          detail: `Rank ${rankFor(maxCombo).lbl} · Wave ${wave} · Max Combo ${maxCombo}× · Rifts ${absorbedRifts} · Evades ${perfectEvades} · Cryo DMG ${(totalDmg / 1000).toFixed(0)}k`
+          banner: mode === 'throw'
+            ? `TIER ${simTier.tier} · ${simTier.title.toUpperCase()}`
+            : (score > 0 && Math.round(score) >= nb ? 'NEW RECORD' : 'TRIAL COMPLETE'),
+          detail: mode === 'throw'
+            ? `“${simTier.quote}” — Skirk · Score ${Math.round(score)} · LV ${skLevel} · Max Combo ${maxCombo}× · Rifts ${absorbedRifts} · Evades ${perfectEvades}`
+            : `Rank ${rankFor(maxCombo).lbl} · LV ${skLevel} · Wave ${wave} · Max Combo ${maxCombo}× · Rifts ${absorbedRifts} · Cryo DMG ${(totalDmg / 1000).toFixed(0)}k`
         });
       }
 
@@ -1153,12 +1187,38 @@
         }
 
         fx.clearRect(0, 0, W, H);
-        if (!renderer) {
-          const hg = fx.createRadialGradient(W * 0.54, H * 0.34, 24, W * 0.54, H * 0.34, Math.max(W, H) * 0.68);
-          hg.addColorStop(0, 'rgba(139,92,246,.30)');
-          hg.addColorStop(0.5, 'rgba(11,20,52,.66)');
-          hg.addColorStop(1, 'rgba(4,7,18,.90)');
-          fx.fillStyle = hg; fx.fillRect(0, 0, W, H);
+        // Subtle 2.5D parallax on the real official v5.7 Unlimited Throwing Simulation artwork
+        if (stageEl) {
+          const sxOff = ((0.5 - skX) * 24 + (shakeT > 0 ? (Math.random() - 0.5) * 14 : 0)).toFixed(1);
+          const syOff = (shakeT > 0 ? (Math.random() - 0.5) * 10 : 0).toFixed(1);
+          stageEl.style.setProperty('--px', `${sxOff}px`);
+          stageEl.style.setProperty('--py', `${syOff}px`);
+        }
+        // Lightweight translucent Primordial Sea starlight (never obscures official wallpaper!)
+        const hg = fx.createRadialGradient(W * 0.52, H * 0.36, 40, W * 0.52, H * 0.36, Math.max(W, H) * 0.72);
+        hg.addColorStop(0, 'rgba(139,92,246,.08)');
+        hg.addColorStop(0.65, 'rgba(9,16,40,.22)');
+        hg.addColorStop(1, 'rgba(4,7,18,.52)');
+        fx.fillStyle = hg; fx.fillRect(0, 0, W, H);
+        for (let i = 0; i < ambStars.length; i++) {
+          const st = ambStars[i];
+          const px = ((st.x + elapsed * st.spd) % 1) * W;
+          const py = ((st.y + Math.sin(elapsed * 0.7 + st.ph) * 0.015 + 1) % 1) * H;
+          fx.fillStyle = st.col;
+          fx.beginPath(); fx.arc(px, py, st.r, 0, Math.PI * 2); fx.fill();
+        }
+        // Authentic v5.7 Throwing Simulation hold-to-aim circle radius preview while dragging
+        if (running && dragging && mode === 'throw') {
+          const rad = activeSup === 'narwhal' ? 112 : (activeSup === 'childe' ? 78 : 58);
+          fx.save();
+          fx.strokeStyle = activeSup === 'narwhal' ? 'rgba(192,132,252,.92)' : 'rgba(125,211,252,.88)';
+          fx.lineWidth = 2.5;
+          fx.setLineDash([7, 5]);
+          fx.beginPath(); fx.arc(dragX, dragY, rad, 0, Math.PI * 2); fx.stroke();
+          fx.fillStyle = activeSup === 'narwhal' ? 'rgba(168,85,247,.16)' : 'rgba(56,189,248,.14)';
+          fx.fill();
+          fx.setLineDash([]);
+          fx.restore();
         }
 
         // Smooth Skirk keyboard locomotion
@@ -1187,13 +1247,22 @@
 
         if (running) {
           timeLeft -= dt;
+          const totalRound = mode === 'throw' ? 40 : 45;
+          const nextLv = Math.min(5, 1 + Math.floor(Math.max(0, totalRound - timeLeft) / (totalRound / 5)));
+          if (nextLv !== skLevel) {
+            skLevel = nextLv;
+            if (lvEl) lvEl.textContent = `LV ${skLevel}`;
+            const lvNames = ['', 'WHELP PACK', 'LV 2 · RIFTHOUND HUNT', 'LV 3 · ABYSSAL SURGE', 'LV 4 · VOID CONVERGENCE', 'LV 5 · ALL-DEVOURING CLIMAX'];
+            showWaveBanner(lvNames[skLevel] || `LEVEL ${skLevel}`);
+            playGiUi('tab', 0.28, 0.96 + skLevel * 0.05);
+          }
           if (timeLeft <= 0) { timeLeft = 0; finishGame(); }
           else {
             spawnCd -= dt;
-            const cap = mode === 'throw' ? 8 : 7;
+            const cap = Math.min(9, 4 + skLevel);
             if (spawnCd <= 0 && enemies.length < cap) {
               spawnEnemy();
-              spawnCd = Math.max(0.45, (mode === 'throw' ? 0.90 : 0.70) - (wave - 1) * 0.06);
+              spawnCd = Math.max(0.46, (mode === 'throw' ? 1.12 : 0.92) - (skLevel - 1) * 0.14);
             }
 
             // Telegraphed Abyssal Corrosion ring at Skirk's feet (dodge with SHIFT for Perfect Evade!)

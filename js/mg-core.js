@@ -489,6 +489,7 @@
       if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
     } catch {}
     document.documentElement.classList.remove('mg-theater-open');
+    window.__giArcadePaused = false;
     if (typeof window.__giRestorePageTitle === 'function') window.__giRestorePageTitle();
     if (el) {
       el.classList.remove('is-open', 'is-union-mode');
@@ -595,14 +596,17 @@
     if (loader) loader.hidden = false;
 
     el.hidden = false;
+    window.__giArcadePaused = true;
     document.documentElement.classList.add('mg-theater-open');
     requestAnimationFrame(() => el.classList.add('is-open'));
 
     let threeKit = null;
-    try {
-      threeKit = await loadThree();
-    } catch (err) {
-      console.warn('[mg-core] Three.js fallback mode:', err);
+    if (def.useThree !== false) {
+      try {
+        threeKit = await loadThree();
+      } catch (err) {
+        console.warn('[mg-core] Three.js fallback mode:', err);
+      }
     }
     if (activeKey !== gameKey) return; // User exited during async import
 
@@ -745,10 +749,76 @@
     escHtml
   };
 
+  function maybePromptNickname() {
+    const PROMPT_KEY = 'loxdpsy_nick_prompted';
+    try {
+      if (localStorage.getItem(PROMPT_KEY) === '1') return;
+    } catch { return; }
+    if (document.getElementById('mg-nick-modal')) return;
+
+    const current = window.__giArcadeDB ? window.__giArcadeDB.getUsername() : 'Traveler';
+    const hasCustom = current && current !== 'Traveler';
+    if (hasCustom) {
+      try { localStorage.setItem(PROMPT_KEY, '1'); } catch {}
+      return;
+    }
+
+    const dlg = document.createElement('div');
+    dlg.id = 'mg-nick-modal';
+    dlg.className = 'mg-nick-modal';
+    dlg.setAttribute('role', 'dialog');
+    dlg.setAttribute('aria-modal', 'true');
+    dlg.setAttribute('aria-labelledby', 'mg-nick-title');
+    dlg.innerHTML = `
+      <div class="mg-nick-card">
+        <div class="mg-nick-kicker">WELCOME · LOXDPSY</div>
+        <h2 id="mg-nick-title">Choose your nickname</h2>
+        <p class="mg-nick-sub">Shown on your profile badge, global 3D arcade leaderboards, and NITROUS race times. You can change it anytime.</p>
+        <form class="mg-nick-form" id="mg-nick-form">
+          <label class="mg-nick-lbl" for="mg-nick-inp">NICKNAME</label>
+          <input id="mg-nick-inp" class="mg-nick-inp" type="text" maxlength="20" autocomplete="nickname" spellcheck="false" placeholder="Traveler" />
+          <div class="mg-nick-acts">
+            <button type="submit" class="mg-nick-save">CONTINUE</button>
+            <button type="button" class="mg-nick-skip" id="mg-nick-skip">Skip</button>
+          </div>
+        </form>
+      </div>
+    `;
+    document.body.appendChild(dlg);
+    requestAnimationFrame(() => dlg.classList.add('is-open'));
+
+    const inp = dlg.querySelector('#mg-nick-inp');
+    const close = (val) => {
+      try { localStorage.setItem(PROMPT_KEY, '1'); } catch {}
+      const clean = String(val || '').replace(/[^a-zA-Z0-9 _.-]/g, '').trim().slice(0, 20);
+      if (clean) {
+        if (window.__giArcadeDB && typeof window.__giArcadeDB.setUsername === 'function') {
+          window.__giArcadeDB.setUsername(clean);
+        }
+        try { localStorage.setItem('loxdpsy_dt_garage_user', clean.toUpperCase()); } catch {}
+        const pill = document.getElementById('mg-username-input');
+        if (pill) pill.value = clean;
+      }
+      dlg.classList.remove('is-open');
+      setTimeout(() => { try { dlg.remove(); } catch {} }, 220);
+    };
+
+    dlg.querySelector('#mg-nick-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      close(inp ? inp.value : '');
+    });
+    dlg.querySelector('#mg-nick-skip').addEventListener('click', () => close(''));
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) close(''); });
+    dlg.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(''); });
+    setTimeout(() => { try { if (inp) inp.focus(); } catch {} }, 120);
+  }
+
   function boot() {
     bindStaticFallbacks(document);
     bindLaunchers();
     refreshLauncherBests();
+    // Gentle delay so initial page paint / hero appears crisp before asking nickname once
+    setTimeout(maybePromptNickname, 900);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
   else boot();

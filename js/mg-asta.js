@@ -28,7 +28,17 @@
     surf: BCW + 'c/c6/Asta_surfs_on_Demon-Slayer_Sword.png/revision/latest?cb=20210112155544',
     meteor: BCW + 'e/eb/Black_Meteorite.png/revision/latest/scale-to-width-down/1200?cb=20170502200324',
     zetten: BCW + 'e/ed/Zetten.png/revision/latest?cb=20221003173758',
-    bgVisual: 'https://bclover.jp/assets/img/top/visual/visual1.jpg'
+    bgVisual: 'https://bclover.jp/assets/img/top/visual/visual1.jpg',
+    // PR #60: Live-verified official Black Clover anime locations (replacing cheap low-poly 3D cylinders!)
+    spadeBg: [
+      BCW + '1/11/Spade_Kingdom.png/revision/latest/scale-to-width-down/1200?cb=20261004034151',
+      BCW + '3/3b/Shadow_Palace_appears.png/revision/latest/scale-to-width-down/1200?cb=20191211154438',
+      BCW + '1/17/Lucifero_manifests_in_Spade_Castle.png/revision/latest?cb=20220108195953'
+    ],
+    shadowBg: [
+      BCW + '3/3b/Shadow_Palace_appears.png/revision/latest/scale-to-width-down/1200?cb=20191211154438',
+      BCW + '1/11/Spade_Kingdom.png/revision/latest/scale-to-width-down/1200?cb=20261004034151'
+    ]
   };
 
   const SWORDS = [
@@ -65,26 +75,31 @@
     page: 'asta',
     theme: 'asta',
     desktopOnly: false,
+    useThree: false,
     title: 'Anti-Magic Training Ground',
-    subtitle: '5-LEAF GRIMOIRE · 3D SPADE CATHEDRAL · REAL JP VOICE',
+    subtitle: '5-LEAF GRIMOIRE · SPADE KINGDOM & SHADOW PALACE · REAL JP VOICE',
     backLabel: 'BACK TO ASTA',
     loadingLabel: 'OPENING 5-LEAF GRIMOIRE...',
-    backdrop: [ART.zetten, ART.unite, ART.bgVisual],
+    backdrop: ART.spadeBg,
     modes: [
       { id: 'deflect', label: 'Spell Deflect (Zetten)', icon: ART.astaThumb },
-      { id: 'meteor', label: 'Black Meteorite 3D', icon: ART.liebeThumb }
+      { id: 'meteor', label: 'Black Meteorite', icon: ART.liebeThumb }
     ],
     mount(ctx) {
       const { theater, viewport, threeKit } = ctx;
 
       viewport.innerHTML = `
-        <canvas class="mg-layer-3d"></canvas>
+        <div class="mg-art-stage" data-a="stage">
+          <div class="mg-art-stage__vignette"></div>
+        </div>
+        <canvas class="mg-layer-3d" hidden></canvas>
         <canvas class="mg-layer-fx"></canvas>
         <div class="mg-layer-billboards"></div>
         <div class="mg-layer-ui">
           <div class="mg-hud-top">
             <div class="mg-hud-cluster">
               <div class="mg-stat-pill"><small>SCORE</small><strong data-a="score">0</strong></div>
+              <div class="mg-stat-pill mg-lv-pill"><small>TIER</small><strong data-a="lv">LV 1</strong></div>
               <div class="mg-stat-pill"><small>DMG</small><strong data-a="dmg">0</strong></div>
               <div class="mg-stat-pill"><small>COMBO</small><strong data-a="combo">0×</strong></div>
               <div class="mg-stat-pill"><small>5-LEAF</small><strong data-a="union">0%</strong></div>
@@ -92,6 +107,7 @@
               <div class="mg-stat-pill"><small>BEST</small><strong data-a="best">0</strong></div>
             </div>
           </div>
+          <div class="mg-lv-banner" data-a="lv-banner" aria-live="polite"></div>
 
           <div class="mg-bc-lanes" data-a="lanes">
             <button class="mg-bc-lane-btn" type="button" data-lane="0">← [A] LEFT</button>
@@ -129,6 +145,40 @@
       const bbLayer = viewport.querySelector('.mg-layer-billboards');
       const uiLayer = viewport.querySelector('.mg-layer-ui');
       const q = (k) => viewport.querySelector(`[data-a="${k}"]`);
+      const stageEl = q('stage');
+      const lvEl = q('lv');
+      const lvBanner = q('lv-banner');
+      let bcLevel = 1, bcLvTimer = null, activeBgMode = '';
+      function setAstaStageArt(m) {
+        if (!stageEl || activeBgMode === m) return;
+        activeBgMode = m;
+        const urls = m === 'meteor' ? ART.shadowBg : ART.spadeBg;
+        stageEl.querySelectorAll('.mg-art-stage__img').forEach((n) => n.remove());
+        const im = hub.makeImg(urls, '');
+        im.className = 'mg-art-stage__img';
+        const show = () => im.classList.add('is-loaded');
+        im.addEventListener('load', show, { once: true });
+        if (im.complete && im.naturalWidth > 0) show();
+        stageEl.insertBefore(im, stageEl.firstChild);
+        if (ctx.setBackdrop) ctx.setBackdrop(urls);
+      }
+      function updateAstaLevel(forceReset = false) {
+        const next = forceReset ? 1 : (score >= 4200 ? 5 : score >= 2500 ? 4 : score >= 1300 ? 3 : score >= 500 ? 2 : 1);
+        if (next !== bcLevel || forceReset) {
+          const up = !forceReset && next > bcLevel;
+          bcLevel = next;
+          if (lvEl) lvEl.textContent = `LV ${bcLevel}`;
+          if (up && lvBanner) {
+            const labels = ['', 'LV 1 · MAGIC KNIGHT WARM-UP', 'LV 2 · BLACK BULL ASSAULT', 'LV 3 · DARK TRIAD RISING', 'LV 4 · DEVIL UNION PRESSURE', 'LV 5 · LUCIFERO GRAVITY'];
+            lvBanner.textContent = labels[bcLevel] || `LEVEL ${bcLevel}`;
+            lvBanner.classList.add('is-show');
+            clearTimeout(bcLvTimer);
+            bcLvTimer = setTimeout(() => { if (lvBanner) lvBanner.classList.remove('is-show'); }, 1900);
+          }
+        }
+        return bcLevel;
+      }
+      setAstaStageArt(ctx.mode || 'deflect');
 
       const scoreEl = q('score'), dmgEl = q('dmg'), comboEl = q('combo');
       const unionEl = q('union'), livesEl = q('lives'), bestEl = q('best');
@@ -650,7 +700,8 @@
       function spawnSpell() {
         const lane = Math.floor(Math.random() * 3);
         const spec = SPELL_TYPES[Math.floor(Math.random() * SPELL_TYPES.length)];
-        const spd = Math.min(34, 15.5 + score / 1500);
+        // PR #60: Progressive difficulty — LV 1 starts easy & readable, ramps cleanly to LV 5
+        const spd = Math.min(31, 10.6 + (bcLevel - 1) * 3.4 + score / 2800);
         let mesh = null;
         if (THREE && scene && spellGeo) {
           mesh = new THREE.Mesh(
@@ -701,6 +752,8 @@
         score = 0; totalDmg = 0; combo = 0; maxCombo = 0;
         unionGauge = 0; unionTimer = 0; lives = 3;
         cdE = 0; cdC = 0;
+        updateAstaLevel(true);
+        setAstaStageArt(mode);
         playerLane = 1; flyerX = 0; prevFlyerX = 0; flyerY = 2.6; flyerTilt = 0; homing = false;
         spawnCd = 0.25;
         running = true;
@@ -799,23 +852,30 @@
       window.addEventListener('pointerup', onPointerUp);
       window.addEventListener('resize', resize);
 
-      // ── Crisp Perspective 2D Cathedral Fallback (runs ONLY if WebGL unavailable)
+      // ── Crisp Perspective 2.5D Anti-Magic Lanes over Official Spade Kingdom / Shadow Palace Artwork
       function drawFallbackCorridor() {
         const vpX = W * 0.5, vpY = H * 0.38;
-        const bg = fx.createRadialGradient(vpX, vpY, 20, vpX, vpY, Math.max(W, H) * 0.7);
-        bg.addColorStop(0, 'rgba(140,12,20,.48)');
-        bg.addColorStop(0.45, 'rgba(24,4,9,.72)');
-        bg.addColorStop(1, 'rgba(6,2,4,.92)');
+        if (stageEl) {
+          const px = (mode === 'deflect' ? (1 - playerLane) * 14 : -flyerX * 2.2) + (shakeT > 0 ? (Math.random() - 0.5) * 12 : 0);
+          const py = (shakeT > 0 ? (Math.random() - 0.5) * 9 : 0);
+          stageEl.style.setProperty('--px', `${px.toFixed(1)}px`);
+          stageEl.style.setProperty('--py', `${py.toFixed(1)}px`);
+        }
+        // Translucent vignette so real anime scenery stays sharp and bright!
+        const bg = fx.createRadialGradient(vpX, vpY, 30, vpX, vpY, Math.max(W, H) * 0.72);
+        bg.addColorStop(0, unionTimer > 0 ? 'rgba(180,20,28,.22)' : 'rgba(120,12,20,.10)');
+        bg.addColorStop(0.55, 'rgba(18,4,8,.28)');
+        bg.addColorStop(1, 'rgba(6,2,4,.58)');
         fx.fillStyle = bg;
         fx.fillRect(0, 0, W, H);
 
-        // Spinning Devil Gate portal at vanishing point
+        // Glowing 5-Leaf Anti-Magic seal at vanishing point
         fx.save();
         fx.translate(vpX, vpY);
-        fx.strokeStyle = 'rgba(255,42,48,.75)'; fx.lineWidth = 3;
-        fx.beginPath(); fx.arc(0, 0, Math.min(W, H) * 0.11, 0, Math.PI * 2); fx.stroke();
-        fx.rotate(elapsed * 1.1);
-        fx.strokeStyle = 'rgba(244,208,63,.78)'; fx.lineWidth = 2;
+        fx.strokeStyle = 'rgba(255,42,48,.48)'; fx.lineWidth = 2.2;
+        fx.beginPath(); fx.arc(0, 0, Math.min(W, H) * 0.095, 0, Math.PI * 2); fx.stroke();
+        fx.rotate(elapsed * 0.9);
+        fx.strokeStyle = 'rgba(244,208,63,.55)'; fx.lineWidth = 1.6;
         fx.beginPath();
         for (let i = 0; i < 5; i++) {
           const a = (i * 4 * Math.PI) / 5;
@@ -898,10 +958,11 @@
           }
 
           if (mode === 'deflect') {
+            updateAstaLevel(false);
             spawnCd -= dt;
             if (spawnCd <= 0) {
               spawnSpell();
-              spawnCd = Math.max(0.34, 0.90 - score / 8500);
+              spawnCd = Math.max(0.40, 1.18 - (bcLevel - 1) * 0.16);
             }
             for (let i = spells.length - 1; i >= 0; i--) {
               const s = spells[i];
@@ -1145,6 +1206,8 @@
           mode = next;
           running = false;
           unionTimer = 0;
+          setAstaStageArt(next);
+          updateAstaLevel(true);
           clearEntities();
           configureModeChrome();
           syncHeroRig();

@@ -296,7 +296,8 @@ html.mg-theater-open #site-nav {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: .22;
+  opacity: .72;
+  filter: saturate(1.08) brightness(0.76);
   transition: opacity .35s ease;
 }
 
@@ -576,23 +577,22 @@ html.mg-theater-open #site-nav {
   text-align: center;
   gap: 12px;
 }
-/* Round glossy framing helper so slimes & enemy icons are always complete/round */
+/* Clean unclipped framing helper so official slimes & enemy icons stay 100% intact */
 .mg-orb-badge {
   width: 100%;
   height: 100%;
-  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 5px;
-  background: radial-gradient(circle at 38% 28%, rgba(255, 255, 255, .22) 0%, rgba(15, 23, 42, .16) 64%, transparent 76%);
-  overflow: hidden;
+  padding: 2px;
+  background: transparent;
+  overflow: visible;
 }
 .mg-orb-badge img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  border-radius: 50%;
+  border-radius: 0;
 }
 .mg-kbd {
   display: inline-flex;
@@ -853,6 +853,203 @@ html.mg-theater-open #site-nav {
   .mg-skill-dock { right: 8px; bottom: 52px; gap: 5px; }
   .mg-skill-btn { min-width: 58px; height: 48px; padding: 3px 6px; }
 }
+
+/* PR #60: Anti-lag theater freeze — pause underlying DOM animations & hide behind-theater layers */
+html.mg-theater-open body > :not(#mg-theater):not(script):not(style) {
+  animation-play-state: paused !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+html.mg-theater-open body > :not(#mg-theater) *,
+html.mg-theater-open body > :not(#mg-theater) *::before,
+html.mg-theater-open body > :not(#mg-theater) *::after {
+  animation-play-state: paused !important;
+}
+html.mg-theater-open #mg-theater,
+html.mg-theater-open #mg-theater * {
+  visibility: visible;
+}
+/* PR #60: Level pill + Level-Up banner shared across all 4 mini-games */
+.mg-lv-pill {
+  background: linear-gradient(135deg, rgba(244, 208, 63, .22), rgba(56, 189, 248, .18)) !important;
+  border-color: rgba(244, 208, 63, .52) !important;
+}
+.mg-lv-pill strong { color: #fde68a !important; }
+.mg-lv-banner {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  transform: translate(-50%, -50%) scale(0.86);
+  z-index: 32;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: rgba(10, 14, 26, .92);
+  border: 1.5px solid rgba(244, 208, 63, .68);
+  color: #fef3c7;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .55), 0 0 28px rgba(244, 208, 63, .28);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  white-space: nowrap;
+}
+.mg-lv-banner.is-show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+/* PR #60: 2.5D Official Artwork Parallax Stage (replaces cheap low-poly 3D worlds) */
+.mg-art-stage {
+  position: absolute;
+  inset: -4%;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.06);
+  transition: transform 90ms linear;
+  will-change: transform;
+}
+.mg-art-stage__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  opacity: 0;
+  transition: opacity 420ms ease;
+  filter: saturate(1.12) contrast(1.04) brightness(0.88);
+}
+.mg-art-stage__img.is-loaded { opacity: 1; }
+.mg-art-stage__vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 42%, transparent 34%, rgba(6, 10, 22, .48) 100%),
+    linear-gradient(180deg, rgba(6, 10, 22, .46) 0%, transparent 22%, transparent 72%, rgba(6, 10, 22, .68) 100%);
+}
+/* PR #60: Sleek First-Visit Global Nickname Prompt */
+.mg-nick-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(5, 8, 16, .66);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+.mg-nick-modal.is-open { opacity: 1; }
+.mg-nick-card {
+  width: min(410px, 100%);
+  padding: 26px 26px 22px;
+  border-radius: 18px;
+  background: linear-gradient(165deg, rgba(16, 20, 34, .98), rgba(9, 12, 22, .98));
+  border: 1px solid rgba(235, 206, 142, .38);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, .65), inset 0 1px 0 rgba(255, 255, 255, .10);
+  color: #f4f6fb;
+  transform: translateY(10px) scale(0.97);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mg-nick-modal.is-open .mg-nick-card { transform: translateY(0) scale(1); }
+html[data-theme="dawn"] .mg-nick-card {
+  background: linear-gradient(165deg, rgba(252, 248, 239, .99), rgba(244, 237, 222, .99));
+  border-color: rgba(164, 126, 62, .45);
+  color: #231d13;
+  box-shadow: 0 26px 64px rgba(48, 36, 16, .24);
+}
+.mg-nick-kicker {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .2em;
+  color: #ebce8e;
+  margin-bottom: 6px;
+}
+html[data-theme="dawn"] .mg-nick-kicker { color: #8c6623; }
+.mg-nick-card h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+.mg-nick-sub {
+  margin: 0 0 18px;
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: .78;
+}
+.mg-nick-form { display: flex; flex-direction: column; gap: 8px; }
+.mg-nick-lbl {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  opacity: .72;
+}
+.mg-nick-inp {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, .20);
+  background: rgba(255, 255, 255, .07);
+  color: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+html[data-theme="dawn"] .mg-nick-inp {
+  border-color: rgba(120, 92, 42, .28);
+  background: rgba(255, 255, 255, .86);
+}
+.mg-nick-inp:focus {
+  border-color: #ebce8e;
+  box-shadow: 0 0 0 3px rgba(235, 206, 142, .22);
+}
+.mg-nick-acts {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+.mg-nick-save {
+  flex: 1;
+  height: 42px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f0d799, #c9a14e);
+  color: #161108;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .14em;
+  cursor: pointer;
+  transition: transform 140ms ease, filter 140ms ease;
+}
+.mg-nick-save:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.mg-nick-skip {
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  background: transparent;
+  color: inherit;
+  opacity: .78;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+html[data-theme="dawn"] .mg-nick-skip { border-color: rgba(120, 92, 42, .26); }
+.mg-nick-skip:hover { opacity: 1; background: rgba(255, 255, 255, .08); }
 
 @media (prefers-reduced-motion: reduce) {
   .mg-launch, .mg-launch__bg img, .mg-launch__art, .mg-launch__float {
