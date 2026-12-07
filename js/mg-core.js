@@ -123,16 +123,32 @@
       const list = (img.getAttribute('data-mg-fallback') || '').split('|').map((s) => s.trim()).filter(Boolean);
       let idx = 0;
       const tryNext = () => {
+        img.classList.add('mg-img-loading');
         if (idx < list.length) {
           img.src = list[idx++];
         } else {
+          img.classList.remove('mg-img-loading');
           img.classList.add('mg-img-failed');
         }
       };
       img.addEventListener('error', tryNext);
-      img.addEventListener('load', () => img.classList.remove('mg-img-failed'));
-      // Catch images that already failed BEFORE defer scripts executed!
-      if (img.complete && img.naturalWidth === 0) tryNext();
+      img.addEventListener('load', () => img.classList.remove('mg-img-loading', 'mg-img-failed'));
+      if (img.complete && img.naturalWidth > 0) img.classList.remove('mg-img-loading', 'mg-img-failed');
+      else { img.classList.add('mg-img-loading'); if (img.complete && img.naturalWidth === 0) tryNext(); }
+    });
+    // Also protect any plain <img> inside .mg-launch so broken-image glyphs NEVER appear
+    root.querySelectorAll('.mg-launch img:not([data-mg-fb-bound])').forEach((img) => {
+      if (img.dataset.mgFbBound) return;
+      img.dataset.mgFbBound = '1';
+      if (!img.complete) img.classList.add('mg-img-loading');
+      img.addEventListener('load', () => {
+        img.classList.remove('mg-img-loading', 'mg-img-failed');
+      });
+      img.addEventListener('error', () => {
+        img.classList.remove('mg-img-loading');
+        img.classList.add('mg-img-failed');
+      });
+      if (img.complete && img.naturalWidth === 0) img.classList.add('mg-img-failed');
     });
     // Populate any official Paimon data-URI slots immediately
     const pSrc = getPaimonSrc();

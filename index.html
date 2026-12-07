@@ -96,15 +96,15 @@
 </style>
 <noscript><style>.paimon-loader{display:none!important}html.gi-boot-cover::after{display:none!important}</style></noscript>
 
-<link rel="stylesheet" href="css/base.css?v=64">
-<link rel="stylesheet" href="css/genshin.css?v=64">
-<link rel="stylesheet" href="css/pages.css?v=64">
-<link rel="stylesheet" href="css/fx.css?v=64">
-<link rel="stylesheet" href="css/mg-core.css?v=64">
-<link rel="stylesheet" href="css/mg-paimon.css?v=64">
-<link rel="stylesheet" href="css/mg-skirk.css?v=64">
-<link rel="stylesheet" href="css/mg-asta.css?v=64">
-<link rel="stylesheet" href="css/mg-nitrous.css?v=64">
+<link rel="stylesheet" href="css/base.css?v=65">
+<link rel="stylesheet" href="css/genshin.css?v=65">
+<link rel="stylesheet" href="css/pages.css?v=65">
+<link rel="stylesheet" href="css/fx.css?v=65">
+<link rel="stylesheet" href="css/mg-core.css?v=65">
+<link rel="stylesheet" href="css/mg-paimon.css?v=65">
+<link rel="stylesheet" href="css/mg-skirk.css?v=65">
+<link rel="stylesheet" href="css/mg-asta.css?v=65">
+<link rel="stylesheet" href="css/mg-nitrous.css?v=65">
 </head>
 <body>
 <div class="gi-theme-veil" id="gi-theme-veil" aria-hidden="true"></div>
@@ -1888,7 +1888,7 @@
         </div>
 
         <div class="mg-card-wrap">
-          <article class="mg-launch">
+          <article class="mg-launch mg-launch--nitrous">
             <div class="mg-launch__bg" aria-hidden="true">
               <img src="https://dontoliver.com/cdn/shop/files/nitrous_share_image.jpg?v=1794953949&width=1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
             </div>
@@ -2751,14 +2751,14 @@
         </div>
       </aside>
 
-      <!-- Paimon's 3D Full-Page Arcade — Relocated directly inside #genshin (STRICTLY DESKTOP ONLY!) -->
-      <section id="gi-paimon-arcade" aria-labelledby="gi-arc-title">
+      <!-- Paimon Quest — Full-Page 2D Pixel-Art Roguelite & Wishing Platform -->
+      <section id="gi-paimon-arcade" class="mg-section-safe" aria-labelledby="gi-arc-title">
         <div class="mg-card-wrap">
-          <article class="mg-launch">
+          <article class="mg-launch mg-launch--paimon">
             <div class="mg-launch__bg" aria-hidden="true">
               <img
-                src="https://enka.network/ui/UI_Codex_Scenery_MDxifengdajiaotang.png"
-                data-mg-fallback="https://gi.yatta.moe/assets/UI/UI_Codex_Scenery_MDxifengdajiaotang.png|https://static.nanoka.cc/assets/gi/UI_Codex_Scenery_MDxifengdajiaotang.webp"
+                src="https://static.nanoka.cc/assets/gi/UI_Codex_Scenery_MDxifengdajiaotang.webp"
+                data-mg-fallback="https://gi.yatta.moe/assets/UI/UI_Codex_Scenery_MDxifengdajiaotang.png|https://enka.network/ui/UI_Codex_Scenery_MDxifengdajiaotang.png"
                 alt=""
                 loading="lazy"
                 decoding="async"
@@ -2766,31 +2766,30 @@
               />
             </div>
             <div class="mg-launch__scrim" aria-hidden="true"></div>
-            <div class="mg-launch__shine" aria-hidden="true"></div>
 
             <div class="mg-launch__content">
               <div>
                 <div class="mg-launch__meta">
-                  <span class="mg-launch__eyebrow">PAIMON QUEST &middot; MONDSTADT ROGUELITE</span>
-                  <span class="mg-launch__pill">DESKTOP ONLY</span>
-                  <span class="mg-launch__pill mg-launch__pill--3d">ELEMENTAL PARTY</span>
+                  <span class="mg-launch__eyebrow">PAIMON QUEST &middot; PIXEL SURVIVOR</span>
+                  <span class="mg-launch__pill">5 REGIONS &amp; BOSSES</span>
+                  <span class="mg-launch__pill">WISH SYSTEM</span>
                 </div>
                 <h2 class="mg-launch__title" id="gi-arc-title">Paimon Quest</h2>
                 <p class="mg-launch__desc">
-                  Explore a sunlit Mondstadt meadow with Paimon in a <strong>top-down roguelite survivor</strong> — pick your hero from 8 official Genshin characters, recruit up to 3 support companions, trigger real Teyvat elemental reactions, open Precious Chests, and battle bosses!
+                  Choose from <strong>5 Teyvat regions</strong>, battle elemental slimes, Hilichurls, Mitachurls &amp; region bosses, trigger real elemental reactions, assemble builds, and wish on the <strong>Standard</strong> &amp; <strong>Limited Skirk</strong> banners to unlock 5&#9733; heroes and constellations.
                 </p>
               </div>
 
-              <div class="mg-launch__modes" role="group" aria-label="Paimon Quest mode">
+              <div class="mg-launch__modes" role="group" aria-label="Paimon Quest quick links">
                 <button class="mg-mode-chip" type="button" data-mg-open="paimon" data-mg-mode="quest">
-                  <img src="https://static.wikia.nocookie.net/gensin-impact/images/5/58/Item_Anemoculus.png/revision/latest?cb=20201119033235" alt="" referrerpolicy="no-referrer" />
-                  Paimon Quest &middot; Survivor Roguelite
+                  <svg viewBox="0 0 20 20" width="14" height="14" fill="none" aria-hidden="true"><path d="M10 1.5l2.2 5.8L18 9.5l-5.8 2.2L10 17.5l-2.2-5.8L2 9.5l5.8-2.2L10 1.5z" fill="#f6c953" stroke="#1e1538" stroke-width="1.1"/></svg>
+                  <span>Pixel Survivor &middot; 16 Characters</span>
                 </button>
               </div>
 
               <div class="mg-launch__actions">
                 <button class="mg-play-btn" type="button" data-mg-open="paimon" data-mg-mode="quest">
-                  <span>PLAY PAIMON QUEST &middot; FULL PAGE</span>
+                  <span>PLAY PAIMON QUEST</span>
                   <span aria-hidden="true">&rarr;</span>
                 </button>
                 <span class="mg-launch__best">TOP SCORE <strong data-mg-best-key="loxdpsy_gi_mg_best_quest">0</strong></span>
@@ -2798,12 +2797,7 @@
             </div>
 
             <div class="mg-launch__visual" aria-hidden="true">
-              <div class="mg-launch__floats">
-                <img class="mg-launch__float" style="top:14%;left:10%;animation-delay:0s" src="https://static.nanoka.cc/assets/gi/UI_MonsterIcon_Slime_Wind_02.webp" data-mg-fallback="https://gi.yatta.moe/assets/UI/UI_MonsterIcon_Slime_Wind_02.png|https://enka.network/ui/UI_MonsterIcon_Slime_Wind_02.png" alt="" referrerpolicy="no-referrer" />
-                <img class="mg-launch__float" style="top:16%;right:10%;width:48px;height:48px;animation-delay:1.1s" src="https://static.nanoka.cc/assets/gi/UI_ItemIcon_201.webp" data-mg-fallback="https://gi.yatta.moe/assets/UI/UI_ItemIcon_201.png|https://enka.network/ui/UI_ItemIcon_201.png" alt="" referrerpolicy="no-referrer" />
-                <img class="mg-launch__float" style="bottom:16%;left:14%;width:52px;height:52px;animation-delay:2.1s" src="https://static.nanoka.cc/assets/gi/UI_ItemIcon_131017.webp" data-mg-fallback="https://gi.yatta.moe/assets/UI/UI_ItemIcon_131017.png|https://enka.network/ui/UI_ItemIcon_131017.png" alt="" referrerpolicy="no-referrer" />
-              </div>
-              <img class="mg-launch__art" data-mg-paimon-img alt="Paimon" style="max-height:240px;margin-bottom:14px;filter:drop-shadow(0 18px 34px rgba(126,214,255,.35))" />
+              <img class="mg-launch__art" data-mg-paimon-img alt="Paimon" style="max-height:228px;margin-bottom:8px" />
             </div>
           </article>
         </div>
@@ -5198,14 +5192,14 @@
         </div>
       </section>
 
-      <!-- Skirk — Full-Page 3D Abyssal Trial Launcher (Official v5.7 Event Art & Animated GIFs) -->
-      <section id="skirk-arcade" aria-labelledby="sk-arc-title">
+      <!-- Skirk Mini-Game — Coming Soon -->
+      <section id="skirk-arcade" class="mg-section-safe" aria-labelledby="sk-arc-title">
         <div class="mg-card-wrap">
-          <article class="mg-launch">
+          <article class="mg-launch mg-launch--skirk mg-launch--soon">
             <div class="mg-launch__bg" aria-hidden="true">
               <img
-                src="https://static.wikia.nocookie.net/gensin-impact/images/f/f9/Unlimited_Throwing_Simulation_Skirk_Wallpaper.png/revision/latest/scale-to-width-down/1400?cb=20250621011710"
-                data-mg-fallback="https://static.nanoka.cc/assets/gi/UI_NameCardPic_SkirkNew_P.webp|https://enka.network/ui/UI_NameCardPic_SkirkNew_P.png"
+                src="https://static.nanoka.cc/assets/gi/UI_NameCardPic_SkirkNew_P.webp"
+                data-mg-fallback="https://enka.network/ui/UI_NameCardPic_SkirkNew_P.png|https://gi.yatta.moe/assets/UI/UI_NameCardPic_SkirkNew_P.png"
                 alt=""
                 loading="lazy"
                 decoding="async"
@@ -5213,43 +5207,27 @@
               />
             </div>
             <div class="mg-launch__scrim" aria-hidden="true"></div>
-            <div class="mg-launch__shine" aria-hidden="true"></div>
 
             <div class="mg-launch__content">
               <div>
                 <div class="mg-launch__meta">
-                  <span class="mg-launch__eyebrow">ABYSSAL TRIAL &middot; v5.7 OFFICIAL EVENT REPLICA</span>
-                  <span class="mg-launch__pill">FULL-PAGE 3D</span>
-                  <span class="mg-launch__pill mg-launch__pill--void">REAL GIF SUPPORTS</span>
+                  <span class="mg-launch__eyebrow">SKIRK MINI-GAME &middot; ABYSSAL TRIAL</span>
+                  <span class="mg-launch__soon-badge">COMING SOON</span>
                 </div>
-                <h2 class="mg-launch__title" id="sk-arc-title">Unlimited Throwing Simulation</h2>
+                <h2 class="mg-launch__title" id="sk-arc-title">Coming Soon</h2>
                 <p class="mg-launch__desc">
-                  Enter a full-screen <strong>real-time 3D Primordial Sea &amp; Abyssal Void</strong> domain. Aim overcharged parabolic arcs to toss <strong>Hydro Slimes</strong>, ricochet <strong>Tartaglia</strong>, and unleash the <strong>All-Devouring Narwhal</strong> with official v5.7 animated GIFs and EN/JP voice lines.
+                  A dedicated Skirk mini-game is currently in development. In the meantime, you can wish for <strong>5&#9733; Skirk</strong> on her featured Limited Banner inside <strong>Paimon Quest</strong> on the Genshin page.
                 </p>
               </div>
 
-              <div class="mg-launch__modes" role="group" aria-label="Skirk Abyssal trial">
-                <button class="mg-mode-chip" type="button" data-mg-open="skirk" data-mg-mode="throw">
-                  <img src="https://static.nanoka.cc/assets/gi/UI_MonsterIcon_Ptahur_Devourer.webp" data-mg-fallback="https://gi.yatta.moe/assets/UI/UI_MonsterIcon_Ptahur_Devourer.png|https://enka.network/ui/UI_AvatarIcon_Tartaglia.png" alt="" referrerpolicy="no-referrer" />
-                  Unlimited Throwing Simulation &middot; 3D
-                </button>
-              </div>
-
               <div class="mg-launch__actions">
-                <button class="mg-play-btn" type="button" data-mg-open="skirk" data-mg-mode="throw">
-                  <span>PLAY UNLIMITED THROWING SIM &middot; FULL PAGE</span>
-                  <span aria-hidden="true">&rarr;</span>
+                <button class="mg-play-btn is-soon" type="button" disabled aria-disabled="true">
+                  <span>COMING SOON</span>
                 </button>
-                <span class="mg-launch__best">TOP SCORE <strong data-mg-best-key="loxdpsy_sk_mg_best_throw">0</strong></span>
               </div>
             </div>
 
             <div class="mg-launch__visual" aria-hidden="true">
-              <div class="mg-launch__floats">
-                <img class="mg-launch__float" style="top:12%;left:8%;width:56px;height:56px;animation-delay:.2s" src="https://static.nanoka.cc/assets/gi/UI_MonsterIcon_Slime_Water_03.webp" data-mg-fallback="https://static.nanoka.cc/assets/gi/UI_MonsterIcon_Slime_Water_02.webp|https://gi.yatta.moe/assets/UI/UI_MonsterIcon_Slime_Water_03.png" alt="" referrerpolicy="no-referrer" />
-                <img class="mg-launch__float" style="top:14%;right:8%;width:54px;height:54px;border-radius:50%;animation-delay:1.3s" src="https://enka.network/ui/UI_AvatarIcon_Tartaglia.png" data-mg-fallback="https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Tartaglia.webp|https://gi.yatta.moe/assets/UI/UI_AvatarIcon_Tartaglia.png" alt="" referrerpolicy="no-referrer" />
-                <img class="mg-launch__float" style="bottom:14%;right:14%;width:62px;height:62px;animation-delay:2.2s" src="https://static.nanoka.cc/assets/gi/UI_MonsterIcon_Ptahur_Devourer.webp" data-mg-fallback="https://gi.yatta.moe/assets/UI/UI_MonsterIcon_Ptahur_Devourer.png" alt="" referrerpolicy="no-referrer" />
-              </div>
               <img
                 class="mg-launch__art"
                 src="https://enka.network/ui/UI_Gacha_AvatarImg_SkirkNew.png"
@@ -6068,14 +6046,13 @@
         </div>
       </section>
 
-      <!-- Asta — Full-Page 3D Anti-Magic Training Ground (Spade Cathedral + Official Swords + JP Voice) -->
-      <section id="bc-arcade" aria-labelledby="bc-arc-title">
+      <!-- Asta Mini-Game — Coming Soon -->
+      <section id="bc-arcade" class="mg-section-safe" aria-labelledby="bc-arc-title">
         <div class="mg-card-wrap">
-          <article class="mg-launch">
+          <article class="mg-launch mg-launch--asta mg-launch--soon">
             <div class="mg-launch__bg" aria-hidden="true">
               <img
-                src="https://static.wikia.nocookie.net/blackclover/images/e/ed/Zetten.png/revision/latest?cb=20221003173758"
-                data-mg-fallback="https://bclover.jp/assets/img/top/visual/visual1.jpg"
+                src="https://bclover.jp/assets/img/top/visual/visual1.jpg"
                 alt=""
                 loading="lazy"
                 decoding="async"
@@ -6083,27 +6060,23 @@
               />
             </div>
             <div class="mg-launch__scrim" aria-hidden="true"></div>
-            <div class="mg-launch__shine" aria-hidden="true"></div>
 
             <div class="mg-launch__content">
               <div>
                 <div class="mg-launch__meta">
-                  <span class="mg-launch__eyebrow">5-LEAF GRIMOIRE &middot; 3D SPADE CATHEDRAL</span>
-                  <span class="mg-launch__pill">FULL-PAGE 3D</span>
-                  <span class="mg-launch__pill">4 OFFICIAL SWORDS</span>
+                  <span class="mg-launch__eyebrow">5-LEAF GRIMOIRE &middot; ASTA MINI-GAME</span>
+                  <span class="mg-launch__soon-badge">COMING SOON</span>
                 </div>
-                <h2 class="mg-launch__title" id="bc-arc-title">Anti-Magic Training Ground</h2>
+                <h2 class="mg-launch__title" id="bc-arc-title">Coming Soon</h2>
                 <p class="mg-launch__desc">
-                  Wield <strong>Demon-Slayer</strong>, <strong>Dweller</strong>, <strong>Destroyer</strong> &amp; <strong>Demon-Slasher Katana</strong> inside a rushing 3D gothic cathedral. Time <strong>Zetten</strong> parries, unleash <strong>DEVIL UNION (UNITE!)</strong> with real Gakuto Kajiwara JP audio, or race through <strong>Black Meteorite 3D</strong>!
+                  The rebuilt Anti-Magic mini-game is currently in development and will return soon with upgraded visuals and combat.
                 </p>
               </div>
 
               <div class="mg-launch__actions">
-                <button class="mg-play-btn" type="button" data-mg-open="asta" data-mg-mode="deflect">
-                  <span>PLAY SPELL DEFLECT</span>
-                  <span aria-hidden="true">&rarr;</span>
+                <button class="mg-play-btn is-soon" type="button" disabled aria-disabled="true">
+                  <span>COMING SOON</span>
                 </button>
-                <span class="mg-launch__best">TOP SCORE <strong data-mg-best-key="loxdpsy_bc_mg_best_deflect">0</strong></span>
               </div>
             </div>
 
@@ -6111,7 +6084,7 @@
               <img
                 class="mg-launch__art"
                 src="https://bclover.jp/assets/img/character/full/main/asta.png"
-                data-mg-fallback="https://static.wikia.nocookie.net/blackclover/images/c/c8/Asta_united_with_Liebe.png/revision/latest/scale-to-width-down/1200?cb=20261017171453"
+                data-mg-fallback="https://bclover.jp/assets/img/character/thum/main/asta.png"
                 alt="Asta"
                 loading="lazy"
                 decoding="async"
@@ -8415,19 +8388,19 @@ const CONFIG = {
    ========================================================================== */
 window.__GUNS_VIEWS_BASE = /*GUNS_VIEWS_START*/27/*GUNS_VIEWS_END*/;
 </script>
-<script src="js/sakuga-fx.js?v=64" defer></script>
-<script src="js/core.js?v=64" defer></script>
-<script src="js/skirk-rift.js?v=64" defer></script>
-<script src="js/asta.js?v=64" defer></script>
-<script src="js/chrome.js?v=64" defer></script>
-<script src="js/nitrous.js?v=64" defer></script>
-<script src="js/supabase-config.js?v=64" defer></script>
-<script src="js/mg-supabase.js?v=64" defer></script>
-<script src="js/mg-core.js?v=64" defer></script>
-<script src="js/mg-paimon.js?v=64" defer></script>
-<script src="js/mg-skirk.js?v=64" defer></script>
-<script src="js/mg-asta.js?v=64" defer></script>
-<script src="js/mg-nitrous.js?v=64" defer></script>
+<script src="js/sakuga-fx.js?v=65" defer></script>
+<script src="js/core.js?v=65" defer></script>
+<script src="js/skirk-rift.js?v=65" defer></script>
+<script src="js/asta.js?v=65" defer></script>
+<script src="js/chrome.js?v=65" defer></script>
+<script src="js/nitrous.js?v=65" defer></script>
+<script src="js/supabase-config.js?v=65" defer></script>
+<script src="js/mg-supabase.js?v=65" defer></script>
+<script src="js/mg-core.js?v=65" defer></script>
+<script src="js/mg-paimon.js?v=65" defer></script>
+<script src="js/mg-skirk.js?v=65" defer></script>
+<script src="js/mg-asta.js?v=65" defer></script>
+<script src="js/mg-nitrous.js?v=65" defer></script>
 
 <!-- Custom Per-Page Themed Tooltip (replaces native browser OS title="" popups) -->
 <div id="site-custom-tip" role="tooltip" aria-hidden="true"></div>
@@ -8453,7 +8426,7 @@ window.__GUNS_VIEWS_BASE = /*GUNS_VIEWS_START*/27/*GUNS_VIEWS_END*/;
   <div class="gi-ptr__core" id="gi-ptr-core"></div>
   <div class="gi-ptr__burst" id="gi-ptr-burst"></div>
 </div>
-<script src="js/runtime.js?v=64" defer></script>
-<script src="js/cursor.js?v=64" defer></script>
+<script src="js/runtime.js?v=65" defer></script>
+<script src="js/cursor.js?v=65" defer></script>
 </body>
 </html>

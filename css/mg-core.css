@@ -1504,3 +1504,107 @@ html[data-theme="dawn"] .mg-nick-skip { border-color: rgba(120, 92, 42, .26); }
   text-transform: uppercase;
 }
 
+/* ============================================================================
+ * PR #65 — Generous Safe Spacing, Bulletproof Image Loading, Coming Soon Cards
+ *          & Skirk Page Polish
+ * ============================================================================ */
+.mg-section-safe,
+#gi-paimon-arcade,
+#skirk-arcade,
+#bc-arcade {
+  margin-top: clamp(34px, 4.4vw, 56px) !important;
+  margin-bottom: clamp(28px, 3.8vw, 48px) !important;
+  padding-inline: clamp(4px, 1vw, 12px);
+}
+.mg-card-wrap {
+  margin-top: 16px;
+  margin-bottom: 12px;
+}
+.mg-launch__content {
+  padding: clamp(28px, 3.6vw, 44px) clamp(26px, 3.4vw, 42px) !important;
+  gap: 18px !important;
+}
+.mg-launch__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px !important;
+  margin-top: 4px;
+}
+.mg-launch img {
+  transition: opacity .28s ease, transform .45s cubic-bezier(.16, 1, .3, 1);
+}
+.mg-img-loading { opacity: 0; }
+.mg-img-failed { display: none !important; opacity: 0 !important; }
+
+/* Clean Coming Soon badge & disabled CTA for Skirk / Asta mini-games */
+.mg-launch__soon-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .1);
+  border: 1px solid rgba(255, 255, 255, .28);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #f4f6fb;
+}
+.mg-launch--soon:hover {
+  transform: none !important;
+}
+.mg-play-btn.is-soon,
+.mg-play-btn[disabled] {
+  background: rgba(255, 255, 255, .09) !important;
+  color: rgba(255, 255, 255, .68) !important;
+  border: 1px dashed rgba(255, 255, 255, .3) !important;
+  cursor: default !important;
+  pointer-events: none;
+}
+
+/* Skirk page (#skirk) spacing & abyssal glass visual refinement */
+#skirk .skirk-hero {
+  border: 1px solid rgba(158, 198, 255, .24) !important;
+  box-shadow: 0 28px 64px rgba(4, 8, 24, .55), inset 0 1px 0 rgba(214, 234, 255, .18) !important;
+  margin-bottom: clamp(24px, 3vw, 38px);
+}
+#skirk .skirk-hero__body {
+  padding: clamp(28px, 3.6vw, 44px) !important;
+  gap: 16px !important;
+}
+#skirk .skirk-hero__art img {
+  filter: drop-shadow(0 22px 46px rgba(96, 152, 255, .28));
+  transition: opacity .35s ease, transform .6s cubic-bezier(.16, 1, .3, 1);
+}
+#skirk .skirk-hero:hover .skirk-hero__art img {
+  transform: scale(1.02);
+}
+#skirk .skirk-kit-strip {
+  gap: clamp(14px, 2vw, 22px) !important;
+  margin-block: clamp(24px, 3.2vw, 40px) !important;
+}
+#skirk .skirk-kit-card {
+  padding: clamp(20px, 2.5vw, 28px) !important;
+  border: 1px solid rgba(158, 198, 255, .18) !important;
+  transition: border-color .22s ease, transform .22s ease, box-shadow .22s ease;
+}
+#skirk .skirk-kit-card:hover {
+  border-color: rgba(168, 208, 255, .42) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 18px 38px rgba(8, 16, 42, .42);
+}
+#skirk .skirk-ribbon-item {
+  padding: 14px 18px;
+}
+@media (max-width: 780px) {
+  .mg-launch {
+    grid-template-columns: 1fr !important;
+  }
+  .mg-launch__visual {
+    mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+    max-height: 210px;
+  }
+}

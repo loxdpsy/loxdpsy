@@ -1,8 +1,10 @@
 /* ============================================================================
-   css/mg-paimon.css — Paimon Quest 16-Bit Pixel-Art Roguelite Stylesheet
-   PR #64: Halftone purple title screen, colorful elemental roster columns,
-   amber/navy build upgrade bars w/ level pips, deep-indigo Settings drawer,
-   crisp pixelated canvas, & mobile touch controls.
+   css/mg-paimon.css — Paimon Quest Pixel-Art Roguelite + Wish Platform
+   PR #65: Authentic pastel-lavender halftone title screen, stepped orange
+   ribbon headers, sky-blue Familiar Roster columns w/ cream frames, 5-Region
+   selector, full Wishing Platform (Limited Skirk + Standard banner w/ meteor
+   reveal), saddle-amber / royal-navy Assemble Your Build rows w/ neon-green &
+   blue pips, deep-indigo Settings drawer, & zero-lag pixelated arena HUD.
    Note: .mg-panel__strip is retained because js/mg-asta.js shares it.
    ============================================================================ */
 
@@ -20,9 +22,9 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #1b153c;
-  font-family: 'Courier New', ui-monospace, monospace;
-  color: #fdf7e2;
+  background: #8e63f6;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #fffaf0;
   user-select: none;
 }
 
@@ -34,10 +36,53 @@
   display: block;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
-  background: #6fbe3c;
+  background: #8ad448;
 }
 
-/* ── In-game crisp pixel HUD ───────────────────────────────────────────────── */
+/* Shared iconic stepped orange ribbon header (matches Familiar Roster / Build) */
+.mg-pq-ribbon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: min(460px, 82vw);
+  padding: 9px 44px 10px 28px;
+  background:
+    linear-gradient(118deg,
+      #f58a00 0%, #f58a00 84%,
+      #ffa71a 84%, #ffa71a 88.5%,
+      #ffc13b 88.5%, #ffc13b 92.5%,
+      transparent 92.5%);
+  box-shadow: inset 4px 0 0 #ffb833, inset 0 3px 0 rgba(255, 240, 180, .55), 0 4px 0 rgba(0, 0, 0, .28);
+  color: #ffffff;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.35rem, 2.7vw, 2rem);
+  font-weight: 900;
+  letter-spacing: .01em;
+  text-shadow:
+    -2px -2px 0 #1b1208, 2px -2px 0 #1b1208,
+    -2px  2px 0 #1b1208, 2px  2px 0 #1b1208,
+     0px  3px 0 #1b1208;
+}
+
+/* Safe Primo pill used across screens */
+.mg-pq-primo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  background: rgba(20, 15, 48, .88);
+  border: 2px solid rgba(255, 245, 200, .75);
+  border-radius: 999px;
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 13px;
+  font-weight: 900;
+  color: #fff6d6;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .3);
+}
+.mg-pq-primo-pill svg { flex-shrink: 0; }
+
+/* ── In-Game Pixel HUD ─────────────────────────────────────────────────────── */
 .mg-pq-hud {
   position: absolute;
   inset: 0;
@@ -48,11 +93,9 @@
 
 .mg-pq-xpbar {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 11px;
-  background: #120e28;
+  top: 0; left: 0; right: 0;
+  height: 12px;
+  background: #171234;
   border-bottom: 2px solid #090616;
 }
 .mg-pq-xpbar > i {
@@ -65,13 +108,11 @@
 
 .mg-pq-topbar {
   position: absolute;
-  top: 18px;
-  left: 16px;
-  right: 16px;
+  top: 20px; left: 18px; right: 18px;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 .mg-pq-cluster {
@@ -84,18 +125,19 @@
   display: inline-flex;
   align-items: baseline;
   gap: 6px;
-  padding: 5px 11px;
-  background: rgba(20, 16, 48, .92);
+  padding: 6px 11px;
+  background: rgba(22, 18, 52, .9);
   border: 2px solid #e6b84c;
-  border-radius: 4px;
-  box-shadow: 0 3px 0 #090616;
-  font-size: 11px;
+  border-radius: 5px;
+  box-shadow: 0 3px 0 rgba(9, 6, 22, .75);
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 10.5px;
   font-weight: 800;
   letter-spacing: .06em;
-  color: #f4d88e;
+  color: #f6dc93;
 }
 .mg-pq-stat strong {
-  font-size: 14px;
+  font-size: 13.5px;
   color: #ffffff;
   font-variant-numeric: tabular-nums;
 }
@@ -103,38 +145,50 @@
 .mg-pq-hpcard {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   padding: 5px 12px 5px 6px;
-  background: rgba(20, 16, 48, .94);
+  background: rgba(22, 18, 52, .92);
   border: 2px solid #f4c44e;
+  border-radius: 6px;
+  box-shadow: 0 3px 0 rgba(9, 6, 22, .75);
+}
+.mg-pq-hpcard__ava {
+  position: relative;
+  width: 38px;
+  height: 38px;
   border-radius: 4px;
-  box-shadow: 0 3px 0 #090616;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, .35);
+  background: #2b235a;
+  flex-shrink: 0;
 }
-.mg-pq-hpcard canvas {
-  width: 34px;
-  height: 34px;
-  image-rendering: pixelated;
-  background: rgba(255, 255, 255, .1);
-  border: 2px solid rgba(255, 255, 255, .28);
-  border-radius: 3px;
+.mg-pq-hpcard__ava img,
+.mg-pq-hpcard__ava canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
+.mg-pq-hpcard__ava canvas { image-rendering: pixelated; object-fit: contain; }
 .mg-pq-hpmeta {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  min-width: 132px;
+  gap: 4px;
+  min-width: 140px;
+  font-family: ui-monospace, 'Courier New', monospace;
 }
 .mg-pq-hpname {
   display: flex;
   justify-content: space-between;
+  gap: 8px;
   font-size: 10.5px;
   font-weight: 900;
-  letter-spacing: .06em;
-  color: #ffe9a8;
+  color: #ffecaf;
 }
 .mg-pq-hptrack {
   height: 9px;
-  background: #2d1222;
+  background: #2f1224;
   border: 1.5px solid #090616;
   border-radius: 2px;
   overflow: hidden;
@@ -145,19 +199,17 @@
   background: linear-gradient(90deg, #22c55e, #86efac);
   transition: width .1s linear;
 }
-.mg-pq-hptrack.is-low > i {
-  background: linear-gradient(90deg, #dc2626, #fb923c);
-}
+.mg-pq-hptrack.is-low > i { background: linear-gradient(90deg, #dc2626, #fb923c); }
 
 .mg-pq-pausebtn {
   pointer-events: auto;
   padding: 6px 11px;
-  background: rgba(20, 16, 48, .94);
+  background: rgba(22, 18, 52, .92);
   border: 2px solid #e6b84c;
-  border-radius: 4px;
-  box-shadow: 0 3px 0 #090616;
+  border-radius: 5px;
+  box-shadow: 0 3px 0 rgba(9, 6, 22, .75);
   color: #fde89b;
-  font: 800 11px/1 'Courier New', ui-monospace, monospace;
+  font: 800 10.5px/1 ui-monospace, 'Courier New', monospace;
   letter-spacing: .08em;
   cursor: pointer;
 }
@@ -170,59 +222,76 @@
 .mg-pq-lvpill {
   pointer-events: auto;
   padding: 6px 12px;
-  background: #e6a832;
-  border: 2px solid #fff3be;
-  border-radius: 4px;
-  box-shadow: 0 3px 0 #2e1a05;
+  background: #f59e0b;
+  border: 2px solid #fff5c4;
+  border-radius: 5px;
+  box-shadow: 0 3px 0 #311a04;
   color: #1b1003;
-  font: 900 11px/1 'Courier New', ui-monospace, monospace;
+  font: 900 11px/1 ui-monospace, 'Courier New', monospace;
   letter-spacing: .08em;
   cursor: pointer;
-  animation: pqPulse .9s ease-in-out infinite alternate;
+  animation: pqPulse .85s ease-in-out infinite alternate;
 }
 .mg-pq-lvpill[hidden] { display: none !important; }
 @keyframes pqPulse {
   from { transform: translateY(0); }
-  to { transform: translateY(-2px); box-shadow: 0 5px 0 #2e1a05, 0 0 14px rgba(253, 224, 71, .7); }
+  to { transform: translateY(-2px); box-shadow: 0 5px 0 #311a04, 0 0 14px rgba(253, 224, 71, .75); }
 }
 
+/* Dramatic Boss Health Bar w/ Official 2D Boss Icon */
 .mg-pq-bossbar {
   position: absolute;
-  top: 72px;
+  top: 76px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(440px, 76vw);
-  padding: 6px 12px;
-  background: rgba(26, 10, 32, .92);
+  width: min(490px, 84vw);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  background: rgba(26, 10, 36, .92);
   border: 2px solid #fb7185;
-  border-radius: 4px;
-  box-shadow: 0 4px 0 #0a0410;
+  border-radius: 6px;
+  box-shadow: 0 5px 0 rgba(9, 4, 16, .8);
 }
 .mg-pq-bossbar[hidden] { display: none !important; }
+.mg-pq-bossbar__ico {
+  width: 40px; height: 40px;
+  border-radius: 4px;
+  border: 2px solid #fda4af;
+  background: #14071d;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.mg-pq-bossbar__body { flex: 1; min-width: 0; }
 .mg-pq-bossbar__head {
   display: flex;
   justify-content: space-between;
+  font-family: ui-monospace, monospace;
   font-size: 11px;
   font-weight: 900;
-  letter-spacing: .1em;
-  color: #fecdd3;
-  margin-bottom: 4px;
+  letter-spacing: .09em;
+  color: #ffe4e6;
+  margin-bottom: 5px;
 }
 .mg-pq-bossbar__track {
-  height: 10px;
-  background: #230816;
+  height: 11px;
+  background: #240716;
   border: 1.5px solid #09040b;
+  border-radius: 2px;
+  overflow: hidden;
 }
 .mg-pq-bossbar__track > i {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #e11d48, #fb923c);
+  background: linear-gradient(90deg, #e11d48, #fb923c, #fde047);
+  transition: width .08s linear;
 }
 
-/* Bottom skill deck: Normal / [C] Charged / [E] Skill / [Q] Burst */
+/* Bottom Skill Deck */
 .mg-pq-skills {
   position: absolute;
-  bottom: 16px;
+  bottom: 18px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -232,157 +301,101 @@
 }
 .mg-pq-skill {
   position: relative;
-  width: 82px;
-  padding: 8px 6px 7px;
-  background: rgba(20, 16, 48, .94);
+  width: 88px;
+  padding: 9px 6px 8px;
+  background: rgba(22, 18, 52, .92);
   border: 2.5px solid rgba(255, 255, 255, .28);
-  border-radius: 6px;
-  box-shadow: 0 4px 0 #090616;
+  border-radius: 7px;
+  box-shadow: 0 4px 0 rgba(9, 6, 22, .8);
   color: #eef4ff;
   text-align: center;
   cursor: pointer;
   overflow: hidden;
+  font-family: ui-monospace, monospace;
   transition: transform .08s ease, border-color .12s ease;
 }
 .mg-pq-skill:active { transform: translateY(2px); }
 .mg-pq-skill.is-ready {
   border-color: #f4c44e;
-  box-shadow: 0 4px 0 #090616, 0 0 14px rgba(244, 196, 78, .35);
+  box-shadow: 0 4px 0 rgba(9, 6, 22, .8), 0 0 14px rgba(244, 196, 78, .35);
 }
-.mg-pq-skill.is-burst {
-  width: 92px;
-  padding-top: 10px;
-}
+.mg-pq-skill.is-burst { width: 98px; padding-top: 11px; }
 .mg-pq-skill.is-burst.is-ready {
   border-color: #fde047;
-  background: linear-gradient(180deg, #3b2a66 0%, #1d1542 100%);
-  box-shadow: 0 4px 0 #090616, 0 0 20px rgba(253, 224, 71, .55);
+  background: linear-gradient(180deg, #432e7a 0%, #1d1546 100%);
+  box-shadow: 0 4px 0 rgba(9, 6, 22, .8), 0 0 22px rgba(253, 224, 71, .58);
 }
 .mg-pq-skill__key {
   position: absolute;
-  top: 3px;
-  left: 4px;
-  padding: 1px 4px;
+  top: 3px; left: 4px;
+  padding: 1px 5px;
   background: #f4c44e;
   color: #161028;
-  font-size: 9px;
+  font-size: 8.5px;
   font-weight: 900;
   border-radius: 2px;
 }
-.mg-pq-skill__cd {
-  font-size: 13px;
-  font-weight: 900;
-  letter-spacing: .04em;
-  margin-top: 6px;
-  color: #ffffff;
-}
+.mg-pq-skill__cd { font-size: 13px; font-weight: 900; margin-top: 6px; color: #ffffff; }
 .mg-pq-skill__name {
-  display: block;
-  margin-top: 2px;
-  font-size: 8.5px;
-  font-weight: 700;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  color: #cbd5f5;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  display: block; margin-top: 2px;
+  font-size: 8.5px; font-weight: 700; text-transform: uppercase;
+  color: #cbd5f5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.mg-pq-skill__fill {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 3px;
-  background: #38bdf8;
-  width: 100%;
-}
+.mg-pq-skill__fill { position: absolute; left: 0; bottom: 0; height: 3px; background: #38bdf8; width: 100%; }
 
 /* Active build pills strip (bottom-left) */
 .mg-pq-builds-hud {
   position: absolute;
-  bottom: 16px;
-  left: 16px;
-  display: flex;
-  gap: 5px;
-  flex-wrap: wrap;
-  max-width: 220px;
+  bottom: 18px; left: 18px;
+  display: flex; gap: 5px; flex-wrap: wrap; max-width: 240px;
 }
 .mg-pq-bchip {
   position: relative;
-  width: 34px;
-  height: 34px;
-  background: rgba(20, 16, 48, .92);
-  border: 2px solid #d4a443;
+  width: 36px; height: 36px;
+  background: rgba(24, 42, 92, .94);
+  border: 2px solid #d48c28;
   border-radius: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: flex; align-items: center; justify-content: center;
 }
-.mg-pq-bchip canvas { width: 24px; height: 24px; image-rendering: pixelated; }
+.mg-pq-bchip canvas { width: 28px; height: 28px; image-rendering: pixelated; }
 .mg-pq-bchip span {
-  position: absolute;
-  right: -2px;
-  bottom: -2px;
-  padding: 0 3px;
-  background: #16102c;
-  border: 1px solid #f4c44e;
-  font-size: 8px;
-  font-weight: 900;
-  color: #fde047;
+  position: absolute; right: -2px; bottom: -2px;
+  padding: 0 3px; background: #101936; border: 1px solid #fde047;
+  font-family: ui-monospace, monospace; font-size: 8.5px; font-weight: 900; color: #4ade80;
 }
 
-/* Paimon speech toast */
 .mg-pq-paimon-tip {
   position: absolute;
-  bottom: 98px;
-  left: 50%;
+  bottom: 104px; left: 50%;
   transform: translateX(-50%) translateY(6px);
-  padding: 6px 14px;
+  padding: 7px 16px;
   background: rgba(25, 20, 58, .94);
   border: 2px solid #f4c44e;
-  border-radius: 4px;
-  font-family: Georgia, serif;
-  font-style: italic;
-  font-size: 13px;
-  color: #fff6da;
-  opacity: 0;
-  transition: opacity .2s ease, transform .2s ease;
-  white-space: nowrap;
-  max-width: 90vw;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  border-radius: 6px;
+  font-family: Georgia, serif; font-style: italic; font-size: 13px; color: #fff6da;
+  opacity: 0; transition: opacity .2s ease, transform .2s ease;
+  white-space: nowrap; max-width: 90vw; overflow: hidden; text-overflow: ellipsis;
 }
-.mg-pq-paimon-tip.is-show {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
+.mg-pq-paimon-tip.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-/* ── On-screen Touch D-Pad (when Settings -> Touch Screen Input is on) ─────── */
+/* Mobile Touch D-Pad */
 .mg-pq-touch {
   position: absolute;
-  bottom: 20px;
-  left: 18px;
-  width: 126px;
-  height: 126px;
-  display: grid;
-  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
-  gap: 4px;
-  pointer-events: auto;
-  z-index: 8;
+  bottom: 22px; left: 18px;
+  width: 132px; height: 132px;
+  display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); gap: 5px;
+  pointer-events: auto; z-index: 8;
 }
 .mg-pq-touch[hidden] { display: none !important; }
 .mg-pq-touch button {
-  background: rgba(20, 16, 48, .78);
-  border: 2px solid rgba(244, 196, 78, .65);
-  border-radius: 6px;
-  color: #fde89b;
-  font-weight: 900;
-  font-size: 14px;
-  cursor: pointer;
+  background: rgba(24, 18, 56, .8);
+  border: 2px solid rgba(255, 232, 140, .75);
+  border-radius: 8px;
+  color: #fde89b; font-weight: 900; font-size: 15px; cursor: pointer;
 }
 .mg-pq-touch button:active { background: #f4c44e; color: #16102c; }
 
-/* ── Purple Diagonal Halftone Title Screen (matches image-258) ─────────────── */
+/* ── Shared Overlay Wrapper ────────────────────────────────────────────────── */
 .mg-pq-overlay {
   position: absolute;
   inset: 0;
@@ -391,500 +404,926 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 20px;
+  overflow: hidden;
 }
 .mg-pq-overlay[hidden] { display: none !important; }
 
+/* ── Authentic Lavender-Purple Halftone Title Screen (matches image-258) ──── */
 .mg-pq-title-screen {
   position: relative;
-  width: 100%;
-  height: 100%;
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(240px, 340px);
-  align-items: center;
-  padding: clamp(24px, 5vw, 68px);
-  gap: 32px;
+  width: 100%; height: 100%;
+  overflow: hidden;
   background:
-    radial-gradient(circle at 22% 40%, rgba(164, 130, 255, .28) 0%, transparent 52%),
-    radial-gradient(#534696 1.9px, transparent 2px) 0 0 / 12px 12px,
-    radial-gradient(#473a86 1.9px, transparent 2px) 6px 6px / 12px 12px,
-    linear-gradient(145deg, #2d2363 0%, #3d3182 48%, #221a4e 100%);
+    linear-gradient(-42deg,
+      transparent 0%, transparent 45%,
+      rgba(255, 255, 255, .92) 45%, rgba(255, 255, 255, .92) 48.2%,
+      transparent 48.2%, transparent 56%,
+      rgba(255, 255, 255, .92) 56%, rgba(255, 255, 255, .92) 59.4%,
+      transparent 59.4%),
+    linear-gradient(180deg, #9f75ff 0%, #986aff 52%, #8e5ef9 100%);
 }
-.mg-pq-title-hero {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
-}
-.mg-pq-title-sil {
+/* Horizontal polka-dot halftone middle band */
+.mg-pq-title-band {
   position: absolute;
-  left: -18px;
-  top: 50%;
-  transform: translateY(-52%);
-  width: clamp(190px, 28vw, 310px);
-  height: clamp(190px, 28vw, 310px);
-  image-rendering: pixelated;
-  opacity: .24;
-  filter: brightness(0) invert(.08);
+  left: 0; right: 0; top: 18%; bottom: 18%;
+  background:
+    radial-gradient(rgba(255, 255, 255, .62) 3px, transparent 3.4px) 0 0 / 15px 15px,
+    radial-gradient(rgba(236, 224, 255, .48) 3px, transparent 3.4px) 7.5px 7.5px / 15px 15px;
   pointer-events: none;
 }
-.mg-pq-logo-row {
-  position: relative;
+/* Hero silhouette & twin ghost echoes (real official 2D splash!) */
+.mg-pq-sil-wrap {
+  position: absolute;
+  left: clamp(-2%, 6vw, 10%);
+  bottom: 0;
+  width: clamp(320px, 46vw, 560px);
+  height: 92%;
+  pointer-events: none;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.mg-pq-sil-img {
+  position: absolute;
+  bottom: 2%;
+  max-height: 94%;
+  max-width: 100%;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(5%) sepia(36%) saturate(3800%) hue-rotate(250deg) brightness(65%);
+  transition: opacity .35s ease;
+}
+.mg-pq-sil-ghost {
+  position: absolute;
+  bottom: 10%;
+  max-height: 78%;
+  max-width: 86%;
+  object-fit: contain;
+  filter: brightness(0) invert(38%) sepia(42%) saturate(1600%) hue-rotate(228deg);
+  opacity: .38;
+}
+.mg-pq-sil-ghost.is-l { transform: translateX(-34%) scale(.92); }
+.mg-pq-sil-ghost.is-r { transform: translateX(34%) scale(.92); }
+
+/* Right Column: Starry Paimon Quest Logo + Right-Edge Flush Pill Menu */
+.mg-pq-title-right {
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: min(560px, 100%);
   display: flex;
-  align-items: center;
-  gap: 18px;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 20px;
+  padding-bottom: 28px;
+  z-index: 4;
+}
+.mg-pq-logo-lockup {
+  position: relative;
+  padding-right: clamp(22px, 4vw, 52px);
+  text-align: right;
+  user-select: none;
+}
+.mg-pq-logo-top {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 4px;
+  margin-bottom: -18px;
+  position: relative;
+  z-index: 2;
 }
 .mg-pq-logo-paimon {
-  width: clamp(72px, 10vw, 108px);
-  height: clamp(72px, 10vw, 108px);
+  width: clamp(74px, 9.5vw, 112px);
+  height: clamp(74px, 9.5vw, 112px);
   image-rendering: pixelated;
-  filter: drop-shadow(0 6px 0 #1a123a);
-  animation: pqFloat 2.1s ease-in-out infinite alternate;
+  filter: drop-shadow(0 5px 0 #1c1238);
+  animation: pqFloat 2s ease-in-out infinite alternate;
+  margin-bottom: -14px;
 }
 @keyframes pqFloat {
   from { transform: translateY(0); }
-  to { transform: translateY(-10px); }
+  to { transform: translateY(-7px); }
 }
-.mg-pq-logo-text {
-  margin: 0;
+.mg-pq-word-paimon {
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(2.5rem, 6vw, 4.6rem);
+  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
   font-weight: 900;
-  line-height: .94;
-  letter-spacing: -.01em;
-  color: #fce28b;
+  line-height: 1;
+  color: #ffffff;
   text-shadow:
-    0 4px 0 #5b3b0e,
-    0 8px 0 #181036,
-    0 0 28px rgba(253, 224, 71, .45);
+    -3px -3px 0 #1b1136, 3px -3px 0 #1b1136,
+    -3px  3px 0 #1b1136, 3px  3px 0 #1b1136,
+     0px  4px 0 #1b1136;
 }
-.mg-pq-logo-sub {
-  position: relative;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  color: #d6ceff;
-  text-shadow: 0 2px 0 #181036;
-}
-.mg-pq-slime-parade {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  gap: 14px;
-  margin-top: 8px;
-}
-.mg-pq-slime-parade canvas {
-  width: 48px;
-  height: 48px;
-  image-rendering: pixelated;
-  filter: drop-shadow(0 4px 0 rgba(14, 10, 36, .7));
-  animation: pqHop 1.1s ease-in-out infinite alternate;
-}
-.mg-pq-slime-parade canvas:nth-child(2) { animation-delay: .18s; }
-.mg-pq-slime-parade canvas:nth-child(3) { animation-delay: .36s; }
-.mg-pq-slime-parade canvas:nth-child(4) { animation-delay: .54s; }
-.mg-pq-slime-parade canvas:nth-child(5) { animation-delay: .72s; }
-@keyframes pqHop {
-  from { transform: translateY(0) scale(1.04, .96); }
-  to { transform: translateY(-9px) scale(.96, 1.05); }
+.mg-pq-word-quest {
+  display: block;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(3.6rem, 7.6vw, 6.2rem);
+  font-weight: 900;
+  line-height: .88;
+  letter-spacing: -.02em;
+  background:
+    radial-gradient(circle 2px at 18% 36%, #fff 99%, transparent),
+    radial-gradient(circle 1.5px at 34% 68%, #fde047 99%, transparent),
+    radial-gradient(circle 2px at 56% 28%, #93c5fd 99%, transparent),
+    radial-gradient(circle 1.5px at 78% 62%, #fff 99%, transparent),
+    radial-gradient(circle 2px at 88% 34%, #f9a8d4 99%, transparent),
+    linear-gradient(155deg, #0b0720 0%, #24155c 38%, #102a5c 68%, #09061a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 2.8px #ffe45e;
+  filter: drop-shadow(0 0 2px #1a1038) drop-shadow(0 5px 0 #1a1038);
 }
 
+/* Right-edge flush rounded indigo menu pills (exact image-258!) */
 .mg-pq-menu {
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  width: 100%;
+}
+.mg-pq-menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
   gap: 12px;
-  z-index: 2;
+  width: 100%;
+}
+.mg-pq-phone-tip {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: right;
+  color: #ffffff;
+  text-shadow: -1.5px -1.5px 0 #1b1136, 1.5px -1.5px 0 #1b1136, -1.5px 1.5px 0 #1b1136, 1.5px 1.5px 0 #1b1136;
 }
 .mg-pq-menu-btn {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 13px 22px;
-  background: #f5f0ff;
-  border: 3px solid #1a123b;
-  border-radius: 999px;
-  box-shadow: 0 5px 0 #1a123b;
-  color: #1f1745;
+  gap: 14px;
+  width: clamp(230px, 27vw, 310px);
+  padding: 10px 24px 10px 18px;
+  background: linear-gradient(90deg, #1b153c 0%, #4b3d86 62%, #7661bf 100%);
+  border: 2.5px solid #ffffff;
+  border-right: 0;
+  border-radius: 999px 0 0 999px;
+  box-shadow: 0 0 0 2px #1b1136, 0 5px 14px rgba(18, 9, 44, .38);
+  color: #ffffff;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 800;
-  letter-spacing: .03em;
+  letter-spacing: .02em;
   cursor: pointer;
-  transition: transform .1s ease, background .12s ease;
+  transition: width .14s ease, filter .14s ease;
 }
 .mg-pq-menu-btn:hover {
-  background: #fde68a;
-  transform: translateX(-5px);
+  width: clamp(256px, 30vw, 342px);
+  filter: brightness(1.16);
 }
 .mg-pq-menu-btn.is-primary {
-  background: #f6c953;
-  color: #1c1208;
-}
-.mg-pq-menu-btn.is-primary:hover {
-  background: #ffe17d;
+  background: linear-gradient(90deg, #21164c 0%, #6642b8 58%, #9b6cf6 100%);
+  border-color: #ffe87a;
 }
 .mg-pq-menu-btn i {
   display: inline-block;
-  width: 10px;
-  height: 10px;
-  background: #3d3182;
+  width: 11px; height: 11px;
+  background: #ffffff;
   transform: rotate(45deg);
   flex-shrink: 0;
+  box-shadow: 0 0 6px rgba(255, 255, 255, .7);
 }
+.mg-pq-menu-btn small {
+  margin-left: auto;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #f6c953;
+  color: #1c1104;
+  font-family: ui-monospace, monospace;
+  font-size: 9.5px;
+  font-weight: 900;
+}
+
+.mg-pq-title-top {
+  position: absolute;
+  top: 16px; left: 20px; right: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  z-index: 5;
+}
+.mg-pq-slime-strip {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 5px 12px;
+  background: rgba(18, 12, 54, .72);
+  border: 2px solid rgba(255, 255, 255, .45);
+  border-radius: 999px;
+}
+.mg-pq-slime-strip canvas {
+  width: 28px; height: 28px;
+  image-rendering: pixelated;
+  animation: pqHop 1s ease-in-out infinite alternate;
+}
+.mg-pq-slime-strip canvas:nth-child(2) { animation-delay: .18s; }
+.mg-pq-slime-strip canvas:nth-child(3) { animation-delay: .36s; }
+.mg-pq-slime-strip canvas:nth-child(4) { animation-delay: .54s; }
+@keyframes pqHop {
+  from { transform: translateY(0) scale(1.04, .96); }
+  to { transform: translateY(-5px) scale(.96, 1.05); }
+}
+
 .mg-pq-title-foot {
   position: absolute;
-  left: 24px;
-  right: 24px;
-  bottom: 14px;
+  left: 18px; right: 18px; bottom: 12px;
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  z-index: 5;
+}
+.mg-pq-save-btn {
+  padding: 6px 12px;
+  background: rgba(24, 17, 56, .84);
+  border: 2px solid rgba(255, 255, 255, .65);
+  border-radius: 999px;
+  color: #fff;
+  font-family: ui-monospace, monospace;
+  font-size: 11px; font-weight: 800;
+  cursor: pointer;
+}
+.mg-pq-save-btn:hover { background: #2d206b; }
+.mg-pq-disc {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 10px;
+  color: #1b1136;
+  background: rgba(255, 255, 255, .58);
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+/* ── Region Select Screen (when tapping Start!) ────────────────────────────── */
+.mg-pq-region-screen {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: clamp(16px, 2.5vw, 28px);
+  gap: 16px;
+  background:
+    radial-gradient(circle at 18% 15%, rgba(255, 255, 255, .36), transparent 46%),
+    linear-gradient(180deg, #1b2248 0%, #273264 55%, #161d3e 100%);
+  overflow-y: auto;
+}
+.mg-pq-screen-bar {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  font-size: 10.5px;
-  color: rgba(232, 224, 255, .72);
-  letter-spacing: .06em;
 }
-
-/* ── Colorful Elemental Vertical Roster Picker (matches image-253) ─────────── */
-.mg-pq-roster-screen {
-  width: 100%;
-  height: 100%;
+.mg-pq-region-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  flex: 1;
+  min-height: 260px;
+  align-items: stretch;
+}
+.mg-pq-rcard {
+  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 18px clamp(14px, 3vw, 34px) 18px;
-  background:
-    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, .52) 0 42px, transparent 43px),
-    radial-gradient(circle at 22% 17%, rgba(255, 255, 255, .48) 0 54px, transparent 55px),
-    radial-gradient(circle at 80% 22%, rgba(255, 255, 255, .42) 0 46px, transparent 47px),
-    linear-gradient(180deg, #59b6f0 0%, #8ed5fb 62%, #b9e8ff 100%);
+  justify-content: flex-end;
+  padding: 16px 14px;
+  border-radius: 10px;
+  border: 3px solid #f4efe0;
+  overflow: hidden;
+  text-align: left;
+  cursor: pointer;
+  background: #141936;
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .38);
+  transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.mg-pq-rcard:hover { transform: translateY(-4px); }
+.mg-pq-rcard.is-active {
+  border-color: #fde047;
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: 0 0 0 3px #14102c, 0 14px 32px rgba(253, 224, 71, .28);
+}
+.mg-pq-rcard__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: brightness(.72) saturate(1.1);
+  transition: transform .35s ease;
+}
+.mg-pq-rcard:hover .mg-pq-rcard__bg { transform: scale(1.06); }
+.mg-pq-rcard__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 14, 32, .12) 0%, rgba(10, 14, 32, .52) 52%, rgba(8, 10, 26, .95) 100%);
+}
+.mg-pq-rcard__body { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 5px; }
+.mg-pq-rcard__tag {
+  display: inline-flex; align-self: flex-start;
+  padding: 2px 8px; border-radius: 4px;
+  font-family: ui-monospace, monospace; font-size: 9.5px; font-weight: 900; letter-spacing: .1em;
+  background: rgba(0, 0, 0, .56); border: 1px solid rgba(255, 255, 255, .35);
+}
+.mg-pq-rcard h3 { margin: 2px 0 0; font-size: 19px; line-height: 1.1; text-shadow: 0 2px 0 #000; }
+.mg-pq-rcard__sub { font-size: 11.5px; color: #dbe7ff; opacity: .9; }
+.mg-pq-rcard__boss {
+  margin-top: 6px; padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, .22);
+  font-family: ui-monospace, monospace; font-size: 10px; color: #fde68a;
+}
+.mg-pq-rcard__mult {
+  position: absolute; top: 10px; right: 10px; z-index: 2;
+  padding: 3px 8px; border-radius: 4px;
+  background: #f4c44e; color: #1b1104;
+  font-family: ui-monospace, monospace; font-size: 10px; font-weight: 900;
+}
+
+/* ── "A Familiar Roster" Sky-Blue Column Picker (matches image-253!) ──────── */
+.mg-pq-roster-screen {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 16px clamp(14px, 3vw, 32px) 18px;
+  gap: 12px;
+  background: linear-gradient(180deg, #74cbf4 0%, #86d6f9 78%, #f4efe0 78%, #f4efe0 100%);
   color: #16182c;
 }
-.mg-pq-roster-head {
+.mg-pq-roster-scroll {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.mg-pq-roster-head h2 {
-  margin: 0;
-  font-family: Georgia, serif;
-  font-size: clamp(1.5rem, 3vw, 2.35rem);
-  color: #ffffff;
-  text-shadow: 0 3px 0 #1f4d78;
-}
-.mg-pq-roster-cols {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  align-items: end;
-  gap: 8px;
+  align-items: flex-end;
+  gap: 10px;
   flex: 1;
   min-height: 0;
-  padding: 28px 0 12px;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 40px 8px 6px;
+  scrollbar-color: #1e2a5a transparent;
 }
 .mg-pq-hcol {
   position: relative;
-  height: 82%;
+  flex: 0 0 clamp(102px, 9.8vw, 134px);
+  height: 78%;
+  min-height: 175px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 6px 12px;
-  border: 3px solid #16182c;
-  border-radius: 6px;
-  box-shadow: 0 5px 0 rgba(15, 25, 45, .42);
+  padding: 10px 6px 10px;
+  border: 6px solid #f4efe0;
+  border-bottom: 0;
+  box-shadow: 0 4px 12px rgba(10, 26, 52, .22);
   color: #ffffff;
   cursor: pointer;
-  transition: height .14s ease, transform .14s ease, box-shadow .14s ease;
+  transition: height .15s ease, transform .15s ease, filter .15s ease;
 }
-.mg-pq-hcol:hover { height: 88%; }
+.mg-pq-hcol:hover { height: 86%; }
 .mg-pq-hcol.is-active {
   height: 98%;
-  border: 4px solid #fde047;
-  box-shadow: 0 0 0 3px #16182c, 0 10px 24px rgba(10, 20, 42, .45);
-  z-index: 2;
+  z-index: 3;
+  box-shadow: 0 8px 24px rgba(10, 26, 52, .35);
 }
+.mg-pq-hcol.is-locked { filter: grayscale(.68) brightness(.72); }
 .mg-pq-hcol__you {
   position: absolute;
-  top: -28px;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 2px 8px;
-  background: #fde047;
-  border: 2px solid #16182c;
-  border-radius: 4px;
-  color: #16182c;
-  font-size: 10px;
-  font-weight: 900;
-  white-space: nowrap;
+  top: -42px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-family: Georgia, serif; font-size: 20px; font-weight: 900; color: #ffffff;
+  text-shadow: -2px -2px 0 #12121a, 2px -2px 0 #12121a, -2px 2px 0 #12121a, 2px 2px 0 #12121a;
+  pointer-events: none;
+}
+.mg-pq-hcol__you i {
+  display: block; width: 0; height: 0;
+  border-left: 8px solid transparent; border-right: 8px solid transparent;
+  border-top: 9px solid #ffffff;
+  filter: drop-shadow(0 2px 0 #12121a);
 }
 .mg-pq-hcol canvas {
-  width: clamp(54px, 6.2vw, 84px);
-  height: clamp(54px, 6.2vw, 84px);
+  width: clamp(72px, 7.6vw, 102px);
+  height: clamp(82px, 8.6vw, 114px);
   image-rendering: pixelated;
-  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .42));
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .28));
+}
+.mg-pq-hcol__top {
+  width: 100%; display: flex; justify-content: space-between; align-items: center;
+  font-family: ui-monospace, monospace; font-size: 9px; font-weight: 900;
+}
+.mg-pq-hcol__stars { color: #fde047; text-shadow: 0 1px 0 #000; letter-spacing: -.5px; }
+.mg-pq-hcol__const {
+  padding: 1px 4px; background: rgba(0, 0, 0, .48); border-radius: 3px; color: #fff;
 }
 .mg-pq-hcol__name {
-  font-family: Georgia, serif;
-  font-size: 13px;
-  font-weight: 900;
-  text-shadow: 0 2px 0 rgba(0, 0, 0, .65);
+  font-family: Georgia, serif; font-size: 13.5px; font-weight: 900;
+  text-shadow: -1.5px -1.5px 0 #111, 1.5px -1.5px 0 #111, -1.5px 1.5px 0 #111, 1.5px 1.5px 0 #111;
   text-align: center;
-}
-.mg-pq-hcol__elem {
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: .1em;
-  padding: 2px 6px;
-  background: rgba(0, 0, 0, .34);
-  border-radius: 3px;
 }
 
 .mg-pq-roster-foot {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: 62px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   padding: 12px 16px;
-  background: #1a163f;
-  border: 3px solid #f4c44e;
-  border-radius: 6px;
+  background: #1a2452;
+  border: 3px solid #f59e0b;
+  border-radius: 8px;
   color: #fdf6dc;
+  box-shadow: 0 6px 18px rgba(10, 16, 40, .28);
 }
+.mg-pq-roster-port {
+  width: 60px; height: 60px;
+  border-radius: 6px; overflow: hidden;
+  border: 2px solid #fde047; background: #101738;
+}
+.mg-pq-roster-port img { width: 100%; height: 100%; object-fit: cover; }
 .mg-pq-roster-kit {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
-  font-size: 10.5px;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 11px;
 }
 .mg-pq-roster-kit div {
-  padding: 6px 8px;
+  padding: 6px 9px;
   background: rgba(255, 255, 255, .07);
-  border: 1px solid rgba(244, 196, 78, .28);
-  border-radius: 4px;
+  border: 1px solid rgba(253, 224, 71, .28);
+  border-radius: 5px;
 }
 .mg-pq-roster-kit strong {
-  display: block;
-  color: #fde047;
-  font-size: 9.5px;
-  letter-spacing: .08em;
-  margin-bottom: 2px;
+  display: block; color: #fde047;
+  font-family: ui-monospace, monospace; font-size: 9.5px; margin-bottom: 2px;
 }
 
-/* ── "Assemble Your Build" Amber/Navy Horizontal Bars (matches image-255) ─── */
+/* ── Full Gacha Wishing Platform (Skirk Limited + Standard Banner!) ────────── */
+.mg-pq-wish-screen {
+  position: relative;
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 18px clamp(16px, 3.2vw, 38px);
+  gap: 14px;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(124, 178, 255, .22), transparent 52%),
+    radial-gradient(circle at 80% 70%, rgba(168, 120, 255, .2), transparent 50%),
+    linear-gradient(155deg, #0d1228 0%, #161d3f 55%, #0c1022 100%);
+  overflow-y: auto;
+}
+.mg-pq-wish-tabs {
+  display: flex; gap: 10px; flex-wrap: wrap;
+}
+.mg-pq-wtab {
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, .08);
+  border: 2px solid rgba(255, 255, 255, .24);
+  border-radius: 999px;
+  color: #dce6ff;
+  font-family: Georgia, serif; font-size: 13.5px; font-weight: 800;
+  cursor: pointer; transition: all .14s ease;
+}
+.mg-pq-wtab.is-active {
+  background: #f6e7c1; color: #161830; border-color: #fde047;
+  box-shadow: 0 0 18px rgba(253, 224, 71, .35);
+}
+.mg-pq-banner-card {
+  position: relative;
+  flex: 1;
+  min-height: 290px;
+  max-height: 490px;
+  border-radius: 14px;
+  border: 2.5px solid rgba(246, 226, 172, .72);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(240px, 1.15fr);
+  align-items: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
+}
+.mg-pq-banner-card.is-skirk {
+  background: radial-gradient(circle at 72% 40%, #2a488c 0%, #141c45 55%, #0b0e24 100%);
+}
+.mg-pq-banner-card.is-std {
+  background: radial-gradient(circle at 72% 40%, #4b3886 0%, #211d4c 55%, #12102c 100%);
+}
+.mg-pq-banner-info {
+  position: relative; z-index: 3;
+  padding: clamp(22px, 3vw, 40px);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.mg-pq-banner-tag {
+  display: inline-flex; align-self: flex-start;
+  padding: 3px 10px; border-radius: 4px;
+  font-family: ui-monospace, monospace; font-size: 10px; font-weight: 900; letter-spacing: .14em;
+  background: #38bdf8; color: #081224;
+}
+.mg-pq-banner-card.is-std .mg-pq-banner-tag { background: #c084fc; color: #160a28; }
+.mg-pq-banner-info h2 {
+  margin: 0; font-size: clamp(1.8rem, 3.6vw, 2.9rem); line-height: 1.02; color: #ffffff;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, .55);
+}
+.mg-pq-banner-info p {
+  margin: 0; max-width: 44ch;
+  font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13px; line-height: 1.5; color: #d8e4ff;
+}
+.mg-pq-banner-rateup {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px;
+}
+.mg-pq-ratechip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 9px 3px 3px;
+  background: rgba(12, 16, 38, .72);
+  border: 1.5px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  font-family: ui-sans-serif, sans-serif; font-size: 11px; font-weight: 700; color: #fff;
+}
+.mg-pq-ratechip.is-5 { border-color: #fde047; color: #fef08a; }
+.mg-pq-ratechip img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; background: #1c244c; }
+.mg-pq-banner-art {
+  position: relative; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.mg-pq-banner-art img.is-main {
+  max-height: 112%; max-width: 112%; object-fit: contain;
+  filter: drop-shadow(0 18px 38px rgba(0, 0, 0, .55));
+}
+.mg-pq-banner-trio {
+  display: flex; align-items: flex-end; justify-content: center; gap: -18px; height: 95%;
+}
+.mg-pq-banner-trio img {
+  height: 86%; max-width: 38%; object-fit: contain;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .55));
+}
+.mg-pq-wish-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+}
+.mg-pq-pity {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  font-family: ui-monospace, monospace; font-size: 11.5px; color: #cbd8f8;
+}
+.mg-pq-pity strong { color: #fde047; }
+.mg-pq-wish-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.mg-pq-pull-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 158px; padding: 9px 20px;
+  background: linear-gradient(180deg, #f8f1dd 0%, #e7d7b0 100%);
+  border: 2px solid #c9a962;
+  border-radius: 999px;
+  color: #362814;
+  font-family: Georgia, serif; font-size: 14px; font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, .35);
+  transition: transform .1s ease, filter .12s ease;
+}
+.mg-pq-pull-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.mg-pq-pull-btn small { font-family: ui-monospace, monospace; font-size: 10.5px; color: #70521a; }
+
+/* Wish shooting-star overlay & 10-pull reveal grid */
+.mg-pq-wish-fx {
+  position: absolute; inset: 0; z-index: 35;
+  background: #040610;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.mg-pq-wish-fx canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mg-pq-wish-skip {
+  position: absolute; top: 18px; right: 22px; z-index: 5;
+  padding: 7px 16px; border-radius: 999px;
+  background: rgba(255, 255, 255, .14); border: 1.5px solid rgba(255, 255, 255, .45);
+  color: #fff; font-family: ui-monospace, monospace; font-size: 12px; font-weight: 800; cursor: pointer;
+}
+.mg-pq-reveal-grid {
+  position: relative; z-index: 4;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 124px));
+  justify-content: center;
+  gap: 10px;
+  width: min(1080px, 95vw);
+  max-height: 70vh; overflow-y: auto;
+  padding: 8px;
+}
+.mg-pq-rcell {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  height: 210px; padding: 10px 6px 10px;
+  border-radius: 8px; overflow: hidden;
+  border: 2.5px solid #60a5fa;
+  background: linear-gradient(180deg, #1b2f5c 0%, #0e1834 100%);
+  text-align: center;
+  animation: pqPop .32s cubic-bezier(.18, .9, .32, 1.2) backwards;
+}
+.mg-pq-rcell.r4 {
+  border-color: #c084fc;
+  background: linear-gradient(180deg, #4c1d95 0%, #1c103b 100%);
+  box-shadow: 0 0 20px rgba(192, 132, 252, .45);
+}
+.mg-pq-rcell.r5 {
+  border-color: #fde047;
+  background: linear-gradient(180deg, #b4690e 0%, #3b1e06 100%);
+  box-shadow: 0 0 28px rgba(253, 224, 71, .72);
+}
+@keyframes pqPop {
+  from { opacity: 0; transform: translateY(18px) scale(.86); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.mg-pq-rcell img,
+.mg-pq-rcell canvas {
+  width: 82px; height: 96px; object-fit: contain;
+}
+.mg-pq-rcell canvas { image-rendering: pixelated; }
+.mg-pq-rcell__badge {
+  position: absolute; top: 5px; right: 5px;
+  padding: 1px 5px; border-radius: 3px;
+  background: #fde047; color: #1b1104;
+  font-family: ui-monospace, monospace; font-size: 8.5px; font-weight: 900;
+}
+.mg-pq-rcell__nm { font-size: 12px; font-weight: 800; color: #fff; line-height: 1.15; }
+.mg-pq-rcell__st { font-size: 11px; color: #fde047; letter-spacing: 1px; }
+
+/* ── "Assemble Your Build" Exact Saddle-Amber / Royal-Navy Bars (image-255!) ─ */
 .mg-pq-draft-bg {
-  background: rgba(11, 8, 28, .78);
+  background: rgba(11, 12, 34, .78);
+  padding: 20px;
 }
 .mg-pq-draft-box {
-  width: min(640px, 94vw);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.mg-pq-draft-title {
-  margin: 0 0 4px;
-  text-align: center;
-  font-family: Georgia, serif;
-  font-size: clamp(1.5rem, 3vw, 2.2rem);
-  color: #fde68a;
-  text-shadow: 0 3px 0 #16102c;
+  width: min(690px, 95vw);
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
 }
 .mg-pq-card {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  padding: 0;
-  border: 3px solid #0e0a20;
-  border-radius: 5px;
-  box-shadow: 0 5px 0 #090616;
-  overflow: hidden;
-  text-align: left;
-  cursor: pointer;
-  background: #1b285c;
-  transition: transform .1s ease, border-color .1s ease;
+  display: flex; flex-direction: column;
+  width: 100%; padding: 0;
+  border: 2px solid #0b1024;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .48);
+  overflow: hidden; text-align: left; cursor: pointer;
+  background: #1d356a;
+  transition: transform .11s ease, box-shadow .11s ease;
 }
 .mg-pq-card:hover {
   transform: translateX(6px);
-  border-color: #fde047;
+  box-shadow: 0 0 0 2.5px #fde047, 0 10px 24px rgba(0, 0, 0, .55);
 }
 .mg-pq-card__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 7px 14px;
-  background: linear-gradient(180deg, #f2b749 0%, #d48c21 100%);
-  border-bottom: 2.5px solid #2b1804;
-  color: #1c1104;
-  font-family: Georgia, serif;
-  font-size: 16px;
-  font-weight: 900;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 14px;
+  background: #a45b17;
+  color: #ffffff;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 20px; font-weight: 900;
+  text-shadow: -2px -2px 0 #1b1006, 2px -2px 0 #1b1006, -2px 2px 0 #1b1006, 2px 2px 0 #1b1006;
 }
 .mg-pq-card__key {
-  padding: 1px 6px;
-  background: #1c1104;
+  padding: 2px 7px;
+  background: rgba(16, 10, 4, .7);
   color: #fde68a;
-  font-family: 'Courier New', monospace;
-  font-size: 11px;
-  font-weight: 900;
-  border-radius: 3px;
+  font-family: ui-monospace, monospace; font-size: 11px; font-weight: 900;
+  text-shadow: none; border-radius: 3px;
 }
 .mg-pq-card__body {
   display: grid;
-  grid-template-columns: 54px minmax(0, 1fr);
-  align-items: center;
+  grid-template-columns: 74px minmax(0, 1fr);
+  align-items: start;
   gap: 14px;
-  padding: 11px 14px;
-  background: linear-gradient(180deg, #213270 0%, #16214f 100%);
-  color: #e9f0ff;
+  padding: 10px 14px 10px 10px;
+  background: #1d356a;
+  color: #ffffff;
 }
+.mg-pq-card__left { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
 .mg-pq-card__ico {
-  width: 52px;
-  height: 52px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #10183c;
-  border: 2px solid #8ea6e6;
-  border-radius: 4px;
+  width: 60px; height: 60px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(9, 18, 44, .45);
 }
-.mg-pq-card__ico canvas { width: 40px; height: 40px; image-rendering: pixelated; }
+.mg-pq-card__ico canvas { width: 54px; height: 54px; image-rendering: pixelated; }
 .mg-pq-card__desc {
-  font-size: 12.5px;
-  line-height: 1.4;
-  color: #dce6ff;
+  font-family: Georgia, serif;
+  font-size: 15px; font-weight: 700; line-height: 1.38;
+  color: #ffffff; padding-top: 2px;
 }
-.mg-pq-pips {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: 7px;
-}
+.mg-pq-pips { display: flex; align-items: center; gap: 3px; }
 .mg-pq-pip {
-  width: 14px;
-  height: 7px;
-  background: #0d1433;
-  border: 1.5px solid #566cb0;
-  border-radius: 1px;
+  width: 9px; height: 9px;
+  background: #0d2160;
+  border: 1.5px solid #f4d03f;
 }
-.mg-pq-pip.is-owned {
-  background: #38bdf8;
-  border-color: #bae6fd;
-}
-.mg-pq-pip.is-next {
-  background: #4ade80;
-  border-color: #dcfce7;
-  box-shadow: 0 0 6px rgba(74, 222, 128, .85);
-}
+.mg-pq-pip.is-owned { background: #22d3ee; border-color: #fde047; }
+.mg-pq-pip.is-next  { background: #22c55e; border-color: #fef08a; box-shadow: 0 0 6px #4ade80; }
 
 /* ── Deep Indigo Settings Drawer (matches image-259) ───────────────────────── */
 .mg-pq-settings-box {
-  width: min(520px, 94vw);
-  padding: 20px 22px;
-  background: linear-gradient(180deg, #24215a 0%, #17143c 100%);
+  width: min(530px, 94vw);
+  padding: 22px 24px;
+  background: linear-gradient(180deg, #252262 0%, #171440 100%);
   border: 3px solid #f4c44e;
-  border-radius: 6px;
-  box-shadow: 0 0 0 3px #0d0a22, 0 18px 42px rgba(0, 0, 0, .65);
+  border-radius: 8px;
+  box-shadow: 0 0 0 3px #0c0922, 0 20px 48px rgba(0, 0, 0, .65);
   color: #f7f2dc;
+  font-family: ui-sans-serif, system-ui, sans-serif;
 }
 .mg-pq-settings-box h3 {
-  margin: 0 0 14px;
-  font-family: Georgia, serif;
-  font-size: 24px;
-  color: #fde68a;
-  border-bottom: 2px solid rgba(244, 196, 78, .35);
-  padding-bottom: 8px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  margin: 0 0 14px; font-family: Georgia, serif; font-size: 25px; color: #fde68a;
+  border-bottom: 2px solid rgba(244, 196, 78, .35); padding-bottom: 8px;
+  display: flex; justify-content: space-between; align-items: center;
 }
 .mg-pq-set-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 8px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, .1);
-  font-size: 13px;
-  font-weight: 700;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, .1);
+  font-size: 13px; font-weight: 700;
 }
-.mg-pq-set-row input[type="range"] {
-  width: 190px;
-  accent-color: #f4c44e;
-  cursor: pointer;
-}
-.mg-pq-set-row input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  accent-color: #f4c44e;
-  cursor: pointer;
-}
-.mg-pq-set-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 16px;
-}
+.mg-pq-set-row input[type="range"] { width: 190px; accent-color: #f4c44e; cursor: pointer; }
+.mg-pq-set-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: #f4c44e; cursor: pointer; }
+.mg-pq-set-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
 
-/* Pause & Result Card */
+/* Pause / Result Modal */
 .mg-pq-modal {
-  width: min(440px, 92vw);
-  padding: 24px;
+  width: min(460px, 92vw);
+  padding: 26px;
   background: linear-gradient(180deg, #241f57 0%, #151238 100%);
   border: 3px solid #f4c44e;
-  border-radius: 6px;
-  box-shadow: 0 8px 0 #090616;
+  border-radius: 8px;
+  box-shadow: 0 10px 0 rgba(9, 6, 22, .8);
   text-align: center;
 }
-.mg-pq-modal h2 {
-  margin: 0 0 8px;
-  font-family: Georgia, serif;
-  font-size: 28px;
-  color: #fde68a;
-}
+.mg-pq-modal h2 { margin: 0 0 10px; font-size: 28px; color: #fde68a; }
 .mg-pq-modal p {
-  margin: 0 0 16px;
-  font-size: 13px;
-  line-height: 1.5;
-  color: #dce4ff;
+  margin: 0 0 18px;
+  font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13.5px; line-height: 1.6; color: #dce4ff;
 }
-.mg-pq-btn-row {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
+.mg-pq-btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .mg-pq-btn {
   padding: 10px 18px;
   background: #f4c44e;
-  border: 2.5px solid #161028;
-  border-radius: 5px;
+  border: 2px solid #161028;
+  border-radius: 6px;
   box-shadow: 0 3px 0 #090616;
   color: #191104;
-  font: 900 12px/1 'Courier New', monospace;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  cursor: pointer;
+  font: 900 12px/1 ui-monospace, monospace;
+  letter-spacing: .08em; text-transform: uppercase; cursor: pointer;
 }
 .mg-pq-btn:hover { background: #ffe07c; }
 .mg-pq-btn.is-ghost {
   background: rgba(255, 255, 255, .1);
-  color: #fdf7e2;
-  border-color: rgba(244, 196, 78, .55);
+  color: #fdf7e2; border-color: rgba(244, 196, 78, .55);
 }
-.mg-pq-btn.is-ghost:hover { background: rgba(255, 255, 255, .18); }
+.mg-pq-btn.is-ghost:hover { background: rgba(255, 255, 255, .2); }
 
-@media (max-width: 900px) {
-  .mg-pq-title-screen { grid-template-columns: 1fr; text-align: center; }
-  .mg-pq-title-hero { align-items: center; }
-  .mg-pq-roster-cols { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-top: 20px; }
+@media (max-width: 980px) {
+  .mg-pq-region-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mg-pq-banner-card { grid-template-columns: 1fr; }
+  .mg-pq-banner-art { height: 200px; }
   .mg-pq-roster-foot { grid-template-columns: 1fr; }
+  .mg-pq-roster-port { display: none; }
   .mg-pq-roster-kit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 560px) {
-  .mg-pq-skill { width: 68px; }
-  .mg-pq-skill.is-burst { width: 74px; }
+@media (max-width: 620px) {
+  .mg-pq-region-grid { grid-template-columns: 1fr; }
+  .mg-pq-phone-tip { display: none; }
+  .mg-pq-skill { width: 70px; }
+  .mg-pq-skill.is-burst { width: 76px; }
+}
+
+/* PR #65 finishing pass: robust art fallback, readable roster footer, save UI,
+   cinematic wish reveal, and responsive title/region presentation. */
+.mg-pq-root .mg-img-loading { opacity: 0; }
+.mg-pq-root .mg-img-failed { display: none !important; opacity: 0 !important; }
+.mg-pq-art-image { transition: opacity .28s ease, transform .35s ease; }
+.mg-pq-title-foot__left,
+.mg-pq-title-foot__right {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.mg-pq-title-foot__right { justify-content: flex-end; }
+.mg-pq-title-foot__left { max-width: 60%; }
+.mg-pq-title-foot .mg-pq-disc { box-shadow: 0 2px 8px rgba(20, 12, 50, .15); }
+.mg-pq-title-right { max-width: 58%; }
+.mg-pq-phone-tip { margin-right: clamp(22px, 4vw, 52px); }
+.mg-pq-title-top { pointer-events: none; }
+.mg-pq-title-top > * { pointer-events: auto; }
+.mg-pq-primo-pill { font-variant-numeric: tabular-nums; }
+.mg-pq-primo-pill strong { font-size: 14px; }
+.mg-pq-logo-paimon { image-rendering: pixelated; }
+.mg-pq-rcard__bg.mg-img-failed { display: none !important; }
+.mg-pq-rcard h3 { color: #fff; font-family: Georgia, 'Times New Roman', serif; }
+.mg-pq-rcard__body { text-shadow: 0 2px 4px rgba(0, 0, 0, .58); }
+.mg-pq-region-grid { padding-block: 8px; }
+.mg-pq-roster-screen { min-height: 0; }
+.mg-pq-roster-scroll { min-height: 0; }
+.mg-pq-hcol__top {
+  z-index: 1;
+  padding: 2px 3px;
+  background: rgba(15, 22, 44, .24);
+  border-radius: 3px;
+  color: #fff;
+  text-shadow: 0 1px 2px #111;
+}
+.mg-pq-hcol__const {
+  z-index: 1;
+  min-width: 38px;
+  border: 1px solid rgba(255, 234, 140, .74);
+  font-size: 8.5px;
+  text-align: center;
+}
+.mg-pq-hcol__name { max-width: 100%; }
+.mg-pq-hcol.is-locked::after {
+  content: 'WISH TO UNLOCK';
+  position: absolute;
+  left: 4px; right: 4px; top: 48%;
+  transform: translateY(-50%);
+  padding: 4px 2px;
+  background: rgba(12, 16, 34, .78);
+  border: 1px solid rgba(255, 244, 198, .65);
+  border-radius: 4px;
+  color: #fff3c4;
+  font: 900 8px/1.1 ui-monospace, monospace;
+  text-align: center;
+  z-index: 3;
+  pointer-events: none;
+}
+.mg-pq-roster-foot {
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+}
+.mg-pq-roster-port {
+  position: relative;
+  width: 60px; height: 60px;
+}
+.mg-pq-roster-port canvas,
+.mg-pq-roster-port img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.mg-pq-roster-port canvas { image-rendering: pixelated; object-fit: contain; }
+.mg-pq-roster-art { z-index: 1; }
+.mg-pq-roster-detail { min-width: 0; }
+.mg-pq-roster-detail__head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  flex-wrap: wrap; margin-bottom: 7px;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+.mg-pq-roster-detail__head strong { color: #fff4c6; font-size: 19px; }
+.mg-pq-roster-detail__head span {
+  color: #c5d7ff; font: 800 10px/1.3 ui-monospace, monospace;
+}
+.mg-pq-roster-kit div { min-height: 49px; }
+.mg-pq-roster-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.mg-pq-roster-actions .mg-pq-btn { padding: 9px 12px; font-size: 10px; }
+.mg-pq-roster-actions .mg-pq-btn[disabled] { opacity: .45; cursor: not-allowed; }
+.mg-pq-banner-art img.is-main { z-index: 2; }
+.mg-pq-banner-trio { gap: 0; }
+.mg-pq-banner-trio img { margin-inline: -12px; }
+.mg-pq-ratechip { min-height: 30px; }
+.mg-pq-ratechip img { display: block; flex: 0 0 24px; }
+.mg-pq-pull-btn[disabled] { opacity: .42; cursor: not-allowed; filter: grayscale(.4); }
+.mg-pq-pity { align-items: center; }
+.mg-pq-pity span { padding: 4px 8px; border: 1px solid rgba(255, 255, 255, .1); border-radius: 999px; background: rgba(0, 0, 0, .17); }
+.mg-pq-wish-reveal-head {
+  position: relative; z-index: 4;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: min(1080px, 95vw); padding: 8px 10px;
+  color: #fff; font-family: ui-monospace, monospace; font-size: 12px;
+}
+.mg-pq-wish-reveal-head h2 { margin: 0; color: #fff0ad; font: 900 24px Georgia, serif; }
+.mg-pq-wish-fx [hidden],
+.mg-pq-reveal-grid[hidden],
+.mg-pq-wish-reveal-head[hidden] { display: none !important; }
+.mg-pq-wish-fx [data-wfx="close"] { position: relative; z-index: 5; margin-top: 8px; }
+.mg-pq-wish-fx canvas { transition: opacity .3s ease; }
+.mg-pq-rcell img { border-radius: 3px; }
+.mg-pq-bossbar__ico { object-fit: contain; image-rendering: pixelated; background: #14071d; }
+
+@media (max-width: 980px) {
+  .mg-pq-roster-foot { grid-template-columns: 56px minmax(0, 1fr); }
+  .mg-pq-roster-port { width: 54px; height: 54px; }
+  .mg-pq-roster-actions { grid-column: 1 / -1; justify-content: flex-end; }
+  .mg-pq-title-right { width: 63%; max-width: 63%; }
+  .mg-pq-title-foot__left { max-width: 100%; }
+}
+@media (max-width: 620px) {
+  .mg-pq-title-right {
+    top: 72px; width: 100%; max-width: 100%;
+    justify-content: flex-start; gap: 10px; padding-top: 14px;
+  }
+  .mg-pq-title-sil-wrap, .mg-pq-sil-wrap { opacity: .42; left: -30%; width: 92%; }
+  .mg-pq-logo-lockup { padding-right: 18px; }
+  .mg-pq-menu { gap: 5px; }
+  .mg-pq-menu-btn { width: 216px; min-height: 40px; padding-block: 7px; font-size: 16px; }
+  .mg-pq-menu-btn:hover { width: 230px; }
+  .mg-pq-phone-tip { margin-right: 18px; font-size: 10px; }
+  .mg-pq-title-foot { left: 10px; right: 10px; bottom: 7px; gap: 6px; }
+  .mg-pq-title-foot__left, .mg-pq-title-foot__right { gap: 4px; }
+  .mg-pq-title-foot__left { max-width: 100%; }
+  .mg-pq-title-foot .mg-pq-disc { font-size: 8px; padding: 2px 6px; }
+  .mg-pq-save-btn { font-size: 9px; padding: 5px 8px; }
+  .mg-pq-roster-foot { grid-template-columns: 1fr; }
+  .mg-pq-roster-port { display: none; }
+  .mg-pq-roster-kit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mg-pq-roster-actions { grid-column: auto; }
+  .mg-pq-wish-reveal-head { align-items: flex-start; flex-direction: column; }
 }

@@ -12496,10 +12496,15 @@
     // Resilient images for namecard & splash artwork
     ['skirk-nc-img', 'skirk-splash-img'].forEach((id) => {
       const im = $(id);
-      if (!im) return;
+      if (!im || im.dataset.skirkLoadBound) return;
+      im.dataset.skirkLoadBound = '1';
+      im.addEventListener('load', () => { im.classList.remove('is-image-loading'); im.classList.add('is-image-loaded'); });
+      im.addEventListener('error', () => im.classList.add('is-image-loading'));
+      if (im.complete && im.naturalWidth > 0) im.classList.add('is-image-loaded');
+      else im.classList.add('is-image-loading');
       const urls = [im.getAttribute('src'), ...(im.getAttribute('data-fallbacks') || '').split('|')].filter(Boolean);
       if (typeof loadImgWithFallbacks === 'function' && urls.length > 1) {
-        loadImgWithFallbacks(im, urls);
+        loadImgWithFallbacks(im, urls, () => { im.classList.remove('is-image-loading'); im.classList.add('is-image-failed'); im.hidden = true; });
       }
     });
 
