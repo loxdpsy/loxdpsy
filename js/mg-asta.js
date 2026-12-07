@@ -41,11 +41,65 @@
     ]
   };
 
+  // PR #64: Hand-crafted pure SVG Anti-Magic Swords (zero rectangular screenshot background!)
+  function swordSvg(id, union = false) {
+    const edge = union ? '#fde047' : '#ff3238';
+    const vein = union ? '#fff3a8' : '#ff555b';
+    const aura = union ? 'rgba(253,224,71,.65)' : 'rgba(255,42,48,.65)';
+    if (id === 'dweller') {
+      return `<svg viewBox="0 0 120 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><linearGradient id="bc-dw-${union?1:0}" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#19161b"/><stop offset="50%" stop-color="#3a333d"/><stop offset="100%" stop-color="#120f14"/></linearGradient></defs>
+        <path d="M60 12 L84 48 L80 226 L40 226 L36 48 Z" fill="url(#bc-dw-${union?1:0})" stroke="${edge}" stroke-width="2.6"/>
+        <path d="M60 28 L68 54 L65 216 L55 216 L52 54 Z" fill="#0d0a0f"/>
+        <circle cx="60" cy="86" r="5" fill="${vein}"/><circle cx="60" cy="118" r="4" fill="${vein}"/><circle cx="60" cy="150" r="5" fill="${vein}"/><circle cx="60" cy="182" r="4" fill="${vein}"/>
+        <path d="M22 224 L42 214 L78 214 L98 224 L92 242 L28 242 Z" fill="#20181f" stroke="#d8a94c" stroke-width="2.4"/>
+        <polygon points="60,217 69,228 60,239 51,228" fill="${edge}"/>
+        <rect x="52" y="242" width="16" height="62" rx="3" fill="#181216" stroke="#6b5642" stroke-width="1.6"/>
+        <path d="M52 252 L68 260 M52 266 L68 274 M52 280 L68 288 M52 294 L68 302" stroke="${edge}" stroke-width="1.8" opacity=".7"/>
+        <polygon points="60,302 74,316 60,332 46,316" fill="#2a2026" stroke="#d8a94c" stroke-width="2"/>
+      </svg>`;
+    }
+    if (id === 'destroyer') {
+      return `<svg viewBox="0 0 120 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M60 8 L94 64 L88 222 L32 222 L26 64 Z" fill="#181519" stroke="${edge}" stroke-width="2.8"/>
+        <path d="M36 68 L60 26 L84 68 L76 164 L44 164 Z" fill="#2a252c"/>
+        <circle cx="60" cy="190" r="14" fill="#0a0507" stroke="${vein}" stroke-width="3"/>
+        <path d="M16 210 L40 220 L80 220 L104 210 L96 244 L24 244 Z" fill="#161215" stroke="${edge}" stroke-width="2.4"/>
+        <rect x="51" y="244" width="18" height="64" rx="2" fill="#1b1417" stroke="#473c41" stroke-width="1.6"/>
+        <circle cx="60" cy="318" r="12" fill="#181316" stroke="${edge}" stroke-width="2.4"/>
+      </svg>`;
+    }
+    if (id === 'slasher') {
+      return `<svg viewBox="0 0 120 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M68 10 Q86 116 68 232 L54 232 Q66 122 55 24 Z" fill="#100d11" stroke="${edge}" stroke-width="2.2"/>
+        <path d="M67 16 Q82 118 66 230" fill="none" stroke="${vein}" stroke-width="3.2" stroke-linecap="round"/>
+        <ellipse cx="61" cy="234" rx="26" ry="7" fill="#1e1714" stroke="#e4bc5c" stroke-width="2.4"/>
+        <rect x="54" y="240" width="14" height="82" rx="3" fill="#150d10" stroke="#3a2a2e" stroke-width="1.4"/>
+        <path d="M54 248 L68 256 L54 264 L68 272 L54 280 L68 288 L54 296 L68 304 L54 312" fill="none" stroke="${edge}" stroke-width="2.2"/>
+        <rect x="52" y="321" width="18" height="10" rx="2" fill="#291f18" stroke="#e4bc5c" stroke-width="1.8"/>
+      </svg>`;
+    }
+    // Default: colossal Demon-Slayer Greatsword
+    return `<svg viewBox="0 0 140 350" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs><linearGradient id="bc-sl-${union?1:0}" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#110e12"/><stop offset="48%" stop-color="#2c272e"/><stop offset="100%" stop-color="#0d0a0e"/></linearGradient></defs>
+      <path d="M70 8 L112 58 L108 108 L102 114 L109 122 L106 232 L34 232 L31 154 L38 148 L30 140 L28 58 Z" fill="url(#bc-sl-${union?1:0})" stroke="${edge}" stroke-width="3"/>
+      <polygon points="70,18 98,60 94,226 46,226 42,60" fill="#19151b"/>
+      <path d="M70 28 L70 222" stroke="#080609" stroke-width="8"/>
+      <path d="M70 36 L70 218" stroke="${aura}" stroke-width="2.2" stroke-dasharray="18 8"/>
+      <path d="M44 92 L58 104 M96 132 L82 142 M46 178 L62 186" stroke="${vein}" stroke-width="2" opacity=".78"/>
+      <path d="M18 228 L34 220 L106 220 L122 228 L118 248 L22 248 Z" fill="#151115" stroke="${edge}" stroke-width="2.6"/>
+      <path d="M70 226 L79 235 L70 244 L61 235 Z" fill="${vein}"/>
+      <rect x="60" y="248" width="20" height="68" rx="3" fill="#1b1416" stroke="#3c3035" stroke-width="1.6"/>
+      <path d="M60 258 L80 266 M60 272 L80 280 M60 286 L80 294 M60 300 L80 308" stroke="${edge}" stroke-width="2.2" opacity=".82"/>
+      <polygon points="70,314 88,330 70,346 52,330" fill="#1b1518" stroke="${edge}" stroke-width="2.4"/>
+    </svg>`;
+  }
+
   const SWORDS = [
-    { id: 'slayer', name: 'Demon-Slayer', sub: 'WIDE DEFLECT', window: 2.6, bonus: 1.0, col: 0xff2a30, img: BCW + 'a/a3/Demon-Slayer_Sword.png/revision/latest?cb=20171114151754' },
-    { id: 'dweller', name: 'Demon-Dweller', sub: 'BLACK SLASH +20%', window: 2.25, bonus: 1.2, col: 0xf59e0b, img: BCW + 'a/a7/Demon-Dweller_Sword.png/revision/latest?cb=20190312184206' },
-    { id: 'destroyer', name: 'Demon-Destroyer', sub: 'CAUSALITY +5-LEAF', window: 2.35, bonus: 1.12, col: 0xef4444, img: BCW + '2/2f/Demon-Destroyer_Sword.png/revision/latest/scale-to-width-down/1200?cb=20261024202226' },
-    { id: 'slasher', name: 'Demon-Slasher', sub: 'ZETTEN ×1.35', window: 2.05, bonus: 1.35, col: 0xd8b34c, img: BCW + '3/34/Demon-Slasher_Katana.png/revision/latest/scale-to-width-down/1200?cb=20210330141541' }
+    { id: 'slayer', name: 'Demon-Slayer', sub: 'WIDE DEFLECT', window: 2.6, bonus: 1.0, col: 0xff2a30 },
+    { id: 'dweller', name: 'Demon-Dweller', sub: 'BLACK SLASH +20%', window: 2.25, bonus: 1.2, col: 0xf59e0b },
+    { id: 'destroyer', name: 'Demon-Destroyer', sub: 'CAUSALITY +5-LEAF', window: 2.35, bonus: 1.12, col: 0xef4444 },
+    { id: 'slasher', name: 'Demon-Slasher', sub: 'ZETTEN ×1.35', window: 2.05, bonus: 1.35, col: 0xd8b34c }
   ];
 
   // PR #59: Exact live-verified Black Clover Wiki Dark Triad & Devil Boss renders for incoming spells!
@@ -76,14 +130,13 @@
     theme: 'asta',
     desktopOnly: false,
     useThree: false,
-    title: 'Anti-Magic Training Ground',
-    subtitle: '5-LEAF GRIMOIRE · SPADE KINGDOM & SHADOW PALACE · REAL JP VOICE',
+    title: 'Anti-Magic: Spell Deflect',
+    subtitle: '5-LEAF GRIMOIRE · ZETTEN PARRY ARENA · REAL JP VOICE',
     backLabel: 'BACK TO ASTA',
     loadingLabel: 'OPENING 5-LEAF GRIMOIRE...',
     backdrop: ART.spadeBg,
     modes: [
-      { id: 'deflect', label: 'Spell Deflect (Zetten)', icon: ART.astaThumb },
-      { id: 'meteor', label: 'Black Meteorite', icon: ART.liebeThumb }
+      { id: 'deflect', label: 'Spell Deflect (Zetten)', icon: ART.astaThumb }
     ],
     mount(ctx) {
       const { theater, viewport, threeKit } = ctx;
@@ -193,8 +246,12 @@
 
       const heroRig = hub.makeImg([ART.astaFull, ART.astaThumb], 'Asta', 'mg-bc-hero-rig');
       uiLayer.appendChild(heroRig);
-      // PR #59: Real equipped official Anti-Magic Sword floating beside Asta
-      const heldSword = hub.makeImg([SWORDS[0].img], SWORDS[0].name, 'mg-bc-held-sword');
+      // PR #64: Pure SVG sculpted Anti-Magic Sword floating beside Asta (no rectangular bg)
+      const heldSword = document.createElement('div');
+      heldSword.className = 'mg-bc-held-sword';
+      heldSword.dataset.sw = SWORDS[0].id;
+      heldSword.dataset.u = '0';
+      heldSword.innerHTML = swordSvg(SWORDS[0].id, false);
       uiLayer.appendChild(heldSword);
 
       // ── Three.js r160 3D Spade Kingdom Gothic Cathedral ────────────────────
@@ -341,7 +398,7 @@
 
       // ── Game State ─────────────────────────────────────────────────────────
       let W = 1280, H = 720;
-      let mode = ctx.mode || 'deflect';
+      let mode = 'deflect';
       let swordIdx = 0;
       let running = false, destroyed = false, rafId = 0;
       let lastTs = performance.now(), elapsed = 0;
@@ -385,39 +442,26 @@
 
       function syncHeroRig() {
         const sw = SWORDS[swordIdx] || SWORDS[0];
-        if (heldSword && heldSword.dataset.sw !== sw.id) {
+        const uFlag = unionTimer > 0 ? '1' : '0';
+        if (heldSword && (heldSword.dataset.sw !== sw.id || heldSword.dataset.u !== uFlag)) {
           heldSword.dataset.sw = sw.id;
-          heldSword.src = sw.img;
-          heldSword.alt = sw.name;
+          heldSword.dataset.u = uFlag;
+          heldSword.innerHTML = swordSvg(sw.id, unionTimer > 0);
         }
-        if (mode === 'deflect') {
-          const pct = playerLane === 0 ? 28 : (playerLane === 2 ? 72 : 50);
-          heroRig.style.left = `${pct}%`;
-          heroRig.style.bottom = '16px';
-          heroRig.style.height = 'clamp(145px, 26vh, 240px)';
-          heroRig.style.transform = `translateX(-50%)`;
-          heroRig.src = unionTimer > 0 ? ART.blackAsta : ART.astaFull;
-          if (heldSword) {
-            const ang = playerLane === 0 ? -42 : (playerLane === 2 ? 42 : -14);
-            heldSword.style.left = `calc(${pct}% + ${playerLane === 0 ? -74 : 74}px)`;
-            heldSword.style.bottom = '112px';
-            heldSword.style.transform = `translateX(-50%) rotate(${ang}deg)`;
-            heldSword.style.opacity = '0.96';
-          }
-        } else {
-          const p = proj(flyerX, flyerY, 5.2) || { x: W * 0.5, y: H * 0.6 };
-          heroRig.style.left = `${p.x}px`;
-          heroRig.style.bottom = `${Math.max(48, H - p.y - 68)}px`;
-          heroRig.style.height = homing ? 'clamp(132px, 21vh, 195px)' : 'clamp(120px, 19vh, 178px)';
-          const tiltDeg = Math.max(-28, Math.min(28, flyerTilt * 11));
-          heroRig.style.transform = `translateX(-50%) rotate(${tiltDeg.toFixed(1)}deg) scale(${homing ? 1.12 : 1})`;
-          heroRig.src = (unionTimer > 0 || homing) ? ART.blackAsta : ART.astaFull;
-          if (heldSword) {
-            heldSword.style.left = `${p.x}px`;
-            heldSword.style.bottom = `${Math.max(24, H - p.y - 84)}px`;
-            heldSword.style.transform = `translateX(-50%) rotate(${(tiltDeg + 88).toFixed(1)}deg)`;
-            heldSword.style.opacity = '0.92';
-          }
+        if (heldSword) heldSword.classList.toggle('is-union', unionTimer > 0);
+        const pct = playerLane === 0 ? 28 : (playerLane === 2 ? 72 : 50);
+        heroRig.style.left = `${pct}%`;
+        heroRig.style.bottom = '16px';
+        heroRig.style.height = 'clamp(145px, 26vh, 240px)';
+        heroRig.style.transform = `translateX(-50%)`;
+        heroRig.src = unionTimer > 0 ? ART.blackAsta : ART.astaFull;
+        if (heldSword) {
+          const ang = playerLane === 0 ? -36 : (playerLane === 2 ? 36 : -14);
+          heldSword.style.left = `calc(${pct}% + ${playerLane === 0 ? -78 : 78}px)`;
+          heldSword.style.bottom = '74px';
+          heldSword.style.setProperty('--bc-sw-ang', `${ang * -1.45}deg`);
+          heldSword.style.transform = `translateX(-50%) rotate(${ang}deg)`;
+          heldSword.style.opacity = '1';
         }
       }
 
@@ -485,7 +529,10 @@
             const b = document.createElement('button');
             b.type = 'button';
             b.className = 'mg-bc-sword-btn' + (i === swordIdx ? ' is-active' : '');
-            b.appendChild(hub.makeImg([sw.img, ART.astaThumb], sw.name));
+            const ico = document.createElement('div');
+            ico.className = 'mg-bc-sword-ico';
+            ico.innerHTML = swordSvg(sw.id, false);
+            b.appendChild(ico);
             const st = document.createElement('strong'); st.textContent = sw.name;
             const sm = document.createElement('small'); sm.textContent = sw.sub;
             b.append(st, sm);
@@ -644,6 +691,12 @@
         void heroRig.offsetWidth;
         heroRig.classList.add(cls);
         setTimeout(() => heroRig.classList.remove(cls), 140);
+        if (heldSword) {
+          heldSword.classList.remove('is-swing');
+          void heldSword.offsetWidth;
+          heldSword.classList.add('is-swing');
+          setTimeout(() => heldSword.classList.remove('is-swing'), 150);
+        }
         syncHeroRig();
 
         const b = lanesBar.querySelector(`[data-lane="${lane}"]`);
@@ -902,16 +955,70 @@
           fx.stroke();
         }
 
-        if (mode === 'deflect') {
-          for (let i = 0; i < 3; i++) {
-            const lx = (i - 1) * 3.8;
-            const pFar = proj(lx, 0, -40), pNear = proj(lx, 0, 7.5), pPad = proj(lx, 0, 4.6);
-            if (!pFar || !pNear || !pPad) continue;
-            fx.strokeStyle = 'rgba(255,48,54,.45)'; fx.lineWidth = 2;
-            fx.beginPath(); fx.moveTo(pFar.x, pFar.y); fx.lineTo(pNear.x, pNear.y); fx.stroke();
-            fx.strokeStyle = '#f4d03f'; fx.lineWidth = 3.5;
-            fx.beginPath(); fx.ellipse(pPad.x, pPad.y, pPad.s * 1.25, pPad.s * 0.42, 0, 0, Math.PI * 2); fx.stroke();
+        // PR #64: Runic 5-Leaf Grimoire floor lanes & rotating Zetten parry circles
+        const laneKeys = ['A', 'S', 'D'];
+        for (let i = 0; i < 3; i++) {
+          const lx = (i - 1) * 3.8;
+          const pFar = proj(lx, 0, -40), pNear = proj(lx, 0, 7.8), pPad = proj(lx, 0, 4.6);
+          if (!pFar || !pNear || !pPad) continue;
+          const active = playerLane === i;
+          const lwFar = Math.max(4, pFar.s * 0.55), lwNear = Math.max(24, pNear.s * 1.12);
+          const railGrad = fx.createLinearGradient(0, pFar.y, 0, pNear.y);
+          railGrad.addColorStop(0, 'rgba(20,4,8,0)');
+          railGrad.addColorStop(0.55, active ? 'rgba(255,42,48,.16)' : 'rgba(130,22,34,.08)');
+          railGrad.addColorStop(1, active ? 'rgba(255,42,48,.34)' : 'rgba(90,14,24,.18)');
+          fx.fillStyle = railGrad;
+          fx.beginPath();
+          fx.moveTo(pFar.x - lwFar, pFar.y); fx.lineTo(pFar.x + lwFar, pFar.y);
+          fx.lineTo(pNear.x + lwNear, pNear.y); fx.lineTo(pNear.x - lwNear, pNear.y);
+          fx.closePath(); fx.fill();
+
+          fx.strokeStyle = active ? (unionTimer > 0 ? 'rgba(253,224,71,.78)' : 'rgba(255,62,68,.78)') : 'rgba(255,48,54,.28)';
+          fx.lineWidth = active ? 2 : 1.2;
+          fx.beginPath();
+          fx.moveTo(pFar.x - lwFar, pFar.y); fx.lineTo(pNear.x - lwNear, pNear.y);
+          fx.moveTo(pFar.x + lwFar, pFar.y); fx.lineTo(pNear.x + lwNear, pNear.y);
+          fx.stroke();
+
+          // Perspective spinning Grimoire magic circle on parry line
+          const rx = pPad.s * (active ? 1.38 : 1.18);
+          const ry = pPad.s * (active ? 0.44 : 0.36);
+          fx.save();
+          fx.translate(pPad.x, pPad.y);
+          const glow = fx.createRadialGradient(0, 0, rx * 0.1, 0, 0, rx * 1.25);
+          glow.addColorStop(0, active ? (unionTimer > 0 ? 'rgba(253,224,71,.38)' : 'rgba(255,42,48,.36)') : 'rgba(255,42,48,.12)');
+          glow.addColorStop(1, 'rgba(0,0,0,0)');
+          fx.fillStyle = glow;
+          fx.beginPath(); fx.ellipse(0, 0, rx * 1.25, ry * 1.25, 0, 0, Math.PI * 2); fx.fill();
+
+          fx.scale(1, ry / Math.max(1, rx));
+          const rot = elapsed * (active ? 2.1 : 0.7) * (i === 1 ? -1 : 1);
+          const ringCol = active ? (unionTimer > 0 ? '#fde047' : '#ff4d52') : 'rgba(244,208,63,.55)';
+          fx.strokeStyle = ringCol;
+          fx.lineWidth = active ? 4.2 : 2.6;
+          fx.beginPath(); fx.arc(0, 0, rx, 0, Math.PI * 2); fx.stroke();
+
+          fx.setLineDash([12, 8]);
+          fx.lineWidth = 2.2;
+          fx.beginPath(); fx.arc(0, 0, rx * 0.8, rot, rot + Math.PI * 2); fx.stroke();
+          fx.setLineDash([]);
+
+          // 5-pointed anti-magic star inside seal
+          fx.strokeStyle = active ? 'rgba(255,235,175,.82)' : 'rgba(255,82,88,.36)';
+          fx.lineWidth = 1.9;
+          fx.beginPath();
+          for (let k = 0; k <= 5; k++) {
+            const a = rot * 0.7 + (k * 4 * Math.PI) / 5;
+            const sx = Math.cos(a) * rx * 0.72, sy = Math.sin(a) * rx * 0.72;
+            if (k === 0) fx.moveTo(sx, sy); else fx.lineTo(sx, sy);
           }
+          fx.stroke();
+          fx.restore();
+
+          fx.fillStyle = active ? '#fff4d4' : 'rgba(255,255,255,.52)';
+          fx.font = `800 ${Math.max(11, Math.round(pPad.s * 0.28))}px ui-monospace, monospace`;
+          fx.textAlign = 'center';
+          fx.fillText(laneKeys[i], pPad.x, pPad.y + ry + 16);
         }
       }
 
@@ -984,16 +1091,60 @@
                   s.el.classList.toggle('is-reflected', !!s.reflected);
                 }
                 if (!renderer) {
-                  fx.fillStyle = s.reflected ? '#140406' : s.spec.hex;
-                  fx.beginPath(); fx.arc(pp.x, pp.y, rad, 0, Math.PI * 2); fx.fill();
-                  fx.strokeStyle = '#ffffff'; fx.lineWidth = 2;
-                  fx.stroke();
+                  // PR #64: Layered plasma spell orb + comet trail + spinning rune cross
+                  const pTail = proj((s.lane - 1) * 3.8, 1.35, s.z - (s.reflected ? -5.5 : 5.5));
+                  if (pTail) {
+                    const tg = fx.createLinearGradient(pTail.x, pTail.y, pp.x, pp.y);
+                    tg.addColorStop(0, 'rgba(0,0,0,0)');
+                    tg.addColorStop(1, s.reflected ? 'rgba(255,34,42,.72)' : s.spec.glow);
+                    fx.strokeStyle = tg;
+                    fx.lineWidth = Math.max(4, rad * 1.15);
+                    fx.lineCap = 'round';
+                    fx.beginPath(); fx.moveTo(pTail.x, pTail.y); fx.lineTo(pp.x, pp.y); fx.stroke();
+                  }
+                  const auraG = fx.createRadialGradient(pp.x, pp.y, rad * 0.15, pp.x, pp.y, rad * 1.75);
+                  auraG.addColorStop(0, s.reflected ? '#1a0206' : '#ffffff');
+                  auraG.addColorStop(0.32, s.reflected ? '#ff242c' : s.spec.hex);
+                  auraG.addColorStop(0.68, s.reflected ? 'rgba(255,24,36,.35)' : s.spec.glow);
+                  auraG.addColorStop(1, 'rgba(0,0,0,0)');
+                  fx.fillStyle = auraG;
+                  fx.beginPath(); fx.arc(pp.x, pp.y, rad * 1.75, 0, Math.PI * 2); fx.fill();
+
+                  fx.save();
+                  fx.translate(pp.x, pp.y);
+                  fx.rotate(elapsed * (s.reflected ? -10 : 5) + i);
+                  fx.strokeStyle = s.reflected ? '#ff4248' : 'rgba(255,255,255,.88)';
+                  fx.lineWidth = Math.max(1.5, rad * 0.08);
+                  fx.setLineDash([Math.max(4, rad * 0.35), Math.max(3, rad * 0.2)]);
+                  fx.beginPath(); fx.arc(0, 0, rad * 1.16, 0, Math.PI * 2); fx.stroke();
+                  fx.setLineDash([]);
+                  for (let sp = 0; sp < 4; sp++) {
+                    const a = (sp * Math.PI) / 2;
+                    fx.beginPath();
+                    fx.moveTo(Math.cos(a) * rad * 0.85, Math.sin(a) * rad * 0.85);
+                    fx.lineTo(Math.cos(a) * rad * 1.42, Math.sin(a) * rad * 1.42);
+                    fx.stroke();
+                  }
+                  fx.restore();
                 }
                 const inWin = !s.reflected && Math.abs(s.z - 4.6) < 2.6;
                 if (inWin) {
-                  fx.strokeStyle = Math.abs(s.z - 4.6) < 1.0 ? '#fde047' : '#ff4d52';
-                  fx.lineWidth = 3.5;
-                  fx.beginPath(); fx.arc(pp.x, pp.y, rad * 1.48, 0, Math.PI * 2); fx.stroke();
+                  const perfect = Math.abs(s.z - 4.6) < 1.0;
+                  fx.save();
+                  fx.translate(pp.x, pp.y);
+                  fx.rotate(-elapsed * 4.5);
+                  fx.strokeStyle = perfect ? '#fde047' : '#ff4d52';
+                  fx.lineWidth = perfect ? 4 : 2.8;
+                  const rr = rad * (perfect ? 1.56 : 1.72);
+                  fx.beginPath(); fx.arc(0, 0, rr, 0, Math.PI * 2); fx.stroke();
+                  for (let k = 0; k < 4; k++) {
+                    const a = (k * Math.PI) / 2;
+                    fx.beginPath();
+                    fx.moveTo(Math.cos(a) * (rr - 6), Math.sin(a) * (rr - 6));
+                    fx.lineTo(Math.cos(a) * (rr + 8), Math.sin(a) * (rr + 8));
+                    fx.stroke();
+                  }
+                  fx.restore();
                 }
               }
 
@@ -1202,11 +1353,11 @@
       rafId = requestAnimationFrame(tick);
 
       return {
-        setMode(next) {
-          mode = next;
+        setMode() {
+          mode = 'deflect';
           running = false;
           unionTimer = 0;
-          setAstaStageArt(next);
+          setAstaStageArt('deflect');
           updateAstaLevel(true);
           clearEntities();
           configureModeChrome();

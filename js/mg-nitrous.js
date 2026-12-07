@@ -25,16 +25,15 @@
   const SHOP_SHARE = 'https://dontoliver.com/cdn/shop/files/nitrous_share_image.jpg?v=1794953949&width=1200';
   const PORSCHE_GLB_REL = 'assets/models/porsche-911.glb';
 
-  // Official Don Toliver #dontoliver playable YouTube track deck (matches DT_VIDEOS in js/nitrous.js)
+  // PR #64: Official NITROUS-album-only YouTube track deck (excludes non-NITROUS E85/OCTANE!)
   const DEFAULT_TRACKS = [
     { key: 'centerstage', id: 'N-qwhKyLDUc', num: '01', title: 'CENTERSTAGE',         sub: 'NITROUS · OFFICIAL' },
     { key: 'party',       id: 'fPmllLdiZCQ', num: '10', title: 'PARTY WITH THE BOYS', sub: 'NITROUS · OFFICIAL' },
-    { key: 'vis1',        id: 'BfYd7ZEszDQ', num: '02', title: 'NITROUS VISUAL I',    sub: 'DON TOLIVER · 2026' },
-    { key: 'vis2',        id: 'x5ECN1F3d6U', num: '05', title: 'NITROUS VISUAL II',   sub: 'DON TOLIVER · 2026' },
-    { key: 'e85',         id: 'rVD-zV6ctoM', num: '08', title: 'E85',                 sub: 'DON TOLIVER · OFFICIAL' }
+    { key: 'vis1',        id: 'BfYd7ZEszDQ', num: '02', title: 'VOGUE // VISUAL I',   sub: 'NITROUS · 2026' },
+    { key: 'vis2',        id: 'x5ECN1F3d6U', num: '05', title: 'MSG // VISUAL II',    sub: 'NITROUS · 2026' }
   ];
 
-  // Official 16-track NITROUS album highway disc pickups (Stuttgart -> Los Angeles)
+  // Official 16-track NITROUS album highway disc pickups (Stuttgart -> Los Angeles · 100% NITROUS)
   const DEFAULT_ALBUM_16 = [
     { n: '01', title: 'CENTERSTAGE',         feat: 'feat. Roy Blair',                yt: 'N-qwhKyLDUc' },
     { n: '02', title: 'VOGUE',               feat: 'feat. Tame Impala & FKA twigs',  yt: 'BfYd7ZEszDQ' },
@@ -43,11 +42,11 @@
     { n: '05', title: 'MSG',                 feat: 'feat. SZA',                      yt: 'x5ECN1F3d6U' },
     { n: '06', title: 'ARE YOU IN LOVE?',    feat: 'Solo · Self-Produced',           yt: 'BfYd7ZEszDQ' },
     { n: '07', title: 'DONCHELLA',           feat: 'Solo · Self-Produced',           yt: 'fPmllLdiZCQ' },
-    { n: '08', title: 'HEADACHE',            feat: 'Solo · Self-Produced',           yt: 'rVD-zV6ctoM' },
+    { n: '08', title: 'HEADACHE',            feat: 'Solo · Self-Produced',           yt: 'BfYd7ZEszDQ' },
     { n: '09', title: 'CREME BRULEE',        feat: 'feat. NBA YoungBoy',             yt: 'x5ECN1F3d6U' },
     { n: '10', title: 'PARTY WITH THE BOYS', feat: 'Lead Single · NITROUS',          yt: 'fPmllLdiZCQ' },
     { n: '11', title: '2 MUCH $',            feat: 'feat. The-Dream',                yt: 'BfYd7ZEszDQ' },
-    { n: '12', title: 'SURREAL',             feat: 'feat. Sailorr',                  yt: 'rVD-zV6ctoM' },
+    { n: '12', title: 'SURREAL',             feat: 'feat. Sailorr',                  yt: 'fPmllLdiZCQ' },
     { n: '13', title: 'COMPANY PT. 4',       feat: 'feat. Usher',                    yt: 'N-qwhKyLDUc' },
     { n: '14', title: "LET'S GET BACK",      feat: 'Official Music Video',           yt: 'x5ECN1F3d6U' },
     { n: '15', title: 'WAR HERO',            feat: 'Solo · Self-Produced',           yt: 'fPmllLdiZCQ' },
@@ -307,6 +306,16 @@
       g.add(wg);
       wheels.push(wg);
     });
+    // PR #64: Sculpted white LMP1 shark fin & rear endurance wing on immediate fallback silhouette
+    if (!isRival) {
+      const fW = new THREE.MeshStandardMaterial({ color: 0xf7f7f5, roughness: 0.18, metalness: 0.16 });
+      const fFin = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.42, 1.4), fW);
+      fFin.position.set(0, 1.15, 1.08);
+      g.add(fFin);
+      const fWing = new THREE.Mesh(new THREE.BoxGeometry(1.96, 0.05, 0.44), fW);
+      fWing.position.set(0, 1.22, 1.98);
+      g.add(fWing);
+    }
     // Crisp dark contact shadow disc (zero dynamic shadow-map GPU overhead!)
     const sh = new THREE.Mesh(
       new THREE.PlaneGeometry(2.55, 5.15),
@@ -382,27 +391,35 @@
       })();
 
       const ROUTE_SECTORS = [
-        { lv: 1, name: 'STUTTGART',   at: 0.00, rivalMul: 0.78, fogHex: 0x0a0d14, bgHex: 0x06080d, label: 'STAGE 1 / 4 · STUTTGART AUTOBAHN' },
-        { lv: 2, name: 'HOUSTON',     at: 0.25, rivalMul: 0.90, fogHex: 0x110e18, bgHex: 0x09070e, label: 'STAGE 2 / 4 · HOUSTON NIGHT LOOP' },
-        { lv: 3, name: 'NEW YORK',    at: 0.50, rivalMul: 1.02, fogHex: 0x0a111a, bgHex: 0x050910, label: 'STAGE 3 / 4 · NEW YORK TUNNEL RUN' },
-        { lv: 4, name: 'LOS ANGELES', at: 0.75, rivalMul: 1.12, fogHex: 0x151118, bgHex: 0x0c090f, label: 'STAGE 4 / 4 · LOS ANGELES FINAL SPRINT' }
+        { lv: 1, name: 'STUTTGART',   at: 0.00, rivalMul: 0.78, fogHex: 0xd4d4d0, bgHex: 0xddddda, label: 'STAGE 1 / 4 · STUTTGART LAUNCH TUNNEL' },
+        { lv: 2, name: 'HOUSTON',     at: 0.25, rivalMul: 0.90, fogHex: 0x16141d, bgHex: 0x0e0c14, label: 'STAGE 2 / 4 · HOUSTON NIGHT LOOP' },
+        { lv: 3, name: 'NEW YORK',    at: 0.50, rivalMul: 1.02, fogHex: 0x101722, bgHex: 0x090e17, label: 'STAGE 3 / 4 · NEW YORK TUNNEL RUN' },
+        { lv: 4, name: 'LOS ANGELES', at: 0.75, rivalMul: 1.12, fogHex: 0x1d1720, bgHex: 0x120e16, label: 'STAGE 4 / 4 · LOS ANGELES FINAL SPRINT' }
       ];
       let activeSectorIdx = 0;
       let garagePreset = 'garage';
       const GARAGE_PRESETS = {
-        studio:     { ang: -0.78, pitch: 0.22, dist: 5.2 },
-        garage:     { ang:  0.42, pitch: 0.28, dist: 5.9 },
-        collection: { ang:  1.15, pitch: 0.44, dist: 6.7 }
+        studio:     { ang: -0.72, pitch: 0.20, dist: 6.8 },
+        garage:     { ang:  0.34, pitch: 0.22, dist: 7.4 },
+        collection: { ang:  1.12, pitch: 0.28, dist: 7.6 }
       };
       let targetOrbit = null;
 
-      // Mutable user-ordered track queues (persisted in localStorage — Move Songs feature!)
-      let TRACKS = loadOrderedList(STORE_TRACK_ORDER, DEFAULT_TRACKS, 'key');
+      // Mutable user-ordered track queues (filtered to NITROUS album only!)
+      let TRACKS = loadOrderedList(STORE_TRACK_ORDER, DEFAULT_TRACKS, 'key').filter((t) => t.key !== 'e85');
+      if (!TRACKS.length) TRACKS = DEFAULT_TRACKS.map((x) => ({ ...x }));
       let albumQueue = loadOrderedList(STORE_ALBUM_ORDER, DEFAULT_ALBUM_16, 'n');
-      let queueTab = 'deck'; // 'deck' (5 playable YT) | 'album' (16 highway route songs)
+      let queueTab = 'deck'; // 'deck' (4 NITROUS YT) | 'album' (16 NITROUS highway songs)
       let dragSrcIdx = -1;
 
       viewport.innerHTML = `
+        <div class="mg-dt-boot" data-n="boot" aria-hidden="true">
+          <div class="mg-dt-boot__mark">
+            <svg viewBox="0 0 862 911" width="44" height="46"><polygon fill="#111111" points="0,0 300,0 600,528 600,0 862,0 862,911 558,911 262,384 262,911 0,911"/></svg>
+          </div>
+          <div class="mg-dt-boot__lbl">OPENING THE GARAGE</div>
+          <div class="mg-dt-boot__bar"><i></i></div>
+        </div>
         <canvas class="mg-layer-3d"></canvas>
         <canvas class="mg-layer-fx"></canvas>
         <div class="mg-dt-slam" data-n="slam" aria-hidden="true">NITROUS</div>
@@ -504,7 +521,14 @@
               <span class="mg-dt-boost-btn__fill" data-n="n2o-fill"></span>
               <span class="mg-dt-boost-btn__inner">
                 <strong>NITROUS</strong>
-                <small data-n="n2o-txt">COLLECT N2O · 100%</small>
+                <svg class="mg-dt-boost-wire" viewBox="0 0 180 44" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+                  <path d="M12 31 L24 22 L54 17 L78 8 L118 8 L142 16 L166 20 L170 29 L156 32 H144 M120 32 H62 M38 32 H16 Z"/>
+                  <path d="M84 9 L128 10 L146 18 L82 18 Z" opacity=".7"/>
+                  <path d="M150 15 L168 9 L174 11 L160 18" opacity=".85"/>
+                  <circle cx="50" cy="31" r="9"/><circle cx="50" cy="31" r="4" opacity=".6"/>
+                  <circle cx="132" cy="31" r="9"/><circle cx="132" cy="31" r="4" opacity=".6"/>
+                </svg>
+                <small data-n="n2o-txt">N2O CHARGE · 100%</small>
               </span>
               <span class="mg-dt-boost-btn__key">SHIFT / N</span>
             </button>
@@ -529,7 +553,7 @@
             <div class="mg-dt-queue" data-n="r-queue" hidden>
               <div class="mg-dt-queue__head">
                 <div class="mg-dt-queue__tabs">
-                  <button type="button" class="is-active" data-qtab="deck">RADIO DECK (5)</button>
+                  <button type="button" class="is-active" data-qtab="deck">NITROUS DECK (4)</button>
                   <button type="button" data-qtab="album">ROUTE ORDER (16)</button>
                 </div>
                 <div class="mg-dt-queue__tools">
@@ -713,6 +737,11 @@
       const q = (k) => viewport.querySelector(`[data-n="${k}"]`);
 
       const slamEl = q('slam'), raceHud = q('race-hud'), progEl = q('prog'), progFill = q('prog-fill');
+      const bootEl = q('boot');
+      if (bootEl) {
+        setTimeout(() => { bootEl.classList.add('is-done'); }, 580);
+        setTimeout(() => { if (bootEl) bootEl.hidden = true; }, 1020);
+      }
       const countEl = q('count'), tachoEl = q('tacho'), pedalsEl = q('pedals');
       const lightsEl = q('lights'), lightsLbl = q('lights-lbl');
       const lightDots = Array.from(viewport.querySelectorAll('[data-light]'));
@@ -812,12 +841,21 @@
         radioEl.classList.toggle('is-playing', radioPlaying);
         rPlayBtn.textContent = radioPlaying ? 'PAUSE' : 'PLAY';
         rEmbed.innerHTML = '';
+        rEmbed.classList.toggle('is-open', !!(radioPlaying && ytId));
         if (radioPlaying && ytId) {
           const ifr = document.createElement('iframe');
           ifr.className = 'mg-dt-radio__frame';
-          ifr.allow = 'autoplay; encrypted-media';
+          ifr.allow = 'autoplay; encrypted-media; accelerometer; gyroscope; picture-in-picture';
+          ifr.setAttribute('allowfullscreen', '');
           ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-          ifr.src = `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&loop=1&playlist=${ytId}&controls=0&modestbranding=1&rel=0`;
+          const orig = (typeof location !== 'undefined' && /^https?:/.test(location.origin)) ? `&origin=${encodeURIComponent(location.origin)}` : '';
+          ifr.src = `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&playsinline=1&enablejsapi=1&loop=1&playlist=${ytId}&controls=1&modestbranding=1&rel=0${orig}`;
+          ifr.addEventListener('load', () => {
+            try {
+              ifr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'unMute', args: [] }), '*');
+              ifr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: [] }), '*');
+            } catch {}
+          });
           rEmbed.appendChild(ifr);
         }
         renderRadioQueue();
@@ -1233,14 +1271,15 @@
       }
 
       if (renderer && THREE) {
-        bgGarageCol = new THREE.Color(0x0c0e13);
-        bgRaceCol = new THREE.Color(0x05070e);
-        fogGarageCol = new THREE.Color(0x0c0e13);
-        fogRaceCol = new THREE.Color(0x070c1a);
+        // PR #64: Bright gallery-white concrete studio matching Stuttgart architectural bay
+        bgGarageCol = new THREE.Color(0xe3e3df);
+        bgRaceCol = new THREE.Color(0xddddda);
+        fogGarageCol = new THREE.Color(0xe3e3df);
+        fogRaceCol = new THREE.Color(0xd4d4d0);
 
         scene = new THREE.Scene();
         scene.background = bgGarageCol;
-        scene.fog = new THREE.FogExp2(0x0c0e13, 0.011);
+        scene.fog = new THREE.FogExp2(0xe3e3df, 0.012);
 
         // PR #59: One-shot PMREM RoomEnvironment IBL reflections for photorealistic car paint & glass!
         if (threeKit && threeKit.RoomEnvironment) {
@@ -1254,27 +1293,135 @@
 
         camera = new THREE.PerspectiveCamera(44, 16 / 9, 0.15, 320);
 
-        // Clean high-contrast Stuttgart studio + Autobahn lighting (3 lights total)
-        scene.add(new THREE.HemisphereLight(0xf1f5f9, 0x151923, 1.35));
-        const keyLight = new THREE.DirectionalLight(0xffffff, 2.35);
+        // Bright gallery museum studio lighting
+        scene.add(new THREE.HemisphereLight(0xffffff, 0xc8c8c2, 1.85));
+        const keyLight = new THREE.DirectionalLight(0xffffff, 2.05);
         keyLight.position.set(7, 16, 10);
         scene.add(keyLight);
-        const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.15);
+        const rimLight = new THREE.DirectionalLight(0xeef2f7, 1.0);
         rimLight.position.set(-10, 8, -14);
         scene.add(rimLight);
 
         dummy = new THREE.Object3D();
 
-        // ── GARAGE SHOWROOM ROTUNDA (Stuttgart Museum Concrete Aesthetics) ──
+        // ── BRIGHT ARCHITECTURAL WHITE GARAGE STUDIO (PR #64 original 3D geometry) ──
         garageGroup = new THREE.Group();
         const floor = new THREE.Mesh(
           new THREE.CircleGeometry(30, 48),
-          new THREE.MeshStandardMaterial({ color: 0x171a22, roughness: 0.24, metalness: 0.45 })
+          new THREE.MeshStandardMaterial({ color: 0xd8d8d4, roughness: 0.42, metalness: 0.08 })
         );
         floor.rotation.x = -Math.PI / 2;
         garageGroup.add(floor);
 
-        // Sleek elevated circular white-rim turntable
+        // Subtle dark concrete floor seam grid lines
+        const gridMat = new THREE.MeshBasicMaterial({ color: 0xbcbcb6, transparent: true, opacity: 0.55 });
+        for (let gi = -3; gi <= 3; gi++) {
+          const lx = new THREE.Mesh(new THREE.PlaneGeometry(24, 0.03), gridMat);
+          lx.rotation.x = -Math.PI / 2; lx.position.set(0, 0.004, gi * 3.4);
+          garageGroup.add(lx);
+          const lz = new THREE.Mesh(new THREE.PlaneGeometry(0.03, 24), gridMat);
+          lz.rotation.x = -Math.PI / 2; lz.position.set(gi * 3.4, 0.004, 0);
+          garageGroup.add(lz);
+        }
+
+        // Matte-white gallery back wall with embossed NITROUS wordmark
+        const wallMat = new THREE.MeshStandardMaterial({ color: 0xeeeeea, roughness: 0.88, metalness: 0.02 });
+        const backWall = new THREE.Mesh(new THREE.BoxGeometry(24, 8.2, 0.4), wallMat);
+        backWall.position.set(0, 4.1, -9.2);
+        garageGroup.add(backWall);
+
+        const signCv = document.createElement('canvas');
+        signCv.width = 1024; signCv.height = 256;
+        const sg = signCv.getContext('2d');
+        sg.fillStyle = '#eeeeea'; sg.fillRect(0, 0, 1024, 256);
+        sg.fillStyle = '#181818'; sg.font = '900 132px "Arial Black", Impact, sans-serif';
+        sg.textAlign = 'center'; sg.textBaseline = 'middle';
+        sg.fillText('NITROUS', 512, 118);
+        sg.fillStyle = '#666662'; sg.font = '700 22px ui-monospace, monospace';
+        sg.fillText('STUTTGART  ·  ENGINEERED ON THE ROAD', 512, 204);
+        const signTex = new THREE.CanvasTexture(signCv);
+        const signMesh = new THREE.Mesh(new THREE.PlaneGeometry(11.4, 2.85), new THREE.MeshBasicMaterial({ map: signTex }));
+        signMesh.position.set(0, 4.35, -8.96);
+        garageGroup.add(signMesh);
+
+        // 3 tall glass vitrine collection cases (right wall — COLLECTION preset!)
+        const pedMat = new THREE.MeshStandardMaterial({ color: 0xf4f4f0, roughness: 0.55 });
+        const glassMat = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.18, roughness: 0.08, metalness: 0.25 });
+        const frameMat = new THREE.MeshStandardMaterial({ color: 0x1a1a1c, roughness: 0.35, metalness: 0.7 });
+        [-2.2, 0.2, 2.6].forEach((vz, vi) => {
+          const vit = new THREE.Group();
+          vit.position.set(6.4, 0, vz - 1.2);
+          const base = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.9, 1.15), pedMat);
+          base.position.y = 0.45; vit.add(base);
+          const cap = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.08, 1.18), frameMat);
+          cap.position.y = 2.65; vit.add(cap);
+          const caseBox = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.72, 1.1), glassMat);
+          caseBox.position.y = 1.76; vit.add(caseBox);
+          // Unique artifact inside each vitrine (helmet / jacket / metallic mask)
+          if (vi === 0) {
+            const helm = new THREE.Mesh(new THREE.SphereGeometry(0.26, 18, 14), new THREE.MeshStandardMaterial({ color: 0xfafaf8, roughness: 0.15, metalness: 0.2 }));
+            helm.position.y = 1.48; vit.add(helm);
+            const vis = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.14, 0.22), new THREE.MeshStandardMaterial({ color: 0x0b0b0e, roughness: 0.05, metalness: 0.9 }));
+            vis.position.set(-0.14, 1.5, 0); vit.add(vis);
+          } else if (vi === 1) {
+            const torso = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.76, 0.26), new THREE.MeshStandardMaterial({ color: 0x141418, roughness: 0.65 }));
+            torso.position.y = 1.62; vit.add(torso);
+            const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.12, 0.28), new THREE.MeshStandardMaterial({ color: 0xf2f2ee, roughness: 0.4 }));
+            stripe.position.y = 1.78; vit.add(stripe);
+          } else {
+            const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.06, 24), new THREE.MeshStandardMaterial({ color: 0xd4d4d8, roughness: 0.12, metalness: 0.95 }));
+            disc.rotation.z = Math.PI / 2; disc.position.y = 1.58; vit.add(disc);
+          }
+          garageGroup.add(vit);
+        });
+
+        // Foreground studio mixing console + monitor speakers + reel-to-reel deck (STUDIO preset!)
+        const desk = new THREE.Group();
+        desk.position.set(-5.6, 0, 1.8);
+        desk.rotation.y = 0.65;
+        const dBody = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.92, 1.05), new THREE.MeshStandardMaterial({ color: 0x222226, roughness: 0.45, metalness: 0.4 }));
+        dBody.position.y = 0.46; desk.add(dBody);
+        const faderDeck = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.08, 0.72), new THREE.MeshStandardMaterial({ color: 0x34343b, roughness: 0.35, metalness: 0.6 }));
+        faderDeck.position.set(0, 0.95, 0.08); faderDeck.rotation.x = 0.18; desk.add(faderDeck);
+        const meterBar = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.05, 0.04), new THREE.MeshBasicMaterial({ color: 0x22c55e }));
+        meterBar.position.set(0, 1.02, -0.22); desk.add(meterBar);
+        // Twin studio monitor speakers
+        [-1.18, 1.18].forEach((sx) => {
+          const spk = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.64, 0.4), new THREE.MeshStandardMaterial({ color: 0x16161a, roughness: 0.5 }));
+          spk.position.set(sx, 1.24, -0.28); desk.add(spk);
+          const woofer = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.04, 16), new THREE.MeshStandardMaterial({ color: 0xf4f4f0, roughness: 0.3 }));
+          woofer.rotation.x = Math.PI / 2; woofer.position.set(sx, 1.15, -0.07); desk.add(woofer);
+        });
+        // Reel-to-reel tape machine beside desk
+        const reelCab = new THREE.Mesh(new THREE.BoxGeometry(0.76, 1.18, 0.44), new THREE.MeshStandardMaterial({ color: 0xd0d0cc, roughness: 0.3, metalness: 0.6 }));
+        reelCab.position.set(1.9, 0.59, -0.1); desk.add(reelCab);
+        const studioReels = [];
+        [-0.19, 0.19].forEach((rx) => {
+          const reel = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.05, 16), new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.2, metalness: 0.85 }));
+          reel.rotation.x = Math.PI / 2; reel.position.set(1.9 + rx, 0.95, 0.14);
+          desk.add(reel);
+          studioReels.push(reel);
+        });
+        garageGroup.add(desk);
+        garageGroup.userData.studioReels = studioReels;
+
+        // 3 minimalist matte-white helmeted studio crew figures
+        const crewMat = new THREE.MeshStandardMaterial({ color: 0xf3f3ef, roughness: 0.52 });
+        [[-4.4, -4.6, 0.35], [-6.0, -3.2, 0.85], [4.6, -5.2, -0.45]].forEach(([cx, cz, cr]) => {
+          const fig = new THREE.Group();
+          fig.position.set(cx, 0, cz); fig.rotation.y = cr;
+          const legs = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.88, 10), crewMat);
+          legs.position.y = 0.44; fig.add(legs);
+          const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.18, 0.66, 12), crewMat);
+          torso.position.y = 1.18; fig.add(torso);
+          const head = new THREE.Mesh(new THREE.SphereGeometry(0.17, 14, 12), crewMat);
+          head.position.y = 1.66; fig.add(head);
+          const visor = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.09, 0.14), frameMat);
+          visor.position.set(0, 1.67, 0.12); fig.add(visor);
+          garageGroup.add(fig);
+        });
+
+        // Sleek elevated circular white gallery turntable
         turntable = new THREE.Group();
         const pad = new THREE.Mesh(
           new THREE.CylinderGeometry(3.45, 3.65, 0.10, 48),
@@ -1347,10 +1494,10 @@
         floorGlow.position.y = 0.015;
         garageGroup.add(floorGlow);
 
-        // 6 concrete museum columns in 1 InstancedMesh (1 draw call!)
+        // 6 bright concrete gallery columns in 1 InstancedMesh (1 draw call!)
         const colInst = new THREE.InstancedMesh(
           new THREE.CylinderGeometry(0.42, 0.42, 9.5, 12),
-          new THREE.MeshStandardMaterial({ color: 0x1e222b, roughness: 0.72, metalness: 0.15 }),
+          new THREE.MeshStandardMaterial({ color: 0xd0d0cb, roughness: 0.78, metalness: 0.04 }),
           6
         );
         for (let i = 0; i < 6; i++) {
@@ -1364,21 +1511,68 @@
         colInst.instanceMatrix.needsUpdate = true;
         garageGroup.add(colInst);
 
-        // Curved concrete gallery perimeter wall
+        // Curved light architectural concrete gallery perimeter wall
         const wall = new THREE.Mesh(
-          new THREE.CylinderGeometry(15.5, 15.5, 10, 36, 1, true),
-          new THREE.MeshStandardMaterial({ color: 0x14171e, roughness: 0.84, side: THREE.BackSide })
+          new THREE.CylinderGeometry(16.5, 16.5, 10, 36, 1, true),
+          new THREE.MeshStandardMaterial({ color: 0xe6e6e2, roughness: 0.9, side: THREE.BackSide })
         );
         wall.position.y = 5;
         garageGroup.add(wall);
 
         scene.add(garageGroup);
 
-        // ── HIGHWAY RACE GROUP (~10 draw calls for the ENTIRE 3D world!) ───
+        // ── HIGHWAY RACE GROUP (~12 draw calls for the ENTIRE 3D world!) ───
         raceGroup = new THREE.Group();
         raceGroup.visible = false;
 
-        // Ground dark plain
+        // PR #64: Stuttgart Bright Concrete Acoustic-Pyramid Launch Tunnel (z = 6..-56)
+        const tunnelGrp = new THREE.Group();
+        const tWallMat = new THREE.MeshStandardMaterial({ color: 0xdad9d5, roughness: 0.82, metalness: 0.05 });
+        const tSideL = new THREE.Mesh(new THREE.BoxGeometry(0.6, 8.2, 66), tWallMat);
+        tSideL.position.set(-8.6, 4.1, -24); tunnelGrp.add(tSideL);
+        const tSideR = new THREE.Mesh(new THREE.BoxGeometry(0.6, 8.2, 66), tWallMat);
+        tSideR.position.set(8.6, 4.1, -24); tunnelGrp.add(tSideR);
+        const tRoof = new THREE.Mesh(new THREE.BoxGeometry(17.8, 0.5, 66), tWallMat);
+        tRoof.position.set(0, 8.2, -24); tunnelGrp.add(tRoof);
+        // Repeating acoustic pyramid wedges inside tunnel walls (1 InstancedMesh = 1 draw call!)
+        const pyrGeo = new THREE.ConeGeometry(0.85, 0.55, 4);
+        const pyrMat = new THREE.MeshStandardMaterial({ color: 0xc9c8c3, roughness: 0.78 });
+        const pyrInst = new THREE.InstancedMesh(pyrGeo, pyrMat, 64);
+        let pi = 0;
+        for (let iz = 0; iz < 16; iz++) {
+          for (let iy = 0; iy < 2; iy++) {
+            const pz = 2 - iz * 3.8;
+            const py = 2.0 + iy * 2.4;
+            dummy.position.set(-8.15, py, pz); dummy.rotation.set(0, Math.PI / 4, -Math.PI / 2); dummy.scale.set(1, 1, 1); dummy.updateMatrix();
+            pyrInst.setMatrixAt(pi++, dummy.matrix);
+            dummy.position.set(8.15, py, pz); dummy.rotation.set(0, Math.PI / 4, Math.PI / 2); dummy.updateMatrix();
+            pyrInst.setMatrixAt(pi++, dummy.matrix);
+          }
+        }
+        pyrInst.instanceMatrix.needsUpdate = true;
+        tunnelGrp.add(pyrInst);
+        // Overhead white light strips inside Stuttgart tunnel
+        const tStripMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        for (let sz = 0; sz > -56; sz -= 9) {
+          const st = new THREE.Mesh(new THREE.BoxGeometry(12.6, 0.09, 0.38), tStripMat);
+          st.position.set(0, 7.88, sz); tunnelGrp.add(st);
+        }
+        // Overhead "NITROUS STUTTGART" portal sign
+        const pCv = document.createElement('canvas');
+        pCv.width = 512; pCv.height = 128;
+        const pg = pCv.getContext('2d');
+        pg.fillStyle = '#141416'; pg.fillRect(0, 0, 512, 128);
+        pg.fillStyle = '#ffffff'; pg.font = '900 44px "Arial Black", sans-serif';
+        pg.textAlign = 'center'; pg.fillText('NITROUS', 256, 58);
+        pg.fillStyle = '#d4d4d0'; pg.font = '700 22px ui-monospace, monospace';
+        pg.fillText('STUTTGART  ·  EXIT 01', 256, 98);
+        const portalBanner = new THREE.Mesh(new THREE.PlaneGeometry(8.6, 2.15), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(pCv) }));
+        portalBanner.position.set(0, 6.4, -22);
+        tunnelGrp.add(portalBanner);
+        raceGroup.add(tunnelGrp);
+        raceGroup.userData.launchTunnel = tunnelGrp;
+
+        // Ground plain
         const ground = new THREE.Mesh(
           new THREE.PlaneGeometry(420, 420),
           new THREE.MeshBasicMaterial({ color: 0x050811 })
@@ -1606,6 +1800,30 @@
                 fl.add(cone);
               });
               fl.visible = false;
+              // PR #64: Endurance LMP1 aero package (white shark fin + elevated twin-plane white rear wing, matches image-265 silhouette)
+              const aeroWhite = new THREE.MeshStandardMaterial({ color: 0xf7f7f5, roughness: 0.16, metalness: 0.18 });
+              const aeroCarbon = new THREE.MeshStandardMaterial({ color: 0x141418, roughness: 0.42, metalness: 0.45 });
+              const sharkFin = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.42, 1.48), aeroWhite);
+              sharkFin.position.set(0, 1.18, 1.15);
+              holder.add(sharkFin);
+              const wingDeck = new THREE.Mesh(new THREE.BoxGeometry(1.94, 0.05, 0.44), aeroWhite);
+              wingDeck.position.set(0, 1.24, 2.02);
+              wingDeck.rotation.x = 0.09;
+              holder.add(wingDeck);
+              [-0.96, 0.96].forEach((wx) => {
+                const ep = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.34, 0.56), aeroWhite);
+                ep.position.set(wx, 1.18, 2.04);
+                holder.add(ep);
+              });
+              [-0.44, 0.44].forEach((sx) => {
+                const strut = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.44, 0.2), aeroCarbon);
+                strut.position.set(sx, 1.0, 1.96);
+                holder.add(strut);
+              });
+              const frontSplit = new THREE.Mesh(new THREE.BoxGeometry(1.98, 0.05, 0.48), aeroCarbon);
+              frontSplit.position.set(0, 0.12, -2.14);
+              holder.add(frontSplit);
+
               playerRig.remove(playerFallback.group);
               playerRig.add(holder);
               playerRig.add(fl);
@@ -1983,6 +2201,11 @@
         briefEl.hidden = true;
         engine.start();
         dtSfx('whoosh');
+        // PR #64: Auto-start official NITROUS album song on user launch gesture!
+        if (!radioPlaying) {
+          radioPlaying = true;
+          mountTrackIframe();
+        }
         raceState = 'count';
         countT = 2.45;
         lastCountStep = 4;
@@ -2439,6 +2662,11 @@
       // Update single dynamic curved road & barrier ribbons in-place (ZERO GC!)
       function updateHighwayGeometry() {
         if (!roadPos || !dummy) return;
+        if (raceGroup && raceGroup.userData.launchTunnel) {
+          const lt = raceGroup.userData.launchTunnel;
+          lt.visible = playerZ < 85;
+          if (lt.visible) lt.position.z = playerZ;
+        }
         const baseCurve = curveAt(playerZ);
         let accX = 0;
         const stepOff = playerZ % SEG_LEN;
@@ -2644,6 +2872,10 @@
           }
           if (turntable) turntable.rotation.y = elapsed * 0.16;
           if (playerRig) playerRig.rotation.y = elapsed * 0.16;
+          if (garageGroup && garageGroup.userData.studioReels) {
+            const rSpd = radioPlaying ? 3.2 : 0.65;
+            garageGroup.userData.studioReels.forEach((rl) => { rl.rotation.y += rSpd * dt; });
+          }
           if (camera) {
             const targetFov = 42;
             if (Math.abs(lastFov - targetFov) > 0.05) {

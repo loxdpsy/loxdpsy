@@ -1969,3 +1969,210 @@ html[data-page="dontoliver"]:not([data-theme="dawn"]) #dt-garage-race .mg-launch
   .mg-dt-radio.is-race-mode:not(.is-custom-pos) { top: auto !important; bottom: 152px !important; }
   .mg-dt-top-meta { display: none; }
 }
+
+/* ============================================================================
+ * PR #64 — Bright Gallery-White Architectural NITROUS Garage & Stuttgart Look
+ * ============================================================================ */
+#mg-theater[data-mg-theme="nitrous"] .mg-loading {
+  background: #f4f4f2 !important;
+  color: #111111 !important;
+}
+#mg-theater[data-mg-theme="nitrous"] .mg-loading__label,
+#mg-theater[data-mg-theme="nitrous"] .mg-loading p {
+  color: #111111 !important;
+  letter-spacing: .24em !important;
+}
+
+/* Crisp #f4f4f2 N / OPENING THE GARAGE boot screen (matches image-260) */
+.mg-dt-boot {
+  position: absolute;
+  inset: 0;
+  z-index: 48;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: #f4f4f2;
+  color: #111111;
+  transition: opacity .38s ease, visibility .38s ease;
+}
+.mg-dt-boot.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.mg-dt-boot__lbl {
+  font-family: 'Space Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .28em;
+  color: #111111;
+}
+.mg-dt-boot__bar {
+  width: 180px;
+  height: 2px;
+  background: rgba(17, 17, 17, .14);
+  overflow: hidden;
+}
+.mg-dt-boot__bar > i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: #111111;
+  transform-origin: left center;
+  animation: dtBootBar .56s cubic-bezier(.2, .8, .2, 1) forwards;
+}
+@keyframes dtBootBar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Reliable on-screen mini YouTube player so browser autoplay never blocks music! */
+[data-n="r-embed"] {
+  display: none;
+  margin-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, .14);
+  padding-top: 6px;
+}
+[data-n="r-embed"].is-open {
+  display: block;
+}
+.mg-dt-radio__frame {
+  position: static !important;
+  width: 240px !important;
+  height: 74px !important;
+  left: auto !important;
+  top: auto !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  display: block;
+  border: 0;
+  border-radius: 3px;
+  background: #0a0a0c;
+}
+
+/* Gallery-white USERNAME + slanted black START card (matches image-262) */
+.mg-dt-garage__card {
+  background: rgba(246, 246, 244, .92) !important;
+  border: 1px solid rgba(17, 17, 17, .18) !important;
+  border-radius: 3px !important;
+  color: #111111 !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .14) !important;
+  backdrop-filter: blur(12px);
+}
+.mg-dt-garage__eyebrow,
+.mg-dt-garage__sub,
+.mg-dt-credit {
+  color: rgba(17, 17, 17, .62) !important;
+}
+.mg-dt-garage__title {
+  color: #111111 !important;
+}
+.mg-dt-spec-card {
+  background: rgba(17, 17, 17, .04) !important;
+  border-color: rgba(17, 17, 17, .12) !important;
+  color: #111111 !important;
+}
+.mg-dt-spec-card div,
+.mg-dt-spec-stats small,
+.mg-dt-spec-stats strong {
+  color: #111111 !important;
+}
+.mg-dt-spec-num {
+  background: #111111 !important;
+  color: #f4f4f2 !important;
+}
+.mg-dt-field span {
+  color: rgba(17, 17, 17, .65) !important;
+}
+.mg-dt-field input {
+  background: #ffffff !important;
+  border: 1px solid rgba(17, 17, 17, .28) !important;
+  color: #111111 !important;
+  border-radius: 2px !important;
+}
+.mg-dt-start-btn {
+  background: #111111 !important;
+  color: #f7f7f5 !important;
+  border: 1px solid #111111 !important;
+  border-radius: 2px !important;
+  transform: skewX(-8deg);
+  letter-spacing: .16em !important;
+}
+.mg-dt-start-btn:hover {
+  background: #262626 !important;
+}
+
+/* Crisp architectural STUDIO | GARAGE | COLLECTION pills (matches image-261) */
+.mg-dt-room-tabs {
+  background: rgba(246, 246, 244, .9) !important;
+  border: 1px solid rgba(17, 17, 17, .18) !important;
+  border-radius: 2px !important;
+  padding: 3px !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .1) !important;
+}
+.mg-dt-room-btn {
+  color: rgba(17, 17, 17, .68) !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 1px !important;
+  font-weight: 700 !important;
+  letter-spacing: .16em !important;
+}
+.mg-dt-room-btn.is-active {
+  background: #111111 !important;
+  color: #f4f4f2 !important;
+}
+
+/* Pure-white Stuttgart Pre-Race Briefing Card (matches image-263) */
+.mg-dt-brief {
+  background: #f5f5f3 !important;
+  color: #111111 !important;
+  border: 1px solid rgba(17, 17, 17, .2) !important;
+  border-radius: 2px !important;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, .28) !important;
+}
+.mg-dt-brief__top,
+.mg-dt-brief__keys {
+  border-color: rgba(17, 17, 17, .14) !important;
+  color: #222222 !important;
+}
+.mg-dt-brief__body h2 { color: #111111 !important; }
+.mg-dt-brief__body p { color: rgba(17, 17, 17, .74) !important; }
+.mg-dt-brief__keys kbd {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border-color: #111111 !important;
+}
+.mg-dt-brief .mg-dt-slant--white {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border-color: #111111 !important;
+}
+.mg-dt-brief .mg-dt-slant--dark {
+  background: transparent !important;
+  color: #111111 !important;
+  border-color: rgba(17, 17, 17, .28) !important;
+}
+.mg-dt-brief__skip { color: rgba(17, 17, 17, .65) !important; }
+
+/* Wireframe car inside bottom-right NITROUS N2O boost panel (matches image-264) */
+.mg-dt-boost-wire {
+  display: block;
+  width: 112px;
+  height: 26px;
+  margin: 2px auto 1px;
+  color: rgba(255, 255, 255, .92);
+}
+.mg-dt-boost-btn {
+  min-height: 76px;
+  height: auto !important;
+  padding: 8px 14px !important;
+}
+#mg-theater[data-mg-theme="nitrous"] .mg-foot-hint {
+  color: rgba(17, 17, 17, .72);
+  background: rgba(244, 244, 242, .85);
+  border: 1px solid rgba(17, 17, 17, .12);
+}
+
