@@ -854,20 +854,29 @@ html.mg-theater-open #site-nav {
   .mg-skill-btn { min-width: 58px; height: 48px; padding: 3px 6px; }
 }
 
-/* PR #60: Anti-lag theater freeze — pause underlying DOM animations & hide behind-theater layers */
-html.mg-theater-open body > :not(#mg-theater):not(script):not(style) {
+/* PR #60/63: Anti-lag theater freeze — pause underlying DOM animations & hide behind-theater layers
+   while keeping #kbd-modal, #kbd-toast, #legal-modal & #mg-nick-modal accessible above theater */
+html.mg-theater-open body > :not(#mg-theater):not(#mg-nick-modal):not(#kbd-modal):not(#kbd-toast):not(#legal-modal):not(script):not(style) {
   animation-play-state: paused !important;
   visibility: hidden !important;
   pointer-events: none !important;
 }
-html.mg-theater-open body > :not(#mg-theater) *,
-html.mg-theater-open body > :not(#mg-theater) *::before,
-html.mg-theater-open body > :not(#mg-theater) *::after {
+html.mg-theater-open body > :not(#mg-theater):not(#mg-nick-modal):not(#kbd-modal):not(#kbd-toast):not(#legal-modal) *,
+html.mg-theater-open body > :not(#mg-theater):not(#mg-nick-modal):not(#kbd-modal):not(#kbd-toast):not(#legal-modal) *::before,
+html.mg-theater-open body > :not(#mg-theater):not(#mg-nick-modal):not(#kbd-modal):not(#kbd-toast):not(#legal-modal) *::after {
   animation-play-state: paused !important;
 }
-html.mg-theater-open #mg-theater,
-html.mg-theater-open #mg-theater * {
+html.mg-theater-open :is(#mg-theater, #kbd-modal, #kbd-toast, #legal-modal),
+html.mg-theater-open :is(#mg-theater, #kbd-modal, #kbd-toast, #legal-modal) * {
   visibility: visible;
+}
+html.mg-theater-open #kbd-modal,
+html.mg-theater-open #legal-modal {
+  z-index: 12400 !important;
+  cursor: default !important;
+}
+html.mg-theater-open :is(#kbd-modal, #legal-modal) :is(button, a) {
+  cursor: pointer !important;
 }
 /* PR #62: Always restore crisp native zero-lag cursor inside mini-games
    (overrides html.gi-ptr-live { cursor: none !important } while theater hides #gi-page-cursor) */

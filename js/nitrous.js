@@ -771,6 +771,32 @@
       vidModal.addEventListener('click', (e) => { if (e.target === vidModal) closeVideoModal(); });
     }
 
+    // PR #63: Global keyboard jukebox hook for #dontoliver page & typed song keywords
+    let dtCurIdx = 0;
+    window.__dtJukebox = {
+      tracks: DT_VIDEOS,
+      playIndex(idx) {
+        const len = DT_VIDEOS.length;
+        if (!len) return null;
+        dtCurIdx = ((idx % len) + len) % len;
+        const v = DT_VIDEOS[dtCurIdx];
+        openVideoModal(v.id, v.title);
+        return v;
+      },
+      toggle() {
+        if (vidModal && !vidModal.hidden) {
+          closeVideoModal();
+          return { playing: false, track: DT_VIDEOS[dtCurIdx] };
+        }
+        const v = this.playIndex(dtCurIdx);
+        return { playing: true, track: v };
+      },
+      next() { return this.playIndex(dtCurIdx + 1); },
+      prev() { return this.playIndex(dtCurIdx - 1); },
+      isOpen() { return Boolean(vidModal && !vidModal.hidden); },
+      close: closeVideoModal
+    };
+
     // 6-Album Discography & Past Eras Archive (official square album covers + live spinning vinyl LP discs!)
     const DT_ERAS = [
       {

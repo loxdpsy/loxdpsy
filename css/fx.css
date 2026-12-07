@@ -3506,3 +3506,153 @@ html[data-page="dontoliver"] .is-dt-hit {
     animation: none !important;
   }
 }
+
+/* ── PR #63: Keyboard Shortcuts Modal (#kbd-modal) & Floating Action Toast ── */
+.kbd-modal__panel {
+  max-width: 780px !important;
+  width: min(780px, 94vw) !important;
+}
+.kbd-modal__body {
+  padding: 18px 22px 24px !important;
+}
+.kbd-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.kbd-sec {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(255, 255, 255, .12);
+}
+.kbd-sec h4 {
+  margin: 0 0 10px;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #f4d03f;
+}
+.kbd-sec ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.kbd-sec li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, .86);
+}
+.kbd-sec kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .11);
+  border: 1px solid rgba(255, 255, 255, .28);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .45);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 800;
+  color: #ffffff;
+  white-space: nowrap;
+}
+.kbd-note {
+  margin: 0 0 9px;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, .66);
+}
+.kbd-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.kbd-chips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .2);
+  color: #ffffff;
+  font-size: 11px;
+  cursor: pointer;
+  transition: transform .12s ease, border-color .14s ease, background .14s ease;
+}
+.kbd-chips button:hover {
+  transform: translateY(-1px);
+  background: rgba(244, 208, 63, .16);
+  border-color: rgba(244, 208, 63, .62);
+}
+.kbd-chips code {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #fde68a;
+}
+.kbd-chips small {
+  font-size: 10px;
+  color: rgba(255, 255, 255, .62);
+}
+.kbd-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 82px;
+  transform: translateX(-50%) translateY(10px);
+  z-index: 12600;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(10, 13, 20, .94);
+  border: 1px solid rgba(244, 208, 63, .55);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .55);
+  color: #f8f4e8;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease, transform .22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.kbd-toast[hidden] { display: none !important; }
+.kbd-toast.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.kbd-toast__eq {
+  display: none;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+.kbd-toast.is-music .kbd-toast__eq { display: inline-flex; }
+.kbd-toast__eq i {
+  display: block;
+  width: 2.5px;
+  height: 5px;
+  border-radius: 2px;
+  background: #fde047;
+  animation: kbdEqBounce .62s ease-in-out infinite alternate;
+}
+.kbd-toast__eq i:nth-child(2) { height: 11px; animation-delay: .16s; }
+.kbd-toast__eq i:nth-child(3) { height: 7px; animation-delay: .32s; }
+@keyframes kbdEqBounce {
+  from { transform: scaleY(0.35); }
+  to   { transform: scaleY(1); }
+}
+@media (max-width: 680px) {
+  .kbd-grid { grid-template-columns: 1fr; }
+}
+

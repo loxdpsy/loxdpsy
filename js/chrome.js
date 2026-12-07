@@ -372,6 +372,199 @@
     if (miniBtn) miniBtn.hidden = true;
   })();
 
+  /* ==========================================================================
+     PR #63: Global Keyboard Shortcuts, Song Controls & Typed Keyword Engine
+     Press `?` for cheatsheet · `M` / `[` / `]` / `1-5` for songs · type keywords
+     ========================================================================== */
+  (() => {
+    const kbdModal = document.getElementById('kbd-modal');
+    const kbdClose = document.getElementById('kbd-modal-close');
+    const toastEl = document.getElementById('kbd-toast');
+    const toastTxt = document.getElementById('kbd-toast-txt');
+    let toastTimer = null;
+
+    function showKbdToast(msg, isMusic = false) {
+      if (!toastEl || !toastTxt || !msg) return;
+      toastTxt.textContent = String(msg);
+      toastEl.classList.toggle('is-music', Boolean(isMusic));
+      toastEl.hidden = false;
+      requestAnimationFrame(() => toastEl.classList.add('is-show'));
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('is-show');
+        setTimeout(() => { if (!toastEl.classList.contains('is-show')) toastEl.hidden = true; }, 220);
+      }, 2200);
+    }
+    window.__showKbdToast = showKbdToast;
+
+    function openKbdModal(on) {
+      if (!kbdModal) return;
+      kbdModal.hidden = !on;
+    }
+    document.querySelectorAll('[data-open-kbd]').forEach((b) => {
+      b.addEventListener('click', () => openKbdModal(true));
+    });
+    if (kbdClose) kbdClose.addEventListener('click', () => openKbdModal(false));
+    if (kbdModal) {
+      kbdModal.addEventListener('click', (e) => { if (e.target === kbdModal) openKbdModal(false); });
+    }
+
+    function openLegalDisclaimer() {
+      const btn = document.querySelector('[data-open-legal="disclaimer"]');
+      if (btn) btn.click();
+    }
+
+    function goPage(slug) {
+      const link = document.querySelector(`[data-go-page="${slug}"]`) || document.querySelector(`a[href="#${slug}"]`);
+      if (link) link.click();
+      else location.hash = `#${slug}`;
+    }
+
+    const KEYWORDS = ['centerstage', 'party', 'e85', 'nitrous', 'paimon', 'abyss', 'unite', 'legal'];
+    let typedBuf = '';
+    let lastKeyTs = 0;
+
+    function runKeyword(word) {
+      const inTheater = document.documentElement.classList.contains('mg-theater-open');
+      // Always broadcast so active mini-games can perform custom interactive effects
+      const ev = new CustomEvent('loxdpsy:keyword', { detail: { word, handled: false } });
+      window.dispatchEvent(ev);
+      if (ev.detail.handled) return;
+
+      if (word === 'centerstage' || word === 'party' || word === 'e85') {
+        const idxMap = { centerstage: 0, party: 1, e85: 4 };
+        if (window.__dtJukebox) {
+          const t = window.__dtJukebox.playIndex(idxMap[word]);
+          if (t) showKbdToast(`NOW PLAYING · ${t.title}`, true);
+        } else {
+          goPage('dontoliver');
+          showKbdToast(`SWITCHING TO DON TOLIVER · ${word.toUpperCase()}`, true);
+        }
+      } else if (word === 'nitrous') {
+        if (!inTheater) goPage('dontoliver');
+        if (window.NitrousSFX && typeof window.NitrousSFX.whoosh === 'function') {
+          try { window.NitrousSFX.whoosh(); } catch {}
+        }
+        showKbdToast('NITROUS PURGE ENGAGED');
+      } else if (word === 'paimon') {
+        if (typeof window.__giPlayPaimonVoice === 'function') {
+          try {
+            const clip = window.__giPlayPaimonVoice('greet', { showToast: true, inLoader: false });
+            showKbdToast(clip && clip.line ? `PAIMON: ${clip.line.slice(0, 42)}` : 'PAIMON CHEER!');
+            return;
+          } catch {}
+        }
+        showKbdToast('PAIMON IS NOT EMERGENCY FOOD!');
+      } else if (word === 'abyss') {
+        if (typeof window.__giPlaySkirkCombatVo === 'function') {
+          try { window.__giPlaySkirkCombatVo('burst'); } catch {}
+        }
+        if (!inTheater) goPage('skirk');
+        showKbdToast('ABYSSAL RIFT AWAKENED');
+      } else if (word === 'unite') {
+        if (!inTheater) goPage('asta');
+        showKbdToast('DEVIL UNION · UNITE!');
+      } else if (word === 'legal') {
+        openLegalDisclaimer();
+        showKbdToast('LEGAL & CREDITS OPENED');
+      }
+    }
+
+    // Make keyword chips inside #kbd-modal directly clickable too!
+    document.querySelectorAll('[data-kbd-word]').forEach((b) => {
+      b.addEventListener('click', () => {
+        openKbdModal(false);
+        runKeyword(b.getAttribute('data-kbd-word'));
+      });
+    });
+
+    window.addEventListener('keydown', (e) => {
+      const t = e.target;
+      const isField = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+      if (isField) return;
+      if (e.ctrlKey || e.metaKey) return;
+
+      const k = e.key;
+      const kl = k.toLowerCase();
+
+      // Close #kbd-modal on Escape first
+      if (k === 'Escape' && kbdModal && !kbdModal.hidden) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        openKbdModal(false);
+        return;
+      }
+
+      // `?` toggles Keyboard Shortcuts modal anywhere (even inside mini-games!)
+      if (k === '?' || (e.shiftKey && k === '/')) {
+        e.preventDefault();
+        openKbdModal(kbdModal ? kbdModal.hidden : false);
+        return;
+      }
+
+      // Alt+L opens Legal, Credits & Licenses modal
+      if (e.altKey && kl === 'l') {
+        e.preventDefault();
+        openLegalDisclaimer();
+        return;
+      }
+
+      // Alt+1..5 quick page switch (when not inside a mini-game)
+      const inTheater = document.documentElement.classList.contains('mg-theater-open');
+      if (e.altKey && !inTheater && ['1', '2', '3', '4', '5'].includes(k)) {
+        const pages = ['etherealmber', 'genshin', 'skirk', 'dontoliver', 'asta'];
+        const labels = ['HOME', 'GENSHIN', 'SKIRK', 'DON TOLIVER', 'ASTA'];
+        const idx = Number(k) - 1;
+        e.preventDefault();
+        goPage(pages[idx]);
+        showKbdToast(`PAGE · ${labels[idx]}`);
+        return;
+      }
+
+      // Global #dontoliver page music hotkeys (outside mini-games; mini-games handle their own keys)
+      const curPage = document.documentElement.getAttribute('data-page') || '';
+      if (!inTheater && !e.altKey && (!kbdModal || kbdModal.hidden)) {
+        if (curPage === 'dontoliver' && window.__dtJukebox) {
+          if (kl === 'm') {
+            const res = window.__dtJukebox.toggle();
+            if (res && res.track) showKbdToast(res.playing ? `PLAYING · ${res.track.title}` : 'PLAYER PAUSED', res.playing);
+            return;
+          }
+          if (k === ']') {
+            const tr = window.__dtJukebox.next();
+            if (tr) showKbdToast(`NEXT · ${tr.title}`, true);
+            return;
+          }
+          if (k === '[') {
+            const tr = window.__dtJukebox.prev();
+            if (tr) showKbdToast(`PREV · ${tr.title}`, true);
+            return;
+          }
+          if (['1', '2', '3', '4', '5'].includes(k)) {
+            const tr = window.__dtJukebox.playIndex(Number(k) - 1);
+            if (tr) showKbdToast(`TRACK 0${k} · ${tr.title}`, true);
+            return;
+          }
+        }
+      }
+
+      // Secret typed keyword buffer (resets after 2.4s pause)
+      if (!e.altKey && k.length === 1 && /^[a-z0-9]$/i.test(k)) {
+        const now = Date.now();
+        if (now - lastKeyTs > 2400) typedBuf = '';
+        lastKeyTs = now;
+        typedBuf = (typedBuf + kl).slice(-16);
+        for (const w of KEYWORDS) {
+          if (typedBuf.endsWith(w)) {
+            typedBuf = '';
+            runKeyword(w);
+            break;
+          }
+        }
+      }
+    });
+  })();
+
 
 
   /* ==========================================================================

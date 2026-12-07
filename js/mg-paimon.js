@@ -32,6 +32,7 @@
     mora:       [WIKI + '8/84/Item_Mora.png/revision/latest?cb=20210106073715', ...U('UI_ItemIcon_202')],
     sweet:      [WIKI + '1/12/Item_Sweet_Madame.png/revision/latest?cb=20210415134415', ...U('UI_ItemIcon_108012')],
     blade:      [WIKI + '2/2f/Weapon_Dull_Blade.png/revision/latest?cb=20201119235841'],
+    waypoint:   [WIKI + 'a/a5/Teleport_Waypoint_Unlocked.png/revision/latest?cb=20250724143911'],
     enemies: {
       wind:    [WIKI + 'e/e9/Enemy_Anemo_Slime.png/revision/latest/scale-to-width-down/320?cb=20260606154935', ...U('UI_MonsterIcon_Slime_Wind_02')],
       water:   [WIKI + '7/73/Enemy_Hydro_Slime.png/revision/latest/scale-to-width-down/320?cb=20260606154910', ...U('UI_MonsterIcon_Slime_Water_02')],
@@ -162,6 +163,7 @@
               <div class="mg-pq-stat"><small>DEFEATED</small><strong data-q="kills">0</strong></div>
               <div class="mg-pq-stat"><small>REACTIONS</small><strong data-q="reacts">0</strong></div>
               <div class="mg-pq-stat"><small>SCORE</small><strong data-q="score">0</strong></div>
+              <button type="button" class="mg-pq-pausebtn" data-q="bgm-btn" title="Toggle Mondstadt Wind-Lyre melody [M]">LYRE: OFF [M]</button>
               <button type="button" class="mg-pq-pausebtn" data-q="pause-btn">PAUSE [P]</button>
             </div>
           </div>
@@ -212,7 +214,7 @@
             </div>
           </div>
 
-          <div class="mg-foot-hint" data-q="hint">WASD / Arrows move (or hold-drag anywhere) · Auto-attack + [E] Elemental Skill · [Q] Elemental Burst · [SHIFT] Dash · [P] Pause</div>
+          <div class="mg-foot-hint" data-q="hint">WASD / Arrows move (or hold-drag) · [E] Skill · [Q] Burst · [SHIFT] Dash · [1-3] Pick Boon · [M] Wind-Lyre · [P] Pause · [?] Keys</div>
         </div>
 
         <!-- Title / Party Select / Result Screen -->
@@ -248,6 +250,7 @@
         mora: loadImg(ART.mora),
         sweet: loadImg(ART.sweet),
         blade: loadImg(ART.blade),
+        waypoint: loadImg(ART.waypoint),
         roster: {},
         enemies: {}
       };
@@ -258,6 +261,21 @@
       let destroyed = false, rafId = 0, lastTs = performance.now(), animT = 0;
       let state = 'menu'; // 'menu' | 'play' | 'draft' | 'paused' | 'over'
       let bannerTimer = null;
+      let bgmOn = false, bgmStep = 0, bgmTimer = 0;
+      const LYRE_NOTES = [293.66, 329.63, 392.0, 440.0, 523.25, 440.0, 392.0, 329.63, 349.23, 440.0, 523.25, 587.33, 523.25, 440.0, 392.0, 329.63];
+      const bgmBtn = q('bgm-btn');
+      function toggleLyreBgm() {
+        bgmOn = !bgmOn;
+        if (bgmBtn) {
+          bgmBtn.textContent = bgmOn ? 'LYRE: ON [M]' : 'LYRE: OFF [M]';
+          bgmBtn.classList.toggle('is-on', bgmOn);
+        }
+        if (typeof window.__showKbdToast === 'function') {
+          window.__showKbdToast(bgmOn ? 'WIND-LYRE MELODY · ON' : 'WIND-LYRE MELODY · OFF', bgmOn);
+        }
+      }
+      if (bgmBtn) bgmBtn.addEventListener('click', toggleLyreBgm);
+      let activeDraftFns = [];
 
       const keys = Object.create(null);
       let dragMove = false, dragOriginX = 0, dragOriginY = 0, dragCurX = 0, dragCurY = 0;
@@ -620,24 +638,31 @@
 
         const picks = candidates.sort(() => Math.random() - 0.5).slice(0, 3);
         draftCards.innerHTML = '';
-        picks.forEach((pk) => {
+        activeDraftFns = [];
+        picks.forEach((pk, idx) => {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = `mg-pq-card is-r${pk.rarity}`;
           const im = hub.makeImg(pk.img, pk.name);
           const stars = '*'.repeat(pk.rarity).split('').map(() => '<i class="mg-pq-star"></i>').join('');
+          const keyBadge = document.createElement('span');
+          keyBadge.className = 'mg-pq-card__key';
+          keyBadge.textContent = String(idx + 1);
           const meta = document.createElement('div');
           meta.className = 'mg-pq-card__body';
           meta.innerHTML = `<div class="mg-pq-card__top"><small>${pk.tag}</small><span class="mg-pq-stars">${stars}</span></div><strong>${pk.name}</strong><p>${pk.desc}</p>`;
-          btn.append(im, meta);
-          btn.addEventListener('click', () => {
+          btn.append(keyBadge, im, meta);
+          const choose = () => {
+            activeDraftFns = [];
             pk.apply();
             playUi('open', 0.28, 1.18);
             draftModal.hidden = true;
             state = 'play';
             lastTs = performance.now();
             syncHud();
-          });
+          };
+          activeDraftFns.push(choose);
+          btn.addEventListener('click', choose);
           draftCards.appendChild(btn);
         });
         playUi('tab', 0.3, 1.12);
@@ -856,6 +881,11 @@
         g.px = Math.max(-WORLD_R + 40, Math.min(WORLD_R - 40, g.px + g.vx * dt));
         g.py = Math.max(-WORLD_R + 40, Math.min(WORLD_R - 40, g.py + g.vy * dt));
         if (g.dashT > 0) g.trails.push({ x: g.px, y: g.py, life: 0.26 });
+
+        // Center Windrise Teleport Waypoint gentle healing sanctuary (+3.5 HP/s when inside rune ring)
+        if (Math.hypot(g.px, g.py) < 118 && g.hp < g.maxHp) {
+          g.hp = Math.min(g.maxHp, g.hp + 3.5 * dt);
+        }
 
         // Floating Paimon follows smoothly behind Traveler
         const ptx = g.px - g.facing * 56, pty = g.py - 46 + Math.sin(animT * 3.8) * 9;
@@ -1105,12 +1135,33 @@
         fx.strokeStyle = 'rgba(255,248,220,0.45)'; fx.lineWidth = 2;
         fx.beginPath(); fx.arc(cx0, cy0, 118, 0, Math.PI * 2); fx.stroke();
 
+        // Glowing Mondstadt Teleport Waypoint Healing Sanctuary at plaza center
+        if (cx0 > -180 && cx0 < W + 180 && cy0 > -180 && cy0 < H + 180) {
+          const wpPulse = 0.2 + 0.08 * Math.sin(animT * 3.0);
+          const wg = fx.createRadialGradient(cx0, cy0, 6, cx0, cy0, 118);
+          wg.addColorStop(0, `rgba(94, 234, 212, ${wpPulse.toFixed(3)})`);
+          wg.addColorStop(1, 'rgba(94, 234, 212, 0)');
+          fx.fillStyle = wg;
+          fx.beginPath(); fx.arc(cx0, cy0, 118, 0, Math.PI * 2); fx.fill();
+          fx.save();
+          fx.setLineDash([8, 8]);
+          fx.strokeStyle = 'rgba(94, 234, 212, 0.52)'; fx.lineWidth = 2;
+          fx.beginPath(); fx.arc(cx0, cy0, 114, animT * 0.25, animT * 0.25 + Math.PI * 2); fx.stroke();
+          fx.restore();
+          if (imgs.waypoint.complete && imgs.waypoint.naturalWidth > 0) {
+            fx.drawImage(imgs.waypoint, cx0 - 20, cy0 - 38 + Math.sin(animT * 2.2) * 3, 40, 56);
+          }
+          fx.font = '800 9px ui-monospace, monospace';
+          fx.fillStyle = 'rgba(15, 45, 41, 0.72)'; fx.textAlign = 'center';
+          fx.fillText('WAYPOINT · HEAL RING', cx0, cy0 + 30);
+        }
+
         // Meadow boundary hedge ring
         fx.strokeStyle = '#1b4332';
         fx.lineWidth = 22;
         fx.strokeRect(toSx(-WORLD_R), toSy(-WORLD_R), WORLD_R * 2, WORLD_R * 2);
 
-        // Decorative storybook flowers, stones & stylized Windrise tree canopies
+        // Decorative storybook flowers, spinning Windwheel Asters, stones & Windrise trees
         for (const pr of props) {
           const sx = toSx(pr.x), sy = toSy(pr.y);
           if (sx < -70 || sx > W + 70 || sy < -70 || sy > H + 70) continue;
@@ -1118,18 +1169,41 @@
             fx.fillStyle = '#94a3b8'; fx.strokeStyle = '#1f2937'; fx.lineWidth = 2;
             fx.beginPath(); fx.ellipse(sx, sy, pr.sz, pr.sz * 0.68, 0, 0, Math.PI * 2); fx.fill(); fx.stroke();
           } else if (pr.kind === 'tree') {
-            fx.fillStyle = 'rgba(0,0,0,0.18)';
-            fx.beginPath(); fx.ellipse(sx + 6, sy + 14, pr.sz, pr.sz * 0.55, 0, 0, Math.PI * 2); fx.fill();
+            fx.fillStyle = 'rgba(0,0,0,0.20)';
+            fx.beginPath(); fx.ellipse(sx + 8, sy + 16, pr.sz, pr.sz * 0.56, 0, 0, Math.PI * 2); fx.fill();
             fx.fillStyle = '#2d6a4f'; fx.strokeStyle = '#143326'; fx.lineWidth = 3;
             fx.beginPath(); fx.arc(sx, sy, pr.sz, 0, Math.PI * 2); fx.fill(); fx.stroke();
-            fx.fillStyle = '#52b788';
-            fx.beginPath(); fx.arc(sx - pr.sz * 0.2, sy - pr.sz * 0.2, pr.sz * 0.58, 0, Math.PI * 2); fx.fill();
+            fx.fillStyle = '#40916c';
+            fx.beginPath(); fx.arc(sx - pr.sz * 0.14, sy - pr.sz * 0.14, pr.sz * 0.72, 0, Math.PI * 2); fx.fill();
+            fx.fillStyle = '#74c69d';
+            fx.beginPath(); fx.arc(sx - pr.sz * 0.28, sy - pr.sz * 0.28, pr.sz * 0.36, 0, Math.PI * 2); fx.fill();
+          } else if (pr.kind === 'aster') {
+            // Spinning Mondstadt Windwheel Aster pinwheel!
+            fx.save();
+            fx.translate(sx, sy);
+            fx.rotate(animT * 1.4 + pr.x * 0.02);
+            fx.fillStyle = '#f87171';
+            for (let p = 0; p < 4; p++) {
+              fx.rotate(Math.PI * 0.5);
+              fx.beginPath(); fx.ellipse(pr.sz * 0.55, 0, pr.sz * 0.52, pr.sz * 0.28, 0.3, 0, Math.PI * 2); fx.fill();
+            }
+            fx.fillStyle = '#fef08a';
+            fx.beginPath(); fx.arc(0, 0, pr.sz * 0.32, 0, Math.PI * 2); fx.fill();
+            fx.restore();
           } else {
             fx.fillStyle = pr.col;
             fx.beginPath(); fx.arc(sx, sy, pr.sz, 0, Math.PI * 2); fx.fill();
             fx.fillStyle = '#ffffff';
             fx.beginPath(); fx.arc(sx, sy, pr.sz * 0.36, 0, Math.PI * 2); fx.fill();
           }
+        }
+
+        // Drifting warm storybook cloud shadows across meadow
+        fx.fillStyle = 'rgba(15, 52, 34, 0.08)';
+        for (let ci = 0; ci < 4; ci++) {
+          const cloudX = ((ci * 520 + animT * 28 - camX * 0.35) % (W + 520) + (W + 520)) % (W + 520) - 260;
+          const cloudY = ((ci * 290 + animT * 11 - camY * 0.35) % (H + 340) + (H + 340)) % (H + 340) - 170;
+          fx.beginPath(); fx.ellipse(cloudX, cloudY, 175, 76, -0.18, 0, Math.PI * 2); fx.fill();
         }
 
         if (!g) return;
@@ -1376,8 +1450,53 @@
         for (const pt of petals) {
           const sx = ((pt.x + animT * pt.vx) % 1.06 - 0.03) * W;
           const sy = ((pt.y + animT * pt.vy) % 1.06 - 0.03) * H;
-          fx.fillStyle = 'rgba(254,249,195,0.55)';
+          fx.fillStyle = 'rgba(254,249,195,0.62)';
           fx.beginPath(); fx.arc(sx, sy, pt.r, 0, Math.PI * 2); fx.fill();
+        }
+
+        // Subtle golden-hour diagonal sun sheen & storybook soft vignette
+        const sunG = fx.createRadialGradient(W * 0.12, H * 0.08, 20, W * 0.12, H * 0.08, Math.max(W, H) * 0.72);
+        sunG.addColorStop(0, 'rgba(254, 249, 195, 0.16)');
+        sunG.addColorStop(1, 'rgba(254, 249, 195, 0)');
+        fx.fillStyle = sunG;
+        fx.fillRect(0, 0, W, H);
+        const vig = fx.createRadialGradient(W * 0.5, H * 0.5, Math.min(W, H) * 0.38, W * 0.5, H * 0.5, Math.max(W, H) * 0.75);
+        vig.addColorStop(0, 'rgba(0,0,0,0)');
+        vig.addColorStop(1, 'rgba(10, 24, 18, 0.34)');
+        fx.fillStyle = vig;
+        fx.fillRect(0, 0, W, H);
+
+        // Bottom-left Mini-Radar Compass (shows Waypoint, Chests, Bosses & Monster hordes)
+        if (state === 'play' || state === 'paused') {
+          const mr = 46, mx0 = 22 + mr, my0 = H - 48 - mr, sc = mr / WORLD_R;
+          fx.save();
+          fx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+          fx.strokeStyle = 'rgba(253, 230, 138, 0.72)'; fx.lineWidth = 2.2;
+          fx.beginPath(); fx.arc(mx0, my0, mr, 0, Math.PI * 2); fx.fill(); fx.stroke();
+          // Center Teleport Waypoint blip (cyan)
+          fx.fillStyle = '#5eead4';
+          fx.beginPath(); fx.arc(mx0, my0, 3.2, 0, Math.PI * 2); fx.fill();
+          // Enemies & bosses
+          for (const en of g.enemies) {
+            const ex = mx0 + en.x * sc, ey = my0 + en.y * sc;
+            if (Math.hypot(ex - mx0, ey - my0) > mr - 4) continue;
+            fx.fillStyle = en.boss ? '#fb7185' : 'rgba(248, 113, 113, 0.65)';
+            fx.beginPath(); fx.arc(ex, ey, en.boss ? 4.2 : 1.7, 0, Math.PI * 2); fx.fill();
+          }
+          // Precious Chests (gold)
+          for (const ch of g.chests) {
+            const cx = mx0 + ch.x * sc, cy = my0 + ch.y * sc;
+            fx.fillStyle = '#fde047';
+            fx.fillRect(cx - 2.5, cy - 2.5, 5, 5);
+          }
+          // Player dot (white w/ ring)
+          const pxm = mx0 + g.px * sc, pym = my0 + g.py * sc;
+          fx.fillStyle = '#ffffff'; fx.strokeStyle = '#0f172a'; fx.lineWidth = 1.4;
+          fx.beginPath(); fx.arc(pxm, pym, 3.6, 0, Math.PI * 2); fx.fill(); fx.stroke();
+          fx.font = '800 8px ui-monospace, monospace';
+          fx.fillStyle = '#fde68a'; fx.textAlign = 'center';
+          fx.fillText('N', mx0, my0 - mr + 9);
+          fx.restore();
         }
       }
 
@@ -1391,10 +1510,35 @@
         fx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
+      const onKeyword = (ev) => {
+        const w = ev && ev.detail && ev.detail.word;
+        if (w === 'paimon' && g) {
+          g.hp = Math.min(g.maxHp, g.hp + 20);
+          g.score += 100;
+          addSparks(g.px, g.py, '#fde047', 20);
+          addPop(g.px, g.py - 36, 'PAIMON +20 HP!', '#fde047', 15);
+          const line = speakPaimon('fish-rare', 'Ehe~ Paimon always has snacks ready!');
+          g.chat = { text: line || 'Ehe~ Paimon is NOT emergency food!', t: 3.4 };
+          if (typeof window.__showKbdToast === 'function') window.__showKbdToast('PAIMON CHEER · +20 HP');
+          ev.detail.handled = true;
+        }
+      };
+      window.addEventListener('loxdpsy:keyword', onKeyword);
+
       const onKeyDown = (e) => {
         if (e.target && e.target.tagName === 'INPUT') return;
         const k = e.key.toLowerCase();
         keys[k] = true;
+        if (state === 'draft' && !e.repeat && ['1', '2', '3'].includes(e.key)) {
+          const fn = activeDraftFns[Number(e.key) - 1];
+          if (fn) { e.preventDefault(); fn(); }
+          return;
+        }
+        if (k === 'm' && !e.repeat && !e.altKey) {
+          e.preventDefault();
+          toggleLyreBgm();
+          return;
+        }
         if (state === 'play' && !e.repeat) {
           if (k === 'shift' || k === ' ') { e.preventDefault(); castDash(); }
           else if (k === 'e') { e.preventDefault(); castSkillE(); }
@@ -1436,6 +1580,14 @@
         animT += dt;
         if (state === 'play') {
           updateGame(dt);
+          if (bgmOn && hub.isSfxOn()) {
+            bgmTimer -= dt;
+            if (bgmTimer <= 0) {
+              bgmTimer = 0.42;
+              hub.playPluck(LYRE_NOTES[bgmStep % LYRE_NOTES.length], 0.032);
+              bgmStep++;
+            }
+          }
           hudAccum += dt;
           if (hudAccum >= 0.08) { hudAccum = 0; syncHud(); }
         }
@@ -1462,6 +1614,7 @@
           clearTimeout(bannerTimer);
           window.removeEventListener('keydown', onKeyDown);
           window.removeEventListener('keyup', onKeyUp);
+          window.removeEventListener('loxdpsy:keyword', onKeyword);
           viewport.removeEventListener('pointerdown', onPDown);
           window.removeEventListener('pointermove', onPMove);
           window.removeEventListener('pointerup', onPUp);
