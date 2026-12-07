@@ -12,22 +12,30 @@
 
         camera = new THREE.PerspectiveCamera(44, 16 / 9, 0.15, 320);
 
-        // Bright gallery museum studio lighting
-        scene.add(new THREE.HemisphereLight(0xffffff, 0xc8c8c2, 1.85));
-        const keyLight = new THREE.DirectionalLight(0xffffff, 2.05);
-        keyLight.position.set(7, 16, 10);
+        // ── Soft studio light rig ────────────────────────────────────────
+        // Three-point gallery lighting: broad sky/ground ambient, a soft key
+        // from high front-right, a cool fill opposite it, and a low rim to
+        // separate the white car from the white wall. Shadows are PCF-soft
+        // (see renderer setup in p08) on a single 2048 key map.
+        scene.add(new THREE.HemisphereLight(0xffffff, 0xcfd0cb, 1.45));
+        const keyLight = new THREE.DirectionalLight(0xfff8ee, 1.75);
+        keyLight.position.set(6.5, 14, 9);
         keyLight.castShadow = true;
-        keyLight.shadow.mapSize.set(1024, 1024);
+        keyLight.shadow.mapSize.set(2048, 2048);
         keyLight.shadow.camera.near = 1;
-        keyLight.shadow.camera.far = 48;
-        keyLight.shadow.camera.left = -14;
-        keyLight.shadow.camera.right = 14;
-        keyLight.shadow.camera.top = 14;
-        keyLight.shadow.camera.bottom = -14;
-        keyLight.shadow.bias = -0.0008;
-        keyLight.shadow.normalBias = 0.04;
+        keyLight.shadow.camera.far = 52;
+        keyLight.shadow.camera.left = -15;
+        keyLight.shadow.camera.right = 15;
+        keyLight.shadow.camera.top = 15;
+        keyLight.shadow.camera.bottom = -15;
+        keyLight.shadow.bias = -0.0006;
+        keyLight.shadow.normalBias = 0.035;
+        keyLight.shadow.radius = 3;
         scene.add(keyLight);
-        const rimLight = new THREE.DirectionalLight(0xeef2f7, 1.0);
+        const fillLight = new THREE.DirectionalLight(0xdfe8f5, 0.55);
+        fillLight.position.set(-9, 6, 7);
+        scene.add(fillLight);
+        const rimLight = new THREE.DirectionalLight(0xeef2f7, 0.85);
         rimLight.position.set(-10, 8, -14);
         scene.add(rimLight);
 
