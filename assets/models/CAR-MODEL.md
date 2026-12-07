@@ -20,6 +20,32 @@ It is a genuinely good model — PBR paint, glass, brake discs, a number plate �
 but it is a *street* 911. That is why it does not read as a race car no matter
 how the materials are tuned.
 
+## The car that actually ships
+
+| | |
+|---|---|
+| file | `porsche_919_hybrid_evo.glb` (3.37 MB) |
+| title | "Porsche 919 Hybrid Evo" |
+| author | Amerbiy — <https://sketchfab.com/amerbi202> |
+| licence | **CC-BY-4.0** — credit required |
+| body | closed-cockpit LMP1 prototype, No. 19 livery |
+| wheels | nested shells per corner (tyre Ø 0.70, rim Ø 0.54, hub Ø 0.31) at x ±0.79, z +1.51 / −1.40 |
+| size | 11 mesh nodes, 51 385 triangles, bbox 1.92 × 1.39 × 5.00 m, y-min 0 |
+| faces | nose at **+Z** (verified: tail/rain lights at z −2.2), so the loader applies a half-turn |
+
+`PORSCHE_GLB_REL` defaults to this file. `window.__NITROUS_CAR_GLB` still
+overrides it, and `PROTOTYPE_CAR` is now derived from the filename (any path
+matching `/919/i` is treated as the prototype), so swapping models no longer
+needs a second flag.
+
+Its wheels are baked into one mesh, so `splitBakedWheels()` in
+`js/nitrous/p01.js` carves out four `wheelPivot_*` groups before the axle-width
+heuristic runs; `scripts/test-919-wheels.js` guards it. `porsche-911.glb` stays
+in the repo as the spare car and as the regression fixture for the four-corner
+splitter.
+
+---
+
 ## What car the campaign actually uses
 
 Sourced from the NITROUS rollout press (Dec 2026):

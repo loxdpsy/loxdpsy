@@ -85,20 +85,29 @@ const THREE = {
 
 /* ── pull applyWhiteNo19Materials out of p01 without evaluating the module ─ */
 const src = fs.readFileSync(path.join(root, 'js/nitrous/p01.js'), 'utf8');
-const start = src.indexOf('function applyWhiteNo19Materials');
-if (start < 0) { console.error('FAIL: applyWhiteNo19Materials not found in p01.js'); process.exit(1); }
-// walk braces to the end of the function
-let depth = 0, end = -1;
-for (let i = src.indexOf('{', start); i < src.length; i++) {
-  if (src[i] === '{') depth++;
-  else if (src[i] === '}') { depth--; if (depth === 0) { end = i + 1; break; } }
+
+function sliceFn(name) {
+  const at = src.indexOf('function ' + name);
+  if (at < 0) { console.error('FAIL: ' + name + ' not found in p01.js'); process.exit(1); }
+  let depth = 0;
+  for (let i = src.indexOf('{', at); i < src.length; i++) {
+    if (src[i] === '{') depth++;
+    else if (src[i] === '}') { depth--; if (depth === 0) return src.slice(at, i + 1); }
+  }
+  console.error('FAIL: could not bracket-match ' + name);
+  process.exit(1);
 }
-if (end < 0) { console.error('FAIL: could not bracket-match the function'); process.exit(1); }
-const fnSrc = src.slice(start, end);
+
+// applyWhiteNo19Materials now calls splitBakedWheels(), which in turn calls
+// extractTris(). Evaluating only the outer function leaves those free
+// references undefined, so bring the helpers into the same context first.
+const helpers = ['extractTris', 'splitBakedWheels', 'applyWhiteNo19Materials'];
+const fnSrc = helpers.map(sliceFn).join('\n\n');
 
 const sandbox = { console };
 vm.createContext(sandbox);
-const fn = vm.runInContext('(' + fnSrc + ')', sandbox);
+vm.runInContext(fnSrc, sandbox);
+const fn = sandbox.applyWhiteNo19Materials || vm.runInContext('applyWhiteNo19Materials', sandbox);
 
 /* ── synthetic car shaped like the real GLB ──────────────────────────── */
 const car = new Obj3D('Sketchfab_model');
