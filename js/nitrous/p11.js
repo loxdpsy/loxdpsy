@@ -5,13 +5,9 @@
         colInst.instanceMatrix.needsUpdate = true;
         garageGroup.add(colInst);
 
-        // Curved light architectural concrete gallery perimeter wall
-        const wall = new THREE.Mesh(
-          new THREE.CylinderGeometry(16.5, 16.5, 10, 36, 1, true),
-          new THREE.MeshStandardMaterial({ color: 0xe6e6e2, roughness: 0.9, side: THREE.BackSide })
-        );
-        wall.position.y = 5;
-        garageGroup.add(wall);
+        // The old open cyclorama cylinder is gone: p17 builds real walls with a
+        // shutter and an office, and a backside-only cylinder inside them just
+        // z-fought the panelling.
 
         scene.add(garageGroup);
 
@@ -160,46 +156,55 @@
         }
 
         // 16-Track collectible glowing metallic white N-DISC song pickups (reused pool of 8!)
+        // Photographed N-DISC face. assets/models/props/ndisc-coin.png is a
+        // cut-out of the real shop disc; we load it once, keep the alpha, and
+        // mirror it on the back of the cylinder so the pickup still reads as a
+        // coin from behind. Everything else (rim, halo, spin) is geometry, so
+        // the coin no longer depends on a flat data-URL illustration.
         const makeDiscTex = () => {
-          // Prefer shared coin data-URL (js/mg-nitrous-coin.js); fallback to drawn disc
-          const coinSrc = (typeof window !== 'undefined' && window.__NITROUS_COIN_DATAURL) || COIN_DATAURL || '';
-          if (coinSrc) {
-            const tex = new THREE.TextureLoader().load(coinSrc);
-            tex.colorSpace = THREE.SRGBColorSpace;
-            return tex;
-          }
-          const cv = document.createElement('canvas');
-          cv.width = 128; cv.height = 128;
-          const c = cv.getContext('2d');
-          c.fillStyle = '#c8c8cc';
-          c.beginPath(); c.arc(64, 64, 62, 0, Math.PI * 2); c.fill();
-          c.fillStyle = '#9a9aa0';
-          c.beginPath(); c.arc(64, 64, 48, 0, Math.PI * 2); c.fill();
-          c.fillStyle = '#2a2a2e';
-          c.beginPath(); c.arc(64, 64, 22, 0, Math.PI * 2); c.fill();
-          c.fillStyle = '#e8c84a';
-          c.beginPath(); c.arc(64, 64, 16, 0, Math.PI * 2); c.fill();
-          const tex = new THREE.CanvasTexture(cv);
+          const pngRel = (window.__NITROUS_COIN_PNG) || 'assets/models/props/ndisc-coin.png';
+          const pngUrl = new URL(pngRel, document.baseURI || location.href).href;
+          const tex = new THREE.TextureLoader().load(pngUrl);
           tex.colorSpace = THREE.SRGBColorSpace;
+          tex.anisotropy = 8;
+          tex.center.set(0.5, 0.5);
+          // The cut-out is a top-down photo: the white card sits around 4
+          // o'clock. Rotating the UVs a quarter turn puts the printed face
+          // upright when the coin hangs on the road.
+          tex.rotation = -Math.PI / 2;
           return tex;
         };
-        const discRimGeo = new THREE.TorusGeometry(0.92, 0.08, 8, 22);
-        const discRimMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-        const discFaceGeo = new THREE.CylinderGeometry(0.86, 0.86, 0.14, 22);
+        // The face is a thin cylinder; the PNG is mapped on to it, so the
+        // printed disc shows on both flat sides while the 0.14m edge stays
+        // brushed metal. A torus gives it the machined lip a coin needs when it
+        // spins edge-on to the camera.
+        const discFaceGeo = new THREE.CylinderGeometry(0.88, 0.88, 0.13, 32);
         discFaceGeo.rotateX(Math.PI / 2);
-        const discFaceMat = new THREE.MeshBasicMaterial({ map: makeDiscTex() });
-        const discGlowGeo = new THREE.RingGeometry(0.95, 1.45, 22);
+        const discFaceMat = new THREE.MeshStandardMaterial({
+          map: makeDiscTex(), color: 0xffffff, roughness: 0.28, metalness: 0.62,
+          transparent: true, alphaTest: 0.04, side: THREE.DoubleSide
+        });
+        const discRimGeo = new THREE.TorusGeometry(0.88, 0.075, 8, 32);
+        const discRimMat = new THREE.MeshStandardMaterial({
+          color: 0x9aa1a8, roughness: 0.3, metalness: 0.9, emissive: 0x14161a
+        });
+        // Cool ground halo stays, but softer: the coin itself is now the light.
+        const discGlowGeo = new THREE.RingGeometry(0.95, 1.5, 24);
         discGlowGeo.rotateX(-Math.PI / 2);
-        const discGlowMat = new THREE.MeshBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.42, side: THREE.DoubleSide });
+        const discGlowMat = new THREE.MeshBasicMaterial({
+          color: 0x9fd8ff, transparent: true, opacity: 0.3, side: THREE.DoubleSide, depthWrite: false
+        });
         for (let i = 0; i < 8; i++) {
           const dg = new THREE.Group();
           const spin = new THREE.Group();
           spin.add(new THREE.Mesh(discFaceGeo, discFaceMat), new THREE.Mesh(discRimGeo, discRimMat));
-          spin.position.y = 1.25;
+          spin.position.y = 1.12;
           const halo = new THREE.Mesh(discGlowGeo, discGlowMat);
           halo.position.y = 0.04;
           dg.add(spin, halo);
-          dg.userData = { spin };
+          // `spinYaw` gives every pickup its own phase so the eight on screen
+          // never flip in lockstep; `bob` is the hover offset.
+          dg.userData = { spin, spinYaw: Math.random() * Math.PI * 2 };
           dg.visible = false;
           raceGroup.add(dg);
           discMeshes.push(dg);
@@ -369,6 +374,20 @@
           });
         }
         layoutRouteDressing();
+
+        // ── STAGE TUNNELS ─────────────────────────────────────────────────
+        // One real bore per city (p19). Before this the only tunnel was the
+        // 85m launch mouth, so "NEW YORK TUNNEL RUN" happened in open fog.
+        const stageTunnels = buildStageTunnels(THREE, raceGroup, { roadHalf: ROAD_HALF });
+        raceGroup.userData.stageTunnels = stageTunnels;
+
+        // ── PER-CITY SKYLINES ─────────────────────────────────────────────
+        // Four dressing sets (p20) instead of one shared tree/building pass, so
+        // Houston reads as refinery towers, New York as a midtown canyon, LA as
+        // low blocks and palms.
+        const skyLoader = (threeKit && threeKit.GLTFLoader) ? new threeKit.GLTFLoader() : null;
+        const stageSkylines = skyLoader ? buildStageSkylines(THREE, raceGroup, skyLoader) : {};
+        raceGroup.userData.stageSkylines = stageSkylines;
 
         // ── SINGLE HERO PLAYER CAR (No. 19 Porsche 911!) ──────────────────
         // playerRig exists immediately but stays EMPTY and invisible until the

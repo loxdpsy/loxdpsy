@@ -102,6 +102,7 @@ const THREE = {
   RingGeometry: class extends Geo { constructor() { super('RingGeometry'); } },
   TorusGeometry: class extends Geo { constructor() { super('TorusGeometry'); } },
   ConeGeometry: class extends Geo { constructor() { super('ConeGeometry'); } },
+  IcosahedronGeometry: class extends Geo { constructor() { super('IcosahedronGeometry'); } },
   CapsuleGeometry: class extends Geo { constructor() { super('CapsuleGeometry'); } },
   ExtrudeGeometry: class extends Geo { constructor() { super('ExtrudeGeometry'); } translate() { return this; } computeVertexNormals() {} },
   Shape: class { moveTo() {} lineTo() {} },
@@ -109,12 +110,23 @@ const THREE = {
   BufferGeometry: class extends Geo { constructor() { super('BufferGeometry'); } setAttribute() { return this; } setIndex() { return this; } },
   BufferAttribute: class { constructor() {} },
   CanvasTexture: class { constructor() { this.colorSpace = null; } },
-  TextureLoader: class { load() { return {}; } },
+  TextureLoader: class {
+    load() {
+      return { colorSpace: '', anisotropy: 1, center: { set() {} }, rotation: 0, wrapS: 0, wrapT: 0, needsUpdate: false };
+    }
+  },
   MeshStandardMaterial: class { constructor(o) { Object.assign(this, o); } },
   MeshPhysicalMaterial: class { constructor(o) { Object.assign(this, o); } },
   MeshBasicMaterial: class { constructor(o) { Object.assign(this, o); } },
   HemisphereLight: class extends Obj3D {},
-  DirectionalLight: class extends Obj3D { constructor() { super(); this.shadow = { mapSize: { set() {} }, camera: {}, bias: 0, normalBias: 0 }; } },
+  DirectionalLight: class extends Obj3D {
+    constructor() {
+      super();
+      this.shadow = { mapSize: { set() {} }, camera: {}, bias: 0, normalBias: 0 };
+      // real three.js lights carry a target Object3D; the mock needs one too
+      this.target = { position: { set() {} }, matrixWorld: {} };
+    }
+  },
   PointLight: class extends Obj3D {},
   AmbientLight: class extends Obj3D {},
   PCFSoftShadowMap: 2,
@@ -199,7 +211,15 @@ if (!reg || reg.key !== 'nitrous') {
     ['scene created', !!scene],
     ['player rig exposed', !!rig],
     ['garage UI rendered', vp.innerHTML.length > 2000],
-    ['prop root exposed', !!sandbox.window.__nitrousPropRoot]
+    ['prop root exposed', !!sandbox.window.__nitrousPropRoot],
+    // The enclosed bay (p17) and its dressing (p18) must actually be parented.
+    ['garage shell built', !!(sandbox.window.__nitrousGarage && sandbox.window.__nitrousGarage.userData.shell)],
+    ['garage dressing built', !!(sandbox.window.__nitrousGarage && sandbox.window.__nitrousGarage.userData.dressing)],
+    // One bore per stage (p19) and a skyline set per city (p20).
+    ['stage tunnels built', ((sandbox.window.__nitrousRace && sandbox.window.__nitrousRace.userData.stageTunnels) || []).length === 4],
+    ['city skylines built', !!sandbox.window.__nitrousRace && !!sandbox.window.__nitrousRace.userData.stageSkylines],
+    // The old flat "19" roundel planes must be gone from the car.
+    ['no floating roundels', !!(rig && !rig.children.some((c) => c.geometry && c.geometry.type === 'PlaneGeometry'))]
   ];
   let bad = 0;
   checks.forEach(([n, ok]) => { console.log((ok ? '  ok  ' : ' FAIL ') + n); if (!ok) bad++; });

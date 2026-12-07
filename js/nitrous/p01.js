@@ -406,8 +406,51 @@
     return wheels;
   }
 
-  // Deterministic smooth winding road curvature function
+  // ── ROUTE ────────────────────────────────────────────────────────────────
+  // Four stages. Every stage is a short list of authored landmarks measured in
+  // metres from the start of that stage, so the world can be dressed without
+  // guessing where the player is:
+  //
+  //   start  … the launch gantry for the stage
+  //   tunnel … a bore you have to drive THROUGH (unavoidable, road-width)
+  //   gate   … the city name over the road
+  //   end    … hand-off to the next stage
+  //
+  // STAGE_LEN * 4 === TOTAL_DIST, so anything that already maps progress to
+  // distance (HUD, sectors, minimap, rival pacing) keeps working unchanged.
   const TOTAL_DIST = 4800; // meters (~54-60s thrilling race)
+  const STAGE_LEN = TOTAL_DIST / 4;
+  const ROUTE_STAGES = [
+    {
+      key: 'stuttgart', city: 'STUTTGART', tag: 'LAUNCH TUNNEL',
+      tunnel: { at: 40, len: 300, style: 'stuttgart' },
+      skyline: 'industrial', accent: '#d4d4d0'
+    },
+    {
+      key: 'houston', city: 'HOUSTON', tag: 'SHIP CHANNEL BORE',
+      tunnel: { at: 380, len: 360, style: 'houston' },
+      skyline: 'refinery', accent: '#7c3aed'
+    },
+    {
+      key: 'newyork', city: 'NEW YORK', tag: 'HUDSON TUNNEL',
+      tunnel: { at: 700, len: 420, style: 'newyork' },
+      skyline: 'midtown', accent: '#38bdf8'
+    },
+    {
+      key: 'losangeles', city: 'LOS ANGELES', tag: 'HARBOR FREEWAY',
+      tunnel: { at: 640, len: 380, style: 'losangeles' },
+      skyline: 'palm', accent: '#f59e0b'
+    }
+  ];
+  // Absolute Z of a stage landmark (stage index 0..3).
+  function stageZ(stageIdx, offset) {
+    return stageIdx * STAGE_LEN + offset;
+  }
+  // Which stage the player is in, from absolute distance travelled.
+  function stageAt(z) {
+    return Math.max(0, Math.min(3, Math.floor(z / STAGE_LEN)));
+  }
+
   function curveAt(z) {
     return (
       Math.sin(z * 0.0021) * 2.1 +

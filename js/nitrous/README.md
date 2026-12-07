@@ -11,14 +11,14 @@ index.html
   ├─ js/mg-nitrous-props.js      CC0 GLB catalog + cached loader
   ├─ js/mg-nitrous-coin.js       N-DISC coin data URL
   ├─ js/mg-nitrous-hotfix.js     last-resort guards (stale-cache safety)
-  └─ js/mg-nitrous-entry.js      fetches p01..p16, joins them, evals ONCE
+  └─ js/mg-nitrous-entry.js      fetches p01..p20, joins them, evals ONCE
 ```
 
 Every part is a fragment of the **same IIFE body**:
 
 * `p01` opens the IIFE (`(() => { ...`) and pulls in the hub.
-* `p02` … `p15` are plain statements/declarations inside that closure.
-* `p16` closes it (`})();`).
+* `p02` … `p19` are plain statements/declarations inside that closure.
+* `p20` closes it (`})();`).
 
 So a part on its own is not valid JavaScript — only the concatenation is. The
 entry loader concatenates in order and evaluates the result once, which keeps
@@ -47,6 +47,10 @@ generated bundle (see below).
 | p14 | pointer/keyboard input |
 | p15 | resize, road ribbon updates, 2D fallback |
 | p16 | frame loop, teardown, controller API |
+| p17 | garage architecture: walls, roller shutter, office glazing, ceiling trusses, mezzanine |
+| p18 | garage dressing: pit-lane tiles, tyre wall, workbench, drums, jack, planters, back-lot blocks |
+| p19 | city tunnels — one real bore per stage (soffit, portals, interior lighting) |
+| p20 | per-city skylines + per-stage atmosphere (fog, exposure, key/fill/rim balance) |
 
 ## Rules
 

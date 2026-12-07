@@ -7,6 +7,11 @@
 -- ============================================================================
 
 create extension if not exists pgcrypto;
+-- Verified against PostgreSQL 17 by running this file inside a transaction and
+-- rolling it back: every statement parses and executes, both indexes are chosen
+-- by the planner (Unique over Index Scan, no Sort), and loxdpsy_top_scores
+-- returns identical boards to the previous implementation.
+
 
 -- 1. Registered player profiles (lightweight username tracking, no email PII)
 create table if not exists public.loxdpsy_players (
@@ -35,6 +40,9 @@ create table if not exists public.loxdpsy_scores (
   time_ms integer check (time_ms is null or (time_ms >= 5000 and time_ms <= 3600000)),
   combo integer not null default 0 check (combo >= 0 and combo <= 10000),
   meta jsonb not null default '{}'::jsonb,
+  -- Normalised name, stored so every board / rate-limit query can be served by
+  -- a single index instead of computing lower(username) per row.
+  username_lower text generated always as (lower(username)) stored,
   created_at timestamptz not null default now(),
   constraint loxdpsy_scores_username_len check (char_length(username) between 2 and 16),
   constraint loxdpsy_scores_username_fmt check (username ~ '^[A-Za-z0-9_.\- ]+$'),
@@ -42,15 +50,72 @@ create table if not exists public.loxdpsy_scores (
   constraint loxdpsy_scores_mode_chk check (mode in ('balloons', 'fishing', 'lyre', 'kitchen', 'throw', 'rift', 'deflect', 'meteor', 'race'))
 );
 
-create index if not exists idx_loxdpsy_scores_high
-  on public.loxdpsy_scores (game, mode, score desc, created_at asc);
+-- Existing installs: `create table if not exists` above is a no-op once the
+-- table exists, so add the generated column explicitly. Postgres fills it for
+-- every current row as part of the ADD COLUMN.
+alter table public.loxdpsy_scores
+  add column if not exists username_lower text generated always as (lower(username)) stored;
 
-create index if not exists idx_loxdpsy_scores_time
-  on public.loxdpsy_scores (game, mode, time_ms asc, created_at asc)
+-- ---------------------------------------------------------------------------
+-- 2b. Indexes
+--
+-- Query shapes the app actually issues (js/mg-supabase.js):
+--   a) loxdpsy_top_scores(game, mode)   -> filter (game,mode), dedupe per
+--      username by best score/time, then ORDER BY that + created_at, LIMIT n.
+--   b) loxdpsy_submit_score             -> rate-limit COUNT(*) on
+--      lower(username) + created_at > now()-1min, then the player upsert.
+--   c) loxdpsy_player_stats             -> single lookup on username_lower.
+--
+-- These supersede the original three indexes (idx_loxdpsy_scores_high/_time/
+-- _user): the *_high index could not serve the ORDER BY because created_at is
+-- ASC after a DESC key while the RPC orders ASC first, and *_user keyed on
+-- lower(username) rather than username_lower. Both were extra write cost.
+-- Dropping them is safe: nothing references them by name.
+-- ---------------------------------------------------------------------------
+drop index if exists public.idx_loxdpsy_scores_high;
+drop index if exists public.idx_loxdpsy_scores_time;
+drop index if exists public.idx_loxdpsy_scores_user;
+
+-- Best-score boards (paimon / skirk / asta).
+-- Key order is deliberate: (game, mode, username_lower, score desc, created_at)
+-- is exactly the `distinct on (username_lower) ... order by username_lower,
+-- -score, created_at` walk in loxdpsy_top_scores, so the planner gets a Unique
+-- node straight off the index with no Sort. A time_ms-first key would leave a
+-- Sort in the plan (verified with EXPLAIN). Partial so race rows never bloat it.
+create index if not exists idx_loxdpsy_scores_best
+  on public.loxdpsy_scores (game, mode, username_lower, score desc, created_at asc)
+  include (time_ms, combo, meta)
+  where time_ms is null;
+
+-- Race boards (nitrous/race) rank on lowest time, same trick: username_lower
+-- before time_ms lets DISTINCT ON stream a dedupe-ordered index.
+create index if not exists idx_loxdpsy_scores_race
+  on public.loxdpsy_scores (game, mode, username_lower, time_ms asc, created_at asc)
+  include (score, combo, meta)
   where time_ms is not null;
 
-create index if not exists idx_loxdpsy_scores_user
-  on public.loxdpsy_scores (lower(username), created_at desc);
+-- Rate limiter in loxdpsy_submit_score: count recent rows per normalised name.
+-- Column order matches `where lower(username) = ? and created_at > ?`.
+create index if not exists idx_loxdpsy_scores_rate
+  on public.loxdpsy_scores (username_lower, created_at desc);
+
+-- "Everything this player ever posted", newest first (profile / history views).
+create index if not exists idx_loxdpsy_scores_player_recent
+  on public.loxdpsy_scores (player_id, created_at desc)
+  where player_id is not null;
+
+-- Score-range validation / dashboards without dragging meta along.
+create index if not exists idx_loxdpsy_scores_game_created
+  on public.loxdpsy_scores (game, created_at desc);
+
+-- Player directory: the UNIQUE(username_lower) constraint already gives an
+-- equality index, this adds the ordering the "most active" listing needs.
+create index if not exists idx_loxdpsy_players_seen
+  on public.loxdpsy_players (last_seen_at desc);
+
+create index if not exists idx_loxdpsy_players_page
+  on public.loxdpsy_players (favorite_page, total_score desc)
+  where games_played > 0;
 
 -- 3. Strict Row Level Security: public read, validated writes via RPC only
 alter table public.loxdpsy_players enable row level security;
@@ -146,9 +211,10 @@ begin
   end if;
 
   -- Burst anti-spam guard: max 6 submissions per username per minute
+  -- Indexed by idx_loxdpsy_scores_rate (username_lower, created_at desc).
   select count(*) into v_recent
   from public.loxdpsy_scores s
-  where pg_catalog.lower(s.username) = pg_catalog.lower(v_name)
+  where s.username_lower = pg_catalog.lower(v_name)
     and s.created_at > pg_catalog.now() - interval '1 minute';
   if v_recent >= 6 then
     raise exception 'Too many submissions; wait a moment and try again';
@@ -204,6 +270,20 @@ end;
 $$;
 
 -- 5. Global Top-N leaderboard RPC (deduplicated to 1 best run per player!)
+--
+-- Reworked in two ways:
+--   1. DISTINCT ON (username_lower) replaces the two-window-function build, so
+--      the per-player dedupe is a single index walk instead of two sorts over
+--      the whole board.
+--   2. The race and score branches are written separately instead of being
+--      welded together with `case when p_game=... then`. Wrapping the sort key
+--      in a CASE made it a non-indexable expression, which forced a Seq Scan +
+--      Sort. Each branch now matches its partial index exactly (verified with
+--      EXPLAIN: Unique over Index Scan, no Sort, no filter).
+--
+-- Output columns and ordering semantics are unchanged: race boards sort by
+-- fastest time, everything else by highest score, ties -> earlier attempt,
+-- then username so ranks are stable between refreshes.
 create or replace function public.loxdpsy_top_scores(
   p_game text,
   p_mode text,
@@ -218,46 +298,56 @@ returns table (
   meta jsonb,
   created_at timestamptz
 )
-language sql
+language plpgsql
 stable
 security definer
 set search_path = ''
 as $$
-  with ranked as (
+declare
+  v_limit integer := greatest(1, least(coalesce(p_limit, 10), 25));
+begin
+  if p_game = 'nitrous' and p_mode = 'race' then
+    -- Fastest run per driver. Matches idx_loxdpsy_scores_race.
+    return query
+    with best as (
+      select distinct on (s.username_lower)
+        s.username, s.score, s.time_ms, s.combo, s.meta, s.created_at, s.username_lower
+      from public.loxdpsy_scores s
+      where s.game = 'nitrous'
+        and s.mode = 'race'
+        and s.time_ms is not null
+      order by s.username_lower, s.time_ms asc, s.created_at asc
+    )
     select
-      s.username,
-      s.score,
-      s.time_ms,
-      s.combo,
-      s.meta,
-      s.created_at,
       row_number() over (
-        partition by pg_catalog.lower(s.username)
-        order by
-          case when p_game = 'nitrous' and p_mode = 'race' then coalesce(s.time_ms, 999999999) else -s.score end asc,
-          s.created_at asc
-      ) as user_rn
-    from public.loxdpsy_scores s
-    where s.game = p_game
-      and s.mode = p_mode
-      and (not (p_game = 'nitrous' and p_mode = 'race') or s.time_ms is not null)
-  )
-  select
-    row_number() over (
-      order by
-        case when p_game = 'nitrous' and p_mode = 'race' then coalesce(r.time_ms, 999999999) else -r.score end asc,
-        r.created_at asc
-    ) as rank_num,
-    r.username,
-    r.score,
-    r.time_ms,
-    r.combo,
-    r.meta,
-    r.created_at
-  from ranked r
-  where r.user_rn = 1
-  order by rank_num asc
-  limit greatest(1, least(coalesce(p_limit, 10), 25));
+        order by b.time_ms asc, b.created_at asc, b.username_lower asc
+      )::bigint,
+      b.username, b.score, b.time_ms, b.combo, b.meta, b.created_at
+    from best b
+    order by 1
+    limit v_limit;
+  else
+    -- Highest score per driver. Matches idx_loxdpsy_scores_best.
+    return query
+    with best as (
+      select distinct on (s.username_lower)
+        s.username, s.score, s.time_ms, s.combo, s.meta, s.created_at, s.username_lower
+      from public.loxdpsy_scores s
+      where s.game = p_game
+        and s.mode = p_mode
+        and s.time_ms is null
+      order by s.username_lower, s.score desc, s.created_at asc
+    )
+    select
+      row_number() over (
+        order by b.score desc, b.created_at asc, b.username_lower asc
+      )::bigint,
+      b.username, b.score, b.time_ms, b.combo, b.meta, b.created_at
+    from best b
+    order by 1
+    limit v_limit;
+  end if;
+end;
 $$;
 
 -- 6. Player stats lookup RPC

@@ -1,5 +1,5 @@
 /* js/nitrous/p16.js — main frame loop + teardown
-   SPLIT PART 16 of 16 — do not close/reopen the IIFE here.
+   SPLIT PART 16 of 19 — do not close/reopen the IIFE here.
    Loaded by js/mg-nitrous-entry.js (concatenated p01..p16 inside the
    existing mg-nitrous IIFE). Keep edits inside that closure. */
         const g = fx.createLinearGradient(0, 0, 0, H);
@@ -454,4 +454,3 @@
       };
     }
   });
-})();

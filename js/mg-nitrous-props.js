@@ -24,9 +24,20 @@
     { id: 'couch',    label: 'Driver lounge',       url: LOCAL + 'couch.glb',     scale: 1.6,  where: 'garage' },
     { id: 'shelf',    label: 'Parts shelving',      url: LOCAL + 'shelf.glb',     scale: 1.6,  where: 'garage' },
     { id: 'bookshelf',label: 'Media wall',          url: LOCAL + 'bookshelf.glb', scale: 1.5,  where: 'garage' },
+    // Garage dressing: the bay needs a lot more than furniture, so the city
+    // kit doubles as garage architecture (planters, kerbs, back-lot blocks).
+    { id: 'planter',  label: 'Concrete planter',    url: LOCAL + 'pavement.glb',  scale: 1.0,  where: 'garage' },
+    { id: 'block',    label: 'Back-lot block',      url: LOCAL + 'building-b.glb',scale: 1.0,  where: 'garage' },
+    { id: 'pitpad',   label: 'Pit-lane pad',        url: LOCAL + 'road-straight.glb', scale: 1.0, where: 'garage' },
     { id: 'trees',    label: 'Roadside trees',      url: LOCAL + 'trees.glb',     scale: 1.0,  where: 'route' },
-    { id: 'building', label: 'City block',          url: LOCAL + 'building.glb',  scale: 1.0,  where: 'route' }
+    { id: 'building', label: 'City block',          url: LOCAL + 'building.glb',  scale: 1.0,  where: 'route' },
+    { id: 'tower2',   label: 'City tower',          url: LOCAL + 'building-b.glb',scale: 1.0,  where: 'route' },
+    { id: 'pavement', label: 'Kerbed pavement',     url: LOCAL + 'pavement.glb',  scale: 1.0,  where: 'route' },
+    { id: 'roadseg',  label: 'Road segment',        url: LOCAL + 'road-straight.glb', scale: 1.0, where: 'route' }
   ];
+
+  // The photographed N-DISC pickup face (transparent PNG, supplied by the shop).
+  window.__NITROUS_COIN_PNG = 'assets/models/props/ndisc-coin.png';
 
   window.__NITROUS_PROP_LOCAL = window.__NITROUS_PROP_CATALOG;
   window.__NITROUS_PROP_CREDITS = [
@@ -91,7 +102,7 @@
           if (!o.isMesh) return;
           o.castShadow = true;
           o.receiveShadow = true;
-          if (o.material) o.material.side = THREE_.FrontSide;
+          if (o.material) o.material.side = THREE_.DoubleSide;
         });
         cache[key] = root;
         if (onOk) onOk(cloneTree(THREE, root), gltf);

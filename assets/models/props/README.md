@@ -20,6 +20,10 @@ Catalog wiring lives in [`js/mg-nitrous-props.js`](../../js/mg-nitrous-props.js)
 | `bookshelf.glb` | `Bookshelf` | Ultimate House Interior Pack | Quaternius | CC0-1.0 |
 | `building.glb` | `building-small-a` | [City Kit — Buildings](https://kenney.nl/assets/city-kit-buildings) sample from `KennneyNL/Starter-Kit-City-Builder` | Kenney | CC0-1.0 |
 | `trees.glb` | `grass-trees-tall` | City Kit sample (as above) | Kenney | CC0-1.0 |
+| `road-straight.glb` | `road-straight` | [City Kit — Roads](https://kenney.nl/assets/city-kit-roads) sample from `KenneyNL/Starter-Kit-City-Builder` | Kenney | CC0-1.0 |
+| `pavement.glb` | `pavement` | City Kit sample (as above) | Kenney | CC0-1.0 |
+| `building-b.glb` | `building-small-b` | City Kit sample (as above) | Kenney | CC0-1.0 |
+| `ndisc-coin.png` | N-DISC pickup coin | photographed disc, supplied by the shop owner | LOXDPSY | site asset |
 | `truck.glb` | `vehicle-truck-red` | [Racing Kit](https://kenney.nl/assets/racing-kit) sample from `KenneyNL/Starter-Kit-Racing` | Kenney | CC0-1.0 |
 | `Textures/colormap.png` | palette atlas | City Kit sample | Kenney | CC0-1.0 |
 | `Textures/colormap-racing.png` | palette atlas | Racing Kit sample | Kenney | CC0-1.0 |

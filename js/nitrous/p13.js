@@ -26,6 +26,18 @@
           scene.background = isGarage ? bgGarageCol : bgRaceCol;
           scene.fog.color.copy(isGarage ? fogGarageCol : fogRaceCol);
           scene.fog.density = isGarage ? 0.011 : 0.0085;
+          // The bay has its own lighting; the highway overrides it per city in
+          // p20. Restore the studio rig on the way back so the turntable is not
+          // left lit like a night freeway.
+          if (isGarage && window.__nitrousLights) {
+            const L = window.__nitrousLights;
+            if (L.hemi) L.hemi.intensity = 1.45;
+            if (L.key) L.key.intensity = 1.75;
+            if (L.fill) L.fill.intensity = 0.55;
+            if (L.rim) L.rim.intensity = 0.85;
+            if (L.bounce) L.bounce.intensity = 0.42;
+            if (renderer) renderer.toneMappingExposure = 1.24;
+          }
           if (garageGroup) garageGroup.visible = isGarage;
           if (raceGroup) raceGroup.visible = !isGarage;
           if (playerRig) {

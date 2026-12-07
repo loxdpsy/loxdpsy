@@ -1451,9 +1451,82 @@ html[data-theme="dawn"] .mg-nick-skip { border-color: rgba(120, 92, 42, .26); }
   border-bottom: 1px solid rgba(17, 17, 17, .12);
   color: #111111;
   font-variant-numeric: tabular-nums;
+  /* The shared .mg-lb-row is tuned for the dark drawer, so it paints a
+     rgba(255,255,255,.045) fill and #f8fafc username text. On the white
+     NITROUS drawer that made names/times nearly invisible. Re-paint with an
+     explicit light surface + dark ink instead of relying on inheritance. */
+  background: #ffffff;
+  border: 1px solid rgba(17, 17, 17, .14);
+}
+#mg-theater[data-mg-theme="nitrous"] .mg-lb-row:nth-child(even) {
+  background: #f4f4f2;
+}
+/* Highest-contrast type ramp: names are the primary scan target, times are the
+   value column, subtitles stay secondary but still >= 4.5:1. */
+#mg-theater[data-mg-theme="nitrous"] .mg-lb-rank {
+  color: rgba(17, 17, 17, .78);
+  font-weight: 900;
+}
+#mg-theater[data-mg-theme="nitrous"] .mg-lb-user {
+  color: #111111;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+#mg-theater[data-mg-theme="nitrous"] .mg-lb-user small {
+  color: rgba(17, 17, 17, .66);
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+#mg-theater[data-mg-theme="nitrous"] .mg-lb-val {
+  color: #111111;
+  font-weight: 900;
+  font-size: 12px;
+}
+/* My own row: keep the highlight but make the ink fully black so it reads. */
+#mg-theater[data-mg-theme="nitrous"] .mg-lb-row.is-me {
+  background: #fdf6d8;
+  border-color: #b58a00;
+  box-shadow: inset 3px 0 0 #111111;
+}
+#mg-theater[data-mg-theme="nitrous"] .mg-lb-row.is-me .mg-lb-rank,
+#mg-theater[data-mg-theme="nitrous"] .mg-lb-row.is-me .mg-lb-user,
+#mg-theater[data-mg-theme="nitrous"] .mg-lb-row.is-me .mg-lb-val {
+  color: #111111;
+}
+#mg-theater[data-mg-theme="nitrous"] .mg-lb-row.is-me .mg-lb-user small {
+  color: rgba(17, 17, 17, .7);
+}
+#mg-theater[data-mg-theme="nitrous"] .mg-lb-row.is-r1 .mg-lb-rank { color: #7a5b00; }
+#mg-theater[data-mg-theme="nitrous"] .mg-lb-row.is-r2 .mg-lb-rank { color: #475569; }
+#mg-theater[data-mg-theme="nitrous"] .mg-lb-row.is-r3 .mg-lb-rank { color: #92400e; }
+#mg-theater[data-mg-theme="nitrous"] .mg-lb-foot {
+  color: rgba(17, 17, 17, .82);
+  border-top-color: rgba(17, 17, 17, .16);
+}
+#mg-theater[data-mg-theme="nitrous"] .mg-lb-head small {
+  color: #f5f5f3;
+  opacity: .92;
+}
+#mg-theater[data-mg-theme="nitrous"] .mg-lb-badge {
+  background: #ffffff;
+  color: #111111;
+  border-color: rgba(17, 17, 17, .5);
+}
+#mg-theater[data-mg-theme="nitrous"] .mg-lb-badge.is-live {
+  background: #111111;
+  color: #ffffff;
+  border-color: #111111;
+}
+#mg-theater[data-mg-theme="nitrous"] .mg-lb-empty {
+  color: rgba(17, 17, 17, .8);
+  opacity: 1;
+}
+#mg-theater[data-mg-theme="nitrous"] .mg-lb-empty small {
+  color: rgba(17, 17, 17, .62);
 }
 #mg-theater[data-mg-theme="nitrous"] .mg-lb-row:nth-child(1) {
-  background: rgba(17, 17, 17, .07);
+  background: #ececeb;
+  border-color: rgba(17, 17, 17, .24);
   font-weight: 800;
 }
 #mg-theater[data-mg-theme="nitrous"] .mg-lb-meta,
