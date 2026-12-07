@@ -30,6 +30,20 @@
   const PORSCHE_GLB_REL = 'assets/models/porsche-911.glb';
   const COIN_DATAURL = (typeof window !== 'undefined' && window.__NITROUS_COIN_DATAURL) || 'data:image/png;base64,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';
 
+  // Track sources for the deck. These are original instrumental beds generated
+  // for this site (no third-party audio is hosted), delivered as Ogg Vorbis so
+  // they stream in a few hundred KB and loop without a gap.
+  //
+  // To point the deck at real masters, drop the files somewhere under
+  // assets/audio/ and edit these paths — nothing else needs to change.
+  const TRACK_SOURCES = {
+    centerstage: 'assets/audio/nitrous/centerstage.ogg',
+    party: 'assets/audio/nitrous/party.ogg',
+    vis1: 'assets/audio/nitrous/vis1.ogg',
+    vis2: 'assets/audio/nitrous/vis2.ogg'
+  };
+  if (typeof window !== 'undefined') window.__NITROUS_TRACK_SOURCES = TRACK_SOURCES;
+
   // PR #64: Official NITROUS-album-only YouTube track deck (excludes non-NITROUS E85/OCTANE!)
   const DEFAULT_TRACKS = [
     { key: 'centerstage', id: 'N-qwhKyLDUc', num: '01', title: 'CENTERSTAGE',         sub: 'NITROUS · OFFICIAL' },
@@ -381,10 +395,21 @@
   // Upgrade player car with vendored Karol Miklas white Porsche GLB (CC-BY-SA-4.0)
   function applyWhiteNo19Materials(THREE, model) {
     const wheels = [];
-    const whitePaint = new THREE.MeshStandardMaterial({ color: 0xf4f6fa, roughness: 0.18, metalness: 0.42 });
-    const darkRim = new THREE.MeshStandardMaterial({ color: 0x1b2029, roughness: 0.28, metalness: 0.85 });
-    const redCaliper = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.32, metalness: 0.5 });
-    const darkGlass = new THREE.MeshStandardMaterial({ color: 0x0a101a, roughness: 0.08, metalness: 0.92, transparent: true, opacity: 0.86 });
+    // Clearcoat-style white: low roughness with a faint metalness gives the
+    // paint a wet clearcoat read instead of the flat plastic a plain
+    // MeshStandard at defaults produces under IBL.
+    const whitePaint = new THREE.MeshPhysicalMaterial({
+      color: 0xf4f6fa, roughness: 0.16, metalness: 0.32,
+      clearcoat: 1.0, clearcoatRoughness: 0.08,
+      envMapIntensity: 1.35
+    });
+    const darkRim = new THREE.MeshStandardMaterial({ color: 0x1b2029, roughness: 0.26, metalness: 0.88, envMapIntensity: 1.2 });
+    const redCaliper = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.3, metalness: 0.55 });
+    const darkGlass = new THREE.MeshPhysicalMaterial({
+      color: 0x0a101a, roughness: 0.05, metalness: 0.85,
+      clearcoat: 1.0, clearcoatRoughness: 0.02,
+      transparent: true, opacity: 0.88, envMapIntensity: 1.6
+    });
 
     model.traverse((obj) => {
       if (!obj.isMesh) return;

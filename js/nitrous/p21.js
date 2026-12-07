@@ -1,5 +1,5 @@
 /* js/nitrous/p21.js — city sky backdrops (painted horizon per stage)
-   SPLIT PART 21 of 21 (closes the IIFE) — do not close/reopen the IIFE here.
+   SPLIT PART 21 of 22 — do not close/reopen the IIFE here.
    Loaded by js/mg-nitrous-entry.js (concatenated p01..p21 inside the
    existing mg-nitrous IIFE). Keep edits inside that closure. */
 
@@ -219,5 +219,3 @@
         backdrop.mat.map = tex;
         backdrop.mat.needsUpdate = true;
       }
-
-})();

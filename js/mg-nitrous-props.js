@@ -110,11 +110,11 @@
         root.position.x -= (box.min.x + box.max.x) / 2;
         root.position.z -= (box.min.z + box.max.z) / 2;
         root.position.y -= box.min.y;
+        upgradeMaterials(THREE_, root, entry);
         root.traverse(function (o) {
           if (!o.isMesh) return;
           o.castShadow = true;
           o.receiveShadow = true;
-          if (o.material) o.material.side = THREE_.DoubleSide;
         });
         cache[key] = root;
         if (onOk) onOk(cloneTree(THREE, root), gltf);
@@ -125,6 +125,106 @@
         flush(key, err || new Error('load failed ' + entry.url));
       }
     );
+  }
+
+  /* ── Material upgrade ──────────────────────────────────────────────────
+   * The CC0 packs ship MeshLambert/MeshStandard materials with no roughness,
+   * no metalness and flat vertex colours. Dropped into a scene with real
+   * image-based lighting they read as untextured plastic — the "game engine
+   * placeholder" look. This rewrites them in place:
+   *
+   *   - MeshBasic/Lambert  -> MeshStandard (so they receive light and IBL)
+   *   - a roughness/metalness preset per class of object (foliage, concrete,
+   *     painted metal, glass, fabric), so a tree is not chrome and a drum is
+   *     not cloth
+   *   - sRGB + anisotropy on every map, and mipmaps for the palette atlases
+   *   - DoubleSide only where the geometry is single-sided foliage cards
+   */
+  var MATERIAL_PRESETS = {
+    foliage: { roughness: 0.92, metalness: 0.0, flatShading: false },
+    concrete: { roughness: 0.88, metalness: 0.04 },
+    paintedMetal: { roughness: 0.38, metalness: 0.62 },
+    bareMetal: { roughness: 0.28, metalness: 0.9 },
+    fabric: { roughness: 0.95, metalness: 0.0 },
+    wood: { roughness: 0.74, metalness: 0.02 },
+    glass: { roughness: 0.06, metalness: 0.4 }
+  };
+
+  function presetFor(entry, meshName) {
+    var id = (entry && entry.id) || '';
+    var n = String(meshName || '').toLowerCase();
+    if (/pine|oak|palm|bush|tree|grass|leaf|foliage/.test(id + ' ' + n)) return MATERIAL_PRESETS.foliage;
+    if (/glass|window/.test(n)) return MATERIAL_PRESETS.glass;
+    if (/truck|lamp|jack|shelf|drawer|tool/.test(id + ' ' + n)) return MATERIAL_PRESETS.paintedMetal;
+    if (/couch|chair|table/.test(id + ' ' + n)) return MATERIAL_PRESETS.fabric;
+    if (/bookshelf|wood/.test(id + ' ' + n)) return MATERIAL_PRESETS.wood;
+    return MATERIAL_PRESETS.concrete;
+  }
+
+  function tuneTexture(THREE_, tex, maxAniso) {
+    if (!tex) return tex;
+    if (tex.colorSpace !== undefined && THREE_.SRGBColorSpace) {
+      tex.colorSpace = THREE_.SRGBColorSpace;
+    }
+    if (maxAniso && tex.anisotropy !== undefined) tex.anisotropy = maxAniso;
+    if (tex.generateMipmaps !== undefined) tex.generateMipmaps = true;
+    if (tex.minFilter !== undefined && THREE_.LinearMipmapLinearFilter) {
+      tex.minFilter = THREE_.LinearMipmapLinearFilter;
+    }
+    tex.needsUpdate = true;
+    return tex;
+  }
+
+  function upgradeMaterials(THREE_, root, entry) {
+    if (!THREE_ || !THREE_.MeshStandardMaterial) return;
+    var maxAniso = (window.__NITROUS_MAX_ANISO || 8);
+    var seen = new Map();
+
+    root.traverse(function (o) {
+      if (!o.isMesh || !o.material) return;
+      var mats = Array.isArray(o.material) ? o.material : [o.material];
+      var out = mats.map(function (m) {
+        if (!m) return m;
+        if (seen.has(m)) return seen.get(m);
+        var preset = presetFor(entry, o.name);
+
+        // Already a standard material: keep its maps, fill in the gaps.
+        var std;
+        if (m.isMeshStandardMaterial) {
+          std = m.clone();
+          if (std.roughness === undefined || std.roughness === 1) std.roughness = preset.roughness;
+          if (std.metalness === undefined) std.metalness = preset.metalness;
+        } else {
+          std = new THREE_.MeshStandardMaterial({
+            color: m.color ? m.color.clone() : new THREE_.Color(0xffffff),
+            map: m.map || null,
+            transparent: !!m.transparent,
+            opacity: m.opacity === undefined ? 1 : m.opacity,
+            alphaTest: m.alphaTest || 0,
+            side: m.side,
+            roughness: preset.roughness,
+            metalness: preset.metalness,
+            vertexColors: !!m.vertexColors
+          });
+        }
+        if (std.map) tuneTexture(THREE_, std.map, maxAniso);
+        if (std.emissiveMap) tuneTexture(THREE_, std.emissiveMap, maxAniso);
+
+        // Foliage cards and thin planes need both faces; solid props do not.
+        var isFoliage = preset === MATERIAL_PRESETS.foliage;
+        std.side = isFoliage ? THREE_.DoubleSide : THREE_.FrontSide;
+        // Palette-atlas props look better with a touch of emissive lift so
+        // their colour survives a dark night stage.
+        if (preset === MATERIAL_PRESETS.paintedMetal && !std.emissiveMap && std.emissive) {
+          std.emissive = new THREE_.Color(0x0b0d12);
+          std.emissiveIntensity = 1;
+        }
+        std.needsUpdate = true;
+        seen.set(m, std);
+        return std;
+      });
+      o.material = Array.isArray(o.material) ? out : out[0];
+    });
   }
 
   function flush(key, err) {

@@ -280,16 +280,12 @@
 
           <!-- Minimal Garage Showroom Overlay (SINGLE white No. 19 Porsche!) -->
           <div class="mg-dt-garage" data-n="garage-ui">
-            <div class="mg-dt-room-tabs" role="group" aria-label="Camera angle presets">
-              <button type="button" class="mg-dt-room-btn" data-cam-preset="studio">STUDIO</button>
+            <div class="mg-dt-room-tabs" role="group" aria-label="Garage views">
               <button type="button" class="mg-dt-room-btn is-active" data-cam-preset="garage">GARAGE</button>
               <button type="button" class="mg-dt-room-btn" data-cam-preset="collection">COLLECTION</button>
             </div>
             <div class="mg-dt-garage__card">
-              <div class="mg-dt-garage__bar">
-                <button type="button" class="mg-dt-start-btn mg-dt-start-btn--wide" data-n="start-race">START RACE</button>
-                <p class="mg-dt-garage__hint">Pick a driver name to be counted on the board.</p>
-              </div>
+              <button type="button" class="mg-dt-start-btn mg-dt-start-btn--wide" data-n="start-race">START RACE</button>
             </div>
           </div>
 
