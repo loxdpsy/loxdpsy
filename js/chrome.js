@@ -5,36 +5,70 @@
 
     const PAGE_CHROME = {
       genshin: {
+        title: 'Хайтэм? · Genshin Impact Live Station (v7.3)',
+        brandWord: 'Хайтэм',
+        brandSuffix: '?',
+        brandSub: 'Хайтэм?',
+        brandTip: 'Хайтэм? · Genshin Impact Live Station',
         themeColor: '#12192b',
         badge: 'Teyvat Live Station',
         fav: encSvg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#141e34"/><stop offset="100%" stop-color="#090d18"/></linearGradient><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff0c2"/><stop offset="100%" stop-color="#b99346"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#g)"/><polygon points="32,8 56,32 32,56 8,32" fill="none" stroke="url(#a)" stroke-width="2.5"/><path d="M32 14L36.2 27.8L50 32L36.2 36.2L32 50L27.8 36.2L14 32L27.8 27.8Z" fill="url(#a)"/><circle cx="32" cy="32" r="4" fill="#0d1424"/></svg>')
       },
       skirk: {
+        title: 'Skirk · Void Star — Abyssal Showcase',
+        brandWord: 'SKIRK',
+        brandSuffix: '',
+        brandSub: 'VOID STAR',
+        brandTip: 'Skirk · Void Star — Abyssal Showcase',
         themeColor: '#070b16',
         badge: 'Abyssal Rift · Skirk Showcase',
         fav: encSvg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0a1329"/><stop offset="100%" stop-color="#170f2e"/></linearGradient><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#86e2ff"/><stop offset="100%" stop-color="#b29eff"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#g)"/><circle cx="32" cy="32" r="22" fill="none" stroke="url(#a)" stroke-width="2" stroke-dasharray="10 4"/><path d="M32 7L37 26L57 32L37 38L32 57L27 38L7 32L27 26Z" fill="url(#a)"/><circle cx="32" cy="32" r="4.5" fill="#070b16"/></svg>')
       },
       asta: {
+        title: 'Asta · Anti-Magic — Black Clover Archive',
+        brandWord: 'ASTA',
+        brandSuffix: '',
+        brandSub: '5-LEAF GRIMOIRE',
+        brandTip: 'Asta · Anti-Magic — Black Clover Archive',
         themeColor: '#070608',
         badge: 'Black Clover Archive · bclover.jp Tribute',
         fav: encSvg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="6" fill="#080507"/><rect x="3" y="3" width="58" height="58" rx="4" fill="none" stroke="#d8b34c" stroke-width="2.6"/><rect x="0" y="0" width="64" height="6" fill="#C40002"/><g transform="translate(32 34) scale(1.9) translate(-12 -12)" fill="#C40002" stroke="#f5d98a" stroke-width=".6"><path d="M12 11.4c-1.1-2.8-3.4-5.2-1.8-7.4 1-1.3 2.6-1.3 3.6 0 1.6 2.2-.7 4.6-1.8 7.4zm.5.4c2.8-1 5.6-2.5 7.4-.3 1 1.3.5 3-1 3.5-2.5.8-4.2-2-6.4-3.2zm-.2.7c2 2.2 3.8 5 1.8 7-1.2 1.1-3 .7-3.4-.9-.6-2.2 1.2-4 1.6-6.1zm-.7 0c.2 2.2-1.4 4.7-3.6 4.4-1.6-.2-2.6-1.8-2-3.3.9-2.2 3.5-1.6 5.6-1.1zm-.1-.7c-2.6-.7-5.9-1.2-6.4-3.7-.3-1.6 1-3 2.6-2.8 2.4.3 2.8 3.6 3.8 6.5z"/></g></svg>')
       },
       dontoliver: {
+        title: 'Don Toliver · NITROUS (2026) — Porsche Garage',
+        brandWord: 'NITROUS',
+        brandSuffix: '',
+        brandSub: 'DON TOLIVER',
+        brandTip: 'Don Toliver · NITROUS (2026) — Official Homage',
         themeColor: '#0b0d11',
         badge: 'Don Toliver · NITROUS (2026)',
         fav: encSvg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#111214"/><rect x="4" y="4" width="56" height="56" rx="7" fill="none" stroke="#f4d03f" stroke-width="2.5"/><path d="M16 49L23 15h8.2l8.1 22.4L44 15h7L44 49h-8l-8.2-22.8L23 49H16z" fill="#ffffff"/><circle cx="52" cy="12" r="4" fill="#0a2288"/></svg>')
       },
       etherealmber: {
+        title: 'Etherealmber · Swiss Commerce Engine',
+        brandWord: 'ETHEREALMBER',
+        brandSuffix: '',
+        brandSub: 'ATLAS COMMERCE',
+        brandTip: 'Etherealmber · Swiss Commerce Engine',
         themeColor: '#09090b',
         badge: 'Etherealmber · Swiss Commerce Engine',
         fav: encSvg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#09090b"/><rect x="5" y="5" width="54" height="54" fill="none" stroke="#ffffff" stroke-width="2.4"/><path d="M20 18H44V24H27V29H41V35H27V40H44V46H20Z" fill="#ffffff"/></svg>')
       }
     };
 
+    window.__giRestorePageTitle = function restorePageTitle(overrideKey) {
+      const k = overrideKey || (document.documentElement && document.documentElement.getAttribute('data-page')) || 'genshin';
+      const meta = PAGE_CHROME[k] || PAGE_CHROME.genshin;
+      if (meta && meta.title) document.title = meta.title;
+    };
+
     window.__applyPageChrome = function applyPageChrome(pageKey) {
       const key = PAGE_CHROME[pageKey] ? pageKey : 'genshin';
       const meta = PAGE_CHROME[key];
       if (document.documentElement) document.documentElement.setAttribute('data-page', key);
+      if (meta.title && !document.documentElement.classList.contains('mg-theater-open')) {
+        document.title = meta.title;
+      }
       const fav = document.getElementById('site-favicon');
       if (fav) fav.setAttribute('href', meta.fav);
       const sFav = document.getElementById('site-shortcut-icon');
@@ -43,7 +77,27 @@
       if (pill) pill.textContent = meta.badge;
       const brandEl = document.querySelector('header.nav#site-nav .brand--teyvat');
       const shortNames = { genshin: 'GENSHIN', skirk: 'SKIRK', asta: 'ASTA', dontoliver: 'NITROUS', etherealmber: 'ETHEREAL' };
-      if (brandEl) brandEl.setAttribute('data-active-label', shortNames[key] || key.toUpperCase());
+      if (brandEl) {
+        brandEl.setAttribute('data-active-label', shortNames[key] || key.toUpperCase());
+        brandEl.setAttribute('href', '#' + (key === 'genshin' ? 'top' : key));
+        brandEl.setAttribute('data-go-page', key);
+        brandEl.setAttribute('aria-label', meta.brandWord + meta.brandSuffix + ' Top');
+        brandEl.setAttribute('data-tip', meta.brandTip);
+        const bw = brandEl.querySelector('.brand__word');
+        const bi = brandEl.querySelector('.brand__inv');
+        if (bw) {
+          bw.textContent = '';
+          bw.appendChild(document.createTextNode(meta.brandWord));
+          if (meta.brandSuffix) {
+            const sp = document.createElement('span');
+            sp.className = 'brand__q';
+            sp.textContent = meta.brandSuffix;
+            bw.appendChild(sp);
+          }
+          bw.setAttribute('data-inv', meta.brandSub);
+        }
+        if (bi) bi.textContent = meta.brandSub;
+      }
       const introBtn = document.getElementById('replay-loader-btn');
       const introTips = {
         genshin: 'Replay Genshin Impact white loading screen',
@@ -53,6 +107,15 @@
         etherealmber: 'Replay Etherealmber Atlas Commerce lockup'
       };
       if (introBtn) introBtn.setAttribute('data-tip', introTips[key] || 'Replay intro');
+      const sfxBtn = document.getElementById('sfx-toggle-btn');
+      const sfxTips = {
+        genshin: 'Toggle Genshin UI sound effects',
+        skirk: 'Toggle Abyssal UI sound effects',
+        asta: 'Toggle Black Clover UI & voice effects',
+        dontoliver: 'Toggle NITROUS pressurized audio effects',
+        etherealmber: 'Toggle subtle UI sound effects'
+      };
+      if (sfxBtn) sfxBtn.setAttribute('data-tip', sfxTips[key] || 'Toggle UI sound effects');
       if (typeof window.__syncThemeLabels === 'function') window.__syncThemeLabels();
     };
 
@@ -80,8 +143,8 @@
     const initKey = (activeTab && activeTab.getAttribute('data-page-tab')) ||
       ((/^#(skirk|why-skirk)/i.test(location.hash) && 'skirk') ||
        (/^#(asta|black-clover|liebe)/i.test(location.hash) && 'asta') ||
-       (/^#atlas/i.test(location.hash) && 'atlas') ||
-       (/^#ethereal/i.test(location.hash) && 'etherealmber') || 'genshin');
+       (/^#(dontoliver|don-toliver|nitrous|dt-)/i.test(location.hash) && 'dontoliver') ||
+       (/^#(ethereal|atlas)/i.test(location.hash) && 'etherealmber') || 'genshin');
     window.__applyPageChrome(initKey);
 
     // Custom In-Page Dialog API (zero native alert / confirm / prompt)
@@ -205,6 +268,15 @@
     };
     const showTipFor = (el, x, y) => {
       if (!tipEl || !el) return;
+      // PR #57: Suppress redundant floating tooltip on expanded #gi-subnav sidebar links (labels are already visible!)
+      const subnavLink = el.closest ? el.closest('#gi-subnav .gi-subnav__link') : null;
+      if (subnavLink) {
+        const navEl = document.getElementById('gi-subnav');
+        if (navEl && navEl.getBoundingClientRect && navEl.getBoundingClientRect().width > 84) {
+          hideTip();
+          return;
+        }
+      }
       const txt = stripNativeTitle(el).trim();
       if (!txt) { hideTip(); return; }
       tipTarget = el;

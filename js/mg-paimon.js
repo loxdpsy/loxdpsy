@@ -214,7 +214,7 @@
       let arrowMeshes = [], noteMeshes = [], balloonMeshes = [];
 
       if (THREE) {
-        renderer = hub.createRenderer(THREE, c3d, { alpha: true, toneMapping: true, exposure: 1.15 });
+        renderer = hub.createRenderer(THREE, c3d, { alpha: true, toneMapping: true, exposure: 1.22, maxDpr: 1.3 });
       }
       if (renderer && THREE) {
         scene = new THREE.Scene();
@@ -421,7 +421,7 @@
         const rect = viewport.getBoundingClientRect();
         W = Math.max(320, Math.round(rect.width));
         H = Math.max(240, Math.round(rect.height));
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.35);
         cfx.width = Math.round(W * dpr);
         cfx.height = Math.round(H * dpr);
         fx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -527,12 +527,23 @@
           panelEl.appendChild(picks);
         }
 
+        const row = document.createElement('div');
+        row.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;justify-content:center';
         const startBtn = document.createElement('button');
         startBtn.type = 'button';
         startBtn.className = 'mg-paimon-btn';
         startBtn.textContent = endSummary ? 'PLAY AGAIN' : 'START MINI-GAME';
         startBtn.addEventListener('click', startGame);
-        panelEl.appendChild(startBtn);
+        row.appendChild(startBtn);
+        if (endSummary) {
+          const lbBtn = document.createElement('button');
+          lbBtn.type = 'button';
+          lbBtn.className = 'mg-back-btn';
+          lbBtn.textContent = '🏆 VIEW TOP 10';
+          lbBtn.addEventListener('click', () => hub.openLeaderboard());
+          row.appendChild(lbBtn);
+        }
+        panelEl.appendChild(row);
       }
 
       // ── Spawn Helpers ──────────────────────────────────────────────────────
@@ -733,10 +744,16 @@
       function finishGame() {
         running = false;
         const nb = hub.setBest(BEST_KEY(mode), score);
+        if (score > 0) {
+          hub.recordScore('paimon', mode, Math.round(score), {
+            combo: maxCombo,
+            meta: mode === 'fishing' ? { caught: caughtCount } : {}
+          });
+        }
         syncHud();
         const isRecord = score > 0 && Math.round(score) >= nb;
-        let detail = `Max Combo: ${maxCombo}×`;
-        if (mode === 'fishing') detail = `Fish Caught: ${caughtCount} · Max Streak: ${maxCombo}×`;
+        let detail = `Saved as ${hub.getUsername()} · Max Combo: ${maxCombo}×`;
+        if (mode === 'fishing') detail = `Saved as ${hub.getUsername()} · Fish Caught: ${caughtCount} · Streak: ${maxCombo}×`;
         speakPaimon(isRecord ? 'food' : 'chat', bubbleEl, isRecord
           ? `NEW RECORD!! ${Math.round(score).toLocaleString()} points! You're the best Traveler ever!`
           : `Awesome run! Paimon gives that ${Math.round(score).toLocaleString()} golden Mora stars!`);
@@ -766,6 +783,7 @@
       };
       const onPointerUp = () => { pointerDown = false; };
       const onKeyDown = (e) => {
+        if (e.target && e.target.tagName === 'INPUT') return;
         const k = e.key.toLowerCase();
         keysHeld[k] = true;
         if (mode === 'lyre') {
@@ -825,6 +843,28 @@
         }
 
         fx.clearRect(0, 0, W, H);
+        if (!renderer) {
+          // Crisp Mondstadt twilight / Cider Lake 2D canvas fallback when WebGL is disabled
+          const sg = fx.createLinearGradient(0, 0, 0, H);
+          if (mode === 'fishing') {
+            sg.addColorStop(0, 'rgba(14,42,78,.72)');
+            sg.addColorStop(0.55, 'rgba(20,90,128,.65)');
+            sg.addColorStop(1, 'rgba(8,32,58,.9)');
+          } else {
+            sg.addColorStop(0, 'rgba(14,29,64,.72)');
+            sg.addColorStop(0.6, 'rgba(28,74,104,.52)');
+            sg.addColorStop(1, 'rgba(12,24,42,.86)');
+          }
+          fx.fillStyle = sg;
+          fx.fillRect(0, 0, W, H);
+          // Drifting glowing Windblume petals
+          fx.fillStyle = 'rgba(253,230,138,.45)';
+          for (let p = 0; p < 14; p++) {
+            const px = ((p * 137 + elapsed * (22 + (p % 4) * 9)) % (W + 40)) - 20;
+            const py = ((p * 89 + Math.sin(elapsed + p) * 28 + elapsed * 14) % (H + 20)) - 10;
+            fx.beginPath(); fx.arc(px, py, 2.2 + (p % 3), 0, Math.PI * 2); fx.fill();
+          }
+        }
 
         if (running) {
           timeLeft -= dt;

@@ -37,10 +37,14 @@
   }
 
   // Lazy-import self-hosted Three.js r160 MIT ESM bundle (zero CDN / CORS failures!)
-  // Note: mg-core.js runs as a classic defer script, so dynamic import() resolves relative to index.html.
+  // PR #57: Resolve against document.baseURI via new URL() because browsers resolve
+  // relative dynamic import() inside classic external scripts against the script URL (js/).
   function loadThree() {
     if (threePromise) return threePromise;
-    const base = './js/vendor/three/';
+    let base = 'js/vendor/three/';
+    try {
+      base = new URL('js/vendor/three/', document.baseURI || window.location.href).href;
+    } catch {}
     threePromise = Promise.all([
       import(base + 'three.module.min.js'),
       import(base + 'GLTFLoader.js'),
@@ -52,6 +56,7 @@
       DRACOLoader: dracoMod.DRACOLoader,
       RoomEnvironment: envMod.RoomEnvironment
     })).catch((err) => {
+      console.warn('[mg-core] Three.js ESM import failed from', base, err);
       threePromise = null;
       throw err;
     });
@@ -59,12 +64,15 @@
   }
 
   // Official Genshin Impact multi-CDN URL chain (exact verified UI_* filenames!)
+  // PR #57: Put static.nanoka.cc FIRST for monsters/items/scenery (enka/yatta often 404 those!)
   function giUrls(iconName) {
-    return [
-      `https://enka.network/ui/${iconName}.png`,
-      `https://gi.yatta.moe/assets/UI/${iconName}.png`,
-      `https://static.nanoka.cc/assets/gi/${iconName}.webp`
-    ];
+    const nanoka = `https://static.nanoka.cc/assets/gi/${iconName}.webp`;
+    const yatta = `https://gi.yatta.moe/assets/UI/${iconName}.png`;
+    const enka = `https://enka.network/ui/${iconName}.png`;
+    if (/^UI_(MonsterIcon|ItemIcon|Codex_)/i.test(iconName)) {
+      return [nanoka, yatta, enka];
+    }
+    return [enka, nanoka, yatta];
   }
 
   // Embedded official transparent Paimon WebP already inside #paimon-loader-img (zero latency!)
@@ -90,7 +98,12 @@
       idx++;
       if (idx < list.length) {
         img.src = list[idx];
+      } else {
+        img.classList.add('mg-img-failed');
       }
+    });
+    img.addEventListener('load', () => {
+      img.classList.remove('mg-img-failed');
     });
     if (list.length) img.src = list[0];
     return img;
@@ -103,9 +116,17 @@
       img.dataset.mgFbBound = '1';
       const list = (img.getAttribute('data-mg-fallback') || '').split('|').map((s) => s.trim()).filter(Boolean);
       let idx = 0;
-      img.addEventListener('error', () => {
-        if (idx < list.length) img.src = list[idx++];
-      });
+      const tryNext = () => {
+        if (idx < list.length) {
+          img.src = list[idx++];
+        } else {
+          img.classList.add('mg-img-failed');
+        }
+      };
+      img.addEventListener('error', tryNext);
+      img.addEventListener('load', () => img.classList.remove('mg-img-failed'));
+      // Catch images that already failed BEFORE defer scripts executed!
+      if (img.complete && img.naturalWidth === 0) tryNext();
     });
     // Populate any official Paimon data-URI slots immediately
     const pSrc = getPaimonSrc();
@@ -248,27 +269,95 @@
     return { visible, sx, sy, scale, size: baseSizePx * scale, dist, zIndex };
   }
 
-  // Safe WebGLRenderer factory (clean graceful null if device lacks WebGL)
+  // Safe high-FPS WebGLRenderer factory (clean graceful null if device lacks WebGL)
   function createRenderer(THREE, canvas, opts = {}) {
     try {
       const r = new THREE.WebGLRenderer({
         canvas,
         antialias: opts.antialias !== false,
         alpha: Boolean(opts.alpha),
+        stencil: false,
+        preserveDrawingBuffer: false,
         powerPreference: 'high-performance'
       });
-      r.setPixelRatio(Math.min(window.devicePixelRatio || 1, opts.maxDpr || 1.75));
+      // PR #57: Cap DPR at 1.35 for silky 60 FPS with crisp detail & zero laptop fan lag
+      r.setPixelRatio(Math.min(window.devicePixelRatio || 1, opts.maxDpr || 1.35));
       if (opts.toneMapping) {
         r.toneMapping = THREE.ACESFilmicToneMapping;
-        r.toneMappingExposure = opts.exposure || 1.1;
+        r.toneMappingExposure = opts.exposure || 1.18;
       }
       if ('outputColorSpace' in r && THREE.SRGBColorSpace) {
         r.outputColorSpace = THREE.SRGBColorSpace;
       }
       return r;
-    } catch {
+    } catch (err) {
+      console.warn('[mg-core] WebGLRenderer init failed, using 2D canvas engine:', err);
       return null;
     }
+  }
+
+  let activeMode = 'default';
+
+  function escHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  async function refreshGlobalLbDrawer() {
+    const body = byId('mg-lb-body');
+    const badge = byId('mg-lb-source');
+    const sub = byId('mg-lb-sub');
+    if (!body || !activeKey) return;
+    const db = window.__giArcadeDB;
+    const gMode = activeKey === 'nitrous' ? 'race' : activeMode;
+    if (sub) sub.textContent = `${activeKey.toUpperCase()} · ${gMode.toUpperCase()}`;
+    body.innerHTML = '<div class="mg-lb-empty">Loading leaderboard...</div>';
+    if (!db) { body.innerHTML = '<div class="mg-lb-empty">Leaderboard unavailable.</div>'; return; }
+    const res = await db.fetchTopScores(activeKey, gMode, 10);
+    if (badge) {
+      badge.textContent = res.source === 'supabase' ? '● GLOBAL LIVE' : 'LOCAL BOARD';
+      badge.classList.toggle('is-live', res.source === 'supabase');
+    }
+    const rows = res.rows || [];
+    if (!rows.length) {
+      body.innerHTML = `<div class="mg-lb-empty">No scores recorded yet.<br><small>Set your player name above &amp; finish a round!</small></div>`;
+      return;
+    }
+    const me = db.getUsername().toLowerCase();
+    const isRace = activeKey === 'nitrous' && gMode === 'race';
+    body.innerHTML = rows.map((r, i) => {
+      const rank = r.rank_num || (i + 1);
+      const mine = String(r.username || '').toLowerCase() === me;
+      const val = isRace ? formatTime(r.time_ms || 0) : Number(r.score || 0).toLocaleString();
+      const extra = isRace
+        ? ((r.meta && r.meta.car) ? escHtml(r.meta.car) : 'PORSCHE')
+        : (r.combo ? `${r.combo}× combo` : '');
+      return `
+        <div class="mg-lb-row${mine ? ' is-me' : ''}${rank <= 3 ? ` is-r${rank}` : ''}">
+          <span class="mg-lb-rank">#${rank}</span>
+          <span class="mg-lb-user">${escHtml(r.username)}${extra ? `<small>${extra}</small>` : ''}</span>
+          <strong class="mg-lb-val">${val}</strong>
+        </div>`;
+    }).join('');
+  }
+
+  async function recordScore(game, mode, score, opts = {}) {
+    const db = window.__giArcadeDB;
+    if (!db) return { source: 'local' };
+    const uIn = byId('mg-theater-user');
+    const typed = uIn ? uIn.value : '';
+    if (typed && db.sanitizeUsername(typed)) db.setUsername(typed);
+    const out = await db.submitScore({
+      game,
+      mode,
+      score: score || 0,
+      timeMs: opts.timeMs ?? null,
+      combo: opts.combo || 0,
+      meta: opts.meta || {},
+      username: opts.username || db.getUsername()
+    });
+    const drawer = byId('mg-lb-drawer');
+    if (drawer && !drawer.hidden) refreshGlobalLbDrawer();
+    return out;
   }
 
   // ── Full-Page Theater DOM lifecycle ────────────────────────────────────────
@@ -282,6 +371,7 @@
     el.setAttribute('aria-modal', 'true');
     el.setAttribute('aria-label', 'Full-Page 3D Mini-Game');
     el.hidden = true;
+    const initUser = window.__giArcadeDB ? window.__giArcadeDB.getUsername() : 'Traveler';
     el.innerHTML = `
       <div class="mg-theater__backdrop" id="mg-theater-backdrop" aria-hidden="true"></div>
       <header class="mg-theater__bar">
@@ -297,12 +387,33 @@
         </div>
         <nav class="mg-theater__tabs" id="mg-theater-tabs" role="tablist" aria-label="Mini-game modes"></nav>
         <div class="mg-theater__right">
+          <label class="mg-user-pill" title="Player name recorded to Supabase Leaderboard">
+            <svg viewBox="0 0 20 20" width="12" height="12" fill="currentColor" aria-hidden="true"><circle cx="10" cy="6.5" r="3.5"/><path d="M3.5 17a6.5 6.5 0 0 1 13 0z"/></svg>
+            <input id="mg-theater-user" type="text" maxlength="16" value="${escHtml(initUser)}" placeholder="Your Name" aria-label="Player name for leaderboard" />
+          </label>
+          <button class="mg-lb-toggle" id="mg-theater-lb-btn" type="button" title="Toggle Global Leaderboard" aria-expanded="false">
+            <span aria-hidden="true">&#127942;</span><span>TOP 10</span>
+          </button>
           <button class="mg-icon-btn" id="mg-theater-fs" type="button" title="Toggle Browser Fullscreen" aria-label="Toggle Browser Fullscreen">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
           </button>
         </div>
       </header>
       <div class="mg-theater__viewport" id="mg-theater-viewport"></div>
+      <aside class="mg-lb-drawer" id="mg-lb-drawer" aria-label="Global Leaderboard" hidden>
+        <div class="mg-lb-head">
+          <div>
+            <strong>&#127942; Leaderboard</strong>
+            <small id="mg-lb-sub">MODE</small>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px">
+            <span class="mg-lb-badge" id="mg-lb-source">LOCAL BOARD</span>
+            <button class="mg-icon-btn" id="mg-lb-close" type="button" style="width:26px;height:26px;font-size:15px" aria-label="Close leaderboard">&times;</button>
+          </div>
+        </div>
+        <div class="mg-lb-body" id="mg-lb-body"></div>
+        <div class="mg-lb-foot">Powered by Supabase RLS · 1 best run per player</div>
+      </aside>
       <div class="mg-loader" id="mg-theater-loader" hidden>
         <div style="text-align:center">
           <div class="mg-loader__ring"></div>
@@ -311,6 +422,36 @@
       </div>
     `;
     document.body.appendChild(el);
+
+    const uIn = byId('mg-theater-user');
+    if (uIn && window.__giArcadeDB) {
+      const saveU = () => {
+        const clean = window.__giArcadeDB.setUsername(uIn.value);
+        if (uIn.value.trim() && uIn.value !== clean) uIn.value = clean;
+      };
+      uIn.addEventListener('change', saveU);
+      uIn.addEventListener('blur', saveU);
+      uIn.addEventListener('keydown', (e) => {
+        e.stopPropagation();
+        if (e.key === 'Enter') { saveU(); uIn.blur(); }
+      });
+      window.addEventListener('loxdpsy:username', (ev) => {
+        if (document.activeElement !== uIn && ev.detail) uIn.value = ev.detail;
+      });
+    }
+
+    const lbBtn = byId('mg-theater-lb-btn');
+    const lbDrawer = byId('mg-lb-drawer');
+    const lbClose = byId('mg-lb-close');
+    const toggleLb = (force) => {
+      if (!lbDrawer) return;
+      const open = typeof force === 'boolean' ? force : lbDrawer.hidden;
+      lbDrawer.hidden = !open;
+      if (lbBtn) lbBtn.setAttribute('aria-expanded', String(open));
+      if (open) refreshGlobalLbDrawer();
+    };
+    if (lbBtn) lbBtn.addEventListener('click', () => toggleLb());
+    if (lbClose) lbClose.addEventListener('click', () => toggleLb(false));
 
     byId('mg-theater-back').addEventListener('click', closeTheater);
     byId('mg-theater-fs').addEventListener('click', () => {
@@ -330,10 +471,13 @@
     }
     activeCtrl = null;
     activeKey = null;
+    const lbDrawer = byId('mg-lb-drawer');
+    if (lbDrawer) lbDrawer.hidden = true;
     try {
       if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
     } catch {}
     document.documentElement.classList.remove('mg-theater-open');
+    if (typeof window.__giRestorePageTitle === 'function') window.__giRestorePageTitle();
     if (el) {
       el.classList.remove('is-open', 'is-union-mode');
       const vp = byId('mg-theater-viewport');
@@ -384,6 +528,10 @@
     const tabsHost = byId('mg-theater-tabs');
     tabsHost.innerHTML = '';
     const initialMode = modeKey || (def.modes && def.modes[0] && def.modes[0].id) || 'default';
+    activeMode = initialMode;
+    document.title = `${def.title || '3D Arcade'} · Full-Page Game`;
+    const lbDrawer = byId('mg-lb-drawer');
+    if (lbDrawer) lbDrawer.hidden = true;
     if (Array.isArray(def.modes) && def.modes.length > 1) {
       def.modes.forEach((m) => {
         const b = document.createElement('button');
@@ -397,6 +545,7 @@
         sp.textContent = m.label;
         b.appendChild(sp);
         b.addEventListener('click', () => {
+          activeMode = m.id;
           tabsHost.querySelectorAll('.mg-tab-btn').forEach((x) => {
             const on = x === b;
             x.classList.toggle('is-active', on);
@@ -405,6 +554,8 @@
           if (activeCtrl && typeof activeCtrl.setMode === 'function') {
             activeCtrl.setMode(m.id);
           }
+          const d = byId('mg-lb-drawer');
+          if (d && !d.hidden) refreshGlobalLbDrawer();
         });
         tabsHost.appendChild(b);
       });
@@ -557,7 +708,15 @@
     spawnPop,
     projectBillboard,
     createRenderer,
-    refreshLauncherBests
+    refreshLauncherBests,
+    recordScore,
+    openLeaderboard: () => {
+      const d = byId('mg-lb-drawer');
+      if (d) { d.hidden = false; refreshGlobalLbDrawer(); }
+    },
+    getUsername: () => (window.__giArcadeDB ? window.__giArcadeDB.getUsername() : 'Traveler'),
+    setUsername: (v) => (window.__giArcadeDB ? window.__giArcadeDB.setUsername(v) : v),
+    escHtml
   };
 
   function boot() {

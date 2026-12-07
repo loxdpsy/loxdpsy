@@ -409,7 +409,6 @@
   font-weight: 900;
   letter-spacing: .1em;
   cursor: pointer;
-  backdrop-filter: blur(8px);
   transition: transform .08s ease, background .1s ease, box-shadow .1s ease;
 }
 .mg-bc-lane-btn:active,
