@@ -24,6 +24,7 @@
   const SHOP_COVER = 'https://cdn.shopify.com/s/files/1/0658/5309/6100/files/NITROUSDIGITALALBUM.png?v=1796344643&width=900';
   const SHOP_SHARE = 'https://dontoliver.com/cdn/shop/files/nitrous_share_image.jpg?v=1794953949&width=1200';
   const PORSCHE_GLB_REL = 'assets/models/porsche-911.glb';
+  const COIN_DATAURL = (typeof window !== 'undefined' && window.__NITROUS_COIN_DATAURL) || 'data:image/png;base64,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';
 
   // PR #64: Official NITROUS-album-only YouTube track deck (excludes non-NITROUS E85/OCTANE!)
   const DEFAULT_TRACKS = [
@@ -1692,19 +1693,24 @@
 
         // 16-Track collectible glowing metallic white N-DISC song pickups (reused pool of 8!)
         const makeDiscTex = () => {
+          // Prefer shared coin data-URL (js/mg-nitrous-coin.js); fallback to drawn disc
+          const coinSrc = (typeof window !== 'undefined' && window.__NITROUS_COIN_DATAURL) || COIN_DATAURL || '';
+          if (coinSrc) {
+            const tex = new THREE.TextureLoader().load(coinSrc);
+            tex.colorSpace = THREE.SRGBColorSpace;
+            return tex;
+          }
           const cv = document.createElement('canvas');
           cv.width = 128; cv.height = 128;
           const c = cv.getContext('2d');
-          c.fillStyle = '#090b10';
+          c.fillStyle = '#c8c8cc';
           c.beginPath(); c.arc(64, 64, 62, 0, Math.PI * 2); c.fill();
-          c.strokeStyle = '#ffffff'; c.lineWidth = 8;
-          c.beginPath(); c.arc(64, 64, 56, 0, Math.PI * 2); c.stroke();
-          c.strokeStyle = 'rgba(125,211,252,.55)'; c.lineWidth = 2.5;
-          c.beginPath(); c.arc(64, 64, 42, 0, Math.PI * 2); c.stroke();
-          c.fillStyle = '#ffffff';
-          c.font = '900 58px system-ui, sans-serif';
-          c.textAlign = 'center'; c.textBaseline = 'middle';
-          c.fillText('N', 64, 67);
+          c.fillStyle = '#9a9aa0';
+          c.beginPath(); c.arc(64, 64, 48, 0, Math.PI * 2); c.fill();
+          c.fillStyle = '#2a2a2e';
+          c.beginPath(); c.arc(64, 64, 22, 0, Math.PI * 2); c.fill();
+          c.fillStyle = '#e8c84a';
+          c.beginPath(); c.arc(64, 64, 16, 0, Math.PI * 2); c.fill();
           const tex = new THREE.CanvasTexture(cv);
           tex.colorSpace = THREE.SRGBColorSpace;
           return tex;
