@@ -102,6 +102,7 @@ const THREE = {
   RingGeometry: class extends Geo { constructor() { super('RingGeometry'); } },
   TorusGeometry: class extends Geo { constructor() { super('TorusGeometry'); } },
   ConeGeometry: class extends Geo { constructor() { super('ConeGeometry'); } },
+  IcosahedronGeometry: class extends Geo { constructor() { super('IcosahedronGeometry'); } },
   CapsuleGeometry: class extends Geo { constructor() { super('CapsuleGeometry'); } },
   ExtrudeGeometry: class extends Geo { constructor() { super('ExtrudeGeometry'); } translate() { return this; } computeVertexNormals() {} },
   Shape: class { moveTo() {} lineTo() {} },
@@ -109,7 +110,11 @@ const THREE = {
   BufferGeometry: class extends Geo { constructor() { super('BufferGeometry'); } setAttribute() { return this; } setIndex() { return this; } },
   BufferAttribute: class { constructor() {} },
   CanvasTexture: class { constructor() { this.colorSpace = null; } },
-  TextureLoader: class { load() { return {}; } },
+  TextureLoader: class {
+    load() {
+      return { colorSpace: '', anisotropy: 1, center: { set() {} }, rotation: 0, wrapS: 0, wrapT: 0, needsUpdate: false };
+    }
+  },
   MeshStandardMaterial: class { constructor(o) { Object.assign(this, o); } },
   MeshPhysicalMaterial: class { constructor(o) { Object.assign(this, o); } },
   MeshBasicMaterial: class { constructor(o) { Object.assign(this, o); } },

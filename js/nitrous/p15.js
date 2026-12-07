@@ -137,8 +137,13 @@
             dg.visible = true;
             dg.position.set(curveOffset(dz) + sd.x, 0, -dz);
             if (dg.userData && dg.userData.spin) {
-              dg.userData.spin.rotation.y = elapsed * 2.8 + i * 0.7;
-              dg.userData.spin.position.y = 1.2 + Math.sin(elapsed * 3.6 + i) * 0.18;
+              // Continuous coin turnover: ~1.7 revolutions/sec, each pickup
+              // offset by its own phase so they do not mirror each other.
+              const yaw = (dg.userData.spinYaw || 0) + elapsed * 10.7;
+              dg.userData.spin.rotation.y = yaw;
+              // A touch of bank so the face catches the keylight as it turns.
+              dg.userData.spin.rotation.x = Math.sin(yaw * 0.5 + i) * 0.10;
+              dg.userData.spin.position.y = 1.12 + Math.sin(elapsed * 3.6 + i) * 0.16;
             }
           }
         }
@@ -158,6 +163,20 @@
           gg.visible = dz > -14 && dz < 260;
           if (gg.visible) gg.position.set(curveOffset(dz), 0, -dz);
         });
+
+        // Stage tunnels (p19). Each bore is authored in absolute metres, so it
+        // stays put in the world and only the nearest one is visible. The
+        // curve offset is applied to the whole group so the bore follows the
+        // road bend instead of sitting on a straight axis.
+        const tuns = (raceGroup && raceGroup.userData && raceGroup.userData.stageTunnels) || [];
+        if (tuns.length) {
+          updateStageTunnels(tuns, playerZ);
+          for (let i = 0; i < tuns.length; i++) {
+            const g = tuns[i];
+            if (!g.visible) continue;
+            g.position.x = curveOffset(g.userData.zStart - playerZ);
+          }
+        }
 
         // Repeat roadside dressing along the lane (GLB trees / buildings once
         // loaded; instanced box stands-in only until then).
