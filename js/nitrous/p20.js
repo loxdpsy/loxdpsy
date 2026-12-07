@@ -1,5 +1,5 @@
 /* js/nitrous/p20.js — per-city scenery + atmosphere
-   SPLIT PART 20 of 20 (closes the IIFE) — do not close/reopen the IIFE here.
+   SPLIT PART 20 of 21 — do not close/reopen the IIFE here.
    Loaded by js/mg-nitrous-entry.js (concatenated p01..p20 inside the
    existing mg-nitrous IIFE). Keep edits inside that closure. */
 
@@ -17,26 +17,35 @@
         const cat = window.__NITROUS_PROP_CATALOG || [];
         const entryOf = (id) => cat.find((p) => p.id === id);
 
+        // Each row is [catalogId, height, count, firstOffset, spacing, latMin, latMax].
+        // Trees and blocks are mixed per city so no skyline is one model
+        // repeated: Stuttgart gets pines and oaks, Houston refineries and
+        // broadleaf, New York towers only, LA palms and low blocks.
         const profiles = {
-          // [catalogId, height, count, firstOffset, spacing, latMin, latMax]
           stuttgart: [
-            ['building', 16, 10, 120, 360, 34, 58],
-            ['trees', 8, 12, 60, 300, 14, 26],
-            ['tower2', 26, 4, 520, 300, 46, 74]
+            ['blockA', 14, 8, 140, 380, 36, 60],
+            ['tower2', 24, 4, 480, 320, 46, 74],
+            ['pine', 9, 10, 90, 280, 14, 26],
+            ['oak', 8, 8, 320, 340, 15, 28],
+            ['bush', 1.6, 14, 60, 240, 12, 20]
           ],
           houston: [
-            ['tower2', 34, 7, 140, 300, 40, 70],
-            ['building', 20, 8, 260, 320, 34, 60],
-            ['trees', 6, 8, 90, 380, 15, 24]
+            ['tower2', 32, 8, 120, 280, 40, 70],
+            ['blockC', 18, 7, 200, 320, 34, 58],
+            ['oak', 7, 10, 80, 300, 14, 24],
+            ['bush', 1.4, 12, 40, 260, 12, 19]
           ],
           newyork: [
-            ['tower2', 58, 12, 100, 210, 30, 52],
-            ['building', 30, 8, 180, 300, 26, 44]
+            ['tower2', 52, 11, 90, 200, 30, 52],
+            ['blockC', 34, 7, 160, 260, 26, 44],
+            ['blockD', 26, 6, 380, 280, 28, 46],
+            ['bush', 1.2, 8, 60, 300, 12, 18]
           ],
           losangeles: [
-            ['building', 18, 9, 120, 330, 36, 62],
-            ['trees', 9, 16, 40, 210, 13, 30],
-            ['tower2', 22, 3, 600, 300, 50, 80]
+            ['palm', 11, 14, 50, 190, 13, 28],
+            ['blockD', 15, 8, 150, 330, 36, 62],
+            ['blockA', 12, 6, 420, 340, 38, 66],
+            ['bush', 1.5, 10, 70, 280, 12, 20]
           ]
         };
 
@@ -67,9 +76,12 @@
                 const b2 = new THREE.Box3().setFromObject(obj);
                 const inner = new THREE.Group();
                 obj.position.set(-(b2.min.x + b2.max.x) / 2, -b2.min.y, -(b2.min.z + b2.max.z) / 2);
-                // Face the road instead of spinning randomly: a city street has
-                // its fronts to the kerb.
-                inner.rotation.y = side > 0 ? -Math.PI / 2 : Math.PI / 2;
+                // Buildings face the road (a street has its fronts to the
+                // kerb); foliage and bushes spin freely so no two look alike.
+                const isVegetation = /pine|oak|palm|bush|trees/.test(id);
+                inner.rotation.y = isVegetation
+                  ? (i * 1.31) % (Math.PI * 2)
+                  : (side > 0 ? -Math.PI / 2 : Math.PI / 2);
                 inner.add(obj);
                 inner.visible = false;
                 grp.add(inner);
@@ -135,5 +147,3 @@
           if (lights.bounce) lights.bounce.intensity = (stageIdx === 0 ? 0.30 : 0.16) * insideMul;
         }
       }
-
-})();

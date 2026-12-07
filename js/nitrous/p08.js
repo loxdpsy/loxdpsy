@@ -2,6 +2,11 @@
    SPLIT PART 8 of 16 — do not close/reopen the IIFE here.
    Loaded by js/mg-nitrous-entry.js (concatenated p01..p16 inside the
    existing mg-nitrous IIFE). Keep edits inside that closure. */
+        // The reward pills used to hang off the garage card. The card is now
+        // just a START RACE button, so the reward readout lives in the results
+        // plate instead (renderResultHtml). Guarded so nothing throws when the
+        // node is absent.
+        if (!rewardsEl) return;
         const unlocked = loadUnlocks();
         rewardsEl.innerHTML = REWARDS.map((r) => {
           const ok = unlocked.includes(r.id);

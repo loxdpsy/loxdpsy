@@ -43,9 +43,52 @@
         }, 2100);
       }
 
-      function mountTrackIframe(forceYtId, customTitle, customSub) {
-        const t = TRACKS[trackIdx] || TRACKS[0];
-        const ytId = forceYtId || t.id;
+      // One persistent audio element for the whole deck (p22). Track changes
+      // re-point its source instead of tearing down an iframe, which is what
+      // made "next song" silently do nothing.
+      const deckPlayer = createDeckPlayer({
+        volume: 0.85,
+        onEnded: () => {
+          // Auto-advance so the deck behaves like a player, not a loop button.
+          trackIdx = (trackIdx + 1) % Math.max(1, TRACKS.length);
+          mountTrackIframe();
+        }
+      });
+
+      // Deck state drives the bar; the bar never guesses.
+      deckPlayer.on('change', (st) => {
+        const t = TRACKS[trackIdx] || TRACKS[0] || {};
+        if (rPlayBtn) rPlayBtn.textContent = st.playing ? 'PAUSE' : 'PLAY';
+        if (radioEl) radioEl.classList.toggle('is-playing', st.playing);
+        if (rSub) {
+          if (st.failed) rSub.textContent = 'UNAVAILABLE';
+          else if (st.playing) rSub.textContent = 'PLAYING · ' + (activeCustomSub || t.sub || 'NITROUS');
+          else rSub.textContent = activeCustomSub || 'RADIO';
+        }
+        if (radioEl) radioEl.classList.toggle('is-error', !!st.failed);
+      });
+      deckPlayer.on('error', () => {
+        // Fall back to the procedural bed so the deck is audible rather than
+        // silently broken when a source is missing or blocked.
+        try { dtSfx('tick'); } catch {}
+        if (rSub) rSub.textContent = 'SYNTH BED · NO FILE';
+        setDeckBed(true);
+      });
+
+      let deckBedOn = false;
+      function setDeckBed(on) {
+        // The race already owns a Web Audio synth; reuse it as the fallback bed.
+        if (on === deckBedOn) return;
+        deckBedOn = on;
+        try {
+          if (on && typeof setRoomAmbience === 'function') setRoomAmbience(true);
+          if (!on && typeof setRoomAmbience === 'function') setRoomAmbience(false);
+        } catch {}
+      }
+
+      function mountTrackIframe(forceKey, customTitle, customSub) {
+        const t = TRACKS[trackIdx] || TRACKS[0] || {};
+        const key = forceKey || t.key || t.id;
         if (customTitle) {
           activeCustomTitle = customTitle;
           activeCustomSub = customSub || 'NITROUS · 16-TRACK ROUTE';
@@ -53,32 +96,24 @@
           activeCustomTitle = '';
           activeCustomSub = '';
         }
-        rTitle.textContent = activeCustomTitle || t.title;
-        rSub.textContent = radioPlaying ? ('PLAYING · ' + (activeCustomSub || t.sub)) : 'RADIO';
-        radioEl.classList.toggle('is-playing', radioPlaying);
-        rPlayBtn.textContent = radioPlaying ? 'PAUSE' : 'PLAY';
-        // Keep YouTube embed fully hidden — native radio bar is the only visible UI
-        rEmbed.innerHTML = '';
-        rEmbed.classList.remove('is-open');
-        rEmbed.setAttribute('aria-hidden', 'true');
-        if (radioPlaying && ytId) {
-          const ifr = document.createElement('iframe');
-          ifr.className = 'mg-dt-radio__frame';
-          ifr.title = 'NITROUS audio';
-          ifr.setAttribute('aria-hidden', 'true');
-          ifr.tabIndex = -1;
-          ifr.allow = 'autoplay; encrypted-media';
-          ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-          // controls=0 + modestbranding: audio-only style; loop via playlist
-          const orig = (typeof location !== 'undefined' && /^https?:/.test(location.origin)) ? `&origin=${encodeURIComponent(location.origin)}` : '';
-          ifr.src = `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&playsinline=1&enablejsapi=1&loop=1&playlist=${ytId}&controls=0&modestbranding=1&rel=0&fs=0&iv_load_policy=3&disablekb=1${orig}`;
-          ifr.addEventListener('load', () => {
-            try {
-              ifr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'unMute', args: [] }), '*');
-              ifr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: [] }), '*');
-            } catch {}
-          });
-          rEmbed.appendChild(ifr);
+        if (rTitle) rTitle.textContent = activeCustomTitle || t.title || 'NITROUS';
+        if (radioEl) radioEl.classList.toggle('is-playing', radioPlaying);
+        if (rPlayBtn) rPlayBtn.textContent = (radioPlaying && deckPlayer.state.playing) ? 'PAUSE' : 'PLAY';
+
+        // Point the player at this track. If we have a file we play it; if we
+        // do not, we say so and run the synth bed instead of faking playback.
+        const hasFile = deckPlayer.load(key);
+        if (radioPlaying) {
+          if (hasFile) {
+            setDeckBed(false);
+            deckPlayer.play();
+          } else {
+            deckPlayer.pause();
+            setDeckBed(true);
+          }
+        } else {
+          deckPlayer.pause();
+          setDeckBed(false);
         }
         renderRadioQueue();
       }

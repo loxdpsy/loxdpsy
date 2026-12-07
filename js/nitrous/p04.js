@@ -33,7 +33,14 @@
       const pSoundBtn = q('p-sound'), pauseCarCv = q('pause-car-cv');
       const prClipEl = q('pr-clip'), prDotEl = q('pr-dot');
       const crashModal = q('crash-modal'), crashDesc = q('crash-desc');
-      const garageUi = q('garage-ui'), userInp = q('username'), startBtn = q('start-race');
+      const garageUi = q('garage-ui'), startBtn = q('start-race');
+      // The visible username field lives in the START RACE gate (p03), not on
+      // the garage card, so keep the old name as an alias: everything that
+      // reads `${userInp.value}` keeps working unchanged.
+      const nameGate = q('name-gate'), nameForm = q('name-form');
+      const gateInp = q('gate-username'), gateErr = q('gate-err');
+      const gateGo = q('gate-go'), gateCancel = q('gate-cancel');
+      const userInp = gateInp;
       const rewardsEl = q('rewards'), finishEl = q('finish'), finishPanel = q('finish-panel'), hintEl = q('hint');
       const radioEl = q('radio'), rSub = q('r-sub'), rTitle = q('r-title'), rEmbed = q('r-embed');
       const rQueueEl = q('r-queue'), rListEl = q('r-list');

@@ -187,6 +187,21 @@
         // actually changes so nothing churns per frame.
         const skylines = (raceGroup && raceGroup.userData && raceGroup.userData.stageSkylines) || null;
         if (skylines) updateStageSkylines(skylines, stageIdxNow, playerZ, curveOffset);
+
+        // Painted horizon swaps per stage and rides with the camera so it never
+        // slides; every part is visible only while racing.
+        const backdrop = (raceGroup && raceGroup.userData && raceGroup.userData.cityBackdrop) || null;
+        if (backdrop && backdrop.shell) {
+          const racing = mode !== 'garage';
+          backdrop.shell.visible = racing;
+          if (racing) {
+            setCityBackdrop(backdrop, (ROUTE_SECTORS[stageIdxNow] || ROUTE_SECTORS[0]).name);
+            if (camera) {
+              backdrop.shell.position.x = camera.position.x;
+              backdrop.shell.position.z = camera.position.z - 60;
+            }
+          }
+        }
         if (mode !== 'garage' && (stageIdxNow !== lastAtmoStage || insideTunnel !== lastInsideTunnel)) {
           lastAtmoStage = stageIdxNow;
           lastInsideTunnel = insideTunnel;

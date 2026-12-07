@@ -283,7 +283,59 @@
         renderResultHtml();
       }
 
-      startBtn.addEventListener('click', () => startRace(false));
+      // START RACE is a two-step: tap opens the name gate, submitting the gate
+      // launches. If a name is already stored we pre-fill it and put the caret
+      // in the field, so returning players tap twice and keep their name.
+      function openNameGate() {
+        if (!nameGate) { startRace(false); return; }
+        nameGate.hidden = false;
+        if (gateErr) gateErr.hidden = true;
+        try {
+          gateInp.value = gateInp.value || (localStorage.getItem(STORE_USER) || '');
+        } catch {}
+        // Autofocus after the panel has painted so mobile keyboards behave.
+        requestAnimationFrame(() => {
+          try { gateInp.focus(); gateInp.select(); } catch {}
+        });
+      }
+
+      function closeNameGate() {
+        if (nameGate) nameGate.hidden = true;
+      }
+
+      startBtn.addEventListener('click', openNameGate);
+      if (gateCancel) gateCancel.addEventListener('click', closeNameGate);
+      if (nameGate) {
+        nameGate.addEventListener('click', (e) => {
+          // Tap on the darkened backdrop closes the gate; taps inside the card
+          // must not, or the form eats its own clicks.
+          if (e.target === nameGate) closeNameGate();
+        });
+      }
+      if (nameForm) {
+        nameForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const clean = (gateInp.value || '').toUpperCase().replace(/[^A-Z0-9_ -]/g, '').trim().slice(0, 14);
+          if (!clean) {
+            if (gateErr) gateErr.hidden = false;
+            try { gateInp.focus(); } catch {}
+            return;
+          }
+          gateInp.value = clean;
+          try { localStorage.setItem(STORE_USER, clean); } catch {}
+          if (typeof hub.setUsername === 'function') hub.setUsername(clean);
+          if (gateErr) gateErr.hidden = true;
+          closeNameGate();
+          dtSfx('playVoice');
+          startRace(false);
+        });
+      }
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && nameGate && !nameGate.hidden) {
+          e.preventDefault();
+          closeNameGate();
+        }
+      });
       const camBtn = q('cam-btn');
       function cycleCam() {
         camMode = (camMode + 1) % 3;

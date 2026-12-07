@@ -18,7 +18,10 @@
           <div class="mg-dt-carveil__spin" aria-hidden="true"></div>
           <div class="mg-dt-carveil__lbl">PREPARING NO. 19 PORSCHE</div>
         </div>
-        <div class="mg-dt-slam" data-n="slam" aria-hidden="true">N₂O</div>
+        <!-- Boost slam overlay: intentionally empty. The big outlined
+             "N₂O" that used to float over the middle of the screen during a
+             boost is gone; the HUD already shows the charge. -->
+        <div class="mg-dt-slam" data-n="slam" aria-hidden="true"></div>
         <div class="mg-layer-ui">
           <!-- Monochrome Motorsport Top HUD (matches reference pause/race layout) -->
           <div class="mg-dt-top" data-n="race-hud" hidden>
@@ -174,8 +177,8 @@
               <div class="mg-dt-brief__body">
                 <canvas class="mg-dt-brief__coin" data-n="coin-cv" width="96" height="96"></canvas>
                 <div>
-                  <h2>COLLECT ALL 16 TRACKS</h2>
-                  <p>Hit glowing <strong>N-DISCS</strong> along the 4-city highway (Stuttgart, Houston, New York, Los Angeles) to collect the full <strong>NITROUS</strong> tracklist and earn the <strong>N</strong> stamp. Reorder tracks anytime from <strong>SONGS</strong>.</p>
+                  <h2>COLLECT THE TRACKLIST</h2>
+                  <p>Collect all 16 discs across four cities, then set a lap time. That's the whole game.</p>
                 </div>
               </div>
               <div class="mg-dt-brief__keys">
@@ -277,49 +280,39 @@
 
           <!-- Minimal Garage Showroom Overlay (SINGLE white No. 19 Porsche!) -->
           <div class="mg-dt-garage" data-n="garage-ui">
-            <div class="mg-dt-room-tabs" role="group" aria-label="Camera angle presets">
-              <button type="button" class="mg-dt-room-btn" data-cam-preset="studio">STUDIO</button>
+            <div class="mg-dt-room-tabs" role="group" aria-label="Garage views">
               <button type="button" class="mg-dt-room-btn is-active" data-cam-preset="garage">GARAGE</button>
               <button type="button" class="mg-dt-room-btn" data-cam-preset="collection">COLLECTION</button>
             </div>
             <div class="mg-dt-garage__card">
-              <div class="mg-dt-garage__eyebrow">N · ENGINEERED ON THE ROAD · STUTTGART BAY 19</div>
-              <h2 class="mg-dt-garage__title">${HERO_CAR.name}</h2>
-              <p class="mg-dt-garage__sub">${HERO_CAR.sub}</p>
-
-              <div class="mg-dt-spec-card">
-                <div style="display:flex;align-items:center;gap:12px">
-                  <span class="mg-dt-spec-num">${HERO_CAR.num}</span>
-                  <div>
-                    <div style="font-family:var(--mono,monospace);font-size:11px;font-weight:800;letter-spacing:.08em">ENDURANCE SPEC</div>
-                    <div class="mg-dt-spec-sub">White metallic · Carbon aero · Drag to orbit 360°</div>
-                  </div>
-                </div>
-                <div class="mg-dt-spec-stats">
-                  <span><small>TOP SPEED</small><strong>225 MPH</strong></span>
-                  <span><small>OUTPUT</small><strong>${HERO_CAR.hp}</strong></span>
-                  <span><small>0–100</small><strong>${HERO_CAR.zeroTo100}</strong></span>
-                </div>
-              </div>
-
-              <div class="mg-dt-garage__row">
-                <label class="mg-dt-field">
-                  <span>USERNAME</span>
-                  <input type="text" maxlength="14" value="${savedName.replace(/"/g, '&quot;')}" data-n="username" placeholder="DRIVER" autocomplete="off">
-                </label>
-                <button class="mg-dt-start-btn" type="button" data-n="start-race">START RACE</button>
-              </div>
-
-              <div class="mg-dt-garage__foot">
-                <div class="mg-dt-rewards" data-n="rewards"></div>
-                <div class="mg-dt-credit">3D car: Porsche 911 Carrera 4S by Karol Miklas (CC-BY-SA-4.0) · Props: Quaternius &amp; Kenney (CC0)</div>
-              </div>
+              <button type="button" class="mg-dt-start-btn mg-dt-start-btn--wide" data-n="start-race">START RACE</button>
             </div>
           </div>
 
           <!-- Monochrome Result Plate Overlay -->
           <div class="mg-screen" data-n="finish" hidden>
             <div class="mg-panel mg-dt-result-panel" data-n="finish-panel"></div>
+          </div>
+
+          <!-- Driver-name gate. Tapping START RACE opens this instead of
+               launching straight away: one field, one button, nothing else. -->
+          <div class="mg-screen mg-dt-gate" data-n="name-gate" hidden>
+            <form class="mg-dt-gate__card" data-n="name-form" novalidate>
+              <div class="mg-dt-gate__eyebrow">NITROUS · DRIVER CHECK-IN</div>
+              <h3 class="mg-dt-gate__title">WHAT'S YOUR NAME?</h3>
+              <p class="mg-dt-gate__sub">So your lap lands on the board under it.</p>
+              <label class="mg-dt-gate__field">
+                <span>USERNAME</span>
+                <input type="text" maxlength="14" inputmode="text" autocapitalize="characters"
+                       spellcheck="false" autocomplete="nickname" placeholder="DRIVER"
+                       value="${savedName.replace(/"/g, '&quot;')}" data-n="gate-username">
+              </label>
+              <p class="mg-dt-gate__err" data-n="gate-err" role="alert" hidden>Pick a name first.</p>
+              <div class="mg-dt-gate__row">
+                <button type="submit" class="mg-dt-start-btn mg-dt-start-btn--wide" data-n="gate-go">ENTER THE GARAGE</button>
+                <button type="button" class="mg-dt-gate__cancel" data-n="gate-cancel">CANCEL</button>
+              </div>
+            </form>
           </div>
 
           <div class="mg-foot-hint" data-n="hint">Drag to inspect 360° · Enter username &amp; click START RACE · Click SONGS to move/reorder tracks</div>

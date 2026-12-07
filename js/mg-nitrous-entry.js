@@ -12,8 +12,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '78';
-  var COUNT = 20;
+  var VERSION = '80';
+  var COUNT = 22;
   var parts = [];
   for (var i = 1; i <= COUNT; i++) parts.push('p' + (i < 10 ? '0' : '') + i);
 

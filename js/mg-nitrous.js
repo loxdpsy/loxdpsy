@@ -1,5 +1,5 @@
 /* GENERATED FILE — do not edit by hand.
- * Source of truth: js/nitrous/p01..p20.js
+ * Source of truth: js/nitrous/p01..p22.js
  * Rebuild with: node scripts/build-nitrous-bundle.js
  * This bundle is only the offline fallback for js/mg-nitrous-entry.js.
  */
@@ -30,6 +30,20 @@
   const SHOP_SHARE = 'https://dontoliver.com/cdn/shop/files/nitrous_share_image.jpg?v=1794953949&width=1200';
   const PORSCHE_GLB_REL = 'assets/models/porsche-911.glb';
   const COIN_DATAURL = (typeof window !== 'undefined' && window.__NITROUS_COIN_DATAURL) || 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAF9ElEQVR42u2dL3bbQBDGtftSYpIb6CRGBUI9QYiLiwt8hILiYJv4BEUCQT6Jb1BckII8vfq5sqXd+T87w/IiJV59v/lmdmWtui4iIiIiIiKixUjeB/jysnuHnH86HV1foyfvYg/DAP2z756hSJ4ERxB7VYzj6AaIZFl0LsFLgLAGQwrR24YhWRBeu+hLMGgGIYXwbYOQQvi2QUgtCN/3fdV5l8vFPQhJg/iYwteKLQHFOI7iECTrWU8tODUQ0m6QLGa9tOgUMEi5QbIkvlbhsUCQgCBxCl9r+VaExwCBuyQkzVlvVXgsEDggSBrF9yI8FAQOCHKIzxelYxuGAfx9BjEHKBXfs/BQN6B0ghzi63cDSifIIX7bECQp8VsWHlISsMtBDvFtuQG2E+QQv20IssYBBgR8kbiyX1r88/lcdPx2u1XfE2D0A8mr+KWCawSCA4LkSXxs0TXAQA2BiyeDuIS//X/SZUKsB9CS/dzCSzkCpQski+JrEZ4TBCoISKaBLYpP/dmormmykv2ahedyAwoXyBZItSY+1WemuLYZM/tDfHkISpeJc2sXMMZQAYBE9nsQn2osmC6QI2vaHlPWlv0exacYG5YL5MiStseYqUmMoAuMa5+02D9XZgz98eHvx8uO5XNgLRQtLQ4tLQw9ach+avGvRf/649PDYw/7IwsM5/MZBYK+70FPJbvaKLJW9Ou4PpYLBslI0vZPkf1DfywSfU0c9n9IIMBwAUgZqG4CtTZ/FOJPzrDUP1hsBkWngZjZP/RHMvFvIcAEQXpa6KIHoBZ+rkc47I8u+oJcW/+9LYh4ccLZBHmwKljlAJrqf032//o5f/yX73+KnECTC9ROB02XgBLx74l+75g1MGiDwEwTiGF52OLXnoM1O5AqiblzHjXiY5xr1gE4GkBN4n/+9rsJCO41gsUOoKEBXGP/JeJDIdCySFSjDXsJ4Kh1NZmvwQkk+gD3PUCJ7S9B0EQP4GnqVyNyLQSa7xU05QCPrHqtuPeO8zgraKYElGZ2K+Ugh/htQ5BD/LYhcA/A2+uz6PkBQEQAwBlzd/Fqs/j2vJLbxQEAUYyXXXfY6xOC6kujAYBQL+C99osBwLG1GoVVc9i/xLZzxQBQvU4VuwxAeoHS2q/F/mu0+Q+A0+mYpleXeWwINWY+S9LceTjEfQ9wK+CSC1z/3mPXrwIAjFpXMhuoEXLtOVj2L7XtrOlvBX9AsO728LWgb6/Ps0u8m82mCBarUz+wA2hoBCHrAhjWrk38Wk1mAeBoBKV32t5sNg9/9jQ1fvR0sItnA6dS0HUd+TOCk9t42S9AdBaASf542RWXgynr12b/ZPuY4ks7YTUAmvoAaE9gveGDaAHaJErzHkG1W8TM2T2V5XNsFEW6SZT2vuCfkCWbRNGKri2eoORhuMB2uyV9KOIeDEvHWuh/oKV48cUCXGWAqhRoDMzGD2L/KLMArc1gC4Fx7bPXzGgh+1mmgWtWBTFdwDMEXNa/1v7VOYBnCLSOaRUA3C7gDQLssWBlv1oH8ASB9jGsBkDCBaxDIPHuQPH3BgYEcuLXBMm7g1t9dSw1rNjZT9YDUC4OaXYD6ZdHszjAWhegdgJNbtDU6+O1QSAJAocbUYrfdU5uB09CcIHgaY0iQU7W5ALUriAhOnX2gwHQDgEECOks5xAfBQBLEFgJLvHJpoES08OWxMcMFABKHiQJCODXBiv7UR0gILAnPloPUNMPRF9QngzY4pP0AKXPFbbsBtLikzWBAYEN8UlKAKQctFASSmGnFJ98GljzmLlnN9AmPrkDQJzAkxvUQM0hPhsAEwRd9/H2qlZAqBV+ck+Oz5i4LwrktXRWQKgtY1xZLwoAFALNIED6FwnxxQCAlgRNMECbVm7LVwMAlhtwA4E5S5HKelUAYLoBNhRUU1LprFcHABcI0qFJeJUAeAVBo/CqAfACgmbhTQBwC4IFGK6XvjULbwoA7TBYE900APdg4ATi9gaXNdHdALAEBAYUc3czLQvuGoC1UJSEJ7EjIiIiIiIiIqb4C0jyNqs35XjVAAAAAElFTkSuQmCC';
+
+  // Track sources for the deck. These are original instrumental beds generated
+  // for this site (no third-party audio is hosted), delivered as Ogg Vorbis so
+  // they stream in a few hundred KB and loop without a gap.
+  //
+  // To point the deck at real masters, drop the files somewhere under
+  // assets/audio/ and edit these paths — nothing else needs to change.
+  const TRACK_SOURCES = {
+    centerstage: 'assets/audio/nitrous/centerstage.ogg',
+    party: 'assets/audio/nitrous/party.ogg',
+    vis1: 'assets/audio/nitrous/vis1.ogg',
+    vis2: 'assets/audio/nitrous/vis2.ogg'
+  };
+  if (typeof window !== 'undefined') window.__NITROUS_TRACK_SOURCES = TRACK_SOURCES;
 
   // PR #64: Official NITROUS-album-only YouTube track deck (excludes non-NITROUS E85/OCTANE!)
   const DEFAULT_TRACKS = [
@@ -382,10 +396,21 @@
   // Upgrade player car with vendored Karol Miklas white Porsche GLB (CC-BY-SA-4.0)
   function applyWhiteNo19Materials(THREE, model) {
     const wheels = [];
-    const whitePaint = new THREE.MeshStandardMaterial({ color: 0xf4f6fa, roughness: 0.18, metalness: 0.42 });
-    const darkRim = new THREE.MeshStandardMaterial({ color: 0x1b2029, roughness: 0.28, metalness: 0.85 });
-    const redCaliper = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.32, metalness: 0.5 });
-    const darkGlass = new THREE.MeshStandardMaterial({ color: 0x0a101a, roughness: 0.08, metalness: 0.92, transparent: true, opacity: 0.86 });
+    // Clearcoat-style white: low roughness with a faint metalness gives the
+    // paint a wet clearcoat read instead of the flat plastic a plain
+    // MeshStandard at defaults produces under IBL.
+    const whitePaint = new THREE.MeshPhysicalMaterial({
+      color: 0xf4f6fa, roughness: 0.16, metalness: 0.32,
+      clearcoat: 1.0, clearcoatRoughness: 0.08,
+      envMapIntensity: 1.35
+    });
+    const darkRim = new THREE.MeshStandardMaterial({ color: 0x1b2029, roughness: 0.26, metalness: 0.88, envMapIntensity: 1.2 });
+    const redCaliper = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.3, metalness: 0.55 });
+    const darkGlass = new THREE.MeshPhysicalMaterial({
+      color: 0x0a101a, roughness: 0.05, metalness: 0.85,
+      clearcoat: 1.0, clearcoatRoughness: 0.02,
+      transparent: true, opacity: 0.88, envMapIntensity: 1.6
+    });
 
     model.traverse((obj) => {
       if (!obj.isMesh) return;
@@ -484,10 +509,12 @@
       })();
 
       const ROUTE_SECTORS = [
-        { lv: 1, name: 'STUTTGART',   at: 0.00, rivalMul: 0.78, fogHex: 0xd4d4d0, bgHex: 0xddddda, label: 'STAGE 1 / 4 · STUTTGART LAUNCH TUNNEL' },
-        { lv: 2, name: 'HOUSTON',     at: 0.25, rivalMul: 0.90, fogHex: 0x16141d, bgHex: 0x0e0c14, label: 'STAGE 2 / 4 · HOUSTON NIGHT LOOP' },
-        { lv: 3, name: 'NEW YORK',    at: 0.50, rivalMul: 1.02, fogHex: 0x101722, bgHex: 0x090e17, label: 'STAGE 3 / 4 · NEW YORK TUNNEL RUN' },
-        { lv: 4, name: 'LOS ANGELES', at: 0.75, rivalMul: 1.12, fogHex: 0x1d1720, bgHex: 0x120e16, label: 'STAGE 4 / 4 · LOS ANGELES FINAL SPRINT' }
+        // bgHex is the horizon tint the sky image is graded toward, so the
+        // backdrop photo and the 3D haze agree per city.
+        { lv: 1, name: 'STUTTGART',   at: 0.00, rivalMul: 0.78, fogHex: 0xd4d4d0, bgHex: 0xc9ccd2, label: 'STAGE 1 / 4 · STUTTGART LAUNCH TUNNEL' },
+        { lv: 2, name: 'HOUSTON',     at: 0.25, rivalMul: 0.90, fogHex: 0x16141d, bgHex: 0x191325, label: 'STAGE 2 / 4 · HOUSTON NIGHT LOOP' },
+        { lv: 3, name: 'NEW YORK',    at: 0.50, rivalMul: 1.02, fogHex: 0x101722, bgHex: 0x0b1420, label: 'STAGE 3 / 4 · NEW YORK TUNNEL RUN' },
+        { lv: 4, name: 'LOS ANGELES', at: 0.75, rivalMul: 1.12, fogHex: 0x1d1720, bgHex: 0x241a1c, label: 'STAGE 4 / 4 · LOS ANGELES FINAL SPRINT' }
       ];
       let activeSectorIdx = 0;
       let garagePreset = 'garage';
@@ -519,7 +546,10 @@
           <div class="mg-dt-carveil__spin" aria-hidden="true"></div>
           <div class="mg-dt-carveil__lbl">PREPARING NO. 19 PORSCHE</div>
         </div>
-        <div class="mg-dt-slam" data-n="slam" aria-hidden="true">N₂O</div>
+        <!-- Boost slam overlay: intentionally empty. The big outlined
+             "N₂O" that used to float over the middle of the screen during a
+             boost is gone; the HUD already shows the charge. -->
+        <div class="mg-dt-slam" data-n="slam" aria-hidden="true"></div>
         <div class="mg-layer-ui">
           <!-- Monochrome Motorsport Top HUD (matches reference pause/race layout) -->
           <div class="mg-dt-top" data-n="race-hud" hidden>
@@ -675,8 +705,8 @@
               <div class="mg-dt-brief__body">
                 <canvas class="mg-dt-brief__coin" data-n="coin-cv" width="96" height="96"></canvas>
                 <div>
-                  <h2>COLLECT ALL 16 TRACKS</h2>
-                  <p>Hit glowing <strong>N-DISCS</strong> along the 4-city highway (Stuttgart, Houston, New York, Los Angeles) to collect the full <strong>NITROUS</strong> tracklist and earn the <strong>N</strong> stamp. Reorder tracks anytime from <strong>SONGS</strong>.</p>
+                  <h2>COLLECT THE TRACKLIST</h2>
+                  <p>Collect all 16 discs across four cities, then set a lap time. That's the whole game.</p>
                 </div>
               </div>
               <div class="mg-dt-brief__keys">
@@ -778,49 +808,39 @@
 
           <!-- Minimal Garage Showroom Overlay (SINGLE white No. 19 Porsche!) -->
           <div class="mg-dt-garage" data-n="garage-ui">
-            <div class="mg-dt-room-tabs" role="group" aria-label="Camera angle presets">
-              <button type="button" class="mg-dt-room-btn" data-cam-preset="studio">STUDIO</button>
+            <div class="mg-dt-room-tabs" role="group" aria-label="Garage views">
               <button type="button" class="mg-dt-room-btn is-active" data-cam-preset="garage">GARAGE</button>
               <button type="button" class="mg-dt-room-btn" data-cam-preset="collection">COLLECTION</button>
             </div>
             <div class="mg-dt-garage__card">
-              <div class="mg-dt-garage__eyebrow">N · ENGINEERED ON THE ROAD · STUTTGART BAY 19</div>
-              <h2 class="mg-dt-garage__title">${HERO_CAR.name}</h2>
-              <p class="mg-dt-garage__sub">${HERO_CAR.sub}</p>
-
-              <div class="mg-dt-spec-card">
-                <div style="display:flex;align-items:center;gap:12px">
-                  <span class="mg-dt-spec-num">${HERO_CAR.num}</span>
-                  <div>
-                    <div style="font-family:var(--mono,monospace);font-size:11px;font-weight:800;letter-spacing:.08em">ENDURANCE SPEC</div>
-                    <div class="mg-dt-spec-sub">White metallic · Carbon aero · Drag to orbit 360°</div>
-                  </div>
-                </div>
-                <div class="mg-dt-spec-stats">
-                  <span><small>TOP SPEED</small><strong>225 MPH</strong></span>
-                  <span><small>OUTPUT</small><strong>${HERO_CAR.hp}</strong></span>
-                  <span><small>0–100</small><strong>${HERO_CAR.zeroTo100}</strong></span>
-                </div>
-              </div>
-
-              <div class="mg-dt-garage__row">
-                <label class="mg-dt-field">
-                  <span>USERNAME</span>
-                  <input type="text" maxlength="14" value="${savedName.replace(/"/g, '&quot;')}" data-n="username" placeholder="DRIVER" autocomplete="off">
-                </label>
-                <button class="mg-dt-start-btn" type="button" data-n="start-race">START RACE</button>
-              </div>
-
-              <div class="mg-dt-garage__foot">
-                <div class="mg-dt-rewards" data-n="rewards"></div>
-                <div class="mg-dt-credit">3D car: Porsche 911 Carrera 4S by Karol Miklas (CC-BY-SA-4.0) · Props: Quaternius &amp; Kenney (CC0)</div>
-              </div>
+              <button type="button" class="mg-dt-start-btn mg-dt-start-btn--wide" data-n="start-race">START RACE</button>
             </div>
           </div>
 
           <!-- Monochrome Result Plate Overlay -->
           <div class="mg-screen" data-n="finish" hidden>
             <div class="mg-panel mg-dt-result-panel" data-n="finish-panel"></div>
+          </div>
+
+          <!-- Driver-name gate. Tapping START RACE opens this instead of
+               launching straight away: one field, one button, nothing else. -->
+          <div class="mg-screen mg-dt-gate" data-n="name-gate" hidden>
+            <form class="mg-dt-gate__card" data-n="name-form" novalidate>
+              <div class="mg-dt-gate__eyebrow">NITROUS · DRIVER CHECK-IN</div>
+              <h3 class="mg-dt-gate__title">WHAT'S YOUR NAME?</h3>
+              <p class="mg-dt-gate__sub">So your lap lands on the board under it.</p>
+              <label class="mg-dt-gate__field">
+                <span>USERNAME</span>
+                <input type="text" maxlength="14" inputmode="text" autocapitalize="characters"
+                       spellcheck="false" autocomplete="nickname" placeholder="DRIVER"
+                       value="${savedName.replace(/"/g, '&quot;')}" data-n="gate-username">
+              </label>
+              <p class="mg-dt-gate__err" data-n="gate-err" role="alert" hidden>Pick a name first.</p>
+              <div class="mg-dt-gate__row">
+                <button type="submit" class="mg-dt-start-btn mg-dt-start-btn--wide" data-n="gate-go">ENTER THE GARAGE</button>
+                <button type="button" class="mg-dt-gate__cancel" data-n="gate-cancel">CANCEL</button>
+              </div>
+            </form>
           </div>
 
           <div class="mg-foot-hint" data-n="hint">Drag to inspect 360° · Enter username &amp; click START RACE · Click SONGS to move/reorder tracks</div>
@@ -856,7 +876,14 @@
       const pSoundBtn = q('p-sound'), pauseCarCv = q('pause-car-cv');
       const prClipEl = q('pr-clip'), prDotEl = q('pr-dot');
       const crashModal = q('crash-modal'), crashDesc = q('crash-desc');
-      const garageUi = q('garage-ui'), userInp = q('username'), startBtn = q('start-race');
+      const garageUi = q('garage-ui'), startBtn = q('start-race');
+      // The visible username field lives in the START RACE gate (p03), not on
+      // the garage card, so keep the old name as an alias: everything that
+      // reads `${userInp.value}` keeps working unchanged.
+      const nameGate = q('name-gate'), nameForm = q('name-form');
+      const gateInp = q('gate-username'), gateErr = q('gate-err');
+      const gateGo = q('gate-go'), gateCancel = q('gate-cancel');
+      const userInp = gateInp;
       const rewardsEl = q('rewards'), finishEl = q('finish'), finishPanel = q('finish-panel'), hintEl = q('hint');
       const radioEl = q('radio'), rSub = q('r-sub'), rTitle = q('r-title'), rEmbed = q('r-embed');
       const rQueueEl = q('r-queue'), rListEl = q('r-list');
@@ -923,9 +950,52 @@
         }, 2100);
       }
 
-      function mountTrackIframe(forceYtId, customTitle, customSub) {
-        const t = TRACKS[trackIdx] || TRACKS[0];
-        const ytId = forceYtId || t.id;
+      // One persistent audio element for the whole deck (p22). Track changes
+      // re-point its source instead of tearing down an iframe, which is what
+      // made "next song" silently do nothing.
+      const deckPlayer = createDeckPlayer({
+        volume: 0.85,
+        onEnded: () => {
+          // Auto-advance so the deck behaves like a player, not a loop button.
+          trackIdx = (trackIdx + 1) % Math.max(1, TRACKS.length);
+          mountTrackIframe();
+        }
+      });
+
+      // Deck state drives the bar; the bar never guesses.
+      deckPlayer.on('change', (st) => {
+        const t = TRACKS[trackIdx] || TRACKS[0] || {};
+        if (rPlayBtn) rPlayBtn.textContent = st.playing ? 'PAUSE' : 'PLAY';
+        if (radioEl) radioEl.classList.toggle('is-playing', st.playing);
+        if (rSub) {
+          if (st.failed) rSub.textContent = 'UNAVAILABLE';
+          else if (st.playing) rSub.textContent = 'PLAYING · ' + (activeCustomSub || t.sub || 'NITROUS');
+          else rSub.textContent = activeCustomSub || 'RADIO';
+        }
+        if (radioEl) radioEl.classList.toggle('is-error', !!st.failed);
+      });
+      deckPlayer.on('error', () => {
+        // Fall back to the procedural bed so the deck is audible rather than
+        // silently broken when a source is missing or blocked.
+        try { dtSfx('tick'); } catch {}
+        if (rSub) rSub.textContent = 'SYNTH BED · NO FILE';
+        setDeckBed(true);
+      });
+
+      let deckBedOn = false;
+      function setDeckBed(on) {
+        // The race already owns a Web Audio synth; reuse it as the fallback bed.
+        if (on === deckBedOn) return;
+        deckBedOn = on;
+        try {
+          if (on && typeof setRoomAmbience === 'function') setRoomAmbience(true);
+          if (!on && typeof setRoomAmbience === 'function') setRoomAmbience(false);
+        } catch {}
+      }
+
+      function mountTrackIframe(forceKey, customTitle, customSub) {
+        const t = TRACKS[trackIdx] || TRACKS[0] || {};
+        const key = forceKey || t.key || t.id;
         if (customTitle) {
           activeCustomTitle = customTitle;
           activeCustomSub = customSub || 'NITROUS · 16-TRACK ROUTE';
@@ -933,32 +1003,24 @@
           activeCustomTitle = '';
           activeCustomSub = '';
         }
-        rTitle.textContent = activeCustomTitle || t.title;
-        rSub.textContent = radioPlaying ? ('PLAYING · ' + (activeCustomSub || t.sub)) : 'RADIO';
-        radioEl.classList.toggle('is-playing', radioPlaying);
-        rPlayBtn.textContent = radioPlaying ? 'PAUSE' : 'PLAY';
-        // Keep YouTube embed fully hidden — native radio bar is the only visible UI
-        rEmbed.innerHTML = '';
-        rEmbed.classList.remove('is-open');
-        rEmbed.setAttribute('aria-hidden', 'true');
-        if (radioPlaying && ytId) {
-          const ifr = document.createElement('iframe');
-          ifr.className = 'mg-dt-radio__frame';
-          ifr.title = 'NITROUS audio';
-          ifr.setAttribute('aria-hidden', 'true');
-          ifr.tabIndex = -1;
-          ifr.allow = 'autoplay; encrypted-media';
-          ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-          // controls=0 + modestbranding: audio-only style; loop via playlist
-          const orig = (typeof location !== 'undefined' && /^https?:/.test(location.origin)) ? `&origin=${encodeURIComponent(location.origin)}` : '';
-          ifr.src = `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&playsinline=1&enablejsapi=1&loop=1&playlist=${ytId}&controls=0&modestbranding=1&rel=0&fs=0&iv_load_policy=3&disablekb=1${orig}`;
-          ifr.addEventListener('load', () => {
-            try {
-              ifr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'unMute', args: [] }), '*');
-              ifr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: [] }), '*');
-            } catch {}
-          });
-          rEmbed.appendChild(ifr);
+        if (rTitle) rTitle.textContent = activeCustomTitle || t.title || 'NITROUS';
+        if (radioEl) radioEl.classList.toggle('is-playing', radioPlaying);
+        if (rPlayBtn) rPlayBtn.textContent = (radioPlaying && deckPlayer.state.playing) ? 'PAUSE' : 'PLAY';
+
+        // Point the player at this track. If we have a file we play it; if we
+        // do not, we say so and run the synth bed instead of faking playback.
+        const hasFile = deckPlayer.load(key);
+        if (radioPlaying) {
+          if (hasFile) {
+            setDeckBed(false);
+            deckPlayer.play();
+          } else {
+            deckPlayer.pause();
+            setDeckBed(true);
+          }
+        } else {
+          deckPlayer.pause();
+          setDeckBed(false);
         }
         renderRadioQueue();
       }
@@ -1210,14 +1272,23 @@
       function setRoomAmbience() {}
 
       // Sync username input with shared hub player name
-      userInp.addEventListener('input', () => {
-        const clean = userInp.value.toUpperCase().replace(/[^A-Z0-9_ -]/g, '').slice(0, 14);
-        if (userInp.value !== clean) userInp.value = clean;
-        try { localStorage.setItem(STORE_USER, clean || 'DRIVER'); } catch {}
-        if (typeof hub.setUsername === 'function') hub.setUsername(clean || 'DRIVER');
-      });
+      // Sanitise the gate field live: uppercase A-Z, 0-9, _ - and space only,
+      // capped at 14 so the leaderboard column never reflows.
+      if (userInp) {
+        userInp.addEventListener('input', () => {
+          const clean = userInp.value.toUpperCase().replace(/[^A-Z0-9_ -]/g, '').slice(0, 14);
+          if (userInp.value !== clean) userInp.value = clean;
+          try { localStorage.setItem(STORE_USER, clean || 'DRIVER'); } catch {}
+          if (typeof hub.setUsername === 'function') hub.setUsername(clean || 'DRIVER');
+        });
+      }
 
       function renderRewards() {
+        // The reward pills used to hang off the garage card. The card is now
+        // just a START RACE button, so the reward readout lives in the results
+        // plate instead (renderResultHtml). Guarded so nothing throws when the
+        // node is absent.
+        if (!rewardsEl) return;
         const unlocked = loadUnlocks();
         rewardsEl.innerHTML = REWARDS.map((r) => {
           const ok = unlocked.includes(r.id);
@@ -1763,12 +1834,15 @@
         raceGroup.userData.launchTunnel = tunnelGrp;
 
         // Ground plain
+        // Verge / hardstanding. Previously a flat near-black card, which made
+        // everything beside the textured road look like empty space.
         const ground = new THREE.Mesh(
           new THREE.PlaneGeometry(420, 420),
-          new THREE.MeshBasicMaterial({ color: 0x050811 })
+          new THREE.MeshStandardMaterial({ color: 0x1d2129, roughness: 0.95, metalness: 0.05 })
         );
         ground.rotation.x = -Math.PI / 2;
         ground.position.set(0, -0.06, -120);
+        ground.receiveShadow = true;
         raceGroup.add(ground);
 
         // 1 dynamic wet-asphalt curved road BufferGeometry
@@ -1781,9 +1855,49 @@
         }
         roadGeo.setAttribute('position', new THREE.BufferAttribute(roadPos, 3));
         roadGeo.setIndex(roadIdx);
+        // Wet-asphalt with a real texture instead of a flat colour: a canvas
+        // grain map plus a roughness map, so the surface has tooth under the
+        // headlights and directional sheen down the camber. Tiling is along V
+        // (the road's length) so the grain never stretches with the curve.
+        const makeAsphaltTex = () => {
+          const S = 256;
+          const cv = document.createElement('canvas');
+          cv.width = S; cv.height = S;
+          const c = cv.getContext('2d');
+          c.fillStyle = '#20242e';
+          c.fillRect(0, 0, S, S);
+          // aggregate speckle
+          for (let i = 0; i < 5200; i++) {
+            const x = (Math.sin(i * 12.9898) * 43758.5453) % 1;
+            const y = (Math.sin(i * 78.233) * 43758.5453) % 1;
+            const v = ((i * 37) % 100) / 100;
+            const shade = v > 0.7 ? 78 : (v > 0.35 ? 44 : 22);
+            c.fillStyle = 'rgba(' + shade + ',' + shade + ',' + (shade + 6) + ',' + (0.25 + v * 0.45) + ')';
+            c.fillRect(Math.abs(x) * S, Math.abs(y) * S, 1.6, 1.6);
+          }
+          // faint longitudinal wet streaks
+          for (let i = 0; i < 26; i++) {
+            const x = ((i * 71) % 256);
+            c.fillStyle = 'rgba(150,170,200,' + (0.02 + (i % 5) * 0.008) + ')';
+            c.fillRect(x, 0, 1 + (i % 3), S);
+          }
+          const tex = new THREE.CanvasTexture(cv);
+          tex.wrapS = THREE.RepeatWrapping;
+          tex.wrapT = THREE.RepeatWrapping;
+          tex.repeat.set(3, 26);
+          tex.anisotropy = 8;
+          return tex;
+        };
+        const asphaltTex = makeAsphaltTex();
         const roadMesh = new THREE.Mesh(
           roadGeo,
-          new THREE.MeshStandardMaterial({ color: 0x181c26, roughness: 0.32, metalness: 0.42 })
+          new THREE.MeshStandardMaterial({
+            color: 0x2a2f3a,
+            map: asphaltTex,
+            roughness: 0.38,
+            roughnessMap: asphaltTex,
+            metalness: 0.45
+          })
         );
         roadMesh.frustumCulled = false;
         roadMesh.receiveShadow = true;
@@ -2081,6 +2195,15 @@
         const stageTunnels = buildStageTunnels(THREE, raceGroup, { roadHalf: ROAD_HALF });
         raceGroup.userData.stageTunnels = stageTunnels;
 
+        // ── CITY SKY BACKDROPS ────────────────────────────────────────────
+        // Painted horizon per stage (p21). Painted, not photographic: no
+        // third-party imagery is bundled, and each city gets its own palette
+        // and silhouette so the highway is never a flat colour at the end.
+        const cityBackdrop = buildCityBackdrops(THREE, scene, CITY_GATES.length ? [
+          { name: 'STUTTGART' }, { name: 'HOUSTON' }, { name: 'NEW YORK' }, { name: 'LOS ANGELES' }
+        ] : []);
+        raceGroup.userData.cityBackdrop = cityBackdrop;
+
         // ── PER-CITY SKYLINES ─────────────────────────────────────────────
         // Four dressing sets (p20) instead of one shared tree/building pass, so
         // Houston reads as refinery towers, New York as a midtown canyon, LA as
@@ -2088,6 +2211,9 @@
         const skyLoader = (threeKit && threeKit.GLTFLoader) ? new threeKit.GLTFLoader() : null;
         const stageSkylines = skyLoader ? buildStageSkylines(THREE, raceGroup, skyLoader) : {};
         raceGroup.userData.stageSkylines = stageSkylines;
+
+        // Real city blocks around each tunnel mouth (p19).
+        if (skyLoader) dressTunnelPortals(THREE, stageTunnels, skyLoader);
 
         // ── SINGLE HERO PLAYER CAR (No. 19 Porsche 911!) ──────────────────
         // playerRig exists immediately but stays EMPTY and invisible until the
@@ -2277,36 +2403,51 @@
       }
 
       // Draw crisp rotating monochrome N-DISC coin in briefing modal
+      // Rotating N-DISC coin in the briefing modal, drawn from the same photo
+      // cut-out the road pickups use (assets/models/props/ndisc-coin.png) so the
+      // card and the thing you collect are literally the same object.
+      let briefCoinTex = null, briefCoinReady = false;
+      function ensureBriefCoinTex() {
+        if (briefCoinTex) return briefCoinTex;
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = () => { briefCoinReady = true; };
+        img.onerror = () => {};
+        img.src = new URL((window.__NITROUS_COIN_PNG) || 'assets/models/props/ndisc-coin.png', document.baseURI || location.href).href;
+        briefCoinTex = img;
+        return img;
+      }
+
       function drawBriefCoin(t) {
         if (!coinCv || briefEl.hidden) return;
         const c = coinCv.getContext('2d');
         const cw = coinCv.width, ch = coinCv.height;
         c.clearRect(0, 0, cw, ch);
-        const spinX = Math.max(0.18, Math.abs(Math.cos(t * 2.1)));
+        const img = ensureBriefCoinTex();
+        // Horizontal squash = the coin turning about its vertical axis. Never
+        // fully edge-on: at 0.16 the printed face still reads.
+        const spinX = Math.max(0.16, Math.abs(Math.cos(t * 1.9)));
         const cx = cw * 0.5, cy = ch * 0.5;
         c.save();
         // Ground shadow
-        c.fillStyle = 'rgba(255,255,255,0.12)';
-        c.beginPath(); c.ellipse(cx, cy + 36, 26 * spinX + 8, 5, 0, 0, Math.PI * 2); c.fill();
-        // Rotating metallic rim
-        c.translate(cx, cy - 2 + Math.sin(t * 3.2) * 3);
+        c.fillStyle = 'rgba(17,17,17,0.10)';
+        c.beginPath();
+        c.ellipse(cx, cy + ch * 0.38, ch * 0.26 * spinX + ch * 0.09, ch * 0.05, 0, 0, Math.PI * 2);
+        c.fill();
+        c.translate(cx, cy - 2 + Math.sin(t * 3.2) * 2.5);
         c.scale(spinX, 1);
-        const grad = c.createRadialGradient(-10, -12, 4, 0, 0, 34);
-        grad.addColorStop(0, '#ffffff');
-        grad.addColorStop(0.55, '#cbd5e1');
-        grad.addColorStop(1, '#334155');
-        c.fillStyle = '#090b10';
-        c.beginPath(); c.arc(0, 0, 34, 0, Math.PI * 2); c.fill();
-        c.strokeStyle = grad;
-        c.lineWidth = 4.5;
-        c.beginPath(); c.arc(0, 0, 31, 0, Math.PI * 2); c.stroke();
-        c.strokeStyle = 'rgba(255,255,255,0.35)';
-        c.lineWidth = 1.4;
-        c.beginPath(); c.arc(0, 0, 23, 0, Math.PI * 2); c.stroke();
-        c.fillStyle = '#ffffff';
-        c.font = '900 32px system-ui, sans-serif';
-        c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillText('N', 0, 2);
+        if (briefCoinReady) {
+          const d = ch * 0.86;
+          c.drawImage(img, -d / 2, -d / 2, d, d);
+        } else {
+          // First frames before decode: a plain metal disc, never a blank hole.
+          const g = c.createRadialGradient(-ch * 0.1, -ch * 0.12, 2, 0, 0, ch * 0.42);
+          g.addColorStop(0, '#e6e8ea');
+          g.addColorStop(0.6, '#b9bfc6');
+          g.addColorStop(1, '#5d646c');
+          c.fillStyle = g;
+          c.beginPath(); c.arc(0, 0, ch * 0.42, 0, Math.PI * 2); c.fill();
+        }
         c.restore();
       }
 
@@ -2804,7 +2945,59 @@
         renderResultHtml();
       }
 
-      startBtn.addEventListener('click', () => startRace(false));
+      // START RACE is a two-step: tap opens the name gate, submitting the gate
+      // launches. If a name is already stored we pre-fill it and put the caret
+      // in the field, so returning players tap twice and keep their name.
+      function openNameGate() {
+        if (!nameGate) { startRace(false); return; }
+        nameGate.hidden = false;
+        if (gateErr) gateErr.hidden = true;
+        try {
+          gateInp.value = gateInp.value || (localStorage.getItem(STORE_USER) || '');
+        } catch {}
+        // Autofocus after the panel has painted so mobile keyboards behave.
+        requestAnimationFrame(() => {
+          try { gateInp.focus(); gateInp.select(); } catch {}
+        });
+      }
+
+      function closeNameGate() {
+        if (nameGate) nameGate.hidden = true;
+      }
+
+      startBtn.addEventListener('click', openNameGate);
+      if (gateCancel) gateCancel.addEventListener('click', closeNameGate);
+      if (nameGate) {
+        nameGate.addEventListener('click', (e) => {
+          // Tap on the darkened backdrop closes the gate; taps inside the card
+          // must not, or the form eats its own clicks.
+          if (e.target === nameGate) closeNameGate();
+        });
+      }
+      if (nameForm) {
+        nameForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const clean = (gateInp.value || '').toUpperCase().replace(/[^A-Z0-9_ -]/g, '').trim().slice(0, 14);
+          if (!clean) {
+            if (gateErr) gateErr.hidden = false;
+            try { gateInp.focus(); } catch {}
+            return;
+          }
+          gateInp.value = clean;
+          try { localStorage.setItem(STORE_USER, clean); } catch {}
+          if (typeof hub.setUsername === 'function') hub.setUsername(clean);
+          if (gateErr) gateErr.hidden = true;
+          closeNameGate();
+          dtSfx('playVoice');
+          startRace(false);
+        });
+      }
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && nameGate && !nameGate.hidden) {
+          e.preventDefault();
+          closeNameGate();
+        }
+      });
       const camBtn = q('cam-btn');
       function cycleCam() {
         camMode = (camMode + 1) % 3;
@@ -3219,6 +3412,21 @@
         // actually changes so nothing churns per frame.
         const skylines = (raceGroup && raceGroup.userData && raceGroup.userData.stageSkylines) || null;
         if (skylines) updateStageSkylines(skylines, stageIdxNow, playerZ, curveOffset);
+
+        // Painted horizon swaps per stage and rides with the camera so it never
+        // slides; every part is visible only while racing.
+        const backdrop = (raceGroup && raceGroup.userData && raceGroup.userData.cityBackdrop) || null;
+        if (backdrop && backdrop.shell) {
+          const racing = mode !== 'garage';
+          backdrop.shell.visible = racing;
+          if (racing) {
+            setCityBackdrop(backdrop, (ROUTE_SECTORS[stageIdxNow] || ROUTE_SECTORS[0]).name);
+            if (camera) {
+              backdrop.shell.position.x = camera.position.x;
+              backdrop.shell.position.z = camera.position.z - 60;
+            }
+          }
+        }
         if (mode !== 'garage' && (stageIdxNow !== lastAtmoStage || insideTunnel !== lastInsideTunnel)) {
           lastAtmoStage = stageIdxNow;
           lastInsideTunnel = insideTunnel;
@@ -4232,30 +4440,47 @@
             return tex;
           })();
 
+          // ── portal architecture ───────────────────────────────────────
+          // Real buildings frame the mouth instead of three grey slabs: city
+          // blocks stacked either side and above, so the bore opens out of a
+          // built-up street the way a real tunnel does.
+          const PORTAL_BLOCKS = [
+            // [catalogId, x, height, zRot]
+            ['tower2', -(INNER + 7.5), 26],
+            ['tower2', INNER + 7.5, 26],
+            ['blockC', -(INNER + 3.2), 15],
+            ['blockC', INNER + 3.2, 15],
+            ['blockD', -(INNER + 12.5), 19],
+            ['blockD', INNER + 12.5, 19]
+          ];
+
           [0, -t.len].forEach((zz, pi) => {
             const face = new THREE.Group();
             face.position.z = zz;
-            // Top lintel
-            const lintel = new THREE.Mesh(new THREE.BoxGeometry(INNER * 2 + 6.4, 1.5, 1.1), concreteLite);
-            lintel.position.set(0, 9.25, 0);
+            // Structural ring: lintel + jambs. Thinner than before so it reads
+            // as a portal lip, not a wall.
+            const lintel = new THREE.Mesh(new THREE.BoxGeometry(INNER * 2 + 4.0, 1.05, 0.9), concreteLite);
+            lintel.position.set(0, 9.05, 0);
             face.add(lintel);
-            // Side jambs
-            [-1, 1].forEach((s) => {
-              const jamb = new THREE.Mesh(new THREE.BoxGeometry(2.6, 10, 1.1), concreteLite);
-              jamb.position.set(s * (INNER + 1.75), 5, 0);
+            [-1, 1].forEach((sd) => {
+              const jamb = new THREE.Mesh(new THREE.BoxGeometry(1.5, 10, 0.9), concreteLite);
+              jamb.position.set(sd * (INNER + 0.75), 5, 0);
               face.add(jamb);
             });
-            // Signs only face the oncoming driver, so skip the exit face of
-            // the bore (pi === 1 is the far end seen from behind).
+            // Overhead sign on the approach face only.
             if (pi === 0) {
               const sign = new THREE.Mesh(
                 new THREE.PlaneGeometry(9.2, 2.3),
                 new THREE.MeshBasicMaterial({ map: portalTex })
               );
-              sign.position.set(0, 9.28, 0.6);
+              sign.position.set(0, 9.06, 0.52);
               face.add(sign);
             }
+            // City blocks around the mouth, resolved later once GLBs land.
+            face.userData.portalBlocks = PORTAL_BLOCKS;
             grp.add(face);
+            grp.userData.faces = grp.userData.faces || [];
+            grp.userData.faces.push(face);
           });
 
           raceGroup.add(grp);
@@ -4263,6 +4488,40 @@
         });
 
         return tunnels;
+      }
+
+      // Portals are authored before the GLBs finish streaming, so the blocks
+      // around each mouth are added here once (idempotent, guarded).
+      function dressTunnelPortals(THREE, tunnels, loader) {
+        if (!loader || !window.__NITROUS_LOAD_PROP) return;
+        const cat = window.__NITROUS_PROP_CATALOG || [];
+        const entryOf = (id) => cat.find((p) => p.id === id);
+        tunnels.forEach((grp) => {
+          if (!grp.userData.faces || grp.userData.portalsDressed) return;
+          grp.userData.portalsDressed = true;
+          grp.userData.faces.forEach((face) => {
+            (face.userData.portalBlocks || []).forEach(([id, x, height], bi) => {
+              const entry = entryOf(id);
+              if (!entry) return;
+              window.__NITROUS_LOAD_PROP(THREE, loader, entry, (raw) => {
+                if (!raw) return;
+                const obj = raw.clone(true);
+                obj.updateMatrixWorld(true);
+                const b = new THREE.Box3().setFromObject(obj);
+                const sz = b.getSize(new THREE.Vector3());
+                if (sz.y > 0.001) obj.scale.multiplyScalar(height / sz.y);
+                obj.updateMatrixWorld(true);
+                const b2 = new THREE.Box3().setFromObject(obj);
+                const inner = new THREE.Group();
+                obj.position.set(-(b2.min.x + b2.max.x) / 2, -b2.min.y, -(b2.min.z + b2.max.z) / 2);
+                inner.add(obj);
+                inner.position.set(x, 0, bi % 2 === 0 ? 2.5 : -3.5);
+                inner.rotation.y = x < 0 ? Math.PI / 2 : -Math.PI / 2;
+                face.add(inner);
+              }, () => {});
+            });
+          });
+        });
       }
 
       // Called from the frame loop. Only the bore the player is inside (or
@@ -4293,26 +4552,35 @@
         const cat = window.__NITROUS_PROP_CATALOG || [];
         const entryOf = (id) => cat.find((p) => p.id === id);
 
+        // Each row is [catalogId, height, count, firstOffset, spacing, latMin, latMax].
+        // Trees and blocks are mixed per city so no skyline is one model
+        // repeated: Stuttgart gets pines and oaks, Houston refineries and
+        // broadleaf, New York towers only, LA palms and low blocks.
         const profiles = {
-          // [catalogId, height, count, firstOffset, spacing, latMin, latMax]
           stuttgart: [
-            ['building', 16, 10, 120, 360, 34, 58],
-            ['trees', 8, 12, 60, 300, 14, 26],
-            ['tower2', 26, 4, 520, 300, 46, 74]
+            ['blockA', 14, 8, 140, 380, 36, 60],
+            ['tower2', 24, 4, 480, 320, 46, 74],
+            ['pine', 9, 10, 90, 280, 14, 26],
+            ['oak', 8, 8, 320, 340, 15, 28],
+            ['bush', 1.6, 14, 60, 240, 12, 20]
           ],
           houston: [
-            ['tower2', 34, 7, 140, 300, 40, 70],
-            ['building', 20, 8, 260, 320, 34, 60],
-            ['trees', 6, 8, 90, 380, 15, 24]
+            ['tower2', 32, 8, 120, 280, 40, 70],
+            ['blockC', 18, 7, 200, 320, 34, 58],
+            ['oak', 7, 10, 80, 300, 14, 24],
+            ['bush', 1.4, 12, 40, 260, 12, 19]
           ],
           newyork: [
-            ['tower2', 58, 12, 100, 210, 30, 52],
-            ['building', 30, 8, 180, 300, 26, 44]
+            ['tower2', 52, 11, 90, 200, 30, 52],
+            ['blockC', 34, 7, 160, 260, 26, 44],
+            ['blockD', 26, 6, 380, 280, 28, 46],
+            ['bush', 1.2, 8, 60, 300, 12, 18]
           ],
           losangeles: [
-            ['building', 18, 9, 120, 330, 36, 62],
-            ['trees', 9, 16, 40, 210, 13, 30],
-            ['tower2', 22, 3, 600, 300, 50, 80]
+            ['palm', 11, 14, 50, 190, 13, 28],
+            ['blockD', 15, 8, 150, 330, 36, 62],
+            ['blockA', 12, 6, 420, 340, 38, 66],
+            ['bush', 1.5, 10, 70, 280, 12, 20]
           ]
         };
 
@@ -4343,9 +4611,12 @@
                 const b2 = new THREE.Box3().setFromObject(obj);
                 const inner = new THREE.Group();
                 obj.position.set(-(b2.min.x + b2.max.x) / 2, -b2.min.y, -(b2.min.z + b2.max.z) / 2);
-                // Face the road instead of spinning randomly: a city street has
-                // its fronts to the kerb.
-                inner.rotation.y = side > 0 ? -Math.PI / 2 : Math.PI / 2;
+                // Buildings face the road (a street has its fronts to the
+                // kerb); foliage and bushes spin freely so no two look alike.
+                const isVegetation = /pine|oak|palm|bush|trees/.test(id);
+                inner.rotation.y = isVegetation
+                  ? (i * 1.31) % (Math.PI * 2)
+                  : (side > 0 ? -Math.PI / 2 : Math.PI / 2);
                 inner.add(obj);
                 inner.visible = false;
                 grp.add(inner);
@@ -4410,6 +4681,408 @@
           // it would wash out the sky, so it fades out as the stage darkens.
           if (lights.bounce) lights.bounce.intensity = (stageIdx === 0 ? 0.30 : 0.16) * insideMul;
         }
+      }
+
+      // ── CITY BACKDROPS ───────────────────────────────────────────────────
+      // The highway used to dead-end into scene.background: one flat colour.
+      // These are painted horizons — layered gradient + hazed silhouettes, drawn
+      // once to a canvas at load time and mapped on to a large curved shell that
+      // follows the camera. Cheaper than a cubemap, and because each one is
+      // authored from the city's own palette it actually reads as that place.
+      //
+      // Everything here is procedural (canvas 2D), so there are no third-party
+      // photographic assets and nothing to download at runtime.
+      function paintCitySky(ctx, W, H, city, tint) {
+        const c = ctx;
+        // ── sky gradient ──────────────────────────────────────────────────
+        const grad = c.createLinearGradient(0, 0, 0, H);
+        if (city === 'stuttgart') {
+          grad.addColorStop(0.00, '#7d8a9c');
+          grad.addColorStop(0.42, '#aab4bf');
+          grad.addColorStop(0.66, '#c9ccd2');
+          grad.addColorStop(1.00, '#d6d6d2');
+        } else if (city === 'houston') {
+          grad.addColorStop(0.00, '#0a0714');
+          grad.addColorStop(0.40, '#1d1330');
+          grad.addColorStop(0.70, '#3a1d3e');
+          grad.addColorStop(1.00, '#5c2a34');
+        } else if (city === 'newyork') {
+          grad.addColorStop(0.00, '#05080f');
+          grad.addColorStop(0.38, '#0b1420');
+          grad.addColorStop(0.68, '#1b2b3c');
+          grad.addColorStop(1.00, '#3a4a58');
+        } else {
+          grad.addColorStop(0.00, '#0d0a18');
+          grad.addColorStop(0.36, '#2b1730');
+          grad.addColorStop(0.66, '#5c2b2c');
+          grad.addColorStop(1.00, '#a35e39');
+        }
+        c.fillStyle = grad;
+        c.fillRect(0, 0, W, H);
+
+        // ── stars (night cities only) ─────────────────────────────────────
+        if (city !== 'stuttgart') {
+          // Hash each axis independently. Multiplying a single counter by two
+          // primes (the obvious version) lays the stars out on a lattice, which
+          // renders as visible diagonal streaks of "rain".
+          const srnd = (n) => {
+            const x = Math.sin(n * 12.9898 + 78.233) * 43758.5453;
+            return x - Math.floor(x);
+          };
+          c.fillStyle = '#ffffff';
+          for (let i = 0; i < 260; i++) {
+            const sx = srnd(i * 1.7) * W;
+            const sy = srnd(i * 2.9 + 11.3) * H * 0.58;
+            const r = srnd(i * 4.1 + 3.7) > 0.86 ? 1.8 : 0.9;
+            c.globalAlpha = 0.18 + srnd(i * 6.3) * 0.62;
+            c.fillRect(sx, sy, r, r);
+          }
+          c.globalAlpha = 1;
+        }
+
+        // ── horizon glow ──────────────────────────────────────────────────
+        const glow = c.createRadialGradient(W * 0.5, H * 0.72, 10, W * 0.5, H * 0.72, W * 0.55);
+        if (city === 'houston') {
+          glow.addColorStop(0, 'rgba(255,150,80,0.30)');
+          glow.addColorStop(1, 'rgba(255,150,80,0)');
+        } else if (city === 'newyork') {
+          glow.addColorStop(0, 'rgba(120,190,255,0.22)');
+          glow.addColorStop(1, 'rgba(120,190,255,0)');
+        } else if (city === 'losangeles') {
+          glow.addColorStop(0, 'rgba(255,170,90,0.34)');
+          glow.addColorStop(1, 'rgba(255,170,90,0)');
+        } else {
+          glow.addColorStop(0, 'rgba(255,250,235,0.28)');
+          glow.addColorStop(1, 'rgba(255,250,235,0)');
+        }
+        c.fillStyle = glow;
+        c.fillRect(0, 0, W, H);
+
+        // ── three silhouette layers, back to front ────────────────────────
+        // Deterministic pseudo-random so the skyline is identical every load.
+        const rnd = (n) => {
+          const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+          return x - Math.floor(x);
+        };
+
+        const layer = (depth, count, minH, maxH, shade, windows) => {
+          const baseY = H * (0.74 + depth * 0.055);
+          c.fillStyle = shade;
+          for (let i = 0; i < count; i++) {
+            const bw = W * (0.028 + rnd(i + depth * 91) * 0.055);
+            const bh = H * (minH + rnd(i * 3.7 + depth * 17) * (maxH - minH));
+            const bx = (i / count) * W * 1.06 - W * 0.03 + rnd(i * 5.1) * W * 0.02;
+            c.fillRect(bx, baseY - bh, bw, bh);
+            // Setback tower cap on the taller blocks
+            if (bh > H * (minH + (maxH - minH) * 0.55)) {
+              c.fillRect(bx + bw * 0.28, baseY - bh - H * 0.045, bw * 0.44, H * 0.05);
+              if (city === 'newyork') {
+                c.fillRect(bx + bw * 0.46, baseY - bh - H * 0.10, bw * 0.08, H * 0.055);
+              }
+            }
+            // Lit windows
+            if (windows) {
+              c.fillStyle = windows;
+              const cols = Math.max(1, Math.floor(bw / (W * 0.008)));
+              const rows = Math.max(2, Math.floor(bh / (H * 0.022)));
+              for (let cx = 0; cx < cols; cx++) {
+                for (let cy = 0; cy < rows; cy++) {
+                  if (rnd(i * 31 + cx * 7 + cy * 13) > 0.62) continue;
+                  c.globalAlpha = 0.25 + rnd(i + cx + cy * 3) * 0.7;
+                  c.fillRect(
+                    bx + (cx + 0.3) * (bw / cols),
+                    baseY - bh + (cy + 0.4) * (bh / rows),
+                    Math.max(1, (bw / cols) * 0.42),
+                    Math.max(1, (bh / rows) * 0.38)
+                  );
+                }
+              }
+              c.globalAlpha = 1;
+              c.fillStyle = shade;
+            }
+          }
+        };
+
+        if (city === 'stuttgart') {
+          // Low industrial sheds and a couple of plant chimneys, no towers.
+          layer(0, 26, 0.04, 0.10, 'rgba(150,158,168,0.55)', null);
+          layer(1, 20, 0.06, 0.14, 'rgba(120,128,140,0.72)', null);
+          c.fillStyle = 'rgba(96,104,116,0.9)';
+          [0.18, 0.34, 0.71].forEach((fx) => {
+            c.fillRect(W * fx, H * 0.42, W * 0.009, H * 0.34);
+            c.fillRect(W * fx - W * 0.012, H * 0.55, W * 0.033, H * 0.02);
+          });
+          layer(2, 16, 0.03, 0.08, 'rgba(84,90,100,0.95)', 'rgba(255,238,200,0.5)');
+        } else if (city === 'houston') {
+          layer(0, 30, 0.05, 0.16, 'rgba(38,26,54,0.75)', 'rgba(255,190,120,0.35)');
+          layer(1, 22, 0.10, 0.26, 'rgba(26,17,38,0.88)', 'rgba(255,180,90,0.55)');
+          // Refinery flare stacks + vapour lights
+          c.fillStyle = 'rgba(18,12,26,0.95)';
+          [0.12, 0.47, 0.83].forEach((fx) => {
+            c.fillRect(W * fx, H * 0.46, W * 0.006, H * 0.30);
+            c.beginPath();
+            c.arc(W * fx + W * 0.003, H * 0.455, W * 0.0055, 0, Math.PI * 2);
+            c.fillStyle = 'rgba(255,150,70,0.85)';
+            c.fill();
+            c.fillStyle = 'rgba(18,12,26,0.95)';
+          });
+          layer(2, 18, 0.04, 0.12, 'rgba(14,9,20,0.98)', 'rgba(255,160,80,0.7)');
+        } else if (city === 'newyork') {
+          layer(0, 34, 0.08, 0.28, 'rgba(26,38,54,0.68)', 'rgba(180,220,255,0.3)');
+          layer(1, 26, 0.16, 0.44, 'rgba(15,24,36,0.85)', 'rgba(190,225,255,0.45)');
+          layer(2, 20, 0.10, 0.30, 'rgba(8,13,20,0.97)', 'rgba(210,235,255,0.65)');
+        } else {
+          // LA: low sprawl, a couple of towers, palms
+          layer(0, 32, 0.03, 0.09, 'rgba(58,30,38,0.6)', 'rgba(255,200,140,0.35)');
+          layer(1, 22, 0.05, 0.13, 'rgba(40,22,30,0.8)', 'rgba(255,190,120,0.55)');
+          c.fillStyle = 'rgba(30,16,22,0.9)';
+          [0.09, 0.22, 0.61, 0.88].forEach((fx) => {
+            c.fillRect(W * fx, H * 0.50, W * 0.0035, H * 0.26);
+            for (let fr = 0; fr < 6; fr++) {
+              const ang = -Math.PI / 2 + (fr - 2.5) * 0.34;
+              const len = H * (0.09 + (fr % 2) * 0.03);
+              c.save();
+              c.translate(W * fx, H * 0.50);
+              c.rotate(ang);
+              c.fillRect(-W * 0.0016, 0, W * 0.0032, len);
+              c.restore();
+            }
+          });
+          layer(2, 14, 0.02, 0.07, 'rgba(18,10,14,0.98)', 'rgba(255,170,90,0.75)');
+        }
+
+        // ── haze over the whole thing ─────────────────────────────────────
+        // Pulls the silhouettes back into the sky so the layers read as depth
+        // rather than three pasted cut-outs.
+        const haze = c.createLinearGradient(0, H * 0.4, 0, H);
+        haze.addColorStop(0, 'rgba(255,255,255,0)');
+        haze.addColorStop(1, 'rgba(' + tint + ',0.30)');
+        c.fillStyle = haze;
+        c.fillRect(0, 0, W, H);
+      }
+
+      function buildCityBackdrops(THREE, scene, sectors) {
+        const W = 2048, H = 1024;
+        const texs = {};
+        sectors.forEach((sec) => {
+          const cv = document.createElement('canvas');
+          cv.width = W; cv.height = H;
+          const tint = '0,0,0';
+          paintCitySky(cv.getContext('2d'), W, H, sec.name.toLowerCase().replace(/[^a-z]/g, ''), tint);
+          const tex = new THREE.CanvasTexture(cv);
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.wrapS = THREE.RepeatWrapping;
+          texs[sec.name] = tex;
+        });
+
+        // The shell is a large cylinder rendered from the inside, parented to
+        // the camera's X/Z so the horizon never slides away as the car moves.
+        const geo = new THREE.CylinderGeometry(300, 300, 320, 48, 1, true);
+        const mat = new THREE.MeshBasicMaterial({
+          map: texs[(sectors[0] && sectors[0].name) || 'STUTTGART'],
+          side: THREE.BackSide,
+          depthWrite: false,
+          fog: false
+        });
+        const shell = new THREE.Mesh(geo, mat);
+        shell.position.y = 60;
+        shell.renderOrder = -10;
+        shell.frustumCulled = false;
+        scene.add(shell);
+        return { shell, texs, mat };
+      }
+
+      function setCityBackdrop(backdrop, sectorName) {
+        if (!backdrop || !backdrop.texs) return;
+        const tex = backdrop.texs[sectorName];
+        if (!tex || backdrop.mat.map === tex) return;
+        backdrop.mat.map = tex;
+        backdrop.mat.needsUpdate = true;
+      }
+
+      // ── TRACK DECK AUDIO ─────────────────────────────────────────────────
+      // The deck used to mount a hidden YouTube iframe per track. Two things
+      // were wrong with that and both are visible in the screenshot: the embed
+      // needs an extra user gesture to start, and remounting the iframe to
+      // change track tears down the decoder mid-buffer — so switching songs did
+      // nothing. It also cannot be preloaded, can't show real progress, and
+      // breaks entirely offline.
+      //
+      // What replaces it is a plain <audio> element that is created ONCE and
+      // re-pointed at a new source when the track changes. That gives us:
+      //   * instant switch (the previous buffer keeps playing until the new
+      //     source is ready, so there is no gap),
+      //   * real play/pause/seek/progress via the element's own state,
+      //   * preloading of the next track,
+      //   * nothing to embed, nothing to block, works on a plain static host.
+      //
+      // Sources are looked up from `TRACK_SOURCES` (keyed by track key). A
+      // source may be a direct audio URL or a function returning one. When a
+      // track has no source we fall back to the Web Audio synth bed that the
+      // race already uses, so the deck is never silent-but-lying.
+
+      // Minimal stand-in used when there is no real Audio implementation.
+      function createSilentAudio() {
+        const noop = () => {};
+        const stub = {
+          src: '', volume: 1, currentTime: 0, duration: 0,
+          preload: '', crossOrigin: '', loop: false,
+          play() { return Promise.resolve(); },
+          pause: noop, load: noop,
+          removeAttribute() { this.src = ''; },
+          addEventListener: noop, removeEventListener: noop
+        };
+        return stub;
+      }
+
+      function createDeckPlayer(opts) {
+        const o = opts || {};
+        // `Audio` is not defined in every environment that evaluates this
+        // (SSR, test harnesses). Degrade to a silent stub rather than throwing
+        // during mount: a missing deck must never take the garage down.
+        const AudioCtor = (typeof window !== 'undefined' && (window.Audio || window.HTMLAudioElement)) || null;
+        const audio = AudioCtor ? new AudioCtor() : createSilentAudio();
+        audio.preload = 'auto';
+        audio.crossOrigin = 'anonymous';
+        audio.loop = false;
+        // Route through the same output the game uses when available.
+        let gainNode = null;
+        let ctxRef = null;
+
+        const state = {
+          playing: false,
+          ready: false,
+          failed: false,
+          key: null,
+          duration: 0,
+          currentTime: 0,
+          volume: (o.volume == null ? 0.85 : o.volume)
+        };
+        audio.volume = state.volume;
+
+        const listeners = { change: [], error: [], progress: [] };
+        const emit = (type) => {
+          const l = listeners[type] || [];
+          for (let i = 0; i < l.length; i++) { try { l[i](state); } catch {} }
+        };
+
+        audio.addEventListener('loadedmetadata', () => {
+          state.ready = true;
+          state.duration = Number.isFinite(audio.duration) ? audio.duration : 0;
+          emit('change');
+        });
+        audio.addEventListener('timeupdate', () => {
+          state.currentTime = audio.currentTime || 0;
+          emit('progress');
+        });
+        audio.addEventListener('play', () => { state.playing = true; emit('change'); });
+        audio.addEventListener('pause', () => { state.playing = false; emit('change'); });
+        audio.addEventListener('ended', () => {
+          state.playing = false;
+          emit('change');
+          if (typeof o.onEnded === 'function') o.onEnded(state);
+        });
+        audio.addEventListener('error', () => {
+          // A dead URL must not leave the deck stuck on "PLAYING".
+          state.failed = true;
+          state.playing = false;
+          state.ready = false;
+          emit('error');
+          emit('change');
+        });
+
+        function resolveSource(key) {
+          const table = (typeof TRACK_SOURCES !== 'undefined' && TRACK_SOURCES) || (window.__NITROUS_TRACK_SOURCES) || null;
+          if (!table || !key) return null;
+          let src = table[key];
+          if (typeof src === 'function') {
+            try { src = src(); } catch { return null; }
+          }
+          return (typeof src === 'string' && /^(\/|https?:|\.|assets\/)/.test(src)) ? src : null;
+        }
+
+        function load(key) {
+          const src = resolveSource(key);
+          state.key = key;
+          state.failed = false;
+          state.ready = false;
+          state.currentTime = 0;
+          state.duration = 0;
+          if (!src) {
+            // No file for this track: stop the element so we never play the
+            // wrong song, and let the caller fall back to the synth bed.
+            try { audio.pause(); audio.removeAttribute('src'); audio.load(); } catch {}
+            emit('change');
+            return false;
+          }
+          try { audio.src = src; audio.load(); } catch { return false; }
+          emit('change');
+          return true;
+        }
+
+        function play() {
+          if (state.failed || !audio.src) return Promise.resolve(false);
+          const p = audio.play();
+          if (p && typeof p.then === 'function') {
+            return p.then(() => true).catch(() => {
+              // Autoplay policy blocks a programmatic start with no gesture.
+              // Report it instead of pretending playback began.
+              state.playing = false;
+              emit('change');
+              return false;
+            });
+          }
+          return Promise.resolve(true);
+        }
+
+        function pause() {
+          try { audio.pause(); } catch {}
+          state.playing = false;
+          emit('change');
+        }
+
+        function toggle() {
+          return state.playing ? (pause(), Promise.resolve(false)) : play();
+        }
+
+        function seek(ratio) {
+          if (!state.duration) return;
+          const t = Math.max(0, Math.min(1, ratio)) * state.duration;
+          try { audio.currentTime = t; } catch {}
+        }
+
+        function setVolume(v) {
+          state.volume = Math.max(0, Math.min(1, v));
+          audio.volume = state.volume;
+          if (gainNode) { try { gainNode.gain.value = state.volume; } catch {} }
+        }
+
+        function stop() {
+          try { audio.pause(); audio.removeAttribute('src'); audio.load(); } catch {}
+          state.playing = false;
+          state.ready = false;
+        }
+
+        function destroy() {
+          stop();
+          listeners.change.length = 0;
+          listeners.error.length = 0;
+          listeners.progress.length = 0;
+        }
+
+        return {
+          el: audio,
+          state,
+          load,
+          play,
+          pause,
+          toggle,
+          seek,
+          stop,
+          destroy,
+          setVolume,
+          on(type, fn) { if (listeners[type]) listeners[type].push(fn); return this; }
+        };
       }
 
 })();

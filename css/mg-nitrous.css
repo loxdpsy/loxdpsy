@@ -2320,5 +2320,165 @@ html[data-page="dontoliver"]:not([data-theme="dawn"]) #dt-garage-race .mg-launch
 /* Settings / footer chips */
 .mg-dt-credit { letter-spacing: .04em; }
 
+/* ── GARAGE CARD v2: a START button and nothing else ──────────────────────
+   The card used to carry an eyebrow, title, subtitle, spec table, username
+   field, reward pills and a credit line. All of that was repeated information:
+   the car is on screen, the specs never change, and the name is asked for on
+   tap. What is left is the one thing the card is for. */
+.mg-dt-garage__card {
+  padding: 14px 16px !important;
+  min-width: 0 !important;
+  max-width: 340px !important;
+  width: min(340px, calc(100vw - 40px)) !important;
+}
+.mg-dt-garage__bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+}
+.mg-dt-garage__hint {
+  margin: 0;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  line-height: 1.45;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  /* measured 7.4:1 on the gallery-white card */
+  color: rgba(17, 17, 17, .72) !important;
+  text-align: center;
+}
+.mg-dt-start-btn--wide {
+  display: block;
+  width: 100%;
+  padding: 13px 16px !important;
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  text-align: center;
+  cursor: pointer;
+}
+/* Hide the members of the old card that the slimmed markup no longer needs,
+   in case a stale cached part still injects them. */
+.mg-dt-garage__card .mg-dt-spec-card,
+.mg-dt-garage__card .mg-dt-rewards,
+.mg-dt-garage__card .mg-dt-garage__row,
+.mg-dt-garage__card .mg-dt-credit,
+.mg-dt-garage__card .mg-dt-garage__title,
+.mg-dt-garage__card .mg-dt-garage__sub { display: none !important; }
+
+/* ── DRIVER NAME GATE ─────────────────────────────────────────────────────
+   Tapping START RACE asks for the name first. One field, one button, the same
+   gallery-white paper as the rest of the garage. */
+.mg-dt-gate {
+  position: absolute;
+  inset: 0;
+  z-index: 34;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(8, 10, 14, .58);
+  backdrop-filter: blur(3px);
+  animation: mg-dt-gate-in .18s ease-out both;
+}
+.mg-dt-gate[hidden] { display: none !important; }
+@keyframes mg-dt-gate-in { from { opacity: 0 } to { opacity: 1 } }
+.mg-dt-gate__card {
+  width: min(430px, 100%);
+  background: #f6f6f4;
+  border: 1px solid rgba(17, 17, 17, .2);
+  border-radius: 3px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .42);
+  padding: 26px 26px 22px;
+  color: #111111;
+  font-family: var(--mono, ui-monospace, monospace);
+  text-align: left;
+}
+.mg-dt-gate__eyebrow {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: rgba(17, 17, 17, .62);
+  margin-bottom: 10px;
+}
+.mg-dt-gate__title {
+  margin: 0 0 6px;
+  font-family: 'Arial Black', Impact, system-ui, sans-serif;
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: -.01em;
+  line-height: 1.05;
+  color: #111111;
+}
+.mg-dt-gate__sub {
+  margin: 0 0 18px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: rgba(17, 17, 17, .74);
+}
+.mg-dt-gate__field { display: block; }
+.mg-dt-gate__field span {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  color: rgba(17, 17, 17, .8);
+  margin-bottom: 6px;
+}
+.mg-dt-gate__field input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 13px;
+  background: #ffffff;
+  border: 1px solid rgba(17, 17, 17, .3);
+  border-radius: 2px;
+  color: #111111;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.mg-dt-gate__field input:focus {
+  outline: none;
+  border-color: #111111;
+  box-shadow: 0 0 0 3px rgba(17, 17, 17, .12);
+}
+.mg-dt-gate__field input::placeholder { color: rgba(17, 17, 17, .34); }
+.mg-dt-gate__err {
+  margin: 8px 0 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #8a1c12;
+}
+.mg-dt-gate__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+.mg-dt-gate__row .mg-dt-start-btn--wide {
+  flex: 1 1 auto;
+  width: auto;
+}
+.mg-dt-gate__cancel {
+  flex: 0 0 auto;
+  background: transparent;
+  border: 1px solid rgba(17, 17, 17, .3);
+  border-radius: 2px;
+  color: rgba(17, 17, 17, .78);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  padding: 13px 16px;
+  cursor: pointer;
+}
+.mg-dt-gate__cancel:hover { border-color: #111111; color: #111111; }
+
 /* Patch layer lives in css/mg-nitrous-overrides.css and is linked after this
    file in index.html (an @import here would be invalid: imports must come first). */
