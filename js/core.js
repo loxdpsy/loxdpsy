@@ -1636,8 +1636,37 @@
       } catch {}
     }
 
+    // PR #58: Real official Genshin Impact UI sound effects (self-hosted MP3s from MiHoYoSDKRes, 81 KB total)
+    const GI_REAL_SFX = {
+      open: 'assets/audio/genshin/open_win.mp3',
+      close: 'assets/audio/genshin/close_win.mp3',
+      task: 'assets/audio/genshin/switch_task.mp3',
+      type: 'assets/audio/genshin/switch_type.mp3'
+    };
+    let lastRealTs = 0;
+    function playRealUi(key, vol = 0.34, rate = 1.0, fallbackFn = null) {
+      if (!enabled) return;
+      const now = Date.now();
+      if (key === 'task' && now - lastRealTs < 45) return;
+      lastRealTs = now;
+      const rel = GI_REAL_SFX[key];
+      if (!rel || typeof Audio !== 'function') { if (fallbackFn) fallbackFn(); return; }
+      try {
+        const src = new URL(rel, document.baseURI || window.location.href).href;
+        const a = new Audio(src);
+        a.volume = Math.max(0.05, Math.min(1, vol));
+        if (rate !== 1) a.playbackRate = rate;
+        a.onerror = () => { if (fallbackFn) fallbackFn(); };
+        const p = a.play();
+        if (p && typeof p.catch === 'function') p.catch(() => { if (fallbackFn) fallbackFn(); });
+      } catch {
+        if (fallbackFn) fallbackFn();
+      }
+    }
+
     return {
       isEnabled: () => enabled,
+      playReal: playRealUi,
       setEnabled(val) {
         enabled = Boolean(val);
         if (!enabled) {
@@ -1672,25 +1701,33 @@
         tone(f, 0, 0.24, 0.024, 'sine');
       },
       click() {
-        tone(760, 0, 0.075, 0.022, 'triangle', 920);
+        playRealUi('task', 0.30, 1.0, () => tone(760, 0, 0.075, 0.022, 'triangle', 920));
       },
       tab() {
-        tone(659.25, 0, 0.11, 0.024, 'sine');
-        tone(880.0, 0.042, 0.16, 0.02, 'triangle');
+        playRealUi('type', 0.28, 1.04, () => {
+          tone(659.25, 0, 0.11, 0.024, 'sine');
+          tone(880.0, 0.042, 0.16, 0.02, 'triangle');
+        });
       },
       openModal() {
-        tone(440.0, 0, 0.28, 0.032, 'triangle');
-        tone(659.25, 0.055, 0.34, 0.03, 'sine');
-        tone(987.77, 0.11, 0.45, 0.024, 'sine');
+        playRealUi('open', 0.36, 1.0, () => {
+          tone(440.0, 0, 0.28, 0.032, 'triangle');
+          tone(659.25, 0.055, 0.34, 0.03, 'sine');
+          tone(987.77, 0.11, 0.45, 0.024, 'sine');
+        });
       },
       closeModal() {
-        tone(659.25, 0, 0.14, 0.024, 'sine');
-        tone(440.0, 0.05, 0.22, 0.022, 'triangle');
+        playRealUi('close', 0.32, 1.0, () => {
+          tone(659.25, 0, 0.14, 0.024, 'sine');
+          tone(440.0, 0.05, 0.22, 0.022, 'triangle');
+        });
       },
       switchChar() {
-        tone(587.33, 0, 0.14, 0.025, 'triangle');
-        tone(880.0, 0.045, 0.22, 0.026, 'sine');
-        tone(1174.66, 0.09, 0.28, 0.016, 'sine');
+        playRealUi('type', 0.34, 0.94, () => {
+          tone(587.33, 0, 0.14, 0.025, 'triangle');
+          tone(880.0, 0.045, 0.22, 0.026, 'sine');
+          tone(1174.66, 0.09, 0.28, 0.016, 'sine');
+        });
       },
       copy() {
         tone(880.0, 0, 0.1, 0.024, 'sine');
@@ -2047,7 +2084,19 @@
       { id: 'morning-1', tag: 'morning', line: 'Morning! Are we going out for some tasty food today?',                          url: PAIMON_CDN + '2/2a/Vo_paimon_mimitomo_morning_01.ogg/revision/latest' },
       { id: 'morning-2', tag: 'morning', line: "Paimon's ready to go anytime!",                                                 url: PAIMON_CDN + 'b/b4/Vo_paimon_mimitomo_morning_02.ogg/revision/latest' },
       { id: 'night-1',   tag: 'night',   line: 'Nighty night, Traveler, and sweet dreams!',                                     url: PAIMON_CDN + '5/56/Vo_paimon_mimitomo_night_01.ogg/revision/latest' },
-      { id: 'night-2',   tag: 'night',   line: "And don't you worry, Paimon'll be with you all the way!",                       url: PAIMON_CDN + 'b/b7/Vo_paimon_mimitomo_night_02.ogg/revision/latest' }
+      { id: 'night-2',   tag: 'night',   line: "And don't you worry, Paimon'll be with you all the way!",                       url: PAIMON_CDN + 'b/b7/Vo_paimon_mimitomo_night_02.ogg/revision/latest' },
+      // PR #58: Verified official Genshin Impact Fishing voice-overs (deterministic MediaWiki MD5 paths)
+      { id: 'fish-3s-1', tag: 'fish-catch',  line: 'Whoa! Nice catch!',                                                         url: PAIMON_CDN + '5/59/Vo_tips_fishing_capture_3stars_paimon_01.ogg/revision/latest' },
+      { id: 'fish-3s-4', tag: 'fish-catch',  line: "Wow, Paimon's stomach is rumbling already!",                                url: PAIMON_CDN + 'd/d6/Vo_tips_fishing_capture_3stars_paimon_04.ogg/revision/latest' },
+      { id: 'fish-3s-5', tag: 'fish-catch',  line: 'What is it, what is it? Is it another Paimon?',                             url: PAIMON_CDN + '9/94/Vo_tips_fishing_capture_3stars_paimon_05.ogg/revision/latest' },
+      { id: 'fish-4s-1', tag: 'fish-rare',   line: 'Yay! Time to celebrate!',                                                   url: PAIMON_CDN + '3/36/Vo_tips_fishing_capture_4stars_paimon_01.ogg/revision/latest' },
+      { id: 'fish-4s-2', tag: 'fish-rare',   line: "Phew! Well, you couldn't have done it without Paimon!",                     url: PAIMON_CDN + '9/9f/Vo_tips_fishing_capture_4stars_paimon_02.ogg/revision/latest' },
+      { id: 'fish-4s-3', tag: 'fish-rare',   line: 'You made that look easy!',                                                  url: PAIMON_CDN + 'e/e9/Vo_tips_fishing_capture_4stars_paimon_03.ogg/revision/latest' },
+      { id: 'fish-al-1', tag: 'fish-almost', line: "Yeah! You've nearly got 'em!",                                              url: PAIMON_CDN + '5/5b/Vo_tips_fishing_capture_almost_paimon_01.ogg/revision/latest' },
+      { id: 'fish-al-2', tag: 'fish-almost', line: "Steady now! It's the final stretch!",                                       url: PAIMON_CDN + 'e/eb/Vo_tips_fishing_capture_almost_paimon_02.ogg/revision/latest' },
+      { id: 'fish-al-5', tag: 'fish-almost', line: 'Victory is almost ours!',                                                   url: PAIMON_CDN + 'f/fb/Vo_tips_fishing_capture_almost_paimon_05.ogg/revision/latest' },
+      { id: 'fish-fl-1', tag: 'fish-fail',   line: "What a shame... Let's try again!",                                          url: PAIMON_CDN + '0/06/Vo_tips_fishing_fail_paimon_01.ogg/revision/latest' },
+      { id: 'fish-fl-2', tag: 'fish-fail',   line: "Don't give up! You'll get the hang of it~",                                 url: PAIMON_CDN + '4/4a/Vo_tips_fishing_fail_paimon_02.ogg/revision/latest' }
     ];
 
     let activePaimonAudio = null;
@@ -2107,7 +2156,7 @@
     function refillPaimonDeck() {
       const hr = new Date().getHours();
       const isNight = hr < 6 || hr >= 19;
-      const arr = PAIMON_VOICE_CLIPS.filter((c) => (isNight ? c.tag !== 'morning' : c.tag !== 'night')).slice();
+      const arr = PAIMON_VOICE_CLIPS.filter((c) => !c.tag.startsWith('fish-') && (isNight ? c.tag !== 'morning' : c.tag !== 'night')).slice();
       for (let i = arr.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
@@ -2121,6 +2170,15 @@
       if (mode === 'boot') {
         lastPaimonId = PAIMON_VOICE_CLIPS[0].id;
         return PAIMON_VOICE_CLIPS[0];
+      }
+      if (mode && mode !== 'random') {
+        const pool = PAIMON_VOICE_CLIPS.filter((c) => c.tag === mode);
+        if (pool.length) {
+          const alts = pool.length > 1 ? pool.filter((c) => c.id !== lastPaimonId) : pool;
+          const pick = alts[Math.floor(Math.random() * alts.length)] || pool[0];
+          lastPaimonId = pick.id;
+          return pick;
+        }
       }
       if (!paimonDeck.length) refillPaimonDeck();
       const next = paimonDeck.shift() || PAIMON_VOICE_CLIPS[0];

@@ -68,7 +68,9 @@ create policy "loxdpsy_scores_public_read"
   to anon, authenticated
   using (true);
 
--- 4. Atomic score submission RPC (sanitizes username, bounds score/time, rate-limits bursts)
+-- 4. Atomic score submission RPC (sanitizes username, bounds score/time/pairs, rate-limits bursts)
+-- Security note: Parameterized SQL prevents SQL injection; RLS blocks direct client INSERT/UPDATE/DELETE.
+-- Per-game sanity caps below narrow client-side score spoofing further.
 create or replace function public.loxdpsy_submit_score(
   p_username text,
   p_game text,
@@ -91,7 +93,7 @@ returns table (
 )
 language plpgsql
 security definer
-set search_path = public
+set search_path = ''
 as $$
 declare
   v_name text;
@@ -99,33 +101,56 @@ declare
   v_page text;
   v_recent int;
   v_meta jsonb;
+  v_max_score int;
 begin
-  v_name := regexp_replace(btrim(coalesce(p_username, '')), '\s+', ' ', 'g');
-  if char_length(v_name) < 2 or char_length(v_name) > 16 then
+  v_name := pg_catalog.regexp_replace(pg_catalog.btrim(coalesce(p_username, '')), '\s+', ' ', 'g');
+  if pg_catalog.char_length(v_name) < 2 or pg_catalog.char_length(v_name) > 16 then
     raise exception 'Username must be 2-16 characters';
   end if;
   if v_name !~ '^[A-Za-z0-9_.\- ]+$' then
     raise exception 'Username may only contain letters, numbers, spaces, _, ., -';
   end if;
-  if p_game not in ('paimon', 'skirk', 'asta', 'nitrous') then
-    raise exception 'Invalid game key';
-  end if;
-  if p_mode not in ('balloons', 'fishing', 'lyre', 'kitchen', 'throw', 'rift', 'deflect', 'meteor', 'race') then
-    raise exception 'Invalid mode key';
-  end if;
-  if p_game = 'nitrous' and p_mode = 'race' and (p_time_ms is null or p_time_ms < 12000 or p_time_ms > 3600000) then
-    raise exception 'Invalid race finish time';
-  end if;
-  if coalesce(p_score, 0) < 0 or coalesce(p_score, 0) > 5000000 then
-    raise exception 'Invalid score range';
+
+  -- Enforce exact valid (game, mode) pairings
+  if not (
+    (p_game = 'paimon'  and p_mode in ('balloons', 'fishing', 'lyre', 'kitchen')) or
+    (p_game = 'skirk'   and p_mode in ('throw', 'rift')) or
+    (p_game = 'asta'    and p_mode in ('deflect', 'meteor')) or
+    (p_game = 'nitrous' and p_mode = 'race')
+  ) then
+    raise exception 'Invalid game/mode pair';
   end if;
 
-  -- Burst anti-spam guard: max 12 submissions per username per minute
+  -- Realistic per-game upper score ceilings & minimum 3-lap Porsche finish time (3 x 1,150m)
+  v_max_score := case p_game
+    when 'paimon'  then 25000
+    when 'skirk'   then 45000
+    when 'asta'    then 150000
+    when 'nitrous' then 2500
+    else 25000
+  end;
+
+  if p_game = 'nitrous' and p_mode = 'race' then
+    if p_time_ms is null or p_time_ms < 28000 or p_time_ms > 1800000 then
+      raise exception 'Invalid 3-lap race finish time';
+    end if;
+  elsif p_time_ms is not null then
+    raise exception 'time_ms is only accepted for nitrous/race';
+  end if;
+
+  if coalesce(p_score, 0) < 0 or coalesce(p_score, 0) > v_max_score then
+    raise exception 'Score out of bounds for this game';
+  end if;
+  if coalesce(p_combo, 0) < 0 or coalesce(p_combo, 0) > 600 then
+    raise exception 'Combo out of bounds';
+  end if;
+
+  -- Burst anti-spam guard: max 6 submissions per username per minute
   select count(*) into v_recent
   from public.loxdpsy_scores s
-  where lower(s.username) = lower(v_name)
-    and s.created_at > now() - interval '1 minute';
-  if v_recent >= 12 then
+  where pg_catalog.lower(s.username) = pg_catalog.lower(v_name)
+    and s.created_at > pg_catalog.now() - interval '1 minute';
+  if v_recent >= 6 then
     raise exception 'Too many submissions; wait a moment and try again';
   end if;
 
@@ -138,18 +163,19 @@ begin
   end;
 
   v_meta := case
-    when p_meta is null or pg_column_size(p_meta) > 1024 then '{}'::jsonb
+    when p_meta is null or pg_catalog.jsonb_typeof(p_meta) <> 'object' or pg_catalog.pg_column_size(p_meta) > 512
+      then '{}'::jsonb
     else p_meta
   end;
 
   insert into public.loxdpsy_players (username, favorite_page, games_played, total_score, last_seen_at)
-  values (v_name, v_page, 1, greatest(0, coalesce(p_score, 0)), now())
+  values (v_name, v_page, 1, greatest(0, coalesce(p_score, 0)), pg_catalog.now())
   on conflict (username_lower) do update
     set username = excluded.username,
         favorite_page = excluded.favorite_page,
         games_played = public.loxdpsy_players.games_played + 1,
         total_score = public.loxdpsy_players.total_score + greatest(0, coalesce(p_score, 0)),
-        last_seen_at = now()
+        last_seen_at = pg_catalog.now()
   returning public.loxdpsy_players.id into v_pid;
 
   return query
@@ -195,7 +221,7 @@ returns table (
 language sql
 stable
 security definer
-set search_path = public
+set search_path = ''
 as $$
   with ranked as (
     select
@@ -206,7 +232,7 @@ as $$
       s.meta,
       s.created_at,
       row_number() over (
-        partition by lower(s.username)
+        partition by pg_catalog.lower(s.username)
         order by
           case when p_game = 'nitrous' and p_mode = 'race' then coalesce(s.time_ms, 999999999) else -s.score end asc,
           s.created_at asc
@@ -246,11 +272,11 @@ returns table (
 language sql
 stable
 security definer
-set search_path = public
+set search_path = ''
 as $$
   select p.username, p.favorite_page, p.games_played, p.total_score, p.last_seen_at
   from public.loxdpsy_players p
-  where p.username_lower = lower(btrim(coalesce(p_username, '')))
+  where p.username_lower = pg_catalog.lower(pg_catalog.btrim(coalesce(p_username, '')))
   limit 1;
 $$;
 

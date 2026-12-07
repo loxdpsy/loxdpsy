@@ -410,8 +410,357 @@ html[data-page="dontoliver"]:not([data-theme="dawn"]) #dt-garage-race .mg-launch
   box-shadow: 0 0 28px #38bdf8;
 }
 
+/* PR #58: Complete Garage Overlay, Race Progress Bar, Countdown & Podium styles */
+.mg-dt-garage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 20px 20px 56px;
+  pointer-events: none;
+  z-index: 16;
+}
+.mg-dt-garage[hidden] { display: none !important; }
+.mg-dt-garage__card {
+  width: min(640px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px 16px;
+  border-radius: 18px;
+  background: rgba(10, 12, 17, .88);
+  border: 1px solid rgba(255, 255, 255, .18);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .62);
+  color: #f4f6fa;
+  pointer-events: auto;
+}
+.mg-dt-garage__eyebrow {
+  font-family: var(--mono, monospace);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: .18em;
+  color: #7dd3fc;
+}
+.mg-dt-garage__title {
+  margin: -4px 0 0;
+  font-family: 'Arial Black', Impact, system-ui, sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 900;
+  letter-spacing: .04em;
+  line-height: 1;
+  color: #ffffff;
+}
+.mg-dt-garage__sub {
+  margin: -4px 0 0;
+  font-family: var(--mono, monospace);
+  font-size: 10px;
+  letter-spacing: .12em;
+  color: rgba(255, 255, 255, .62);
+}
+.mg-dt-garage__row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.mg-dt-field {
+  flex: 1 1 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mg-dt-field span {
+  font-family: var(--mono, monospace);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  color: rgba(255, 255, 255, .58);
+}
+.mg-dt-field input {
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, .24);
+  background: rgba(255, 255, 255, .07);
+  color: #ffffff;
+  font-family: var(--mono, monospace);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  outline: none;
+}
+.mg-dt-field input:focus { border-color: #7dd3fc; background: rgba(56, 189, 248, .08); }
+.mg-dt-start-btn {
+  height: 44px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #090b10;
+  font-family: var(--mono, monospace);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .14em;
+  cursor: pointer;
+  transition: transform .14s ease, background .14s ease;
+  white-space: nowrap;
+}
+.mg-dt-start-btn:hover { background: #7dd3fc; transform: translateY(-1px); }
+.mg-dt-ghost-btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .26);
+  background: rgba(10, 12, 17, .88);
+  color: #f4f6fa;
+  font-family: var(--mono, monospace);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  cursor: pointer;
+}
+.mg-dt-ghost-btn:hover { background: rgba(255, 255, 255, .14); border-color: #ffffff; }
+.mg-dt-garage__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+}
+.mg-dt-rewards { display: flex; flex-wrap: wrap; gap: 6px; }
+.mg-dt-reward {
+  font-family: var(--mono, monospace);
+  font-size: 9.5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .14);
+  color: rgba(255, 255, 255, .72);
+}
+.mg-dt-reward.is-unlocked {
+  background: rgba(56, 189, 248, .16);
+  border-color: rgba(125, 211, 252, .55);
+  color: #e0f2fe;
+}
+.mg-dt-prog {
+  position: absolute;
+  left: 50%;
+  top: 64px;
+  transform: translateX(-50%);
+  width: min(440px, calc(100vw - 40px));
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .16);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 18;
+}
+.mg-dt-prog[hidden] { display: none !important; }
+.mg-dt-prog i {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #ffffff, #38bdf8);
+  transition: width .08s linear;
+}
+.mg-dt-count {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  font-family: 'Arial Black', Impact, system-ui, sans-serif;
+  font-size: clamp(4.5rem, 13vw, 9rem);
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 0 38px rgba(56, 189, 248, .85);
+  pointer-events: none;
+  z-index: 30;
+}
+.mg-dt-count[hidden] { display: none !important; }
+.mg-dt-tacho__row {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono, monospace);
+  font-size: 9.5px;
+  letter-spacing: .1em;
+  color: #cbd5e1;
+  margin: 4px 0;
+}
+.mg-dt-n2o {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .14);
+  overflow: hidden;
+}
+.mg-dt-n2o i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #0284c7, #7dd3fc);
+}
+.mg-dt-lb__row {
+  display: grid;
+  grid-template-columns: 36px 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .05);
+  font-family: var(--mono, monospace);
+  font-size: 11px;
+}
+.mg-dt-lb__row.is-you {
+  background: rgba(56, 189, 248, .18);
+  border: 1px solid rgba(125, 211, 252, .52);
+}
+
+/* PR #58: Single No. 19 Porsche Spec Strip + NITROUS Kinetic Slam + Radio Deck */
+.mg-dt-spec-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(10, 12, 16, .88);
+  border: 1px solid rgba(255, 255, 255, .16);
+  color: #f4f6fa;
+}
+.mg-dt-spec-num {
+  font-family: var(--mono, monospace);
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -.04em;
+  line-height: 1;
+  color: #ffffff;
+  padding: 6px 11px;
+  border-radius: 9px;
+  background: #171b22;
+  border: 1px solid rgba(255, 255, 255, .24);
+}
+.mg-dt-spec-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  font-family: var(--mono, monospace);
+  font-size: 10px;
+}
+.mg-dt-spec-stats span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: right;
+}
+.mg-dt-spec-stats small { color: rgba(255, 255, 255, .52); font-size: 8.5px; letter-spacing: .12em; }
+.mg-dt-spec-stats strong { color: #ffffff; font-size: 12px; font-weight: 800; }
+
+/* Kinetic "NITROUS" slam wordmark matching #dontoliver page VFX */
+.mg-dt-slam {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  transform: translate(-50%, -50%) scale(1.42);
+  font-family: 'Arial Black', Impact, system-ui, sans-serif;
+  font-size: clamp(3.4rem, 11vw, 8.6rem);
+  font-weight: 900;
+  letter-spacing: .06em;
+  line-height: 1;
+  color: rgba(248, 250, 252, .18);
+  -webkit-text-stroke: 1.5px rgba(56, 189, 248, .65);
+  text-shadow: 0 0 42px rgba(56, 189, 248, .55);
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0;
+  transition: opacity .26s ease, transform .38s cubic-bezier(.16, 1, .3, 1);
+  user-select: none;
+}
+.mg-dt-slam.is-active {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Integrated Don Toliver Radio / Track Deck pill */
+.mg-dt-radio {
+  position: absolute;
+  left: 16px;
+  bottom: 44px;
+  z-index: 22;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px 5px 10px;
+  border-radius: 999px;
+  background: rgba(10, 12, 16, .92);
+  border: 1px solid rgba(255, 255, 255, .20);
+  color: #f4f6fa;
+  font-family: var(--mono, monospace);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .48);
+  pointer-events: auto;
+}
+.mg-dt-radio__eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+  width: 12px;
+}
+.mg-dt-radio__eq i {
+  display: block;
+  width: 2.5px;
+  height: 4px;
+  border-radius: 1px;
+  background: #38bdf8;
+  transition: height .15s ease;
+}
+.mg-dt-radio.is-playing .mg-dt-radio__eq i:nth-child(1) { animation: mgDtEq .55s ease-in-out infinite alternate; }
+.mg-dt-radio.is-playing .mg-dt-radio__eq i:nth-child(2) { animation: mgDtEq .42s .12s ease-in-out infinite alternate; }
+.mg-dt-radio.is-playing .mg-dt-radio__eq i:nth-child(3) { animation: mgDtEq .62s .22s ease-in-out infinite alternate; }
+@keyframes mgDtEq { from { height: 3px; } to { height: 12px; } }
+.mg-dt-radio__meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  max-width: 158px;
+}
+.mg-dt-radio__meta small { font-size: 7.5px; letter-spacing: .14em; color: #7dd3fc; }
+.mg-dt-radio__meta strong { font-size: 10px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mg-dt-radio button {
+  height: 26px;
+  min-width: 26px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  background: rgba(255, 255, 255, .07);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  cursor: pointer;
+}
+.mg-dt-radio button:hover,
+.mg-dt-radio.is-playing button[data-r="play"] {
+  background: #ffffff;
+  color: #090b0f;
+}
+.mg-dt-radio__frame {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  left: -9999px;
+  top: -9999px;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
 @media (max-width: 780px) {
   .mg-dt-cars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mg-dt-tacho { width: 152px; padding: 9px 11px; }
   .mg-dt-tacho__spd strong { font-size: 28px; }
+  .mg-dt-spec-card { flex-direction: column; align-items: stretch; }
+  .mg-dt-spec-stats span { text-align: left; }
+  .mg-dt-radio { left: 10px; bottom: 84px; }
 }

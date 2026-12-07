@@ -83,12 +83,24 @@
 
   const BEST_KEY = (m) => `loxdpsy_gi_mg_best_${m}`;
 
-  function speakPaimon(tag = 'random', bubbleEl, lineText) {
-    if (bubbleEl && lineText) {
-      bubbleEl.innerHTML = `<strong>PAIMON</strong>${lineText}`;
+  function playGiUi(key, vol = 0.28, rate = 1.0) {
+    if (!hub.isSfxOn()) return;
+    if (window.GenshinSFX && typeof window.GenshinSFX.playReal === 'function') {
+      try { window.GenshinSFX.playReal(key, vol, rate); return; } catch {}
     }
+    hub.playTone(key === 'type' ? 760 : 580, 0.08, 'triangle', 0.045);
+  }
+
+  function speakPaimon(tag = 'random', bubbleEl, lineText) {
+    let spoken = lineText || '';
     if (hub.isSfxOn() && typeof window.__giPlayPaimonVoice === 'function') {
-      try { window.__giPlayPaimonVoice(tag, { showToast: false, inLoader: false }); } catch {}
+      try {
+        const clip = window.__giPlayPaimonVoice(tag, { showToast: false, inLoader: false });
+        if (clip && clip.line) spoken = clip.line;
+      } catch {}
+    }
+    if (bubbleEl && spoken) {
+      bubbleEl.innerHTML = `<strong>PAIMON</strong>${spoken}`;
     }
   }
 
@@ -385,9 +397,101 @@
       let lyreNotes = []; // { lane, z, hit, mesh, el }
       let lyreTime = 0, lyreSpawnIdx = 0, lyreBeatDur = 0.5;
 
-      // Mode 4: Sky Feast (Paimon catcher)
+      // Mode 4: Sky Feast (Paimon catcher) + PR #58 [E] Anemo Gust / [Q] Windblume Vortex skills
       let paimonX = 0, paimonEl = null, feastItems = [], feastCd = 0;
+      let skillCdE = 0, vortexGauge = 0, skillFlash = 0;
       const keysHeld = Object.create(null);
+
+      const pSkillDock = document.createElement('div');
+      pSkillDock.className = 'mg-skill-dock';
+      pSkillDock.innerHTML = `
+        <button class="mg-skill-btn is-ready" type="button" data-ps="e" style="--sk-col:#5eead4">
+          <strong>[E]</strong><small data-pl="e">ANEMO GUST</small>
+        </button>
+        <button class="mg-skill-btn mg-skill-btn--ult" type="button" data-ps="q" style="--sk-col:#f4d03f" disabled>
+          <strong>[Q]</strong><small data-pl="q">VORTEX 0%</small>
+        </button>
+      `;
+      uiLayer.appendChild(pSkillDock);
+      const pBtnE = pSkillDock.querySelector('[data-ps="e"]');
+      const pLblE = pSkillDock.querySelector('[data-pl="e"]');
+      const pBtnQ = pSkillDock.querySelector('[data-ps="q"]');
+      const pLblQ = pSkillDock.querySelector('[data-pl="q"]');
+
+      function castAnemoGust() {
+        if (!running || skillCdE > 0 || (mode !== 'balloons' && mode !== 'kitchen')) return;
+        skillCdE = 4.5;
+        skillFlash = 0.55;
+        playGiUi('type', 0.34, 1.18);
+        let hits = 0, gained = 0;
+        if (mode === 'balloons') {
+          for (let i = targets.length - 1; i >= 0; i--) {
+            const t = targets[i];
+            if (t.kind === 'fire') continue;
+            if (Math.hypot(t.sx - mouseX, t.sy - mouseY) < Math.max(W, H) * 0.30 || hits < 2) {
+              targets.splice(i, 1);
+              if (t.el) t.el.remove();
+              if (t.mesh && scene) scene.remove(t.mesh);
+              combo++; maxCombo = Math.max(maxCombo, combo);
+              const pts = Math.round(t.pts * 1.25);
+              score += pts; gained += pts; hits++;
+              vortexGauge = Math.min(100, vortexGauge + 16);
+              hub.spawnPop(uiLayer, t.sx, t.sy, `+${pts}`, '#5eead4', 18);
+            }
+          }
+        } else if (mode === 'kitchen') {
+          for (let i = feastItems.length - 1; i >= 0; i--) {
+            const f = feastItems[i];
+            if (f.bad) continue;
+            feastItems.splice(i, 1);
+            if (f.el) f.el.remove();
+            combo++; maxCombo = Math.max(maxCombo, combo);
+            const pts = Math.round((f.pts || 100) * 1.25);
+            score += pts; gained += pts; hits++;
+            vortexGauge = Math.min(100, vortexGauge + 15);
+          }
+        }
+        hub.spawnPop(uiLayer, W * 0.5, H * 0.36, hits > 0 ? `ANEMO GUST · +${gained}` : 'ANEMO GUST', '#5eead4', 22);
+        speakPaimon('fish-almost', bubbleEl, "Yeah! You've nearly got 'em!");
+        syncHud();
+      }
+
+      function castWindblumeVortex() {
+        if (!running || vortexGauge < 100 || (mode !== 'balloons' && mode !== 'kitchen')) return;
+        vortexGauge = 0;
+        skillFlash = 1.0;
+        playGiUi('open', 0.38, 1.08);
+        let gained = 0;
+        if (mode === 'balloons') {
+          for (let i = targets.length - 1; i >= 0; i--) {
+            const t = targets[i];
+            if (t.el) t.el.remove();
+            if (t.mesh && scene) scene.remove(t.mesh);
+            targets.splice(i, 1);
+            if (t.kind !== 'fire') {
+              combo++; maxCombo = Math.max(maxCombo, combo);
+              const pts = Math.round(t.pts * 1.8);
+              score += pts; gained += pts;
+            }
+          }
+        } else if (mode === 'kitchen') {
+          for (let i = feastItems.length - 1; i >= 0; i--) {
+            const f = feastItems[i];
+            if (f.el) f.el.remove();
+            feastItems.splice(i, 1);
+            if (!f.bad) {
+              combo++; maxCombo = Math.max(maxCombo, combo);
+              const pts = Math.round((f.pts || 100) * 1.8);
+              score += pts; gained += pts;
+            }
+          }
+        }
+        hub.spawnPop(uiLayer, W * 0.5, H * 0.38, `WINDBLUME VORTEX · +${gained}`, '#fde68a', 28);
+        speakPaimon('fish-rare', bubbleEl, 'Yay! Time to celebrate!');
+        syncHud();
+      }
+      pBtnE.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); castAnemoGust(); });
+      pBtnQ.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); castWindblumeVortex(); });
 
       function clearSprites() {
         targets.forEach((t) => {
@@ -415,13 +519,23 @@
         comboEl.textContent = `${combo}×`;
         timeEl.textContent = `${Math.max(0, timeLeft).toFixed(1)}s`;
         bestEl.textContent = hub.getBest(BEST_KEY(mode), 0).toLocaleString();
+        const showSk = running && (mode === 'balloons' || mode === 'kitchen');
+        pSkillDock.hidden = !showSk;
+        if (showSk) {
+          const eOk = skillCdE <= 0;
+          const qOk = vortexGauge >= 100;
+          pBtnE.disabled = !eOk; pBtnE.classList.toggle('is-ready', eOk);
+          pLblE.textContent = eOk ? 'ANEMO GUST' : `CD ${skillCdE.toFixed(1)}s`;
+          pBtnQ.disabled = !qOk; pBtnQ.classList.toggle('is-ready', qOk);
+          pLblQ.textContent = qOk ? 'VORTEX READY' : `VORTEX ${Math.round(vortexGauge)}%`;
+        }
       }
 
       function resize() {
         const rect = viewport.getBoundingClientRect();
         W = Math.max(320, Math.round(rect.width));
         H = Math.max(240, Math.round(rect.height));
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.35);
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
         cfx.width = Math.round(W * dpr);
         cfx.height = Math.round(H * dpr);
         fx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -536,10 +650,10 @@
         startBtn.addEventListener('click', startGame);
         row.appendChild(startBtn);
         if (endSummary) {
-          const lbBtn = document.createElement('button');
-          lbBtn.type = 'button';
-          lbBtn.className = 'mg-back-btn';
-          lbBtn.textContent = '🏆 VIEW TOP 10';
+        const lbBtn = document.createElement('button');
+        lbBtn.type = 'button';
+        lbBtn.className = 'mg-back-btn';
+        lbBtn.textContent = 'VIEW TOP 10';
           lbBtn.addEventListener('click', () => hub.openLeaderboard());
           row.appendChild(lbBtn);
         }
@@ -630,13 +744,15 @@
           } else {
             combo++;
             maxCombo = Math.max(maxCombo, combo);
+            vortexGauge = Math.min(100, vortexGauge + 14);
             const mult = 1 + Math.min(2.0, Math.floor(combo / 4) * 0.25);
             const gain = Math.round(t.pts * mult);
             score += gain;
-            hub.playPluck(523.25 * Math.pow(1.06, Math.min(12, combo)), 0.11);
-            hub.spawnPop(uiLayer, t.sx, t.sy, `+${gain}${combo >= 5 ? ' ★' : ''}`, t.kind === 'primo' ? '#fde68a' : '#7dd3fc', t.kind === 'primo' ? 24 : 19);
+            playGiUi('task', 0.24, Math.min(1.42, 0.96 + combo * 0.03));
+            hub.playPluck(523.25 * Math.pow(1.06, Math.min(12, combo)), 0.09);
+            hub.spawnPop(uiLayer, t.sx, t.sy, `+${gain}${combo >= 5 ? ` · ${combo}×` : ''}`, t.kind === 'primo' ? '#fde68a' : '#7dd3fc', t.kind === 'primo' ? 24 : 19);
             if (combo === 6 || combo === 14) {
-              speakPaimon('chat', bubbleEl, `Whoa! ${combo}× bullseye streak! Even Amber would be impressed!`);
+              speakPaimon('fish-almost', bubbleEl, "Yeah! You've nearly got 'em!");
             }
           }
           syncHud();
@@ -660,8 +776,8 @@
         im.style.filter = 'drop-shadow(0 0 22px rgba(125,211,252,.85))';
         fishSprite.appendChild(im);
         bbLayer.appendChild(fishSprite);
-        hub.playTone(620, 0.15, 'sine', 0.09, 880);
-        bubbleEl.innerHTML = `<strong>PAIMON</strong>Ooh! Something's biting! It's a <b>${curFish.name}</b> — reel it in!`;
+        playGiUi('task', 0.28, 1.18);
+        speakPaimon('fish-almost', bubbleEl, `Steady now! It's a ${curFish.name} — reel it in!`);
       }
 
       function hitLyreLane(lane) {
@@ -754,10 +870,10 @@
         const isRecord = score > 0 && Math.round(score) >= nb;
         let detail = `Saved as ${hub.getUsername()} · Max Combo: ${maxCombo}×`;
         if (mode === 'fishing') detail = `Saved as ${hub.getUsername()} · Fish Caught: ${caughtCount} · Streak: ${maxCombo}×`;
-        speakPaimon(isRecord ? 'food' : 'chat', bubbleEl, isRecord
-          ? `NEW RECORD!! ${Math.round(score).toLocaleString()} points! You're the best Traveler ever!`
-          : `Awesome run! Paimon gives that ${Math.round(score).toLocaleString()} golden Mora stars!`);
-        renderStartPanel({ banner: isRecord ? '★ NEW RECORD' : 'TIME UP', detail });
+        speakPaimon(mode === 'fishing' ? (caughtCount >= 3 ? 'fish-rare' : 'fish-fail') : (isRecord ? 'fish-rare' : 'chat'), bubbleEl, isRecord
+          ? `New record: ${Math.round(score).toLocaleString()} points.`
+          : `Run complete: ${Math.round(score).toLocaleString()} points.`);
+        renderStartPanel({ banner: isRecord ? 'NEW RECORD' : 'TIME UP', detail });
       }
 
       // ── Input Handlers ─────────────────────────────────────────────────────
@@ -789,6 +905,9 @@
         if (mode === 'lyre') {
           const li = LYRE_KEYS.findIndex((x) => x.key === k);
           if (li >= 0 && !e.repeat) { e.preventDefault(); hitLyreLane(li); }
+        } else if (running && !e.repeat && (mode === 'balloons' || mode === 'kitchen')) {
+          if (k === 'e') { e.preventDefault(); castAnemoGust(); }
+          else if (k === 'q') { e.preventDefault(); castWindblumeVortex(); }
         }
         if (k === ' ' && mode === 'fishing' && running) e.preventDefault();
       };
@@ -809,6 +928,8 @@
         lastTs = now;
         elapsed += dt;
         bowRecoil = Math.max(0, bowRecoil - dt * 6.5);
+        skillCdE = Math.max(0, skillCdE - dt);
+        if (skillFlash > 0) skillFlash = Math.max(0, skillFlash - dt * 2.4);
 
         // Animate 3D Mondstadt world continuously (even behind start menu!)
         if (THREE && scene && renderer && camera) {
@@ -994,9 +1115,12 @@
                 badge.appendChild(sp);
                 fishTray.prepend(badge);
                 if (fishTray.children.length > 8) fishTray.lastChild.remove();
-                if (caughtCount % 2 === 1) {
-                  speakPaimon('food', bubbleEl, `Ooh, a fresh ${curFish.name}! We caught ${caughtCount} so far!`);
-                }
+        const isRare = curFish.pts >= 380;
+        const fishTag = isRare ? 'fish-rare' : 'fish-catch';
+        playGiUi('type', 0.34, isRare ? 1.18 : 1.0);
+        if (caughtCount === 1 || isRare || caughtCount % 2 === 1) {
+          speakPaimon(fishTag, bubbleEl, isRare ? 'Yay! Time to celebrate!' : 'Whoa! Nice catch!');
+        }
                 if (fishSprite) { fishSprite.remove(); fishSprite = null; }
                 fishState = 'wait';
                 fishWaitT = 0.65;
@@ -1099,6 +1223,10 @@
           timeEl.textContent = `${Math.max(0, timeLeft).toFixed(1)}s`;
         }
 
+        if (skillFlash > 0) {
+          fx.fillStyle = `rgba(94,234,212,${(skillFlash * 0.24).toFixed(3)})`;
+          fx.fillRect(0, 0, W, H);
+        }
         if (renderer && scene && camera) renderer.render(scene, camera);
       }
 

@@ -87,7 +87,7 @@
               <div class="mg-stat-pill"><small>DMG</small><strong data-a="dmg">0</strong></div>
               <div class="mg-stat-pill"><small>COMBO</small><strong data-a="combo">0×</strong></div>
               <div class="mg-stat-pill"><small>5-LEAF</small><strong data-a="union">0%</strong></div>
-              <div class="mg-stat-pill"><small>WILL</small><strong data-a="lives">♣♣♣</strong></div>
+              <div class="mg-stat-pill"><small>WILL</small><strong data-a="lives" class="mg-bc-pips"></strong></div>
               <div class="mg-stat-pill"><small>BEST</small><strong data-a="best">0</strong></div>
             </div>
           </div>
@@ -344,7 +344,9 @@
         dmgEl.textContent = fmtDmg(totalDmg);
         comboEl.textContent = `${combo}×`;
         unionEl.textContent = unionTimer > 0 ? `UNITE ${unionTimer.toFixed(1)}s` : `${Math.min(100, Math.round(unionGauge))}%`;
-        livesEl.textContent = lives > 0 ? '♣'.repeat(lives) : '✕';
+        livesEl.innerHTML = lives > 0
+          ? Array.from({ length: lives }, () => '<span style="display:inline-block;width:9px;height:9px;margin-right:4px;border-radius:2px;transform:rotate(45deg);background:#ff3b3e;box-shadow:0 0 8px rgba(255,59,62,.65)"></span>').join('')
+          : '<span style="opacity:.45">0</span>';
         bestEl.textContent = hub.getBest(BEST_KEY(mode), 0).toLocaleString();
 
         const eOk = running && cdE <= 0;
@@ -355,7 +357,7 @@
         btnC.disabled = !cOk; btnC.classList.toggle('is-ready', cOk);
         lblC.textContent = cdC > 0 ? `CD ${cdC.toFixed(1)}s` : 'DIVIDER CA';
         btnQ.disabled = !qOk; btnQ.classList.toggle('is-ready', qOk);
-        lblQ.textContent = unionTimer > 0 ? `${unionTimer.toFixed(1)}s` : (qOk ? '★ UNITE! ★' : `ULT ${Math.round(unionGauge)}%`);
+        lblQ.textContent = unionTimer > 0 ? `${unionTimer.toFixed(1)}s` : (qOk ? 'UNITE READY' : `ULT ${Math.round(unionGauge)}%`);
 
         theater.classList.toggle('is-union-mode', unionTimer > 0);
       }
@@ -433,7 +435,7 @@
           const lbBtn = document.createElement('button');
           lbBtn.type = 'button';
           lbBtn.className = 'mg-back-btn';
-          lbBtn.textContent = '🏆 VIEW TOP 10';
+          lbBtn.textContent = 'VIEW TOP 10';
           lbBtn.addEventListener('click', () => hub.openLeaderboard());
           btnRow.appendChild(lbBtn);
         }
@@ -543,7 +545,7 @@
         combo += Math.max(1, cleared);
         maxCombo = Math.max(maxCombo, combo);
         emitSparks(W * 0.5, H * 0.45, '#fde047', 28);
-        hub.spawnPop(uiLayer, W * 0.5, H * 0.36, `★ DEVIL UNION ULT! ${fmtDmg(dealt)} DMG! ★`, '#ffe58f', 27);
+        hub.spawnPop(uiLayer, W * 0.5, H * 0.36, `DEVIL UNION · ${fmtDmg(dealt)} DMG`, '#ffe58f', 27);
         syncHeroRig();
         syncHud();
       }
@@ -686,7 +688,7 @@
         }
         syncHud();
         renderStartPanel({
-          banner: score > 0 && Math.round(score) >= nb ? '♣ NEW RECORD' : 'NEVER GIVE UP!',
+          banner: score > 0 && Math.round(score) >= nb ? 'NEW RECORD' : 'NEVER GIVE UP',
           detail: `Saved as ${hub.getUsername()} · Max Combo: ${maxCombo}×`
         });
       }
@@ -895,7 +897,7 @@
                 } else {
                   combo = 0; lives--; shakeT = 0.28;
                   hub.playTone(95, 0.28, 'sawtooth', 0.14, 42);
-                  hub.spawnPop(uiLayer, W * 0.5, H * 0.55, 'BREACHED! −1 ♣', '#ff4d52', 24);
+                  hub.spawnPop(uiLayer, W * 0.5, H * 0.55, 'BREACHED · -1 WILL', '#ff4d52', 22);
                   if (lives <= 0) { gameOver(); break; }
                 }
                 syncHud();
@@ -997,7 +999,7 @@
                     combo = 0; lives--; shakeT = 0.3;
                     emitSparks(px, py, '#e879f9', 16);
                     hub.playTone(90, 0.25, 'sawtooth', 0.13, 40);
-                    hub.spawnPop(uiLayer, px, py, 'BARRIER! −1 ♣', '#ff4d52', 23);
+                    hub.spawnPop(uiLayer, px, py, 'BARRIER · -1 WILL', '#ff4d52', 21);
                     if (lives <= 0) { gameOver(); break; }
                   }
                   syncHud();

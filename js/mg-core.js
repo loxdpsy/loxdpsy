@@ -392,7 +392,8 @@
             <input id="mg-theater-user" type="text" maxlength="16" value="${escHtml(initUser)}" placeholder="Your Name" aria-label="Player name for leaderboard" />
           </label>
           <button class="mg-lb-toggle" id="mg-theater-lb-btn" type="button" title="Toggle Global Leaderboard" aria-expanded="false">
-            <span aria-hidden="true">&#127942;</span><span>TOP 10</span>
+            <svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M6 6H3.5a1.5 1.5 0 0 0 0 3H6m8-3h2.5a1.5 1.5 0 0 1 0 3H14"/><path d="M10 13v3m-3 0h6"/></svg>
+            <span>TOP 10</span>
           </button>
           <button class="mg-icon-btn" id="mg-theater-fs" type="button" title="Toggle Browser Fullscreen" aria-label="Toggle Browser Fullscreen">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
@@ -403,7 +404,7 @@
       <aside class="mg-lb-drawer" id="mg-lb-drawer" aria-label="Global Leaderboard" hidden>
         <div class="mg-lb-head">
           <div>
-            <strong>&#127942; Leaderboard</strong>
+            <strong style="display:flex;align-items:center;gap:6px"><svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M6 6H3.5a1.5 1.5 0 0 0 0 3H6m8-3h2.5a1.5 1.5 0 0 1 0 3H14"/><path d="M10 13v3m-3 0h6"/></svg>Leaderboard</strong>
             <small id="mg-lb-sub">MODE</small>
           </div>
           <div style="display:flex;align-items:center;gap:6px">
@@ -469,8 +470,19 @@
     if (activeCtrl && typeof activeCtrl.destroy === 'function') {
       try { activeCtrl.destroy(); } catch {}
     }
+    const prevKey = activeKey;
     activeCtrl = null;
     activeKey = null;
+    if (prevKey === 'paimon' || prevKey === 'skirk') {
+      if (window.GenshinSFX && typeof window.GenshinSFX.closeModal === 'function') {
+        try { window.GenshinSFX.closeModal(); } catch {}
+      }
+      if (prevKey === 'skirk' && typeof window.__giStopSkirkAudio === 'function') {
+        try { window.__giStopSkirkAudio(); } catch {}
+      }
+    } else if (prevKey === 'nitrous' && window.NitrousSFX && typeof window.NitrousSFX.close === 'function') {
+      try { window.NitrousSFX.close(); } catch {}
+    }
     const lbDrawer = byId('mg-lb-drawer');
     if (lbDrawer) lbDrawer.hidden = true;
     try {
@@ -509,6 +521,13 @@
       activeCtrl = null;
     }
     activeKey = gameKey;
+    if (gameKey === 'paimon' || gameKey === 'skirk') {
+      if (window.GenshinSFX && typeof window.GenshinSFX.openModal === 'function') {
+        try { window.GenshinSFX.openModal(); } catch {}
+      }
+    } else if (gameKey === 'nitrous' && window.NitrousSFX && typeof window.NitrousSFX.open === 'function') {
+      try { window.NitrousSFX.open(); } catch {}
+    }
 
     el.setAttribute('data-mg-theme', def.theme || gameKey);
     el.classList.remove('is-union-mode');
@@ -546,6 +565,13 @@
         b.appendChild(sp);
         b.addEventListener('click', () => {
           activeMode = m.id;
+          if ((activeKey === 'paimon' || activeKey === 'skirk') && window.GenshinSFX && window.GenshinSFX.tab) {
+            try { window.GenshinSFX.tab(); } catch {}
+          } else if (activeKey === 'nitrous' && window.NitrousSFX && window.NitrousSFX.tick) {
+            try { window.NitrousSFX.tick(); } catch {}
+          } else if (activeKey === 'asta' && window.BlackCloverSFX && window.BlackCloverSFX.grimoireTick) {
+            try { window.BlackCloverSFX.grimoireTick(); } catch {}
+          }
           tabsHost.querySelectorAll('.mg-tab-btn').forEach((x) => {
             const on = x === b;
             x.classList.toggle('is-active', on);

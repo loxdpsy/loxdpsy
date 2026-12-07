@@ -610,7 +610,7 @@
       byId('dt-inspect-sku').textContent = 'CATALOG SKU: ' + (v.sku || 'NITROUS-2026');
       byId('dt-inspect-buy').setAttribute('href', 'https://dontoliver.com/products/' + v.handle);
       const saveBtn = byId('dt-inspect-save');
-      saveBtn.textContent = savedIds.includes(id) ? 'SAVED IN LIST ✓' : '+ SAVE TO LIST';
+      saveBtn.textContent = savedIds.includes(id) ? 'SAVED IN LIST' : '+ SAVE TO LIST';
 
       const gal = v.gallery || [v.img];
       img.src = gal[0];
@@ -654,7 +654,7 @@
       inspectSave.addEventListener('click', () => {
         if (!currentInspectId) return;
         toggleSaveEd(currentInspectId);
-        inspectSave.textContent = savedIds.includes(currentInspectId) ? 'SAVED IN LIST ✓' : '+ SAVE TO LIST';
+        inspectSave.textContent = savedIds.includes(currentInspectId) ? 'SAVED IN LIST' : '+ SAVE TO LIST';
       });
     }
 
@@ -933,11 +933,11 @@
       document.documentElement.setAttribute('data-dt-fx', dtFxEnabled ? 'on' : 'off');
       const fxBtn = byId('dt-dock-fx'), fxLbl = byId('dt-dock-fx-lbl');
       if (fxBtn) fxBtn.setAttribute('aria-pressed', String(dtFxEnabled));
-      if (fxLbl) fxLbl.textContent = dtFxEnabled ? 'EFFECTS ON' : 'EFFECTS OFF';
+      if (fxLbl) fxLbl.textContent = dtFxEnabled ? 'ON' : 'OFF';
       const sOn = isSfxOn();
       const sBtn = byId('dt-dock-snd'), sLbl = byId('dt-dock-snd-lbl');
       if (sBtn) sBtn.setAttribute('aria-pressed', String(sOn));
-      if (sLbl) sLbl.textContent = sOn ? 'SOUND ON' : 'SOUND OFF';
+      if (sLbl) sLbl.textContent = sOn ? 'ON' : 'OFF';
     }
 
     // Soft ambient cursor vapor trail & resize handled inside single unified PR #46/#54 canvas engine below.

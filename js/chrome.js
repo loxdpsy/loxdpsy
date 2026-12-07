@@ -308,6 +308,65 @@
     document.addEventListener('focusout', hideTip);
   })();
 
+  // PR #58: Wire minimal floating bottom pill dock for Genshin (#gi-subnav)
+  (function wireGenshinBottomDock() {
+    const nav = document.getElementById('gi-subnav');
+    const btn = document.getElementById('gi-subnav-dock-btn');
+    const cur = document.getElementById('gi-subnav-dock-cur');
+    const pop = document.getElementById('gi-subnav-pop');
+    if (!nav || !btn || !pop) return;
+
+    const dockLinks = Array.from(nav.querySelectorAll('.gi-subnav__docklink'));
+    const popLinks = Array.from(pop.querySelectorAll('.gi-subnav__link'));
+
+    const setOpen = (open, playSfx = false) => {
+      const next = Boolean(open);
+      const was = nav.classList.contains('is-dock-open');
+      nav.classList.toggle('is-dock-open', next);
+      btn.setAttribute('aria-expanded', String(next));
+      if (playSfx && next !== was && window.GenshinSFX) {
+        try {
+          if (next && window.GenshinSFX.openModal) window.GenshinSFX.openModal();
+          else if (!next && window.GenshinSFX.closeModal) window.GenshinSFX.closeModal();
+        } catch {}
+      }
+    };
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(!nav.classList.contains('is-dock-open'), true);
+    });
+    popLinks.forEach((a) => {
+      a.addEventListener('click', () => setOpen(false, false));
+    });
+    dockLinks.forEach((a) => {
+      a.addEventListener('click', () => setOpen(false, false));
+    });
+    document.addEventListener('pointerdown', (e) => {
+      if (nav.classList.contains('is-dock-open') && !nav.contains(e.target)) setOpen(false, false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('is-dock-open')) setOpen(false, true);
+    });
+
+    const syncActiveLabel = () => {
+      const active = pop.querySelector('.gi-subnav__link.is-active');
+      if (!active) return;
+      const lbl = active.querySelector('.gi-subnav__lbl');
+      if (cur && lbl) cur.textContent = lbl.textContent.trim();
+      const spy = active.getAttribute('data-spy') || '';
+      dockLinks.forEach((dl) => {
+        dl.classList.toggle('is-active', Boolean(spy) && dl.getAttribute('data-gi-dock') === spy);
+      });
+    };
+
+    try {
+      const mo = new MutationObserver(syncActiveLabel);
+      popLinks.forEach((a) => mo.observe(a, { attributes: true, attributeFilter: ['class'] }));
+    } catch {}
+    syncActiveLabel();
+  })();
+
 
 
   /* ==========================================================================
