@@ -96,10 +96,10 @@
 </style>
 <noscript><style>.paimon-loader{display:none!important}html.gi-boot-cover::after{display:none!important}</style></noscript>
 
-  <link rel="stylesheet" href="css/base.css?v=52">
-  <link rel="stylesheet" href="css/genshin.css?v=52">
-  <link rel="stylesheet" href="css/pages.css?v=52">
-  <link rel="stylesheet" href="css/fx.css?v=52">
+  <link rel="stylesheet" href="css/base.css?v=53">
+  <link rel="stylesheet" href="css/genshin.css?v=53">
+  <link rel="stylesheet" href="css/pages.css?v=53">
+  <link rel="stylesheet" href="css/fx.css?v=53">
 </head>
 <body>
 <div class="gi-theme-veil" id="gi-theme-veil" aria-hidden="true"></div>
@@ -1834,7 +1834,25 @@
         <div class="dt-era-tabs" id="dt-era-tabs" role="tablist" aria-label="Select Don Toliver album era"></div>
         <article class="dt-era-stage" id="dt-era-stage">
           <div class="dt-era-art">
-            <img id="dt-era-img" src="https://cdn.shopify.com/s/files/1/0658/5309/6100/files/NITROUSVINYL01.png?v=1796172188&width=800" alt="NITROUS Official Vinyl" referrerpolicy="no-referrer" decoding="async" />
+            <button class="dt-vinyl" id="dt-era-vinyl" type="button" data-vinyl="nitrous" aria-label="Toggle vinyl disc spin" aria-pressed="true" title="Click to pause or spin vinyl">
+              <span class="dt-vinyl-disc" id="dt-era-disc" aria-hidden="true">
+                <span class="dt-vinyl-rotor" id="dt-era-rotor">
+                  <span class="dt-vinyl-grooves"></span>
+                  <span class="dt-vinyl-label" id="dt-era-label">
+                    <span class="dt-vinyl-label__ring"></span>
+                    <span class="dt-vinyl-label__tick"></span>
+                    <span class="dt-vinyl-label__top" id="dt-era-label-top">SIDE A &middot; 33&#8531;</span>
+                    <strong class="dt-vinyl-label__mark" id="dt-era-label-mark">N&deg;</strong>
+                    <span class="dt-vinyl-label__sub" id="dt-era-label-sub">2026</span>
+                  </span>
+                  <span class="dt-vinyl-hole"></span>
+                </span>
+                <span class="dt-vinyl-sheen"></span>
+              </span>
+              <span class="dt-vinyl-sleeve" id="dt-era-sleeve">
+                <img id="dt-era-img" src="https://cdn.shopify.com/s/files/1/0658/5309/6100/files/NITROUSDIGITALALBUM.png?v=1796344643&width=900" alt="NITROUS Official Album Cover" referrerpolicy="no-referrer" decoding="async" />
+              </span>
+            </button>
           </div>
           <div class="dt-era-info">
             <span class="dt-pill-yellow" id="dt-era-badge">2026 &middot; 6TH STUDIO ALBUM</span>
@@ -7995,12 +8013,12 @@ const CONFIG = {
    ========================================================================== */
 window.__GUNS_VIEWS_BASE = /*GUNS_VIEWS_START*/27/*GUNS_VIEWS_END*/;
 </script>
-  <script src="js/sakuga-fx.js?v=52" defer></script>
-  <script src="js/core.js?v=52" defer></script>
-  <script src="js/skirk-rift.js?v=52" defer></script>
-  <script src="js/asta.js?v=52" defer></script>
-  <script src="js/chrome.js?v=52" defer></script>
-  <script src="js/nitrous.js?v=52" defer></script>
+  <script src="js/sakuga-fx.js?v=53" defer></script>
+  <script src="js/core.js?v=53" defer></script>
+  <script src="js/skirk-rift.js?v=53" defer></script>
+  <script src="js/asta.js?v=53" defer></script>
+  <script src="js/chrome.js?v=53" defer></script>
+  <script src="js/nitrous.js?v=53" defer></script>
 
 <!-- Custom Per-Page Themed Tooltip (replaces native browser OS title="" popups) -->
 <div id="site-custom-tip" role="tooltip" aria-hidden="true"></div>
@@ -8026,7 +8044,7 @@ window.__GUNS_VIEWS_BASE = /*GUNS_VIEWS_START*/27/*GUNS_VIEWS_END*/;
   <div class="gi-ptr__core" id="gi-ptr-core"></div>
   <div class="gi-ptr__burst" id="gi-ptr-burst"></div>
 </div>
-  <script src="js/runtime.js?v=52" defer></script>
-  <script src="js/cursor.js?v=52" defer></script>
+  <script src="js/runtime.js?v=53" defer></script>
+  <script src="js/cursor.js?v=53" defer></script>
 </body>
 </html>

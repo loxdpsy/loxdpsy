@@ -183,12 +183,18 @@
       if (!tipEl) return;
       const vw = window.innerWidth || 1280;
       const vh = window.innerHeight || 720;
-      const r = tipEl.getBoundingClientRect ? tipEl.getBoundingClientRect() : { width: 160, height: 32 };
-      const w = r.width || 160, hh = r.height || 32;
-      const left = Math.max(10, Math.min(vw - w - 10, x + 12));
-      const top = (y + 18 + hh < vh - 10) ? (y + 18) : Math.max(10, y - hh - 12);
-      tipEl.style.left = left + 'px';
-      tipEl.style.top = top + 'px';
+      // Measure natural horizontal width away from right edge so short labels never crush vertically ("Ba/ck/to/to/p")
+      tipEl.style.left = '0px';
+      tipEl.style.top = '0px';
+      const r = tipEl.getBoundingClientRect ? tipEl.getBoundingClientRect() : { width: 120, height: 28 };
+      const w = Math.min(vw - 24, r.width || 120);
+      const hh = r.height || 28;
+      const fitsRight = (x + 14 + w <= vw - 12);
+      const rawLeft = fitsRight ? (x + 14) : (x - w - 14);
+      const left = Math.max(12, Math.min(vw - w - 12, rawLeft));
+      const top = (y + 18 + hh <= vh - 12) ? (y + 18) : Math.max(12, y - hh - 14);
+      tipEl.style.left = Math.round(left) + 'px';
+      tipEl.style.top = Math.round(top) + 'px';
     };
     const hideTip = () => {
       tipTarget = null;

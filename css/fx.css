@@ -1765,12 +1765,541 @@ html[data-page="skirk"] #gi-char-screen .gi-cs__roster {
   display: none !important;
 }
 
-/* Prevent floating hover tooltips from ever clipping off viewport edges */
+/* Prevent floating hover tooltips from ever clipping or crushing vertically ("Ba/ck/to/to/p") */
 #site-custom-tip {
-  max-width: min(260px, calc(100vw - 24px)) !important;
+  width: max-content !important;
+  min-width: 0 !important;
+  max-width: min(270px, calc(100vw - 24px)) !important;
   white-space: normal !important;
-  line-height: 1.35 !important;
-  overflow-wrap: break-word !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  line-height: 1.32 !important;
+  padding: 6px 11px !important;
+}
+html[data-page="dontoliver"] #site-custom-tip {
+  background: rgba(15, 16, 19, .95) !important;
+  color: #f4f4f2 !important;
+  border: 1px solid rgba(255, 255, 255, .20) !important;
+  border-radius: 5px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .34), 0 0 0 1px rgba(244, 208, 63, .14) !important;
+  font-family: var(--mono, ui-monospace, monospace) !important;
+  font-size: 10.5px !important;
+  letter-spacing: .06em !important;
+  text-transform: uppercase !important;
+}
+html[data-page="skirk"] #site-custom-tip {
+  background: rgba(7, 10, 28, .96) !important;
+  color: #e6f4ff !important;
+  border-color: rgba(110, 231, 255, .36) !important;
+  box-shadow: 0 10px 28px rgba(4, 6, 22, .65) !important;
+}
+html[data-page="asta"] #site-custom-tip {
+  background: rgba(12, 6, 8, .96) !important;
+  color: #f8f1e6 !important;
+  border-color: rgba(229, 0, 5, .48) !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .65) !important;
+}
+html[data-page="etherealmber"] #site-custom-tip {
+  background: rgba(12, 12, 14, .95) !important;
+  color: #f5f5f5 !important;
+  border-color: rgba(255, 255, 255, .18) !important;
+  border-radius: 6px !important;
+}
+
+/* ============================================================================
+   PR #53: PER-PAGE BACK-TO-TOP FAB POSITIONING & NATIVE THEMING
+   - Moves .btt-fab to bottom-left above #dt-dock on #dontoliver (clear of Spray-Man)
+   - Removes Genshin gold/navy ring leak from non-Genshin pages
+   ============================================================================ */
+html[data-page]:not([data-page="genshin"]) .btt-fab__diamond {
+  display: none !important;
+}
+html[data-page="dontoliver"] .btt-fab {
+  left: clamp(14px, 2vw, 26px) !important;
+  right: auto !important;
+  bottom: clamp(72px, calc(2vw + 58px), 84px) !important;
+  width: 44px !important;
+  height: 44px !important;
+  background: #111214 !important;
+  color: #f4f4f2 !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .28), inset 0 0 0 1px rgba(255, 255, 255, .18) !important;
+}
+html[data-page="dontoliver"] .btt-fab:hover {
+  background: #1a1c20 !important;
+  color: #f4d03f !important;
+  transform: translateY(-2px) scale(1.03);
+}
+html[data-page="dontoliver"] .btt-fab:focus-visible {
+  outline: 2px solid #f4d03f !important;
+  outline-offset: 3px !important;
+}
+html[data-page="dontoliver"] .btt-fab__ring-bg {
+  stroke: rgba(255, 255, 255, .14) !important;
+}
+html[data-page="dontoliver"] .btt-fab__ring-fg {
+  stroke: #f4d03f !important;
+}
+html[data-page="dontoliver"] .btt-fab__arrow {
+  width: 16px !important;
+  height: 16px !important;
+}
+html[data-page="skirk"] .btt-fab {
+  background: #070a1c !important;
+  color: #d8f4ff !important;
+  box-shadow: 0 8px 24px rgba(3, 5, 18, .66), inset 0 0 0 1px rgba(110, 231, 255, .30) !important;
+}
+html[data-page="skirk"] .btt-fab:hover {
+  background: #0d1536 !important;
+  color: #7ceeff !important;
+}
+html[data-page="skirk"] .btt-fab__ring-bg {
+  stroke: rgba(139, 92, 246, .24) !important;
+}
+html[data-page="skirk"] .btt-fab__ring-fg {
+  stroke: #6ee7ff !important;
+}
+html[data-page="asta"] .btt-fab {
+  background: #0c0608 !important;
+  color: #f7efe4 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .68), inset 0 0 0 1px rgba(229, 0, 5, .42) !important;
+}
+html[data-page="asta"] .btt-fab:hover {
+  background: #1a090d !important;
+  color: #ff3b42 !important;
+}
+html[data-page="asta"] .btt-fab__ring-bg {
+  stroke: rgba(216, 179, 76, .20) !important;
+}
+html[data-page="asta"] .btt-fab__ring-fg {
+  stroke: #e50005 !important;
+}
+html[data-page="etherealmber"] .btt-fab {
+  background: #0d0d10 !important;
+  color: #f4f4f5 !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .38), inset 0 0 0 1px rgba(255, 255, 255, .18) !important;
+}
+html[data-page="etherealmber"] .btt-fab:hover {
+  background: #1a1a20 !important;
+  color: #ffffff !important;
+}
+html[data-page="etherealmber"] .btt-fab__ring-bg {
+  stroke: rgba(255, 255, 255, .14) !important;
+}
+html[data-page="etherealmber"] .btt-fab__ring-fg {
+  stroke: #ffffff !important;
+}
+html[data-page="etherealmber"][data-theme="dawn"] .btt-fab {
+  background: #ffffff !important;
+  color: #111114 !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .14), inset 0 0 0 1px rgba(0, 0, 0, .14) !important;
+}
+html[data-page="etherealmber"][data-theme="dawn"] .btt-fab__ring-bg {
+  stroke: rgba(0, 0, 0, .10) !important;
+}
+html[data-page="etherealmber"][data-theme="dawn"] .btt-fab__ring-fg {
+  stroke: #111114 !important;
+}
+
+/* ============================================================================
+   PR #53: DON TOLIVER DISCOGRAPHY — SQUARE ALBUM SLEEVE + SPINNING 12" VINYL LP
+   Matches the iconic NITROUS sleeve + vinyl framing across all 6 studio eras
+   with live 33⅓ RPM micro-groove rotation, stationary studio sheen & era labels
+   ============================================================================ */
+@keyframes dtVinylSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.dt-era-stage {
+  grid-template-columns: minmax(300px, 1.02fr) 1.06fr;
+  gap: clamp(22px, 3vw, 40px);
+}
+.dt-era-art {
+  min-height: 290px;
+  padding: clamp(18px, 2.2vw, 28px) clamp(14px, 2vw, 24px);
+  overflow: visible;
+}
+.dt-vinyl {
+  --sleeve: clamp(180px, 20.5vw, 232px);
+  position: relative;
+  display: block;
+  width: calc(var(--sleeve) * 1.48);
+  height: var(--sleeve);
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.dt-vinyl:focus-visible {
+  outline: 2px solid var(--dt-era-accent, #f4d03f);
+  outline-offset: 8px;
+  border-radius: 4px;
+}
+
+/* Outer disc shell — holds circular drop shadow & horizontal slide-out / era-swap tuck */
+.dt-vinyl-disc {
+  position: absolute;
+  top: 3%;
+  left: 47%;
+  width: calc(var(--sleeve) * 0.94);
+  height: calc(var(--sleeve) * 0.94);
+  border-radius: 50%;
+  z-index: 1;
+  transform: translateX(0);
+  transition: transform .52s cubic-bezier(.22, 1, .36, 1), opacity .22s ease;
+  box-shadow:
+    0 18px 34px rgba(0, 0, 0, .38),
+    0 4px 10px rgba(0, 0, 0, .28),
+    inset 0 0 0 1px rgba(255, 255, 255, .10);
+  background: #0b0c0e;
+  overflow: hidden;
+}
+.dt-vinyl:hover .dt-vinyl-disc,
+.dt-vinyl:focus-visible .dt-vinyl-disc {
+  transform: translateX(11%);
+}
+.dt-vinyl.is-swapping .dt-vinyl-disc {
+  transform: translateX(-34%);
+  opacity: .72;
+  transition-duration: .15s;
+}
+
+/* Spinning LP rotor (grooves + era vinyl pressing swirl + printed label + spindle hole) */
+.dt-vinyl-rotor {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  animation: dtVinylSpin 6.8s linear infinite;
+  will-change: transform;
+  background:
+    conic-gradient(
+      from 15deg,
+      rgba(255, 255, 255, .00) 0deg,
+      rgba(255, 255, 255, .09) 24deg,
+      rgba(255, 255, 255, .00) 56deg,
+      rgba(255, 255, 255, .05) 130deg,
+      rgba(255, 255, 255, .00) 168deg,
+      rgba(255, 255, 255, .08) 204deg,
+      rgba(255, 255, 255, .00) 244deg,
+      rgba(255, 255, 255, .04) 318deg,
+      rgba(255, 255, 255, .00) 360deg
+    ),
+    radial-gradient(circle at 50% 50%, #14161a 0%, #0a0b0d 62%, #15171b 100%);
+}
+.dt-vinyl.is-paused .dt-vinyl-rotor {
+  animation-play-state: paused;
+}
+
+/* Concentric 12" LP micro-grooves + track gap dead-wax bands */
+.dt-vinyl-grooves {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%,
+      transparent 0 34%,
+      rgba(0, 0, 0, .58) 34% 39.2%,
+      rgba(255, 255, 255, .07) 39.2% 39.8%,
+      transparent 39.8% 53.6%,
+      rgba(0, 0, 0, .46) 53.6% 54.4%,
+      transparent 54.4% 68.5%,
+      rgba(0, 0, 0, .44) 68.5% 69.3%,
+      transparent 69.3% 83.2%,
+      rgba(0, 0, 0, .44) 83.2% 84.0%,
+      transparent 84.0% 96.4%,
+      rgba(255, 255, 255, .14) 96.4% 97.6%,
+      rgba(0, 0, 0, .72) 97.6% 100%
+    ),
+    repeating-radial-gradient(circle at 50% 50%,
+      rgba(255, 255, 255, .065) 0px,
+      rgba(255, 255, 255, .065) 0.9px,
+      rgba(0, 0, 0, .28) 0.9px,
+      rgba(0, 0, 0, .28) 2.5px
+    );
+}
+/* Subtle asymmetric pressing ridge so rotation reads cleanly even on the dark outer half */
+.dt-vinyl-grooves::after {
+  content: '';
+  position: absolute;
+  inset: 2%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 64deg,
+    rgba(255, 255, 255, .085) 72deg,
+    transparent 80deg 178deg,
+    rgba(255, 255, 255, .055) 186deg,
+    transparent 196deg 262deg,
+    rgba(255, 255, 255, .075) 270deg,
+    transparent 278deg 360deg
+  );
+  -webkit-mask-image: radial-gradient(circle, transparent 0 38%, #000 40% 96%, transparent 98%);
+  mask-image: radial-gradient(circle, transparent 0 38%, #000 40% 96%, transparent 98%);
+}
+
+/* Stationary studio softbox anisotropic light reflection (does NOT spin) */
+.dt-vinyl-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background:
+    conic-gradient(
+      from 38deg,
+      rgba(255, 255, 255, .00) 0deg,
+      rgba(255, 255, 255, .28) 26deg,
+      rgba(255, 255, 255, .06) 44deg,
+      rgba(255, 255, 255, .00) 76deg,
+      rgba(255, 255, 255, .00) 174deg,
+      rgba(255, 255, 255, .22) 206deg,
+      rgba(255, 255, 255, .05) 224deg,
+      rgba(255, 255, 255, .00) 256deg,
+      rgba(255, 255, 255, .00) 360deg
+    ),
+    radial-gradient(circle at 50% 50%, transparent 0 94%, rgba(255, 255, 255, .24) 98%, rgba(255, 255, 255, .02) 100%);
+  -webkit-mask-image: radial-gradient(circle, transparent 0 33%, #000 35% 100%);
+  mask-image: radial-gradient(circle, transparent 0 33%, #000 35% 100%);
+}
+
+/* Printed paper center label (spins smoothly with the vinyl rotor!) */
+.dt-vinyl-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 35%;
+  height: 35%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9% 6%;
+  box-sizing: border-box;
+  background: var(--dt-lbl-bg, #f4f4f1);
+  color: var(--dt-lbl-ink, #111214);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, .18),
+    0 0 0 1.5px rgba(0, 0, 0, .55);
+  font-family: var(--mono, ui-monospace, monospace);
+  text-align: center;
+  overflow: hidden;
+}
+.dt-vinyl-label__ring {
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 1px dashed var(--dt-lbl-ring, rgba(17, 18, 20, .32));
+  pointer-events: none;
+}
+.dt-vinyl-label__tick {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  width: 14%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: var(--dt-lbl-accent, #111214);
+  border-radius: 1px;
+  pointer-events: none;
+}
+.dt-vinyl-label__top,
+.dt-vinyl-label__sub {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(5px, 0.56vw, 6.2px);
+  font-weight: 700;
+  letter-spacing: .10em;
+  line-height: 1;
+  opacity: .78;
+  white-space: nowrap;
+}
+.dt-vinyl-label__mark {
+  position: relative;
+  z-index: 1;
+  font-family: 'News Cycle', 'Inter', system-ui, sans-serif;
+  font-size: clamp(8.5px, 0.95vw, 11px);
+  font-weight: 800;
+  letter-spacing: .08em;
+  line-height: 1;
+  transform: translateX(30%);
+  white-space: nowrap;
+}
+
+/* Punched center spindle hole */
+.dt-vinyl-hole {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7.4%;
+  height: 7.4%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #e6e7e9;
+  box-shadow:
+    inset 0 1.5px 3px rgba(0, 0, 0, .75),
+    0 0 0 1.5px rgba(0, 0, 0, .42);
+  z-index: 3;
+}
+html[data-page="dontoliver"][data-theme="night"] .dt-vinyl-hole {
+  background: #141518;
+}
+
+/* Authentic Era Vinyl Pressings */
+.dt-vinyl[data-vinyl="nitrous"] {
+  --dt-lbl-bg: #f6f6f4;
+  --dt-lbl-ink: #0f1012;
+  --dt-lbl-ring: rgba(15, 16, 18, .28);
+  --dt-lbl-accent: #111214;
+}
+.dt-vinyl[data-vinyl="octane"] {
+  --dt-lbl-bg: radial-gradient(circle at 35% 30%, #e0f2fe 0%, #94a3b8 100%);
+  --dt-lbl-ink: #08121f;
+  --dt-lbl-ring: rgba(8, 18, 31, .36);
+  --dt-lbl-accent: #0284c7;
+}
+.dt-vinyl[data-vinyl="octane"] .dt-vinyl-rotor {
+  background:
+    conic-gradient(from 10deg, transparent 0deg, rgba(125, 211, 252, .16) 28deg, transparent 62deg, rgba(186, 230, 253, .12) 202deg, transparent 248deg, transparent 360deg),
+    radial-gradient(circle at 50% 50%, #101926 0%, #070b11 65%, #162336 100%);
+}
+.dt-vinyl[data-vinyl="hardstone"] {
+  --dt-lbl-bg: radial-gradient(circle at 30% 30%, #dbeafe 0%, #1d4ed8 100%);
+  --dt-lbl-ink: #050e29;
+  --dt-lbl-ring: rgba(255, 255, 255, .45);
+  --dt-lbl-accent: #eff6ff;
+}
+.dt-vinyl[data-vinyl="hardstone"] .dt-vinyl-disc {
+  background: #0c2366;
+}
+.dt-vinyl[data-vinyl="hardstone"] .dt-vinyl-rotor {
+  background:
+    conic-gradient(from 0deg, #1d4ed8 0deg, #0b1e54 54deg, #2563eb 112deg, #0a1b4a 174deg, #3b82f6 226deg, #0c2159 294deg, #1d4ed8 360deg);
+}
+.dt-vinyl[data-vinyl="lovesick"] {
+  --dt-lbl-bg: radial-gradient(circle at 35% 30%, #fff1f2 0%, #fda4af 100%);
+  --dt-lbl-ink: #4c0519;
+  --dt-lbl-ring: rgba(136, 19, 55, .40);
+  --dt-lbl-accent: #be123c;
+}
+.dt-vinyl[data-vinyl="lovesick"] .dt-vinyl-disc {
+  background: #4c0519;
+}
+.dt-vinyl[data-vinyl="lovesick"] .dt-vinyl-rotor {
+  background:
+    conic-gradient(from 20deg, #9f1239 0deg, #420416 64deg, #be123c 128deg, #3b0413 190deg, #e11d48 242deg, #4a0518 308deg, #9f1239 360deg);
+}
+.dt-vinyl[data-vinyl="load"] {
+  --dt-lbl-bg: radial-gradient(circle at 35% 30%, #dc2626 0%, #450a0a 100%);
+  --dt-lbl-ink: #fef2f2;
+  --dt-lbl-ring: rgba(254, 202, 202, .42);
+  --dt-lbl-accent: #facc15;
+}
+.dt-vinyl[data-vinyl="load"] .dt-vinyl-rotor {
+  background:
+    conic-gradient(from 0deg, transparent 0deg, rgba(220, 38, 38, .22) 32deg, transparent 74deg, rgba(245, 158, 11, .14) 208deg, transparent 256deg, transparent 360deg),
+    radial-gradient(circle at 50% 50%, #1a0b0b 0%, #090707 64%, #200a0a 100%);
+}
+.dt-vinyl[data-vinyl="hoh"] {
+  --dt-lbl-bg: radial-gradient(circle at 35% 30%, #f3e8ff 0%, #c084fc 100%);
+  --dt-lbl-ink: #2e1065;
+  --dt-lbl-ring: rgba(59, 7, 100, .38);
+  --dt-lbl-accent: #581c87;
+}
+.dt-vinyl[data-vinyl="hoh"] .dt-vinyl-disc {
+  background: #2e1065;
+}
+.dt-vinyl[data-vinyl="hoh"] .dt-vinyl-rotor {
+  background:
+    conic-gradient(from 14deg, #7e22ce 0deg, #27104a 58deg, #a855f7 122deg, #1f0c3d 188deg, #9333ea 250deg, #29114f 312deg, #7e22ce 360deg);
+}
+
+/* Front square cardboard record jacket */
+.dt-vinyl-sleeve {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--sleeve);
+  height: var(--sleeve);
+  z-index: 2;
+  border-radius: 2px;
+  overflow: hidden;
+  background: #111214;
+  box-shadow:
+    12px 4px 22px rgba(0, 0, 0, .48),
+    0 18px 34px rgba(0, 0, 0, .30),
+    0 1px 0 rgba(255, 255, 255, .18) inset;
+}
+/* Subtle embossed sleeve ring-wear, left spine crease & right jacket mouth lip */
+.dt-vinyl-sleeve::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg,
+      rgba(255, 255, 255, .20) 0px,
+      rgba(0, 0, 0, .24) 2.5px,
+      rgba(255, 255, 255, .08) 5px,
+      transparent 14px,
+      transparent calc(100% - 7px),
+      rgba(0, 0, 0, .28) 100%
+    ),
+    radial-gradient(circle at 50% 50%,
+      transparent 0 43%,
+      rgba(255, 255, 255, .045) 45.5%,
+      transparent 48%
+    );
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+}
+.dt-era-art .dt-vinyl-sleeve img {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  display: block;
+  filter: none !important;
+  transition: opacity .22s ease, transform .38s cubic-bezier(.22, 1, .36, 1);
+}
+.dt-era-art .dt-vinyl-sleeve img.is-swapping {
+  opacity: .22 !important;
+  transform: scale(.985) !important;
+}
+
+@media (max-width: 900px) {
+  .dt-era-stage {
+    grid-template-columns: 1fr !important;
+  }
+  .dt-era-art {
+    min-height: 230px;
+    padding: 22px 14px;
+  }
+  .dt-vinyl {
+    --sleeve: clamp(148px, 44vw, 206px);
+  }
+}
+@media (max-width: 460px) {
+  .dt-vinyl {
+    --sleeve: clamp(134px, 46vw, 172px);
+  }
+  html[data-page="dontoliver"] .btt-fab {
+    left: 10px !important;
+    bottom: 68px !important;
+    width: 40px !important;
+    height: 40px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dt-vinyl-rotor {
+    animation-play-state: paused !important;
+  }
 }
 
 /* 5. Minimal, Airy Phone / Mobile Polish Across ALL 5 Pages */
