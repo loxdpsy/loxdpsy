@@ -201,6 +201,79 @@
         turntable.add(garageBeams);
         garageGroup.add(turntable);
 
+        // ── REAL CC0 GLB PROPS AROUND THE TURNTABLE ───────────────────────
+        // Loaded from assets/models/props/ via the catalog in
+        // js/mg-nitrous-props.js. Positions sit on a ~5.9m radius so nothing
+        // intersects the turntable (r 3.65) or the perimeter wall (r 16.5).
+        const propRoot = new THREE.Group();
+        propRoot.name = 'nitrous-garage-props';
+        garageGroup.add(propRoot);
+        window.__nitrousPropRoot = propRoot;
+
+        // [catalog id, x, z, target height (m), yaw]
+        const GARAGE_PROP_PLAN = [
+          ['bookshelf', -6.10, -3.40, 2.30,  0.55],
+          ['couch',     -5.55,  3.90, 0.95, -2.35],
+          ['chair',     -3.95,  5.50, 1.02, -2.60],
+          ['table',      5.10,  4.30, 0.76,  2.30],
+          ['plant',      6.30, -2.60, 1.80,  0.90],
+          ['lamp',       7.20,  0.60, 1.90,  0.00],
+          ['shelf',     -7.40,  0.20, 2.05,  1.30],
+          ['chair',      3.30, -5.90, 1.02, -0.80]
+        ];
+
+        function placeGarageProp(base, x, z, height, yaw) {
+          const inst = base.clone(true);
+          inst.updateMatrixWorld(true);
+          const box = new THREE.Box3().setFromObject(inst);
+          const size = box.getSize(new THREE.Vector3());
+          if (size.y > 0.001 && height > 0) inst.scale.multiplyScalar(height / size.y);
+          inst.updateMatrixWorld(true);
+          const b2 = new THREE.Box3().setFromObject(inst);
+          inst.position.set(x - (b2.min.x + b2.max.x) / 2, -b2.min.y, z - (b2.min.z + b2.max.z) / 2);
+          inst.rotation.y = yaw;
+          inst.traverse((o) => {
+            if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
+          });
+          propRoot.add(inst);
+          return inst;
+        }
+
+        function layoutGarageProps() {
+          if (!threeKit || !threeKit.GLTFLoader) return;
+          const cat = window.__NITROUS_PROP_CATALOG || [];
+          const loadProp = window.__NITROUS_LOAD_PROP;
+          if (!loadProp) return;
+          const byId = new Map();
+          cat.filter((p) => p.where === 'garage').forEach((p) => byId.set(p.id, p));
+          const ids = [];
+          GARAGE_PROP_PLAN.forEach(([id]) => { if (byId.has(id) && ids.indexOf(id) < 0) ids.push(id); });
+          if (!ids.length) return;
+          const loader = new threeKit.GLTFLoader();
+          let done = 0;
+          ids.forEach((id) => {
+            const entry = byId.get(id);
+            loadProp(THREE, loader, entry, (obj) => {
+              done++;
+              if (obj) {
+                GARAGE_PROP_PLAN.forEach(([pid, x, z, h, yaw]) => {
+                  if (pid !== id) return;
+                  const inst = placeGarageProp(obj, x, z, h, yaw);
+                  if (window.__nitrousProps) window.__nitrousProps.push({ id, obj: inst });
+                });
+              }
+              if (done === ids.length) {
+                try { window.dispatchEvent(new CustomEvent('nitrous:props-ready')); } catch {}
+              }
+            }, (err) => {
+              done++;
+              console.info('[nitrous] prop "' + id + '" unavailable', err && err.message);
+            });
+          });
+        }
+        window.__nitrousProps = [];
+        layoutGarageProps();
+
         // Overhead Porsche studio softbox ceiling ring + 3 architectural linear light strips
         const softRing = new THREE.Mesh(
           new THREE.TorusGeometry(4.6, 0.11, 8, 56),
