@@ -96,15 +96,15 @@
 </style>
 <noscript><style>.paimon-loader{display:none!important}html.gi-boot-cover::after{display:none!important}</style></noscript>
 
-<link rel="stylesheet" href="css/base.css?v=61">
-<link rel="stylesheet" href="css/genshin.css?v=61">
-<link rel="stylesheet" href="css/pages.css?v=61">
-<link rel="stylesheet" href="css/fx.css?v=61">
-<link rel="stylesheet" href="css/mg-core.css?v=61">
-<link rel="stylesheet" href="css/mg-paimon.css?v=61">
-<link rel="stylesheet" href="css/mg-skirk.css?v=61">
-<link rel="stylesheet" href="css/mg-asta.css?v=61">
-<link rel="stylesheet" href="css/mg-nitrous.css?v=61">
+<link rel="stylesheet" href="css/base.css?v=62">
+<link rel="stylesheet" href="css/genshin.css?v=62">
+<link rel="stylesheet" href="css/pages.css?v=62">
+<link rel="stylesheet" href="css/fx.css?v=62">
+<link rel="stylesheet" href="css/mg-core.css?v=62">
+<link rel="stylesheet" href="css/mg-paimon.css?v=62">
+<link rel="stylesheet" href="css/mg-skirk.css?v=62">
+<link rel="stylesheet" href="css/mg-asta.css?v=62">
+<link rel="stylesheet" href="css/mg-nitrous.css?v=62">
 </head>
 <body>
 <div class="gi-theme-veil" id="gi-theme-veil" aria-hidden="true"></div>
@@ -1916,7 +1916,7 @@
                   <svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17V4m0 0c3-1.5 5 1.5 8 0s4 .5 4 .5v7s-1-2-4-.5-5-1.5-8 0"/></svg>
                   3-Lap Garage Race
                 </button>
-                <button class="mg-mode-chip" type="button" data-mg-open="nitrous" data-mg-mode="showroom">
+                <button class="mg-mode-chip" type="button" data-mg-open="nitrous" data-mg-mode="garage">
                   <svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l2-4.5h10L17 12v3H3v-3z"/><circle cx="6" cy="15" r="1.4"/><circle cx="14" cy="15" r="1.4"/></svg>
                   360&deg; Showroom
                 </button>
@@ -2771,41 +2771,29 @@
             <div class="mg-launch__content">
               <div>
                 <div class="mg-launch__meta">
-                  <span class="mg-launch__eyebrow">PAIMON&rsquo;S ARCADE &middot; FAMOUS TEYVAT MINI-GAMES</span>
+                  <span class="mg-launch__eyebrow">PAIMON QUEST &middot; MONDSTADT ROGUELITE</span>
                   <span class="mg-launch__pill">DESKTOP ONLY</span>
-                  <span class="mg-launch__pill mg-launch__pill--3d">FULL-PAGE 3D</span>
+                  <span class="mg-launch__pill mg-launch__pill--3d">ELEMENTAL PARTY</span>
                 </div>
-                <h2 class="mg-launch__title" id="gi-arc-title">Paimon&rsquo;s 3D Teyvat Arcade</h2>
+                <h2 class="mg-launch__title" id="gi-arc-title">Paimon Quest</h2>
                 <p class="mg-launch__desc">
-                  Play <strong>4 official-art Genshin mini-games</strong> inside a full-screen Three.js 3D Mondstadt &amp; Cider Lake arena — with real in-game weapon/slime/fish/dish sprites, musical harp synthesis, and voiced Paimon reactions!
+                  Explore a sunlit Mondstadt meadow with Paimon in a <strong>top-down roguelite survivor</strong> — pick your hero from 8 official Genshin characters, recruit up to 3 support companions, trigger real Teyvat elemental reactions, open Precious Chests, and battle bosses!
                 </p>
               </div>
 
-              <div class="mg-launch__modes" role="group" aria-label="Choose Paimon mini-game">
-                <button class="mg-mode-chip" type="button" data-mg-open="paimon" data-mg-mode="balloons">
-                  <img src="https://enka.network/ui/UI_EquipIcon_Bow_Fleurfair_Awaken.png" data-mg-fallback="https://static.nanoka.cc/assets/gi/UI_EquipIcon_Bow_Fleurfair_Awaken.webp|https://gi.yatta.moe/assets/UI/UI_EquipIcon_Bow_Fleurfair_Awaken.png" alt="" referrerpolicy="no-referrer" />
-                  Windblume Balloons
-                </button>
-                <button class="mg-mode-chip" type="button" data-mg-open="paimon" data-mg-mode="fishing">
-                  <img src="https://static.nanoka.cc/assets/gi/UI_ItemIcon_131017.webp" data-mg-fallback="https://gi.yatta.moe/assets/UI/UI_ItemIcon_131017.png|https://enka.network/ui/UI_ItemIcon_131017.png" alt="" referrerpolicy="no-referrer" />
-                  Teyvat Fishing
-                </button>
-                <button class="mg-mode-chip" type="button" data-mg-open="paimon" data-mg-mode="lyre">
-                  <img src="https://static.nanoka.cc/assets/gi/UI_ItemIcon_201.webp" data-mg-fallback="https://gi.yatta.moe/assets/UI/UI_ItemIcon_201.png|https://enka.network/ui/UI_ItemIcon_201.png" alt="" referrerpolicy="no-referrer" />
-                  Ballads of Breeze
-                </button>
-                <button class="mg-mode-chip" type="button" data-mg-open="paimon" data-mg-mode="kitchen">
-                  <img src="https://static.nanoka.cc/assets/gi/UI_ItemIcon_108099.webp" data-mg-fallback="https://gi.yatta.moe/assets/UI/UI_ItemIcon_108099.png|https://enka.network/ui/UI_ItemIcon_108099.png" alt="" referrerpolicy="no-referrer" />
-                  Paimon&rsquo;s Kitchen
+              <div class="mg-launch__modes" role="group" aria-label="Paimon Quest mode">
+                <button class="mg-mode-chip" type="button" data-mg-open="paimon" data-mg-mode="quest">
+                  <img src="https://static.wikia.nocookie.net/gensin-impact/images/5/58/Item_Anemoculus.png/revision/latest?cb=20201119033235" alt="" referrerpolicy="no-referrer" />
+                  Paimon Quest &middot; Survivor Roguelite
                 </button>
               </div>
 
               <div class="mg-launch__actions">
-                <button class="mg-play-btn" type="button" data-mg-open="paimon" data-mg-mode="balloons">
-                  <span>PLAY PAIMON&rsquo;S ARCADE &middot; FULL PAGE</span>
+                <button class="mg-play-btn" type="button" data-mg-open="paimon" data-mg-mode="quest">
+                  <span>PLAY PAIMON QUEST &middot; FULL PAGE</span>
                   <span aria-hidden="true">&rarr;</span>
                 </button>
-                <span class="mg-launch__best">TOP SCORE <strong data-mg-best-key="loxdpsy_gi_mg_best_balloons,loxdpsy_gi_mg_best_fishing,loxdpsy_gi_mg_best_lyre,loxdpsy_gi_mg_best_kitchen">0</strong></span>
+                <span class="mg-launch__best">TOP SCORE <strong data-mg-best-key="loxdpsy_gi_mg_best_quest">0</strong></span>
               </div>
             </div>
 
@@ -5234,29 +5222,25 @@
                   <span class="mg-launch__pill">FULL-PAGE 3D</span>
                   <span class="mg-launch__pill mg-launch__pill--void">REAL GIF SUPPORTS</span>
                 </div>
-                <h2 class="mg-launch__title" id="sk-arc-title">Seven-Shifting Serpent Arena</h2>
+                <h2 class="mg-launch__title" id="sk-arc-title">Unlimited Throwing Simulation</h2>
                 <p class="mg-launch__desc">
-                  Enter a full-screen 3D Primordial Sea &amp; Abyssal Void domain. Toss <strong>Hydro Slimes</strong>, piercing <strong>Tartaglia</strong>, and the <strong>All-Devouring Narwhal</strong> with official v5.7 event GIF animations — or cleave Void Rifts in <strong>Havoc: Ruin Slash</strong>.
+                  Enter a full-screen <strong>real-time 3D Primordial Sea &amp; Abyssal Void</strong> domain. Aim overcharged parabolic arcs to toss <strong>Hydro Slimes</strong>, ricochet <strong>Tartaglia</strong>, and unleash the <strong>All-Devouring Narwhal</strong> with official v5.7 animated GIFs and EN/JP voice lines.
                 </p>
               </div>
 
-              <div class="mg-launch__modes" role="group" aria-label="Choose Skirk Abyssal mode">
+              <div class="mg-launch__modes" role="group" aria-label="Skirk Abyssal trial">
                 <button class="mg-mode-chip" type="button" data-mg-open="skirk" data-mg-mode="throw">
                   <img src="https://static.nanoka.cc/assets/gi/UI_MonsterIcon_Ptahur_Devourer.webp" data-mg-fallback="https://gi.yatta.moe/assets/UI/UI_MonsterIcon_Ptahur_Devourer.png|https://enka.network/ui/UI_AvatarIcon_Tartaglia.png" alt="" referrerpolicy="no-referrer" />
-                  Unlimited Throwing Sim
-                </button>
-                <button class="mg-mode-chip" type="button" data-mg-open="skirk" data-mg-mode="rift">
-                  <img src="https://enka.network/ui/UI_AvatarIcon_SkirkNew.png" data-mg-fallback="https://static.nanoka.cc/assets/gi/UI_AvatarIcon_SkirkNew.webp|https://gi.yatta.moe/assets/UI/UI_AvatarIcon_SkirkNew.png" alt="" referrerpolicy="no-referrer" />
-                  Havoc: Ruin Slash
+                  Unlimited Throwing Simulation &middot; 3D
                 </button>
               </div>
 
               <div class="mg-launch__actions">
                 <button class="mg-play-btn" type="button" data-mg-open="skirk" data-mg-mode="throw">
-                  <span>ENTER ABYSSAL TRIAL &middot; FULL PAGE</span>
+                  <span>PLAY UNLIMITED THROWING SIM &middot; FULL PAGE</span>
                   <span aria-hidden="true">&rarr;</span>
                 </button>
-                <span class="mg-launch__best">TOP SCORE <strong data-mg-best-key="loxdpsy_sk_mg_best_throw,loxdpsy_sk_mg_best_rift">0</strong></span>
+                <span class="mg-launch__best">TOP SCORE <strong data-mg-best-key="loxdpsy_sk_mg_best_throw">0</strong></span>
               </div>
             </div>
 
@@ -8369,19 +8353,19 @@ const CONFIG = {
    ========================================================================== */
 window.__GUNS_VIEWS_BASE = /*GUNS_VIEWS_START*/27/*GUNS_VIEWS_END*/;
 </script>
-<script src="js/sakuga-fx.js?v=61" defer></script>
-<script src="js/core.js?v=61" defer></script>
-<script src="js/skirk-rift.js?v=61" defer></script>
-<script src="js/asta.js?v=61" defer></script>
-<script src="js/chrome.js?v=61" defer></script>
-<script src="js/nitrous.js?v=61" defer></script>
-<script src="js/supabase-config.js?v=61" defer></script>
-<script src="js/mg-supabase.js?v=61" defer></script>
-<script src="js/mg-core.js?v=61" defer></script>
-<script src="js/mg-paimon.js?v=61" defer></script>
-<script src="js/mg-skirk.js?v=61" defer></script>
-<script src="js/mg-asta.js?v=61" defer></script>
-<script src="js/mg-nitrous.js?v=61" defer></script>
+<script src="js/sakuga-fx.js?v=62" defer></script>
+<script src="js/core.js?v=62" defer></script>
+<script src="js/skirk-rift.js?v=62" defer></script>
+<script src="js/asta.js?v=62" defer></script>
+<script src="js/chrome.js?v=62" defer></script>
+<script src="js/nitrous.js?v=62" defer></script>
+<script src="js/supabase-config.js?v=62" defer></script>
+<script src="js/mg-supabase.js?v=62" defer></script>
+<script src="js/mg-core.js?v=62" defer></script>
+<script src="js/mg-paimon.js?v=62" defer></script>
+<script src="js/mg-skirk.js?v=62" defer></script>
+<script src="js/mg-asta.js?v=62" defer></script>
+<script src="js/mg-nitrous.js?v=62" defer></script>
 
 <!-- Custom Per-Page Themed Tooltip (replaces native browser OS title="" popups) -->
 <div id="site-custom-tip" role="tooltip" aria-hidden="true"></div>
@@ -8407,7 +8391,7 @@ window.__GUNS_VIEWS_BASE = /*GUNS_VIEWS_START*/27/*GUNS_VIEWS_END*/;
   <div class="gi-ptr__core" id="gi-ptr-core"></div>
   <div class="gi-ptr__burst" id="gi-ptr-burst"></div>
 </div>
-<script src="js/runtime.js?v=61" defer></script>
-<script src="js/cursor.js?v=61" defer></script>
+<script src="js/runtime.js?v=62" defer></script>
+<script src="js/cursor.js?v=62" defer></script>
 </body>
 </html>

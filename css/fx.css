@@ -2607,64 +2607,58 @@ html[data-page="dontoliver"] #dt-dock .dt-dock__btn {
     background: rgba(164, 126, 62, .16);
   }
 
-  /* ── PR #60: MINIMIZED ICON-ONLY DOCK + ATLAS-COMMERCE HOVER MAGNIFICATION ──
-     When scrolled down (.is-compact) or manually minimized (.is-dock-mini),
-     show crisp ICONS ONLY. Hovering does NOT expand text — ONLY the hovered
-     icon & its immediate neighbours smoothly magnify upward! */
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav.is-compact .gi-subnav__dockbar,
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav.is-dock-mini .gi-subnav__dockbar {
-    gap: 6px;
-    padding: 6px 8px;
+  /* ── PR #62: ALWAYS-MINIMAL ICON-ONLY DOCK + MAGNETIC HOVER MAGNIFICATION ──
+     Locked to the clean icon-only pill at all scroll positions so it never covers
+     page content (e.g. Original Resin Calculator). Hovering smoothly magnifies
+     the hovered icon & neighbours and shows a floating tooltip pill above. */
+  html[data-page="genshin"] nav.gi-subnav#gi-subnav .gi-subnav__dockbar {
+    gap: 6px !important;
+    padding: 6px 8px !important;
   }
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav.is-compact .gi-subnav__dlbl,
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav.is-dock-mini .gi-subnav__dlbl {
+  html[data-page="genshin"] nav.gi-subnav#gi-subnav .gi-subnav__dlbl,
+  html[data-page="genshin"] nav.gi-subnav#gi-subnav .gi-subnav__dockmini,
+  html[data-page="genshin"] nav.gi-subnav#gi-subnav #gi-subnav-mini-btn {
     display: none !important;
   }
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav.is-compact .gi-subnav__dockmenu,
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav.is-compact .gi-subnav__docklink,
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav.is-compact .gi-subnav__dockmini,
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav.is-dock-mini .gi-subnav__dockmenu,
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav.is-dock-mini .gi-subnav__docklink,
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav.is-dock-mini .gi-subnav__dockmini {
+  html[data-page="genshin"] nav.gi-subnav#gi-subnav .gi-subnav__dockbar .gi-subnav__docksep:last-of-type {
+    display: none !important;
+  }
+  html[data-page="genshin"] nav.gi-subnav#gi-subnav .gi-subnav__dockmenu,
+  html[data-page="genshin"] nav.gi-subnav#gi-subnav .gi-subnav__docklink {
     position: relative;
-    width: 38px;
-    height: 38px;
+    width: 38px !important;
+    height: 38px !important;
     padding: 0 !important;
-    justify-content: center;
+    justify-content: center !important;
     transform-origin: center bottom;
     transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background 160ms ease, color 160ms ease, box-shadow 180ms ease;
     will-change: transform;
   }
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav.is-compact .gi-subnav__dico,
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav.is-dock-mini .gi-subnav__dico {
+  html[data-page="genshin"] nav.gi-subnav#gi-subnav .gi-subnav__dico {
     width: 20px;
     height: 20px;
   }
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav.is-compact .gi-subnav__dockmini svg,
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav.is-dock-mini .gi-subnav__dockmini svg {
-    transform: rotate(180deg);
-  }
   /* Magnetic magnification: hovered element scales up smoothly; neighbours lift gently */
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav:is(.is-compact, .is-dock-mini) .gi-subnav__dockbar > :is(a, button):hover,
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav:is(.is-compact, .is-dock-mini) .gi-subnav__dockbar > :is(a, button):focus-visible {
+  html[data-page="genshin"] nav.gi-subnav#gi-subnav .gi-subnav__dockbar > :is(a, button):hover,
+  html[data-page="genshin"] nav.gi-subnav#gi-subnav .gi-subnav__dockbar > :is(a, button):focus-visible {
     transform: translateY(-6px) scale(1.28);
     z-index: 4;
     background: rgba(235, 206, 142, .22);
     color: #fae2a5;
     box-shadow: 0 8px 20px rgba(0, 0, 0, .42), inset 0 0 0 1px rgba(235, 206, 142, .52);
   }
-  html[data-page="genshin"][data-theme="dawn"] nav.gi-subnav#gi-subnav:is(.is-compact, .is-dock-mini) .gi-subnav__dockbar > :is(a, button):hover {
+  html[data-page="genshin"][data-theme="dawn"] nav.gi-subnav#gi-subnav .gi-subnav__dockbar > :is(a, button):hover {
     background: rgba(164, 126, 62, .22);
     color: #4a310a;
     box-shadow: 0 8px 18px rgba(56, 42, 20, .18), inset 0 0 0 1px rgba(164, 126, 62, .55);
   }
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav:is(.is-compact, .is-dock-mini) .gi-subnav__dockbar > :is(a, button):has(+ :is(a, button):hover),
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav:is(.is-compact, .is-dock-mini) .gi-subnav__dockbar > :is(a, button):hover + :is(a, button) {
+  html[data-page="genshin"] nav.gi-subnav#gi-subnav .gi-subnav__dockbar > :is(a, button):has(+ :is(a, button):hover),
+  html[data-page="genshin"] nav.gi-subnav#gi-subnav .gi-subnav__dockbar > :is(a, button):hover + :is(a, button) {
     transform: translateY(-2px) scale(1.11);
     z-index: 2;
   }
-  /* Clean Atlas-style tooltip above hovered minimized icon */
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav:is(.is-compact, .is-dock-mini) [data-tooltip]::after {
+  /* Clean floating tooltip above hovered minimized icon */
+  html[data-page="genshin"] nav.gi-subnav#gi-subnav [data-tooltip]::after {
     content: attr(data-tooltip);
     position: absolute;
     left: 50%;
@@ -2685,12 +2679,12 @@ html[data-page="dontoliver"] #dt-dock .dt-dock__btn {
     box-shadow: 0 6px 18px rgba(0, 0, 0, .42);
     transition: opacity 140ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  html[data-page="genshin"][data-theme="dawn"] nav.gi-subnav#gi-subnav:is(.is-compact, .is-dock-mini) [data-tooltip]::after {
+  html[data-page="genshin"][data-theme="dawn"] nav.gi-subnav#gi-subnav [data-tooltip]::after {
     background: #2b2418;
     color: #fbf7ee;
   }
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav:is(.is-compact, .is-dock-mini) [data-tooltip]:hover::after,
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav:is(.is-compact, .is-dock-mini) [data-tooltip]:focus-visible::after {
+  html[data-page="genshin"] nav.gi-subnav#gi-subnav [data-tooltip]:hover::after,
+  html[data-page="genshin"] nav.gi-subnav#gi-subnav [data-tooltip]:focus-visible::after {
     opacity: 1;
     transform: translateX(-50%) translateY(0) scale(0.78);
   }

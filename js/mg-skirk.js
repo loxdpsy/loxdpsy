@@ -146,16 +146,14 @@
     page: 'skirk',
     theme: 'skirk',
     desktopOnly: false,
-    useThree: false,
-    title: 'Abyssal Trial',
-    subtitle: 'SKIRK · V5.7 UNLIMITED THROWING SIM · OFFICIAL EN/JP VOICE',
+    useThree: true,
+    title: 'Unlimited Throwing Simulation',
+    subtitle: 'SKIRK · V5.7 3D PRIMORDIAL ARENA · OFFICIAL EN/JP VOICE',
     backLabel: 'BACK TO SKIRK',
     loadingLabel: 'TEARING PRIMORDIAL RIFT...',
     backdrop: ART.wallpaper,
     modes: [
-      { id: 'throw',      label: 'Unlimited Throwing Sim', icon: ART.narwhal },
-      { id: 'expedition', label: 'Abyss Expedition',       icon: ART.azurelight },
-      { id: 'rift',       label: 'Havoc: Ruin Slash',      icon: ART.skirkIcon }
+      { id: 'throw', label: 'Unlimited Throwing Sim', icon: ART.narwhal }
     ],
     mount(ctx) {
       const { viewport, threeKit } = ctx;
@@ -165,7 +163,7 @@
         <div class="mg-art-stage" data-s="stage">
           <div class="mg-art-stage__vignette"></div>
         </div>
-        <canvas class="mg-layer-3d" hidden></canvas>
+        <canvas class="mg-layer-3d"></canvas>
         <canvas class="mg-layer-fx"></canvas>
         <div class="mg-layer-billboards"></div>
         <div class="mg-layer-ui">
@@ -387,8 +385,8 @@
         const p2 = new THREE.PointLight(0xa855f7, 7.5, 60); p2.position.set(10, 8, -12); scene.add(p2);
 
         seaMesh = new THREE.Mesh(
-          new THREE.PlaneGeometry(92, 92, 16, 16),
-          new THREE.MeshStandardMaterial({ color: 0x071330, emissive: 0x091c44, roughness: 0.14, metalness: 0.92 })
+          new THREE.PlaneGeometry(92, 92, 20, 20),
+          new THREE.MeshStandardMaterial({ color: 0x071330, emissive: 0x0b2152, emissiveIntensity: 0.9, roughness: 0.12, metalness: 0.94, transparent: true, opacity: 0.84 })
         );
         seaMesh.rotation.x = -Math.PI / 2;
         seaMesh.position.set(0, -3.2, -16);
@@ -513,7 +511,7 @@
 
       // ── Combat & Movement State ────────────────────────────────────────────
       let W = 1280, H = 720;
-      let mode = ctx.mode || 'throw';
+      let mode = 'throw';
       let running = false, destroyed = false, rafId = 0;
       let lastTs = performance.now(), elapsed = 0;
 
@@ -1329,18 +1327,14 @@
         h.style.cssText = 'margin:0;font-size:clamp(1.38rem,2.4vw,1.95rem);color:#eef8ff;letter-spacing:.02em';
         h.textContent = endSummary
           ? `${endSummary.banner} · ${Math.round(score).toLocaleString()} PTS`
-          : (mode === 'throw' ? 'Unlimited Throwing Simulation' : (mode === 'expedition' ? 'Abyss Expedition · Skirk & Childe' : 'Havoc: Ruin — Void Slash'));
+          : 'Unlimited Throwing Simulation';
         panelEl.appendChild(h);
 
         const p = document.createElement('p');
         p.style.cssText = 'margin:0;max-width:58ch;font-size:12px;line-height:1.48;color:#cfe7fb';
         p.textContent = endSummary
           ? `${endSummary.detail} · Best: ${best.toLocaleString()} · Toggle EN/JP voice anytime in the top bar.`
-          : (mode === 'throw'
-            ? 'Official v5.7 Event Edition: Hold & drag for a dotted parabolic arc + overcharged impact blast ring! Tartaglia ricochet-bounces between foes, Narwhal unleashes a secondary void chain wave, and your MVP throwable is crowned on the D–S result plate.'
-            : (mode === 'expedition'
-              ? 'Classic side-scrolling Abyss exploration! Traverse Deep Rift Shelf, Primordial Tide, Sunken Constellation & Narwhal Maw alongside Tartaglia. Slash with Azurelight, double-jump Primordial currents, collect 12 Void Crystals & sever the Abyss Herald Sovereign.'
-              : 'Glide across the 3D Primordial Sea and Void-Slash waves of Rifthounds and Abyss Heralds. Absorb spinning 3D Void Rifts with SHIFT or [C] Abyssal Lance to charge [Q] Havoc: Ruin.'));
+          : 'Official v5.7 Event Simulation in real-time 3D: Hold & drag to aim your parabolic arc & blast ring (overcharge for +35% DMG). Toss Hydro Slimes, ricochet Tartaglia between foes, and unleash the All-Devouring Narwhal wave to earn your D–S Rank result plate.';
         panelEl.appendChild(p);
 
         if (endSummary && mode === 'throw') {
@@ -2187,7 +2181,7 @@
               }
             }
 
-            // Live v5.7 e20250620skk parabolic dashed trajectory arc + dotted pulsating impact blast ring!
+            // Live v5.7 parabolic dashed trajectory arc + dotted pulsating impact blast ring!
             if (mode === 'throw' && dragging) {
               const spec = SUPPORTS[activeSup] || SUPPORTS.slime;
               const over = throwCharge >= 0.45;
@@ -2320,13 +2314,21 @@
       rafId = requestAnimationFrame(tick);
 
       return {
-        setMode(next) {
-          mode = next;
+        setMode() {
+          mode = 'throw';
           running = false;
           clearEntities();
           configureModeChrome();
           syncHud();
           renderStartPanel();
+        },
+        onEscape() {
+          if (running) {
+            running = false;
+            renderStartPanel({ banner: 'PAUSED', detail: `Score: ${Math.round(score).toLocaleString()}` });
+            return true;
+          }
+          return false;
         },
         pause() {
           if (running) {
