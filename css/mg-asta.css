@@ -460,6 +460,44 @@
   text-shadow: 0 0 44px #ff1e26, 0 6px 0 #700004;
 }
 
+/* PR #59: Floating equipped official Anti-Magic Sword + Dark Triad / Devil spell crests */
+.mg-bc-pips {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.mg-bc-held-sword {
+  position: absolute;
+  width: clamp(68px, 10vw, 118px);
+  height: clamp(68px, 10vw, 118px);
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 12;
+  filter: drop-shadow(0 0 18px rgba(255, 42, 48, .85)) drop-shadow(0 10px 18px rgba(0, 0, 0, .75));
+  transition: left .12s cubic-bezier(.16, 1, .3, 1), transform .12s cubic-bezier(.16, 1, .3, 1);
+}
+.mg-bc-spell-crest {
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2.5px solid var(--sp-col, #ff4d52);
+  box-shadow: 0 0 22px var(--sp-col, #ff4d52), inset 0 0 12px rgba(0, 0, 0, .65);
+  background: radial-gradient(circle, rgba(20, 4, 10, .82), rgba(5, 1, 3, .95));
+  pointer-events: none;
+}
+.mg-bc-spell-crest img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  display: block;
+}
+.mg-bc-spell-crest.is-reflected {
+  border-color: #ff1e26;
+  filter: saturate(1.4) contrast(1.3) hue-rotate(-14deg);
+  box-shadow: 0 0 32px #ff1e26;
+}
+
 @media (max-width: 640px) {
   .mg-bc-swords { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mg-bc-held-sword { width: 58px; height: 58px; }
 }

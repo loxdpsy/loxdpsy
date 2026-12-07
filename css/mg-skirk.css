@@ -219,22 +219,23 @@
 .mg-sk-supports {
   position: absolute;
   left: 50%;
-  bottom: 48px;
+  bottom: 92px;
   transform: translateX(-50%);
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   z-index: 16;
   flex-wrap: wrap;
   justify-content: center;
+  max-width: calc(100vw - 24px);
 }
 .mg-sk-supports[hidden] { display: none !important; }
 .mg-sk-sup {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 7px 14px 7px 7px;
-  border-radius: 16px;
+  gap: 9px;
+  padding: 5px 12px 5px 6px;
+  border-radius: 14px;
   border: 1.5px solid rgba(148, 197, 255, .28);
   background: rgba(7, 11, 28, .92);
   color: #e6f4ff;
@@ -243,63 +244,211 @@
   transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease, opacity .16s ease;
 }
 .mg-sk-sup img {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 10px;
   object-fit: cover;
-  border: 1px solid rgba(255, 255, 255, .18);
-  background: #0d1633;
+  object-position: center 22%;
+  border: 1px solid rgba(255, 255, 255, .2);
+  background: radial-gradient(circle at 50% 45%, #16305e 0%, #090e24 100%);
+  flex: none;
 }
 .mg-sk-sup strong {
   display: block;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 800;
   line-height: 1.15;
 }
 .mg-sk-sup small {
   display: block;
   font-family: var(--mono, ui-monospace, monospace);
-  font-size: 9.5px;
-  opacity: .75;
+  font-size: 9px;
+  letter-spacing: .04em;
+  opacity: .78;
+  margin-top: 2px;
 }
-.mg-sk-sup:hover:not(:disabled) { transform: translateY(-3px); border-color: rgba(125, 211, 252, .72); }
+.mg-sk-sup:hover:not(:disabled) { transform: translateY(-2px); border-color: rgba(125, 211, 252, .72); }
 .mg-sk-sup.is-active {
   border-color: #7dd3fc;
-  background: linear-gradient(135deg, rgba(24, 48, 92, .92), rgba(48, 28, 86, .92));
-  box-shadow: 0 0 26px rgba(125, 211, 252, .45);
+  background: linear-gradient(135deg, rgba(24, 48, 92, .94), rgba(48, 28, 86, .94));
+  box-shadow: 0 0 22px rgba(125, 211, 252, .45);
 }
 .mg-sk-sup.is-narwhal-ready {
   border-color: #c084fc;
-  box-shadow: 0 0 28px rgba(192, 132, 252, .55);
+  box-shadow: 0 0 24px rgba(192, 132, 252, .52);
 }
 .mg-sk-sup:disabled { opacity: .45; cursor: not-allowed; }
 
-/* Official v5.7 animated GIF cards inside start panel */
-.mg-sk-gif-grid {
+/* Official v5.7 compact 3-column animated GIF / 3D Archive preview cards (fixes vertical overflow!) */
+.mg-sk-gif-grid,
+.mg-sk-preview-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   width: 100%;
+  margin: 4px 0;
 }
-.mg-sk-gif-card {
+.mg-sk-gif-card,
+.mg-sk-preview {
   position: relative;
-  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
   overflow: hidden;
-  border: 1px solid rgba(125, 211, 252, .28);
-  background: rgba(8, 12, 30, .78);
+  border: 1px solid rgba(125, 211, 252, .32);
+  background: linear-gradient(180deg, rgba(16, 26, 58, .88) 0%, rgba(7, 10, 26, .95) 100%);
   text-align: left;
+  min-width: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
 }
-.mg-sk-gif-card img {
+.mg-sk-gif-card__media {
+  position: relative;
+  width: 100%;
+  height: 104px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, .22) 0%, rgba(15, 23, 52, .92) 72%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mg-sk-gif-card img,
+.mg-sk-preview img {
   display: block;
   width: 100%;
-  height: 78px;
+  height: 100%;
+  max-height: 104px;
+  object-fit: cover;
+  object-position: center 24%;
+}
+.mg-sk-gif-card.is-contain img {
+  object-fit: contain;
+  padding: 6px;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .55)) drop-shadow(0 0 12px rgba(56, 189, 248, .32));
+}
+.mg-sk-gif-card__body,
+.mg-sk-gif-card > div:last-child,
+.mg-sk-preview > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 10px 9px;
+}
+.mg-sk-gif-card strong,
+.mg-sk-preview strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  color: #f0f9ff;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mg-sk-gif-card small,
+.mg-sk-preview small {
+  display: block;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  letter-spacing: .05em;
+  color: #93c5fd;
+  line-height: 1.25;
+}
+
+/* Official in-game Skirk animated talent GIF cut-in flash on [E] / [C] / [Q] */
+.mg-sk-cutin {
+  position: absolute;
+  right: 18px;
+  top: 72px;
+  width: clamp(190px, 24vw, 310px);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid rgba(125, 211, 252, .72);
+  background: rgba(5, 9, 24, .95);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, .72), 0 0 32px rgba(168, 85, 247, .42);
+  pointer-events: none;
+  z-index: 26;
+  opacity: 0;
+  transform: translateX(32px) scale(.94);
+  transition: opacity .2s ease, transform .28s cubic-bezier(.16, 1, .3, 1);
+}
+.mg-sk-cutin.is-show {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+.mg-sk-cutin img {
+  display: block;
+  width: 100%;
+  height: 118px;
   object-fit: cover;
 }
-.mg-sk-gif-card div {
-  padding: 6px 8px;
+.mg-sk-cutin span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  font-family: var(--mono, monospace);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  color: #e0f2fe;
+  background: linear-gradient(90deg, rgba(14, 29, 66, .95), rgba(46, 20, 78, .95));
 }
-.mg-sk-gif-card strong { display: block; font-size: 11px; color: #f0f9ff; }
-.mg-sk-gif-card small { display: block; font-size: 9.5px; color: #93c5fd; }
+
+/* Round glossy framing for enemy/slime sprites (eliminates flat bottom portrait crops!) */
+.mg-sk-orb-wrap {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  background: radial-gradient(circle at 38% 30%, rgba(186, 230, 253, .28) 0%, rgba(14, 24, 54, .18) 62%, transparent 74%);
+  overflow: hidden;
+}
+.mg-sk-orb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+/* Skirk's signature 5-star weapon Azurelight orbiting beside her */
+.mg-sk-weapon {
+  position: absolute;
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 10;
+  filter: drop-shadow(0 0 18px rgba(125, 211, 252, .8));
+  will-change: transform, left, bottom;
+}
+
+/* Wave indicator badge */
+.mg-sk-wave {
+  position: absolute;
+  left: 50%;
+  top: 124px;
+  transform: translateX(-50%) scale(.92);
+  padding: 5px 16px;
+  border-radius: 999px;
+  font-family: var(--mono, monospace);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .18em;
+  color: #fef08a;
+  background: rgba(8, 13, 32, .9);
+  border: 1px solid rgba(250, 204, 21, .55);
+  pointer-events: none;
+  z-index: 25;
+  opacity: 0;
+  transition: opacity .22s ease, transform .22s ease;
+}
+.mg-sk-wave.is-show {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
 
 /* Subtlety Burst Button */
 .mg-sk-burst {
@@ -329,8 +478,14 @@
 }
 
 @media (max-width: 640px) {
-  .mg-sk-caster, .mg-skirk-caster { height: 170px; opacity: .7; }
-  .mg-sk-gif-grid { grid-template-columns: 1fr; }
-  .mg-sk-gif-card { display: grid; grid-template-columns: 96px 1fr; align-items: center; }
-  .mg-sk-gif-card img { height: 58px; }
+  .mg-sk-caster, .mg-skirk-caster { height: 155px; opacity: .74; }
+  .mg-sk-weapon { width: 52px; height: 52px; }
+  .mg-sk-gif-grid,
+  .mg-sk-preview-grid { grid-template-columns: 1fr; }
+  .mg-sk-gif-card,
+  .mg-sk-preview { display: grid; grid-template-columns: 96px 1fr; align-items: center; }
+  .mg-sk-gif-card__media,
+  .mg-sk-gif-card img,
+  .mg-sk-preview img { height: 64px; max-height: 64px; }
+  .mg-sk-cutin { display: none; }
 }
