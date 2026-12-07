@@ -1,5 +1,5 @@
 /* GENERATED FILE — do not edit by hand.
- * Source of truth: js/nitrous/p01..p25.js
+ * Source of truth: js/nitrous/p01..p26.js
  * Rebuild with: node scripts/build-nitrous-bundle.js
  * This bundle is only the offline fallback for js/mg-nitrous-entry.js.
  */
@@ -6871,11 +6871,11 @@
     g.add(body);
 
     // headband: half torus, squashed to an arc
-    const band = mesh(THREE, new THREE.TorusGeometry(0.088, 0.0085, 10, 40, Math.PI * 1.06), M.dark, 0, 0.075, 0);
+    const band = mesh(THREE, new THREE.TorusGeometry(0.092, 0.011, 10, 40, Math.PI * 1.06), M.dark, 0, 0.075, 0);
     band.rotation.z = -0.03;
     body.add(band);
     // padded strip on the inside of the band
-    const pad = mesh(THREE, new THREE.TorusGeometry(0.079, 0.006, 8, 32, Math.PI * 0.62), M.rubber, 0, 0.075, 0);
+    const pad = mesh(THREE, new THREE.TorusGeometry(0.079, 0.0075, 8, 32, Math.PI * 0.62), M.rubber, 0, 0.075, 0);
     pad.rotation.z = Math.PI * 0.19;
     body.add(pad);
 
@@ -6883,16 +6883,16 @@
     [-1, 1].forEach((s) => {
       const yoke = mesh(THREE, new THREE.BoxGeometry(0.012, 0.05, 0.012), M.alu, s * 0.084, 0.045, 0);
       body.add(yoke);
-      const cup = mesh(THREE, new THREE.CylinderGeometry(0.043, 0.043, 0.028, 28), s > 0 ? M.paint : M.dark,
+      const cup = mesh(THREE, new THREE.CylinderGeometry(0.051, 0.051, 0.034, 28), s > 0 ? M.paint : M.dark,
         s * 0.088, 0.012, 0);
       cup.rotation.z = Math.PI / 2;
       body.add(cup);
       // foam ring, so the cup has an edge rather than a flat disc
-      const ring = mesh(THREE, new THREE.TorusGeometry(0.036, 0.009, 10, 26), M.rubber, s * 0.1, 0.012, 0);
+      const ring = mesh(THREE, new THREE.TorusGeometry(0.043, 0.010, 10, 26), M.rubber, s * 0.1, 0.012, 0);
       ring.rotation.y = Math.PI / 2;
       body.add(ring);
       // the red accent ring the campaign uses everywhere
-      const acc = mesh(THREE, new THREE.TorusGeometry(0.043, 0.0022, 8, 30), M.accent, s * 0.118, 0.012, 0);
+      const acc = mesh(THREE, new THREE.TorusGeometry(0.051, 0.0024, 8, 30), M.accent, s * 0.118, 0.012, 0);
       acc.rotation.y = Math.PI / 2;
       body.add(acc);
     });
@@ -7134,55 +7134,94 @@
   }
 
   /* ── JACKET ───────────────────────────────────────────────────────────
-   * Hung on a wall hook: shoulders wide, sleeves hanging, hem loose. Made
-   * from a lathe-free lofted shell so it drapes instead of reading as a box. */
+   * A hung jacket is a lofted shell, not a lathe: narrow at the hem, flaring
+   * at the waist, widest across the shoulders, then cut in for the neck. The
+   * first attempt used a cylinder taper and rendered as a ceramic vase, which
+   * is exactly what a radially symmetric profile looks like.
+   *
+   * Stations are (height, half-width, half-depth) in metres, hem first. */
+  const JACKET_PROFILE = [
+    [0.00, 0.188, 0.104],   // hem, hanging loose
+    [0.14, 0.178, 0.098],
+    [0.34, 0.180, 0.096],   // waist, pulled in by the belt
+    [0.50, 0.212, 0.110],   // chest
+    [0.605, 0.252, 0.122],  // shoulders: widest point
+    [0.655, 0.198, 0.100],  // collar step
+    [0.675, 0.120, 0.082]   // neck opening
+  ];
+
+  function jacketShell(THREE) {
+    const SEG = 22;
+    const positions = [];
+    const indices = [];
+    JACKET_PROFILE.forEach(([y, rx, rz], si) => {
+      for (let i = 0; i <= SEG; i++) {
+        const a = (i / SEG) * Math.PI * 2;
+        // slight front/back asymmetry: a jacket hangs fuller at the back
+        const back = 1 + 0.07 * Math.max(0, -Math.sin(a));
+        positions.push(Math.cos(a) * rx, y, Math.sin(a) * rz * back);
+      }
+    });
+    const row = SEG + 1;
+    for (let s0 = 0; s0 < JACKET_PROFILE.length - 1; s0++) {
+      for (let i = 0; i < SEG; i++) {
+        const a = s0 * row + i, b = a + 1, c = a + row, d = c + 1;
+        indices.push(a, c, b, b, c, d);
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geo.setIndex(indices);
+    geo.computeVertexNormals();
+    return geo;
+  }
+
   function buildJacket(THREE) {
     const M = mats(THREE);
     const g = new THREE.Group();
     g.name = 'proc-jacket';
 
-    // torso: a tapered, slightly flattened shell
-    const torsoGeo = new THREE.CylinderGeometry(0.19, 0.24, 0.62, 20, 5, true);
-    const pos = torsoGeo.attributes.position;
-    for (let i = 0; i < pos.count; i++) {
-      const y = pos.getY(i);
-      const t = (y + 0.31) / 0.62;                     // 0 hem .. 1 collar
-      const flare = 1 + 0.1 * Math.sin(t * Math.PI);
-      pos.setX(i, pos.getX(i) * 0.72 * flare);
-      pos.setZ(i, pos.getZ(i) * flare * (0.78 + 0.3 * t));
-    }
-    torsoGeo.computeVertexNormals();
-    const torso = new THREE.Mesh(torsoGeo, M.jacket);
-    torso.position.y = 0.31;
-    torso.castShadow = true; torso.receiveShadow = true;
+    const torso = shadowed(new THREE.Mesh(jacketShell(THREE), M.jacket));
+    torso.material.side = THREE.DoubleSide;      // seen against the wall, inside matters
     g.add(torso);
 
-    // collar
-    const collar = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.028, 8, 22), M.jacket));
-    collar.position.y = 0.62;
-    collar.rotation.x = Math.PI / 2;
-    collar.scale.set(1.25, 1, 1);
+    // collar: a short flared band standing up off the neck opening
+    const collar = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.122, 0.140, 0.035, 20, 1, true), M.jacket));
+    collar.material.side = THREE.DoubleSide;
+    collar.position.y = 0.692;
     g.add(collar);
 
-    // sleeves: two tapered tubes angled out and down
+    // sleeves: tapered tubes from the shoulder seam, angled out then down
     [-1, 1].forEach((s) => {
       const curve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(s * 0.135, 0.585, 0.01),
-        new THREE.Vector3(s * 0.215, 0.44, 0.02),
-        new THREE.Vector3(s * 0.225, 0.26, 0.045),
-        new THREE.Vector3(s * 0.21, 0.10, 0.055)
+        new THREE.Vector3(s * 0.228, 0.588, 0.012),
+        new THREE.Vector3(s * 0.262, 0.45, 0.018),
+        new THREE.Vector3(s * 0.268, 0.27, 0.038),
+        new THREE.Vector3(s * 0.252, 0.10, 0.05)
       ]);
-      g.add(shadowed(new THREE.Mesh(new THREE.TubeGeometry(curve, 14, 0.062, 10, false), M.jacket)));
-      // cuff
-      const cuff = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.058, 0.035, 14), M.jacket));
-      cuff.position.set(s * 0.21, 0.09, 0.056);
+      g.add(shadowed(new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.057, 10, false), M.jacket)));
+      const cuff = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.054, 0.05, 0.04, 14), M.jacket));
+      cuff.position.set(s * 0.252, 0.085, 0.05);
       g.add(cuff);
+      // shoulder seam, so the sleeve does not look welded on
+      const seam = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.006, 6, 14, Math.PI), M.jacket));
+      seam.position.set(s * 0.224, 0.588, 0.010);
+      seam.rotation.set(0, Math.PI / 2, s > 0 ? -0.2 : Math.PI + 0.2);
+      g.add(seam);
     });
 
+    // zip line down the front, + the campaign stripe across the chest
+    const zip = shadowed(new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.62, 0.006), M.paint));
+    zip.position.set(0, 0.35, 0.108);
+    g.add(zip);
+    const stripe = shadowed(new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.035, 0.006), M.accent));
+    stripe.position.set(0, 0.50, 0.113);
+    g.add(stripe);
+
     // wall plate + hook this hangs from
-    g.add(box(THREE, 0.11, 0.16, 0.014, M.paint, 0, 0.66, -0.13));
+    g.add(box(THREE, 0.09, 0.13, 0.014, M.paint, 0, 0.50, -0.142));
     const hook = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.028, 0.007, 8, 16, Math.PI * 1.2), M.steel));
-    hook.position.set(0, 0.665, -0.105);
+    hook.position.set(0, 0.505, -0.12);
     hook.rotation.y = Math.PI / 2;
     g.add(hook);
 
@@ -7214,4 +7253,310 @@
     }
     return prevBuild(id);
   };
+})();
+(function () {
+  'use strict';
+
+  function THREEKIT() {
+    const k = window.__NITROUS_THREE_KIT || window.__nitrousThree || null;
+    return k && k.THREE ? k.THREE : null;
+  }
+
+  /* Deterministic noise: xorshift, so screenshots are reproducible. */
+  function rng(seed) {
+    let s = seed >>> 0 || 1;
+    return function () {
+      s ^= s << 13; s >>>= 0;
+      s ^= s >>> 17;
+      s ^= s << 5; s >>>= 0;
+      return s / 4294967296;
+    };
+  }
+
+  /* Stable per-(column,row) value in 0..1. Integer-mixed so neighbouring
+     blocks do not share a tone. */
+  function blockRand(cx, ry) {
+    let h = (cx * 374761393 + ry * 668265263) | 0;
+    h = (h ^ (h >>> 13)) * 1274126177 | 0;
+    h = (h ^ (h >>> 16)) >>> 0;
+    return h / 4294967296;
+  }
+
+  function canvasOf(w, h) {
+    const cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    return { cv, g: cv.getContext('2d') };
+  }
+
+  function finish(THREE, cv, repeat) {
+    const t = new THREE.CanvasTexture(cv);
+    if (THREE.SRGBColorSpace) t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    if (repeat) t.repeat.set(repeat[0], repeat[1]);
+    t.anisotropy = window.__NITROUS_MAX_ANISO || 8;
+    return t;
+  }
+
+  /* Speckle: the single most useful trick for making a flat colour read as
+     concrete. Hundreds of tiny low-alpha dots, no per-pixel loop. */
+  function speckle(g, w, h, n, seed, alpha) {
+    const r = rng(seed);
+    for (let i = 0; i < n; i++) {
+      const x = r() * w, y = r() * h;
+      const s = 0.5 + r() * 2.2;
+      const dark = r() > 0.45;
+      g.fillStyle = dark ? 'rgba(0,0,0,' + (alpha * (0.5 + r())).toFixed(3) + ')'
+                         : 'rgba(255,255,255,' + (alpha * (0.4 + r() * 0.7)).toFixed(3) + ')';
+      g.beginPath(); g.arc(x, y, s, 0, Math.PI * 2); g.fill();
+    }
+  }
+
+  /* ── FLOOR ────────────────────────────────────────────────────────────
+   * Polished concrete slab: 4 m tiles of aggregate, saw-cut joints on the
+   * tile edges, a few tyre scuffs and a faint oil bloom near the door. */
+  function floorTex(THREE, repeat) {
+    const { cv, g } = canvasOf(512, 512);
+    g.fillStyle = '#cfd0cb'; g.fillRect(0, 0, 512, 512);
+    // broad tonal patches, so it is not uniform
+    const r = rng(0x1234);
+    for (let i = 0; i < 26; i++) {
+      const x = r() * 512, y = r() * 512, rad = 40 + r() * 130;
+      const grd = g.createRadialGradient(x, y, 0, x, y, rad);
+      const dark = r() > 0.5;
+      grd.addColorStop(0, dark ? 'rgba(90,92,90,0.055)' : 'rgba(255,255,255,0.07)');
+      grd.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = grd; g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+    }
+    speckle(g, 512, 512, 2600, 0xbeef, 0.10);
+    // aggregate: slightly larger pale flecks
+    for (let i = 0; i < 300; i++) {
+      const x = r() * 512, y = r() * 512, s = 0.8 + r() * 1.8;
+      g.fillStyle = 'rgba(255,255,255,' + (0.10 + r() * 0.12).toFixed(2) + ')';
+      g.beginPath(); g.arc(x, y, s, 0, Math.PI * 2); g.fill();
+    }
+    // saw-cut joints along the tile edges
+    g.strokeStyle = 'rgba(120,122,120,0.55)'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(0, 1.5); g.lineTo(512, 1.5); g.stroke();
+    g.beginPath(); g.moveTo(1.5, 0); g.lineTo(1.5, 512); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(0, 3.5); g.lineTo(512, 3.5); g.stroke();
+    // a couple of hairline cracks
+    g.strokeStyle = 'rgba(110,112,110,0.30)'; g.lineWidth = 1.2;
+    for (let i = 0; i < 3; i++) {
+      let x = r() * 512, y = r() * 512;
+      g.beginPath(); g.moveTo(x, y);
+      for (let k = 0; k < 9; k++) {
+        x += (r() - 0.5) * 46; y += (r() - 0.5) * 46;
+        g.lineTo(x, y);
+      }
+      g.stroke();
+    }
+    return finish(THREE, cv, repeat);
+  }
+
+  /* ── WALLS ────────────────────────────────────────────────────────────
+   * Painted blockwork: 200 mm courses, running bond, a slightly cooler paint
+   * on the lower band and a grimy gradient at the bottom where the bay floor
+   * gets washed. */
+  function wallTex(THREE, repeat) {
+    const { cv, g } = canvasOf(512, 512);
+    g.fillStyle = '#e2e1dc'; g.fillRect(0, 0, 512, 512);
+    const rows = 8, colW = 128, rowH = 512 / rows;
+    for (let ry = 0; ry < rows; ry++) {
+      const offset = (ry % 2) * (colW / 2);
+      for (let cx = -1; cx < 512 / colW + 1; cx++) {
+        const x = cx * colW + offset, y = ry * rowH;
+        // Per-block tone. A sin() hash keyed on cx/ry correlates along the
+        // rows and reads as a chessboard; the seeded PRNG does not.
+        const v = blockRand(cx + 1, ry);
+        g.fillStyle = 'rgba(' + (203 + (v * 14 | 0)) + ',' + (203 + (v * 14 | 0)) + ',' + (198 + (v * 13 | 0)) + ',0.52)';
+        g.fillRect(x + 2, y + 2, colW - 4, rowH - 4);
+      }
+    }
+    // mortar lines
+    g.strokeStyle = 'rgba(150,150,146,0.45)'; g.lineWidth = 2.5;
+    for (let ry = 0; ry <= rows; ry++) {
+      g.beginPath(); g.moveTo(0, ry * rowH); g.lineTo(512, ry * rowH); g.stroke();
+    }
+    for (let ry = 0; ry < rows; ry++) {
+      const offset = (ry % 2) * (colW / 2);
+      for (let cx = 0; cx <= 512 / colW; cx++) {
+        const x = cx * colW + offset;
+        g.beginPath(); g.moveTo(x, ry * rowH); g.lineTo(x, (ry + 1) * rowH); g.stroke();
+      }
+    }
+    speckle(g, 512, 512, 1500, 0x5eed, 0.05);
+    // paint roller texture: faint horizontal clouds
+    for (let i = 0; i < 60; i++) {
+      const y = rng(0x77 + i)() * 512;
+      g.strokeStyle = 'rgba(255,255,255,' + (0.03 + rng(i)() * 0.05).toFixed(2) + ')';
+      g.lineWidth = 6 + rng(i * 3)() * 14;
+      g.beginPath(); g.moveTo(0, y); g.lineTo(512, y + (rng(i * 7)() - 0.5) * 8); g.stroke();
+    }
+    return finish(THREE, cv, repeat);
+  }
+
+  /* ── CEILING ──────────────────────────────────────────────────────────
+   * Painted corrugated decking: repeating ridges with a light falloff, and
+   * the occasional fixing bolt. */
+  function ceilingTex(THREE, repeat) {
+    const { cv, g } = canvasOf(256, 256);
+    g.fillStyle = '#d6d7d3'; g.fillRect(0, 0, 256, 256);
+    for (let x = 0; x < 256; x += 32) {
+      const grd = g.createLinearGradient(x, 0, x + 32, 0);
+      grd.addColorStop(0, 'rgba(120,122,120,0.30)');
+      grd.addColorStop(0.35, 'rgba(255,255,255,0.22)');
+      grd.addColorStop(0.62, 'rgba(255,255,255,0.05)');
+      grd.addColorStop(1, 'rgba(120,122,120,0.30)');
+      g.fillStyle = grd; g.fillRect(x, 0, 32, 256);
+    }
+    g.fillStyle = 'rgba(110,112,110,0.5)';
+    for (let y = 16; y < 256; y += 64) {
+      for (let x = 16; x < 256; x += 64) {
+        g.beginPath(); g.arc(x, y, 2.4, 0, Math.PI * 2); g.fill();
+      }
+    }
+    speckle(g, 256, 256, 500, 0xce11, 0.05);
+    return finish(THREE, cv, repeat);
+  }
+
+  /* ── SHUTTER ──────────────────────────────────────────────────────────
+   * Galvanised roller shutter: horizontal slats with a highlight along each
+   * lip, so the big front wall is not a blank card. */
+  function shutterTex(THREE, repeat) {
+    const { cv, g } = canvasOf(256, 256);
+    g.fillStyle = '#c6c8c4'; g.fillRect(0, 0, 256, 256);
+    const slat = 256 / 8;
+    for (let i = 0; i < 8; i++) {
+      const y = i * slat;
+      const grd = g.createLinearGradient(0, y, 0, y + slat);
+      grd.addColorStop(0, 'rgba(255,255,255,0.32)');
+      grd.addColorStop(0.28, 'rgba(255,255,255,0.06)');
+      grd.addColorStop(0.72, 'rgba(120,124,122,0.10)');
+      grd.addColorStop(1, 'rgba(80,84,82,0.42)');
+      g.fillStyle = grd; g.fillRect(0, y, 256, slat);
+    }
+    speckle(g, 256, 256, 420, 0x5a17, 0.05);
+    return finish(THREE, cv, repeat);
+  }
+
+  /* ── APPLICATION ──────────────────────────────────────────────────── */
+  let applied = false;
+
+  function findFloor(garage) {
+    let best = null, bestArea = 0;
+    garage.traverse((o) => {
+      if (!o.isMesh || !o.geometry) return;
+      const t = o.geometry.type;
+      if (t !== 'CircleGeometry' && t !== 'Circle' && t !== 'PlaneGeometry' && t !== 'Plane') return;
+      if (!o.geometry.parameters) return;
+      const p = o.geometry.parameters;
+      const w = p.radius !== undefined ? p.radius * 2 : (p.width || 0);
+      const d = p.radius !== undefined ? p.radius * 2 : (p.height || 0);
+      const area = w * d;
+      // horizontal only: the slab is rotated flat
+      if (Math.abs(o.rotation.x) < 1.2) return;
+      if (area > bestArea) { bestArea = area; best = o; }
+    });
+    return best;
+  }
+
+  function retile(mat, map, repeatU, repeatV) {
+    if (!mat || !map) return;
+    map.repeat.set(repeatU, repeatV);
+    map.needsUpdate = true;
+    // Keep the base colour but let the texture carry the detail: multiplying a
+    // dark paint colour over a mid-grey map crushes the contrast away.
+    mat.color.setHex(0xffffff);
+    mat.map = map;
+    mat.roughness = Math.max(0.35, Math.min(0.95, mat.roughness || 0.6));
+    mat.needsUpdate = true;
+  }
+
+  function apply() {
+    const THREE = THREEKIT();
+    const garage = window.__nitrousGarage;
+    if (!THREE || !garage || applied) return false;
+
+    // ── slab ──────────────────────────────────────────────────────────
+    const floor = findFloor(garage);
+    if (floor) {
+      const r = floor.geometry.parameters.radius || 30;
+      // one texture tile per 4 m, so the saw cuts land on a real grid
+      const rep = Math.max(1, Math.round((r * 2) / 4));
+      retile(floor.material, floorTex(THREE, [rep, rep]), rep, rep);
+    }
+
+    // ── shell walls + ceiling, by name, from p17 ──────────────────────
+    const shell = garage.getObjectByName('nitrous-garage-shell');
+    let walls = 0, ceilings = 0;
+    if (shell) {
+      const wTex = wallTex(THREE, [1, 1]);
+      const cTex = ceilingTex(THREE, [1, 1]);
+      shell.traverse((o) => {
+        if (!o.isMesh || !o.geometry) return;
+        const params = o.geometry.parameters || {};
+        const isBox = o.geometry.type === 'BoxGeometry';
+        if (!isBox) return;
+        const h = params.height || 0, w = params.width || 0, d = params.depth || 0;
+        // Tall + thin *and long* = a wall panel. The length test matters: the
+        // mezzanine's 4.1 m support legs are also tall and thin, but square in
+        // plan, and blockwork on a steel leg looks like a bug.
+        if (h > 1.2 && Math.min(w, d) < 0.7 && Math.max(w, d) > 2.0) {
+          const t = wTex.clone();
+          t.needsUpdate = true;
+          t.repeat.set(Math.max(1, Math.round(Math.max(w, d) / 2.4)), Math.max(1, Math.round(h / 2.4)));
+          o.material = new THREE.MeshStandardMaterial({
+            map: t, color: 0xffffff, roughness: 0.88, metalness: 0.02
+          });
+          walls++;
+          return;
+        }
+        // wide + thin + high up = ceiling panel
+        if (o.position.y > 6 && Math.min(h, w, d) < 1.0) {
+          const t = cTex.clone();
+          t.needsUpdate = true;
+          t.repeat.set(Math.max(1, Math.round(Math.max(w, d) / 2)), 1);
+          o.material = new THREE.MeshStandardMaterial({
+            map: t, color: 0xffffff, roughness: 0.72, metalness: 0.18
+          });
+          ceilings++;
+        }
+      });
+    }
+
+    // ── roller shutter: the slat group from p17 ───────────────────────
+    let slats = 0;
+    const sTex = shutterTex(THREE, [4, 3]);
+    garage.traverse((o) => {
+      if (!o.isMesh || !o.geometry || o.geometry.type !== 'BoxGeometry') return;
+      const p = o.geometry.parameters || {};
+      // shutter slats are wide, shallow and very thin
+      if (p.width > 8 && p.height < 0.4 && p.depth < 0.1) {
+        retile(o.material, sTex.clone(), 4, 1);
+        slats++;
+      }
+    });
+
+    applied = true;
+    window.__nitrousSurfaceReport = { floor: !!floor, walls, ceilings, slats };
+    console.info('[nitrous] garage surfaces textured:', window.__nitrousSurfaceReport);
+    return true;
+  }
+
+  /* Re-apply when the bay is re-entered; textures are cached so this is cheap. */
+  function boot(tries) {
+    if (apply()) return;
+    if ((tries || 0) > 200) return;      // ~10 s
+    setTimeout(() => boot((tries || 0) + 1), 50);
+  }
+
+  window.__NITROUS_APPLY_SURFACES = boot;
+  window.__NITROUS_SURFACE_TEX = { floorTex, wallTex, ceilingTex, shutterTex };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => boot(0), { once: true });
+  } else {
+    boot(0);
+  }
 })();
