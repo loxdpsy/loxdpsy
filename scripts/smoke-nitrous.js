@@ -90,7 +90,8 @@ class Geo {
   }
   rotateX() { return this; } rotateY() { return this; } rotateZ() { return this; }
   translate() { return this; } computeVertexNormals() { return this; }
-  setAttribute() { return this; } setIndex() { return this; } dispose() {}
+  setAttribute(name, attr) { this.attributes[name] = attr; return this; }
+  setIndex() { return this; } dispose() {}
   clone() { return this; }
   attributes2() {}
 }
@@ -136,8 +137,8 @@ const THREE = {
   ExtrudeGeometry: class extends Geo { constructor() { super('ExtrudeGeometry'); } translate() { return this; } computeVertexNormals() {} },
   Shape: class { moveTo() {} lineTo() {} },
   InstancedMesh: class extends Mesh { constructor(g, m, n) { super(g, m); this.count = n; this.instanceMatrix = { needsUpdate: false }; } setMatrixAt() {} setColorAt() {} },
-  BufferGeometry: class extends Geo { constructor() { super('BufferGeometry'); } setAttribute() { return this; } setIndex() { return this; } },
-  BufferAttribute: class { constructor() {} },
+  BufferGeometry: class extends Geo { constructor() { super('BufferGeometry'); } },
+  BufferAttribute: class { constructor(arr, itemSize) { this.array = arr || new Float32Array(0); this.itemSize = itemSize || 3; this.count = this.array.length / this.itemSize; this.needsUpdate = false; } },
   CanvasTexture: class {
     constructor() {
       // Texture instances in the real lib carry these; parts set them.
@@ -276,6 +277,27 @@ if (!reg || reg.key !== 'nitrous') {
   let boxes = 0;
   if (rig && rig.traverse) rig.traverse((o) => { if (o.isMesh && o.geometry && /BoxGeometry/.test(o.geometry.type || '')) boxes++; });
   console.log((boxes === 0 ? '  ok  ' : ' FAIL ') + 'no BoxGeometry on hero car rig (' + boxes + ')');
+  // The road needs real UVs or the asphalt texture samples as one flat colour,
+  // which is what made the surface look painted and killed the speed cue.
+  let roadUvOk = false;
+  let roadUvRange = '';
+  if (rig && rig.parent) {
+    (function scan(n) {
+      if (n.geometry && n.geometry.attributes && n.geometry.attributes.uv && n.geometry.attributes.position) {
+        const uv = n.geometry.attributes.uv;
+        const arr = uv.array || [];
+        let mn = Infinity, mx = -Infinity;
+        for (let i = 1; i < arr.length; i += 2) { if (arr[i] < mn) mn = arr[i]; if (arr[i] > mx) mx = arr[i]; }
+        if (Number.isFinite(mn) && mx > mn + 1) {
+          roadUvOk = true;
+          roadUvRange = mn.toFixed(1) + '..' + mx.toFixed(1);
+        }
+      }
+      (n.children || []).forEach(scan);
+    })(rig.parent);
+  }
+  console.log((roadUvOk ? '  ok  ' : ' FAIL ') + 'road has world-anchored UVs (' + roadUvRange + ')');
+  if (!roadUvOk) bad++;
   if (boxes) bad++;
   // The wheels are the thing that silently never turned: assert we hand the
   // frame loop actual pivot groups carrying their own lateral spin axis.

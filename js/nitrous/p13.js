@@ -91,6 +91,7 @@
         n2o = 100; boosting = false; wasBoosting = false; raceMs = 0; slamT = 0;
         shields = 3; crashCd = 0; checkpointZ = 0; lastHitMs = 0;
         boostShove = 0; boostFlash = 0; tunnelCued = [false, false, false, false];
+        carRollInT = 0; turntableSpin = 0;
         renderShields();
         activeSectorIdx = 0;
         if (sectorEl) sectorEl.textContent = ROUTE_SECTORS[0].name;

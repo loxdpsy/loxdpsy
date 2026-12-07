@@ -6,6 +6,8 @@
       let destroyed = false, rafId = 0, lastTs = performance.now(), elapsed = 0;
       let orbitAng = 0.58, orbitPitch = 0.24, orbitDist = 7.4, orbiting = false, orbitPx = 0, orbitPy = 0;
       let orbitHoldT = 0, turntableSpin = 0;
+      // 1 -> 0 over ~1.1s while the hero car rolls into the bay on load.
+      let carRollInT = 0;
       // One-shot flags so approach banners fire once per race.
       let tunnelCued = [false, false, false, false];
 
@@ -42,6 +44,7 @@
       const keys = Object.create(null);
       const pads = { left: false, right: false, n2o: false, brake: false };
       const engine = createEngineSynth();
+      const startTones = createStartTones();
 
       // Sample points along the curved HUD & pause SVG route polyline
       function sampleMiniPt(t, large) {

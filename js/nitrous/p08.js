@@ -47,7 +47,7 @@
       const ROAD_SEGS = 54;
       const SEG_LEN = 4.6;
       const ROAD_HALF = 7.4;
-      let roadPos = null, roadGeo = null;
+      let roadPos = null, roadGeo = null, roadUv = null;
       let wallLPos = null, wallLGeo = null;
       let wallRPos = null, wallRGeo = null;
       let stripeInst = null, poleInst = null, lampInst = null, towerInst = null, dummy = null;

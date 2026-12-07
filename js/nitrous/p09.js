@@ -44,8 +44,8 @@
         });
         const holder = new THREE.Group();
         holder.add(clone);
-        // Nose already points -Z (see p11); keep rivals aligned with the player.
-        holder.rotation.y = 0;
+        // Same half-turn as the hero car (nose points +Z, race runs toward -Z).
+        holder.rotation.y = Math.PI;
         return holder;
       }
 

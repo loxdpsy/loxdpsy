@@ -191,6 +191,55 @@
   // Soft procedural flat-six engine bed (Web Audio).
   // Rules: low volume, filtered, and dead silent whenever the player is not
   // actually racing (garage, briefing, pause, crash, results) or SFX is off.
+  // Countdown / race-start tones. Synthesised locally (no licensed audio):
+  // three flat beeps, then a rising two-tone "go". Routed through the same
+  // Web Audio context as the engine bed so it obeys the SFX toggle.
+  function createStartTones() {
+    let ctx = null;
+    function ensure() {
+      if (ctx) return ctx;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try { ctx = new AC(); } catch { ctx = null; }
+      return ctx;
+    }
+    function beep(freq, durMs, gainPeak, type = 'square') {
+      if (!hub.isSfxOn()) return;
+      const ac = ensure();
+      if (!ac) return;
+      if (ac.state === 'suspended') { try { ac.resume(); } catch {} }
+      const t0 = ac.currentTime + 0.005;
+      const dur = Math.max(0.05, durMs / 1000);
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      const filter = ac.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 5200;
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t0);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, gainPeak), t0 + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(filter).connect(gain).connect(ac.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+    }
+    return {
+      // 3,2,1 — same pitch, one beat each.
+      count() { beep(640, 150, 0.075, 'square'); },
+      // GO — a fifth up, held longer, so the start is unmistakable.
+      go() {
+        beep(960, 420, 0.10, 'square');
+        setTimeout(() => beep(1440, 300, 0.055, 'triangle'), 90);
+      },
+      // Tyre chirp + revs as the car leaves the line.
+      launch() {
+        beep(180, 170, 0.055, 'sawtooth');
+        setTimeout(() => beep(240, 260, 0.045, 'sawtooth'), 120);
+      }
+    };
+  }
+
   function createEngineSynth() {
     let ctx = null, osc1 = null, osc2 = null, sub = null, gain = null, filter = null, master = null, active = false;
     const SILENT = 0.0001;

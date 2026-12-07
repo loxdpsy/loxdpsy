@@ -83,6 +83,26 @@
           roadIdx.push(a, c, b, b, c, d);
         }
         roadGeo.setAttribute('position', new THREE.BufferAttribute(roadPos, 3));
+        // UVs, once, static: U runs across the road, V runs along it. Without
+        // this the asphalt texture had no coordinates and sampled as one flat
+        // colour, so the surface read as painted plastic. V is authored against
+        // absolute world Z so the grain is pinned to the road and streams
+        // backwards past the car (uv.y = z_local / TILE) instead of sliding.
+        roadUv = new Float32Array((ROAD_SEGS + 1) * 2 * 2);
+        roadUv[0] = 0;
+        roadUv[1] = 6 / 8;
+        roadUv[2] = 1;
+        roadUv[3] = 6 / 8;
+        let uvAcc = 0;
+        for (let i = 1; i <= ROAD_SEGS; i++) {
+          const vi = i * 4;
+          roadUv[vi] = 0;
+          roadUv[vi + 1] = (6 - i * SEG_LEN) / 8;
+          roadUv[vi + 2] = 1;
+          roadUv[vi + 3] = (6 - i * SEG_LEN) / 8;
+          uvAcc++;
+        }
+        roadGeo.setAttribute('uv', new THREE.BufferAttribute(roadUv, 2));
         roadGeo.setIndex(roadIdx);
         // Wet-asphalt with a real texture instead of a flat colour: a canvas
         // grain map plus a roughness map, so the surface has tooth under the
@@ -113,7 +133,8 @@
           const tex = new THREE.CanvasTexture(cv);
           tex.wrapS = THREE.RepeatWrapping;
           tex.wrapT = THREE.RepeatWrapping;
-          tex.repeat.set(3, 26);
+          // U across 2 lanes, V one tile per 8 m of road (see the UV block).
+          tex.repeat.set(3, 1);
           tex.anisotropy = 8;
           return tex;
         };
@@ -466,6 +487,10 @@
             playerRig.visible = true;
             if (carVeil) carVeil.classList.add('is-done');
             playerRig.position.y = (mode === 'garage') ? 0.10 : 0;
+            // Roll the car in rather than popping it into frame: the rig is
+            // driven from the garage branch of the frame loop, so it only has
+            // to be flagged here.
+            if (mode === 'garage') { carRollInT = 1; }
             window.dispatchEvent(new CustomEvent('nitrous:car-ready'));
           } catch {}
         };
@@ -491,12 +516,11 @@
               m.position.set(-ctr.x, -box.min.y, -ctr.z);
               const holder = new THREE.Group();
               holder.add(m);
-              // DO NOT yaw the GLB 180°. It was already facing -Z (the race
-              // direction): windshield bounds sit at model y -1.4..-0.2 while
-              // the rear window sits at +1.7..+2.8, so the nose is -Z. Adding
-              // Math.PI here turned the car around, which is why the road
-              // appeared to rush past in reverse while the car drove backwards.
-              holder.rotation.y = 0;
+              // The GLB's nose points +Z (verified in world space after the
+              // root's -90deg X rotation: the windscreen sits at z +0.22..+0.88,
+              // the rear window at z -0.92..-1.58). The race runs toward -Z, so
+              // this half-turn is required — do not "fix" it away.
+              holder.rotation.y = Math.PI;
               playerWheels = applyWhiteNo19Materials(THREE, m);
               // Clean normalized template for the five highway rivals.
               cachedGlbTemplate = m.clone(true);

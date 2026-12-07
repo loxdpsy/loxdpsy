@@ -192,6 +192,55 @@
   // Soft procedural flat-six engine bed (Web Audio).
   // Rules: low volume, filtered, and dead silent whenever the player is not
   // actually racing (garage, briefing, pause, crash, results) or SFX is off.
+  // Countdown / race-start tones. Synthesised locally (no licensed audio):
+  // three flat beeps, then a rising two-tone "go". Routed through the same
+  // Web Audio context as the engine bed so it obeys the SFX toggle.
+  function createStartTones() {
+    let ctx = null;
+    function ensure() {
+      if (ctx) return ctx;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try { ctx = new AC(); } catch { ctx = null; }
+      return ctx;
+    }
+    function beep(freq, durMs, gainPeak, type = 'square') {
+      if (!hub.isSfxOn()) return;
+      const ac = ensure();
+      if (!ac) return;
+      if (ac.state === 'suspended') { try { ac.resume(); } catch {} }
+      const t0 = ac.currentTime + 0.005;
+      const dur = Math.max(0.05, durMs / 1000);
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      const filter = ac.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 5200;
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t0);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, gainPeak), t0 + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(filter).connect(gain).connect(ac.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+    }
+    return {
+      // 3,2,1 — same pitch, one beat each.
+      count() { beep(640, 150, 0.075, 'square'); },
+      // GO — a fifth up, held longer, so the start is unmistakable.
+      go() {
+        beep(960, 420, 0.10, 'square');
+        setTimeout(() => beep(1440, 300, 0.055, 'triangle'), 90);
+      },
+      // Tyre chirp + revs as the car leaves the line.
+      launch() {
+        beep(180, 170, 0.055, 'sawtooth');
+        setTimeout(() => beep(240, 260, 0.045, 'sawtooth'), 120);
+      }
+    };
+  }
+
   function createEngineSynth() {
     let ctx = null, osc1 = null, osc2 = null, sub = null, gain = null, filter = null, master = null, active = false;
     const SILENT = 0.0001;
@@ -1407,7 +1456,7 @@
       const ROAD_SEGS = 54;
       const SEG_LEN = 4.6;
       const ROAD_HALF = 7.4;
-      let roadPos = null, roadGeo = null;
+      let roadPos = null, roadGeo = null, roadUv = null;
       let wallLPos = null, wallLGeo = null;
       let wallRPos = null, wallRGeo = null;
       let stripeInst = null, poleInst = null, lampInst = null, towerInst = null, dummy = null;
@@ -1524,8 +1573,8 @@
         });
         const holder = new THREE.Group();
         holder.add(clone);
-        // Nose already points -Z (see p11); keep rivals aligned with the player.
-        holder.rotation.y = 0;
+        // Same half-turn as the hero car (nose points +Z, race runs toward -Z).
+        holder.rotation.y = Math.PI;
         return holder;
       }
 
@@ -1938,6 +1987,26 @@
           roadIdx.push(a, c, b, b, c, d);
         }
         roadGeo.setAttribute('position', new THREE.BufferAttribute(roadPos, 3));
+        // UVs, once, static: U runs across the road, V runs along it. Without
+        // this the asphalt texture had no coordinates and sampled as one flat
+        // colour, so the surface read as painted plastic. V is authored against
+        // absolute world Z so the grain is pinned to the road and streams
+        // backwards past the car (uv.y = z_local / TILE) instead of sliding.
+        roadUv = new Float32Array((ROAD_SEGS + 1) * 2 * 2);
+        roadUv[0] = 0;
+        roadUv[1] = 6 / 8;
+        roadUv[2] = 1;
+        roadUv[3] = 6 / 8;
+        let uvAcc = 0;
+        for (let i = 1; i <= ROAD_SEGS; i++) {
+          const vi = i * 4;
+          roadUv[vi] = 0;
+          roadUv[vi + 1] = (6 - i * SEG_LEN) / 8;
+          roadUv[vi + 2] = 1;
+          roadUv[vi + 3] = (6 - i * SEG_LEN) / 8;
+          uvAcc++;
+        }
+        roadGeo.setAttribute('uv', new THREE.BufferAttribute(roadUv, 2));
         roadGeo.setIndex(roadIdx);
         // Wet-asphalt with a real texture instead of a flat colour: a canvas
         // grain map plus a roughness map, so the surface has tooth under the
@@ -1968,7 +2037,8 @@
           const tex = new THREE.CanvasTexture(cv);
           tex.wrapS = THREE.RepeatWrapping;
           tex.wrapT = THREE.RepeatWrapping;
-          tex.repeat.set(3, 26);
+          // U across 2 lanes, V one tile per 8 m of road (see the UV block).
+          tex.repeat.set(3, 1);
           tex.anisotropy = 8;
           return tex;
         };
@@ -2321,6 +2391,10 @@
             playerRig.visible = true;
             if (carVeil) carVeil.classList.add('is-done');
             playerRig.position.y = (mode === 'garage') ? 0.10 : 0;
+            // Roll the car in rather than popping it into frame: the rig is
+            // driven from the garage branch of the frame loop, so it only has
+            // to be flagged here.
+            if (mode === 'garage') { carRollInT = 1; }
             window.dispatchEvent(new CustomEvent('nitrous:car-ready'));
           } catch {}
         };
@@ -2346,12 +2420,11 @@
               m.position.set(-ctr.x, -box.min.y, -ctr.z);
               const holder = new THREE.Group();
               holder.add(m);
-              // DO NOT yaw the GLB 180°. It was already facing -Z (the race
-              // direction): windshield bounds sit at model y -1.4..-0.2 while
-              // the rear window sits at +1.7..+2.8, so the nose is -Z. Adding
-              // Math.PI here turned the car around, which is why the road
-              // appeared to rush past in reverse while the car drove backwards.
-              holder.rotation.y = 0;
+              // The GLB's nose points +Z (verified in world space after the
+              // root's -90deg X rotation: the windscreen sits at z +0.22..+0.88,
+              // the rear window at z -0.92..-1.58). The race runs toward -Z, so
+              // this half-turn is required — do not "fix" it away.
+              holder.rotation.y = Math.PI;
               playerWheels = applyWhiteNo19Materials(THREE, m);
               // Clean normalized template for the five highway rivals.
               cachedGlbTemplate = m.clone(true);
@@ -2448,6 +2521,8 @@
       let destroyed = false, rafId = 0, lastTs = performance.now(), elapsed = 0;
       let orbitAng = 0.58, orbitPitch = 0.24, orbitDist = 7.4, orbiting = false, orbitPx = 0, orbitPy = 0;
       let orbitHoldT = 0, turntableSpin = 0;
+      // 1 -> 0 over ~1.1s while the hero car rolls into the bay on load.
+      let carRollInT = 0;
       // One-shot flags so approach banners fire once per race.
       let tunnelCued = [false, false, false, false];
 
@@ -2484,6 +2559,7 @@
       const keys = Object.create(null);
       const pads = { left: false, right: false, n2o: false, brake: false };
       const engine = createEngineSynth();
+      const startTones = createStartTones();
 
       // Sample points along the curved HUD & pause SVG route polyline
       function sampleMiniPt(t, large) {
@@ -2913,6 +2989,7 @@
         n2o = 100; boosting = false; wasBoosting = false; raceMs = 0; slamT = 0;
         shields = 3; crashCd = 0; checkpointZ = 0; lastHitMs = 0;
         boostShove = 0; boostFlash = 0; tunnelCued = [false, false, false, false];
+        carRollInT = 0; turntableSpin = 0;
         renderShields();
         activeSectorIdx = 0;
         if (sectorEl) sectorEl.textContent = ROUTE_SECTORS[0].name;
@@ -3440,6 +3517,20 @@
           wallRPos[vi + 3] = accX + ROAD_HALF + 0.12; wallRPos[vi + 4] = 0;    wallRPos[vi + 5] = zLocal;
         }
         roadGeo.attributes.position.needsUpdate = true;
+        // Re-anchor V to absolute world Z each frame. Because the geometry's
+        // vertices only move in X/Z, this rolls the asphalt grain backwards
+        // past the car instead of sliding it along with the car — that is the
+        // strongest single cue for "I am travelling forward".
+        if (roadUv && roadGeo.attributes.uv) {
+          const vBase = playerZ / 8;
+          for (let i = 0; i <= ROAD_SEGS; i++) {
+            const vi = i * 4;
+            const v = (6 - i * SEG_LEN) / 8 + vBase;
+            roadUv[vi + 1] = v;
+            roadUv[vi + 3] = v;
+          }
+          roadGeo.attributes.uv.needsUpdate = true;
+        }
         wallLGeo.attributes.position.needsUpdate = true;
         wallRGeo.attributes.position.needsUpdate = true;
 
@@ -3590,6 +3681,10 @@
             setCityBackdrop(backdrop, (ROUTE_SECTORS[stageIdxNow] || ROUTE_SECTORS[0]).name);
             if (camera) {
               backdrop.shell.position.x = camera.position.x;
+              // The camera looks toward -Z, so the horizon must be pushed that
+              // way. It was sitting at camera.z - 60 with the shell behind the
+              // viewing direction, which is why the scenery read as travelling
+              // backwards past the car.
               backdrop.shell.position.z = camera.position.z - 60;
             }
           }
@@ -3697,7 +3792,24 @@
           // `elapsed * k` snapped the car whenever the hold released.
           turntableSpin += dt * 0.16;
           if (turntable) turntable.rotation.y = turntableSpin;
-          if (playerRig) playerRig.rotation.y = turntableSpin;
+          if (playerRig) {
+            // Entry: the car swings in from the left of the bay, settles onto
+            // the turntable and only then starts to rotate. Purely a transform
+            // on the existing rig, so nothing extra is loaded.
+            if (carRollInT > 0) {
+              carRollInT = Math.max(0, carRollInT - dt / 1.15);
+              const e = carRollInT * carRollInT;            // ease-in from 1 -> 0
+              playerRig.position.x = -6.4 * e;
+              playerRig.position.y = 0.10 + Math.sin((1 - carRollInT) * Math.PI) * 0.04;
+              playerRig.rotation.y = turntableSpin - e * 1.35;
+              playerRig.rotation.z = e * 0.05;
+            } else {
+              playerRig.position.x += (0 - playerRig.position.x) * Math.min(1, dt * 8);
+              playerRig.position.y = 0.10;
+              playerRig.rotation.y = turntableSpin;
+              playerRig.rotation.z += (0 - playerRig.rotation.z) * Math.min(1, dt * 8);
+            }
+          }
           if (garageGroup && garageGroup.userData.studioReels) {
             const rSpd = radioPlaying ? 3.2 : 0.65;
             garageGroup.userData.studioReels.forEach((rl) => { rl.rotation.y += rSpd * dt; });
@@ -3746,11 +3858,14 @@
               });
               if (lightsLbl) lightsLbl.textContent = lit >= 3 ? 'SET' : 'GET READY';
               dtSfx('tick');
+              startTones.count();
             }
             if (countT <= 0) {
               raceState = 'go';
               lightDots.forEach((d) => { d.className = 'is-go'; });
               if (lightsLbl) lightsLbl.textContent = 'GO';
+              startTones.go();
+              startTones.launch();
               dtSfx('whoosh');
               setTimeout(() => { if (lightsEl && raceState !== 'count') lightsEl.hidden = true; }, 620);
             }

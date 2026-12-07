@@ -48,6 +48,20 @@
           wallRPos[vi + 3] = accX + ROAD_HALF + 0.12; wallRPos[vi + 4] = 0;    wallRPos[vi + 5] = zLocal;
         }
         roadGeo.attributes.position.needsUpdate = true;
+        // Re-anchor V to absolute world Z each frame. Because the geometry's
+        // vertices only move in X/Z, this rolls the asphalt grain backwards
+        // past the car instead of sliding it along with the car — that is the
+        // strongest single cue for "I am travelling forward".
+        if (roadUv && roadGeo.attributes.uv) {
+          const vBase = playerZ / 8;
+          for (let i = 0; i <= ROAD_SEGS; i++) {
+            const vi = i * 4;
+            const v = (6 - i * SEG_LEN) / 8 + vBase;
+            roadUv[vi + 1] = v;
+            roadUv[vi + 3] = v;
+          }
+          roadGeo.attributes.uv.needsUpdate = true;
+        }
         wallLGeo.attributes.position.needsUpdate = true;
         wallRGeo.attributes.position.needsUpdate = true;
 
@@ -198,6 +212,10 @@
             setCityBackdrop(backdrop, (ROUTE_SECTORS[stageIdxNow] || ROUTE_SECTORS[0]).name);
             if (camera) {
               backdrop.shell.position.x = camera.position.x;
+              // The camera looks toward -Z, so the horizon must be pushed that
+              // way. It was sitting at camera.z - 60 with the shell behind the
+              // viewing direction, which is why the scenery read as travelling
+              // backwards past the car.
               backdrop.shell.position.z = camera.position.z - 60;
             }
           }

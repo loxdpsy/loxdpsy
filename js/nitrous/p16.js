@@ -73,7 +73,24 @@
           // `elapsed * k` snapped the car whenever the hold released.
           turntableSpin += dt * 0.16;
           if (turntable) turntable.rotation.y = turntableSpin;
-          if (playerRig) playerRig.rotation.y = turntableSpin;
+          if (playerRig) {
+            // Entry: the car swings in from the left of the bay, settles onto
+            // the turntable and only then starts to rotate. Purely a transform
+            // on the existing rig, so nothing extra is loaded.
+            if (carRollInT > 0) {
+              carRollInT = Math.max(0, carRollInT - dt / 1.15);
+              const e = carRollInT * carRollInT;            // ease-in from 1 -> 0
+              playerRig.position.x = -6.4 * e;
+              playerRig.position.y = 0.10 + Math.sin((1 - carRollInT) * Math.PI) * 0.04;
+              playerRig.rotation.y = turntableSpin - e * 1.35;
+              playerRig.rotation.z = e * 0.05;
+            } else {
+              playerRig.position.x += (0 - playerRig.position.x) * Math.min(1, dt * 8);
+              playerRig.position.y = 0.10;
+              playerRig.rotation.y = turntableSpin;
+              playerRig.rotation.z += (0 - playerRig.rotation.z) * Math.min(1, dt * 8);
+            }
+          }
           if (garageGroup && garageGroup.userData.studioReels) {
             const rSpd = radioPlaying ? 3.2 : 0.65;
             garageGroup.userData.studioReels.forEach((rl) => { rl.rotation.y += rSpd * dt; });
@@ -122,11 +139,14 @@
               });
               if (lightsLbl) lightsLbl.textContent = lit >= 3 ? 'SET' : 'GET READY';
               dtSfx('tick');
+              startTones.count();
             }
             if (countT <= 0) {
               raceState = 'go';
               lightDots.forEach((d) => { d.className = 'is-go'; });
               if (lightsLbl) lightsLbl.textContent = 'GO';
+              startTones.go();
+              startTones.launch();
               dtSfx('whoosh');
               setTimeout(() => { if (lightsEl && raceState !== 'count') lightsEl.hidden = true; }, 620);
             }
