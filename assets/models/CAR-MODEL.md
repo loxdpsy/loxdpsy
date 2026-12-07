@@ -20,6 +20,31 @@ It is a genuinely good model — PBR paint, glass, brake discs, a number plate �
 but it is a *street* 911. That is why it does not read as a race car no matter
 how the materials are tuned.
 
+## What car the campaign actually uses
+
+Sourced from the NITROUS rollout press (Dec 2026):
+
+- The album artwork, the physical covers and the rollout are built around the
+  **No. 19 Porsche 919 Hybrid** — the LMP1 prototype that won the 24 Hours of
+  Le Mans outright in 2015 (Hülkenberg / Tandy / Bamber, 395 laps).
+- The brief's own line, "Engineered on the Road", comes from the short film
+  shot inside the Porsche Museum in Stuttgart-Zuffenhausen.
+- For the tour he built **Don's Garage**, a 60x40 ft installation whose centre
+  piece is a full-scale **Porsche 911 Dakar** replica.
+- On stage at the NY listening event a white Porsche sat centre-stage.
+
+So there are two candidate hero cars, and they are very different to model:
+
+| car | class | fits this scene? |
+|---|---|---|
+| **919 Hybrid** (No. 19) | closed-cockpit LMP1 prototype | matching the artwork; low, wide, no rear window, big rear wing |
+| **911 Dakar** | lifted, rally-spec 911 | matching Don's Garage set piece |
+| 911 Carrera 4S *(current)* | road coupé | the model in the repo today |
+
+Set `window.__NITROUS_PROTOTYPE = true` before the mode boots when the 919 is
+dropped in — that switches the garage copy from "PORSCHE 911 / white endurance
+livery" to "PORSCHE 919 HYBRID / Le Mans LMP1".
+
 ## Swapping in a racing 911
 
 1. Get a model whose licence allows redistribution. CC0 / CC-BY / MIT only.

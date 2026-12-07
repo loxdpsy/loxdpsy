@@ -87,12 +87,24 @@
     { n: '16', title: 'LEAVE THIS MOMENT',   feat: 'feat. Malcolm Todd',             yt: 'N-qwhKyLDUc' }
   ];
 
+  // ── ROUTE SHAPE ─────────────────────────────────────────────────────────
+  // The NITROUS campaign car is the Porsche 919 Hybrid (LMP1 prototype), but
+  // the 919 is a closed-cockpit prototype: it has no separate rear window or
+  // engine-lid grille in the places a 911 does. If someone drops a 919 GLB in
+  // and the scene still says "911 studio", the garage reads wrong. This flag
+  // switches the copy; the geometry is the GLB either way.
+  const PROTOTYPE_CAR = (typeof window !== 'undefined' && window.__NITROUS_PROTOTYPE === true);
+  const HERO_CAR_NAME = PROTOTYPE_CAR ? 'PORSCHE 919 HYBRID' : 'PORSCHE 911';
+  const HERO_CAR_SUB = PROTOTYPE_CAR
+    ? 'LE MANS LMP1 · NITROUS CAMPAIGN CAR'
+    : 'WHITE ENDURANCE LIVERY · DON TOLIVER GARAGE';
+
   // Single garage hero car matching dontoliver.com/pages/garage
   const HERO_CAR = {
     id: 'no19',
     num: '19',
-    name: 'PORSCHE 911',
-    sub: 'WHITE ENDURANCE LIVERY · DON TOLIVER GARAGE',
+    name: HERO_CAR_NAME,
+    sub: HERO_CAR_SUB,
     spec: '362 KM/H · 900 HP · 2.4S 0–100',
     topKmh: 362,
     accel: 108,
