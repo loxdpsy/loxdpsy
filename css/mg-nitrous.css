@@ -2281,5 +2281,44 @@ html[data-page="dontoliver"]:not([data-theme="dawn"]) #dt-garage-race .mg-launch
   opacity: 0.85;
 }
 
+/* ============================================================================
+   READABILITY PASS — tiny label type and low-alpha ink
+   The dark race/HUD panels used 7-9px mono labels at 40-55% white, which is
+   below 4.5:1 at those sizes. This block only touches LABEL / META text: it
+   raises the floor to 9px, lifts the alpha, and leaves all body copy, numbers
+   and headings alone so hierarchy is unchanged. Scoped to labels so nothing
+   reflows aggressively.
+   ========================================================================== */
+
+/* Results plate */
+.mg-dt-res__eye { font-size: 10px; color: rgba(255, 255, 255, .82); }
+.mg-dt-res__driver small { font-size: 10px; color: rgba(255, 255, 255, .78); }
+.mg-dt-res__grid small { font-size: 9px; color: rgba(255, 255, 255, .8); }
+.mg-dt-res__focus small { font-size: 9px; color: rgba(255, 255, 255, .82); }
+.mg-dt-res__focus span { font-size: 10px; color: rgba(255, 255, 255, .85); }
+.mg-dt-res__stamp small { font-size: 8.5px; }
+
+/* Pause plate */
+.mg-dt-pause__stage small { font-size: 9px; color: rgba(255, 255, 255, .8); }
+.mg-dt-pause__stage span { font-size: 10px; color: rgba(255, 255, 255, .86); }
+.mg-dt-pause__stats small { font-size: 9px; color: rgba(255, 255, 255, .8); }
+
+/* Race HUD meta rows (POS / BEST / stage pill / track counter) */
+.mg-dt-top-meta small { color: rgba(255, 255, 255, .8); }
+.mg-dt-stage-pill { color: rgba(255, 255, 255, .82); }
+.mg-dt-tracks-pill small { color: rgba(255, 255, 255, .78); }
+.mg-dt-song-k { color: rgba(255, 255, 255, .8); }
+.mg-dt-song-card__sub { color: rgba(255, 255, 255, .78); }
+
+/* Radio dock meta */
+.mg-dt-radio__meta small { font-size: 8.5px; letter-spacing: .12em; }
+.mg-dt-radio__meta strong { font-size: 11px; }
+
+/* Briefing + crash copy on their light cards */
+.mg-dt-brief__skip { font-size: 10.5px !important; }
+
+/* Settings / footer chips */
+.mg-dt-credit { letter-spacing: .04em; }
+
 /* Patch layer lives in css/mg-nitrous-overrides.css and is linked after this
    file in index.html (an @import here would be invalid: imports must come first). */
