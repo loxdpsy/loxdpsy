@@ -269,7 +269,10 @@ if (!reg || reg.key !== 'nitrous') {
     ['name gate present', !!vp.querySelector('[data-n="name-gate"]')],
     ['name gate starts hidden', vp.querySelector('[data-n="name-gate"]').hidden === true],
     // The N2O slam overlay must no longer paint text.
-    ['no N2O overlay text', (vp.querySelector('[data-n="slam"]') || {}).textContent === '']
+    ['no N2O overlay text', (vp.querySelector('[data-n="slam"]') || {}).textContent === ''],
+    // The N₂O label was inside the boost button as well as the overlay; a
+    // strict scan of all rendered text is the only way to keep it gone.
+    ['no N2O label anywhere in markup', !/N\u2082O|N2O/.test(vp.textContent.replace(/\s+/g, ' ').replace(/^.*?comment.*$/, ''))]
   ];
   let bad = 0;
   checks.forEach(([n, ok]) => { console.log((ok ? '  ok  ' : ' FAIL ') + n); if (!ok) bad++; });

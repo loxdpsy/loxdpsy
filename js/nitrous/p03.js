@@ -116,10 +116,10 @@
               <button class="mg-dt-pedal" type="button" data-pad="brake" aria-label="Brake">BRK</button>
               <button class="mg-dt-pedal" type="button" data-pad="right" aria-label="Steer Right">&rarr;</button>
             </div>
-            <button class="mg-dt-boost-btn" type="button" data-pad="n2o" data-n="boost-btn">
+            <button class="mg-dt-boost-btn" type="button" data-pad="n2o" data-n="boost-btn" aria-label="Nitro boost">
               <span class="mg-dt-boost-btn__fill" data-n="n2o-fill"></span>
               <span class="mg-dt-boost-btn__inner">
-                <strong>N₂O</strong>
+                <strong class="mg-dt-boost-btn__glyph" aria-hidden="true">///</strong>
                 <svg class="mg-dt-boost-wire" viewBox="0 0 180 44" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
                   <path d="M12 31 L24 22 L54 17 L78 8 L118 8 L142 16 L166 20 L170 29 L156 32 H144 M120 32 H62 M38 32 H16 Z"/>
                   <path d="M84 9 L128 10 L146 18 L82 18 Z" opacity=".7"/>
