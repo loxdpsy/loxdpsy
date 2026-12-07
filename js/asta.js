@@ -996,7 +996,7 @@
         if (loadBtn) {
           loadBtn.setAttribute('data-slot', clip && clip.isLiebe ? 'liebe' : 'unite');
           const hasSaved = Boolean(clip && clip.isLiebe ? (customAudioUrls.liebe || customAudioUrl) : customAudioUrls.unite);
-          loadBtn.textContent = hasSaved ? '🎙 Replace Spoken .mp3' : (clip && clip.isLiebe ? '🎙 Save Liebe .mp3' : '🎙 Save “Unite!” .mp3');
+          loadBtn.textContent = hasSaved ? 'Replace Spoken .mp3' : (clip && clip.isLiebe ? 'Save Liebe .mp3' : 'Save “Unite!” .mp3');
         }
       }
       toast.hidden = false;

@@ -1183,6 +1183,140 @@
     };
     window.__giSkirkVoicelines = SKIRK_VOICELINES;
 
+    // PR #58: Verified official Skirk combat voice bank for #skirk mini-game (EN + JP, zero AI/TTS!)
+    const SKIRK_COMBAT_POOLS = {
+      burst: SKIRK_VOICELINES.slice(0, 4),
+      skill: [
+        SKIRK_VOICELINES[4],
+        {
+          tag: 'SKIRK · SEVEN-PHASE FLASH',
+          en: 'Extinguished.',
+          sub: '滅。',
+          enUrls: [WIKI_VO + 'c/cc/VO_Skirk_Elemental_Skill_1_02.ogg/revision/latest'],
+          jpUrls: [WIKI_VO + 'd/d9/VO_JA_Skirk_Elemental_Skill_1_02.ogg/revision/latest']
+        },
+        {
+          tag: 'SKIRK · SEVEN-PHASE FLASH',
+          en: 'Surge.',
+          sub: '満ち、溢れよ。',
+          enUrls: [WIKI_VO + 'd/d6/VO_Skirk_Elemental_Skill_1_03.ogg/revision/latest'],
+          jpUrls: [WIKI_VO + '9/92/VO_JA_Skirk_Elemental_Skill_1_03.ogg/revision/latest']
+        },
+        SKIRK_VOICELINES[5],
+        SKIRK_VOICELINES[6]
+      ],
+      charged: [
+        {
+          tag: 'SKIRK · ABYSSAL LANCE',
+          en: 'Merciless.',
+          sub: '裂空。',
+          enUrls: [WIKI_VO + 'a/ad/VO_Skirk_Heavy_Attack_01.ogg/revision/latest', WIKI_VO + '9/92/VO_Skirk_Elemental_Skill_1_04.ogg/revision/latest?cb=20250620131715'],
+          jpUrls: [WIKI_VO + '4/4d/VO_JA_Skirk_Heavy_Attack_01.ogg/revision/latest', WIKI_VO + '2/2a/VO_JA_Skirk_Elemental_Skill_1_04.ogg/revision/latest?cb=20250620132101']
+        },
+        {
+          tag: 'SKIRK · ABYSSAL LANCE',
+          en: 'Severed.',
+          sub: '刃舞。',
+          enUrls: [WIKI_VO + '5/54/VO_Skirk_Heavy_Attack_02.ogg/revision/latest', WIKI_VO + '1/1f/VO_Skirk_Elemental_Skill_1_05.ogg/revision/latest?cb=20250620131717'],
+          jpUrls: [WIKI_VO + '9/90/VO_JA_Skirk_Heavy_Attack_02.ogg/revision/latest', WIKI_VO + '4/49/VO_JA_Skirk_Elemental_Skill_1_05.ogg/revision/latest?cb=20250620132103']
+        }
+      ],
+      light: [
+        {
+          tag: 'SKIRK · VOID STEP',
+          en: '',
+          sub: '',
+          enUrls: [WIKI_VO + '0/0d/VO_Skirk_Light_Attack_01.ogg/revision/latest'],
+          jpUrls: [WIKI_VO + '0/0d/VO_Skirk_Light_Attack_01.ogg/revision/latest']
+        },
+        {
+          tag: 'SKIRK · VOID STEP',
+          en: '',
+          sub: '',
+          enUrls: [WIKI_VO + 'a/a7/VO_Skirk_Light_Attack_02.ogg/revision/latest'],
+          jpUrls: [WIKI_VO + 'a/a7/VO_Skirk_Light_Attack_02.ogg/revision/latest']
+        }
+      ],
+      victory: [
+        {
+          tag: 'SKIRK · COMBAT TRIAL',
+          en: "That's more like it.",
+          sub: '悪くない。',
+          enUrls: [WIKI_VO + '3/34/VO_Skirk_Heavy_Hit_Taken_02.ogg/revision/latest'],
+          jpUrls: [WIKI_VO + '4/41/VO_Skirk_Elemental_Burst_02.ogg/revision/latest?cb=20250620131702']
+        },
+        SKIRK_VOICELINES[1]
+      ]
+    };
+
+    const lastPoolIdx = Object.create(null);
+    let lastCombatVoTs = 0;
+
+    window.__giGetSkirkVoLang = () => skirkVoLang;
+    window.__giSetSkirkVoLang = (lang) => {
+      skirkVoLang = lang === 'jp' ? 'jp' : 'en';
+      try { localStorage.setItem(SKIRK_VO_LANG_KEY, skirkVoLang); } catch {}
+      document.querySelectorAll('[data-skirk-vo-lang]').forEach((b) => {
+        b.classList.toggle('is-active', b.getAttribute('data-skirk-vo-lang') === skirkVoLang);
+      });
+      return skirkVoLang;
+    };
+
+    window.__giPlaySkirkSfx = (kind, vol = 0.42, rate = 1.0) => {
+      const sfxOn = !window.GenshinSFX || typeof window.GenshinSFX.isEnabled !== 'function' || window.GenshinSFX.isEnabled();
+      if (!sfxOn) return;
+      const url = REAL_SHATTER_SFX[kind];
+      if (!url) return;
+      try {
+        const a = createOnlineAudio(url, vol, rate);
+        if (!a) return;
+        activeSkirkAudios.add(a);
+        a.onended = () => activeSkirkAudios.delete(a);
+        a.onerror = () => activeSkirkAudios.delete(a);
+        const p = a.play();
+        if (p && p.catch) p.catch(() => activeSkirkAudios.delete(a));
+      } catch {}
+    };
+
+    window.__giPlaySkirkCombatVo = (category = 'skill', opts = {}) => {
+      const pool = SKIRK_COMBAT_POOLS[category] || SKIRK_COMBAT_POOLS.skill;
+      let idx = Math.floor(Math.random() * pool.length);
+      if (pool.length > 1 && idx === lastPoolIdx[category]) idx = (idx + 1) % pool.length;
+      lastPoolIdx[category] = idx;
+      const vo = pool[idx];
+      const sfxOn = !window.GenshinSFX || typeof window.GenshinSFX.isEnabled !== 'function' || window.GenshinSFX.isEnabled();
+      if (!sfxOn) return vo;
+      const now = Date.now();
+      if (!opts.force && now - lastCombatVoTs < (category === 'light' ? 950 : 320)) return vo;
+      lastCombatVoTs = now;
+      if (category === 'burst') {
+        playRealVoidShatterAndVoice(vo);
+      } else {
+        const list = skirkVoLang === 'jp' ? vo.jpUrls : vo.enUrls;
+        const primary = list && list[0];
+        const fallback = list && list[1];
+        if (primary) {
+          try {
+            const a = createOnlineAudio(primary, category === 'light' ? 0.48 : 0.86, 1.0);
+            if (a) {
+              activeSkirkAudios.add(a);
+              a.onended = () => activeSkirkAudios.delete(a);
+              a.onerror = () => {
+                activeSkirkAudios.delete(a);
+                if (fallback) {
+                  const b = createOnlineAudio(fallback, 0.82, 1.0);
+                  if (b) { activeSkirkAudios.add(b); b.onended = () => activeSkirkAudios.delete(b); const pb = b.play(); if (pb && pb.catch) pb.catch(() => {}); }
+                }
+              };
+              const p = a.play();
+              if (p && p.catch) p.catch(() => activeSkirkAudios.delete(a));
+            }
+          } catch {}
+        }
+      }
+      return vo;
+    };
+
     // PR #50: Wire interactive 7-Line Abyssal Voice Resonance Matrix on #skirk
     const skirkVoGrid = document.getElementById('skirk-vo-grid');
     if (skirkVoGrid) {
