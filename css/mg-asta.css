@@ -468,14 +468,40 @@
 }
 .mg-bc-held-sword {
   position: absolute;
-  width: clamp(68px, 10vw, 118px);
-  height: clamp(68px, 10vw, 118px);
-  object-fit: contain;
+  width: clamp(64px, 8vw, 96px);
+  height: clamp(148px, 23vh, 218px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   pointer-events: none;
   z-index: 12;
-  filter: drop-shadow(0 0 18px rgba(255, 42, 48, .85)) drop-shadow(0 10px 18px rgba(0, 0, 0, .75));
-  transition: left .12s cubic-bezier(.16, 1, .3, 1), transform .12s cubic-bezier(.16, 1, .3, 1);
+  background: transparent;
+  transform-origin: 50% 82%;
+  filter: drop-shadow(0 0 18px rgba(255, 42, 48, .85)) drop-shadow(0 12px 18px rgba(0, 0, 0, .78));
+  transition: left .1s cubic-bezier(.16, 1, .3, 1), transform .11s cubic-bezier(.16, 1, .3, 1);
 }
+.mg-bc-held-sword svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.mg-bc-held-sword.is-union {
+  filter: drop-shadow(0 0 24px rgba(253, 224, 71, .95)) drop-shadow(0 0 8px rgba(255, 42, 48, .9));
+}
+.mg-bc-held-sword.is-swing {
+  transform: translateX(-50%) rotate(var(--bc-sw-ang, 0deg)) scale(1.18) !important;
+  filter: drop-shadow(0 0 28px rgba(255, 64, 72, 1)) drop-shadow(0 0 10px #fff);
+}
+.mg-bc-sword-ico {
+  width: 44px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 4px;
+  filter: drop-shadow(0 0 10px rgba(255, 42, 48, .55));
+}
+.mg-bc-sword-ico svg { width: 100%; height: 100%; }
 .mg-bc-spell-crest {
   border-radius: 50%;
   overflow: hidden;
