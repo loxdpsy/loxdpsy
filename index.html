@@ -96,15 +96,15 @@
 </style>
 <noscript><style>.paimon-loader{display:none!important}html.gi-boot-cover::after{display:none!important}</style></noscript>
 
-<link rel="stylesheet" href="css/base.css?v=62">
-<link rel="stylesheet" href="css/genshin.css?v=62">
-<link rel="stylesheet" href="css/pages.css?v=62">
-<link rel="stylesheet" href="css/fx.css?v=62">
-<link rel="stylesheet" href="css/mg-core.css?v=62">
-<link rel="stylesheet" href="css/mg-paimon.css?v=62">
-<link rel="stylesheet" href="css/mg-skirk.css?v=62">
-<link rel="stylesheet" href="css/mg-asta.css?v=62">
-<link rel="stylesheet" href="css/mg-nitrous.css?v=62">
+<link rel="stylesheet" href="css/base.css?v=63">
+<link rel="stylesheet" href="css/genshin.css?v=63">
+<link rel="stylesheet" href="css/pages.css?v=63">
+<link rel="stylesheet" href="css/fx.css?v=63">
+<link rel="stylesheet" href="css/mg-core.css?v=63">
+<link rel="stylesheet" href="css/mg-paimon.css?v=63">
+<link rel="stylesheet" href="css/mg-skirk.css?v=63">
+<link rel="stylesheet" href="css/mg-asta.css?v=63">
+<link rel="stylesheet" href="css/mg-nitrous.css?v=63">
 </head>
 <body>
 <div class="gi-theme-veil" id="gi-theme-veil" aria-hidden="true"></div>
@@ -6193,6 +6193,7 @@
         <button class="footer__legal-btn" type="button" data-open-legal="legal">Legal Notice</button>
         <button class="footer__legal-btn" type="button" data-open-legal="privacy">Privacy &amp; Cookies</button>
         <button class="footer__legal-btn" type="button" data-open-legal="disclaimer">Disclaimer &amp; Credits</button>
+        <button class="footer__legal-btn" type="button" id="footer-kbd-btn" data-open-kbd="1">Shortcuts [?]</button>
       </div>
     </div>
   </div>
@@ -6280,9 +6281,85 @@
           <li>CC0 Public Domain SFX (<a href="https://freesound.org/" target="_blank" rel="noopener noreferrer">Freesound</a>): <code>wubitog</code> (Steam/hiss, #234782 &mdash; NITROUS purge), <code>blinkyspoogle</code> (Nitrous gas inflation, #269105), <code>florianreichelt</code> (Sports car acceleration, #457560), <code>el_boss</code> (UI Button Click Snap, #677860), <code>suntemple</code> (SFX UI Button Click, #253168), <code>golakersri23</code> (Mechanical click snap, #793444), plus non-commercial CC BY-NC 4.0 field recording <em>Porsche 911 GT3 Cup Car Leaving Pitstop</em> (#570255) by Alex Fritz (<code>FritzSounds</code>), <code>Greg_Surr</code> (Glass Shatter 1, #203368), <code>bevibeldesign</code> (Slow Motion Glass Shatter, #554565), <code>AlexLane</code> (Synth Bass Drop Impact, #475005), <code>C_Rogers</code> (Glass Shattering Hit, #349905), <code>Merrick079</code> (Sword sound 2, #568169), <code>SamsterBirdies</code> (Sword draw unsheathe, #581594), <code>Vrymaa</code> (Sword &ndash; Unsheathe, #770035), and <code>JohnBuhr</code> (Sword_Clash 53, #326861).</li>
           <li>Social profile views &amp; live status: <a href="https://guns.lol/loxdpsy" target="_blank" rel="noopener noreferrer">guns.lol/loxdpsy</a> &amp; Lanyard API.</li>
         </ul>
+        <h4>Open-Source &amp; 3D Mini-Game Licenses</h4>
+        <p>All interactive mini-games on this site (<em>Paimon Quest</em>, <em>Unlimited Throwing Simulation</em>, <em>NITROUS Garage &amp; Race</em>, and <em>Asta Anti-Magic Trial</em>) are built with <strong>100% original client-side code</strong>. No proprietary third-party JS/webpack bundles, fonts, or game binaries are copied or redistributed. Open-licensed components &amp; inspirations:</p>
+        <ul>
+          <li><strong>3D Porsche Model (CC-BY-SA-4.0):</strong> This work is based on <a href="https://sketchfab.com/3d-models/free-porsche-911-carrera-4s-d01b254483794de3819786d93e0e1ebf" target="_blank" rel="noopener noreferrer">&ldquo;(FREE) Porsche 911 Carrera 4S&rdquo;</a> by <a href="https://sketchfab.com/karolmiklas" target="_blank" rel="noopener noreferrer">Karol Miklas</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC-BY-SA-4.0</a> (<a href="assets/models/LICENSE-porsche-911.txt" target="_blank" rel="noopener noreferrer">full local license text</a>).</li>
+          <li><strong>Three.js r160:</strong> <a href="https://threejs.org/" target="_blank" rel="noopener noreferrer">threejs.org</a> &mdash; MIT License.</li>
+          <li><strong>Google Draco 3D Geometry Decoder:</strong> Apache License 2.0.</li>
+          <li><strong>Official Video &amp; Audio Streaming:</strong> Embedded strictly via official YouTube privacy-enhanced embeds (<code>youtube-nocookie.com</code>); all music rights belong to their respective labels &amp; artists.</li>
+          <li><strong>Community Leaderboards:</strong> Public nickname &amp; score submissions stored via Supabase (PostgreSQL RLS).</li>
+          <li><strong>Fan Game Inspiration Notice:</strong> <em>Paimon Quest</em> mode is an independent browser homage inspired by <a href="https://shnenydev.itch.io/paimon-quest" target="_blank" rel="noopener noreferrer">Paimon Quest by ShnenyDev on itch.io</a>. Play the original creator&rsquo;s release directly on itch.io!</li>
+          <li><strong>Official Event Homages:</strong> <em>Unlimited Throwing Simulation</em> pays tribute to HoYoverse&rsquo;s official <em>Genshin Impact</em> v5.7 Skirk web event, and <em>NITROUS Garage &amp; Race</em> is a non-commercial visual tribute to <a href="https://dontoliver.com/" target="_blank" rel="noopener noreferrer">dontoliver.com</a>.</li>
+        </ul>
       </div>
     </div>
   </div>
+</div>
+
+<!-- PR #63: Global Keyboard Shortcuts & Secret Keywords Cheatsheet Modal (press ?) -->
+<div class="legal-modal" id="kbd-modal" role="dialog" aria-modal="true" aria-labelledby="kbd-modal-title" hidden>
+  <div class="legal-modal__panel kbd-modal__panel">
+    <div class="legal-modal__head">
+      <h3 class="legal-modal__title" id="kbd-modal-title">Keyboard Shortcuts &amp; Keywords</h3>
+      <button class="legal-modal__x" id="kbd-modal-close" type="button" aria-label="Close keyboard shortcuts">&times;</button>
+    </div>
+    <div class="legal-modal__body kbd-modal__body">
+      <div class="kbd-grid">
+        <section class="kbd-sec">
+          <h4>Global Navigation &amp; Info</h4>
+          <ul>
+            <li><span>Toggle this cheatsheet</span><kbd>?</kbd></li>
+            <li><span>Open Legal &amp; Credits</span><kbd>Alt</kbd> + <kbd>L</kbd></li>
+            <li><span>Home / Genshin / Skirk / Don / Asta</span><kbd>Alt</kbd> + <kbd>1</kbd>&ndash;<kbd>5</kbd></li>
+            <li><span>Close modal / Pause game</span><kbd>Esc</kbd></li>
+          </ul>
+        </section>
+        <section class="kbd-sec">
+          <h4>Music &amp; Don Toliver Player</h4>
+          <ul>
+            <li><span>Play / Pause track or radio</span><kbd>M</kbd></li>
+            <li><span>Previous / Next song</span><kbd>[</kbd> / <kbd>]</kbd></li>
+            <li><span>Jump to Track 1&ndash;5</span><kbd>1</kbd>&ndash;<kbd>5</kbd></li>
+            <li><span>Open Move Songs queue (NITROUS)</span><kbd>K</kbd></li>
+            <li><span>Move active song up / down</span><kbd>Alt</kbd> + <kbd>&uarr;</kbd>/<kbd>&darr;</kbd></li>
+          </ul>
+        </section>
+        <section class="kbd-sec">
+          <h4>Mini-Game Controls</h4>
+          <ul>
+            <li><span><strong>Paimon Quest:</strong> Move / Dash</span><kbd>WASD</kbd> / <kbd>Shift</kbd></li>
+            <li><span><strong>Paimon Quest:</strong> Skill / Burst / Harp</span><kbd>E</kbd> / <kbd>Q</kbd> / <kbd>M</kbd></li>
+            <li><span><strong>Paimon Quest:</strong> Quick-pick upgrade</span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></li>
+            <li><span><strong>Skirk 3D:</strong> Glide / Throw / Dash</span><kbd>A</kbd><kbd>D</kbd> / <kbd>Space</kbd> / <kbd>Shift</kbd></li>
+            <li><span><strong>Skirk 3D:</strong> Slime / Childe / Narwhal</span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></li>
+            <li><span><strong>Skirk 3D:</strong> Switch VO (EN / JP)</span><kbd>V</kbd></li>
+            <li><span><strong>NITROUS:</strong> Boost / Cam / Rev / Lights</span><kbd>Space</kbd> / <kbd>C</kbd> / <kbd>R</kbd> / <kbd>H</kbd></li>
+          </ul>
+        </section>
+        <section class="kbd-sec">
+          <h4>Type Keywords Anywhere!</h4>
+          <p class="kbd-note">Just type a keyword on your keyboard (outside text boxes):</p>
+          <div class="kbd-chips">
+            <button type="button" data-kbd-word="centerstage"><code>centerstage</code> <small>Play track 01</small></button>
+            <button type="button" data-kbd-word="party"><code>party</code> <small>Party w/ The Boys</small></button>
+            <button type="button" data-kbd-word="e85"><code>e85</code> <small>Play E85</small></button>
+            <button type="button" data-kbd-word="nitrous"><code>nitrous</code> <small>Turbo smoke purge</small></button>
+            <button type="button" data-kbd-word="paimon"><code>paimon</code> <small>Paimon cheer + heal</small></button>
+            <button type="button" data-kbd-word="abyss"><code>abyss</code> <small>Skirk void voice</small></button>
+            <button type="button" data-kbd-word="unite"><code>unite</code> <small>Open Asta page</small></button>
+            <button type="button" data-kbd-word="legal"><code>legal</code> <small>Open credits</small></button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Floating Keyboard Action / Song Toast -->
+<div class="kbd-toast" id="kbd-toast" role="status" aria-live="polite" hidden>
+  <span class="kbd-toast__eq" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span class="kbd-toast__txt" id="kbd-toast-txt"></span>
 </div>
 
 <!-- Floating Action Button: Back to Top w/ Scroll Progress Ring -->
@@ -8353,19 +8430,19 @@ const CONFIG = {
    ========================================================================== */
 window.__GUNS_VIEWS_BASE = /*GUNS_VIEWS_START*/27/*GUNS_VIEWS_END*/;
 </script>
-<script src="js/sakuga-fx.js?v=62" defer></script>
-<script src="js/core.js?v=62" defer></script>
-<script src="js/skirk-rift.js?v=62" defer></script>
-<script src="js/asta.js?v=62" defer></script>
-<script src="js/chrome.js?v=62" defer></script>
-<script src="js/nitrous.js?v=62" defer></script>
-<script src="js/supabase-config.js?v=62" defer></script>
-<script src="js/mg-supabase.js?v=62" defer></script>
-<script src="js/mg-core.js?v=62" defer></script>
-<script src="js/mg-paimon.js?v=62" defer></script>
-<script src="js/mg-skirk.js?v=62" defer></script>
-<script src="js/mg-asta.js?v=62" defer></script>
-<script src="js/mg-nitrous.js?v=62" defer></script>
+<script src="js/sakuga-fx.js?v=63" defer></script>
+<script src="js/core.js?v=63" defer></script>
+<script src="js/skirk-rift.js?v=63" defer></script>
+<script src="js/asta.js?v=63" defer></script>
+<script src="js/chrome.js?v=63" defer></script>
+<script src="js/nitrous.js?v=63" defer></script>
+<script src="js/supabase-config.js?v=63" defer></script>
+<script src="js/mg-supabase.js?v=63" defer></script>
+<script src="js/mg-core.js?v=63" defer></script>
+<script src="js/mg-paimon.js?v=63" defer></script>
+<script src="js/mg-skirk.js?v=63" defer></script>
+<script src="js/mg-asta.js?v=63" defer></script>
+<script src="js/mg-nitrous.js?v=63" defer></script>
 
 <!-- Custom Per-Page Themed Tooltip (replaces native browser OS title="" popups) -->
 <div id="site-custom-tip" role="tooltip" aria-hidden="true"></div>
@@ -8391,7 +8468,7 @@ window.__GUNS_VIEWS_BASE = /*GUNS_VIEWS_START*/27/*GUNS_VIEWS_END*/;
   <div class="gi-ptr__core" id="gi-ptr-core"></div>
   <div class="gi-ptr__burst" id="gi-ptr-burst"></div>
 </div>
-<script src="js/runtime.js?v=62" defer></script>
-<script src="js/cursor.js?v=62" defer></script>
+<script src="js/runtime.js?v=63" defer></script>
+<script src="js/cursor.js?v=63" defer></script>
 </body>
 </html>

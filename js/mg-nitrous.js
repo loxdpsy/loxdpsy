@@ -1077,6 +1077,14 @@
       let curDpr = Math.min(window.devicePixelRatio || 1, 1.25);
       let scene = null, camera = null, bgGarageCol = null, bgRaceCol = null, fogGarageCol = null, fogRaceCol = null;
       let garageGroup = null, raceGroup = null, turntable = null, playerRig = null, playerFallback = null;
+      let garageBeams = null, headlightsOn = true, revFlashT = 0, garageCamIdx = 0;
+      const STUDIO_CAM_PRESETS = [
+        { ang: 0.58, pitch: 0.24, dist: 7.4, label: 'HERO 3/4' },
+        { ang: 1.57, pitch: 0.14, dist: 6.9, label: 'SIDE PROFILE' },
+        { ang: 2.55, pitch: 0.22, dist: 6.5, label: 'REAR WING' },
+        { ang: 0.08, pitch: 0.10, dist: 5.9, label: 'LOW FRONT' },
+        { ang: 0.92, pitch: 0.62, dist: 8.4, label: 'TOP STUDIO' }
+      ];
       let playerWheels = [], playerFlames = null;
       let lastFov = 48;
 
@@ -1276,22 +1284,68 @@
         turntable.add(pad);
 
         const padRing = new THREE.Mesh(
-          new THREE.RingGeometry(3.48, 3.64, 56),
-          new THREE.MeshBasicMaterial({ color: 0x7dd3fc, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+          new THREE.RingGeometry(3.48, 3.60, 64),
+          new THREE.MeshBasicMaterial({ color: 0xf1f5f9, side: THREE.DoubleSide, transparent: true, opacity: 0.88 })
         );
         padRing.rotation.x = -Math.PI / 2;
-        padRing.position.y = 0.105;
+        padRing.position.y = 0.106;
         turntable.add(padRing);
+
+        // Inner hairline architectural compass ring & 4 cardinal ticks
+        const innerRing = new THREE.Mesh(
+          new THREE.RingGeometry(3.24, 3.27, 64),
+          new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true, opacity: 0.34 })
+        );
+        innerRing.rotation.x = -Math.PI / 2;
+        innerRing.position.y = 0.105;
+        turntable.add(innerRing);
+        const tickMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55 });
+        for (let t = 0; t < 4; t++) {
+          const ta = (t * Math.PI) / 2;
+          const tk = new THREE.Mesh(new THREE.PlaneGeometry(0.06, 0.42), tickMat);
+          tk.rotation.x = -Math.PI / 2;
+          tk.rotation.z = ta;
+          tk.position.set(Math.sin(ta) * 3.85, 0.02, Math.cos(ta) * 3.85);
+          turntable.add(tk);
+        }
+
+        // Toggleable twin studio headlight beam cones ([H] key)
+        garageBeams = new THREE.Group();
+        const beamGeo = new THREE.ConeGeometry(1.15, 5.4, 20, 1, true);
+        const beamMat = new THREE.MeshBasicMaterial({
+          color: 0xf8fafc, transparent: true, opacity: 0.09, side: THREE.DoubleSide, depthWrite: false
+        });
+        [-0.72, 0.72].forEach((bx) => {
+          const cone = new THREE.Mesh(beamGeo, beamMat);
+          cone.rotation.x = Math.PI / 2;
+          cone.position.set(bx, 0.56, -4.6);
+          garageBeams.add(cone);
+        });
+        turntable.add(garageBeams);
         garageGroup.add(turntable);
 
-        // Overhead Porsche studio softbox ceiling ring + cross strips
+        // Overhead Porsche studio softbox ceiling ring + 3 architectural linear light strips
         const softRing = new THREE.Mesh(
-          new THREE.TorusGeometry(4.6, 0.11, 8, 48),
+          new THREE.TorusGeometry(4.6, 0.11, 8, 56),
           new THREE.MeshBasicMaterial({ color: 0xffffff })
         );
         softRing.rotation.x = Math.PI / 2;
         softRing.position.y = 5.6;
         garageGroup.add(softRing);
+
+        const barMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.92 });
+        [-2.4, 0, 2.4].forEach((bz) => {
+          const bar = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.06, 0.24), barMat);
+          bar.position.set(0, 5.62, bz);
+          garageGroup.add(bar);
+        });
+        const floorGlow = new THREE.Mesh(
+          new THREE.RingGeometry(3.62, 6.2, 56),
+          new THREE.MeshBasicMaterial({ color: 0xe2e8f0, side: THREE.DoubleSide, transparent: true, opacity: 0.06, depthWrite: false })
+        );
+        floorGlow.rotation.x = -Math.PI / 2;
+        floorGlow.position.y = 0.015;
+        garageGroup.add(floorGlow);
 
         // 6 concrete museum columns in 1 InstancedMesh (1 draw call!)
         const colInst = new THREE.InstancedMesh(
@@ -1907,8 +1961,8 @@
         countEl.hidden = true;
         slamEl.classList.remove('is-active');
         hintEl.textContent = isGarage
-          ? 'Drag to orbit No. 19 Porsche 360° · Click SONGS to move/reorder tracks · Drag radio dots to reposition'
-          : 'A/D Steer · SHIFT/N/SPACE NITROUS · Collect all 16 N-DISCS · [P/ESC] Pause · [V] Cam · SONGS to reorder';
+          ? 'Drag to orbit 360° · [M] Play/Pause · [1-5] Songs · [[ ]] Prev/Next · [K] Move Songs · [C] Cam · [R] Rev · [H] Lights · [?] Keys'
+          : 'A/D Steer · SPACE/SHIFT Boost · [M] Radio · [1-5] Songs · [[ ]] Prev/Next · [K] Move Songs · [C] Cam · [P/ESC] Pause · [?] Keys';
 
         if (THREE && scene) {
           scene.background = isGarage ? bgGarageCol : bgRaceCol;
@@ -2230,8 +2284,50 @@
         if (mode !== 'garage') return;
         orbitDist = Math.max(5.2, Math.min(11.5, orbitDist + Math.sign(e.deltaY) * 0.45));
       };
+      const kbdToast = (msg, isMusic = false) => {
+        if (typeof window.__showKbdToast === 'function') window.__showKbdToast(msg, isMusic);
+      };
+      function playDeckSlot(idx) {
+        if (!TRACKS.length) return;
+        trackIdx = ((idx % TRACKS.length) + TRACKS.length) % TRACKS.length;
+        radioPlaying = true;
+        mountTrackIframe();
+        const tr = TRACKS[trackIdx];
+        if (tr) kbdToast(`TRACK 0${trackIdx + 1} · ${tr.title}`, true);
+      }
+      function triggerGarageRev(label = 'FLAT-SIX REV · 8,400 RPM') {
+        revFlashT = 0.85;
+        dtSfx('whoosh');
+        spawnNitrousSmoke(18, true);
+        if (slamEl) {
+          slamEl.classList.add('is-active');
+          setTimeout(() => { if (slamEl && mode === 'garage') slamEl.classList.remove('is-active'); }, 460);
+        }
+        kbdToast(label);
+      }
+      const onKeyword = (ev) => {
+        const w = ev && ev.detail && ev.detail.word;
+        if (!w) return;
+        if (w === 'centerstage' || w === 'party' || w === 'e85') {
+          const hit = TRACKS.findIndex((t) => t.key === w);
+          playDeckSlot(hit >= 0 ? hit : 0);
+          ev.detail.handled = true;
+        } else if (w === 'nitrous') {
+          if (mode === 'garage') triggerGarageRev('NITROUS PURGE · STUDIO FLARE');
+          else {
+            spawnNitrousSmoke(24, true);
+            n2o = Math.min(100, n2o + 25);
+            dtSfx('whoosh');
+            kbdToast('NITROUS PURGE +25% N2O');
+          }
+          ev.detail.handled = true;
+        }
+      };
+      window.addEventListener('loxdpsy:keyword', onKeyword);
+
       const onKeyDown = (e) => {
         if (e.target && e.target.tagName === 'INPUT') return;
+        if (e.ctrlKey || e.metaKey) return;
         const k = e.key.toLowerCase();
         keys[k] = true;
         if (k === ' ' && mode === 'race') e.preventDefault();
@@ -2246,9 +2342,73 @@
           else if (raceState === 'go' || raceState === 'count') openPauseModal();
           return;
         }
-        if (k === 'v' && mode === 'race' && raceState === 'go' && !e.repeat) {
+        // Global keyboard music controls inside NITROUS theater
+        if (!e.altKey && !e.repeat) {
+          if (k === 'm') {
+            e.preventDefault();
+            radioPlaying = !radioPlaying;
+            mountTrackIframe();
+            const tr = TRACKS[trackIdx];
+            kbdToast(radioPlaying && tr ? `PLAYING · ${tr.title}` : 'RADIO PAUSED', radioPlaying);
+            return;
+          }
+          if (e.key === ']') {
+            e.preventDefault();
+            playDeckSlot(trackIdx + 1);
+            return;
+          }
+          if (e.key === '[') {
+            e.preventDefault();
+            playDeckSlot(trackIdx - 1);
+            return;
+          }
+          if (['1', '2', '3', '4', '5'].includes(e.key)) {
+            e.preventDefault();
+            playDeckSlot(Number(e.key) - 1);
+            return;
+          }
+          if (k === 'k') {
+            e.preventDefault();
+            toggleRadioQueue();
+            kbdToast(rQueueEl && !rQueueEl.hidden ? 'MOVE SONGS OPEN' : 'MOVE SONGS CLOSED');
+            return;
+          }
+          if ((k === 'c' || k === 'v')) {
+            e.preventDefault();
+            if (mode === 'race' && raceState === 'go') {
+              cycleCam();
+              kbdToast(['CAM · WIDE AUTOBAHN', 'CAM · LOW BUMPER', 'CAM · HOOD COCKPIT'][camMode] || 'CAM SWITCHED');
+            } else if (mode === 'garage') {
+              garageCamIdx = (garageCamIdx + 1) % STUDIO_CAM_PRESETS.length;
+              const pr = STUDIO_CAM_PRESETS[garageCamIdx];
+              orbitAng = pr.ang; orbitPitch = pr.pitch; orbitDist = pr.dist;
+              kbdToast(`STUDIO CAM · ${pr.label}`);
+            }
+            return;
+          }
+          if (k === 'r' && mode === 'garage') {
+            e.preventDefault();
+            triggerGarageRev();
+            return;
+          }
+          if (k === 'h' && mode === 'garage') {
+            e.preventDefault();
+            headlightsOn = !headlightsOn;
+            if (garageBeams) garageBeams.visible = headlightsOn;
+            dtSfx('tick');
+            kbdToast(headlightsOn ? 'HEADLIGHTS · HIGH BEAM ON' : 'HEADLIGHTS · OFF');
+            return;
+          }
+        }
+        // Keyboard song reordering: Alt+Up / Alt+Down moves active track inside the deck!
+        if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
           e.preventDefault();
-          cycleCam();
+          const dir = e.key === 'ArrowUp' ? -1 : 1;
+          const next = trackIdx + dir;
+          if (next >= 0 && next < TRACKS.length) {
+            moveSongItem('deck', trackIdx, next);
+            kbdToast(`MOVED "${TRACKS[trackIdx].title}" TO SLOT 0${trackIdx + 1}`, true);
+          }
         }
       };
       const onKeyUp = (e) => { keys[e.key.toLowerCase()] = false; };
@@ -2497,7 +2657,17 @@
             );
             camera.lookAt(0, 0.55, 0);
           }
-          engine.update(0, false, false);
+          if (revFlashT > 0) {
+            revFlashT = Math.max(0, revFlashT - dt);
+            if (playerFlames) {
+              playerFlames.visible = revFlashT > 0.08;
+              playerFlames.scale.set(1.15, 1.15, 0.7 + Math.random() * 0.9);
+            }
+            engine.update(0.35 + revFlashT * 0.65, revFlashT > 0.35, true);
+          } else {
+            if (playerFlames) playerFlames.visible = false;
+            engine.update(0, false, false);
+          }
         } else {
           // Highway Race update
           if (raceState === 'brief') {
@@ -2755,6 +2925,24 @@
         fx.clearRect(0, 0, W, H);
         if (!renderer) draw2DFallback();
 
+        if (mode === 'race' && raceState === 'go' && (boosting || speedKmh > 210)) {
+          const intense = boosting ? 1.0 : Math.min(0.65, (speedKmh - 210) / 140);
+          fx.save();
+          fx.strokeStyle = boosting ? `rgba(241,245,249,${(0.32 * intense).toFixed(3)})` : `rgba(226,232,240,${(0.16 * intense).toFixed(3)})`;
+          fx.lineWidth = boosting ? 1.8 : 1.1;
+          const cx = W * 0.5, cy = H * 0.44;
+          const cnt = boosting ? 24 : 12;
+          for (let i = 0; i < cnt; i++) {
+            const ang = (i / cnt) * Math.PI * 2 + Math.sin(elapsed * 9 + i) * 0.08;
+            const r0 = Math.min(W, H) * (0.34 + ((elapsed * (boosting ? 3.8 : 2.1) + i * 0.37) % 0.25));
+            const r1 = r0 + (boosting ? 110 : 56);
+            fx.beginPath();
+            fx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0);
+            fx.lineTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1);
+            fx.stroke();
+          }
+          fx.restore();
+        }
         if (boosting && raceState === 'go') {
           const vg = fx.createRadialGradient(W * 0.5, H * 0.55, Math.min(W, H) * 0.28, W * 0.5, H * 0.55, Math.max(W, H) * 0.72);
           vg.addColorStop(0, 'rgba(0,0,0,0)');
@@ -2831,6 +3019,7 @@
           viewport.removeEventListener('wheel', onWheel);
           window.removeEventListener('keydown', onKeyDown);
           window.removeEventListener('keyup', onKeyUp);
+          window.removeEventListener('loxdpsy:keyword', onKeyword);
           window.removeEventListener('resize', resize);
           if (envTarget) { try { envTarget.dispose(); } catch {} }
           if (renderer) { try { renderer.dispose(); } catch {} }

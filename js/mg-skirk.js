@@ -243,7 +243,7 @@
             </button>
           </div>
 
-          <div class="mg-foot-hint" data-s="hint">A/D move · SHIFT Void Step (dodge crimson rings!) · Click or Drag to fling · [1/2/3] Support · [E] Flash · [C] Lance · [Q] Ruin Ult</div>
+          <div class="mg-foot-hint" data-s="hint">A/D move · Click/Drag or [SPACE] fling · [1/2/3] Slime/Childe/Narwhal · [SHIFT] Dash · [E] Flash · [C] Lance · [Q] Ruin · [V] EN/JP VO · [P] Pause · [?] Keys</div>
         </div>
 
         <div class="mg-screen" data-s="screen">
@@ -358,8 +358,8 @@
       // ── Lean 60 FPS Three.js r160 3D Primordial Sea + Real 3D Items ────────
       const THREE = threeKit && threeKit.THREE;
       const renderer = THREE ? hub.createRenderer(THREE, c3d, { alpha: true, toneMapping: true, exposure: 1.28, maxDpr: 1.25 }) : null;
-      let scene = null, camera = null, portalRing = null, portalInner = null, portalOuter = null;
-      let shards = [], stars = null, seaMesh = null, sword3D = null;
+      let scene = null, camera = null, portalRing = null, portalInner = null, portalOuter = null, portalHalo = null;
+      let shards = [], stars = null, seaMesh = null, seaBaseZ = null, sword3D = null;
       let riftMeshPool = [], projMeshMap = new Map();
       let envTarget = null;
 
@@ -390,6 +390,7 @@
         );
         seaMesh.rotation.x = -Math.PI / 2;
         seaMesh.position.set(0, -3.2, -16);
+        seaBaseZ = new Float32Array(seaMesh.geometry.attributes.position.array.length / 3);
         scene.add(seaMesh);
 
         const grid = new THREE.GridHelper(78, 20, 0x38bdf8, 0x1c2b5e);
@@ -419,6 +420,24 @@
         );
         portalInner.position.set(1.2, 4.4, -21.2);
         scene.add(portalInner);
+
+        // PR #63: Tilted cosmic accretion halo + 4 flanking Abyssal crystalline monoliths
+        portalHalo = new THREE.Mesh(
+          new THREE.TorusGeometry(9.8, 0.08, 8, 64),
+          new THREE.MeshBasicMaterial({ color: 0xc084fc, transparent: true, opacity: 0.44 })
+        );
+        portalHalo.position.set(1.2, 4.4, -22.6);
+        portalHalo.rotation.set(1.12, 0.25, 0);
+        scene.add(portalHalo);
+
+        const monoGeo = new THREE.CylinderGeometry(0.45, 0.82, 13.5, 6);
+        const monoMat = new THREE.MeshStandardMaterial({ color: 0x0d1a3d, emissive: 0x1e3a8a, emissiveIntensity: 0.45, roughness: 0.22, metalness: 0.88 });
+        [[-15.5, -16], [16.5, -16], [-19.5, -6], [20.5, -6]].forEach(([mx, mz], idx) => {
+          const pil = new THREE.Mesh(monoGeo, monoMat);
+          pil.position.set(mx, 2.2 + (idx % 2) * 1.1, mz);
+          pil.rotation.z = mx < 0 ? -0.09 : 0.09;
+          scene.add(pil);
+        });
 
         // Floating sculpted 3D Abyssal Blade shrine in background center-depth
         sword3D = new THREE.Group();
@@ -1836,27 +1855,51 @@
         throwCharge = 0;
       };
       const onCtxMenu = (e) => { if (running) { e.preventDefault(); if (mode === 'expedition') expDash(); else castVoidStep(); } };
+      const onKeyword = (ev) => {
+        if (ev && ev.detail && ev.detail.word === 'abyss') {
+          triggerSkirkVo('burst', { force: true });
+          shakeT = Math.max(shakeT, 0.4);
+          swordSpinBoost = 3.2;
+          if (typeof window.__showKbdToast === 'function') window.__showKbdToast('SKIRK · ABYSSAL RESONANCE');
+          ev.detail.handled = true;
+        }
+      };
+      window.addEventListener('loxdpsy:keyword', onKeyword);
+
       const onKeyDown = (e) => {
         if (e.target && e.target.tagName === 'INPUT') return;
         const k = e.key.toLowerCase();
         keys[k] = true;
+        if (!e.repeat && !e.altKey && k === 'v') {
+          e.preventDefault();
+          const cur = typeof window.__giGetSkirkVoLang === 'function' ? window.__giGetSkirkVoLang() : 'en';
+          const next = cur === 'jp' ? 'en' : 'jp';
+          const btn = viewport.querySelector(`[data-svo="${next}"]`);
+          if (btn) btn.click();
+          if (typeof window.__showKbdToast === 'function') window.__showKbdToast(`SKIRK VOICE · ${next.toUpperCase()}`);
+          return;
+        }
         if (!running || e.repeat) return;
-        if (mode === 'expedition') {
-          if (k === ' ' || k === 'w' || k === 'arrowup') { e.preventDefault(); expJump(); }
-          else if (k === 'j' || k === 'x' || k === 'f') { e.preventDefault(); expSlash(); }
-          else if (k === 'shift' || k === 'e' || k === 'k') { e.preventDefault(); expDash(); }
-          else if (k === 'arrowleft' || k === 'arrowright') e.preventDefault();
+        if (k === 'p') {
+          e.preventDefault();
+          running = false;
+          renderStartPanel({ banner: 'PAUSED', detail: `Score: ${Math.round(score).toLocaleString()}` });
           return;
         }
         if (k === 'shift') { e.preventDefault(); castVoidStep(); return; }
         if (k === 'e') { e.preventDefault(); castSevenPhaseFlash(); return; }
         if (k === 'c') { e.preventDefault(); castAbyssalLance(); return; }
-        if (k === 'q' || (k === ' ' && mode === 'rift')) { e.preventDefault(); triggerHavocRuin(); return; }
-        if (mode === 'throw') {
-          if (k === '1') selectSupport('slime');
-          else if (k === '2') selectSupport('childe');
-          else if (k === '3') selectSupport('narwhal');
+        if (k === 'q') { e.preventDefault(); triggerHavocRuin(); return; }
+        if (k === ' ') {
+          e.preventDefault();
+          const tx = dragX > 0 ? dragX : W * 0.62;
+          const ty = dragY > 0 ? dragY : H * 0.44;
+          launchSupport(tx, ty);
+          return;
         }
+        if (k === '1') selectSupport('slime');
+        else if (k === '2') selectSupport('childe');
+        else if (k === '3') selectSupport('narwhal');
       };
       const onKeyUp = (e) => { keys[e.key.toLowerCase()] = false; };
 
@@ -1894,6 +1937,15 @@
           if (portalOuter) portalOuter.rotation.z = -elapsed * 0.22;
           if (portalRing) portalRing.rotation.z = elapsed * 0.42;
           if (portalInner) { portalInner.rotation.z = -elapsed * 0.68; portalInner.rotation.x = Math.sin(elapsed * 0.55) * 0.22; }
+          if (portalHalo) { portalHalo.rotation.z = elapsed * 0.34; portalHalo.rotation.y = 0.25 + Math.sin(elapsed * 0.4) * 0.18; }
+          if (seaMesh && seaBaseZ) {
+            const pos = seaMesh.geometry.attributes.position;
+            for (let i = 0; i < pos.count; i++) {
+              const px = pos.getX(i), py = pos.getY(i);
+              pos.setZ(i, Math.sin(px * 0.16 + elapsed * 1.1) * 0.24 + Math.cos(py * 0.14 + elapsed * 0.9) * 0.2);
+            }
+            pos.needsUpdate = true;
+          }
           if (sword3D) {
             sword3D.rotation.y = elapsed * 0.75;
             sword3D.position.y = 4.4 + Math.sin(elapsed * 1.6) * 0.45;
@@ -2349,6 +2401,7 @@
           window.removeEventListener('pointerup', onUp);
           window.removeEventListener('keydown', onKeyDown);
           window.removeEventListener('keyup', onKeyUp);
+          window.removeEventListener('loxdpsy:keyword', onKeyword);
           window.removeEventListener('resize', resize);
           if (envTarget) { try { envTarget.dispose(); } catch {} }
           if (renderer) { try { renderer.dispose(); } catch {} }
