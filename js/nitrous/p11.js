@@ -385,6 +385,14 @@
         const stageTunnels = buildStageTunnels(THREE, raceGroup, { roadHalf: ROAD_HALF });
         raceGroup.userData.stageTunnels = stageTunnels;
 
+        // ── PER-CITY SKYLINES ─────────────────────────────────────────────
+        // Four dressing sets (p20) instead of one shared tree/building pass, so
+        // Houston reads as refinery towers, New York as a midtown canyon, LA as
+        // low blocks and palms.
+        const skyLoader = (threeKit && threeKit.GLTFLoader) ? new threeKit.GLTFLoader() : null;
+        const stageSkylines = skyLoader ? buildStageSkylines(THREE, raceGroup, skyLoader) : {};
+        raceGroup.userData.stageSkylines = stageSkylines;
+
         // ── SINGLE HERO PLAYER CAR (No. 19 Porsche 911!) ──────────────────
         // playerRig exists immediately but stays EMPTY and invisible until the
         // real GLB has landed, so no stand-in car (box or otherwise) is ever

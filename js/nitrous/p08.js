@@ -68,6 +68,11 @@
       let camMode = 0; // 0 = CHASE, 1 = LOW, 2 = HOOD
       const CAM_LABELS = ['CHASE', 'LOW', 'HOOD'];
       let slipstreaming = false;
+      // Atmosphere bookkeeping: only re-apply fog/exposure when the stage or the
+      // inside-a-bore state changes (see updateHighwayGeometry in p15).
+      let stageIdxNow = 0;
+      let lastAtmoStage = -1;
+      let lastInsideTunnel = null;
 
       // High-res offscreen CanvasTexture helper for crisp No. 19 Le Mans roundels & NITROUS banners
       function makeRoundelTex(numText = '19') {

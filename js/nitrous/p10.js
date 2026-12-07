@@ -39,6 +39,14 @@
         rimLight.position.set(-10, 8, -14);
         scene.add(rimLight);
 
+        // Expose the rig so the race can re-balance it per city (p20). The
+        // garage keeps the studio values; only the highway swaps atmosphere.
+        const studioLights = {
+          hemi: scene.children.find((o) => o.isHemisphereLight) || null,
+          key: keyLight, fill: fillLight, rim: rimLight
+        };
+        window.__nitrousLights = studioLights;
+
         dummy = new THREE.Object3D();
 
         // ── BRIGHT ARCHITECTURAL WHITE GARAGE STUDIO (PR #64 original 3D geometry) ──

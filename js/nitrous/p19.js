@@ -1,5 +1,5 @@
 /* js/nitrous/p19.js — city tunnels: bores you actually drive through
-   SPLIT PART 19 of 19 (closes the IIFE) — do not close/reopen the IIFE here.
+   SPLIT PART 19 of 20 — do not close/reopen the IIFE here.
    Loaded by js/mg-nitrous-entry.js (concatenated p01..p19 inside the
    existing mg-nitrous IIFE). Keep edits inside that closure. */
 
@@ -159,5 +159,3 @@
           u.inside = playerZ >= u.zStart && playerZ <= u.zEnd;
         }
       }
-
-})();

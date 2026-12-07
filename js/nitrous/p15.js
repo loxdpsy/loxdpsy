@@ -26,6 +26,7 @@
           if (lt.visible) lt.position.z = playerZ;
         }
         const baseCurve = curveAt(playerZ);
+        stageIdxNow = stageAt(playerZ);
         let accX = 0;
         const stepOff = playerZ % SEG_LEN;
         const offsets = new Float32Array(ROAD_SEGS + 1);
@@ -169,12 +170,28 @@
         // curve offset is applied to the whole group so the bore follows the
         // road bend instead of sitting on a straight axis.
         const tuns = (raceGroup && raceGroup.userData && raceGroup.userData.stageTunnels) || [];
+        let insideTunnel = false;
         if (tuns.length) {
           updateStageTunnels(tuns, playerZ);
           for (let i = 0; i < tuns.length; i++) {
             const g = tuns[i];
             if (!g.visible) continue;
+            if (g.userData.inside) insideTunnel = true;
             g.position.x = curveOffset(g.userData.zStart - playerZ);
+          }
+        }
+
+        // Per-city skyline + atmosphere (p20). Both are cheap: the skyline is a
+        // visibility flag over pre-built sets, and applyStageAtmosphere only
+        // writes scalars. Only re-apply when the stage or the tunnel state
+        // actually changes so nothing churns per frame.
+        const skylines = (raceGroup && raceGroup.userData && raceGroup.userData.stageSkylines) || null;
+        if (skylines) updateStageSkylines(skylines, stageIdxNow, playerZ, curveOffset);
+        if (stageIdxNow !== lastAtmoStage || insideTunnel !== lastInsideTunnel) {
+          lastAtmoStage = stageIdxNow;
+          lastInsideTunnel = insideTunnel;
+          if (window.__nitrousLights) {
+            applyStageAtmosphere(THREE, scene, renderer, stageIdxNow, window.__nitrousLights, insideTunnel);
           }
         }
 
