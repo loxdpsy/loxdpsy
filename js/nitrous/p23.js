@@ -72,9 +72,17 @@
     return new state.kit.GLTFLoader();
   }
 
+  /* Procedural fallback published by p24. Returns null when the item has no
+   * hand-built equivalent, which is the signal to simply skip it. */
+  function procStudio(id) {
+    const P = window.__NITROUS_STUDIO_PROC;
+    return P && P.has && P.has(id) ? P.build(id) : null;
+  }
+
   /* Load-or-reuse. Always hands back a fresh clone so two placements of the
-   * same sign do not share a transform. */
-  function get(id, cb) {
+   * same sign do not share a transform.
+   * `quiet` suppresses the "unavailable" log for known-optional props. */
+  function get(id, cb, quiet) {
     const e = REGISTRY[id];
     if (!e || !ok()) { cb(null); return; }
     if (state.cache[id]) { cb(state.cache[id].clone(true)); return; }
@@ -132,7 +140,7 @@
       },
       undefined,
       (err) => {
-        console.info('[nitrous] asset "' + id + '" unavailable:', e.url, err && err.message);
+        if (!quiet) console.info('[nitrous] asset "' + id + '" unavailable:', e.url, err && err.message);
         finish(null);
       }
     );
@@ -141,19 +149,25 @@
   /* ── GARAGE STUDIO KIT ────────────────────────────────────────────────
    * Appended to p10's plan so the existing loader places them. Coordinates are
    * metres in the bay; the turntable disc is r 3.65 at the origin. */
+  /* Heights are the objects' *real* size in metres, not a normalisation
+   * factor: the procedural builders in p24/p25 are already modelled to scale,
+   * and a matching GLB should be authored at scale too. `base` lifts a piece
+   * that sits on something else (deck on the booth plinth, laptop on the
+   * desk, jacket on its wall hook). */
   const STUDIO_PLAN = [
-    // DJ booth, right of the turntable, facing the car
-    ['djtable', 5.4, -3.2, 0.78, -0.9],
-    ['djdeck',  5.4, -3.2, 0.80, -0.9],
-    ['monitor', 6.1, -4.0, 0.44, -0.7],
-    ['casque',  5.0, -2.9, 0.82, -0.9],
-    // engineering desk, left, with the laptop open on it
-    ['desk',   -5.8, -3.0, 0.76,  1.25],
-    ['laptop', -5.7, -3.0, 0.78,  1.25],
-    // kit storage
-    ['drawer',  8.3,  0.4, 0.72, -1.45],
-    ['crate',  -8.4, -0.8, 0.44,  0.30],
-    ['crate',  -8.4, -1.6, 0.44, -0.15]
+    // ── DJ booth, right of the turntable, angled in toward the car ──────
+    ['djtable',  6.05, -3.55, 0.74,  0.92],            // desk doubles as the plinth
+    ['djdeck',   6.05, -3.55, 0.11,  0.92, 0.74],
+    ['monitor',  6.05, -4.38, 0.42,  0.92, 0.74],
+    ['casque',   5.36, -3.18, 0.23,  1.70, 0.74],      // slung over the plinth edge
+    // ── engineering desk, left of the turntable ─────────────────────────
+    ['desk',    -6.15, -3.10, 0.74, -1.24],
+    ['laptop',  -6.05, -3.05, 0.21, -1.24, 0.74],
+    // ── kit storage, behind the booth ──────────────────────────────────
+    ['drawer',   8.15,  0.55, 1.00, -1.45],
+    ['crate',    8.15, -0.55, 0.60,  0.30],
+    // ── the jacket, hung above the workbench on the left wall ──────────
+    ['jacket', -15.34,  2.80, 0.74,  Math.PI / 2, 1.86]
   ];
 
   /* ── ROUTE FURNITURE ──────────────────────────────────────────────────
@@ -192,16 +206,16 @@
     };
     const extra = [];
     STUDIO_PLAN.forEach((row) => {
-      const [alias, x, z, h, yaw] = row;
+      const [alias, x, z, h, yaw, base] = row;
       // 'djtable' is the desk reused as the booth plinth.
       const real = alias === 'djtable' ? 'desk' : map[alias];
       if (!real) return;
-      extra.push(['studio_' + alias, real, x, z, h, yaw]);
+      extra.push(['studio_' + alias, real, x, z, h, yaw, base || 0]);
     });
     return { map, extra, plan };
   }
 
-  function placeInto(group, obj, x, z, h, yaw) {
+  function placeInto(group, obj, x, z, h, yaw, base) {
     const THREE = state.THREE;
     if (!obj) return null;
     // Re-normalise to the requested height so a shared model can appear at two
@@ -211,11 +225,16 @@
     const size = box.getSize(new THREE.Vector3());
     if (h && size.y > 0.0001) obj.scale.multiplyScalar(h / size.y);
     obj.updateMatrixWorld(true);
-    const b2 = new THREE.Box3().setFromObject(obj);
-    obj.position.x += x - (b2.min.x + b2.max.x) / 2;
-    obj.position.z += z - (b2.min.z + b2.max.z) / 2;
-    obj.position.y += -b2.min.y;
+    // b2 kept for the height measurement above; positions come from b3.
+    // Bounds are axis-aligned *before* the yaw is applied, so applying the
+    // yaw last would swing a desk several centimetres out of place. Rotate
+    // first, then re-measure, then centre.
     obj.rotation.y = yaw || 0;
+    obj.updateMatrixWorld(true);
+    const b3 = new THREE.Box3().setFromObject(obj);
+    obj.position.x += x - (b3.min.x + b3.max.x) / 2;
+    obj.position.z += z - (b3.min.z + b3.max.z) / 2;
+    obj.position.y += -b3.min.y + (base || 0);
     group.add(obj);
     return obj;
   }
@@ -235,20 +254,24 @@
     // placements by underlying asset to reuse each loaded clone.
     const byAsset = new Map();
     extra.forEach((row) => {
-      const [key, asset, x, z, h, yaw] = row;
+      const [key, asset, x, z, h, yaw, base] = row;
       if (!byAsset.has(asset)) byAsset.set(asset, []);
-      byAsset.get(asset).push([key, x, z, h, yaw]);
+      byAsset.get(asset).push([key, x, z, h, yaw, base]);
     });
 
     byAsset.forEach((rows, asset) => {
+      // Reuse the shared load-or-clone cache, but when the GLB is not in the
+      // repo fall back to the procedural builder from p24, which models the
+      // same object out of real geometry. Uploading a GLB later wins silently.
       get(asset, (obj) => {
-        if (!obj) return;
-        rows.forEach(([key, x, z, h, yaw]) => {
-          placeInto(host, obj.clone(true), x, z, h, yaw);
+        const root = obj || procStudio(asset);
+        if (!root) return;
+        rows.forEach(([key, x, z, h, yaw, base]) => {
+          placeInto(host, root.clone(true), x, z, h, yaw, base);
         });
         // Jacket gets hung on the wall rather than standing on the floor.
         if (asset === 'jacket') window.__nitrousStudioJacket = host;
-      });
+      }, true);
     });
 
     // Keep them out of the way when the race starts.
