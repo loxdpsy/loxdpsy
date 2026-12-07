@@ -211,7 +211,15 @@ if (!reg || reg.key !== 'nitrous') {
     ['scene created', !!scene],
     ['player rig exposed', !!rig],
     ['garage UI rendered', vp.innerHTML.length > 2000],
-    ['prop root exposed', !!sandbox.window.__nitrousPropRoot]
+    ['prop root exposed', !!sandbox.window.__nitrousPropRoot],
+    // The enclosed bay (p17) and its dressing (p18) must actually be parented.
+    ['garage shell built', !!(sandbox.window.__nitrousGarage && sandbox.window.__nitrousGarage.userData.shell)],
+    ['garage dressing built', !!(sandbox.window.__nitrousGarage && sandbox.window.__nitrousGarage.userData.dressing)],
+    // One bore per stage (p19) and a skyline set per city (p20).
+    ['stage tunnels built', ((sandbox.window.__nitrousRace && sandbox.window.__nitrousRace.userData.stageTunnels) || []).length === 4],
+    ['city skylines built', !!sandbox.window.__nitrousRace && !!sandbox.window.__nitrousRace.userData.stageSkylines],
+    // The old flat "19" roundel planes must be gone from the car.
+    ['no floating roundels', !!(rig && !rig.children.some((c) => c.geometry && c.geometry.type === 'PlaneGeometry'))]
   ];
   let bad = 0;
   checks.forEach(([n, ok]) => { console.log((ok ? '  ok  ' : ' FAIL ') + n); if (!ok) bad++; });
