@@ -519,15 +519,42 @@
               sh.rotation.x = -Math.PI / 2;
               sh.position.y = 0.015;
               holder.add(sh);
-              // N2O exhaust flames only; no aero geometry is added to the car.
+              // N2O plume. No aero geometry is added to the car — this is exhaust
+              // gas only: three nested cones per pipe (dense white core, softer
+              // white mid, faint grey tail) plus a pale ground glow, so it reads
+              // as a white plume the way the loader screen does rather than a
+              // flat white sticker.
               const fl = new THREE.Group();
-              const flMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 });
+              const plumeCone = (r, h, op, tint) => new THREE.Mesh(
+                new THREE.ConeGeometry(r, h, 12, 1, true),
+                new THREE.MeshBasicMaterial({
+                  color: tint, transparent: true, opacity: op,
+                  blending: THREE.AdditiveBlending, depthWrite: false
+                })
+              );
               [-0.38, 0.38].forEach((fx) => {
-                const cone = new THREE.Mesh(new THREE.ConeGeometry(0.10, 0.95, 10), flMat);
-                cone.rotation.x = Math.PI / 2;
-                cone.position.set(fx, 0.32, 2.42);
-                fl.add(cone);
+                const core = plumeCone(0.085, 1.15, 0.95, 0xffffff);
+                core.rotation.x = Math.PI / 2;
+                core.position.set(fx, 0.32, 2.52);
+                const mid = plumeCone(0.16, 1.65, 0.42, 0xf2f5f8);
+                mid.rotation.x = Math.PI / 2;
+                mid.position.set(fx, 0.32, 2.78);
+                const tail = plumeCone(0.26, 2.25, 0.16, 0xd8dde4);
+                tail.rotation.x = Math.PI / 2;
+                tail.position.set(fx, 0.33, 3.05);
+                fl.add(core, mid, tail);
               });
+              // Pale pool of light on the asphalt behind the pipes.
+              const glow = new THREE.Mesh(
+                new THREE.PlaneGeometry(2.4, 3.2),
+                new THREE.MeshBasicMaterial({
+                  color: 0xffffff, transparent: true, opacity: 0.22,
+                  blending: THREE.AdditiveBlending, depthWrite: false
+                })
+              );
+              glow.rotation.x = -Math.PI / 2;
+              glow.position.set(0, 0.03, 3.1);
+              fl.add(glow);
               fl.visible = false;
 
               // Swap the empty rig over to the real car.

@@ -2367,15 +2367,42 @@
               sh.rotation.x = -Math.PI / 2;
               sh.position.y = 0.015;
               holder.add(sh);
-              // N2O exhaust flames only; no aero geometry is added to the car.
+              // N2O plume. No aero geometry is added to the car — this is exhaust
+              // gas only: three nested cones per pipe (dense white core, softer
+              // white mid, faint grey tail) plus a pale ground glow, so it reads
+              // as a white plume the way the loader screen does rather than a
+              // flat white sticker.
               const fl = new THREE.Group();
-              const flMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 });
+              const plumeCone = (r, h, op, tint) => new THREE.Mesh(
+                new THREE.ConeGeometry(r, h, 12, 1, true),
+                new THREE.MeshBasicMaterial({
+                  color: tint, transparent: true, opacity: op,
+                  blending: THREE.AdditiveBlending, depthWrite: false
+                })
+              );
               [-0.38, 0.38].forEach((fx) => {
-                const cone = new THREE.Mesh(new THREE.ConeGeometry(0.10, 0.95, 10), flMat);
-                cone.rotation.x = Math.PI / 2;
-                cone.position.set(fx, 0.32, 2.42);
-                fl.add(cone);
+                const core = plumeCone(0.085, 1.15, 0.95, 0xffffff);
+                core.rotation.x = Math.PI / 2;
+                core.position.set(fx, 0.32, 2.52);
+                const mid = plumeCone(0.16, 1.65, 0.42, 0xf2f5f8);
+                mid.rotation.x = Math.PI / 2;
+                mid.position.set(fx, 0.32, 2.78);
+                const tail = plumeCone(0.26, 2.25, 0.16, 0xd8dde4);
+                tail.rotation.x = Math.PI / 2;
+                tail.position.set(fx, 0.33, 3.05);
+                fl.add(core, mid, tail);
               });
+              // Pale pool of light on the asphalt behind the pipes.
+              const glow = new THREE.Mesh(
+                new THREE.PlaneGeometry(2.4, 3.2),
+                new THREE.MeshBasicMaterial({
+                  color: 0xffffff, transparent: true, opacity: 0.22,
+                  blending: THREE.AdditiveBlending, depthWrite: false
+                })
+              );
+              glow.rotation.x = -Math.PI / 2;
+              glow.position.set(0, 0.03, 3.1);
+              fl.add(glow);
               fl.visible = false;
 
               // Swap the empty rig over to the real car.
@@ -2414,6 +2441,8 @@
       let destroyed = false, rafId = 0, lastTs = performance.now(), elapsed = 0;
       let orbitAng = 0.58, orbitPitch = 0.24, orbitDist = 7.4, orbiting = false, orbitPx = 0, orbitPy = 0;
       let orbitHoldT = 0, turntableSpin = 0;
+      // One-shot flags so approach banners fire once per race.
+      let tunnelCued = [false, false, false, false];
 
       // Pressurized N2O smoke plume particles (matches #dontoliver page smoke!)
       let smokePts = [];
@@ -2442,6 +2471,7 @@
       function topUpNitro(amount) { n2o = Math.min(100, n2o + Math.max(0, amount || 0)); }
       // 0..1 ramp used for the boost surge (camera shove + streak intensity).
       let boostShove = 0;
+      let boostFlash = 0;
       let shields = 3, crashCd = 0, checkpointZ = 0, lastHitMs = 0;
       let shakeT = 0, slowFrameAvg = 16.6;
       const keys = Object.create(null);
@@ -2863,6 +2893,7 @@
         playerZ = 0; playerX = 0; playerVx = 0; speedKmh = 0; topSpeedKmh = 0;
         n2o = 100; boosting = false; wasBoosting = false; raceMs = 0; slamT = 0;
         shields = 3; crashCd = 0; checkpointZ = 0; lastHitMs = 0;
+        boostShove = 0; boostFlash = 0; tunnelCued = [false, false, false, false];
         renderShields();
         activeSectorIdx = 0;
         if (sectorEl) sectorEl.textContent = ROUTE_SECTORS[0].name;
@@ -3713,6 +3744,7 @@
 
             if (boosting && !wasBoosting) {
               dtSfx('blastStart');
+              boostFlash = 1;
               if (slamT <= 0) {
                 dtSfx('playVoice');
                 slamT = 1.1;
@@ -3797,6 +3829,20 @@
                 scene.fog.color.copy(fogRaceCol);
               }
             }
+            // Tunnel approach cue: a one-shot banner + rumble on the run-in so
+            // the bore does not just appear out of the haze at speed.
+            for (let ti = 0; ti < ROUTE_STAGES.length; ti++) {
+              const tt = ROUTE_STAGES[ti].tunnel || {};
+              const mouth = stageZ(ti, tt.at || 0);
+              if (!tunnelCued[ti] && playerZ > mouth - 170 && playerZ < mouth) {
+                tunnelCued[ti] = true;
+                const stg = ROUTE_STAGES[ti];
+                showSectorBanner((stg.tag || 'TUNNEL') + ' · ' + (stg.city || ''));
+                dtSfx('whoosh');
+                boostShove = Math.min(1, boostShove + 0.45);
+              }
+            }
+
             // Checkpoints are the four tunnel mouths, not an arbitrary rolling
             // 250 m timer: the bore is the only place on the route where you
             // cannot see the road ahead, so that is exactly where a respawn
@@ -3883,7 +3929,22 @@
             }
             if (playerFlames) {
               playerFlames.visible = boosting;
-              if (boosting) playerFlames.scale.set(1, 1, 0.85 + Math.random() * 0.55);
+              if (boosting) {
+                // Flicker in both length and girth so the plume breathes instead
+                // of pulsing like one rigid cone.
+                const j = Math.random();
+                playerFlames.scale.set(
+                  0.86 + j * 0.28,
+                  0.86 + j * 0.28,
+                  0.80 + Math.random() * 0.75
+                );
+                playerFlames.children.forEach((c, ci) => {
+                  if (c.material && c.material.opacity != null) {
+                    const base = ci < 2 ? 0.95 : (ci < 4 ? 0.42 : (ci < 6 ? 0.16 : 0.22));
+                    c.material.opacity = base * (0.75 + Math.random() * 0.45);
+                  }
+                });
+              }
             }
 
             engine.update(speedKmh / HERO_CAR.topKmh, boosting, true);
@@ -3961,29 +4022,49 @@
         fx.clearRect(0, 0, W, H);
         if (!renderer) draw2DFallback();
 
-        if (mode === 'race' && raceState === 'go' && (boosting || speedKmh > 210)) {
-          const intense = boosting ? 1.0 : Math.min(0.65, (speedKmh - 210) / 140);
+        // ── Speed surge ───────────────────────────────────────────────────
+        // Radial streaks deliberately originate OUTSIDE the screen and rush
+        // inward-to-outward: that is what motion looks like at speed. The old
+        // pass drew short fixed-length ticks near the centre, which read as a
+        // decorative starburst instead of movement.
+        const surge = (raceState === 'go') ? Math.max(boosting ? 1 : 0, boostShove) : 0;
+        if (surge > 0.02) {
+          const cx = W * 0.5, cy = H * 0.46;
+          const reach = Math.hypot(W, H) * 0.62;
           fx.save();
-          fx.strokeStyle = boosting ? `rgba(241,245,249,${(0.32 * intense).toFixed(3)})` : `rgba(226,232,240,${(0.16 * intense).toFixed(3)})`;
-          fx.lineWidth = boosting ? 1.8 : 1.1;
-          const cx = W * 0.5, cy = H * 0.44;
-          const cnt = boosting ? 24 : 12;
+          fx.lineCap = 'round';
+          const cnt = Math.round(18 + surge * 30);
           for (let i = 0; i < cnt; i++) {
-            const ang = (i / cnt) * Math.PI * 2 + Math.sin(elapsed * 9 + i) * 0.08;
-            const r0 = Math.min(W, H) * (0.34 + ((elapsed * (boosting ? 3.8 : 2.1) + i * 0.37) % 0.25));
-            const r1 = r0 + (boosting ? 110 : 56);
+            const seed = Math.sin(i * 12.9898) * 43758.5453;
+            const jitter = seed - Math.floor(seed);
+            const ang = (i / cnt) * Math.PI * 2 + jitter * 0.14;
+            // stagger each streak's phase so they do not pulse in lockstep
+            const phase = ((elapsed * (1.9 + surge * 3.4) + jitter) % 1);
+            const r0 = reach * (0.18 + phase * 0.95);
+            const len = reach * (0.10 + surge * 0.34) * (0.5 + jitter);
+            const fade = (1 - phase) * surge;
+            fx.strokeStyle = 'rgba(255,255,255,' + (0.30 * fade).toFixed(3) + ')';
+            fx.lineWidth = 0.8 + surge * 2.1;
             fx.beginPath();
             fx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0);
-            fx.lineTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1);
+            fx.lineTo(cx + Math.cos(ang) * (r0 + len), cy + Math.sin(ang) * (r0 + len));
             fx.stroke();
           }
           fx.restore();
-        }
-        if (boosting && raceState === 'go') {
-          const vg = fx.createRadialGradient(W * 0.5, H * 0.55, Math.min(W, H) * 0.28, W * 0.5, H * 0.55, Math.max(W, H) * 0.72);
+
+          // Cool white vignette that tightens with the surge, plus one soft
+          // bloom frame at the moment the boost engages.
+          const vg = fx.createRadialGradient(cx, cy, Math.min(W, H) * (0.42 - surge * 0.10), cx, cy, Math.max(W, H) * 0.74);
           vg.addColorStop(0, 'rgba(0,0,0,0)');
-          vg.addColorStop(1, 'rgba(226,232,240,0.22)');
+          vg.addColorStop(0.72, 'rgba(226,232,240,' + (0.10 * surge).toFixed(3) + ')');
+          vg.addColorStop(1, 'rgba(236,240,244,' + (0.34 * surge).toFixed(3) + ')');
           fx.fillStyle = vg;
+          fx.fillRect(0, 0, W, H);
+        }
+        // One-shot bloom the instant NITRO is hit.
+        if (boostFlash > 0 && raceState === 'go') {
+          boostFlash = Math.max(0, boostFlash - dt * 2.6);
+          fx.fillStyle = 'rgba(255,255,255,' + (0.20 * boostFlash).toFixed(3) + ')';
           fx.fillRect(0, 0, W, H);
         }
 

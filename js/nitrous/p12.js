@@ -6,6 +6,8 @@
       let destroyed = false, rafId = 0, lastTs = performance.now(), elapsed = 0;
       let orbitAng = 0.58, orbitPitch = 0.24, orbitDist = 7.4, orbiting = false, orbitPx = 0, orbitPy = 0;
       let orbitHoldT = 0, turntableSpin = 0;
+      // One-shot flags so approach banners fire once per race.
+      let tunnelCued = [false, false, false, false];
 
       // Pressurized N2O smoke plume particles (matches #dontoliver page smoke!)
       let smokePts = [];
@@ -34,6 +36,7 @@
       function topUpNitro(amount) { n2o = Math.min(100, n2o + Math.max(0, amount || 0)); }
       // 0..1 ramp used for the boost surge (camera shove + streak intensity).
       let boostShove = 0;
+      let boostFlash = 0;
       let shields = 3, crashCd = 0, checkpointZ = 0, lastHitMs = 0;
       let shakeT = 0, slowFrameAvg = 16.6;
       const keys = Object.create(null);

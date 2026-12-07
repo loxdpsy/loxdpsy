@@ -90,6 +90,7 @@
         playerZ = 0; playerX = 0; playerVx = 0; speedKmh = 0; topSpeedKmh = 0;
         n2o = 100; boosting = false; wasBoosting = false; raceMs = 0; slamT = 0;
         shields = 3; crashCd = 0; checkpointZ = 0; lastHitMs = 0;
+        boostShove = 0; boostFlash = 0; tunnelCued = [false, false, false, false];
         renderShields();
         activeSectorIdx = 0;
         if (sectorEl) sectorEl.textContent = ROUTE_SECTORS[0].name;
