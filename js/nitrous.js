@@ -773,15 +773,16 @@
       vidModal.addEventListener('click', (e) => { if (e.target === vidModal) closeVideoModal(); });
     }
 
-    // 6-Album Discography & Past Eras Archive (real official Shopify transparent vinyl PNGs!)
+    // 6-Album Discography & Past Eras Archive (official square album covers + live spinning vinyl LP discs!)
     const DT_ERAS = [
       {
         key: 'nitrous', year: '2026', title: 'NITROUS', peak: 'DEC 4, 2026', badge: '2026 · 6TH STUDIO ALBUM',
         accent: '#f4d03f', glow: 'rgba(244,208,63,.18)',
         meta: 'CACTUS JACK / DONNWAY & CO / ATLANTIC · 16 TRACKS · 43:08 · SELF-PRODUCED',
         desc: 'Architectural concrete minimalism, Porsche 919 Hybrid engineering, interchangeable brake-caliper CD packaging, and 16 self-produced tracks paired with a Stuttgart museum short film.',
-        img: q('NITROUSVINYL01.png?v=1796172188', 780),
+        img: q('NITROUSDIGITALALBUM.png?v=1796344643', 900),
         fb: SHARE_FB,
+        labelMark: 'N°', labelTop: 'SIDE A · 33⅓', labelSub: 'CACTUS JACK · 2026',
         tracks: ['CENTERSTAGE', 'VOGUE', 'MSG', 'Party With The Boys', 'Company Pt. 4', "Let's Get Back"],
         link: 'https://dontoliver.lnk.to/nitrous', site: 'https://dontoliver.com/'
       },
@@ -790,8 +791,9 @@
         accent: '#38bdf8', glow: 'rgba(56,189,248,.18)',
         meta: 'BILLBOARD 200 #1 (FIRST SOLO #1) · 18 TRACKS · 50 MIN · 5× GRAMMY NOMS',
         desc: 'High-altitude combustion era powered by octanemountain.com. Delivered Don Toliver’s first solo Billboard 200 No. 1 and earned Best Rap Album alongside nods for "Body" and "E85".',
-        img: q('OCTANE2LPVINYL1_43f4f4cd-98bb-400d-8874-1d9158c9a3b5.png?v=1769020256', 780),
-        fb: q('OCTANE2LPVINYL_PLAYBACKEDITION_1_474321c9-4401-4c58-aca0-683e5cad96cc.png?v=1769020245', 780),
+        img: 'https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e8/e5/c6/e8e5c690-a958-622e-eb62-0dce6059300e/075679599360.jpg/800x800bb.jpg',
+        fb: 'https://upload.wikimedia.org/wikipedia/en/a/a9/Don_Toliver_-_Octane_cover.png',
+        labelMark: 'OCT', labelTop: 'SIDE A · 33⅓', labelSub: '2LP · 2026',
         tracks: ['E85', 'BODY', 'TIRAMISU', 'SECONDHAND', 'RENDEZVOUS', 'ATM'],
         link: 'https://dontoliver.lnk.to/octane', site: 'https://dontoliver.com/collections/octane'
       },
@@ -800,8 +802,9 @@
         accent: '#2563eb', glow: 'rgba(37,99,235,.22)',
         meta: 'BILLBOARD 200 #3 · 16 TRACKS · COBALT BLUE 2LP VINYL ERA',
         desc: 'Heavy-metal biker gang aesthetics, four-disc concept structure, roaring guitars, and stadium-sized hooks spanning "Bandit", "Tore Up", "Attitude", and "New Drop".',
-        img: q('DONTOLIVER_HARDSTONEPSYCHO_VINYL_D2C.png?v=1769820793', 780),
-        fb: SHARE_FB,
+        img: 'https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/42/50/0d/42500d90-adc2-f617-bd7f-ea67195fe76c/075679638144.jpg/800x800bb.jpg',
+        fb: 'https://upload.wikimedia.org/wikipedia/en/2/21/Don_Toliver_-_Hardstone_Psycho.png',
+        labelMark: 'HP', labelTop: 'DISC 1 · 33⅓', labelSub: 'COBALT · 2024',
         tracks: ['KRYPTONITE', 'TORE UP', 'BANDIT', 'ATTITUDE', 'NEW DROP', 'INSIDE'],
         link: 'https://dontoliver.lnk.to/HardstonePsycho', site: 'https://dontoliver.com/collections/hardstone-psycho'
       },
@@ -810,18 +813,20 @@
         accent: '#e11d48', glow: 'rgba(225,29,72,.20)',
         meta: 'BILLBOARD 200 #8 · 20 TRACKS (DELUXE) · RETRO DINER CINEMA',
         desc: 'Noir 1970s Love Sick Diner narrative pairing plush R&B chords with futuristic percussion across "No Pole", "Private Landing", "Embarrassed", "Leather Coat", and "Company Pt. 3".',
-        img: q('LOVESICK_DELUXE_2LPVINYL1.png?v=1770751476', 780),
-        fb: q('LOVE_SICK_DELUXE_TRANSLUCENT_GLITTER_RED_2LP_VINYL_1.png?v=1740612815', 780),
+        img: 'https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/15/3a/d1/153ad1fe-7884-a2e5-18be-750a21bd1af1/075679699893.jpg/800x800bb.jpg',
+        fb: 'https://upload.wikimedia.org/wikipedia/en/5/50/Love_Sick.jpg',
+        labelMark: 'LS', labelTop: 'SIDE A · 33⅓', labelSub: 'DELUXE · 2023',
         tracks: ['NO POLE', 'EMBARRASSED', 'PRIVATE LANDING', 'LEATHER COAT', 'COMPANY PT. 3', '4 ME'],
         link: 'https://dontoliver.lnk.to/LoveSick', site: 'https://dontoliver.com/collections/lovesick'
       },
       {
         key: 'load', year: '2021', title: 'LIFE OF A DON', peak: 'BILLBOARD #2', badge: 'OCT 8, 2021 · 2ND STUDIO ALBUM',
-        accent: '#f59e0b', glow: 'rgba(245,158,11,.18)',
+        accent: '#dc2626', glow: 'rgba(220,38,38,.20)',
         meta: 'BILLBOARD 200 #2 · 16 TRACKS · HOUSTON NOCTURNE',
         desc: 'Expansive widescreen sophomore record anchoring Don Toliver’s melodic mastery with lush Mike Dean & Metro Boomin textures on "Way Bigger", "Flocky Flocky", "What You Need", and "Company Pt. 2".',
-        img: 'https://upload.wikimedia.org/wikipedia/commons/2/2a/Don_Toliver_by_Sanchez_Productions.jpg',
-        fb: SHARE_FB,
+        img: 'https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/fc/ca/a0/fccaa0f7-0c60-0f80-ab06-5b3c7e23e240/075679767868.jpg/800x800bb.jpg',
+        fb: 'https://upload.wikimedia.org/wikipedia/en/7/74/Life_of_a_Don.jpg',
+        labelMark: 'LOAD', labelTop: 'SIDE A · 33⅓', labelSub: 'CACTUS JACK · 2021',
         tracks: ['XSCAPE', 'WAY BIGGER', 'FLOCKY FLOCKY', 'WHAT YOU NEED', 'SWANGIN ON WESTHEIMER', 'YOU'],
         link: 'https://dontoliver.lnk.to/LifeofaDon', site: 'https://dontoliver.com/'
       },
@@ -830,8 +835,9 @@
         accent: '#a855f7', glow: 'rgba(168,85,247,.20)',
         meta: 'BILLBOARD 200 #7 · 12 TRACKS · PLATINUM BREAKOUT',
         desc: 'The Cactus Jack debut that introduced his signature floating Houston timbre to the world — home to "After Party", "Cardigan", "No Idea", "Euphoria", and "No Photos".',
-        img: q('HEAVENORHELLCLEARVINYL.png?v=1769820921', 780),
-        fb: q('HEAVENORHELL_CHOPNOTSLOPREMIX_AMETHYSTVINYL1.png?v=1770690803', 780),
+        img: 'https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a5/c2/a5/a5c2a541-9f56-7c98-eb01-3c3198267851/075679823908.jpg/800x800bb.jpg',
+        fb: 'https://upload.wikimedia.org/wikipedia/en/a/a0/Don_Toliver_-_Heaven_or_Hell.png',
+        labelMark: 'H/H', labelTop: 'SIDE A · 33⅓', labelSub: 'CACTUS JACK · 2020',
         tracks: ['HEAVEN OR HELL', 'EUPHORIA', 'CARDIGAN', 'AFTER PARTY', 'NO PHOTOS', 'NO IDEA'],
         link: 'https://dontoliver.lnk.to/HeavenOrHell', site: 'https://dontoliver.com/collections/heaven-or-hell'
       }
@@ -839,16 +845,50 @@
 
     const eraTabs = byId('dt-era-tabs');
     const eraStage = byId('dt-era-stage');
+    const eraVinyl = byId('dt-era-vinyl');
+    let eraSwapTimer = 0;
+    if (eraVinyl) {
+      eraVinyl.addEventListener('click', () => {
+        const paused = eraVinyl.classList.toggle('is-paused');
+        eraVinyl.setAttribute('aria-pressed', String(!paused));
+        if (window.NitrousSFX && typeof window.NitrousSFX.tick === 'function') {
+          try { window.NitrousSFX.tick(); } catch {}
+        }
+      });
+    }
     function selectEra(key) {
       const e = DT_ERAS.find((x) => x.key === key) || DT_ERAS[0];
       if (!e || !eraStage) return;
       eraStage.style.setProperty('--dt-era-glow', e.glow);
+      eraStage.style.setProperty('--dt-era-accent', e.accent);
       const img = byId('dt-era-img');
+      const lMark = byId('dt-era-label-mark');
+      const lTop = byId('dt-era-label-top');
+      const lSub = byId('dt-era-label-sub');
+      if (eraSwapTimer) clearTimeout(eraSwapTimer);
+      if (eraVinyl) eraVinyl.classList.add('is-swapping');
       if (img) {
         img.classList.add('is-swapping');
-        img.onerror = () => { if (e.fb && img.src !== e.fb) img.src = e.fb; img.onerror = null; };
-        setTimeout(() => { img.src = e.img; img.alt = e.title + ' Official Artwork'; img.classList.remove('is-swapping'); }, 90);
+        img.onerror = () => {
+          if (e.fb && img.src !== e.fb) { img.src = e.fb; }
+          else if (img.src !== SHARE_FB) { img.src = SHARE_FB; }
+          img.onerror = null;
+        };
       }
+      eraSwapTimer = setTimeout(() => {
+        if (eraVinyl) {
+          eraVinyl.setAttribute('data-vinyl', e.key);
+          eraVinyl.classList.remove('is-swapping');
+        }
+        if (lMark) lMark.textContent = e.labelMark || 'LP';
+        if (lTop) lTop.textContent = e.labelTop || 'SIDE A · 33⅓';
+        if (lSub) lSub.textContent = e.labelSub || e.year;
+        if (img) {
+          img.src = e.img;
+          img.alt = e.title + ' Official Album Cover';
+          img.classList.remove('is-swapping');
+        }
+      }, 150);
       byId('dt-era-badge').textContent = e.badge;
       byId('dt-era-title').textContent = e.title;
       byId('dt-era-meta').textContent = e.meta;
