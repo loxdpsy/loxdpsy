@@ -552,13 +552,11 @@
       if (swBtn) {
         const parts = swBtn.getAttribute('data-dt-swatch').split(':');
         swatchState[parts[0]] = parseInt(parts[1], 10) || 0;
-        if (window.GenshinSFX && window.GenshinSFX.click) window.GenshinSFX.click();
         renderEditions();
         return;
       }
       const svBtn = e.target.closest && e.target.closest('[data-dt-save]');
       if (svBtn) {
-        if (window.GenshinSFX && window.GenshinSFX.click) window.GenshinSFX.click();
         toggleSaveEd(svBtn.getAttribute('data-dt-save'));
         return;
       }
@@ -913,81 +911,22 @@
       ).join('');
       eraTabs.querySelectorAll('[data-dt-era]').forEach((b) => {
         b.addEventListener('click', () => {
-          if (window.GenshinSFX && window.GenshinSFX.click) window.GenshinSFX.click();
           selectEra(b.getAttribute('data-dt-era'));
         });
       });
     }
 
-    // Ambient Nitrous Vapor Smoke Canvas (#dt-smoke-canvas)
-    const smokeCanvas = byId('dt-smoke-canvas');
-    const smokePuffs = [];
-    let smokeRaf = 0;
-
-    function spawnPuff(x, y, vx, vy, r, alpha) {
-      if (!dtFxEnabled || smokePuffs.length > 78) return;
-      smokePuffs.push({ x, y, vx, vy, r, alpha, life: 0, max: 1.4 + Math.random() * 1.1 });
-    }
-
+    // Unified Nitrous Vapor Smoke hook — delegates to the single official PR #46/#54 canvas loop (no competing clearRect!)
     function purgeNitrousBurst(withSound) {
-      if (withSound) playNitrousHiss(0.46);
-      if (!smokeCanvas || !dtFxEnabled) return;
-      const w = smokeCanvas.width || window.innerWidth || 1280;
-      const h = smokeCanvas.height || window.innerHeight || 720;
-      for (let i = 0; i < 24; i++) {
-        const left = i % 2 === 0;
-        const sx = left ? w * 0.14 : w * 0.86;
-        const sy = h * 0.78;
-        const vx = (left ? 1 : -1) * (120 + Math.random() * 240);
-        const vy = -(180 + Math.random() * 260);
-        spawnPuff(sx, sy, vx, vy, 38 + Math.random() * 68, 0.24 + Math.random() * 0.14);
+      if (!dtFxEnabled && !withSound) return;
+      const api = window.__giDonToliverApi;
+      if (withSound && api && typeof api.triggerNitroBlast === 'function') {
+        api.triggerNitroBlast();
+        return;
       }
-    }
-
-    function resizeSmoke() {
-      if (!smokeCanvas || typeof window === 'undefined') return;
-      smokeCanvas.width = Math.min(window.innerWidth || 1280, 1920);
-      smokeCanvas.height = Math.min(window.innerHeight || 720, 1080);
-    }
-
-    function tickSmoke() {
-      smokeRaf = 0;
-      if (!smokeCanvas || !dtFxEnabled) return;
-      if (document.documentElement.getAttribute('data-page') !== 'dontoliver') return;
-      const ctx = smokeCanvas.getContext && smokeCanvas.getContext('2d');
-      if (!ctx) return;
-      const w = smokeCanvas.width, h = smokeCanvas.height;
-      ctx.clearRect(0, 0, w, h);
-      const isLight = document.documentElement.getAttribute('data-theme') === 'dawn';
-      if (Math.random() < 0.22 && smokePuffs.length < 34) {
-        spawnPuff(Math.random() * w, h + 30, (Math.random() - 0.5) * 28, -(24 + Math.random() * 36), 55 + Math.random() * 90, isLight ? 0.16 : 0.085);
+      if (api && typeof api.quickBurstSpray === 'function') {
+        api.quickBurstSpray();
       }
-      for (let i = smokePuffs.length - 1; i >= 0; i--) {
-        const p = smokePuffs[i];
-        p.life += 0.016;
-        if (p.life >= p.max) { smokePuffs.splice(i, 1); continue; }
-        p.x += p.vx * 0.016;
-        p.y += p.vy * 0.016;
-        p.vx *= 0.965;
-        p.vy *= 0.975;
-        p.r += 0.95;
-        const k = p.life / p.max;
-        const a = p.alpha * Math.sin(k * Math.PI);
-        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
-        if (isLight) {
-          grad.addColorStop(0, 'rgba(255,255,255,' + a.toFixed(3) + ')');
-          grad.addColorStop(1, 'rgba(255,255,255,0)');
-        } else {
-          grad.addColorStop(0, 'rgba(196,228,255,' + a.toFixed(3) + ')');
-          grad.addColorStop(0.55, 'rgba(138,162,190,' + (a * 0.45).toFixed(3) + ')');
-          grad.addColorStop(1, 'rgba(10,12,16,0)');
-        }
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      if (typeof requestAnimationFrame === 'function') smokeRaf = requestAnimationFrame(tickSmoke);
     }
 
     function syncDockUI() {
@@ -999,23 +938,9 @@
       const sBtn = byId('dt-dock-snd'), sLbl = byId('dt-dock-snd-lbl');
       if (sBtn) sBtn.setAttribute('aria-pressed', String(sOn));
       if (sLbl) sLbl.textContent = sOn ? 'SOUND ON' : 'SOUND OFF';
-      if (dtFxEnabled && document.documentElement.getAttribute('data-page') === 'dontoliver' && !smokeRaf && typeof requestAnimationFrame === 'function') {
-        resizeSmoke();
-        smokeRaf = requestAnimationFrame(tickSmoke);
-      }
     }
 
-    if (typeof window !== 'undefined') {
-      window.addEventListener('resize', resizeSmoke, { passive: true });
-      let lastTrail = 0;
-      pageEl.addEventListener('pointermove', (e) => {
-        if (!dtFxEnabled) return;
-        const now = Date.now();
-        if (now - lastTrail < 65) return;
-        lastTrail = now;
-        spawnPuff(e.clientX, e.clientY, (Math.random() - 0.5) * 26, -18 - Math.random() * 24, 24 + Math.random() * 26, 0.08);
-      }, { passive: true });
-    }
+    // Soft ambient cursor vapor trail & resize handled inside single unified PR #46/#54 canvas engine below.
 
     // Bottom-left dock wiring (MENU | EFFECTS ON | SOUND ON)
     const dockMenu = byId('dt-dock-menu'), menuPop = byId('dt-menu-pop');
@@ -1046,9 +971,7 @@
         setTimeout(syncDockUI, 30);
       });
     }
-    const purgeBtn = byId('dt-purge-btn'), menuPurge = byId('dt-menu-purge');
-    purgeBtn && purgeBtn.addEventListener('click', () => purgeNitrousBurst(true));
-    menuPurge && menuPurge.addEventListener('click', () => purgeNitrousBurst(true));
+    // PURGE N₂O buttons wired cleanly inside PR #46/#54 official NITROUS engine (voice + wordmark + smoke jet!)
     const quickTheme = byId('dt-theme-quick-btn');
     if (quickTheme) {
       quickTheme.addEventListener('click', () => {
@@ -1222,7 +1145,10 @@
     const byId = (id) => document.getElementById(id);
     const isRm = () => typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isSoundOn = () => {
-      try { if (localStorage.getItem('loxdpsy_sfx') === 'off') return false; } catch {}
+      try {
+        if (localStorage.getItem('loxdpsy_sfx_v1') === '0') return false;
+        if (localStorage.getItem('loxdpsy_sfx') === 'off') return false;
+      } catch {}
       const b = byId('dt-dock-snd');
       if (b && b.getAttribute('aria-pressed') === 'false') return false;
       if (window.GenshinSFX && typeof window.GenshinSFX.isEnabled === 'function') {
@@ -1261,11 +1187,36 @@
     let actx = null;
     const activeLoaderAudios = new Set();
     let activeUiAudio = null;
+    let activeVoiceAudio = null;
     let sprayLoopAudio = null;
     let roomAmbAudio = null;
     let lastHoverTs = 0;
+    let lastVoiceTs = 0;
     let localTagExists = false;
     let customTagBlobUrl = null;
+    let audioWarmed = false;
+    const warmPool = [];
+
+    function warmOfficialAudio() {
+      if (audioWarmed || typeof Audio === 'undefined') return;
+      audioWarmed = true;
+      [
+        DT_ASSETS.voice,
+        DT_ASSETS.sfxTick,
+        DT_ASSETS.sfxWhoosh,
+        DT_ASSETS.sfxBlastStart,
+        DT_ASSETS.sfxBlastLoop,
+        DT_ASSETS.sfxBlastEnd
+      ].forEach((url) => {
+        try {
+          const a = new Audio();
+          try { a.referrerPolicy = 'no-referrer'; } catch {}
+          a.preload = 'auto';
+          a.src = url;
+          warmPool.push(a);
+        } catch {}
+      });
+    }
 
     function getCtx() {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -1372,46 +1323,48 @@
     const NitrousSFX = {
       hover() {
         const now = Date.now();
-        if (now - lastHoverTs < 90 || !isSoundOn()) return;
+        if (now - lastHoverTs < 85 || !isSoundOn()) return;
         lastHoverTs = now;
-        playClip(DT_ASSETS.sfxTick, 0.16, { rate: 1.12, fallback: DT_ASSETS.fbTick });
+        playClip(DT_ASSETS.sfxTick, 0.22, { rate: 1.14, fallback: DT_ASSETS.fbTick });
       },
       select() {
         if (!isSoundOn()) return;
-        playClip(DT_ASSETS.sfxTick, 0.38, { ui: true, rate: 1.0, fallback: DT_ASSETS.fbSnap });
+        playClip(DT_ASSETS.sfxTick, 0.46, { ui: true, rate: 1.0, fallback: DT_ASSETS.fbSnap });
+      },
+      tick() {
+        if (!isSoundOn()) return;
+        playClip(DT_ASSETS.sfxTick, 0.44, { ui: true, rate: 0.94, fallback: DT_ASSETS.fbTick });
       },
       swatch() {
         if (!isSoundOn()) return;
-        playClip(DT_ASSETS.sfxTick, 0.42, { ui: true, rate: 1.24, fallback: DT_ASSETS.fbLatch });
-        synthTick(2400, 0.032, 0.05);
+        playClip(DT_ASSETS.sfxTick, 0.50, { ui: true, rate: 1.26, fallback: DT_ASSETS.fbLatch });
       },
       filter() {
         if (!isSoundOn()) return;
-        playClip(DT_ASSETS.sfxTick, 0.32, { ui: true, rate: 1.08, fallback: DT_ASSETS.fbTick });
+        playClip(DT_ASSETS.sfxTick, 0.40, { ui: true, rate: 1.08, fallback: DT_ASSETS.fbTick });
       },
       era() {
         if (!isSoundOn()) return;
-        playClip(DT_ASSETS.sfxWhoosh, 0.38, { ui: true, rate: 1.04, fallback: DT_ASSETS.fbSnap });
+        playClip(DT_ASSETS.sfxWhoosh, 0.46, { ui: true, rate: 1.04, fallback: DT_ASSETS.fbSnap });
       },
       save(added) {
         if (!isSoundOn()) return;
-        playClip(DT_ASSETS.sfxTick, 0.36, { ui: true, rate: added ? 1.28 : 0.84, fallback: DT_ASSETS.fbTick });
-        synthTick(added ? 1480 : 740, 0.055, 0.06);
+        playClip(DT_ASSETS.sfxTick, 0.46, { ui: true, rate: added ? 1.30 : 0.82, fallback: DT_ASSETS.fbTick });
       },
       open() {
         if (!isSoundOn()) return;
-        playClip(DT_ASSETS.sfxWhoosh, 0.42, { ui: true, rate: 1.0, fallback: DT_ASSETS.fbSnap });
+        playClip(DT_ASSETS.sfxWhoosh, 0.50, { ui: true, rate: 1.0, fallback: DT_ASSETS.fbSnap });
       },
       close() {
         if (!isSoundOn()) return;
-        playClip(DT_ASSETS.sfxWhoosh, 0.28, { ui: true, rate: 0.85, fallback: DT_ASSETS.fbTick });
+        playClip(DT_ASSETS.sfxWhoosh, 0.34, { ui: true, rate: 0.85, fallback: DT_ASSETS.fbTick });
       },
       blastStart() {
         if (!isSoundOn()) return;
         stopSprayLoop();
         playClip(DT_ASSETS.sfxBlastStart, 0.56, { fallback: DT_ASSETS.fbHiss });
         try {
-          const lp = makeAudio(DT_ASSETS.sfxBlastLoop, 0.42, true);
+          const lp = makeAudio(DT_ASSETS.sfxBlastLoop, 0.40, true);
           if (lp) {
             sprayLoopAudio = lp;
             setTimeout(() => {
@@ -1426,17 +1379,36 @@
       blastEnd() {
         stopSprayLoop();
         if (!isSoundOn()) return;
-        playClip(DT_ASSETS.sfxBlastEnd, 0.46, { maxMs: 1400 });
+        playClip(DT_ASSETS.sfxBlastEnd, 0.48, { maxMs: 1400 });
       },
-      purge() {
+      purge(withVoice) {
         if (!isSoundOn()) return;
-        playClip(DT_ASSETS.sfxBlastStart, 0.52, { ui: true, fallback: DT_ASSETS.fbHiss });
-        setTimeout(() => { if (isSoundOn()) playClip(DT_ASSETS.sfxBlastEnd, 0.34, { maxMs: 1200 }); }, 650);
+        playClip(DT_ASSETS.sfxBlastStart, 0.54, { fallback: DT_ASSETS.fbHiss });
+        if (withVoice !== false) NitrousSFX.tag({ force: true });
+        setTimeout(() => { if (isSoundOn()) playClip(DT_ASSETS.sfxBlastEnd, 0.38, { maxMs: 1200 }); }, 680);
       },
-      tag() {
-        if (!isSoundOn()) return;
+      tag(opts = {}) {
+        if (!isSoundOn()) return null;
+        const now = Date.now();
+        if (!opts.force && now - lastVoiceTs < 420) return null;
+        lastVoiceTs = now;
+        if (activeVoiceAudio) {
+          try { activeVoiceAudio.pause(); activeVoiceAudio.currentTime = 0; activeVoiceAudio.src = ''; } catch {}
+          activeVoiceAudio = null;
+        }
         const primary = customTagBlobUrl || (localTagExists ? 'assets/audio/nitrous-tag.mp3' : DT_ASSETS.voice);
-        playClip(primary, 0.82, { loader: true, fallback: DT_ASSETS.voice, maxMs: 3600 });
+        const a = playClip(primary, 0.88, {
+          loader: Boolean(opts.loader),
+          fallback: primary === DT_ASSETS.voice ? null : DT_ASSETS.voice,
+          maxMs: 3600
+        });
+        if (a) {
+          activeVoiceAudio = a;
+          const clearV = () => { if (activeVoiceAudio === a) activeVoiceAudio = null; };
+          a.addEventListener && a.addEventListener('ended', clearV, { once: true });
+          a.addEventListener && a.addEventListener('error', clearV, { once: true });
+        }
+        return a;
       },
       ignition(maxMs) {
         stopAllLoaderAudio();
@@ -1447,6 +1419,7 @@
         stopAllLoaderAudio();
         stopSprayLoop();
         stopRoomAmb();
+        if (activeVoiceAudio) { try { activeVoiceAudio.pause(); activeVoiceAudio.currentTime = 0; activeVoiceAudio.src = ''; } catch {} activeVoiceAudio = null; }
         if (activeUiAudio) { try { activeUiAudio.pause(); activeUiAudio.currentTime = 0; } catch {} activeUiAudio = null; }
       }
     };
@@ -1542,7 +1515,7 @@
         if (voiceFired || myGen !== ldGen) return;
         voiceFired = true;
         veil.classList.add('is-word', 'is-flash-hit');
-        NitrousSFX.tag(); // Plays official dontoliver.com voice MP3 ("NITROUS")!
+        NitrousSFX.tag({ loader: true, force: true }); // Plays official dontoliver.com voice MP3 ("NITROUS")!
       };
       const fireWhiteout = () => {
         if (whiteFired || myGen !== ldGen) return;
@@ -1922,12 +1895,219 @@
       });
 
       const needsMore = activelySpraying || sprayPuffs.length > 0 || Math.abs(targetHornDeg - hornDeg) > 0.1 || (fxOk && !isRm());
+      if (!activelySpraying && sprayPuffs.length === 0) {
+        document.documentElement.classList.remove('dt-is-spraying');
+      }
       if (needsMore && typeof requestAnimationFrame === 'function') {
         sprayRaf = requestAnimationFrame(runSprayCanvas);
       }
     }
 
+    // ------------------------------------------------------------------------
+    // PR #54: Live Intro-Style "N I T R O U S" Wordmark + Voice Overlay on Push
+    // ------------------------------------------------------------------------
+    let wordHideTimer = 0;
+    let wordOutTimer = 0;
+    let wordHeld = false;
+    let wordShownAt = 0;
+    function clearWordTimers() {
+      if (wordHideTimer) { clearTimeout(wordHideTimer); wordHideTimer = 0; }
+      if (wordOutTimer) { clearTimeout(wordOutTimer); wordOutTimer = 0; }
+    }
+    function hideNitroWordFx(immediate) {
+      clearWordTimers();
+      wordHeld = false;
+      const wEl = byId('dt-nitro-word-fx');
+      if (!wEl) return;
+      if (immediate) {
+        wEl.hidden = true;
+        wEl.classList.remove('is-open', 'is-word', 'is-flash-hit', 'is-held', 'is-leaving');
+        return;
+      }
+      wEl.classList.remove('is-held', 'is-flash-hit');
+      wEl.classList.add('is-leaving');
+      wordOutTimer = setTimeout(() => {
+        wEl.hidden = true;
+        wEl.classList.remove('is-open', 'is-word', 'is-leaving');
+      }, 420);
+    }
+    function showNitroWordFx(holdMode) {
+      if (document.documentElement.getAttribute('data-page') !== 'dontoliver') return;
+      const wEl = byId('dt-nitro-word-fx');
+      if (!wEl) return;
+      clearWordTimers();
+      wordHeld = Boolean(holdMode);
+      wordShownAt = Date.now();
+      wEl.hidden = false;
+      wEl.classList.remove('is-leaving', 'is-word', 'is-flash-hit', 'is-held');
+      void wEl.offsetWidth;
+      wEl.classList.add('is-open', 'is-word', 'is-flash-hit');
+      if (wordHeld) {
+        wEl.classList.add('is-held');
+      } else {
+        wordHideTimer = setTimeout(() => hideNitroWordFx(false), isRm() ? 650 : 1480);
+      }
+    }
+    function releaseNitroWordFx() {
+      if (!wordHeld) return;
+      wordHeld = false;
+      clearWordTimers();
+      const elapsed = Date.now() - wordShownAt;
+      const minStay = isRm() ? 520 : 1180;
+      const waitMs = Math.max(360, minStay - elapsed);
+      wordHideTimer = setTimeout(() => hideNitroWordFx(false), waitMs);
+    }
+
+    // ------------------------------------------------------------------------
+    // PR #54: Official dontoliver.com Foreground Button & Touch VFX Engine
+    // ------------------------------------------------------------------------
+    let lastHoverVfxTs = 0;
+    function spawnUiMicroSmoke(x, y, count) {
+      if (!isFxOn() || isRm()) return;
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dawn';
+      const n = count || 4;
+      for (let i = 0; i < n; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = 1.6 + Math.random() * 3.8;
+        sprayPuffs.push({
+          x: x + (Math.random() - 0.5) * 14,
+          y: y + (Math.random() - 0.5) * 10,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp - 0.5,
+          r: 14 + Math.random() * 18,
+          grow: 1.4 + Math.random() * 1.1,
+          drag: 0.94,
+          life: 0.72,
+          decay: 0.022 + Math.random() * 0.012,
+          wobble: Math.random() * Math.PI * 2,
+          alphaMul: 0.36,
+          dark: isDark
+        });
+      }
+      if (!sprayRaf && typeof requestAnimationFrame === 'function') {
+        sprayRaf = requestAnimationFrame(runSprayCanvas);
+      }
+    }
+    function trimVfxLayer(layer, maxNodes) {
+      while (layer.childNodes.length > maxNodes) {
+        layer.removeChild(layer.firstChild);
+      }
+    }
+    function spawnUiVfx(x, y, kind, targetEl) {
+      if (document.documentElement.getAttribute('data-page') !== 'dontoliver') return;
+      if (!isFxOn() || isRm()) return;
+      const layer = byId('dt-ui-vfx-layer');
+      if (!layer) return;
+      if (layer.hidden) layer.hidden = false;
+
+      let cx = x, cy = y;
+      if ((typeof cx !== 'number' || typeof cy !== 'number' || (cx === 0 && cy === 0)) && targetEl && targetEl.getBoundingClientRect) {
+        const r = targetEl.getBoundingClientRect();
+        cx = r.left + r.width * 0.5;
+        cy = r.top + r.height * 0.5;
+      }
+      if (typeof cx !== 'number' || typeof cy !== 'number') {
+        cx = (window.innerWidth || 1280) * 0.5;
+        cy = (window.innerHeight || 720) * 0.5;
+      }
+
+      const mode = kind || 'tap';
+      if (mode === 'hover') {
+        const now = Date.now();
+        if (now - lastHoverVfxTs < 75) return;
+        lastHoverVfxTs = now;
+        const wisp = document.createElement('span');
+        wisp.className = 'dt-vfx-hover-wisp';
+        wisp.style.left = cx + 'px';
+        wisp.style.top = cy + 'px';
+        layer.appendChild(wisp);
+        trimVfxLayer(layer, 28);
+        setTimeout(() => { wisp.remove && wisp.remove(); }, 420);
+        if (targetEl && targetEl.classList) {
+          targetEl.classList.remove('is-dt-sheen');
+          void targetEl.offsetWidth;
+          targetEl.classList.add('is-dt-sheen');
+          setTimeout(() => { targetEl.classList && targetEl.classList.remove('is-dt-sheen'); }, 460);
+        }
+        return;
+      }
+
+      // Brief tactile press impulse on the touched button / card / tab
+      if (targetEl && targetEl.classList) {
+        targetEl.classList.remove('is-dt-hit', 'is-dt-sheen');
+        void targetEl.offsetWidth;
+        targetEl.classList.add('is-dt-hit', 'is-dt-sheen');
+        setTimeout(() => {
+          targetEl.classList && targetEl.classList.remove('is-dt-hit', 'is-dt-sheen');
+        }, 440);
+      }
+
+      // Aim Spray-Man slightly toward the touched UI control + micro studio mist
+      aimToward(cx, cy, false);
+      spawnUiMicroSmoke(cx, cy, mode === 'blast' ? 10 : (mode === 'whoosh' ? 6 : 3));
+
+      // Pressurized valve shock ring (tinted for caliper swatches!)
+      const ring = document.createElement('span');
+      ring.className = 'dt-vfx-ring' + (mode === 'blast' ? ' dt-vfx-ring--blast' : (mode === 'whoosh' ? ' dt-vfx-ring--whoosh' : ''));
+      ring.style.left = cx + 'px';
+      ring.style.top = cy + 'px';
+      if (mode === 'swatch' && targetEl && window.getComputedStyle) {
+        try {
+          const swBg = window.getComputedStyle(targetEl).backgroundColor;
+          if (swBg && swBg !== 'rgba(0, 0, 0, 0)') ring.style.setProperty('--dt-vfx-tint', swBg);
+        } catch {}
+      }
+      layer.appendChild(ring);
+      setTimeout(() => { ring.remove && ring.remove(); }, mode === 'blast' ? 620 : 480);
+
+      if (mode === 'blast') {
+        const ring2 = document.createElement('span');
+        ring2.className = 'dt-vfx-ring dt-vfx-ring--blast2';
+        ring2.style.left = cx + 'px';
+        ring2.style.top = cy + 'px';
+        layer.appendChild(ring2);
+        setTimeout(() => { ring2.remove && ring2.remove(); }, 760);
+      }
+
+      // Crisp softbox flash spark at press point
+      const flash = document.createElement('span');
+      flash.className = 'dt-vfx-flash' + (mode === 'blast' ? ' dt-vfx-flash--blast' : '');
+      flash.style.left = cx + 'px';
+      flash.style.top = cy + 'px';
+      layer.appendChild(flash);
+      setTimeout(() => { flash.remove && flash.remove(); }, 340);
+
+      // Diagonal pressurized air-mist streak on era switches / modals / menu open
+      if (mode === 'whoosh' || mode === 'blast') {
+        const streak = document.createElement('span');
+        streak.className = 'dt-vfx-whoosh';
+        streak.style.top = cy + 'px';
+        layer.appendChild(streak);
+        setTimeout(() => { streak.remove && streak.remove(); }, 540);
+      }
+
+      // Volumetric studio N2O radial micro-puffs right around the pressed button
+      const puffCount = mode === 'blast' ? 8 : (mode === 'whoosh' ? 6 : 4);
+      for (let i = 0; i < puffCount; i++) {
+        const p = document.createElement('span');
+        p.className = 'dt-vfx-puff';
+        const ang = (Math.PI * 2 * i) / puffCount + (Math.random() - 0.5) * 0.5;
+        const dist = (mode === 'blast' ? 68 : (mode === 'whoosh' ? 48 : 30)) + Math.random() * (mode === 'blast' ? 56 : 24);
+        const sz = (mode === 'blast' ? 30 : 18) + Math.random() * (mode === 'blast' ? 28 : 16);
+        p.style.left = cx + 'px';
+        p.style.top = cy + 'px';
+        p.style.width = sz.toFixed(0) + 'px';
+        p.style.height = sz.toFixed(0) + 'px';
+        p.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+        p.style.setProperty('--dy', (Math.sin(ang) * dist - 8).toFixed(1) + 'px');
+        layer.appendChild(p);
+        setTimeout(() => { p.remove && p.remove(); }, mode === 'blast' ? 660 : 520);
+      }
+      trimVfxLayer(layer, 34);
+    }
+
     function startSpray(clientX, clientY, onHaz) {
+      warmOfficialAudio();
       sprayedOnHaz = Boolean(onHaz);
       if (typeof clientX === 'number' && typeof clientY === 'number') {
         lastSprayX = clientX;
@@ -1938,12 +2118,18 @@
         hasSprayedOnce = true;
         hazBtn && hazBtn.classList.add('has-sprayed');
       }
-      tapTailUntil = Math.max(tapTailUntil, Date.now() + 560);
+      tapTailUntil = Math.max(tapTailUntil, Date.now() + 680);
       if (sprayHeld) return;
       sprayHeld = true;
+      document.documentElement.classList.add('dt-is-spraying');
       hazBtn && hazBtn.classList.add('is-spraying');
-      if (isFxOn()) spawnSprayJet(18, 1.25);
+      if (isFxOn()) {
+        spawnSprayJet(22, 1.30);
+        spawnUiVfx(clientX, clientY, 'blast', onHaz ? hazBtn : null);
+      }
       NitrousSFX.blastStart();
+      NitrousSFX.tag({ force: Boolean(onHaz) }); // Says official "NITROUS" voice line just like the intro!
+      showNitroWordFx(true);                     // Displays intro-style staggered "N I T R O U S" slam wordmark!
       if (!sprayRaf && typeof requestAnimationFrame === 'function') sprayRaf = requestAnimationFrame(runSprayCanvas);
     }
     function endSpray() {
@@ -1951,18 +2137,45 @@
       sprayHeld = false;
       hazBtn && hazBtn.classList.remove('is-spraying');
       NitrousSFX.blastEnd();
+      releaseNitroWordFx();
     }
     function quickBurstSpray() {
       if (!isFxOn()) return;
       sprayedOnHaz = true;
-      tapTailUntil = Math.max(tapTailUntil, Date.now() + 620);
-      spawnSprayJet(28, 1.32);
+      tapTailUntil = Math.max(tapTailUntil, Date.now() + 660);
+      document.documentElement.classList.add('dt-is-spraying');
+      spawnSprayJet(28, 1.34);
+      if (!sprayRaf && typeof requestAnimationFrame === 'function') sprayRaf = requestAnimationFrame(runSprayCanvas);
+    }
+    function triggerNitroBlast(clientX, clientY, sourceEl) {
+      warmOfficialAudio();
+      if (!hasSprayedOnce) {
+        hasSprayedOnce = true;
+        hazBtn && hazBtn.classList.add('has-sprayed');
+      }
+      sprayedOnHaz = true;
+      tapTailUntil = Math.max(tapTailUntil, Date.now() + 1080);
+      document.documentElement.classList.add('dt-is-spraying');
+      if (hazBtn) {
+        hazBtn.classList.add('is-spraying');
+        setTimeout(() => { if (!sprayHeld) hazBtn.classList.remove('is-spraying'); }, 760);
+      }
+      if (isFxOn()) {
+        spawnSprayJet(36, 1.42);
+        spawnUiVfx(clientX, clientY, 'blast', sourceEl || byId('dt-purge-btn'));
+      }
+      NitrousSFX.purge(true);  // Plays sfxBlastStart + official "NITROUS" voice MP3 + sfxBlastEnd!
+      showNitroWordFx(false);  // Slams intro-style "N I T R O U S" wordmark right through the smoke!
       if (!sprayRaf && typeof requestAnimationFrame === 'function') sprayRaf = requestAnimationFrame(runSprayCanvas);
     }
 
-    // Start ambient studio wisps automatically on #dontoliver
+    // Start ambient studio wisps & pre-warm official dontoliver.com audio on entering #dontoliver
     const startAmbOnEnter = () => {
-      if (document.documentElement.getAttribute('data-page') === 'dontoliver' && !sprayRaf && typeof requestAnimationFrame === 'function') {
+      if (document.documentElement.getAttribute('data-page') !== 'dontoliver') return;
+      warmOfficialAudio();
+      const layer = byId('dt-ui-vfx-layer');
+      if (layer) layer.hidden = false;
+      if (!sprayRaf && typeof requestAnimationFrame === 'function') {
         sprayRaf = requestAnimationFrame(runSprayCanvas);
       }
     };
@@ -1974,7 +2187,67 @@
     if (document.documentElement.getAttribute('data-page') === 'dontoliver') startAmbOnEnter();
 
     // OG dontoliver.com mechanic: CLICK/TAP & HOLD *ANYWHERE* that is NOT a button/link/control!
-    const INTERACTIVE_BLOCK_SEL = 'a, button:not(#dt-corner-hazmat), input, select, textarea, label, summary, iframe, [role="tab"], [role="button"]:not(#dt-corner-hazmat), [role="menuitem"], .dt-swatch, .dt-ed-media, .dt-vid-card, .dt-modal__panel, #site-nav, #mobile-menu, #dt-dock, #dt-menu-pop, #dt-loader-veil, #legal-modal';
+    const INTERACTIVE_BLOCK_SEL = 'a, button:not(#dt-corner-hazmat), input, select, textarea, label, summary, iframe, [role="tab"], [role="button"]:not(#dt-corner-hazmat), [role="menuitem"], .dt-swatch, .dt-ed-media, .dt-ed-card, .dt-vid-card, .dt-track, .dt-modal__panel, #site-nav, #mobile-menu, #dt-dock, #dt-menu-pop, #dt-loader-veil, #legal-modal, #back-to-top-fab';
+    const UI_FX_SEL = 'button, a, .dt-swatch, .dt-ed-media, .dt-ed-card, .dt-track, .dt-vid-card, .dt-era-tab, .dt-filter-btn, .dt-vinyl, .dt-spec, .dt-pillar, .dt-grammy-card, .dt-cart-pill, [role="tab"], [role="menuitem"]';
+    const UI_SCOPE_SEL = '#dontoliver, #dt-dock, #dt-menu-pop, #dt-inspect-modal, #dt-saved-modal, #dt-vid-modal, #back-to-top-fab, #site-nav, #mobile-menu';
+    let lastTouchFxEl = null;
+    let lastTouchFxTs = 0;
+
+    function dispatchUiFeedback(el, cx, cy) {
+      if (!el) return;
+      warmOfficialAudio();
+      syncRoomAmb();
+      if (el.id === 'dt-dock-snd' || el.id === 'dt-corner-hazmat' || el.id === 'dt-menu-tag' || el.id === 'dt-replay-btn' || el.id === 'dt-menu-intro') {
+        if (el.id === 'dt-replay-btn' || el.id === 'dt-menu-intro' || el.id === 'dt-dock-snd') {
+          spawnUiVfx(cx, cy, 'tap', el);
+        }
+        return;
+      }
+      if (el.id === 'dt-menu-purge' || el.id === 'dt-purge-btn') {
+        triggerNitroBlast(cx, cy, el);
+        return;
+      }
+      if (el.id === 'dt-era-vinyl') {
+        spawnUiVfx(cx, cy, 'tap', el);
+        // vinyl's own click handler triggers NitrousSFX.tick(); keep touch instant without double-play
+        return;
+      }
+      if (el.classList && el.classList.contains('dt-swatch')) {
+        spawnUiVfx(cx, cy, 'swatch', el);
+        NitrousSFX.swatch();
+        return;
+      }
+      if (el.classList && el.classList.contains('dt-era-tab')) {
+        spawnUiVfx(cx, cy, 'whoosh', el);
+        NitrousSFX.era();
+        return;
+      }
+      if (el.classList && el.classList.contains('dt-filter-btn')) {
+        spawnUiVfx(cx, cy, 'tap', el);
+        NitrousSFX.filter();
+        return;
+      }
+      if ((el.classList && (el.classList.contains('dt-ed-save') || el.id === 'dt-inspect-save')) || (el.hasAttribute && el.hasAttribute('data-dt-save'))) {
+        const saved = el.classList.contains('is-saved') || el.getAttribute('aria-pressed') === 'true';
+        spawnUiVfx(cx, cy, 'tap', el);
+        NitrousSFX.save(!saved);
+        return;
+      }
+      if (el.classList && (el.classList.contains('dt-ed-media') || el.classList.contains('dt-vid-card') || el.id === 'dt-saved-btn' || el.id === 'dt-dock-menu')) {
+        quickBurstSpray();
+        spawnUiVfx(cx, cy, 'whoosh', el);
+        NitrousSFX.open();
+        return;
+      }
+      if (el.classList && el.classList.contains('dt-modal__close')) {
+        spawnUiVfx(cx, cy, 'whoosh', el);
+        NitrousSFX.close();
+        return;
+      }
+      spawnUiVfx(cx, cy, 'tap', el);
+      NitrousSFX.select();
+    }
+
     document.addEventListener('pointerdown', (e) => {
       if (document.documentElement.getAttribute('data-page') !== 'dontoliver') return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -1982,21 +2255,47 @@
       if (veil && !veil.hidden) return;
       const target = e.target;
       const onHaz = Boolean(target && target.closest && target.closest('#dt-corner-hazmat'));
-      if (!onHaz && target && target.closest && target.closest(INTERACTIVE_BLOCK_SEL)) return;
+      if (!onHaz && target && target.closest && target.closest(INTERACTIVE_BLOCK_SEL)) {
+        // On touch/pen screens fire crisp dontoliver.com VFX + SFX immediately on finger contact!
+        if (e.pointerType === 'touch' || e.pointerType === 'pen') {
+          const uiEl = target.closest(UI_FX_SEL);
+          if (uiEl && uiEl.closest(UI_SCOPE_SEL)) {
+            lastTouchFxEl = uiEl;
+            lastTouchFxTs = Date.now();
+            dispatchUiFeedback(uiEl, e.clientX, e.clientY);
+          }
+        }
+        return;
+      }
       startSpray(e.clientX, e.clientY, onHaz);
     }, { passive: true });
 
     if (hazBtn) {
       hazBtn.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { quickBurstSpray(); NitrousSFX.purge(); }
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          triggerNitroBlast(undefined, undefined, hazBtn);
+        }
       });
     }
+    // Bonus shortcut: pressing "N" on #dontoliver (outside inputs) triggers a full NITROUS blast!
+    document.addEventListener('keydown', (e) => {
+      if (document.documentElement.getAttribute('data-page') !== 'dontoliver') return;
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key !== 'n' && e.key !== 'N') return;
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
+      const veil = byId('dt-loader-veil');
+      if (veil && !veil.hidden) return;
+      triggerNitroBlast((window.innerWidth || 1280) * 0.5, (window.innerHeight || 720) * 0.48, hazBtn);
+    });
     document.addEventListener('pointerup', endSpray, { passive: true });
     document.addEventListener('pointercancel', endSpray, { passive: true });
-    window.addEventListener('blur', () => { endSpray(); stopRoomAmb(); }, { passive: true });
+    window.addEventListener('blur', () => { endSpray(); hideNitroWordFx(true); stopRoomAmb(); }, { passive: true });
 
-    // Live horn aiming (desktop mouse + mobile drag!) + official 96px HUD dock proximity fade
+    // Live horn aiming (desktop mouse + mobile drag!) + official 96px HUD dock proximity fade + subtle vapor trail
     const dockEl = byId('dt-dock');
+    let lastTrailTs = 0;
     const onMoveAim = (e) => {
       if (document.documentElement.getAttribute('data-page') !== 'dontoliver') return;
       if (dockEl && dockEl.getBoundingClientRect && e.pointerType !== 'touch') {
@@ -2007,43 +2306,39 @@
       }
       if (typeof e.clientX === 'number' && typeof e.clientY === 'number') {
         if (sprayHeld) { lastSprayX = e.clientX; lastSprayY = e.clientY; sprayedOnHaz = false; }
+        else if (isFxOn() && !isRm() && e.pointerType !== 'touch') {
+          const now = Date.now();
+          if (now - lastTrailTs > 95) {
+            lastTrailTs = now;
+            spawnUiMicroSmoke(e.clientX, e.clientY, 1);
+          }
+        }
         if (!isRm()) aimToward(e.clientX, e.clientY, false);
       }
     };
     document.addEventListener('pointermove', onMoveAim, { passive: true });
     document.addEventListener('mousemove', onMoveAim, { passive: true });
 
-    // Delegated official SFX on EVERY hover & click across #dontoliver
+    // Delegated official dontoliver.com hover tick + studio specular glint VFX across #dontoliver
     document.addEventListener('pointerover', (e) => {
       if (document.documentElement.getAttribute('data-page') !== 'dontoliver') return;
-      const t = e.target && e.target.closest ? e.target.closest('#dontoliver a, #dontoliver button, .dt-ed-card, .dt-swatch, .dt-track, .dt-vid-card, .dt-era-tab, #dt-dock button, #dt-menu-pop a, #dt-menu-pop button, #dt-corner-hazmat') : null;
-      if (!t || (e.relatedTarget && t.contains && t.contains(e.relatedTarget))) return;
+      if (e.pointerType === 'touch') return;
+      const t = e.target && e.target.closest ? e.target.closest(UI_FX_SEL + ', #dt-corner-hazmat') : null;
+      if (!t || !t.closest(UI_SCOPE_SEL + ', #dt-corner-hazmat') || (e.relatedTarget && t.contains && t.contains(e.relatedTarget))) return;
       NitrousSFX.hover();
+      spawnUiVfx(e.clientX, e.clientY, 'hover', t);
     }, true);
 
+    // Delegated official dontoliver.com click SFX + pressurized button VFX (deduped against instant touch pointerdown)
     document.addEventListener('click', (e) => {
       if (document.documentElement.getAttribute('data-page') !== 'dontoliver') return;
-      syncRoomAmb();
-      const el = e.target && e.target.closest ? e.target.closest('button, a, .dt-swatch, .dt-ed-media, [role="tab"]') : null;
-      if (!el) return;
-      if (!el.closest('#dontoliver, #dt-dock, #dt-menu-pop, #dt-inspect-modal, #dt-saved-modal, #dt-vid-modal')) return;
-      if (el.id === 'dt-dock-snd' || el.id === 'dt-corner-hazmat' || el.id === 'dt-menu-tag' || el.id === 'dt-replay-btn' || el.id === 'dt-menu-intro') return;
-      if (el.id === 'dt-menu-purge' || el.id === 'dt-purge-btn') { quickBurstSpray(); NitrousSFX.purge(); return; }
-      if (el.classList && el.classList.contains('dt-swatch')) { NitrousSFX.swatch(); return; }
-      if (el.classList && el.classList.contains('dt-era-tab')) { NitrousSFX.era(); return; }
-      if (el.classList && el.classList.contains('dt-filter-btn')) { NitrousSFX.filter(); return; }
-      if (el.classList && (el.classList.contains('dt-ed-save') || el.id === 'dt-inspect-save')) {
-        const saved = el.classList.contains('is-saved') || el.getAttribute('aria-pressed') === 'true';
-        NitrousSFX.save(!saved);
+      const el = e.target && e.target.closest ? e.target.closest(UI_FX_SEL) : null;
+      if (!el || !el.closest(UI_SCOPE_SEL)) return;
+      if (el === lastTouchFxEl && Date.now() - lastTouchFxTs < 650) {
+        lastTouchFxEl = null;
         return;
       }
-      if (el.classList && (el.classList.contains('dt-ed-media') || el.classList.contains('dt-vid-card') || el.id === 'dt-saved-btn' || el.id === 'dt-dock-menu')) {
-        quickBurstSpray();
-        NitrousSFX.open();
-        return;
-      }
-      if (el.classList && el.classList.contains('dt-modal__close')) { NitrousSFX.close(); return; }
-      NitrousSFX.select();
+      dispatchUiFeedback(el, e.clientX, e.clientY);
     }, true);
 
     const sndBtn = byId('dt-dock-snd');
@@ -2057,6 +2352,10 @@
     }
     window.__giDonToliverApi = Object.assign(window.__giDonToliverApi || {}, {
       quickBurstSpray,
+      triggerNitroBlast,
+      showNitroWordFx,
+      hideNitroWordFx,
+      spawnUiVfx,
       assets: DT_ASSETS
     });
   })();
