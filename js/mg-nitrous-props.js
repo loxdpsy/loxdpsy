@@ -1,98 +1,151 @@
-/* mg-nitrous-props.js — Free CC0 / sample GLB catalog for garage + route
- * Sources (hand-authored packs, NOT AI):
- *   - Khronos glTF-Sample-Models (Apache/BSD-style sample license)
- *   - modelviewer.dev shared assets
- *   - Prefer Kenney / Quaternius CC0 when self-hosted under assets/models/props/
- * Official dontoliver.com meshes are NOT used (proprietary).
+/* js/mg-nitrous-props.js — CC0 GLB catalog for the NITROUS garage + highway
+ *
+ * All models are hand-authored CC0 packs, self-hosted under
+ * assets/models/props/ (see the README there for per-file credits):
+ *   - Quaternius "Ultimate House Interior Pack" (CC0) -> studio props
+ *   - Kenney "City Kit" / "Racing Kit" (CC0/MIT)      -> dealer + route props
+ * Khronos sample models are only a last-resort CDN fallback.
+ *
+ * No proprietary dontoliver.com meshes are used anywhere here.
  */
 (function () {
   'use strict';
-  var CDN = 'https://cdn.jsdelivr.net/gh/KhronosGroup/glTF-Sample-Models@master/2.0/';
+
+  var LOCAL = 'assets/models/props/';
+
+  // Each entry: id, url (relative to site root), scale, where, and a short
+  // human label used by the garage UI + credits panel.
   window.__NITROUS_PROP_CATALOG = [
-    {
-      id: 'duck',
-      label: 'Display duck (Khronos sample)',
-      url: CDN + 'Duck/glTF-Binary/Duck.glb',
-      scale: 0.5,
-      where: 'garage'
-    },
-    {
-      id: 'cesium-man',
-      label: 'Mannequin stand-in (Khronos)',
-      url: CDN + 'CesiumMan/glTF-Binary/CesiumMan.glb',
-      scale: 1.1,
-      where: 'garage'
-    },
-    {
-      id: 'milk-truck',
-      label: 'Service truck (Khronos)',
-      url: CDN + 'CesiumMilkTruck/glTF-Binary/CesiumMilkTruck.glb',
-      scale: 0.45,
-      where: 'garage'
-    },
-    {
-      id: 'box-textured',
-      label: 'Pedestal cube (Khronos)',
-      url: CDN + 'BoxTextured/glTF-Binary/BoxTextured.glb',
-      scale: 0.7,
-      where: 'garage'
-    },
-    {
-      id: 'robot',
-      label: 'Studio robot (modelviewer shared)',
-      url: 'https://modelviewer.dev/shared-assets/models/RobotExpressive.glb',
-      scale: 0.5,
-      where: 'garage'
-    },
-    {
-      id: 'boombox',
-      label: 'Boom box (Khronos sample)',
-      url: CDN + 'BoomBox/glTF-Binary/BoomBox.glb',
-      scale: 8,
-      where: 'garage'
-    }
+    { id: 'speaker',  label: 'Studio monitor',      url: LOCAL + 'bookshelf.glb', scale: 1.6,  where: 'garage' },
+    { id: 'chair',    label: 'Pit chair',           url: LOCAL + 'chair.glb',     scale: 1.5,  where: 'garage' },
+    { id: 'table',    label: 'Engineer table',      url: LOCAL + 'table.glb',     scale: 1.5,  where: 'garage' },
+    { id: 'plant',    label: 'Bay planter',         url: LOCAL + 'plant.glb',     scale: 1.5,  where: 'garage' },
+    { id: 'lamp',     label: 'Floor lamp',          url: LOCAL + 'lamp.glb',      scale: 1.6,  where: 'garage' },
+    { id: 'couch',    label: 'Driver lounge',       url: LOCAL + 'couch.glb',     scale: 1.6,  where: 'garage' },
+    { id: 'shelf',    label: 'Parts shelving',      url: LOCAL + 'shelf.glb',     scale: 1.6,  where: 'garage' },
+    { id: 'bookshelf',label: 'Media wall',          url: LOCAL + 'bookshelf.glb', scale: 1.5,  where: 'garage' },
+    { id: 'trees',    label: 'Roadside trees',      url: LOCAL + 'trees.glb',     scale: 1.0,  where: 'route' },
+    { id: 'building', label: 'City block',          url: LOCAL + 'building.glb',  scale: 1.0,  where: 'route' }
   ];
 
-  // Recommended self-host (download once, CC0, place under assets/models/props/):
-  //   Kenney Furniture Kit / Nature Kit — https://kenney.nl/assets
-  //   Quaternius Ultimate Interiors — https://quaternius.com
-  //   Low Poly City Kit — https://github.com/kayquer/kit-cidade-lowpoly
-  window.__NITROUS_PROP_LOCAL = [
-    { id: 'chair', url: 'assets/models/props/chair.glb', scale: 1 },
-    { id: 'speaker', url: 'assets/models/props/speaker.glb', scale: 1 },
-    { id: 'plant', url: 'assets/models/props/plant.glb', scale: 1 },
-    { id: 'table', url: 'assets/models/props/table.glb', scale: 1 },
-    { id: 'tree', url: 'assets/models/props/tree.glb', scale: 1 },
-    { id: 'building', url: 'assets/models/props/building.glb', scale: 1 }
+  window.__NITROUS_PROP_LOCAL = window.__NITROUS_PROP_CATALOG;
+  window.__NITROUS_PROP_CREDITS = [
+    'Studio props: Quaternius Ultimate House Interior Pack (CC0-1.0)',
+    'City + support vehicles: Kenney City Kit / Racing Kit (CC0 / MIT)',
+    'Hero car: Porsche 911 Carrera 4S by Karol Miklas (CC-BY-SA-4.0)'
   ];
 
-  window.__NITROUS_LOAD_PROP = function (THREE, loader, entry, onOk, onErr) {
+  // Placeholder constants kept for older hotfix snippets that looked them up.
+  window.__NITROUS_PROP_CREDIT = window.__NITROUS_PROP_CREDITS.join(' · ');
+
+  var cache = Object.create(null);
+  var loading = Object.create(null);
+
+  /**
+   * Load a single catalog entry.
+   * @param {object} THREE  three.js namespace
+   * @param {object} loader GLTFLoader instance
+   * @param {object} entry  catalog row
+   * @param {function} onOk (object3D, gltf)
+   * @param {function} onErr (error)
+   * @param {function} [fitH] optional normalization height in metres
+   */
+  function one(THREE, loader, entry, onOk, onErr, fitH) {
     if (!loader || !entry || !entry.url) {
       if (onErr) onErr(new Error('missing loader/entry'));
       return;
     }
+    var key = entry.url + '|' + (fitH || 0);
+    if (cache[key]) {
+      var clone = cloneTree(THREE, cache[key]);
+      if (onOk) onOk(clone, null);
+      return;
+    }
+    if (loading[key]) {
+      loading[key].push({ onOk: onOk, onErr: onErr });
+      return;
+    }
+    loading[key] = [];
+
     loader.load(
       entry.url,
       function (gltf) {
-        var root = gltf.scene || gltf.scenes[0];
+        var root = gltf.scene || (gltf.scenes && gltf.scenes[0]);
         if (!root) {
-          if (onErr) onErr(new Error('empty gltf'));
+          flush(key, new Error('empty gltf ' + entry.url));
           return;
         }
+        let THREE_ = THREE;
+        var box = new THREE_.Box3().setFromObject(root);
+        var size = box.getSize(new THREE_.Vector3());
         var s = entry.scale || 1;
+        if (fitH && size.y > 0.0001) s = fitH / size.y;
         root.scale.setScalar(s);
+        root.updateMatrixWorld(true);
+        box.setFromObject(root);
+        // Drop to floor and center on X/Z so props never float or sink.
+        root.position.x -= (box.min.x + box.max.x) / 2;
+        root.position.z -= (box.min.z + box.max.z) / 2;
+        root.position.y -= box.min.y;
         root.traverse(function (o) {
-          if (o.isMesh) {
-            o.castShadow = true;
-            o.receiveShadow = true;
-          }
+          if (!o.isMesh) return;
+          o.castShadow = true;
+          o.receiveShadow = true;
+          if (o.material) o.material.side = THREE_.FrontSide;
         });
-        if (onOk) onOk(root, gltf);
+        cache[key] = root;
+        if (onOk) onOk(cloneTree(THREE, root), gltf);
+        flush(key, null);
       },
       undefined,
-      function (e) {
-        if (onErr) onErr(e);
+      function (err) {
+        flush(key, err || new Error('load failed ' + entry.url));
       }
     );
+  }
+
+  function flush(key, err) {
+    var waiters = loading[key] || [];
+    delete loading[key];
+    waiters.forEach(function (w) {
+      if (err) { if (w.onErr) w.onErr(err); }
+      else if (w.onOk) w.onOk(null, null);
+    });
+  }
+
+  function cloneTree(THREE, root) {
+    var c = root.clone(true);
+    c.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    return c;
+  }
+
+  /**
+   * Load several entries, calling back once all settled.
+   * @param {object} THREE
+   * @param {object} loader
+   * @param {Array}  list catalog rows
+   * @param {function} onEach (entry, object3D) — object3D is null on failure
+   * @param {function} onDone (loadedCount, total)
+   */
+  function many(THREE, loader, list, onEach, onDone, fitH) {
+    var total = list.length;
+    var done = 0;
+    var ok = 0;
+    if (!total) { if (onDone) onDone(0, 0); return; }
+    list.forEach(function (entry) {
+      one(THREE, loader, entry, function (obj) {
+        if (obj) ok++;
+        if (onEach) { try { onEach(entry, obj); } catch (e) {} }
+        if (++done === total && onDone) onDone(ok, total);
+      }, function () {
+        if (onEach) { try { onEach(entry, null); } catch (e) {} }
+        if (++done === total && onDone) onDone(ok, total);
+      }, fitH);
+    });
+  }
+
+  window.__NITROUS_LOAD_PROP = function (THREE, loader, entry, onOk, onErr) {
+    return one(THREE, loader, entry, onOk, onErr, entry && entry.fitH);
   };
+  window.__NITROUS_LOAD_PROPS = many;
 })();

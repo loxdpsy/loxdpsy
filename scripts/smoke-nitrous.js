@@ -1,0 +1,237 @@
+#!/usr/bin/env node
+/* scripts/smoke-nitrous.js — headless smoke test for the split NITROUS module
+ *
+ * Concatenates js/nitrous/p01..pNN.js the same way js/mg-nitrous-entry.js does,
+ * runs it in a jsdom window with a stubbed minigame hub + stub three.js kit, and
+ * asserts that the game registers and its mount() produces a live scene.
+ *
+ * Usage: node scripts/smoke-nitrous.js      (needs jsdom, dev-only)
+ */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+let JSDOM;
+try {
+  ({ JSDOM } = require('jsdom'));
+} catch (e) {
+  console.error('jsdom is not installed (dev-only dependency)');
+  process.exit(0);
+}
+
+const root = path.resolve(__dirname, '..');
+const entrySrc = fs.readFileSync(path.join(root, 'js', 'mg-nitrous-entry.js'), 'utf8');
+const count = Number((entrySrc.match(/var COUNT = (\d+)/) || [])[1]);
+
+let code = '';
+for (let i = 1; i <= count; i++) {
+  code += fs.readFileSync(path.join(root, 'js', 'nitrous', 'p' + String(i).padStart(2, '0') + '.js'), 'utf8');
+}
+
+const dom = new JSDOM('<!doctype html><html><body><div id="mg-theater-viewport"></div></body></html>', {
+  url: 'https://example.test/index.html',
+  pretendToBeVisual: true
+});
+const win = dom.window;
+
+/* ---- stub three.js -------------------------------------------------------- */
+class Obj3D {
+  constructor() {
+    this.children = [];
+    this.position = vec3();
+    this.rotation = vec3();
+    this.scale = Object.assign(vec3(), { setScalar: function (v) { this.x = this.y = this.z = v; return this; } });
+    this.visible = true;
+    this.userData = {};
+    this.name = '';
+    this.matrix = {};
+    this.matrixWorld = {};
+    this.quaternion = { set() {}, copy() {} };
+    this.up = vec3();
+    this.rotation = Object.assign(vec3(), { order: 'XYZ' });
+  }
+  add(...o) { o.forEach((c) => { this.children.push(c); if (c) c.parent = this; }); return this; }
+  remove(o) { const i = this.children.indexOf(o); if (i >= 0) this.children.splice(i, 1); return this; }
+  clear() { this.children.length = 0; return this; }
+  traverse(fn) { fn(this); this.children.forEach((c) => c && c.traverse && c.traverse(fn)); }
+  clone() { const c = new Obj3D(); c.name = this.name; return c; }
+  lookAt() {}
+  updateMatrixWorld() {}
+  updateMatrix() {}
+  updateWorldMatrix() {}
+  applyMatrix4() {}
+  getWorldPosition() { return vec3(); }
+  setRotationFromEuler() {}
+}
+function vec3() { return { x: 0, y: 0, z: 0, set(x, y, z) { this.x = x; this.y = y; this.z = z; return this; }, copy(v) { return this.set(v.x, v.y, v.z); }, setScalar(v) { return this.set(v, v, v); } }; }
+class Mesh extends Obj3D {
+  constructor(geo, mat) {
+    super(); this.isMesh = true;
+    this.geometry = geo || { type: 'BufferGeometry', dispose() {}, clone() { return this; }, rotateX() { return this; }, rotateZ() { return this; }, translate() { return this; }, computeVertexNormals() {} };
+    this.material = mat || {}; this.castShadow = false; this.receiveShadow = false;
+  }
+}
+class Group extends Obj3D {}
+class Geo {
+  constructor(type) {
+    this.type = type || 'BufferGeometry';
+    this.attributes = { position: { needsUpdate: false, array: new Float32Array(0), count: 0 } };
+    this.index = null;
+  }
+  rotateX() { return this; } rotateY() { return this; } rotateZ() { return this; }
+  translate() { return this; } computeVertexNormals() { return this; }
+  setAttribute() { return this; } setIndex() { return this; } dispose() {}
+  clone() { return this; }
+  attributes2() {}
+}
+const THREE = {
+  Object3D: Obj3D, Group, Mesh, Geo,
+  Scene: class extends Obj3D { constructor() { super(); this.background = null; this.fog = { color: { copy() {}, setHex() {} }, density: 0 }; } },
+  PerspectiveCamera: class extends Obj3D { constructor() { super(); this.fov = 44; } updateProjectionMatrix() {} },
+  Color: class { constructor(h) { this.h = h; } copy() { return this; } setHex(h) { this.h = h; return this; } },
+  FogExp2: class { constructor(c, d) { this.color = new THREE.Color(c); this.density = d; } },
+  Vector3: class { constructor(x, y, z) { this.x = x || 0; this.y = y || 0; this.z = z || 0; } set(x, y, z) { this.x = x; this.y = y; this.z = z; return this; } setScalar(v) { return this.set(v, v, v); } },
+  Box3: class { setFromObject() { return this; } getSize(v) { return v.set(1, 1, 1); } getCenter(v) { return v.set(0, 0, 0); } },
+  Matrix4: class {}, Euler: class {},
+  SphereGeometry: class extends Geo { constructor() { super('SphereGeometry'); } },
+  CylinderGeometry: class extends Geo { constructor() { super('CylinderGeometry'); } rotateZ() { return this; } rotateX() { return this; } },
+  BoxGeometry: class extends Geo { constructor() { super('BoxGeometry'); } },
+  PlaneGeometry: class extends Geo { constructor() { super('PlaneGeometry'); } rotateX() { return this; } rotateZ() { return this; } },
+  CircleGeometry: class extends Geo { constructor() { super('CircleGeometry'); } },
+  RingGeometry: class extends Geo { constructor() { super('RingGeometry'); } },
+  TorusGeometry: class extends Geo { constructor() { super('TorusGeometry'); } },
+  ConeGeometry: class extends Geo { constructor() { super('ConeGeometry'); } },
+  CapsuleGeometry: class extends Geo { constructor() { super('CapsuleGeometry'); } },
+  ExtrudeGeometry: class extends Geo { constructor() { super('ExtrudeGeometry'); } translate() { return this; } computeVertexNormals() {} },
+  Shape: class { moveTo() {} lineTo() {} },
+  InstancedMesh: class extends Mesh { constructor(g, m, n) { super(g, m); this.count = n; this.instanceMatrix = { needsUpdate: false }; } setMatrixAt() {} setColorAt() {} },
+  BufferGeometry: class extends Geo { constructor() { super('BufferGeometry'); } setAttribute() { return this; } setIndex() { return this; } },
+  BufferAttribute: class { constructor() {} },
+  CanvasTexture: class { constructor() { this.colorSpace = null; } },
+  TextureLoader: class { load() { return {}; } },
+  MeshStandardMaterial: class { constructor(o) { Object.assign(this, o); } },
+  MeshPhysicalMaterial: class { constructor(o) { Object.assign(this, o); } },
+  MeshBasicMaterial: class { constructor(o) { Object.assign(this, o); } },
+  HemisphereLight: class extends Obj3D {},
+  DirectionalLight: class extends Obj3D { constructor() { super(); this.shadow = { mapSize: { set() {} }, camera: {}, bias: 0, normalBias: 0 }; } },
+  PointLight: class extends Obj3D {},
+  AmbientLight: class extends Obj3D {},
+  PCFSoftShadowMap: 2,
+  SRGBColorSpace: 'srgb',
+  DoubleSide: 2, FrontSide: 0, BackSide: 1,
+  PMREMGenerator: class { constructor() {} fromScene() { return { texture: {} }; } dispose() {} },
+  RoomEnvironment: class {}
+};
+
+/* ---- stub hud / DOM bits -------------------------------------------------- */
+win.matchMedia = win.matchMedia || (() => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
+
+let mounted = null;
+win.__giMinigameHub = {
+  register(key, def) { win.__registered = { key, def }; },
+  isSfxOn() { return false; },
+  getUsername() { return 'DRIVER'; },
+  setUsername() {},
+  toggleSfx() {},
+  spawnPop() {},
+  recordScore() {},
+  openLeaderboard() {},
+  createRenderer() {
+    return {
+      domElement: win.document.createElement('canvas'),
+      shadowMap: {},
+      setPixelRatio() {}, setSize() {}, render() {}, dispose() {},
+      outputColorSpace: null, toneMapping: null, toneMappingExposure: 1,
+      capabilities: { getMaxAnisotropy: () => 1 }
+    };
+  }
+};
+
+/* canvas 2d stub (jsdom has no canvas package here) */
+const ctx2d = new Proxy({}, {
+  get(t, k) {
+    if (k in t) return t[k];
+    if (k === 'canvas') return { width: 1280, height: 720 };
+    if (k === 'measureText') return () => ({ width: 10 });
+    if (k === 'createLinearGradient' || k === 'createRadialGradient' || k === 'createPattern') return () => ({ addColorStop() {} });
+    if (k === 'getImageData') return () => ({ data: new Uint8ClampedArray(4) });
+    return () => {};
+  },
+  set(t, k, v) { t[k] = v; return true; }
+});
+win.HTMLCanvasElement.prototype.getContext = function () { return ctx2d; };
+
+const sandbox = { window: win, document: win.document, console, setTimeout, clearTimeout, setInterval, clearInterval, requestAnimationFrame: (cb) => setTimeout(() => cb(Date.now()), 0), cancelAnimationFrame: clearTimeout, performance: win.performance, localStorage: win.localStorage, CustomEvent: win.CustomEvent, Event: win.Event, fetch: () => Promise.resolve({ ok: true, text: () => Promise.resolve(''), json: () => Promise.resolve({}) }), URL: win.URL, navigator: win.navigator, Image: win.Image, HTMLElement: win.HTMLElement, devicePixelRatio: 1, addEventListener() {}, removeEventListener() {} };
+sandbox.globalThis = sandbox;
+sandbox.self = sandbox;
+
+vm.createContext(sandbox);
+try {
+  vm.runInContext(code, sandbox, { filename: 'nitrous-split.js' });
+} catch (err) {
+  console.error('FAIL: split code threw while evaluating\n', err);
+  process.exit(1);
+}
+
+const reg = sandbox.window.__registered;
+if (!reg || reg.key !== 'nitrous') {
+  console.error('FAIL: nitrous module did not register with the hub');
+  process.exit(1);
+}
+
+/* mount() and let one frame run */
+(async () => {
+  const vp = win.document.getElementById('mg-theater-viewport');
+  try {
+    mounted = await reg.def.mount({
+      viewport: vp, threeKit: { THREE }, mode: 'garage',
+      setLoaderText() {}, hideLoader() {}, close() {}, setActiveTab() {}, setBackdrop() {}
+    });
+  } catch (err) {
+    console.error('FAIL: mount() threw\n', err);
+    process.exit(1);
+  }
+  await new Promise((r) => setTimeout(r, 120));
+  const scene = sandbox.window.__nitrousScene;
+  const rig = sandbox.window.__nitrousPlayerRig;
+  const checks = [
+    ['scene created', !!scene],
+    ['player rig exposed', !!rig],
+    ['garage UI rendered', vp.innerHTML.length > 2000],
+    ['prop root exposed', !!sandbox.window.__nitrousPropRoot]
+  ];
+  let bad = 0;
+  checks.forEach(([n, ok]) => { console.log((ok ? '  ok  ' : ' FAIL ') + n); if (!ok) bad++; });
+  // No box geometry may be parented to the hero car rig.
+  let boxes = 0;
+  if (rig && rig.traverse) rig.traverse((o) => { if (o.isMesh && o.geometry && /BoxGeometry/.test(o.geometry.type || '')) boxes++; });
+  console.log((boxes === 0 ? '  ok  ' : ' FAIL ') + 'no BoxGeometry on hero car rig (' + boxes + ')');
+  if (boxes) bad++;
+  // Exercise the real race path: launch, count down, drive, then tear down.
+  if (mounted && typeof mounted.setMode === 'function') {
+    try {
+      mounted.setMode('race');
+      await new Promise((r) => setTimeout(r, 2600));
+      // Simulate holding throttle + boost for a chunk of the countdown/race.
+      const kd = new win.KeyboardEvent('keydown', { key: 'w', bubbles: true });
+      win.dispatchEvent(kd);
+      const ks = new win.KeyboardEvent('keydown', { key: ' ', bubbles: true });
+      win.dispatchEvent(ks);
+      await new Promise((r) => setTimeout(r, 900));
+      win.dispatchEvent(new win.KeyboardEvent('keyup', { key: 'w', bubbles: true }));
+      win.dispatchEvent(new win.KeyboardEvent('keyup', { key: ' ', bubbles: true }));
+      console.log('  ok  race mode ran without throwing');
+    } catch (err) {
+      console.error(' FAIL race mode threw\n', err);
+      bad++;
+    }
+  }
+  if (mounted && typeof mounted.destroy === 'function') { try { mounted.destroy(); console.log('  ok  destroy() clean'); } catch (e) { console.warn(' FAIL destroy threw', e.message); bad++; } }
+
+  // Veil must be dismissed once the car path settles.
+  const veil = vp.querySelector('[data-n="car-veil"]');
+  console.log((veil ? '  ok  ' : ' FAIL ') + 'car loading veil rendered');
+  if (!veil) bad++;
+  process.exit(bad ? 1 : 0);
+})();

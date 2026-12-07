@@ -1,0 +1,430 @@
+/* js/nitrous/p01.js — data, audio synth, car helpers
+   SPLIT PART 1 of 16 — do not close/reopen the IIFE here.
+   Loaded by js/mg-nitrous-entry.js (concatenated p01..p16 inside the
+   existing mg-nitrous IIFE). Keep edits inside that closure. */
+/* ============================================================================
+   js/mg-nitrous.js — #dontoliver NITROUS 3D Porsche Garage & Race (PR #58)
+   EXACTLY ONE CAR matching dontoliver.com/pages/garage:
+     - White No. 19 Porsche (2015 Le Mans 919 Hybrid tribute livery,
+       vendored Draco+WebP porsche-911.glb w/ CC-BY-SA-4.0 credit + sculpted fallback)
+   Performance Rewrite (~360 draw calls -> ~24 draw calls for locked 60 FPS):
+     - Single dynamic curved wet-asphalt BufferGeometry road ribbon
+     - Two single dynamic concrete barrier ribbons (left & right)
+     - THREE.InstancedMesh for poles, LED lamps, dashed center stripes & skyline
+     - Zero per-frame THREE.Color / Matrix4 allocations
+     - Dirty-checked camera.updateProjectionMatrix() + adaptive DPR (<= 1.25)
+     - Guaranteed crisp 2D perspective fallback if WebGL is unavailable
+   Audio, Songs & Visual Effects for #dontoliver:
+     - Procedural Web Audio flat-six synthesizer & NitrousSFX cues
+     - Integrated opt-in NITROUS Track Deck (DT_VIDEOS YouTube nocookie audio)
+     - Kinetic "NITROUS" slam wordmark + pressurized smoke plume spray on N2O!
+   Zero AI images, zero emojis, zero Ferrari.
+   ============================================================================ */
+(() => {
+  'use strict';
+  const hub = window.__giMinigameHub;
+  if (!hub) return;
+
+  const SHOP_COVER = 'https://cdn.shopify.com/s/files/1/0658/5309/6100/files/NITROUSDIGITALALBUM.png?v=1796344643&width=900';
+  const SHOP_SHARE = 'https://dontoliver.com/cdn/shop/files/nitrous_share_image.jpg?v=1794953949&width=1200';
+  const PORSCHE_GLB_REL = 'assets/models/porsche-911.glb';
+  const COIN_DATAURL = (typeof window !== 'undefined' && window.__NITROUS_COIN_DATAURL) || 'data:image/png;base64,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';
+
+  // PR #64: Official NITROUS-album-only YouTube track deck (excludes non-NITROUS E85/OCTANE!)
+  const DEFAULT_TRACKS = [
+    { key: 'centerstage', id: 'N-qwhKyLDUc', num: '01', title: 'CENTERSTAGE',         sub: 'NITROUS · OFFICIAL' },
+    { key: 'party',       id: 'fPmllLdiZCQ', num: '10', title: 'PARTY WITH THE BOYS', sub: 'NITROUS · OFFICIAL' },
+    { key: 'vis1',        id: 'BfYd7ZEszDQ', num: '02', title: 'VOGUE // VISUAL I',   sub: 'NITROUS · 2026' },
+    { key: 'vis2',        id: 'x5ECN1F3d6U', num: '05', title: 'MSG // VISUAL II',    sub: 'NITROUS · 2026' }
+  ];
+
+  // Official 16-track NITROUS album highway disc pickups (Stuttgart -> Los Angeles · 100% NITROUS)
+  const DEFAULT_ALBUM_16 = [
+    { n: '01', title: 'CENTERSTAGE',         feat: 'feat. Roy Blair',                yt: 'N-qwhKyLDUc' },
+    { n: '02', title: 'VOGUE',               feat: 'feat. Tame Impala & FKA twigs',  yt: 'BfYd7ZEszDQ' },
+    { n: '03', title: '$100,000,000',        feat: 'Solo · Self-Produced',           yt: 'N-qwhKyLDUc' },
+    { n: '04', title: 'NEW LIFE',            feat: 'feat. Ye',                       yt: 'x5ECN1F3d6U' },
+    { n: '05', title: 'MSG',                 feat: 'feat. SZA',                      yt: 'x5ECN1F3d6U' },
+    { n: '06', title: 'ARE YOU IN LOVE?',    feat: 'Solo · Self-Produced',           yt: 'BfYd7ZEszDQ' },
+    { n: '07', title: 'DONCHELLA',           feat: 'Solo · Self-Produced',           yt: 'fPmllLdiZCQ' },
+    { n: '08', title: 'HEADACHE',            feat: 'Solo · Self-Produced',           yt: 'BfYd7ZEszDQ' },
+    { n: '09', title: 'CREME BRULEE',        feat: 'feat. NBA YoungBoy',             yt: 'x5ECN1F3d6U' },
+    { n: '10', title: 'PARTY WITH THE BOYS', feat: 'Lead Single · NITROUS',          yt: 'fPmllLdiZCQ' },
+    { n: '11', title: '2 MUCH $',            feat: 'feat. The-Dream',                yt: 'BfYd7ZEszDQ' },
+    { n: '12', title: 'SURREAL',             feat: 'feat. Sailorr',                  yt: 'fPmllLdiZCQ' },
+    { n: '13', title: 'COMPANY PT. 4',       feat: 'feat. Usher',                    yt: 'N-qwhKyLDUc' },
+    { n: '14', title: "LET'S GET BACK",      feat: 'Official Music Video',           yt: 'x5ECN1F3d6U' },
+    { n: '15', title: 'WAR HERO',            feat: 'Solo · Self-Produced',           yt: 'fPmllLdiZCQ' },
+    { n: '16', title: 'LEAVE THIS MOMENT',   feat: 'feat. Malcolm Todd',             yt: 'N-qwhKyLDUc' }
+  ];
+
+  // Single garage hero car matching dontoliver.com/pages/garage
+  const HERO_CAR = {
+    id: 'no19',
+    num: '19',
+    name: 'NO. 19 PORSCHE',
+    sub: 'WHITE ENDURANCE LIVERY · DON TOLIVER GARAGE',
+    spec: '362 KM/H · 900 HP · 2.4S 0–100',
+    topKmh: 362,
+    accel: 108,
+    grip: 1.12,
+    hp: '900 HP',
+    zeroTo100: '2.4s'
+  };
+
+  // Official Don Toliver garage reward milestones
+  const REWARDS = [
+    { id: 'okinawa', title: 'OKINAWA', sub: 'ft. Roy Blair · Finish any race', unlock: (ms) => ms > 0 },
+    { id: 'orchid',  title: 'ORCHID',  sub: 'with Tame Impala · Under 01:02',  unlock: (ms) => ms > 0 && ms <= 62000 }
+  ];
+
+  const STORE_USER = 'loxdpsy_dt_garage_user';
+  const STORE_LB = 'loxdpsy_dt_garage_lb';
+  const STORE_BEST = 'loxdpsy_dt_garage_best_ms';
+  const STORE_UNLOCKS = 'loxdpsy_dt_garage_unlocks';
+  const STORE_TRACK_ORDER = 'loxdpsy_dt_track_order_v1';
+  const STORE_ALBUM_ORDER = 'loxdpsy_dt_album_order_v1';
+  const STORE_RADIO_POS = 'loxdpsy_dt_radio_pos_v1';
+  const STORE_BRIEF_SKIP = 'loxdpsy_dt_brief_skip_v1';
+
+  function loadOrderedList(key, defaults, idProp) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) || 'null');
+      if (Array.isArray(saved) && saved.length) {
+        const byId = new Map(defaults.map((x) => [x[idProp], x]));
+        const out = [];
+        saved.forEach((id) => {
+          if (byId.has(id)) { out.push({ ...byId.get(id) }); byId.delete(id); }
+        });
+        byId.forEach((v) => out.push({ ...v }));
+        return out;
+      }
+    } catch {}
+    return defaults.map((x) => ({ ...x }));
+  }
+  function saveOrderedList(key, list, idProp) {
+    try { localStorage.setItem(key, JSON.stringify(list.map((x) => x[idProp]))); } catch {}
+  }
+  function kmhToMph(kmh) { return Math.round(kmh * 0.621371); }
+  function pad2(n) { return String(Math.max(0, Math.floor(n))).padStart(2, '0'); }
+
+  const SEED_LB = [
+    { name: 'DON_TOLIVER', timeMs: 52840, car: HERO_CAR.name },
+    { name: 'CACTUS_19',   timeMs: 56210, car: HERO_CAR.name },
+    { name: 'STUTTGART',   timeMs: 59480, car: HERO_CAR.name },
+    { name: 'MOONCOURT',   timeMs: 63920, car: HERO_CAR.name },
+    { name: 'OKINAWA_RUN', timeMs: 68140, car: HERO_CAR.name }
+  ];
+
+  // Sanitize any historical cached localStorage car labels to the single No. 19 Porsche
+  function cleanCarLabel(label) {
+    const s = String(label || '');
+    if (!s || /rosso|f-?919|gt3|taycan|911/i.test(s)) return HERO_CAR.name;
+    return s;
+  }
+
+  function loadLb() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORE_LB) || 'null');
+      if (Array.isArray(raw) && raw.length) {
+        return raw.map((r) => ({ ...r, car: cleanCarLabel(r.car) }));
+      }
+    } catch {}
+    return SEED_LB.slice();
+  }
+  function saveLb(name, timeMs) {
+    const clean = (name || 'DRIVER').toUpperCase().replace(/[^A-Z0-9_ -]/g, '').slice(0, 14) || 'DRIVER';
+    const list = loadLb();
+    list.push({ name: clean, timeMs: Math.round(timeMs), car: HERO_CAR.name, you: true });
+    list.sort((a, b) => a.timeMs - b.timeMs);
+    const top = list.slice(0, 10);
+    try { localStorage.setItem(STORE_LB, JSON.stringify(top)); } catch {}
+    const prevBest = Number(localStorage.getItem(STORE_BEST) || 0);
+    if (!prevBest || timeMs < prevBest) {
+      try { localStorage.setItem(STORE_BEST, String(Math.round(timeMs))); } catch {}
+    }
+    return top;
+  }
+  function loadUnlocks() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORE_UNLOCKS) || '[]');
+      return Array.isArray(raw) ? raw : [];
+    } catch { return []; }
+  }
+  function saveUnlocks(list) {
+    try { localStorage.setItem(STORE_UNLOCKS, JSON.stringify(Array.from(new Set(list)))); } catch {}
+  }
+
+  // Format race time as MM:SS.CC
+  function fmtMs(ms) {
+    const safe = Math.max(0, Math.round(Number(ms) || 0));
+    const m = Math.floor(safe / 60000);
+    const s = Math.floor((safe % 60000) / 1000);
+    const cs = Math.floor((safe % 1000) / 10);
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}.${String(cs).padStart(2, '0')}`;
+  }
+
+  // Play official dontoliver.com shop audio via global NitrousSFX
+  function dtSfx(fn, ...args) {
+    if (!hub.isSfxOn()) return;
+    if (fn === 'playVoice') fn = 'tag';
+    if (fn === 'whoosh') fn = 'open';
+    if (window.NitrousSFX && typeof window.NitrousSFX[fn] === 'function') {
+      try { window.NitrousSFX[fn](...args); } catch {}
+    }
+  }
+
+  // Soft procedural flat-six engine bed (Web Audio).
+  // Rules: low volume, filtered, and dead silent whenever the player is not
+  // actually racing (garage, briefing, pause, crash, results) or SFX is off.
+  function createEngineSynth() {
+    let ctx = null, osc1 = null, osc2 = null, sub = null, gain = null, filter = null, master = null, active = false;
+    const SILENT = 0.0001;
+
+    function start() {
+      if (active || !hub.isSfxOn()) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        ctx = new AC();
+        osc1 = ctx.createOscillator();
+        osc2 = ctx.createOscillator();
+        sub = ctx.createOscillator();
+        filter = ctx.createBiquadFilter();
+        gain = ctx.createGain();
+        filter.type = 'lowpass';
+        filter.frequency.value = 180;
+        filter.Q.value = 0.6;
+        // Sub sine carries the body, triangle adds the harmonic "six" texture.
+        osc1.type = 'sine';
+        osc2.type = 'triangle';
+        sub.type = 'sine';
+        osc1.frequency.value = 46;
+        osc2.frequency.value = 92;
+        sub.frequency.value = 23;
+        gain.gain.value = SILENT;
+        osc1.connect(filter);
+        osc2.connect(filter);
+        sub.connect(filter);
+        filter.connect(gain);
+        // Soft-knee limiter so boost swells can never clip or spike.
+        master = ctx.createDynamicsCompressor();
+        master.threshold.value = -28;
+        master.knee.value = 24;
+        master.ratio.value = 8;
+        master.attack.value = 0.02;
+        master.release.value = 0.22;
+        gain.connect(master);
+        master.connect(ctx.destination);
+        osc1.start();
+        osc2.start();
+        sub.start();
+        active = true;
+      } catch {}
+    }
+
+    function update(speedRatio, boosting, inRace) {
+      if (!active || !ctx || !gain) return;
+      const now = ctx.currentTime;
+      if (!hub.isSfxOn() || !inRace) {
+        // Immediate, click-free silence outside the race itself.
+        gain.gain.setTargetAtTime(SILENT, now, 0.03);
+        return;
+      }
+      const r = Math.max(0, Math.min(1, Number(speedRatio) || 0));
+      const baseHz = 42 + r * 74 + (boosting ? 14 : 0);
+      osc1.frequency.setTargetAtTime(baseHz, now, 0.1);
+      osc2.frequency.setTargetAtTime(baseHz * 2.01, now, 0.1);
+      sub.frequency.setTargetAtTime(baseHz * 0.5, now, 0.12);
+      filter.frequency.setTargetAtTime(150 + r * 260 + (boosting ? 110 : 0), now, 0.14);
+      // Deliberately quiet: ~0.004 idle to ~0.013 flat out.
+      const vol = 0.004 + r * 0.006 + (boosting ? 0.003 : 0);
+      gain.gain.setTargetAtTime(vol, now, 0.1);
+    }
+
+    function stop() {
+      if (!active) return;
+      active = false;
+      try {
+        if (gain) gain.gain.setTargetAtTime(SILENT, ctx.currentTime, 0.02);
+        [osc1, osc2, sub].forEach((o) => { try { o && o.stop(); } catch {} });
+        try { ctx.close(); } catch {}
+      } catch {}
+      ctx = osc1 = osc2 = sub = gain = filter = master = null;
+    }
+
+    return { start, update, stop };
+  }
+
+  // Procedural low-poly 911 silhouette. This is ONLY a loading placeholder and
+  // a no-WebGL-GLB safety net: it is a curved, tapered sports-car shape (no
+  // boxes, no bolted-on wings) so nothing box-like can ever appear on screen.
+  // The hero car is the vendored porsche-911.glb — this yields to it instantly.
+  function buildFallbackPorsche(THREE, isRival = false) {
+    const g = new THREE.Group();
+    const wheels = [];
+    const bodyCol = isRival ? 0x1c212c : 0xf4f6fa;
+    const bodyMat = new THREE.MeshStandardMaterial({ color: bodyCol, roughness: 0.26, metalness: 0.62 });
+    const carbonMat = new THREE.MeshStandardMaterial({ color: 0x0f1218, roughness: 0.5, metalness: 0.45 });
+    const glassMat = new THREE.MeshPhysicalMaterial({
+      color: 0x0a0f18, roughness: 0.06, metalness: 0.2, transparent: true, opacity: 0.9,
+      clearcoat: 1, clearcoatRoughness: 0.05
+    });
+    const redMat = new THREE.MeshBasicMaterial({ color: 0xff2233 });
+    const headMat = new THREE.MeshBasicMaterial({ color: 0xeef8ff });
+
+    // Side profile of a 911 (rear-engine coupe) as a lathe-free extruded shape:
+    // long hood, upright screen, fastback roofline, short tail. Extruded on Z
+    // then laid flat so the silhouette reads from every garage angle.
+    const profile = new THREE.Shape();
+    profile.moveTo(-2.10, 0.16);            // nose tip
+    profile.lineTo(-1.86, 0.44);            // front bumper rise
+    profile.lineTo(-1.20, 0.60);            // hood
+    profile.lineTo(-0.52, 0.66);            // cowl
+    profile.lineTo(-0.16, 1.06);            // windscreen base
+    profile.lineTo(0.62, 1.16);             // roof peak
+    profile.lineTo(1.34, 0.74);             // fastback
+    profile.lineTo(1.92, 0.62);             // rear deck
+    profile.lineTo(2.12, 0.34);             // tail
+    profile.lineTo(2.06, 0.18);             // rear bumper
+    profile.lineTo(-2.10, 0.16);
+    const bodyGeo = new THREE.ExtrudeGeometry(profile, {
+      depth: 1.72, bevelEnabled: true, bevelThickness: 0.10, bevelSize: 0.10, bevelSegments: 2, steps: 1, curveSegments: 6
+    });
+    bodyGeo.translate(0, 0, -0.86);
+    bodyGeo.computeVertexNormals();
+    const body = new THREE.Mesh(bodyGeo, bodyMat);
+    body.castShadow = true; body.receiveShadow = true;
+    g.add(body);
+
+    // Glasshouse: a smaller extruded greenhouse inset into the fastback.
+    const glass = new THREE.Shape();
+    glass.moveTo(-0.14, 0.98);
+    glass.lineTo(0.10, 1.24);
+    glass.lineTo(0.66, 1.26);
+    glass.lineTo(1.24, 0.86);
+    glass.lineTo(0.90, 0.80);
+    glass.lineTo(-0.14, 0.98);
+    const glassGeo = new THREE.ExtrudeGeometry(glass, {
+      depth: 1.44, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 1, steps: 1, curveSegments: 4
+    });
+    glassGeo.translate(0, 0.02, -0.72);
+    glassGeo.computeVertexNormals();
+    const cabin = new THREE.Mesh(glassGeo, glassMat);
+    cabin.castShadow = true;
+    g.add(cabin);
+
+    // Carbon rockers + underside shadow tray (aero without bolted boxes).
+    const rocker = new THREE.Mesh(new THREE.CapsuleGeometry(0.06, 3.10, 3, 6), carbonMat);
+    rocker.rotation.z = Math.PI / 2;
+    rocker.position.set(0.88, 0.20, 0);
+    g.add(rocker);
+    const rocker2 = rocker.clone();
+    rocker2.position.x = -0.88;
+    g.add(rocker2);
+
+    const tail = new THREE.Mesh(new THREE.CapsuleGeometry(0.035, 1.42, 3, 6), redMat);
+    tail.rotation.z = Math.PI / 2;
+    tail.position.set(0, 0.52, 1.98);
+    g.add(tail);
+
+    [-0.62, 0.62].forEach((hx) => {
+      const hl = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 8), headMat);
+      hl.scale.set(1.5, 0.5, 0.6);
+      hl.position.set(hx, 0.46, -2.02);
+      g.add(hl);
+    });
+
+    // Twin exhaust-only N2O flames (player only).
+    let flames = null;
+    if (!isRival) {
+      flames = new THREE.Group();
+      const flMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.9 });
+      [-0.36, 0.36].forEach((fx) => {
+        const cone = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.95, 10), flMat);
+        cone.rotation.x = Math.PI / 2;
+        cone.position.set(fx, 0.34, 2.40);
+        flames.add(cone);
+      });
+      flames.visible = false;
+      g.add(flames);
+    }
+
+    // Wheels: shared geometry, treaded cylinders with dark rims.
+    const wGeo = new THREE.CylinderGeometry(0.36, 0.36, 0.30, 18);
+    wGeo.rotateZ(Math.PI / 2);
+    const rGeo = new THREE.CylinderGeometry(0.23, 0.23, 0.32, 12);
+    rGeo.rotateZ(Math.PI / 2);
+    const tyreMat = new THREE.MeshStandardMaterial({ color: 0x14161b, roughness: 0.85, metalness: 0.1 });
+    const rimMat = new THREE.MeshStandardMaterial({ color: 0x30363f, roughness: 0.25, metalness: 0.9 });
+    [[-0.86, -1.34], [0.86, -1.34], [-0.86, 1.34], [0.86, 1.34]].forEach(([wx, wz]) => {
+      const wg = new THREE.Group();
+      wg.position.set(wx, 0.36, wz);
+      const tyre = new THREE.Mesh(wGeo, tyreMat); tyre.castShadow = true;
+      wg.add(tyre, new THREE.Mesh(rGeo, rimMat));
+      g.add(wg);
+      wheels.push(wg);
+    });
+
+    // Contact shadow disc (no dynamic shadow-map cost).
+    const sh = new THREE.Mesh(
+      new THREE.PlaneGeometry(2.35, 4.9),
+      new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.42, depthWrite: false })
+    );
+    sh.rotation.x = -Math.PI / 2;
+    sh.position.y = 0.02;
+    g.add(sh);
+
+    return { group: g, wheels, flames };
+  }
+
+  // Upgrade player car with vendored Karol Miklas white Porsche GLB (CC-BY-SA-4.0)
+  function applyWhiteNo19Materials(THREE, model) {
+    const wheels = [];
+    const whitePaint = new THREE.MeshStandardMaterial({ color: 0xf4f6fa, roughness: 0.18, metalness: 0.42 });
+    const darkRim = new THREE.MeshStandardMaterial({ color: 0x1b2029, roughness: 0.28, metalness: 0.85 });
+    const redCaliper = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.32, metalness: 0.5 });
+    const darkGlass = new THREE.MeshStandardMaterial({ color: 0x0a101a, roughness: 0.08, metalness: 0.92, transparent: true, opacity: 0.86 });
+
+    model.traverse((obj) => {
+      if (!obj.isMesh) return;
+      obj.castShadow = true;
+      obj.receiveShadow = true;
+      const n = String(obj.name || '');
+      const mn = String((obj.material && obj.material.name) || '');
+      if (/paint/i.test(mn)) {
+        obj.material = whitePaint;
+      } else if (/window|glass/i.test(mn) && !/light/i.test(mn)) {
+        obj.material = darkGlass;
+      } else if (/^Cylinder\.?\d+_3$/i.test(n)) {
+        obj.material = redCaliper;
+      } else if (/^Cylinder\.?\d+_0$/i.test(n)) {
+        obj.material = darkRim;
+      }
+      if (/^Cylinder\.?\d+$/i.test(n)) wheels.push(obj);
+    });
+    return wheels;
+  }
+
+  // Deterministic smooth winding road curvature function
+  const TOTAL_DIST = 4800; // meters (~54-60s thrilling race)
+  function curveAt(z) {
+    return (
+      Math.sin(z * 0.0021) * 2.1 +
+      Math.sin(z * 0.0053 + 1.3) * 1.15 +
+      Math.cos(z * 0.0012 - 0.5) * 0.85
+    );
+  }
+
+  hub.register('nitrous', {
+    page: 'dontoliver',
+    theme: 'nitrous',
+    desktopOnly: false,
+    title: 'NITROUS GARAGE',
+    subtitle: 'NO. 19 PORSCHE · ENGINEERED ON THE ROAD · 3D',
+    backLabel: 'BACK TO ROOM',
+    loadingLabel: 'OPENING THE GARAGE...',
+    backdrop: [SHOP_SHARE, SHOP_COVER],
+    modes: [
+      { id: 'garage', label: 'Garage', icon: [SHOP_COVER] }
+    ],
