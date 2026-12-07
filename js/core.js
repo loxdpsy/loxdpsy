@@ -2220,6 +2220,8 @@
     function startLoader() {
       const myRun = ++paimonRunGen;
       if (overlay) {
+        overlay.hidden = false;
+        overlay.style.display = '';
         overlay.style.opacity = '';
         overlay.style.visibility = '';
         overlay.style.pointerEvents = '';
@@ -2325,22 +2327,28 @@
       if (loreTitle) loreTitle.textContent = pick.t;
       if (loreText) loreText.textContent = pick.b;
       if (tipEl) tipEl.textContent = 'Returning to Teyvat Hub...';
+      // PR #56: Clear inline styles set by __giForceClearLoaders (js/runtime.js) so quick-switch is visible
+      overlay.hidden = false;
+      overlay.style.display = '';
+      overlay.style.opacity = '';
+      overlay.style.visibility = '';
+      overlay.style.pointerEvents = '';
       overlay.classList.remove('is-leaving', 'is-ready');
       overlay.classList.add('is-quick-switch');
       overlay.removeAttribute('aria-hidden');
       root.classList.add('is-loading');
-      setProgress(10);
+      setProgress(8);
 
       const onQuickSkip = () => { finishQuick(); };
       overlay.addEventListener('click', onQuickSkip, { once: true });
       if (skipBtn) skipBtn.addEventListener('click', onQuickSkip, { once: true });
 
       const startAt = Date.now();
-      const sweepMs = 760;
+      const sweepMs = 1180;
       tickTimer = setInterval(() => {
         const frac = Math.min(1, (Date.now() - startAt) / sweepMs);
-        const eased = 1 - Math.pow(1 - frac, 2.2);
-        setProgress(10 + eased * 90);
+        const eased = 1 - Math.pow(1 - frac, 2.1);
+        setProgress(8 + eased * 92);
         if (frac >= 1 && tickTimer) {
           clearInterval(tickTimer);
           tickTimer = null;
@@ -2351,12 +2359,13 @@
       if (typeof GenshinSFX !== 'undefined' && typeof GenshinSFX.enter === 'function') GenshinSFX.enter();
       hasPlayedBootGreeting = true;
       playPaimonVoice('random', { inLoader: true, showToast: true });
-      quickTimers.push(setTimeout(doSwap, 360));
+      // Reveal real #genshin page live underneath before the quick-switch loader fades away
+      quickTimers.push(setTimeout(doSwap, 440));
       quickTimers.push(setTimeout(() => {
         overlay.removeEventListener('click', onQuickSkip);
         if (skipBtn) skipBtn.removeEventListener('click', onQuickSkip);
         finishQuick();
-      }, 920));
+      }, 1480));
       return true;
     };
 
