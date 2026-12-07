@@ -1,1 +1,1 @@
-/* PLACEHOLDER - will use shell instead */
+LOADING_FROM_FILE
