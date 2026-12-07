@@ -12,8 +12,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '85';
-  var COUNT = 23;
+  var VERSION = '86';
+  var COUNT = 25;
   var parts = [];
   for (var i = 1; i <= COUNT; i++) parts.push('p' + (i < 10 ? '0' : '') + i);
 
@@ -53,6 +53,17 @@
     return grab(base + name + '.js?v=' + VERSION);
   }))
     .then(function (texts) {
+      /* If one part is broken, find out which one before falling back: the
+         monolith is stale by construction, so a silent fallback hides the
+         bug that actually needs fixing. */
+      var bad = [];
+      texts.forEach(function (t, i) {
+        try { new Function(t); } catch (e) { bad.push(parts[i] + ': ' + e.message); }
+      });
+      if (bad.length) {
+        console.error('[nitrous] parts failed to parse ->', bad.join(' | '));
+        return loadMonolith();
+      }
       var ok = run(texts.join('\n'), 'mg-nitrous-split-' + VERSION);
       if (!ok) return loadMonolith();
       window.__NITROUS_SPLIT = { version: VERSION, parts: parts.length, ok: true };
