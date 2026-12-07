@@ -1,2 +1,3 @@
-/* see full file - truncated test */
-.mg-dt-slam:empty { display: none !important; }
+/* Restored entry: load last known-good full stylesheet, then local overrides */
+@import url("https://cdn.jsdelivr.net/gh/loxdpsy/loxdpsy.github.io@8c2d8036618d4cd1292b5066717a190fec7be79b/css/mg-nitrous.css");
+@import url("mg-nitrous-overrides.css?v=66");
