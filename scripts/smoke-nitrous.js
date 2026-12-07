@@ -165,8 +165,8 @@ const THREE = {
     constructor() {
       super();
       this.shadow = { mapSize: { set() {} }, camera: {}, bias: 0, normalBias: 0 };
-      // real three.js lights carry a target Object3D; the mock needs one too
-      this.target = { position: { set() {} }, matrixWorld: {} };
+      // Real THREE lights expose a target Object3D that must be in the scene.
+      this.target = { position: { set() {} }, updateMatrixWorld() {}, matrixWorld: {} };
     }
   },
   PointLight: class extends Obj3D {},
@@ -300,6 +300,14 @@ if (!reg || reg.key !== 'nitrous') {
     })(rig.parent);
   }
   console.log((roadUvOk ? '  ok  ' : ' FAIL ') + 'road has world-anchored UVs (' + roadUvRange + ')');
+  if (!roadUvOk) bad++;
+  // The car has to be a shadow caster, or the key light projects nothing and
+  // the car reads as floating on a decal.
+  let casters = 0, meshes = 0;
+  if (rig && rig.traverse) rig.traverse((o) => { if (o.isMesh) { meshes++; if (o.castShadow) casters++; } });
+  const shadowOk = meshes === 0 || casters > 0;
+  console.log((shadowOk ? '  ok  ' : ' FAIL ') + 'hero car casts shadows (' + casters + '/' + meshes + ' meshes)');
+  if (!shadowOk) bad++;
   if (!roadUvOk) bad++;
   if (boxes) bad++;
   // The wheels are the thing that silently never turned: assert we hand the

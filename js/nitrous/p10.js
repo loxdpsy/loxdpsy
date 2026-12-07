@@ -20,16 +20,21 @@
         scene.add(new THREE.HemisphereLight(0xffffff, 0xcfd0cb, 1.45));
         const keyLight = new THREE.DirectionalLight(0xfff8ee, 1.75);
         keyLight.position.set(6.5, 14, 9);
+        keyLight.target.position.set(0, 0, 0);
+        scene.add(keyLight.target);
         keyLight.castShadow = true;
         keyLight.shadow.mapSize.set(2048, 2048);
         keyLight.shadow.camera.near = 1;
-        keyLight.shadow.camera.far = 52;
-        keyLight.shadow.camera.left = -15;
-        keyLight.shadow.camera.right = 15;
-        keyLight.shadow.camera.top = 15;
-        keyLight.shadow.camera.bottom = -15;
-        keyLight.shadow.bias = -0.0006;
-        keyLight.shadow.normalBias = 0.035;
+        // The frustum has to cover the whole turntable plus the car's swing
+        // during the roll-in (~7 m), otherwise the car is half in and half out
+        // of the shadow map and its shadow gets clipped mid-body.
+        keyLight.shadow.camera.far = 70;
+        keyLight.shadow.camera.left = -22;
+        keyLight.shadow.camera.right = 22;
+        keyLight.shadow.camera.top = 22;
+        keyLight.shadow.camera.bottom = -22;
+        keyLight.shadow.bias = -0.0004;
+        keyLight.shadow.normalBias = 0.022;
         keyLight.shadow.radius = 3;
         scene.add(keyLight);
         const fillLight = new THREE.DirectionalLight(0xdfe8f5, 0.55);

@@ -92,6 +92,13 @@
         shields = 3; crashCd = 0; checkpointZ = 0; lastHitMs = 0;
         boostShove = 0; boostFlash = 0; tunnelCued = [false, false, false, false];
         carRollInT = 0; turntableSpin = 0;
+        // Hand the rig back from the turntable in a known state. Without this
+        // the garage's accumulated spin leaked into the race as a stale yaw.
+        if (playerRig) {
+          playerRig.rotation.set(0, 0, 0);
+          playerRig.position.set(0, 0, 0);
+        }
+        if (turntable) turntable.rotation.y = 0;
         renderShields();
         activeSectorIdx = 0;
         if (sectorEl) sectorEl.textContent = ROUTE_SECTORS[0].name;
@@ -390,15 +397,27 @@
             crashModal.hidden = true;
             playerZ = Math.max(0, checkpointZ);
             playerX = 0; playerVx = 0;
-            speedKmh = 120;
-            shields = 3; crashCd = 2.6;
+            speedKmh = 130;
+            shields = 3; crashCd = 2.8;
+            crashShakeT = 0; crashFlashT = 0;
             renderShields();
             raceState = 'go';
             lastTs = performance.now();
+            // If the crash cut the deck, hand it back where it left off.
+            if (deckPausedByCrash) {
+              deckPausedByCrash = false;
+              try {
+                radioPlaying = true;
+                deckPlayer.play();
+                if (rPlayBtn) rPlayBtn.textContent = 'PAUSE';
+                if (radioEl) radioEl.classList.add('is-playing');
+              } catch {}
+            }
             dtSfx('whoosh');
           } else if (act === 'end') {
             finishRace(true);
           } else if (act === 'restart') {
+            deckPausedByCrash = false;
             startRace(true);
           }
         });

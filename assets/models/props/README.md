@@ -58,3 +58,5 @@ Catalog wiring lives in [`js/mg-nitrous-props.js`](../../js/mg-nitrous-props.js)
 Drop a CC0 `.glb` here (keep it under ~150 KB), add a row to
 `__NITROUS_PROP_CATALOG` in `js/mg-nitrous-props.js`, and add a line to the
 table above.
+
+Hero car model notes + how to swap it: [`../CAR-MODEL.md`](../CAR-MODEL.md)

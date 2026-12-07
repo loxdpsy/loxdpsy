@@ -27,7 +27,21 @@
 
   const SHOP_COVER = 'https://cdn.shopify.com/s/files/1/0658/5309/6100/files/NITROUSDIGITALALBUM.png?v=1796344643&width=900';
   const SHOP_SHARE = 'https://dontoliver.com/cdn/shop/files/nitrous_share_image.jpg?v=1794953949&width=1200';
-  const PORSCHE_GLB_REL = 'assets/models/porsche-911.glb';
+  // ── HERO CAR MODEL ──────────────────────────────────────────────────────
+  // This is the ONLY place the car file is named. To use a different car:
+  //   1. drop the .glb into assets/models/
+  //   2. point this constant at it (or set window.__NITROUS_CAR_GLB first)
+  //
+  // The loader copes with either wheel layout (per-corner nodes, or
+  // axle-spanning meshes) and reads nose direction from the geometry, so a
+  // well-made racing model drops in without code changes.
+  //
+  // Current asset: "(FREE) Porsche 911 Carrera 4S" by Karol Miklas,
+  // CC-BY-SA-4.0 — see assets/models/LICENSE-porsche-911.txt. It is a road
+  // Carrera 4S, i.e. a road car, NOT a race-spec 911 GT3/RSR.
+  const PORSCHE_GLB_REL =
+    (typeof window !== 'undefined' && window.__NITROUS_CAR_GLB) ||
+    'assets/models/porsche-911.glb';
   const COIN_DATAURL = (typeof window !== 'undefined' && window.__NITROUS_COIN_DATAURL) || 'data:image/png;base64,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';
 
   // Track sources for the deck. These are original instrumental beds generated
@@ -231,6 +245,44 @@
       go() {
         beep(960, 420, 0.10, 'square');
         setTimeout(() => beep(1440, 300, 0.055, 'triangle'), 90);
+      },
+      // Impact: a hard low thud plus torn-metal grit, then silence. Nothing
+      // musical — a crash should interrupt the run, not score it.
+      crash() {
+        if (!hub.isSfxOn()) return;
+        const ac = ensure();
+        if (!ac) return;
+        if (ac.state === 'suspended') { try { ac.resume(); } catch {} }
+        const t0 = ac.currentTime + 0.004;
+        // Body thud: pitch-dropping sine.
+        const thud = ac.createOscillator();
+        const thudGain = ac.createGain();
+        thud.type = 'sine';
+        thud.frequency.setValueAtTime(150, t0);
+        thud.frequency.exponentialRampToValueAtTime(38, t0 + 0.42);
+        thudGain.gain.setValueAtTime(0.0001, t0);
+        thudGain.gain.exponentialRampToValueAtTime(0.22, t0 + 0.008);
+        thudGain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.55);
+        thud.connect(thudGain).connect(ac.destination);
+        thud.start(t0); thud.stop(t0 + 0.6);
+        // Metal: short noise burst through a band-pass.
+        const len = Math.floor(ac.sampleRate * 0.34);
+        const buf = ac.createBuffer(1, len, ac.sampleRate);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          const env = Math.pow(1 - i / len, 3.2);
+          ch[i] = (Math.random() * 2 - 1) * env;
+        }
+        const src = ac.createBufferSource();
+        src.buffer = buf;
+        const bp = ac.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.value = 2400;
+        bp.Q.value = 0.9;
+        const nGain = ac.createGain();
+        nGain.gain.value = 0.16;
+        src.connect(bp).connect(nGain).connect(ac.destination);
+        src.start(t0);
       },
       // Tyre chirp + revs as the car leaves the line.
       launch() {
@@ -495,44 +547,81 @@
     //     model was authored with.
     //
     // Both sides then turn together, which is what wheels physically do.
+    // Wheel resolution works for ANY car GLB, not just the one vendored here.
+    // Three strategies, strongest first:
+    //
+    //   1. PER-CORNER nodes. Most well-made car models name their wheels
+    //      ("wheel_FL", "FrontWheel_L", "rim.rr", "tyre_2"...). Each such node
+    //      becomes its own pivot, which is what you want: four wheels turning
+    //      individually in place.
+    //   2. AXLE groups, which is what porsche-911.glb does: two meshes named
+    //      Cylinder.NNN that span both sides of the car. One pivot each.
+    //   3. Nothing found: fall back to the mesh list so callers never get an
+    //      empty array.
+    //
+    // Caliper meshes are excluded — brakes do not rotate with the wheel.
     const wheelPivots = [];
-    const axleNames = /^Cylinder\.?\d+$/i;
-    const CALIPER = /_3$/;
-    const axles = [];
-    model.traverse((o) => {
-      if (o.isMesh && o.parent && axleNames.test(String(o.parent.name || ''))) {
-        if (axles.indexOf(o.parent) < 0) axles.push(o.parent);
-      }
-    });
-    axles.forEach((axle) => {
-      axle.updateMatrixWorld(true);
-      const wq = new THREE.Quaternion();
-      axle.getWorldQuaternion(wq);
-      const lateral = new THREE.Vector3(1, 0, 0).applyQuaternion(wq.clone().invert()).normalize();
+    const CALIPER = /caliper|_3$/i;
+    const WHEEL_WORD = /(^|[^a-z])(wheel|rim|tyre|tire)([^a-z]|$)/i;
+    const AXLE_WORD = /axle|cylinder\.?\d+$/i;
 
-      const spin = axle.children.filter((c) => c.isMesh && !CALIPER.test(String(c.name || '')));
-      if (!spin.length) return;
-
-      // Pivot at the centre of the spinning geometry.
+    const makePivot = (host, meshList, label) => {
+      if (!meshList.length) return null;
       let mnX = Infinity, mxX = -Infinity, mnY = Infinity, mxY = -Infinity, mnZ = Infinity, mxZ = -Infinity;
-      spin.forEach((k) => {
+      meshList.forEach((k) => {
         if (!k.geometry.boundingBox) k.geometry.computeBoundingBox();
         const bb = k.geometry.boundingBox;
         mnX = Math.min(mnX, bb.min.x); mxX = Math.max(mxX, bb.max.x);
         mnY = Math.min(mnY, bb.min.y); mxY = Math.max(mxY, bb.max.y);
         mnZ = Math.min(mnZ, bb.min.z); mxZ = Math.max(mxZ, bb.max.z);
       });
+      host.updateMatrixWorld(true);
+      const wq = new THREE.Quaternion();
+      host.getWorldQuaternion(wq);
+      const lateral = new THREE.Vector3(1, 0, 0).applyQuaternion(wq.clone().invert()).normalize();
       const pivot = new THREE.Group();
-      pivot.name = 'wheelPivot_' + axle.name;
+      pivot.name = 'wheelPivot_' + label;
       pivot.position.set((mnX + mxX) / 2, (mnY + mxY) / 2, (mnZ + mxZ) / 2);
-      pivot.userData.spinAxis = lateral.clone();
-      spin.forEach((k) => {
-        axle.remove(k);
+      pivot.userData.spinAxis = lateral;
+      meshList.forEach((k) => {
+        k.parent.remove(k);
         k.position.sub(pivot.position);
         pivot.add(k);
       });
-      axle.add(pivot);
+      host.add(pivot);
       wheelPivots.push(pivot);
+      return pivot;
+    };
+
+    // ── strategy 1: per-corner wheels ────────────────────────────────────
+    const cornerHosts = [];
+    model.traverse((o) => {
+      if (o === model || !o.name || wheelPivots.length >= 4) return;
+      const nm = String(o.name);
+      if (!WHEEL_WORD.test(nm) || CALIPER.test(nm)) return;
+      // A wheel node must actually contain (or be) geometry.
+      const meshes = [];
+      if (o.isMesh) meshes.push(o);
+      o.traverse((c) => { if (c !== o && c.isMesh && !CALIPER.test(String(c.name || '')) && meshes.indexOf(c) < 0) meshes.push(c); });
+      if (!meshes.length) return;
+      // Skip a host that is an ancestor of one we already took.
+      if (cornerHosts.some((h) => { let p = o; while (p) { if (p === h) return true; p = p.parent; } return false; })) return;
+      const pivot = makePivot(o, meshes, nm);
+      if (pivot) cornerHosts.push(o);
+    });
+    if (wheelPivots.length >= 2) return wheelPivots;
+
+    // ── strategy 2: axle-spanning meshes ─────────────────────────────────
+    wheelPivots.length = 0;
+    const axles = [];
+    model.traverse((o) => {
+      if (!o.isMesh || !o.parent) return;
+      const pn = String(o.parent.name || '');
+      if (AXLE_WORD.test(pn) && axles.indexOf(o.parent) < 0) axles.push(o.parent);
+    });
+    axles.forEach((axle) => {
+      const spin = axle.children.filter((c) => c.isMesh && !CALIPER.test(String(c.name || '')));
+      makePivot(axle, spin, axle.name || 'axle');
     });
 
     return wheelPivots.length ? wheelPivots : wheels;

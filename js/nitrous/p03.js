@@ -164,6 +164,7 @@
               <div class="mg-dt-queue__tip">Drag rows or use UP / DN to move songs · Drag left dots to move player</div>
               <div class="mg-dt-queue__list" data-n="r-list"></div>
             </div>
+            <div class="mg-dt-radio__scrub" aria-hidden="true"><span data-n="r-progress"></span></div>
             <div data-n="r-embed" class="mg-dt-radio__host" aria-hidden="true"></div>
           </div>
 
@@ -273,11 +274,27 @@
           <!-- Heavy Impact Checkpoint Choice Modal -->
           <div class="mg-dt-modal" data-n="crash-modal" hidden>
             <div class="mg-dt-crash">
-              <span class="mg-dt-brief__eyebrow">CHASSIS IMPACT DETECTED</span>
-              <h2>/// CHECKPOINT RECOVERY</h2>
+              <div class="mg-dt-crash__wreck" aria-hidden="true" data-n="crash-wreck">
+                <svg viewBox="0 0 320 96" fill="none" stroke="currentColor" stroke-width="1.4">
+                  <path d="M18 74 L52 44 L96 38 L128 26 L214 26 L246 40 L288 48 L302 66 L300 78 L18 78 Z"/>
+                  <path d="M104 40 L140 30 L198 30 L226 42 L104 42 Z" opacity=".72"/>
+                  <path d="M150 22 L166 10 L196 6 L206 20" opacity=".85"/>
+                  <path d="M60 60 L84 56 M232 58 L258 54" opacity=".5"/>
+                  <circle cx="82" cy="78" r="15"/><circle cx="82" cy="78" r="6" opacity=".6"/>
+                  <circle cx="244" cy="78" r="15"/><circle cx="244" cy="78" r="6" opacity=".6"/>
+                </svg>
+                <span class="mg-dt-crash__flash"></span>
+              </div>
+              <span class="mg-dt-brief__eyebrow">CRASH · RUN INTERRUPTED</span>
+              <h2 data-n="crash-title">/// YOU CRASHED</h2>
               <p data-n="crash-desc">Heavy collision on STUTTGART sector. Recover from your last checkpoint or lock in your collected tracks.</p>
+              <div class="mg-dt-crash__stats">
+                <div><small>IMPACT SPEED</small><strong data-n="crash-speed">0 KM/H</strong></div>
+                <div><small>CHECKPOINT</small><strong data-n="crash-cp">0 M</strong></div>
+                <div><small>SHIELDS LEFT</small><strong data-n="crash-shields">0</strong></div>
+              </div>
               <div class="mg-dt-pause__btns">
-                <button type="button" class="mg-dt-slant mg-dt-slant--white" data-cr="continue"><span>CONTINUE FROM CHECKPOINT</span></button>
+                <button type="button" class="mg-dt-slant mg-dt-slant--white" data-cr="continue"><span>RECOVER AT CHECKPOINT</span></button>
                 <button type="button" class="mg-dt-slant mg-dt-slant--dark" data-cr="end"><span>END RUN &amp; VIEW RESULTS</span></button>
                 <button type="button" class="mg-dt-slant mg-dt-slant--dark" data-cr="restart"><span>RESTART RACE</span></button>
               </div>

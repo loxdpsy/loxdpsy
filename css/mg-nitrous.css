@@ -2529,3 +2529,91 @@ html[data-page="dontoliver"]:not([data-theme="dawn"]) #dt-garage-race .mg-launch
 @media (max-width: 620px) {
   .mg-dt-pause__cp span { font-size: 6.5px; letter-spacing: .08em; }
 }
+
+/* ── Crash screen ───────────────────────────────────────────────────────
+   The impact has to look like an impact: a wrecked silhouette, a red
+   impact frame and hard diagonal slashes, then the recovery options. */
+.mg-dt-crash__wreck {
+  position: relative;
+  height: 96px;
+  color: rgba(255, 255, 255, .82);
+  overflow: hidden;
+}
+.mg-dt-crash__wreck svg {
+  width: 100%;
+  height: 100%;
+}
+.mg-dt-crash__flash {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, rgba(255, 40, 30, 0), rgba(255, 40, 30, .34), rgba(255, 40, 30, 0));
+  opacity: 0;
+  pointer-events: none;
+}
+.mg-dt-crash.is-impact .mg-dt-crash__flash {
+  animation: mgCrashSwipe .62s ease-out 1;
+}
+.mg-dt-crash.is-impact {
+  animation: mgCrashHit .48s cubic-bezier(.2, .9, .25, 1) 1;
+}
+.mg-dt-crash.is-impact h2 {
+  animation: mgCrashTitle .9s ease-out 1;
+}
+@keyframes mgCrashSwipe {
+  0% { opacity: 0; transform: translateX(-40%); }
+  22% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; transform: translateX(34%); }
+}
+@keyframes mgCrashHit {
+  0% { transform: translate3d(-9px, 3px, 0) rotate(-.5deg); border-color: rgba(255, 70, 60, .9); }
+  26% { transform: translate3d(7px, -3px, 0) rotate(.4deg); }
+  52% { transform: translate3d(-4px, 2px, 0) rotate(-.2deg); }
+  100% { transform: none; border-color: rgba(255, 255, 255, .24); }
+}
+@keyframes mgCrashTitle {
+  0% { letter-spacing: .34em; opacity: 0; color: #ff4b3e; }
+  40% { opacity: 1; }
+  100% { letter-spacing: normal; color: #ffffff; opacity: 1; }
+}
+.mg-dt-crash__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  border-top: 1px solid rgba(255, 255, 255, .14);
+  padding-top: 12px;
+}
+.mg-dt-crash__stats small {
+  display: block;
+  font: 700 7.5px/1 ui-monospace, monospace;
+  letter-spacing: .14em;
+  color: rgba(255, 255, 255, .52);
+  margin-bottom: 5px;
+}
+.mg-dt-crash__stats strong {
+  font: 900 15px/1 'NitrousNewsCycle', system-ui, sans-serif;
+  letter-spacing: .04em;
+  color: #ffffff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mg-dt-crash.is-impact,
+  .mg-dt-crash.is-impact h2,
+  .mg-dt-crash.is-impact .mg-dt-crash__flash { animation: none; }
+}
+
+/* Deck scrub bar: the radio is a player, so it shows elapsed progress. */
+.mg-dt-radio__scrub {
+  height: 3px;
+  margin: 6px 0 0;
+  background: rgba(255, 255, 255, .14);
+  overflow: hidden;
+}
+.mg-dt-radio__scrub span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #ffffff;
+  transition: width .22s linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mg-dt-radio__scrub span { transition: none; }
+}

@@ -60,12 +60,27 @@
         const t = TRACKS[trackIdx] || TRACKS[0] || {};
         if (rPlayBtn) rPlayBtn.textContent = st.playing ? 'PAUSE' : 'PLAY';
         if (radioEl) radioEl.classList.toggle('is-playing', st.playing);
+        // The bar must name the track that is ACTUALLY on. It used to print the
+        // *sublabel* under "PLAYING", which is why the user could not tell which
+        // song was playing.
+        if (rTitle) {
+          const name = activeCustomTitle || t.title || 'NITROUS';
+          rTitle.textContent = st.playing ? name : (name || 'READY');
+        }
         if (rSub) {
-          if (st.failed) rSub.textContent = 'UNAVAILABLE';
-          else if (st.playing) rSub.textContent = 'PLAYING · ' + (activeCustomSub || t.sub || 'NITROUS');
-          else rSub.textContent = activeCustomSub || 'RADIO';
+          if (st.failed) rSub.textContent = 'UNAVAILABLE · SYNTH';
+          else if (st.playing) rSub.textContent = 'PLAYING · ' + (t.num || '01') + ' · TRACK ' + (trackIdx + 1) + '/' + TRACKS.length;
+          else rSub.textContent = 'PAUSED · TRACK ' + (trackIdx + 1) + '/' + TRACKS.length;
+        }
+        if (progressEl) {
+          progressEl.style.width = st.duration > 0 ? Math.min(100, (st.currentTime / st.duration) * 100).toFixed(1) + '%' : '0%';
         }
         if (radioEl) radioEl.classList.toggle('is-error', !!st.failed);
+      });
+      deckPlayer.on('progress', (st) => {
+        if (progressEl && st && st.duration > 0) {
+          progressEl.style.width = Math.min(100, (st.currentTime / st.duration) * 100).toFixed(1) + '%';
+        }
       });
       deckPlayer.on('error', () => {
         // Fall back to the procedural bed so the deck is audible rather than
