@@ -241,24 +241,41 @@
 
         scene.add(raceGroup);
 
-        // ── SINGLE HERO PLAYER CAR (No. 19 Porsche!) ───────────────────────
+        // ── SINGLE HERO PLAYER CAR (No. 19 Porsche 911!) ──────────────────
+        // playerRig exists immediately but stays EMPTY and invisible until the
+        // real GLB has landed, so no stand-in car (box or otherwise) is ever
+        // shown while the model streams. The procedural silhouette is only
+        // used as a last-resort fallback if the GLB cannot load at all.
         playerRig = new THREE.Group();
-        playerFallback = buildFallbackPorsche(THREE, false);
-        playerRig.add(playerFallback.group);
-        playerWheels = playerFallback.wheels;
-        playerFlames = playerFallback.flames;
+        playerRig.visible = false;
+        playerWheels = [];
+        playerFlames = null;
         scene.add(playerRig);
+        // Exposed for runtime fixes / prop placement.
+        window.__nitrousPlayerRig = playerRig;
+        window.__nitrousScene = scene;
+        window.__nitrousGarage = garageGroup;
+        window.__nitrousRace = raceGroup;
 
-        // Stream vendored real 3D white Porsche 911 GLB asynchronously via Draco (non-blocking!)
-        if (threeKit && threeKit.GLTFLoader && threeKit.DRACOLoader) {
+        const glbReady = () => {
+          try {
+            playerRig.visible = true;
+            playerRig.position.y = (mode === 'garage') ? 0.10 : 0;
+            window.dispatchEvent(new CustomEvent('nitrous:car-ready'));
+          } catch {}
+        };
+
+        if (threeKit && threeKit.GLTFLoader) {
           try {
             const loader = new threeKit.GLTFLoader();
-            const draco = new threeKit.DRACOLoader();
-            draco.setDecoderPath(new URL('assets/models/draco/', document.baseURI || window.location.href).href);
-            loader.setDRACOLoader(draco);
+            if (threeKit.DRACOLoader) {
+              const draco = new threeKit.DRACOLoader();
+              draco.setDecoderPath(new URL('assets/models/draco/', document.baseURI || window.location.href).href);
+              loader.setDRACOLoader(draco);
+            }
             const glbUrl = new URL(PORSCHE_GLB_REL, document.baseURI || window.location.href).href;
             loader.load(glbUrl, (gltf) => {
-              if (destroyed || !gltf || !gltf.scene) { try { draco.dispose(); } catch {} return; }
+              if (destroyed || !gltf || !gltf.scene) return;
               const m = gltf.scene;
               const box = new THREE.Box3().setFromObject(m);
               const sz = box.getSize(new THREE.Vector3());
@@ -269,12 +286,14 @@
               m.position.set(-ctr.x, -box.min.y, -ctr.z);
               const holder = new THREE.Group();
               holder.add(m);
-              holder.rotation.y = Math.PI; // face -Z down the highway
-              const glbWheels = applyWhiteNo19Materials(THREE, m);
-              // Cache clean normalized GLB template for upgrading highway rivals to real 3D Porsches!
+              // Model faces +Z; the race runs toward -Z. Garage view uses the
+              // same yaw so the nose points at the camera-left hero angle.
+              holder.rotation.y = Math.PI;
+              playerWheels = applyWhiteNo19Materials(THREE, m);
+              // Clean normalized template for the five highway rivals.
               cachedGlbTemplate = m.clone(true);
-              attachNo19AeroAndDecals(holder);
-              // Upgrade any already-spawned highway rivals in place
+              attachNo19Livery(holder);
+              // Upgrade any already-spawned highway rivals in place.
               rivals.forEach((rv, ri) => {
                 const upgraded = buildRivalCarFromGlb(ri);
                 if (upgraded && raceGroup) {
@@ -284,54 +303,50 @@
                   rv.wheels = [];
                 }
               });
+              // Soft contact shadow disc under the car (cheap, always correct).
               const sh = new THREE.Mesh(
                 new THREE.PlaneGeometry(2.55, 5.15),
-                new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.58, depthWrite: false })
+                new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.5, depthWrite: false })
               );
               sh.rotation.x = -Math.PI / 2;
-              sh.position.y = 0.02;
+              sh.position.y = 0.015;
               holder.add(sh);
+              // N2O exhaust flames only; no aero geometry is added to the car.
               const fl = new THREE.Group();
-              const flMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.92 });
-              [-0.42, 0.42].forEach((fx) => {
-                const cone = new THREE.Mesh(new THREE.ConeGeometry(0.11, 1.0, 8), flMat);
+              const flMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.9 });
+              [-0.38, 0.38].forEach((fx) => {
+                const cone = new THREE.Mesh(new THREE.ConeGeometry(0.10, 0.95, 10), flMat);
                 cone.rotation.x = Math.PI / 2;
-                cone.position.set(fx, 0.34, 2.55);
+                cone.position.set(fx, 0.32, 2.42);
                 fl.add(cone);
               });
               fl.visible = false;
-              // PR #64: Endurance LMP1 aero package (white shark fin + elevated twin-plane white rear wing, matches image-265 silhouette)
-              const aeroWhite = new THREE.MeshStandardMaterial({ color: 0xf7f7f5, roughness: 0.16, metalness: 0.18 });
-              const aeroCarbon = new THREE.MeshStandardMaterial({ color: 0x141418, roughness: 0.42, metalness: 0.45 });
-              const sharkFin = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.42, 1.48), aeroWhite);
-              sharkFin.position.set(0, 1.18, 1.15);
-              holder.add(sharkFin);
-              const wingDeck = new THREE.Mesh(new THREE.BoxGeometry(1.94, 0.05, 0.44), aeroWhite);
-              wingDeck.position.set(0, 1.24, 2.02);
-              wingDeck.rotation.x = 0.09;
-              holder.add(wingDeck);
-              [-0.96, 0.96].forEach((wx) => {
-                const ep = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.34, 0.56), aeroWhite);
-                ep.position.set(wx, 1.18, 2.04);
-                holder.add(ep);
-              });
-              [-0.44, 0.44].forEach((sx) => {
-                const strut = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.44, 0.2), aeroCarbon);
-                strut.position.set(sx, 1.0, 1.96);
-                holder.add(strut);
-              });
-              const frontSplit = new THREE.Mesh(new THREE.BoxGeometry(1.98, 0.05, 0.48), aeroCarbon);
-              frontSplit.position.set(0, 0.12, -2.14);
-              holder.add(frontSplit);
 
-              playerRig.remove(playerFallback.group);
+              // Swap the empty rig over to the real car.
+              playerRig.clear();
               playerRig.add(holder);
               playerRig.add(fl);
-              playerWheels = glbWheels;
               playerFlames = fl;
-              try { draco.dispose(); } catch {}
-            }, undefined, () => { try { draco.dispose(); } catch {} });
-          } catch {}
+              glbReady();
+            }, undefined, (err) => {
+              console.warn('[nitrous] porsche-911.glb failed, using procedural silhouette', err);
+              if (!playerRig || playerRig.children.length) return;
+              playerFallback = buildFallbackPorsche(THREE, false);
+              playerRig.clear();
+              playerRig.add(playerFallback.group);
+              playerWheels = playerFallback.wheels;
+              playerFlames = playerFallback.flames;
+              glbReady();
+            });
+          } catch (err) {
+            console.warn('[nitrous] car loader unavailable', err);
+          }
+        } else {
+          playerFallback = buildFallbackPorsche(THREE, false);
+          playerRig.add(playerFallback.group);
+          playerWheels = playerFallback.wheels;
+          playerFlames = playerFallback.flames;
+          glbReady();
         }
       }
 

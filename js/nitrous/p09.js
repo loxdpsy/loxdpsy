@@ -2,67 +2,58 @@
    SPLIT PART 9 of 16 — do not close/reopen the IIFE here.
    Loaded by js/mg-nitrous-entry.js (concatenated p01..p16 inside the
    existing mg-nitrous IIFE). Keep edits inside that closure. */
-      function attachNo19AeroAndDecals(holder) {
-        const carbon = new THREE.MeshStandardMaterial({ color: 0x11141a, roughness: 0.32, metalness: 0.55 });
-        const roundelMat = new THREE.MeshBasicMaterial({ map: makeRoundelTex('19'), polygonOffset: true, polygonOffsetFactor: -2 });
-
-        // Hood No. 19 endurance number box
-        const hoodDecal = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 0.66), roundelMat);
-        hoodDecal.rotation.x = -Math.PI / 2 + 0.14;
-        hoodDecal.position.set(0, 0.77, 1.32);
-        holder.add(hoodDecal);
-
-        // Sculpted carbon swan-neck rear GT/LMP endurance wing + endplates
-        const wingBlade = new THREE.Mesh(new THREE.BoxGeometry(1.88, 0.055, 0.34), carbon);
-        wingBlade.position.set(0, 1.18, -1.96);
-        wingBlade.rotation.x = 0.09;
-        holder.add(wingBlade);
-        [-0.46, 0.46].forEach((sx) => {
-          const strut = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.36, 0.18), carbon);
-          strut.position.set(sx, 0.99, -1.90);
-          holder.add(strut);
+      // Clean livery only. The 911 GLB keeps its own sculpted silhouette: we
+      // paint number roundels with decals and NEVER bolt BoxGeometry wings,
+      // struts, endplates or fins onto the model.
+      function attachNo19Livery(holder) {
+        const roundelMat = new THREE.MeshBasicMaterial({
+          map: makeRoundelTex('19'), transparent: true, polygonOffset: true, polygonOffsetFactor: -2
         });
-        [-0.95, 0.95].forEach((ex) => {
-          const ep = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.24, 0.44), carbon);
-          ep.position.set(ex, 1.16, -1.96);
-          holder.add(ep);
+        // Hood + both doors. Positions are tuned for the normalized 4.45m car
+        // body; each decal is a thin plane sitting a few mm off the paint.
+        const spots = [
+          { pos: [0, 0.80, 1.24], rot: [-Math.PI / 2 + 0.10, 0, 0], size: 0.62 },   // hood
+          { pos: [0.90, 0.62, -0.10], rot: [0, Math.PI / 2, 0], size: 0.44 },       // right door
+          { pos: [-0.90, 0.62, -0.10], rot: [0, -Math.PI / 2, 0], size: 0.44 }      // left door
+        ];
+        spots.forEach((sp) => {
+          const d = new THREE.Mesh(new THREE.PlaneGeometry(sp.size, sp.size), roundelMat);
+          d.position.set(sp.pos[0], sp.pos[1], sp.pos[2]);
+          d.rotation.set(sp.rot[0], sp.rot[1], sp.rot[2]);
+          d.renderOrder = 2;
+          holder.add(d);
         });
-
-        // Full-width glowing crimson rear LED tail lightbar (Porsche 911/919 signature!)
-        const tailBar = new THREE.Mesh(
-          new THREE.BoxGeometry(1.52, 0.055, 0.04),
-          new THREE.MeshBasicMaterial({ color: 0xff1e2d })
-        );
-        tailBar.position.set(0, 0.66, -2.18);
-        holder.add(tailBar);
-
-        // Roof dorsal shark-fin strip (919 Hybrid tribute accent)
-        const fin = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.16, 0.85), carbon);
-        fin.position.set(0, 1.16, -0.78);
-        holder.add(fin);
-
-        // Frontal sunstrip removed — cleaner nose matching showroom reference
       }
 
+      // Back-compat alias for older hotfix snippets that call the old name.
+      const attachNo19AeroAndDecals = attachNo19Livery;
+
+      // Rivals reuse the normalized GLB. They are paint-swapped by MATERIAL
+      // name (never by mesh name) so glass, wheels, lights and trim survive and
+      // each rival reads as a complete car instead of a flat-coloured blob.
       function buildRivalCarFromGlb(rivalIdx) {
         if (!cachedGlbTemplate || !THREE) return null;
         const clone = cachedGlbTemplate.clone(true);
-        const paints = [0x1c212c, 0x3b4252, 0x94a3b8, 0x1e293b, 0x0f172a];
+        const paints = [0x20242c, 0x39414f, 0x8d97a4, 0x1b2430, 0x0d1218];
         const bodyCol = paints[rivalIdx % paints.length];
-        const bodyMat = new THREE.MeshStandardMaterial({ color: bodyCol, roughness: 0.20, metalness: 0.78 });
+        const bodyMat = new THREE.MeshStandardMaterial({ color: bodyCol, roughness: 0.24, metalness: 0.70 });
+        const seen = new Set();
         clone.traverse((o) => {
-          if (!o.isMesh) return;
-          const nm = (o.name || '').toLowerCase();
-          if (nm.includes('paint') || nm.includes('body') || nm.includes('hood') || nm.includes('door') || nm.includes('boot') || nm.includes('bumper')) {
-            o.material = bodyMat;
-          }
+          if (!o.isMesh || !o.material) return;
+          const mats = Array.isArray(o.material) ? o.material : [o.material];
+          const out = mats.map((mm) => {
+            const mn = String(mm && mm.name || '');
+            if (/paint|body|carrosserie|shell/i.test(mn) && !/glass|window|light|lamp|chrome|tyre|tire|rim|wheel|interior|seat/i.test(mn)) {
+              return bodyMat;
+            }
+            return mm;
+          });
+          o.material = Array.isArray(o.material) ? out : out[0];
+          if (!seen.has(bodyMat)) seen.add(bodyMat);
         });
         const holder = new THREE.Group();
         holder.add(clone);
         holder.rotation.y = Math.PI;
-        const tl = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.06, 0.05), new THREE.MeshBasicMaterial({ color: 0xff2233 }));
-        tl.position.set(0, 0.66, -2.18);
-        holder.add(tl);
         return holder;
       }
 

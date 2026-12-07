@@ -234,109 +234,123 @@
     return { start, update, stop };
   }
 
-  // Sculpted white No. 19 Porsche 919 Hybrid fallback (instant display while GLB streams)
+  // Procedural low-poly 911 silhouette. This is ONLY a loading placeholder and
+  // a no-WebGL-GLB safety net: it is a curved, tapered sports-car shape (no
+  // boxes, no bolted-on wings) so nothing box-like can ever appear on screen.
+  // The hero car is the vendored porsche-911.glb — this yields to it instantly.
   function buildFallbackPorsche(THREE, isRival = false) {
     const g = new THREE.Group();
     const wheels = [];
     const bodyCol = isRival ? 0x1c212c : 0xf4f6fa;
-    const bodyMat = new THREE.MeshStandardMaterial({ color: bodyCol, roughness: 0.22, metalness: 0.55 });
-    const carbonMat = new THREE.MeshStandardMaterial({ color: 0x111419, roughness: 0.45, metalness: 0.4 });
-    const glassMat = new THREE.MeshStandardMaterial({ color: 0x0b1019, roughness: 0.1, metalness: 0.9 });
+    const bodyMat = new THREE.MeshStandardMaterial({ color: bodyCol, roughness: 0.26, metalness: 0.62 });
+    const carbonMat = new THREE.MeshStandardMaterial({ color: 0x0f1218, roughness: 0.5, metalness: 0.45 });
+    const glassMat = new THREE.MeshPhysicalMaterial({
+      color: 0x0a0f18, roughness: 0.06, metalness: 0.2, transparent: true, opacity: 0.9,
+      clearcoat: 1, clearcoatRoughness: 0.05
+    });
     const redMat = new THREE.MeshBasicMaterial({ color: 0xff2233 });
     const headMat = new THREE.MeshBasicMaterial({ color: 0xeef8ff });
-    const rimMat = new THREE.MeshStandardMaterial({ color: 0x20252f, roughness: 0.3, metalness: 0.85 });
 
-    // Lower monocoque chassis
-    const lower = new THREE.Mesh(new THREE.BoxGeometry(1.96, 0.36, 4.46), bodyMat);
-    lower.position.y = 0.42;
-    g.add(lower);
-    // Carbon front splitter & rear diffuser
-    const split = new THREE.Mesh(new THREE.BoxGeometry(2.04, 0.08, 4.64), carbonMat);
-    split.position.y = 0.22;
-    g.add(split);
-    // Raised endurance front fenders
-    [-0.72, 0.72].forEach((fx) => {
-      const f = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.24, 1.55), bodyMat);
-      f.position.set(fx, 0.64, -1.25);
-      g.add(f);
+    // Side profile of a 911 (rear-engine coupe) as a lathe-free extruded shape:
+    // long hood, upright screen, fastback roofline, short tail. Extruded on Z
+    // then laid flat so the silhouette reads from every garage angle.
+    const profile = new THREE.Shape();
+    profile.moveTo(-2.10, 0.16);            // nose tip
+    profile.lineTo(-1.86, 0.44);            // front bumper rise
+    profile.lineTo(-1.20, 0.60);            // hood
+    profile.lineTo(-0.52, 0.66);            // cowl
+    profile.lineTo(-0.16, 1.06);            // windscreen base
+    profile.lineTo(0.62, 1.16);             // roof peak
+    profile.lineTo(1.34, 0.74);             // fastback
+    profile.lineTo(1.92, 0.62);             // rear deck
+    profile.lineTo(2.12, 0.34);             // tail
+    profile.lineTo(2.06, 0.18);             // rear bumper
+    profile.lineTo(-2.10, 0.16);
+    const bodyGeo = new THREE.ExtrudeGeometry(profile, {
+      depth: 1.72, bevelEnabled: true, bevelThickness: 0.10, bevelSize: 0.10, bevelSegments: 2, steps: 1, curveSegments: 6
     });
-    // Teardrop Le Mans LMP1 canopy
-    const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.42, 2.02), glassMat);
-    cabin.position.set(0, 0.78, -0.05);
+    bodyGeo.translate(0, 0, -0.86);
+    bodyGeo.computeVertexNormals();
+    const body = new THREE.Mesh(bodyGeo, bodyMat);
+    body.castShadow = true; body.receiveShadow = true;
+    g.add(body);
+
+    // Glasshouse: a smaller extruded greenhouse inset into the fastback.
+    const glass = new THREE.Shape();
+    glass.moveTo(-0.14, 0.98);
+    glass.lineTo(0.10, 1.24);
+    glass.lineTo(0.66, 1.26);
+    glass.lineTo(1.24, 0.86);
+    glass.lineTo(0.90, 0.80);
+    glass.lineTo(-0.14, 0.98);
+    const glassGeo = new THREE.ExtrudeGeometry(glass, {
+      depth: 1.44, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 1, steps: 1, curveSegments: 4
+    });
+    glassGeo.translate(0, 0.02, -0.72);
+    glassGeo.computeVertexNormals();
+    const cabin = new THREE.Mesh(glassGeo, glassMat);
+    cabin.castShadow = true;
     g.add(cabin);
-    // White dorsal shark fin (signature Porsche 919 No. 19 silhouette!)
-    const fin = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.40, 1.38), isRival ? carbonMat : bodyMat);
-    fin.position.set(0, 0.86, 1.15);
-    g.add(fin);
-    // Black contrast endurance stripe
-    if (!isRival) {
-      const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.015, 2.1), carbonMat);
-      stripe.position.set(0, 0.61, -1.15);
-      g.add(stripe);
-    }
-    // Wide rear carbon wing
-    const wing = new THREE.Mesh(new THREE.BoxGeometry(1.98, 0.07, 0.44), carbonMat);
-    wing.position.set(0, 0.96, 1.98);
-    g.add(wing);
-    [-0.96, 0.96].forEach((ex) => {
-      const ep = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.44, 0.56), isRival ? carbonMat : bodyMat);
-      ep.position.set(ex, 0.78, 1.96);
-      g.add(ep);
-    });
-    // Porsche continuous full-width LED tailbar
-    const tail = new THREE.Mesh(new THREE.BoxGeometry(1.80, 0.08, 0.05), redMat);
-    tail.position.set(0, 0.54, 2.24);
+
+    // Carbon rockers + underside shadow tray (aero without bolted boxes).
+    const rocker = new THREE.Mesh(new THREE.CapsuleGeometry(0.06, 3.10, 3, 6), carbonMat);
+    rocker.rotation.z = Math.PI / 2;
+    rocker.position.set(0.88, 0.20, 0);
+    g.add(rocker);
+    const rocker2 = rocker.clone();
+    rocker2.position.x = -0.88;
+    g.add(rocker2);
+
+    const tail = new THREE.Mesh(new THREE.CapsuleGeometry(0.035, 1.42, 3, 6), redMat);
+    tail.rotation.z = Math.PI / 2;
+    tail.position.set(0, 0.52, 1.98);
     g.add(tail);
-    // Quad LED front headlights
-    [-0.72, 0.72].forEach((hx) => {
-      const hl = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.08, 0.06), headMat);
-      hl.position.set(hx, 0.66, -2.04);
+
+    [-0.62, 0.62].forEach((hx) => {
+      const hl = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 8), headMat);
+      hl.scale.set(1.5, 0.5, 0.6);
+      hl.position.set(hx, 0.46, -2.02);
       g.add(hl);
     });
-    // Twin N2O flame cones (player only)
+
+    // Twin exhaust-only N2O flames (player only).
     let flames = null;
     if (!isRival) {
       flames = new THREE.Group();
       const flMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.9 });
       [-0.36, 0.36].forEach((fx) => {
-        const cone = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.95, 8), flMat);
+        const cone = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.95, 10), flMat);
         cone.rotation.x = Math.PI / 2;
-        cone.position.set(fx, 0.36, 2.75);
+        cone.position.set(fx, 0.34, 2.40);
         flames.add(cone);
       });
       flames.visible = false;
       g.add(flames);
     }
-    // Wheels (shared geometry)
-    const wGeo = new THREE.CylinderGeometry(0.34, 0.34, 0.30, 14);
+
+    // Wheels: shared geometry, treaded cylinders with dark rims.
+    const wGeo = new THREE.CylinderGeometry(0.36, 0.36, 0.30, 18);
     wGeo.rotateZ(Math.PI / 2);
-    const rGeo = new THREE.CylinderGeometry(0.22, 0.22, 0.32, 10);
+    const rGeo = new THREE.CylinderGeometry(0.23, 0.23, 0.32, 12);
     rGeo.rotateZ(Math.PI / 2);
-    [[-0.92, -1.36], [0.92, -1.36], [-0.92, 1.32], [0.92, 1.32]].forEach(([wx, wz]) => {
+    const tyreMat = new THREE.MeshStandardMaterial({ color: 0x14161b, roughness: 0.85, metalness: 0.1 });
+    const rimMat = new THREE.MeshStandardMaterial({ color: 0x30363f, roughness: 0.25, metalness: 0.9 });
+    [[-0.86, -1.34], [0.86, -1.34], [-0.86, 1.34], [0.86, 1.34]].forEach(([wx, wz]) => {
       const wg = new THREE.Group();
-      wg.position.set(wx, 0.34, wz);
-      wg.add(new THREE.Mesh(wGeo, carbonMat));
-      wg.add(new THREE.Mesh(rGeo, rimMat));
+      wg.position.set(wx, 0.36, wz);
+      const tyre = new THREE.Mesh(wGeo, tyreMat); tyre.castShadow = true;
+      wg.add(tyre, new THREE.Mesh(rGeo, rimMat));
       g.add(wg);
       wheels.push(wg);
     });
-    // PR #64: Sculpted white LMP1 shark fin & rear endurance wing on immediate fallback silhouette
-    if (!isRival) {
-      const fW = new THREE.MeshStandardMaterial({ color: 0xf7f7f5, roughness: 0.18, metalness: 0.16 });
-      const fFin = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.42, 1.4), fW);
-      fFin.position.set(0, 1.15, 1.08);
-      g.add(fFin);
-      const fWing = new THREE.Mesh(new THREE.BoxGeometry(1.96, 0.05, 0.44), fW);
-      fWing.position.set(0, 1.22, 1.98);
-      g.add(fWing);
-    }
-    // Crisp dark contact shadow disc (zero dynamic shadow-map GPU overhead!)
+
+    // Contact shadow disc (no dynamic shadow-map cost).
     const sh = new THREE.Mesh(
-      new THREE.PlaneGeometry(2.55, 5.15),
-      new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.56, depthWrite: false })
+      new THREE.PlaneGeometry(2.35, 4.9),
+      new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.42, depthWrite: false })
     );
     sh.rotation.x = -Math.PI / 2;
-    sh.position.y = 0.025;
+    sh.position.y = 0.02;
     g.add(sh);
 
     return { group: g, wheels, flames };
