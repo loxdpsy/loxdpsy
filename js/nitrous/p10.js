@@ -168,6 +168,12 @@
         turntable.add(garageBeams);
         garageGroup.add(turntable);
 
+        // Enclosed bay shell + pit-lane dressing (p17/p18). The old studio
+        // was one flat disc and a single back wall, which read as fog above
+        // the car; these two builders close the room in.
+        buildGarageShell(THREE, garageGroup, { radius: 16.5 });
+        buildGarageDressing(THREE, garageGroup, { radius: 16.5 });
+
         // ── REAL CC0 GLB PROPS AROUND THE TURNTABLE ───────────────────────
         // Loaded from assets/models/props/ via the catalog in
         // js/mg-nitrous-props.js. Positions sit on a ~5.9m radius so nothing
