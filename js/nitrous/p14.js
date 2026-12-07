@@ -2,7 +2,13 @@
    SPLIT PART 14 of 16 — do not close/reopen the IIFE here.
    Loaded by js/mg-nitrous-entry.js (concatenated p01..p16 inside the
    existing mg-nitrous IIFE). Keep edits inside that closure. */
-        if (mode !== 'garage' || e.target.closest('button, input, .mg-dt-garage__card, .mg-dt-radio, .mg-lb-drawer')) return;
+        // A drag on the canvas has target === the <canvas> element, which has
+        // no .closest() — calling it threw and killed the listener, so the car
+        // could never be rotated by hand. Guard the type first.
+        const tgt = e.target;
+        if (mode !== 'garage') return;
+        if (tgt && typeof tgt.closest === 'function' &&
+            tgt.closest('button, input, .mg-dt-garage__card, .mg-dt-radio, .mg-lb-drawer')) return;
         orbiting = true; orbitPx = e.clientX; orbitPy = e.clientY;
       };
       const onMove = (e) => {

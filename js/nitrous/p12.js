@@ -5,6 +5,7 @@
       let mode = ctx.mode || 'garage';
       let destroyed = false, rafId = 0, lastTs = performance.now(), elapsed = 0;
       let orbitAng = 0.58, orbitPitch = 0.24, orbitDist = 7.4, orbiting = false, orbitPx = 0, orbitPy = 0;
+      let orbitHoldT = 0, turntableSpin = 0;
 
       // Pressurized N2O smoke plume particles (matches #dontoliver page smoke!)
       let smokePts = [];

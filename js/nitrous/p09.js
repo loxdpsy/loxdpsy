@@ -44,7 +44,8 @@
         });
         const holder = new THREE.Group();
         holder.add(clone);
-        holder.rotation.y = Math.PI;
+        // Nose already points -Z (see p11); keep rivals aligned with the player.
+        holder.rotation.y = 0;
         return holder;
       }
 

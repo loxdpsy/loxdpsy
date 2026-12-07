@@ -165,4 +165,4 @@ check('body panel untouched', (() => {
 })());
 
 if (bad) { console.error('\nFAILED: ' + bad + ' check(s)'); process.exit(1); }
-console.log('\nwheel pivots OK: 4 corners, front/rear, own spin axis');
+console.log('\nwheel pivots OK: 2 axles, front+rear, own lateral spin axis');

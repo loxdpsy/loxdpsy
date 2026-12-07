@@ -62,11 +62,18 @@
             }
           } else if (orbiting) {
             targetOrbit = null;
+            // Camera is being dragged: hold the car still under the hand.
+            orbitHoldT = 2.4;
+          } else if (orbitHoldT > 0) {
+            orbitHoldT = Math.max(0, orbitHoldT - dt);
           } else {
             orbitAng += dt * 0.20;
           }
-          if (turntable) turntable.rotation.y = elapsed * 0.16;
-          if (playerRig) playerRig.rotation.y = elapsed * 0.16;
+          // Turntable yaw is accumulated, not absolute: jumping straight to
+          // `elapsed * k` snapped the car whenever the hold released.
+          turntableSpin += dt * 0.16;
+          if (turntable) turntable.rotation.y = turntableSpin;
+          if (playerRig) playerRig.rotation.y = turntableSpin;
           if (garageGroup && garageGroup.userData.studioReels) {
             const rSpd = radioPlaying ? 3.2 : 0.65;
             garageGroup.userData.studioReels.forEach((rl) => { rl.rotation.y += rSpd * dt; });

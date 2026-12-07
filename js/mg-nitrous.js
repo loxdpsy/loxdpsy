@@ -1517,7 +1517,8 @@
         });
         const holder = new THREE.Group();
         holder.add(clone);
-        holder.rotation.y = Math.PI;
+        // Nose already points -Z (see p11); keep rivals aligned with the player.
+        holder.rotation.y = 0;
         return holder;
       }
 
@@ -2338,9 +2339,12 @@
               m.position.set(-ctr.x, -box.min.y, -ctr.z);
               const holder = new THREE.Group();
               holder.add(m);
-              // Model faces +Z; the race runs toward -Z. Garage view uses the
-              // same yaw so the nose points at the camera-left hero angle.
-              holder.rotation.y = Math.PI;
+              // DO NOT yaw the GLB 180°. It was already facing -Z (the race
+              // direction): windshield bounds sit at model y -1.4..-0.2 while
+              // the rear window sits at +1.7..+2.8, so the nose is -Z. Adding
+              // Math.PI here turned the car around, which is why the road
+              // appeared to rush past in reverse while the car drove backwards.
+              holder.rotation.y = 0;
               playerWheels = applyWhiteNo19Materials(THREE, m);
               // Clean normalized template for the five highway rivals.
               cachedGlbTemplate = m.clone(true);
@@ -2409,6 +2413,7 @@
       let mode = ctx.mode || 'garage';
       let destroyed = false, rafId = 0, lastTs = performance.now(), elapsed = 0;
       let orbitAng = 0.58, orbitPitch = 0.24, orbitDist = 7.4, orbiting = false, orbitPx = 0, orbitPy = 0;
+      let orbitHoldT = 0, turntableSpin = 0;
 
       // Pressurized N2O smoke plume particles (matches #dontoliver page smoke!)
       let smokePts = [];
@@ -3182,7 +3187,13 @@
 
       // Orbit camera controls inside Garage Showroom
       const onDown = (e) => {
-        if (mode !== 'garage' || e.target.closest('button, input, .mg-dt-garage__card, .mg-dt-radio, .mg-lb-drawer')) return;
+        // A drag on the canvas has target === the <canvas> element, which has
+        // no .closest() — calling it threw and killed the listener, so the car
+        // could never be rotated by hand. Guard the type first.
+        const tgt = e.target;
+        if (mode !== 'garage') return;
+        if (tgt && typeof tgt.closest === 'function' &&
+            tgt.closest('button, input, .mg-dt-garage__card, .mg-dt-radio, .mg-lb-drawer')) return;
         orbiting = true; orbitPx = e.clientX; orbitPy = e.clientY;
       };
       const onMove = (e) => {
@@ -3625,11 +3636,18 @@
             }
           } else if (orbiting) {
             targetOrbit = null;
+            // Camera is being dragged: hold the car still under the hand.
+            orbitHoldT = 2.4;
+          } else if (orbitHoldT > 0) {
+            orbitHoldT = Math.max(0, orbitHoldT - dt);
           } else {
             orbitAng += dt * 0.20;
           }
-          if (turntable) turntable.rotation.y = elapsed * 0.16;
-          if (playerRig) playerRig.rotation.y = elapsed * 0.16;
+          // Turntable yaw is accumulated, not absolute: jumping straight to
+          // `elapsed * k` snapped the car whenever the hold released.
+          turntableSpin += dt * 0.16;
+          if (turntable) turntable.rotation.y = turntableSpin;
+          if (playerRig) playerRig.rotation.y = turntableSpin;
           if (garageGroup && garageGroup.userData.studioReels) {
             const rSpd = radioPlaying ? 3.2 : 0.65;
             garageGroup.userData.studioReels.forEach((rl) => { rl.rotation.y += rSpd * dt; });

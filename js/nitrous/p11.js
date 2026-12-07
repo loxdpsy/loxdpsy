@@ -491,9 +491,12 @@
               m.position.set(-ctr.x, -box.min.y, -ctr.z);
               const holder = new THREE.Group();
               holder.add(m);
-              // Model faces +Z; the race runs toward -Z. Garage view uses the
-              // same yaw so the nose points at the camera-left hero angle.
-              holder.rotation.y = Math.PI;
+              // DO NOT yaw the GLB 180°. It was already facing -Z (the race
+              // direction): windshield bounds sit at model y -1.4..-0.2 while
+              // the rear window sits at +1.7..+2.8, so the nose is -Z. Adding
+              // Math.PI here turned the car around, which is why the road
+              // appeared to rush past in reverse while the car drove backwards.
+              holder.rotation.y = 0;
               playerWheels = applyWhiteNo19Materials(THREE, m);
               // Clean normalized template for the five highway rivals.
               cachedGlbTemplate = m.clone(true);
