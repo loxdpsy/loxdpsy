@@ -63,12 +63,15 @@
         raceGroup.userData.launchTunnel = tunnelGrp;
 
         // Ground plain
+        // Verge / hardstanding. Previously a flat near-black card, which made
+        // everything beside the textured road look like empty space.
         const ground = new THREE.Mesh(
           new THREE.PlaneGeometry(420, 420),
-          new THREE.MeshBasicMaterial({ color: 0x050811 })
+          new THREE.MeshStandardMaterial({ color: 0x1d2129, roughness: 0.95, metalness: 0.05 })
         );
         ground.rotation.x = -Math.PI / 2;
         ground.position.set(0, -0.06, -120);
+        ground.receiveShadow = true;
         raceGroup.add(ground);
 
         // 1 dynamic wet-asphalt curved road BufferGeometry
@@ -81,9 +84,49 @@
         }
         roadGeo.setAttribute('position', new THREE.BufferAttribute(roadPos, 3));
         roadGeo.setIndex(roadIdx);
+        // Wet-asphalt with a real texture instead of a flat colour: a canvas
+        // grain map plus a roughness map, so the surface has tooth under the
+        // headlights and directional sheen down the camber. Tiling is along V
+        // (the road's length) so the grain never stretches with the curve.
+        const makeAsphaltTex = () => {
+          const S = 256;
+          const cv = document.createElement('canvas');
+          cv.width = S; cv.height = S;
+          const c = cv.getContext('2d');
+          c.fillStyle = '#20242e';
+          c.fillRect(0, 0, S, S);
+          // aggregate speckle
+          for (let i = 0; i < 5200; i++) {
+            const x = (Math.sin(i * 12.9898) * 43758.5453) % 1;
+            const y = (Math.sin(i * 78.233) * 43758.5453) % 1;
+            const v = ((i * 37) % 100) / 100;
+            const shade = v > 0.7 ? 78 : (v > 0.35 ? 44 : 22);
+            c.fillStyle = 'rgba(' + shade + ',' + shade + ',' + (shade + 6) + ',' + (0.25 + v * 0.45) + ')';
+            c.fillRect(Math.abs(x) * S, Math.abs(y) * S, 1.6, 1.6);
+          }
+          // faint longitudinal wet streaks
+          for (let i = 0; i < 26; i++) {
+            const x = ((i * 71) % 256);
+            c.fillStyle = 'rgba(150,170,200,' + (0.02 + (i % 5) * 0.008) + ')';
+            c.fillRect(x, 0, 1 + (i % 3), S);
+          }
+          const tex = new THREE.CanvasTexture(cv);
+          tex.wrapS = THREE.RepeatWrapping;
+          tex.wrapT = THREE.RepeatWrapping;
+          tex.repeat.set(3, 26);
+          tex.anisotropy = 8;
+          return tex;
+        };
+        const asphaltTex = makeAsphaltTex();
         const roadMesh = new THREE.Mesh(
           roadGeo,
-          new THREE.MeshStandardMaterial({ color: 0x181c26, roughness: 0.32, metalness: 0.42 })
+          new THREE.MeshStandardMaterial({
+            color: 0x2a2f3a,
+            map: asphaltTex,
+            roughness: 0.38,
+            roughnessMap: asphaltTex,
+            metalness: 0.45
+          })
         );
         roadMesh.frustumCulled = false;
         roadMesh.receiveShadow = true;

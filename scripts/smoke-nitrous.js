@@ -109,7 +109,19 @@ const THREE = {
   InstancedMesh: class extends Mesh { constructor(g, m, n) { super(g, m); this.count = n; this.instanceMatrix = { needsUpdate: false }; } setMatrixAt() {} setColorAt() {} },
   BufferGeometry: class extends Geo { constructor() { super('BufferGeometry'); } setAttribute() { return this; } setIndex() { return this; } },
   BufferAttribute: class { constructor() {} },
-  CanvasTexture: class { constructor() { this.colorSpace = null; } },
+  CanvasTexture: class {
+    constructor() {
+      // Texture instances in the real lib carry these; parts set them.
+      this.colorSpace = null;
+      this.wrapS = 0;
+      this.wrapT = 0;
+      this.repeat = { set() {} };
+      this.center = { set() {} };
+      this.rotation = 0;
+      this.anisotropy = 1;
+      this.needsUpdate = false;
+    }
+  },
   TextureLoader: class {
     load() {
       return { colorSpace: '', anisotropy: 1, center: { set() {} }, rotation: 0, wrapS: 0, wrapT: 0, needsUpdate: false };
