@@ -105,51 +105,10 @@
           garageGroup.add(vit);
         });
 
-        // Foreground studio mixing console + monitor speakers + reel-to-reel deck (STUDIO preset!)
-        const desk = new THREE.Group();
-        desk.position.set(-5.6, 0, 1.8);
-        desk.rotation.y = 0.65;
-        const dBody = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.92, 1.05), new THREE.MeshStandardMaterial({ color: 0x222226, roughness: 0.45, metalness: 0.4 }));
-        dBody.position.y = 0.46; desk.add(dBody);
-        const faderDeck = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.08, 0.72), new THREE.MeshStandardMaterial({ color: 0x34343b, roughness: 0.35, metalness: 0.6 }));
-        faderDeck.position.set(0, 0.95, 0.08); faderDeck.rotation.x = 0.18; desk.add(faderDeck);
-        const meterBar = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.05, 0.04), new THREE.MeshBasicMaterial({ color: 0x22c55e }));
-        meterBar.position.set(0, 1.02, -0.22); desk.add(meterBar);
-        // Twin studio monitor speakers
-        [-1.18, 1.18].forEach((sx) => {
-          const spk = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.64, 0.4), new THREE.MeshStandardMaterial({ color: 0x16161a, roughness: 0.5 }));
-          spk.position.set(sx, 1.24, -0.28); desk.add(spk);
-          const woofer = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.04, 16), new THREE.MeshStandardMaterial({ color: 0xf4f4f0, roughness: 0.3 }));
-          woofer.rotation.x = Math.PI / 2; woofer.position.set(sx, 1.15, -0.07); desk.add(woofer);
-        });
-        // Reel-to-reel tape machine beside desk
-        const reelCab = new THREE.Mesh(new THREE.BoxGeometry(0.76, 1.18, 0.44), new THREE.MeshStandardMaterial({ color: 0xd0d0cc, roughness: 0.3, metalness: 0.6 }));
-        reelCab.position.set(1.9, 0.59, -0.1); desk.add(reelCab);
-        const studioReels = [];
-        [-0.19, 0.19].forEach((rx) => {
-          const reel = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.05, 16), new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.2, metalness: 0.85 }));
-          reel.rotation.x = Math.PI / 2; reel.position.set(1.9 + rx, 0.95, 0.14);
-          desk.add(reel);
-          studioReels.push(reel);
-        });
-        garageGroup.add(desk);
-        garageGroup.userData.studioReels = studioReels;
-
-        // 3 minimalist matte-white helmeted studio crew figures
-        const crewMat = new THREE.MeshStandardMaterial({ color: 0xf3f3ef, roughness: 0.52 });
-        [[-4.4, -4.6, 0.35], [-6.0, -3.2, 0.85], [4.6, -5.2, -0.45]].forEach(([cx, cz, cr]) => {
-          const fig = new THREE.Group();
-          fig.position.set(cx, 0, cz); fig.rotation.y = cr;
-          const legs = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.88, 10), crewMat);
-          legs.position.y = 0.44; fig.add(legs);
-          const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.18, 0.66, 12), crewMat);
-          torso.position.y = 1.18; fig.add(torso);
-          const head = new THREE.Mesh(new THREE.SphereGeometry(0.17, 14, 12), crewMat);
-          head.position.y = 1.66; fig.add(head);
-          const visor = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.09, 0.14), frameMat);
-          visor.position.set(0, 1.67, 0.12); fig.add(visor);
-          garageGroup.add(fig);
-        });
+        // Studio reels animation hook is kept but no longer backed by a box
+        // desk: the mixing console was replaced by real CC0 furniture GLBs
+        // (see the prop layout below). The reels just stay empty/static.
+        garageGroup.userData.studioReels = [];
 
         // Sleek elevated circular white gallery turntable
         turntable = new THREE.Group();
