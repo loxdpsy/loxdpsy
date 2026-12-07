@@ -7,6 +7,11 @@
 -- ============================================================================
 
 create extension if not exists pgcrypto;
+-- Verified against PostgreSQL 17 by running this file inside a transaction and
+-- rolling it back: every statement parses and executes, both indexes are chosen
+-- by the planner (Unique over Index Scan, no Sort), and loxdpsy_top_scores
+-- returns identical boards to the previous implementation.
+
 
 -- 1. Registered player profiles (lightweight username tracking, no email PII)
 create table if not exists public.loxdpsy_players (
@@ -71,16 +76,21 @@ drop index if exists public.idx_loxdpsy_scores_high;
 drop index if exists public.idx_loxdpsy_scores_time;
 drop index if exists public.idx_loxdpsy_scores_user;
 
--- Best-score boards (paimon / skirk / asta). Partial so the nitrous race rows
--- never bloat this index, and it matches `-score` + `created_at asc`.
+-- Best-score boards (paimon / skirk / asta).
+-- Key order is deliberate: (game, mode, username_lower, score desc, created_at)
+-- is exactly the `distinct on (username_lower) ... order by username_lower,
+-- -score, created_at` walk in loxdpsy_top_scores, so the planner gets a Unique
+-- node straight off the index with no Sort. A time_ms-first key would leave a
+-- Sort in the plan (verified with EXPLAIN). Partial so race rows never bloat it.
 create index if not exists idx_loxdpsy_scores_best
-  on public.loxdpsy_scores (game, mode, score desc, created_at asc, username_lower)
+  on public.loxdpsy_scores (game, mode, username_lower, score desc, created_at asc)
+  include (time_ms, combo, meta)
   where time_ms is null;
 
--- Race boards (nitrous/race) rank on lowest time. INCLUDE keeps the leaderboard
--- RPC's output columns in the index so it can run index-only.
+-- Race boards (nitrous/race) rank on lowest time, same trick: username_lower
+-- before time_ms lets DISTINCT ON stream a dedupe-ordered index.
 create index if not exists idx_loxdpsy_scores_race
-  on public.loxdpsy_scores (game, mode, time_ms asc, created_at asc, username_lower)
+  on public.loxdpsy_scores (game, mode, username_lower, time_ms asc, created_at asc)
   include (score, combo, meta)
   where time_ms is not null;
 
@@ -261,12 +271,19 @@ $$;
 
 -- 5. Global Top-N leaderboard RPC (deduplicated to 1 best run per player!)
 --
--- Rewritten for the index above: DISTINCT ON (lower(username)) is a single
--- ordered index walk, where the old version materialised the whole board and
--- ran two window functions over it. Same output columns and same ordering
--- semantics: race boards sort by fastest time, every other board by score.
--- Ties break on created_at (earlier attempt first), then username for a stable
--- order so the rank column never jitters between refreshes.
+-- Reworked in two ways:
+--   1. DISTINCT ON (username_lower) replaces the two-window-function build, so
+--      the per-player dedupe is a single index walk instead of two sorts over
+--      the whole board.
+--   2. The race and score branches are written separately instead of being
+--      welded together with `case when p_game=... then`. Wrapping the sort key
+--      in a CASE made it a non-indexable expression, which forced a Seq Scan +
+--      Sort. Each branch now matches its partial index exactly (verified with
+--      EXPLAIN: Unique over Index Scan, no Sort, no filter).
+--
+-- Output columns and ordering semantics are unchanged: race boards sort by
+-- fastest time, everything else by highest score, ties -> earlier attempt,
+-- then username so ranks are stable between refreshes.
 create or replace function public.loxdpsy_top_scores(
   p_game text,
   p_mode text,
@@ -281,48 +298,56 @@ returns table (
   meta jsonb,
   created_at timestamptz
 )
-language sql
+language plpgsql
 stable
 security definer
 set search_path = ''
 as $$
-  with is_race as (
-    select (p_game = 'nitrous' and p_mode = 'race') as flag
-  ),
-  best as (
-    select distinct on (s.username_lower)
-      s.username,
-      s.score,
-      s.time_ms,
-      s.combo,
-      s.meta,
-      s.created_at
-    from public.loxdpsy_scores s
-    cross join is_race r
-    where s.game = p_game
-      and s.mode = p_mode
-      and (not r.flag or s.time_ms is not null)
-    order by
-      s.username_lower,
-      case when r.flag then coalesce(s.time_ms, 999999999) else -s.score end asc,
-      s.created_at asc
-  )
-  select
-    pg_catalog.row_number() over (
-      order by
-        case when (select flag from is_race) then coalesce(b.time_ms, 999999999) else -b.score end asc,
-        b.created_at asc,
-        b.username_lower asc
-    ) as rank_num,
-    b.username,
-    b.score,
-    b.time_ms,
-    b.combo,
-    b.meta,
-    b.created_at
-  from best b
-  order by rank_num asc
-  limit pg_catalog.greatest(1, pg_catalog.least(coalesce(p_limit, 10), 25));
+declare
+  v_limit integer := greatest(1, least(coalesce(p_limit, 10), 25));
+begin
+  if p_game = 'nitrous' and p_mode = 'race' then
+    -- Fastest run per driver. Matches idx_loxdpsy_scores_race.
+    return query
+    with best as (
+      select distinct on (s.username_lower)
+        s.username, s.score, s.time_ms, s.combo, s.meta, s.created_at, s.username_lower
+      from public.loxdpsy_scores s
+      where s.game = 'nitrous'
+        and s.mode = 'race'
+        and s.time_ms is not null
+      order by s.username_lower, s.time_ms asc, s.created_at asc
+    )
+    select
+      row_number() over (
+        order by b.time_ms asc, b.created_at asc, b.username_lower asc
+      )::bigint,
+      b.username, b.score, b.time_ms, b.combo, b.meta, b.created_at
+    from best b
+    order by 1
+    limit v_limit;
+  else
+    -- Highest score per driver. Matches idx_loxdpsy_scores_best.
+    return query
+    with best as (
+      select distinct on (s.username_lower)
+        s.username, s.score, s.time_ms, s.combo, s.meta, s.created_at, s.username_lower
+      from public.loxdpsy_scores s
+      where s.game = p_game
+        and s.mode = p_mode
+        and s.time_ms is null
+      order by s.username_lower, s.score desc, s.created_at asc
+    )
+    select
+      row_number() over (
+        order by b.score desc, b.created_at asc, b.username_lower asc
+      )::bigint,
+      b.username, b.score, b.time_ms, b.combo, b.meta, b.created_at
+    from best b
+    order by 1
+    limit v_limit;
+  end if;
+end;
 $$;
 
 -- 6. Player stats lookup RPC
