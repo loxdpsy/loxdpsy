@@ -231,7 +231,15 @@ if (!reg || reg.key !== 'nitrous') {
     ['stage tunnels built', ((sandbox.window.__nitrousRace && sandbox.window.__nitrousRace.userData.stageTunnels) || []).length === 4],
     ['city skylines built', !!sandbox.window.__nitrousRace && !!sandbox.window.__nitrousRace.userData.stageSkylines],
     // The old flat "19" roundel planes must be gone from the car.
-    ['no floating roundels', !!(rig && !rig.children.some((c) => c.geometry && c.geometry.type === 'PlaneGeometry'))]
+    ['no floating roundels', !!(rig && !rig.children.some((c) => c.geometry && c.geometry.type === 'PlaneGeometry'))],
+    // The garage card is now just a button; the old spec table must be gone.
+    ['garage card slimmed', !vp.querySelector('.mg-dt-spec-card') && !!vp.querySelector('.mg-dt-start-btn')],
+    ['no duplicate username field', vp.querySelectorAll('input[data-n="username"]').length === 0],
+    // Tapping START must open the name gate rather than launching.
+    ['name gate present', !!vp.querySelector('[data-n="name-gate"]')],
+    ['name gate starts hidden', vp.querySelector('[data-n="name-gate"]').hidden === true],
+    // The N2O slam overlay must no longer paint text.
+    ['no N2O overlay text', (vp.querySelector('[data-n="slam"]') || {}).textContent === '']
   ];
   let bad = 0;
   checks.forEach(([n, ok]) => { console.log((ok ? '  ok  ' : ' FAIL ') + n); if (!ok) bad++; });
