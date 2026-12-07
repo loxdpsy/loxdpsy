@@ -565,7 +565,7 @@
               <div class="mg-dt-queue__tip">Drag rows or use UP / DN to move songs · Drag left dots to move player</div>
               <div class="mg-dt-queue__list" data-n="r-list"></div>
             </div>
-            <div data-n="r-embed"></div>
+            <div data-n="r-embed" class="mg-dt-radio__host" aria-hidden="true"></div>
           </div>
 
           <!-- Pre-Race Briefing Overlay -->
@@ -837,19 +837,24 @@
           activeCustomSub = '';
         }
         rTitle.textContent = activeCustomTitle || t.title;
-        rSub.textContent = radioPlaying ? ('PLAYING · ' + (activeCustomSub || t.sub)) : 'NITROUS RADIO';
+        rSub.textContent = radioPlaying ? ('NOW PLAYING · ' + (activeCustomSub || t.sub)) : 'NITROUS RADIO';
         radioEl.classList.toggle('is-playing', radioPlaying);
         rPlayBtn.textContent = radioPlaying ? 'PAUSE' : 'PLAY';
+        // Keep YouTube embed fully hidden — native radio bar is the only visible UI
         rEmbed.innerHTML = '';
-        rEmbed.classList.toggle('is-open', !!(radioPlaying && ytId));
+        rEmbed.classList.remove('is-open');
+        rEmbed.setAttribute('aria-hidden', 'true');
         if (radioPlaying && ytId) {
           const ifr = document.createElement('iframe');
           ifr.className = 'mg-dt-radio__frame';
-          ifr.allow = 'autoplay; encrypted-media; accelerometer; gyroscope; picture-in-picture';
-          ifr.setAttribute('allowfullscreen', '');
+          ifr.title = 'NITROUS audio';
+          ifr.setAttribute('aria-hidden', 'true');
+          ifr.tabIndex = -1;
+          ifr.allow = 'autoplay; encrypted-media';
           ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+          // controls=0 + modestbranding: audio-only style; loop via playlist
           const orig = (typeof location !== 'undefined' && /^https?:/.test(location.origin)) ? `&origin=${encodeURIComponent(location.origin)}` : '';
-          ifr.src = `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&playsinline=1&enablejsapi=1&loop=1&playlist=${ytId}&controls=1&modestbranding=1&rel=0${orig}`;
+          ifr.src = `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&playsinline=1&enablejsapi=1&loop=1&playlist=${ytId}&controls=0&modestbranding=1&rel=0&fs=0&iv_load_policy=3&disablekb=1${orig}`;
           ifr.addEventListener('load', () => {
             try {
               ifr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'unMute', args: [] }), '*');
