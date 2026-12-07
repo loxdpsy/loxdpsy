@@ -354,7 +354,7 @@
     let flames = null;
     if (!isRival) {
       flames = new THREE.Group();
-      const flMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.9 });
+      const flMat = new THREE.MeshBasicMaterial({ color: 0xe8e8e6, transparent: true, opacity: 0.9 });
       [-0.36, 0.36].forEach((fx) => {
         const cone = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.95, 10), flMat);
         cone.rotation.x = Math.PI / 2;
@@ -502,27 +502,30 @@
   //
   // STAGE_LEN * 4 === TOTAL_DIST, so anything that already maps progress to
   // distance (HUD, sectors, minimap, rival pacing) keeps working unchanged.
-  const TOTAL_DIST = 4800; // meters (~54-60s thrilling race)
+  const TOTAL_DIST = 7200; // meters. 4 stages ~1.5x the old length so each city
+                             // gets room for its own approach, bore and exit.
   const STAGE_LEN = TOTAL_DIST / 4;
   const ROUTE_STAGES = [
     {
       key: 'stuttgart', city: 'STUTTGART', tag: 'LAUNCH TUNNEL',
-      tunnel: { at: 40, len: 300, style: 'stuttgart' },
+      // at/len in metres from the stage start. `coins` is how many track discs
+      // hang inside the bore; the bore is also a checkpoint.
+      tunnel: { at: 120, len: 420, style: 'stuttgart', coins: 4 },
       skyline: 'industrial', accent: '#d4d4d0'
     },
     {
       key: 'houston', city: 'HOUSTON', tag: 'SHIP CHANNEL BORE',
-      tunnel: { at: 380, len: 360, style: 'houston' },
+      tunnel: { at: 300, len: 460, style: 'houston', coins: 4 },
       skyline: 'refinery', accent: '#7c3aed'
     },
     {
       key: 'newyork', city: 'NEW YORK', tag: 'HUDSON TUNNEL',
-      tunnel: { at: 700, len: 420, style: 'newyork' },
-      skyline: 'midtown', accent: '#38bdf8'
+      tunnel: { at: 260, len: 520, style: 'newyork', coins: 4 },
+      skyline: 'midtown', accent: '#e8e8e6'
     },
     {
       key: 'losangeles', city: 'LOS ANGELES', tag: 'HARBOR FREEWAY',
-      tunnel: { at: 640, len: 380, style: 'losangeles' },
+      tunnel: { at: 340, len: 480, style: 'losangeles', coins: 4 },
       skyline: 'palm', accent: '#f59e0b'
     }
   ];
@@ -955,6 +958,16 @@
         clearTimeout(lvBannerTimer);
         lvBannerTimer = setTimeout(() => { if (lvBanner) lvBanner.classList.remove('is-show'); }, 2200);
       };
+      // Crossing a tunnel mouth banks a checkpoint and pays out a small nitro
+      // top-up, so the bores read as progression gates rather than scenery.
+      function onTunnelCheckpoint(stageIdx) {
+        const stage = (ROUTE_STAGES && ROUTE_STAGES[stageIdx]) || {};
+        const name = stage.city || 'TUNNEL';
+        showSectorBanner('CHECKPOINT · ' + name);
+        if (typeof topUpNitro === 'function') topUpNitro(24);
+        dtSfx('tick');
+      }
+
       viewport.querySelectorAll('[data-cam-preset]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const key = btn.getAttribute('data-cam-preset');
@@ -1432,7 +1445,7 @@
         c.strokeStyle = '#ffffff';
         c.lineWidth = 10;
         c.strokeRect(12, 12, 232, 232);
-        c.fillStyle = '#38bdf8';
+        c.fillStyle = '#e8e8e6';
         c.fillRect(18, 18, 220, 26);
         c.fillStyle = '#090b10';
         c.font = '900 18px monospace';
@@ -2024,7 +2037,7 @@
         // Glowing cyan N2O highway boost strips
         const padGeo = new THREE.PlaneGeometry(2.1, 5.2);
         padGeo.rotateX(-Math.PI / 2);
-        const padMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.78 });
+        const padMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.78 });
         for (let i = 0; i < 6; i++) {
           const pm = new THREE.Mesh(padGeo, padMat);
           pm.visible = false;
@@ -2093,7 +2106,7 @@
         // tarmac plus paired roadside billboards carrying the city name.
         const CITY_GATES = [
           { z: Math.round(TOTAL_DIST * 0.25), name: 'HOUSTON',     tag: 'NIGHT LOOP',    accent: '#7c3aed', glow: 0x4c1d95, line: 0x7c3aed },
-          { z: Math.round(TOTAL_DIST * 0.50), name: 'NEW YORK',    tag: 'TUNNEL RUN',    accent: '#38bdf8', glow: 0x0e7490, line: 0x38bdf8 },
+          { z: Math.round(TOTAL_DIST * 0.50), name: 'NEW YORK',    tag: 'TUNNEL RUN',    accent: '#e8e8e6', glow: 0x2b2f36, line: 0xe8e8e6 },
           { z: Math.round(TOTAL_DIST * 0.75), name: 'LOS ANGELES', tag: 'FINAL SPRINT',  accent: '#f59e0b', glow: 0x92400e, line: 0xf59e0b },
           { z: TOTAL_DIST,                    name: 'FINISH',      tag: 'NITROUS · BAY 19', accent: '#f8fafc', glow: 0x334155, line: 0xf8fafc }
         ];
@@ -2202,7 +2215,7 @@
         // Distant moon / cyan horizon glow
         const moon = new THREE.Mesh(
           new THREE.CircleGeometry(14, 24),
-          new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.18 })
+          new THREE.MeshBasicMaterial({ color: 0xe8e8e6, transparent: true, opacity: 0.18 })
         );
         moon.position.set(0, 32, -260);
         raceGroup.add(moon);
@@ -2352,7 +2365,7 @@
               holder.add(sh);
               // N2O exhaust flames only; no aero geometry is added to the car.
               const fl = new THREE.Group();
-              const flMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.9 });
+              const flMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 });
               [-0.38, 0.38].forEach((fx) => {
                 const cone = new THREE.Mesh(new THREE.ConeGeometry(0.10, 0.95, 10), flMat);
                 cone.rotation.x = Math.PI / 2;
@@ -2410,7 +2423,7 @@
             vy: centerBurst ? -40 - Math.random() * 90 : 35 + Math.random() * 95,
             r: centerBurst ? 26 + Math.random() * 44 : 18 + Math.random() * 26,
             life: 1.0,
-            tint: Math.random() < 0.36 ? '56,189,248' : '232,239,248'
+            tint: Math.random() < 0.5 ? '255,255,255' : '236,238,240'
           });
         }
       }
@@ -2421,6 +2434,9 @@
       let countT = 0, lastCountStep = 4;
       let playerZ = 0, playerX = 0, playerVx = 0, speedKmh = 0, topSpeedKmh = 0;
       let n2o = 100, boosting = false, wasBoosting = false, slamT = 0, raceMs = 0;
+      function topUpNitro(amount) { n2o = Math.min(100, n2o + Math.max(0, amount || 0)); }
+      // 0..1 ramp used for the boost surge (camera shove + streak intensity).
+      let boostShove = 0;
       let shields = 3, crashCd = 0, checkpointZ = 0, lastHitMs = 0;
       let shakeT = 0, slowFrameAvg = 16.6;
       const keys = Object.create(null);
@@ -2626,11 +2642,38 @@
 
       function initSongDiscs() {
         songDiscs = [];
+        // 16 discs, but placed structurally rather than evenly spaced: four
+        // inside each city's bore (the part of the route that used to be dead
+        // air), plus the remainder spread along the approaches. The lane
+        // sequence alternates so a bore always has two left and two right.
         const laneSeq = [0, -3.2, 3.0, -1.5, 3.4, -3.4, 1.2, 0, -2.8, 2.8, 0.4, -3.6, 3.2, -1.2, 2.2, 0];
-        const span = TOTAL_DIST - 460;
+        const spots = [];
+        // in-bore discs first
+        ROUTE_STAGES.forEach((st, si) => {
+          const t = st.tunnel || {};
+          const n = t.coins || 4;
+          const start = stageZ(si, (t.at || 0) + 60);
+          const end = stageZ(si, (t.at || 0) + (t.len || 200) - 40);
+          for (let k = 0; k < n; k++) {
+            spots.push(Math.round(start + ((end - start) * k) / Math.max(1, n - 1)));
+          }
+        });
+        // fill the rest along the open road, avoiding the bores
+        const inBore = (z) => ROUTE_STAGES.some((st, si) => {
+          const t = st.tunnel || {};
+          const a = stageZ(si, t.at || 0);
+          return z > a - 30 && z < a + (t.len || 0) + 30;
+        });
+        let z = 200;
+        while (spots.length < 16 && z < TOTAL_DIST - 200) {
+          if (!inBore(z)) spots.push(z);
+          z += Math.max(120, TOTAL_DIST / 18);
+        }
+        spots.sort((a, b) => a - b);
+
         for (let i = 0; i < 16; i++) {
           const item = albumQueue[i] || DEFAULT_ALBUM_16[i];
-          const zPos = Math.round(240 + (i / 15) * span);
+          const zPos = spots[i] != null ? spots[i] : Math.round(240 + (i / 15) * (TOTAL_DIST - 460));
           songDiscs.push({
             idx: i,
             n: item.n,
@@ -3666,7 +3709,14 @@
             if (boosting) {
               n2o = Math.max(0, n2o - 27 * dt);
               if (Math.random() < 0.65) spawnNitrousSmoke(2, false);
+              // Surge feel: the whole frame shoves forward for the first beat
+              // of a boost, then settles — a constant FOV bump reads as "faster
+              // camera", not "faster car".
+              boostShove = Math.min(1, boostShove + dt * 5.5);
             } else {
+              boostShove = Math.max(0, boostShove - dt * 2.2);
+            }
+            if (!boosting) {
               n2o = Math.min(100, n2o + 7.5 * dt);
             }
 
@@ -3729,9 +3779,18 @@
                 scene.fog.color.copy(fogRaceCol);
               }
             }
-            // Rolling 250m safety checkpoint
-            const cpMark = Math.floor(playerZ / 250) * 250;
-            if (cpMark > checkpointZ) checkpointZ = cpMark;
+            // Checkpoints are the four tunnel mouths, not an arbitrary rolling
+            // 250 m timer: the bore is the only place on the route where you
+            // cannot see the road ahead, so that is exactly where a respawn
+            // should drop you.
+            for (let ci = 0; ci < ROUTE_STAGES.length; ci++) {
+              const t = ROUTE_STAGES[ci].tunnel || {};
+              const cpZ = stageZ(ci, (t.at || 0) + 12);
+              if (playerZ >= cpZ && cpZ > checkpointZ) {
+                checkpointZ = cpZ;
+                if (typeof onTunnelCheckpoint === 'function') onTunnelCheckpoint(ci);
+              }
+            }
             const rivalMul = ROUTE_SECTORS[activeSectorIdx].rivalMul;
 
             // Boost pads pickup
@@ -3819,7 +3878,7 @@
             shakeT = Math.max(0, shakeT - dt);
             const sx = shakeT > 0 ? (Math.random() - 0.5) * 0.25 : 0;
             const sy = shakeT > 0 ? (Math.random() - 0.5) * 0.16 : 0;
-            const targetFov = (camMode === 2 ? 64 : (camMode === 1 ? 58 : 54)) + (speedKmh / HERO_CAR.topKmh) * 14 + (boosting ? 11 : (slipstreaming ? 4 : 0));
+            const targetFov = (camMode === 2 ? 64 : (camMode === 1 ? 58 : 54)) + (speedKmh / HERO_CAR.topKmh) * 14 + (boosting ? 11 : (slipstreaming ? 4 : 0)) + boostShove * 9;
             if (Math.abs(targetFov - lastFov) > 0.06) {
               camera.fov = lastFov + (targetFov - lastFov) * Math.min(1, 7 * dt);
               lastFov = camera.fov;

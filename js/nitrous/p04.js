@@ -54,6 +54,16 @@
         clearTimeout(lvBannerTimer);
         lvBannerTimer = setTimeout(() => { if (lvBanner) lvBanner.classList.remove('is-show'); }, 2200);
       };
+      // Crossing a tunnel mouth banks a checkpoint and pays out a small nitro
+      // top-up, so the bores read as progression gates rather than scenery.
+      function onTunnelCheckpoint(stageIdx) {
+        const stage = (ROUTE_STAGES && ROUTE_STAGES[stageIdx]) || {};
+        const name = stage.city || 'TUNNEL';
+        showSectorBanner('CHECKPOINT · ' + name);
+        if (typeof topUpNitro === 'function') topUpNitro(24);
+        dtSfx('tick');
+      }
+
       viewport.querySelectorAll('[data-cam-preset]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const key = btn.getAttribute('data-cam-preset');

@@ -146,7 +146,14 @@
             if (boosting) {
               n2o = Math.max(0, n2o - 27 * dt);
               if (Math.random() < 0.65) spawnNitrousSmoke(2, false);
+              // Surge feel: the whole frame shoves forward for the first beat
+              // of a boost, then settles — a constant FOV bump reads as "faster
+              // camera", not "faster car".
+              boostShove = Math.min(1, boostShove + dt * 5.5);
             } else {
+              boostShove = Math.max(0, boostShove - dt * 2.2);
+            }
+            if (!boosting) {
               n2o = Math.min(100, n2o + 7.5 * dt);
             }
 
@@ -209,9 +216,18 @@
                 scene.fog.color.copy(fogRaceCol);
               }
             }
-            // Rolling 250m safety checkpoint
-            const cpMark = Math.floor(playerZ / 250) * 250;
-            if (cpMark > checkpointZ) checkpointZ = cpMark;
+            // Checkpoints are the four tunnel mouths, not an arbitrary rolling
+            // 250 m timer: the bore is the only place on the route where you
+            // cannot see the road ahead, so that is exactly where a respawn
+            // should drop you.
+            for (let ci = 0; ci < ROUTE_STAGES.length; ci++) {
+              const t = ROUTE_STAGES[ci].tunnel || {};
+              const cpZ = stageZ(ci, (t.at || 0) + 12);
+              if (playerZ >= cpZ && cpZ > checkpointZ) {
+                checkpointZ = cpZ;
+                if (typeof onTunnelCheckpoint === 'function') onTunnelCheckpoint(ci);
+              }
+            }
             const rivalMul = ROUTE_SECTORS[activeSectorIdx].rivalMul;
 
             // Boost pads pickup
@@ -299,7 +315,7 @@
             shakeT = Math.max(0, shakeT - dt);
             const sx = shakeT > 0 ? (Math.random() - 0.5) * 0.25 : 0;
             const sy = shakeT > 0 ? (Math.random() - 0.5) * 0.16 : 0;
-            const targetFov = (camMode === 2 ? 64 : (camMode === 1 ? 58 : 54)) + (speedKmh / HERO_CAR.topKmh) * 14 + (boosting ? 11 : (slipstreaming ? 4 : 0));
+            const targetFov = (camMode === 2 ? 64 : (camMode === 1 ? 58 : 54)) + (speedKmh / HERO_CAR.topKmh) * 14 + (boosting ? 11 : (slipstreaming ? 4 : 0)) + boostShove * 9;
             if (Math.abs(targetFov - lastFov) > 0.06) {
               camera.fov = lastFov + (targetFov - lastFov) * Math.min(1, 7 * dt);
               lastFov = camera.fov;

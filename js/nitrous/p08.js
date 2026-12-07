@@ -92,7 +92,7 @@
         c.strokeStyle = '#ffffff';
         c.lineWidth = 10;
         c.strokeRect(12, 12, 232, 232);
-        c.fillStyle = '#38bdf8';
+        c.fillStyle = '#e8e8e6';
         c.fillRect(18, 18, 220, 26);
         c.fillStyle = '#090b10';
         c.font = '900 18px monospace';

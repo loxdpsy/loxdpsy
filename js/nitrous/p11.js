@@ -190,7 +190,7 @@
         // Glowing cyan N2O highway boost strips
         const padGeo = new THREE.PlaneGeometry(2.1, 5.2);
         padGeo.rotateX(-Math.PI / 2);
-        const padMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.78 });
+        const padMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.78 });
         for (let i = 0; i < 6; i++) {
           const pm = new THREE.Mesh(padGeo, padMat);
           pm.visible = false;
@@ -259,7 +259,7 @@
         // tarmac plus paired roadside billboards carrying the city name.
         const CITY_GATES = [
           { z: Math.round(TOTAL_DIST * 0.25), name: 'HOUSTON',     tag: 'NIGHT LOOP',    accent: '#7c3aed', glow: 0x4c1d95, line: 0x7c3aed },
-          { z: Math.round(TOTAL_DIST * 0.50), name: 'NEW YORK',    tag: 'TUNNEL RUN',    accent: '#38bdf8', glow: 0x0e7490, line: 0x38bdf8 },
+          { z: Math.round(TOTAL_DIST * 0.50), name: 'NEW YORK',    tag: 'TUNNEL RUN',    accent: '#e8e8e6', glow: 0x2b2f36, line: 0xe8e8e6 },
           { z: Math.round(TOTAL_DIST * 0.75), name: 'LOS ANGELES', tag: 'FINAL SPRINT',  accent: '#f59e0b', glow: 0x92400e, line: 0xf59e0b },
           { z: TOTAL_DIST,                    name: 'FINISH',      tag: 'NITROUS · BAY 19', accent: '#f8fafc', glow: 0x334155, line: 0xf8fafc }
         ];
@@ -368,7 +368,7 @@
         // Distant moon / cyan horizon glow
         const moon = new THREE.Mesh(
           new THREE.CircleGeometry(14, 24),
-          new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.18 })
+          new THREE.MeshBasicMaterial({ color: 0xe8e8e6, transparent: true, opacity: 0.18 })
         );
         moon.position.set(0, 32, -260);
         raceGroup.add(moon);
@@ -518,7 +518,7 @@
               holder.add(sh);
               // N2O exhaust flames only; no aero geometry is added to the car.
               const fl = new THREE.Group();
-              const flMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.9 });
+              const flMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 });
               [-0.38, 0.38].forEach((fx) => {
                 const cone = new THREE.Mesh(new THREE.ConeGeometry(0.10, 0.95, 10), flMat);
                 cone.rotation.x = Math.PI / 2;

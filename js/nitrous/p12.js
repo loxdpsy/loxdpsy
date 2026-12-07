@@ -19,7 +19,7 @@
             vy: centerBurst ? -40 - Math.random() * 90 : 35 + Math.random() * 95,
             r: centerBurst ? 26 + Math.random() * 44 : 18 + Math.random() * 26,
             life: 1.0,
-            tint: Math.random() < 0.36 ? '56,189,248' : '232,239,248'
+            tint: Math.random() < 0.5 ? '255,255,255' : '236,238,240'
           });
         }
       }
@@ -30,6 +30,9 @@
       let countT = 0, lastCountStep = 4;
       let playerZ = 0, playerX = 0, playerVx = 0, speedKmh = 0, topSpeedKmh = 0;
       let n2o = 100, boosting = false, wasBoosting = false, slamT = 0, raceMs = 0;
+      function topUpNitro(amount) { n2o = Math.min(100, n2o + Math.max(0, amount || 0)); }
+      // 0..1 ramp used for the boost surge (camera shove + streak intensity).
+      let boostShove = 0;
       let shields = 3, crashCd = 0, checkpointZ = 0, lastHitMs = 0;
       let shakeT = 0, slowFrameAvg = 16.6;
       const keys = Object.create(null);
@@ -235,11 +238,38 @@
 
       function initSongDiscs() {
         songDiscs = [];
+        // 16 discs, but placed structurally rather than evenly spaced: four
+        // inside each city's bore (the part of the route that used to be dead
+        // air), plus the remainder spread along the approaches. The lane
+        // sequence alternates so a bore always has two left and two right.
         const laneSeq = [0, -3.2, 3.0, -1.5, 3.4, -3.4, 1.2, 0, -2.8, 2.8, 0.4, -3.6, 3.2, -1.2, 2.2, 0];
-        const span = TOTAL_DIST - 460;
+        const spots = [];
+        // in-bore discs first
+        ROUTE_STAGES.forEach((st, si) => {
+          const t = st.tunnel || {};
+          const n = t.coins || 4;
+          const start = stageZ(si, (t.at || 0) + 60);
+          const end = stageZ(si, (t.at || 0) + (t.len || 200) - 40);
+          for (let k = 0; k < n; k++) {
+            spots.push(Math.round(start + ((end - start) * k) / Math.max(1, n - 1)));
+          }
+        });
+        // fill the rest along the open road, avoiding the bores
+        const inBore = (z) => ROUTE_STAGES.some((st, si) => {
+          const t = st.tunnel || {};
+          const a = stageZ(si, t.at || 0);
+          return z > a - 30 && z < a + (t.len || 0) + 30;
+        });
+        let z = 200;
+        while (spots.length < 16 && z < TOTAL_DIST - 200) {
+          if (!inBore(z)) spots.push(z);
+          z += Math.max(120, TOTAL_DIST / 18);
+        }
+        spots.sort((a, b) => a - b);
+
         for (let i = 0; i < 16; i++) {
           const item = albumQueue[i] || DEFAULT_ALBUM_16[i];
-          const zPos = Math.round(240 + (i / 15) * span);
+          const zPos = spots[i] != null ? spots[i] : Math.round(240 + (i / 15) * (TOTAL_DIST - 460));
           songDiscs.push({
             idx: i,
             n: item.n,

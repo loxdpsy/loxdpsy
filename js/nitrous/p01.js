@@ -353,7 +353,7 @@
     let flames = null;
     if (!isRival) {
       flames = new THREE.Group();
-      const flMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.9 });
+      const flMat = new THREE.MeshBasicMaterial({ color: 0xe8e8e6, transparent: true, opacity: 0.9 });
       [-0.36, 0.36].forEach((fx) => {
         const cone = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.95, 10), flMat);
         cone.rotation.x = Math.PI / 2;
@@ -501,27 +501,30 @@
   //
   // STAGE_LEN * 4 === TOTAL_DIST, so anything that already maps progress to
   // distance (HUD, sectors, minimap, rival pacing) keeps working unchanged.
-  const TOTAL_DIST = 4800; // meters (~54-60s thrilling race)
+  const TOTAL_DIST = 7200; // meters. 4 stages ~1.5x the old length so each city
+                             // gets room for its own approach, bore and exit.
   const STAGE_LEN = TOTAL_DIST / 4;
   const ROUTE_STAGES = [
     {
       key: 'stuttgart', city: 'STUTTGART', tag: 'LAUNCH TUNNEL',
-      tunnel: { at: 40, len: 300, style: 'stuttgart' },
+      // at/len in metres from the stage start. `coins` is how many track discs
+      // hang inside the bore; the bore is also a checkpoint.
+      tunnel: { at: 120, len: 420, style: 'stuttgart', coins: 4 },
       skyline: 'industrial', accent: '#d4d4d0'
     },
     {
       key: 'houston', city: 'HOUSTON', tag: 'SHIP CHANNEL BORE',
-      tunnel: { at: 380, len: 360, style: 'houston' },
+      tunnel: { at: 300, len: 460, style: 'houston', coins: 4 },
       skyline: 'refinery', accent: '#7c3aed'
     },
     {
       key: 'newyork', city: 'NEW YORK', tag: 'HUDSON TUNNEL',
-      tunnel: { at: 700, len: 420, style: 'newyork' },
-      skyline: 'midtown', accent: '#38bdf8'
+      tunnel: { at: 260, len: 520, style: 'newyork', coins: 4 },
+      skyline: 'midtown', accent: '#e8e8e6'
     },
     {
       key: 'losangeles', city: 'LOS ANGELES', tag: 'HARBOR FREEWAY',
-      tunnel: { at: 640, len: 380, style: 'losangeles' },
+      tunnel: { at: 340, len: 480, style: 'losangeles', coins: 4 },
       skyline: 'palm', accent: '#f59e0b'
     }
   ];
