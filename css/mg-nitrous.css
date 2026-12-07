@@ -2223,5 +2223,5 @@ html[data-page="dontoliver"]:not([data-theme="dawn"]) #dt-garage-race .mg-launch
   opacity: 0.85;
 }
 
-/* Local runtime patch layer (last word) */
-@import url("mg-nitrous-overrides.css?v=68");
+/* Patch layer lives in css/mg-nitrous-overrides.css and is linked after this
+   file in index.html (an @import here would be invalid: imports must come first). */
