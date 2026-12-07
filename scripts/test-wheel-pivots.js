@@ -164,5 +164,37 @@ check('body panel untouched', (() => {
   return !!body && !isPivot(body);
 })());
 
+// ── strategy 1: a normal car GLB with four named wheels ────────────────
+// This is the shape most racing models ship in, so it must work without the
+// axle fallback. Caliper children must be left behind.
+const car2 = new Obj3D('racing_car');
+const names = ['wheel_FL', 'wheel_FR', 'wheel_RL', 'wheel_RR'];
+names.forEach((nm, i) => {
+  const grp = new Obj3D(nm);
+  grp.add(new Mesh(bboxGeo(-0.16, 0.16, 0.3, 0.66, -0.16, 0.16), nm + '_tyre'));
+  grp.add(new Mesh(bboxGeo(-0.12, 0.12, 0.36, 0.6, -0.12, 0.12), nm + '_rim'));
+  grp.add(new Mesh(bboxGeo(-0.14, 0.14, 0.4, 0.56, -0.06, 0.06), nm + '_brakeCaliper'));
+  grp.position.set(i % 2 ? 0.78 : -0.78, 0, i < 2 ? 1.2 : -1.2);
+  car2.add(grp);
+});
+car2.add(new Mesh(bboxGeo(-0.95, 0.95, 0.5, 1.3, -2.4, 2.4), 'body_0'));
+
+const pivots2 = fn(THREE, car2);
+const found2 = [];
+car2.traverse((o) => { if (/^wheelPivot_/.test(o.name || '')) found2.push(o); });
+check('generic GLB: four corner pivots', found2.length === 4, 'found ' + found2.length);
+check('generic GLB: calipers excluded', (() => {
+  let cal = 0;
+  car2.traverse((o) => { if (o.isMesh && /Caliper/.test(o.name || '')) { cal++; if (/^wheelPivot_/.test((o.parent || {}).name || '')) return; } });
+  let inPivot = 0;
+  car2.traverse((o) => { if (o.isMesh && /Caliper/.test(o.name || '') && /^wheelPivot_/.test((o.parent || {}).name || '')) inPivot++; });
+  return cal > 0 && inPivot === 0;
+})());
+check('generic GLB: body untouched', (() => {
+  let body = null;
+  car2.traverse((o) => { if (o.name === 'body_0') body = o; });
+  return !!body && !/^wheelPivot_/.test((body.parent || {}).name || '');
+})());
+
 if (bad) { console.error('\nFAILED: ' + bad + ' check(s)'); process.exit(1); }
-console.log('\nwheel pivots OK: 2 axles, front+rear, own lateral spin axis');
+console.log('\nwheel pivots OK: axle-spanning + per-corner GLBs both handled');
