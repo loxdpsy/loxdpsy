@@ -6923,8 +6923,7 @@
       fontaine:  { t: 'Fontaine', sub: 'Court of Justice · Hydro · Focalors', units: 'Account: Neuvillette C1 (Top 1.2%), Furina C1, Escoffier C1' },
       natlan:    { t: 'Natlan', sub: 'Nation of War · Pyro · Mavuika', units: 'Account: Chasca C1, Kinich C0, Xilonen C0, Citlali C0' },
       nodkrai:   { t: 'Nod-Krai', sub: 'Moonlit Borderlands · Ancient Moon Remnants', units: 'Account: Flins C0, Lauma C0 · v7.2 P2: Linnea' },
-      snezhnaya: { t: 'Snezhnaya', sub: 'Upcoming Patch v7.3 The World She Loves · Cryo', units: 'Preview: Anastasya, Danica · Account: Vodyanitsa C0' },
-      teapot:    { t: 'Serenitea Pot', sub: 'Sub-Space Realm · Tubby Depot', units: 'Weekly Transient Resin (60) · Realm Currency' }
+      snezhnaya: { t: 'Snezhnaya', sub: 'Upcoming Patch v7.3 The World She Loves · Cryo', units: 'Preview: Anastasya, Danica · Account: Vodyanitsa C0' }
     };
     const btns = Array.from(row.querySelectorAll('.nat-chip'));
     btns.forEach((b) => {
@@ -6939,7 +6938,6 @@
           step++;
           if (step < queue.length) {
             im.src = queue[step];
-            if (queue[step].includes('teapot-item.webp')) im.classList.add('is-color-icon');
           } else {
             im.hidden = true;
             if (fb) fb.hidden = false;
@@ -11052,21 +11050,21 @@
       const settleTail = Math.pow(env, 0.92) * Math.pow(clamped, 1.48);
       const airFlutter = Math.sin(clamped * Math.PI * 3.0) * settleTail * 0.65;
 
-      // Inner spine hinge accelerates smoothly later at peel & touches down earlier on landing
-      const spineLag = env * (phase > 0 ? phase * 22.0 : phase * 11.5);
+      // PR #51: Refined physical sewn-binding catenary paper arc (authentic heavy parchment weight)
+      const spineLag = env * (phase > 0 ? phase * 29.0 : phase * 15.5);
       const baseDeg = sign * Math.max(0, Math.min(180, 180 * clamped - spineLag));
-      // Keep spine bound right on the sewn thread: only 1.8px clearance + 2.8px sewn-fold give
-      const liftZ = 0.8 + envSmooth * 3.4;
-      // Subtle diagonal corner peel perspective driven by pointer Y (top/bottom thumb grab)
-      const cornerTwist = env * (1.35 * yBias) * (1 - 0.58 * clamped);
-      const microSkew = sign * peelLead * (0.48 + 0.34 * yBias) - sign * settleTail * 0.22;
+      // Keep spine bound tightly to sewn thread with buoyant mid-arc dome clearance
+      const liftZ = 1.0 + envSmooth * 6.8;
+      // Natural diagonal thumb-peel perspective driven by pointer Y
+      const cornerTwist = env * (2.35 * yBias) * (1 - 0.52 * clamped);
+      const microSkew = sign * peelLead * (0.95 + 0.55 * yBias) - sign * settleTail * 0.42;
 
       // Overhead warm reading lamp & Blinn-Phong half-vector + opposite parchment bounce
-      const Lx = -0.32, Lz = 0.947;
-      const Hx = -0.162, Hz = 0.987;
+      const Lx = -0.36, Lz = 0.933;
+      const Hx = -0.185, Hz = 0.983;
       const rad = Math.PI / 180;
-      // Inner segments stay stiffer near sewn glue; mid-to-outer parchment carries the graceful bend
-      const segWeights = [0, 0.22, 0.48, 0.82, 1.14, 1.32, 1.28, 1.06, 0.78, 0.46];
+      // Stiff glued spine near seam -> fluid belly roll through center -> soft floating fore-edge
+      const segWeights = [0, 0.28, 0.62, 1.02, 1.38, 1.56, 1.48, 1.24, 0.92, 0.56];
       let cumDeg = baseDeg;
 
       for (let i = 0; i < LEAF_N; i++) {
@@ -11078,16 +11076,11 @@
           }
         } else {
           const u = i / (LEAF_N - 1);
-          // True non-penetrating sewn-book curl:
-          // - Start (peelLead): inner binding stays nestled low while outer tip lifts FIRST toward viewer
-          // - Mid (midGlide): smooth cylindrical arch with backward aerodynamic drag trailing behind
-          // - Landing (settleTail): inner spine touches down FIRST at +/-180 deg while outer edge hovers
-          //   gently above the landing stack on a cushion of air (NEVER pierces past +/-180 deg!)
-          const outerThumbLift = peelLead * (u > 0.38 ? (u - 0.38) * 19.5 : 0);
-          const innerArchDrag = (peelLead * 4.6 + midGlide * 6.4) * segWeights[i];
-          const airCushionFloat = (settleTail * (3.6 + u * 6.8) + airFlutter * u) * segWeights[i];
+          const outerThumbLift = peelLead * (u > 0.30 ? (u - 0.30) * 26.5 : 0);
+          const innerArchDrag = (peelLead * 6.2 + midGlide * 8.6) * segWeights[i];
+          const airCushionFloat = (settleTail * (4.8 + u * 9.2) + airFlutter * 1.35 * u) * segWeights[i];
           const rawBend = innerArchDrag + airCushionFloat - outerThumbLift;
-          const wantedLocal = -sign * Math.max(-12.0, Math.min(13.0, rawBend));
+          const wantedLocal = -sign * Math.max(-16.5, Math.min(17.5, rawBend));
           // Hard physical desk/page-bed clamp: cumDeg stays strictly inside [0, sign*180]
           const nextCum = sign < 0
             ? Math.max(-180, Math.min(0, cumDeg + wantedLocal))
@@ -11099,25 +11092,26 @@
           }
         }
 
-        // Real-time Lambertian + Blinn-Phong cylindrical shading + spine gutter ambient occlusion
+        // Rich Lambertian + Blinn-Phong curved-paper lighting + deep spine gutter AO + warm edge catchlight
         const uNorm = i / (LEAF_N - 1);
-        const gutterAO = Math.exp(-uNorm * 5.2) * (0.14 + 0.16 * env);
+        const gutterAO = Math.exp(-uNorm * 4.4) * (0.20 + 0.24 * env);
+        const edgeRim = uNorm > 0.86 ? (uNorm - 0.86) * 1.15 * arch : 0;
         const thF = cumDeg * rad;
         const nFx = -Math.sin(thF), nFz = Math.cos(thF);
         const diffF = Math.max(0, nFx * Lx + nFz * Lz);
-        const specF = Math.pow(Math.max(0, nFx * Hx + nFz * Hz), 11);
+        const specF = Math.pow(Math.max(0, nFx * Hx + nFz * Hz), 9);
 
         const thB = thF + Math.PI;
         const nBx = -Math.sin(thB), nBz = Math.cos(thB);
         const diffB = Math.max(0, nBx * Lx + nBz * Lz);
-        const specB = Math.pow(Math.max(0, nBx * Hx + nBz * Hz), 11);
+        const specB = Math.pow(Math.max(0, nBx * Hx + nBz * Hz), 9);
 
-        const shadeAlphaF = Math.min(0.52, Math.max(0, (0.88 - diffF) * 0.56) * arch + gutterAO * arch);
-        const crestCatch = Math.exp(-Math.pow((cumDeg + sign * 78) / 34, 2)) * arch * 0.17;
-        const glowAlphaF = Math.min(0.36, specF * 0.30 * arch + crestCatch);
-        const shadeAlphaB = Math.min(0.52, Math.max(0, (0.88 - diffB) * 0.56) * arch + gutterAO * arch);
-        const crestCatchB = Math.exp(-Math.pow((cumDeg + sign * 102) / 34, 2)) * arch * 0.14;
-        const glowAlphaB = Math.min(0.30, specB * 0.27 * arch + crestCatchB);
+        const shadeAlphaF = Math.min(0.62, Math.max(0, (0.90 - diffF) * 0.66) * arch + gutterAO * arch);
+        const crestCatch = Math.exp(-Math.pow((cumDeg + sign * 74) / 36, 2)) * arch * 0.24 + edgeRim;
+        const glowAlphaF = Math.min(0.44, specF * 0.36 * arch + crestCatch);
+        const shadeAlphaB = Math.min(0.62, Math.max(0, (0.90 - diffB) * 0.66) * arch + gutterAO * arch);
+        const crestCatchB = Math.exp(-Math.pow((cumDeg + sign * 106) / 36, 2)) * arch * 0.21 + edgeRim;
+        const glowAlphaB = Math.min(0.40, specB * 0.34 * arch + crestCatchB);
 
         if (sheenF[i] && sheenF[i].style) {
           sheenF[i].style.opacity = '1';
@@ -11153,11 +11147,11 @@
         castR.style.transform = 'scaleX(' + (dir === 'next' ? sScaleR : sScaleL).toFixed(3) + ')';
       }
 
-      // Anchored heavy leather hardcover resting solidly on desk
-      const bookTiltY = sign * arch * 0.24;
-      const bookTiltX = arch * 0.28;
-      const bookLiftY = -arch * 0.55;
-      const bookShiftX = -sign * arch * 0.45;
+      // Anchored heavy leather hardcover resting solidly on desk (subtle physical weight transfer)
+      const bookTiltY = sign * arch * 0.65;
+      const bookTiltX = arch * 0.58;
+      const bookLiftY = -arch * 1.4;
+      const bookShiftX = -sign * arch * 1.1;
       if (cover && cover.style) {
         cover.style.transform =
           'translate3d(' + bookShiftX.toFixed(2) + 'px,' + bookLiftY.toFixed(2) + 'px,0) ' +
@@ -11264,7 +11258,7 @@
         const riffleCount = delta >= 4 ? 3 : (delta >= 2 ? 2 : 0);
         prepareStage(dir, prevIdx, current, riffleCount);
         applyPageDOM(current);
-        runTurnAnimation(dir, prevIdx, current, 0, 1, riffleCount ? 840 : 720, riffleCount);
+        runTurnAnimation(dir, prevIdx, current, 0, 1, riffleCount ? 1140 : 940, riffleCount);
       } else if (shouldFlipMobile) {
         teardownStage();
         // Lightweight Phone Single-Sheet 3D Flip (1 clone only, zero image duplication, pure compositor transform+opacity!)

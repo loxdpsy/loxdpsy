@@ -138,7 +138,7 @@
       });
     }
 
-    function playSkirkVoiceChain(urls, idx) {
+    function playSkirkVoiceChain(urls, idx, onAudioStart) {
       if (!urls || idx >= urls.length) return;
       if (window.GenshinSFX && typeof window.GenshinSFX.isEnabled === 'function' && !window.GenshinSFX.isEnabled()) return;
       if (idx === 0 && typeof window.__giStopAstaAudio === 'function') { try { window.__giStopAstaAudio(true); } catch {} }
@@ -147,14 +147,28 @@
       const a = createOnlineAudio(url, 0.94, 1);
       if (!a) return;
       let retried = false;
+      let notified = false;
+      const notifyStart = () => {
+        if (notified || myGen !== skirkAudioGen) return;
+        notified = true;
+        if (typeof onAudioStart === 'function') {
+          try { onAudioStart(a, idx, urls.length); } catch {}
+        }
+      };
       activeSkirkAudios.add(a);
+      a.addEventListener('playing', notifyStart, { once: true });
+      a.addEventListener('loadedmetadata', () => {
+        if (myGen === skirkAudioGen && typeof onAudioStart === 'function' && notified) {
+          try { onAudioStart(a, idx, urls.length); } catch {}
+        }
+      });
       a.onended = () => {
         activeSkirkAudios.delete(a);
         if (myGen !== skirkAudioGen) return;
         if (idx + 1 < urls.length) {
           const tid = setTimeout(() => {
             activeSkirkTimers.delete(tid);
-            if (myGen === skirkAudioGen) playSkirkVoiceChain(urls, idx + 1);
+            if (myGen === skirkAudioGen) playSkirkVoiceChain(urls, idx + 1, onAudioStart);
           }, 90);
           activeSkirkTimers.add(tid);
         }
@@ -165,7 +179,7 @@
           retried = true;
           a.src = url.split('?cb=')[0];
           const pr = a.play();
-          if (pr && typeof pr.then === 'function') pr.then(() => { if (myGen !== skirkAudioGen) { try { a.muted = true; a.pause(); } catch {} activeSkirkAudios.delete(a); } }).catch(() => activeSkirkAudios.delete(a));
+          if (pr && typeof pr.then === 'function') pr.then(() => { if (myGen !== skirkAudioGen) { try { a.muted = true; a.pause(); } catch {} activeSkirkAudios.delete(a); } else { notifyStart(); } }).catch(() => activeSkirkAudios.delete(a));
         } else {
           activeSkirkAudios.delete(a);
         }
@@ -174,20 +188,23 @@
       if (p && typeof p.then === 'function') {
         p.then(() => {
           if (myGen !== skirkAudioGen) { try { a.muted = true; a.pause(); } catch {} activeSkirkAudios.delete(a); }
+          else { notifyStart(); }
         }).catch(() => activeSkirkAudios.delete(a));
+      } else {
+        notifyStart();
       }
     }
 
-    function playRealVoidShatterAndVoice(vo) {
+    function playRealVoidShatterAndVoice(vo, onAudioStart) {
       stopAllSkirkAudio();
       if (window.GenshinSFX && typeof window.GenshinSFX.isEnabled === 'function' && !window.GenshinSFX.isEnabled()) {
         return;
       }
       warmSkirkSfx();
 
-      // 1) Play Skirk's real official online voice line right as the tear opens
+      // 1) Play Skirk's real official online voice line right as the tear opens (passing audio element for live visual sync!)
       const voiceUrls = skirkVoLang === 'jp' ? vo.jpUrls : vo.enUrls;
-      playSkirkVoiceChain(voiceUrls, 0);
+      playSkirkVoiceChain(voiceUrls, 0, onAudioStart);
 
       // 2) Play subtle dark vacuum-suction riser immediately via Web Audio
       let fallbackFired = false;
@@ -535,13 +552,27 @@
       if (tagEl) tagEl.textContent = vo.tag;
       if (lineEl) lineEl.textContent = '“' + vo.en + '”';
       if (subEl) subEl.textContent = vo.sub;
-      // PR #50: trigger this voice line's unique Abyssal screen impact on shatter peak!
-      let skirkImpactTimer = setTimeout(() => {
+      // PR #51: trigger this voice line's unique Abyssal screen impact synced to shatter peak & live voice audio!
+      let activeVoAudio = null;
+      let activeVoChained = false;
+      let skirkImpactFired = false;
+      const fireSkirkImpact = () => {
+        if (skirkImpactFired || skirkCleaned) return;
+        skirkImpactFired = true;
         if (typeof window.__giSkirkVoiceImpact === 'function') {
-          try { window.__giSkirkVoiceImpact(voIdx); } catch {}
+          try {
+            window.__giSkirkVoiceImpact(voIdx, {
+              durationMs: Math.max(2100, totalMs - 650),
+              audio: activeVoAudio,
+              chained: activeVoChained
+            });
+          } catch {}
         }
-      }, 280);
+      };
+      let skirkImpactTimer = setTimeout(fireSkirkImpact, 1120);
       let skirkHardTimer = 0;
+      let totalMs = 2850;
+      let skirkCleaned = false;
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const W = Math.max(320, window.innerWidth || 1280);
@@ -628,13 +659,13 @@
         }
         shards.push({
           mx, my, rel, tier, innerDots,
-          vx: (dx / dist) * spd + (rand() - 0.5) * 160,
-          vy: (dy / dist) * spd + (rand() - 0.5) * 140,
-          grav: 140 + rand() * 210,
-          spin: (rand() - 0.5) * 4.6,
-          tx: (rand() - 0.5) * 5.0,
-          ty: (rand() - 0.5) * 4.8,
-          delay: tier * 0.018 + rand() * 0.032,
+          vx: (dx / dist) * spd * 0.78 + (rand() - 0.5) * 115,
+          vy: (dy / dist) * spd * 0.78 + (rand() - 0.5) * 100,
+          grav: 72 + rand() * 118,
+          spin: (rand() - 0.5) * 2.9,
+          tx: (rand() - 0.5) * 3.4,
+          ty: (rand() - 0.5) * 3.2,
+          delay: tier * 0.024 + rand() * 0.036,
           tint: rand() < 0.46 ? 'rgba(90,228,255,' : (rand() < 0.84 ? 'rgba(186,108,255,' : 'rgba(235,248,255,'),
           tone: 0.05 + rand() * 0.16
         });
@@ -663,7 +694,25 @@
         });
       }
 
-      playRealVoidShatterAndVoice(vo);
+      const startTs = performance.now ? performance.now() : Date.now();
+      playRealVoidShatterAndVoice(vo, (audioEl, clipIdx, totalClips) => {
+        if (skirkCleaned) return;
+        activeVoAudio = audioEl;
+        activeVoChained = clipIdx + 1 < totalClips;
+        if (audioEl && Number.isFinite(audioEl.duration) && audioEl.duration > 0.2) {
+          const elMs = (performance.now ? performance.now() : Date.now()) - startTs;
+          const chainPad = activeVoChained ? 1150 : 620;
+          const desired = Math.max(2650, Math.min(4600, Math.round(elMs + audioEl.duration * 1000 + chainPad)));
+          if (desired > totalMs) {
+            totalMs = desired;
+            if (skirkHardTimer) clearTimeout(skirkHardTimer);
+            skirkHardTimer = setTimeout(cleanup, Math.min(5800, totalMs + 900));
+          }
+        }
+        if (skirkImpactFired && typeof window.__giSyncSakugaAudio === 'function') {
+          try { window.__giSyncSakugaAudio(audioEl, { chained: activeVoChained, tailMs: 560 }); } catch {}
+        }
+      });
 
       let midpointFired = false;
       let shakeFired = false;
@@ -816,11 +865,8 @@
         ctx.restore();
       };
 
-      const TOTAL_MS = 1360;
-      const SPLIT = 0.41;
-      const startTs = performance.now ? performance.now() : Date.now();
+      const SPLIT = 0.44;
 
-      let skirkCleaned = false;
       const cleanup = () => {
         if (skirkCleaned) return;
         skirkCleaned = true;
@@ -845,8 +891,9 @@
       const tick = (nowTs) => {
         const cur = nowTs || (performance.now ? performance.now() : Date.now());
         const elapsed = cur - startTs;
-        const p = Math.max(0, Math.min(1, elapsed / TOTAL_MS));
+        const p = Math.max(0, Math.min(1, elapsed / totalMs));
         const sec = elapsed / 1000;
+        if (p >= SPLIT - 0.02 && !skirkImpactFired) fireSkirkImpact();
 
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, W, H);
@@ -1071,8 +1118,8 @@
         }
       };
 
-      // PR #50: wall-clock deadline + tap-to-skip so throttled RAF during refresh can NEVER stick!
-      skirkHardTimer = setTimeout(cleanup, 3400);
+      // PR #51: wall-clock deadline + tap-to-skip (generous enough for slower voice-synced Void Rift, still freeze-proof!)
+      skirkHardTimer = setTimeout(cleanup, 5200);
       canvas.onclick = () => cleanup();
       if (whisper) whisper.onclick = () => cleanup();
       riftRafId = requestAnimationFrame(tick);
@@ -1094,20 +1141,38 @@
       const vo = SKIRK_VOICELINES[safe];
       lastVoiceIdx = safe;
       try { warmSkirkSfx(); } catch {}
-      try { playRealVoidShatterAndVoice(vo); } catch {}
+
+      let cardGlowMs = 2600;
+      const syncCardGlow = (ms) => {
+        const cards = document.querySelectorAll('#skirk-vo-grid .skirk-vo-card');
+        cards.forEach((el) => {
+          const active = Number(el.getAttribute('data-skirk-vo-idx')) === safe;
+          el.classList.toggle('is-firing', active);
+          if (active) {
+            clearTimeout(el.__skT);
+            el.__skT = setTimeout(() => el.classList.remove('is-firing'), ms);
+          }
+        });
+      };
+
+      // Launch refined Skirk impact immediately at voice trigger, then live-sync duration to Wiki .ogg audio!
       if (typeof window.__giSkirkVoiceImpact === 'function') {
         try { window.__giSkirkVoiceImpact(safe); } catch {}
       }
-      // Highlight active card inside #skirk-vo-matrix
-      const cards = document.querySelectorAll('#skirk-vo-grid .skirk-vo-card');
-      cards.forEach((el) => {
-        const active = Number(el.getAttribute('data-skirk-vo-idx')) === safe;
-        el.classList.toggle('is-firing', active);
-        if (active) {
-          clearTimeout(el.__skT);
-          el.__skT = setTimeout(() => el.classList.remove('is-firing'), 1150);
-        }
-      });
+      syncCardGlow(cardGlowMs);
+
+      try {
+        playRealVoidShatterAndVoice(vo, (audioEl, clipIdx, totalClips) => {
+          const isChained = clipIdx + 1 < totalClips;
+          if (typeof window.__giSyncSakugaAudio === 'function') {
+            try { window.__giSyncSakugaAudio(audioEl, { chained: isChained, tailMs: 520 }); } catch {}
+          }
+          if (audioEl && Number.isFinite(audioEl.duration) && audioEl.duration > 0.2) {
+            cardGlowMs = Math.max(1800, Math.min(5800, Math.round(audioEl.duration * 1000 + (isChained ? 1300 : 520))));
+            syncCardGlow(cardGlowMs);
+          }
+        });
+      } catch {}
     };
     window.__giSkirkVoicelines = SKIRK_VOICELINES;
 

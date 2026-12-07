@@ -41,7 +41,7 @@
         }
         root.classList.add('gi-stage-reveal');
         setTimeout(() => root.classList.remove('gi-stage-reveal'), 950);
-      }, 4800);
+      }, 6400);
     } else if (!open && wasVeilOpen) {
       wasVeilOpen = false;
       clearTimeout(veilWatchdog);
@@ -411,11 +411,45 @@
     }
   });
 
-  // Safety sweep 4.9s after boot on every page (in case initial veil stayed up with RAF stopped)
+  // Safety sweep 6.6s after boot on every page (allows voice-synced Skirk/Asta intros to finish smoothly while still unsticking throttled tabs)
   setTimeout(() => {
     const r = document.documentElement;
     if (r.classList.contains('is-loading') || r.classList.contains('gi-veil-active')) {
       window.__giForceClearLoaders('post-boot-sweep');
     }
-  }, 4900);
+  }, 6600);
+
+  // PR #51: Strict #dontoliver floating-element isolation guard (prevents NITROUS Spray-Man / smoke canvas leaking onto other pages)
+  function syncNitrousPageIsolation() {
+    const isDt = (root.getAttribute('data-page') || 'genshin') === 'dontoliver';
+    const haz = byId('dt-corner-hazmat');
+    const smoke = byId('dt-smoke-canvas');
+    const dock = byId('dt-dock');
+    const pop = byId('dt-menu-pop');
+    if (haz) {
+      haz.hidden = !isDt;
+      if (!isDt) haz.classList.remove('is-spraying');
+    }
+    if (dock) dock.hidden = !isDt;
+    if (pop && !isDt) pop.hidden = true;
+    if (smoke) {
+      smoke.hidden = !isDt;
+      if (!isDt && smoke.getContext) {
+        try {
+          const sctx = smoke.getContext('2d');
+          if (sctx) sctx.clearRect(0, 0, smoke.width, smoke.height);
+        } catch {}
+      }
+    }
+    if (!isDt && typeof window.__giStopDonToliverAudio === 'function') {
+      try { window.__giStopDonToliverAudio(); } catch {}
+    }
+  }
+  syncNitrousPageIsolation();
+  if (typeof MutationObserver !== 'undefined') {
+    const pageMo = new MutationObserver(syncNitrousPageIsolation);
+    pageMo.observe(root, { attributes: true, attributeFilter: ['data-page'] });
+  }
+  window.addEventListener('hashchange', () => setTimeout(syncNitrousPageIsolation, 0));
+  window.addEventListener('pageshow', syncNitrousPageIsolation);
 })();
