@@ -1,0 +1,1005 @@
+/* ============================================================================
+   PR #55: ASTA "UNITE!" DEVIL UNION HERO MERGE + 4 DEDICATED PAGE MINI-GAMES
+   - #asta: Hero Asta + Liebe dual-portrait merge animation into Devil Union
+   - #genshin: Paimon's Arcade (DESKTOP ONLY >= 1024px & fine pointer!)
+   - #skirk: Abyssal Trial (Unlimited Throwing Simulation + Void Rift Slash)
+   - #asta: Anti-Magic Trial (Demon-Slayer Spell Deflect + Black Meteorite)
+   - #dontoliver: NITROUS GARAGE Race (dontoliver.com/pages/garage replica)
+   Zero cross-page leaks: every arcade lives inside its own <section id="...">
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   1. #ASTA HERO VISUAL SWITCHER (ONLY ASTA + LIEBE + UNITE! MERGE BUTTON)
+   ---------------------------------------------------------------------------- */
+html[data-page="asta"] .bc-vis-dots {
+  align-items: center;
+  gap: 7px;
+  padding: 5px 6px 5px 5px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255, 255, 255, .06);
+}
+.bc-vis-bond {
+  width: 10px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, .28), rgba(229, 0, 5, .7), rgba(255, 255, 255, .28));
+  transition: width .35s ease, box-shadow .35s ease, background .35s ease;
+  pointer-events: none;
+}
+.bc-hero__art.is-united .bc-vis-bond,
+.bc-hero__art.is-merging .bc-vis-bond {
+  width: 14px;
+  background: #ff2b31;
+  box-shadow: 0 0 10px #ff2b31, 0 0 18px rgba(216, 179, 76, .65);
+}
+.bc-hero__art.is-united .bc-vis-dot[data-bc-vis="asta"],
+.bc-hero__art.is-united .bc-vis-dot[data-bc-vis="liebe"] {
+  opacity: .92;
+  border-color: rgba(216, 179, 76, .75);
+  box-shadow: 0 0 10px rgba(229, 0, 5, .45);
+}
+
+.bc-unite-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 45, 52, .85);
+  background: linear-gradient(135deg, #2a0407 0%, #8f0004 52%, #190204 100%);
+  color: #fff6e6;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 0 16px rgba(229, 0, 5, .45), inset 0 1px 0 rgba(255, 232, 180, .35);
+  transition: transform .18s ease, box-shadow .22s ease, border-color .22s ease, background .22s ease;
+}
+.bc-unite-pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 240, 195, .36) 50%, transparent 78%);
+  transform: translateX(-130%);
+  transition: transform .55s ease;
+  pointer-events: none;
+}
+.bc-unite-pill:hover::before { transform: translateX(130%); }
+.bc-unite-pill:hover {
+  transform: scale(1.06);
+  border-color: #f4cf6e;
+  box-shadow: 0 0 22px rgba(229, 0, 5, .75), 0 0 10px rgba(244, 207, 110, .4);
+}
+.bc-unite-pill.is-active {
+  background: linear-gradient(135deg, #c40004 0%, #1a0305 55%, #b5892e 100%);
+  border-color: #f4cf6e;
+  box-shadow: 0 0 24px rgba(255, 36, 42, .85), 0 0 14px rgba(244, 207, 110, .45);
+}
+.bc-unite-pill__sigil {
+  width: 11px;
+  height: 11px;
+  flex: 0 0 auto;
+  fill: #f4cf6e;
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+}
+.bc-unite-pill:hover .bc-unite-pill__sigil,
+.bc-unite-pill.is-active .bc-unite-pill__sigil {
+  transform: rotate(144deg) scale(1.1);
+}
+
+/* Devil Union persistent gothic-arch crimson aura when united */
+.bc-hero__art.is-united {
+  box-shadow:
+    inset 0 0 42px rgba(215, 0, 12, .38),
+    0 0 44px rgba(196, 0, 4, .34);
+}
+.bc-hero__art.is-united #bc-hero-img.is-unite-art {
+  object-fit: cover !important;
+  object-position: 50% 16% !important;
+  filter: contrast(1.06) saturate(1.08) drop-shadow(0 0 24px rgba(229, 0, 5, .42));
+  animation: bcUniteAuraBreath 3.2s ease-in-out infinite alternate;
+}
+@keyframes bcUniteAuraBreath {
+  0%   { transform: scale(1.01); filter: contrast(1.05) saturate(1.06) drop-shadow(0 0 18px rgba(229, 0, 5, .36)); }
+  100% { transform: scale(1.035); filter: contrast(1.10) saturate(1.14) drop-shadow(0 0 32px rgba(255, 34, 42, .58)); }
+}
+
+/* In-Arch Dual-Portrait Merge Animation Stage (#bc-unite-stage) */
+.bc-unite-stage {
+  position: absolute;
+  inset: 24px 20px 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: 160px 160px 0 0;
+  border: 1.5px solid rgba(255, 42, 48, .72);
+  border-bottom: none;
+  background: radial-gradient(circle at 50% 48%, rgba(165, 0, 8, .55) 0%, rgba(10, 2, 4, .94) 72%);
+  opacity: 0;
+  transition: opacity .22s ease;
+}
+.bc-unite-stage[hidden] { display: none !important; }
+.bc-unite-stage.is-running { opacity: 1; }
+.bc-unite-stage.is-fadeout { opacity: 0; transition: opacity .36s ease; }
+
+.bc-unite-stage__seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 78%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) scale(.45) rotate(0deg);
+  border-radius: 50%;
+  border: 2px solid rgba(255, 36, 44, .65);
+  box-shadow: 0 0 40px rgba(229, 0, 5, .55), inset 0 0 38px rgba(229, 0, 5, .45);
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: transform .82s cubic-bezier(.16, 1, .3, 1), opacity .3s ease;
+}
+.bc-unite-stage__seal::before {
+  content: '';
+  position: absolute;
+  inset: 11%;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(244, 207, 110, .62);
+}
+.bc-unite-stage__seal svg {
+  width: 58%;
+  height: 58%;
+  fill: rgba(196, 0, 4, .44);
+  filter: drop-shadow(0 0 18px rgba(255, 35, 42, .85));
+}
+.bc-unite-stage.is-phase-1 .bc-unite-stage__seal {
+  opacity: .9;
+  transform: translate(-50%, -50%) scale(.92) rotate(120deg);
+}
+.bc-unite-stage.is-phase-2 .bc-unite-stage__seal {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.18) rotate(320deg);
+  border-color: #f4cf6e;
+  box-shadow: 0 0 65px rgba(255, 34, 42, .95), inset 0 0 48px rgba(244, 207, 110, .55);
+}
+
+.bc-unite-stage__half {
+  position: absolute;
+  bottom: 0;
+  width: 68%;
+  height: 92%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  will-change: transform, opacity, filter;
+  transition: transform .48s cubic-bezier(.18, .9, .24, 1), opacity .32s ease, filter .38s ease;
+}
+.bc-unite-stage__half--asta {
+  left: -6%;
+  transform: translateX(-52%) scale(.96);
+  opacity: 0;
+  filter: drop-shadow(8px 0 24px rgba(255, 232, 180, .55)) contrast(1.08);
+}
+.bc-unite-stage__half--liebe {
+  right: -6%;
+  transform: translateX(52%) scale(.94);
+  opacity: 0;
+  filter: drop-shadow(-8px 0 26px rgba(229, 0, 5, .78)) contrast(1.14);
+}
+.bc-unite-stage.is-phase-1 .bc-unite-stage__half--asta {
+  transform: translateX(0%) scale(1.02);
+  opacity: .98;
+}
+.bc-unite-stage.is-phase-1 .bc-unite-stage__half--liebe {
+  transform: translateX(0%) scale(1.02);
+  opacity: .98;
+}
+.bc-unite-stage.is-phase-2 .bc-unite-stage__half--asta {
+  transform: translateX(28%) scale(1.14);
+  opacity: .88;
+  mix-blend-mode: screen;
+  filter: brightness(1.9) contrast(1.4) drop-shadow(0 0 36px #ff252b);
+  transition-duration: .34s;
+}
+.bc-unite-stage.is-phase-2 .bc-unite-stage__half--liebe {
+  transform: translateX(-28%) scale(1.14);
+  opacity: .88;
+  mix-blend-mode: screen;
+  filter: brightness(1.8) saturate(1.8) drop-shadow(0 0 38px #f4cf6e);
+  transition-duration: .34s;
+}
+.bc-unite-stage.is-phase-3 .bc-unite-stage__half {
+  opacity: 0;
+  transform: translateX(0) scale(1.32);
+}
+
+/* Energy lightning cross-slash + manga text stamp */
+.bc-unite-stage__slash {
+  position: absolute;
+  top: 50%;
+  left: -20%;
+  width: 140%;
+  height: 10px;
+  background: linear-gradient(90deg, transparent, #fff, #ff252b, #fff, transparent);
+  box-shadow: 0 0 28px #ff252b, 0 0 56px #fff;
+  transform: translateY(-50%) rotate(-32deg) scaleX(0);
+  opacity: 0;
+  transition: transform .22s cubic-bezier(.16, 1, .3, 1), opacity .26s ease;
+}
+.bc-unite-stage__slash--b {
+  transform: translateY(-50%) rotate(32deg) scaleX(0);
+}
+.bc-unite-stage.is-phase-2 .bc-unite-stage__slash,
+.bc-unite-stage.is-phase-3 .bc-unite-stage__slash {
+  opacity: 1;
+  transform: translateY(-50%) rotate(-32deg) scaleX(1.05);
+}
+.bc-unite-stage.is-phase-2 .bc-unite-stage__slash--b,
+.bc-unite-stage.is-phase-3 .bc-unite-stage__slash--b {
+  opacity: 1;
+  transform: translateY(-50%) rotate(32deg) scaleX(1.05);
+}
+
+.bc-unite-stage__flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 48%, #ffffff 0%, #ff3b40 48%, #100103 100%);
+  opacity: 0;
+  transition: opacity .16s ease;
+}
+.bc-unite-stage.is-phase-3 .bc-unite-stage__flash {
+  opacity: .96;
+}
+
+.bc-unite-stage__banner {
+  position: absolute;
+  inset-inline: 12px;
+  top: 50%;
+  transform: translateY(-50%) scale(1.18);
+  text-align: center;
+  opacity: 0;
+  transition: opacity .24s ease, transform .34s cubic-bezier(.16, 1, .3, 1);
+  z-index: 4;
+}
+.bc-unite-stage__banner small {
+  display: block;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .28em;
+  color: #f4cf6e;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .95);
+  margin-bottom: 4px;
+}
+.bc-unite-stage__banner strong {
+  display: block;
+  font-size: clamp(1.85rem, 4.4vw, 3.1rem);
+  font-weight: 900;
+  letter-spacing: .22em;
+  color: #ffffff;
+  text-shadow: 0 0 28px rgba(255, 28, 36, .95), 0 4px 18px #000;
+  line-height: 1;
+}
+.bc-unite-stage.is-phase-1 .bc-unite-stage__banner,
+.bc-unite-stage.is-phase-2 .bc-unite-stage__banner {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+.bc-unite-stage.is-phase-3 .bc-unite-stage__banner {
+  opacity: 0;
+  transform: translateY(-50%) scale(1.42);
+}
+
+/* ----------------------------------------------------------------------------
+   2. SHARED ARCADE CANVAS SHELL PRIMITIVES
+   ---------------------------------------------------------------------------- */
+.mg-stage {
+  position: relative;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+.mg-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  cursor: crosshair;
+}
+.mg-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  text-align: center;
+  backdrop-filter: blur(5px);
+  z-index: 4;
+  transition: opacity .22s ease;
+}
+.mg-overlay[hidden] { display: none !important; }
+.mg-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 10px 14px;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+.mg-hud__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.mg-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.mg-stat small {
+  opacity: .68;
+  font-size: 9.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.mg-controls-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 9px 14px;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  opacity: .86;
+}
+.mg-kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  border: 1px solid currentColor;
+  opacity: .9;
+}
+
+/* Touch action buttons strip (for Skirk / Asta / Nitrous mobile play) */
+.mg-touch-bar {
+  display: none;
+  gap: 8px;
+  padding: 10px;
+  justify-content: space-between;
+}
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  .mg-touch-bar { display: flex; }
+  .mg-canvas { aspect-ratio: 4 / 3; }
+}
+
+/* ----------------------------------------------------------------------------
+   3. #GENSHIN — PAIMON'S ARCADE (STRICTLY DESKTOP ONLY!)
+   ---------------------------------------------------------------------------- */
+#gi-paimon-arcade {
+  margin-top: 28px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(211, 188, 142, .42);
+  background: linear-gradient(165deg, #1b2236 0%, #121827 100%);
+  box-shadow: 0 20px 52px rgba(6, 10, 22, .46), inset 0 1px 0 rgba(255, 244, 214, .12);
+  overflow: hidden;
+  color: #f4ecd9;
+}
+html[data-theme="dawn"] #gi-paimon-arcade {
+  background: linear-gradient(165deg, #f7f1e3 0%, #ece2cb 100%);
+  border-color: rgba(154, 121, 66, .42);
+  color: #2c2418;
+  box-shadow: 0 18px 42px rgba(72, 54, 24, .14);
+}
+/* User explicitly requested: "add a paimon mini game inside genshin place only on desktop of course" */
+@media (max-width: 1023px), (hover: none) and (pointer: coarse) {
+  #gi-paimon-arcade { display: none !important; }
+}
+html:not([data-page="genshin"]) #gi-paimon-arcade { display: none !important; }
+
+.gi-arc__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 22px;
+  border-bottom: 1px solid rgba(211, 188, 142, .22);
+  background: radial-gradient(ellipse at 10% 0%, rgba(211, 188, 142, .14), transparent 55%);
+}
+.gi-arc__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #d8c394;
+}
+html[data-theme="dawn"] .gi-arc__eyebrow { color: #8c6a2b; }
+.gi-arc__badge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(216, 195, 148, .18);
+  border: 1px solid rgba(216, 195, 148, .42);
+  font-size: 9px;
+}
+.gi-arc__title {
+  margin: 4px 0 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: .01em;
+}
+.gi-arc__tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.gi-arc__tab {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 195, 148, .32);
+  background: rgba(255, 255, 255, .04);
+  color: inherit;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  cursor: pointer;
+  transition: background .16s ease, border-color .16s ease, color .16s ease, transform .14s ease;
+}
+.gi-arc__tab:hover { border-color: #e5cf9b; transform: translateY(-1px); }
+.gi-arc__tab.is-active {
+  background: linear-gradient(135deg, #e5cf9b, #c29e57);
+  color: #161a26;
+  border-color: #f3e2b7;
+  box-shadow: 0 4px 16px rgba(216, 195, 148, .32);
+}
+.gi-arc__body { padding: 14px 18px 18px; }
+#gi-paimon-arcade .mg-hud {
+  background: rgba(8, 12, 22, .45);
+  border-radius: 10px 10px 0 0;
+  border: 1px solid rgba(216, 195, 148, .22);
+  border-bottom: 0;
+}
+html[data-theme="dawn"] #gi-paimon-arcade .mg-hud { background: rgba(120, 92, 42, .10); }
+#gi-paimon-arcade .mg-stage {
+  border-radius: 0 0 12px 12px;
+  border: 1px solid rgba(216, 195, 148, .26);
+  background: #0d1526;
+}
+#gi-paimon-arcade .mg-overlay {
+  background: rgba(13, 20, 36, .72);
+  color: #f7f0de;
+}
+.gi-arc__btn {
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1.5px solid #f4e2b8;
+  background: linear-gradient(135deg, #ebd6a2, #be9850);
+  color: #151a26;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(216, 195, 148, .35);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.gi-arc__btn:hover { transform: translateY(-1px) scale(1.03); }
+.gi-arc__btn--ghost {
+  background: rgba(255, 255, 255, .10);
+  color: #f7f0de;
+  border-color: rgba(244, 226, 184, .45);
+  box-shadow: none;
+  padding: 6px 13px;
+  font-size: 10.5px;
+}
+.gi-arc__quote {
+  font-size: 12px;
+  color: #f0ddb0;
+  max-width: 520px;
+  line-height: 1.45;
+  margin: 0;
+}
+.gi-arc__fish-tray {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+}
+.gi-arc__fish-pip {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(216, 195, 148, .12);
+  border: 1px solid rgba(216, 195, 148, .25);
+  opacity: .55;
+}
+.gi-arc__fish-pip.is-caught {
+  opacity: 1;
+  background: rgba(110, 231, 183, .22);
+  border-color: #6ee7b7;
+  color: #a7f3d0;
+}
+
+/* ----------------------------------------------------------------------------
+   4. #SKIRK — ABYSSAL TRIAL ARCADE (ZERO GENSHIN GOLD — PURE VOID CYAN/VIOLET)
+   ---------------------------------------------------------------------------- */
+#skirk-arcade {
+  margin-top: 34px;
+  border-radius: 18px;
+  border: 1px solid rgba(110, 231, 255, .28);
+  background: linear-gradient(160deg, rgba(8, 12, 34, .94) 0%, rgba(5, 6, 20, .98) 100%);
+  box-shadow: 0 24px 60px rgba(2, 4, 18, .72), inset 0 1px 0 rgba(124, 238, 255, .16);
+  overflow: hidden;
+  color: #e6f4ff;
+}
+html:not([data-page="skirk"]) #skirk-arcade { display: none !important; }
+.sk-arc__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px 22px;
+  border-bottom: 1px solid rgba(139, 92, 246, .24);
+  background: radial-gradient(ellipse at 12% 0%, rgba(110, 231, 255, .14), transparent 52%),
+              radial-gradient(ellipse at 92% 0%, rgba(139, 92, 246, .16), transparent 52%);
+}
+.sk-arc__eyebrow {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #7ceeff;
+}
+.sk-arc__title {
+  margin: 4px 0 0;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #f4f9ff;
+}
+.sk-arc__tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.sk-arc__tab {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(110, 231, 255, .30);
+  background: rgba(124, 238, 255, .05);
+  color: #cfeaff;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  cursor: pointer;
+  transition: all .16s ease;
+}
+.sk-arc__tab.is-active {
+  background: linear-gradient(135deg, #6ee7ff, #8b5cf6);
+  color: #050716;
+  border-color: #d8f8ff;
+  box-shadow: 0 0 22px rgba(110, 231, 255, .42);
+}
+.sk-arc__body { padding: 14px 18px 18px; }
+#skirk-arcade .mg-hud {
+  background: rgba(4, 6, 20, .75);
+  border: 1px solid rgba(110, 231, 255, .20);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+}
+#skirk-arcade .mg-stage {
+  border-radius: 0 0 12px 12px;
+  border: 1px solid rgba(139, 92, 246, .32);
+  background: #040514;
+}
+#skirk-arcade .mg-overlay { background: rgba(4, 5, 20, .74); }
+.sk-arc__btn {
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid #d4f8ff;
+  background: linear-gradient(135deg, #6ee7ff, #7c3aed);
+  color: #040614;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 0 28px rgba(110, 231, 255, .40);
+  transition: transform .15s ease;
+}
+.sk-arc__btn:hover { transform: scale(1.04); }
+.sk-arc__supports {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  align-items: center;
+}
+.sk-sup-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 10px;
+  border: 1px solid rgba(110, 231, 255, .28);
+  background: rgba(12, 18, 48, .85);
+  color: #d8f2ff;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.sk-sup-btn.is-active {
+  border-color: #6ee7ff;
+  background: rgba(110, 231, 255, .18);
+  box-shadow: 0 0 16px rgba(110, 231, 255, .28);
+}
+.sk-sup-btn.is-ready {
+  border-color: #c084fc;
+  background: linear-gradient(135deg, rgba(124, 58, 237, .42), rgba(110, 231, 255, .24));
+  box-shadow: 0 0 18px rgba(168, 85, 247, .55);
+}
+.sk-sup-btn:disabled { opacity: .45; cursor: not-allowed; }
+.sk-sup-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+/* ----------------------------------------------------------------------------
+   5. #ASTA — ANTI-MAGIC TRIAL ARCADE (INK-BLACK / CRIMSON / 5-LEAF GOLD)
+   ---------------------------------------------------------------------------- */
+#bc-arcade {
+  margin-top: 28px;
+  margin-bottom: 24px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(229, 0, 5, .42);
+  background: linear-gradient(165deg, #120406 0%, #070203 100%);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(216, 179, 76, .16);
+  overflow: hidden;
+  color: #f8f1e6;
+}
+html:not([data-page="asta"]) #bc-arcade { display: none !important; }
+.bc-arc__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px;
+  border-bottom: 1px solid rgba(229, 0, 5, .28);
+  background: radial-gradient(ellipse at 10% 0%, rgba(229, 0, 5, .20), transparent 52%);
+}
+.bc-arc__eyebrow {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #ff454a;
+}
+.bc-arc__title { margin: 4px 0 0; font-size: 1.4rem; font-weight: 900; }
+.bc-arc__tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.bc-arc__tab {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(229, 0, 5, .42);
+  background: rgba(229, 0, 5, .08);
+  color: #f8e9e4;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  cursor: pointer;
+  transition: all .16s ease;
+}
+.bc-arc__tab.is-active {
+  background: linear-gradient(135deg, #e50005, #7d0003);
+  border-color: #f4cf6e;
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(229, 0, 5, .52);
+}
+.bc-arc__body { padding: 14px 18px 18px; }
+#bc-arcade .mg-hud {
+  background: rgba(0, 0, 0, .58);
+  border: 1px solid rgba(229, 0, 5, .28);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+}
+#bc-arcade .mg-stage {
+  border-radius: 0 0 12px 12px;
+  border: 1px solid rgba(229, 0, 5, .36);
+  background: #060203;
+}
+#bc-arcade .mg-overlay { background: rgba(7, 2, 3, .78); }
+.bc-arc__btn {
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1.5px solid #f4cf6e;
+  background: linear-gradient(135deg, #e50005, #8a0004);
+  color: #ffffff;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 0 24px rgba(229, 0, 5, .55);
+  transition: transform .15s ease;
+}
+.bc-arc__btn:hover { transform: scale(1.04); }
+.bc-arc__touch-btn {
+  flex: 1;
+  padding: 12px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(229, 0, 5, .52);
+  background: rgba(34, 6, 8, .92);
+  color: #fff3e4;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .1em;
+}
+.bc-arc__touch-btn.is-unite {
+  background: linear-gradient(135deg, #b80004, #7a5814);
+  border-color: #f4cf6e;
+}
+
+/* ----------------------------------------------------------------------------
+   6. #DONTOLIVER — NITROUS GARAGE RACE (dontoliver.com/pages/garage REPLICA)
+   ---------------------------------------------------------------------------- */
+#dt-garage-race {
+  border-radius: 10px;
+  border: 1px solid var(--dt-border, rgba(17, 18, 20, .14));
+  background: #e9eaec;
+  color: #111214;
+  padding: clamp(16px, 2.2vw, 26px);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, .08);
+  pointer-events: auto !important;
+}
+html[data-page="dontoliver"][data-theme="dawn"] #dt-garage-race {
+  background: #0d0f14;
+  color: #f4f4f2;
+  border-color: rgba(255, 255, 255, .14);
+}
+html:not([data-page="dontoliver"]) #dt-garage-race { display: none !important; }
+
+.dt-gar__shell {
+  margin-top: 14px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1.5px solid #141518;
+  background: #0b0c0e;
+  color: #f4f4f2;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, .28);
+}
+.dt-gar__topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #111214;
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.dt-gar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+}
+.dt-gar__telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+.dt-gar__telemetry strong { color: #f4d03f; font-size: 12px; }
+.dt-gar__canvas { aspect-ratio: 16 / 9; cursor: pointer; }
+@media (max-width: 720px) { .dt-gar__canvas { aspect-ratio: 4 / 3; } }
+
+.dt-gar__overlay {
+  background: radial-gradient(ellipse at 50% 42%, rgba(22, 24, 28, .82), rgba(7, 8, 10, .94));
+  color: #f5f5f3;
+}
+.dt-gar__word {
+  font-family: 'NitrousNewsCycle', 'News Cycle', 'Inter', sans-serif;
+  font-size: clamp(2.1rem, 5.8vw, 3.8rem);
+  font-weight: 900;
+  letter-spacing: .12em;
+  line-height: .92;
+  margin: 0;
+  text-transform: uppercase;
+}
+.dt-gar__sub {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  letter-spacing: .2em;
+  color: rgba(255, 255, 255, .72);
+  text-transform: uppercase;
+  margin: 0;
+}
+.dt-gar__cars {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 4px 0;
+}
+.dt-gar__car-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, .24);
+  background: rgba(255, 255, 255, .06);
+  color: #f4f4f2;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .10em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.dt-gar__car-btn.is-active {
+  border-color: #f4d03f;
+  background: rgba(244, 208, 63, .18);
+  color: #fff;
+  box-shadow: 0 0 14px rgba(244, 208, 63, .28);
+}
+.dt-gar__swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, .45);
+  display: inline-block;
+}
+.dt-gar__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.dt-gar__input {
+  width: 185px;
+  padding: 9px 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  background: rgba(255, 255, 255, .08);
+  color: #ffffff;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  outline: none;
+}
+.dt-gar__input:focus { border-color: #f4d03f; }
+.dt-gar__start {
+  padding: 10px 22px;
+  border-radius: 4px;
+  border: 1.5px solid #f4d03f;
+  background: #f4d03f;
+  color: #0b0c0e;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform .14s ease, filter .14s ease;
+}
+.dt-gar__start:hover { transform: translateY(-1px); filter: brightness(1.06); }
+.dt-gar__start--ghost {
+  background: transparent;
+  color: #f4f4f2;
+  border-color: rgba(255, 255, 255, .36);
+}
+
+.dt-gar__unlock {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 4px;
+  border: 1px solid rgba(244, 208, 63, .55);
+  background: rgba(244, 208, 63, .12);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  letter-spacing: .10em;
+  color: #f8e9a1;
+}
+
+.dt-gar__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #111214;
+  border-top: 1px solid rgba(255, 255, 255, .10);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  color: rgba(255, 255, 255, .74);
+}
+.dt-gar__pedals {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #0f1013;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+}
+.dt-gar__pedal {
+  flex: 1;
+  padding: 12px 10px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, .24);
+  background: #1b1d22;
+  color: #f4f4f2;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.dt-gar__pedal--n2o {
+  flex: 1.4;
+  background: linear-gradient(135deg, #f4d03f, #d4a619);
+  color: #0b0c0e;
+  border-color: #fff3b0;
+}
+.dt-gar__pedal:active { transform: scale(.97); }
+.dt-gar__lb {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+}
+.dt-gar__lb-row {
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(17, 18, 20, .14);
+  background: rgba(255, 255, 255, .65);
+  color: #111214;
+}
+html[data-page="dontoliver"][data-theme="dawn"] .dt-gar__lb-row {
+  background: rgba(255, 255, 255, .06);
+  border-color: rgba(255, 255, 255, .14);
+  color: #f4f4f2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bc-hero__art.is-united #bc-hero-img.is-unite-art { animation: none !important; }
+  .bc-unite-stage__seal,
+  .bc-unite-stage__half,
+  .bc-unite-stage__slash { transition-duration: .12s !important; }
+}
