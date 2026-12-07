@@ -10,9 +10,8 @@
      - Zero per-frame THREE.Color / Matrix4 allocations
      - Dirty-checked camera.updateProjectionMatrix() + adaptive DPR (<= 1.25)
      - Guaranteed crisp 2D perspective fallback if WebGL is unavailable
-   Same Official Audio, Songs & Visual Effects as #dontoliver:
-     - Official dontoliver.com/cdn/shop/t/17/assets/*.mp3 (sfxRoom, sfxBlast*,
-       sfxWhoosh, sfxTick, voice "NITROUS")
+   Audio, Songs & Visual Effects for #dontoliver:
+     - Procedural Web Audio flat-six synthesizer & NitrousSFX cues
      - Integrated opt-in NITROUS Track Deck (DT_VIDEOS YouTube nocookie audio)
      - Kinetic "NITROUS" slam wordmark + pressurized smoke plume spray on N2O!
    Zero AI images, zero emojis, zero Ferrari.
@@ -24,7 +23,6 @@
 
   const SHOP_COVER = 'https://cdn.shopify.com/s/files/1/0658/5309/6100/files/NITROUSDIGITALALBUM.png?v=1796344643&width=900';
   const SHOP_SHARE = 'https://dontoliver.com/cdn/shop/files/nitrous_share_image.jpg?v=1794953949&width=1200';
-  const SHOP_ROOM_SFX = 'https://dontoliver.com/cdn/shop/t/17/assets/49deea5660e43d0d1e5dad9137fc57b1.mp3?v=147606498128025917581796010257';
   const PORSCHE_GLB_REL = 'assets/models/porsche-911.glb';
 
   // Official Don Toliver #dontoliver playable YouTube track deck (matches DT_VIDEOS in js/nitrous.js)
@@ -417,7 +415,6 @@
                 <span class="mg-dt-stage-pill" data-n="lv">1 / 4</span>
                 <span class="mg-dt-stage-div" aria-hidden="true"></span>
                 <span class="mg-dt-tracks-pill"><small>TRACKS</small><b data-n="tracks-cnt">00 / 16</b></span>
-                <span class="mg-dt-shield-pill" data-n="shields" title="Chassis integrity"><i></i><i></i><i></i></span>
               </div>
               <div class="mg-dt-song-card" data-n="song-card">
                 <div class="mg-dt-song-card__row">
@@ -607,8 +604,8 @@
                 </div>
                 <div class="mg-dt-pause__right">
                   <div class="mg-dt-pause__carbox">
-                    <canvas data-n="pause-car-cv" width="420" height="170"></canvas>
-                    <span class="mg-dt-pause__carlbl">NO. 19 PORSCHE · WHITE ENDURANCE SPEC</span>
+                    <span class="mg-dt-pause__carbadge">LIVE 3D VIEW</span>
+                    <span class="mg-dt-pause__carlbl">NO. 19 PORSCHE · ENDURANCE SPEC</span>
                   </div>
                   <div class="mg-dt-pause__stats">
                     <div><small>TRACKS</small><strong data-n="p-tracks">00 / 16</strong></div>
@@ -1053,24 +1050,9 @@
       window.addEventListener('pointermove', onRadioDragMove);
       window.addEventListener('pointerup', onRadioDragUp);
 
-      // Subtle garage room ambience from official dontoliver.com shop MP3
+      // Garage room ambience hook (no hotlinked third-party theme audio; uses Web Audio engine synth)
       let roomAudio = null;
-      function setRoomAmbience(on) {
-        if (!on || !hub.isSfxOn()) {
-          if (roomAudio) { try { roomAudio.pause(); } catch {} }
-          return;
-        }
-        try {
-          if (!roomAudio) {
-            roomAudio = new Audio(SHOP_ROOM_SFX);
-            roomAudio.loop = true;
-            roomAudio.volume = 0.14;
-            roomAudio.preload = 'none';
-          }
-          const p = roomAudio.play();
-          if (p && p.catch) p.catch(() => {});
-        } catch {}
-      }
+      function setRoomAmbience() {}
 
       // Sync username input with shared hub player name
       userInp.addEventListener('input', () => {
@@ -1901,7 +1883,7 @@
         const sec = ROUTE_SECTORS[activeSectorIdx] || ROUTE_SECTORS[0];
         const got = songDiscs.filter((d) => d.collected).length;
         if (crashDesc) {
-          crashDesc.textContent = `Heavy impact in ${sec.name} (${pad2(got)} / 16 tracks collected). Recover from checkpoint ${Math.round(checkpointZ)}M with fresh chassis shields or finish your run now.`;
+          crashDesc.textContent = `Heavy impact in ${sec.name} (${pad2(got)} / 16 tracks collected). Continue from checkpoint ${Math.round(checkpointZ)}M or end your run to view results.`;
         }
         crashModal.hidden = false;
         dtSfx('tick');
@@ -2522,7 +2504,6 @@
             drawBriefCoin(elapsed);
             engine.update(0, false, false);
           } else if (raceState === 'paused') {
-            drawPauseCar(elapsed);
             engine.update(0, false, false);
           } else if (raceState === 'crash') {
             engine.update(0, false, false);
@@ -2715,7 +2696,20 @@
               lastFov = camera.fov;
               camera.updateProjectionMatrix();
             }
-            if (camMode === 2) {
+            if (raceState === 'paused' && playerRig) {
+              // PR #62: Live 3D turntable orbit around the real vendored porsche-911.glb
+              // framed cleanly in the right-side aperture of /// GAME PAUSED
+              const pa = 0.78 + Math.sin(elapsed * 0.42) * 0.52;
+              const pDist = 5.25;
+              const cx = playerRig.position.x;
+              const cz = playerRig.position.z;
+              camera.position.set(
+                cx + Math.sin(pa) * pDist,
+                1.28 + Math.sin(elapsed * 0.28) * 0.06,
+                cz + Math.cos(pa) * pDist
+              );
+              camera.lookAt(cx - 1.32, 0.58, cz);
+            } else if (camMode === 2) {
               // Hood cockpit cam
               camera.position.set(playerX + sx * 0.4, 1.26 + sy * 0.3, -0.35);
               camera.lookAt(playerX * 0.85, 0.92, -40);

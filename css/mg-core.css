@@ -869,6 +869,51 @@ html.mg-theater-open #mg-theater,
 html.mg-theater-open #mg-theater * {
   visibility: visible;
 }
+/* PR #62: Always restore crisp native zero-lag cursor inside mini-games
+   (overrides html.gi-ptr-live { cursor: none !important } while theater hides #gi-page-cursor) */
+html.mg-theater-open,
+html.mg-theater-open.gi-ptr-live,
+html.mg-theater-open body,
+html.mg-theater-open.gi-ptr-live body,
+html.mg-theater-open.gi-ptr-live #mg-theater,
+html.mg-theater-open.gi-ptr-live #mg-theater *,
+html.mg-theater-open #mg-nick-modal,
+html.mg-theater-open #mg-nick-modal * {
+  cursor: default !important;
+}
+html.mg-theater-open #gi-page-cursor {
+  display: none !important;
+}
+html.mg-theater-open #mg-theater :is(button, a, label, select, [role="button"], .mg-pq-card),
+html.mg-theater-open.gi-ptr-live #mg-theater :is(button, a, label, select, [role="button"], .mg-pq-card),
+html.mg-theater-open #mg-theater :is(button, a, label, .mg-pq-card) *,
+html.mg-theater-open.gi-ptr-live #mg-theater :is(button, a, label, .mg-pq-card) *,
+html.mg-theater-open #mg-nick-modal button {
+  cursor: pointer !important;
+}
+html.mg-theater-open #mg-theater :is(input[type="text"], input:not([type="checkbox"]):not([type="radio"]), textarea),
+html.mg-theater-open.gi-ptr-live #mg-theater :is(input[type="text"], input:not([type="checkbox"]):not([type="radio"]), textarea),
+html.mg-theater-open #mg-nick-modal input {
+  cursor: text !important;
+}
+html.mg-theater-open #mg-theater[data-mg-theme="skirk"] .mg-viewport,
+html.mg-theater-open.gi-ptr-live #mg-theater[data-mg-theme="skirk"] .mg-viewport,
+html.mg-theater-open #mg-theater[data-mg-theme="skirk"] :is(.mg-layer-3d, .mg-layer-fx, .mg-layer-billboards),
+html.mg-theater-open.gi-ptr-live #mg-theater[data-mg-theme="skirk"] :is(.mg-layer-3d, .mg-layer-fx, .mg-layer-billboards) {
+  cursor: crosshair !important;
+}
+html.mg-theater-open #mg-theater :is(.mg-dt-radio__drag, .mg-dt-qrow__grip),
+html.mg-theater-open.gi-ptr-live #mg-theater :is(.mg-dt-radio__drag, .mg-dt-qrow__grip) {
+  cursor: grab !important;
+}
+html.mg-theater-open #mg-theater .mg-dt-radio.is-dragging-pill .mg-dt-radio__drag,
+html.mg-theater-open.gi-ptr-live #mg-theater .mg-dt-radio.is-dragging-pill .mg-dt-radio__drag {
+  cursor: grabbing !important;
+}
+html.mg-theater-open #mg-theater :disabled,
+html.mg-theater-open.gi-ptr-live #mg-theater :disabled {
+  cursor: not-allowed !important;
+}
 /* PR #60: Level pill + Level-Up banner shared across all 4 mini-games */
 .mg-lv-pill {
   background: linear-gradient(135deg, rgba(244, 208, 63, .22), rgba(56, 189, 248, .18)) !important;

@@ -23,6 +23,8 @@
     linear-gradient(96deg, rgba(5, 8, 20, .95) 0%, rgba(10, 14, 34, .76) 54%, rgba(10, 14, 34, .16) 100%);
 }
 #skirk-arcade .mg-launch__eyebrow { color: #7dd3fc; }
+/* PR #62: Let official v5.7 Skirk starry wallpaper glow softly behind the live Three.js 3D Primordial Sea */
+#mg-theater[data-mg-theme="skirk"] .mg-art-stage { opacity: 0.46; filter: saturate(1.12) contrast(1.06); }
 #skirk-arcade .mg-launch__pill {
   background: rgba(125, 211, 252, .14);
   border: 1px solid rgba(125, 211, 252, .45);

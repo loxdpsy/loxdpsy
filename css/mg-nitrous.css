@@ -1617,13 +1617,17 @@ html[data-page="dontoliver"]:not([data-theme="dawn"]) #dt-garage-race .mg-launch
   cursor: pointer;
 }
 
-/* Authentic Monochrome /// GAME PAUSED Screen */
+/* Authentic Monochrome /// GAME PAUSED Screen — live 3D porsche-911.glb turntable right-column */
+.mg-dt-modal--pause {
+  background: linear-gradient(96deg, rgba(6, 7, 10, .94) 0%, rgba(6, 7, 10, .86) 44%, rgba(6, 7, 10, .32) 100%) !important;
+  backdrop-filter: none !important;
+}
 .mg-dt-pause {
-  width: min(920px, 100%);
+  width: min(1020px, 96vw);
   padding: clamp(18px, 3vw, 34px);
-  background: rgba(8, 10, 14, .88);
-  border: 1px solid rgba(255, 255, 255, .22);
-  box-shadow: 0 32px 80px rgba(0, 0, 0, .78);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, .18);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, .55);
   display: flex;
   flex-direction: column;
   gap: 22px;
@@ -1710,19 +1714,33 @@ html[data-page="dontoliver"]:not([data-theme="dawn"]) #dt-garage-race .mg-launch
 }
 .mg-dt-pause__carbox {
   position: relative;
-  border: 1px solid rgba(255, 255, 255, .14);
-  background: linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(0, 0, 0, .35));
-  padding: 6px;
-  text-align: center;
+  min-height: 210px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  background: radial-gradient(ellipse at 50% 85%, rgba(255, 255, 255, .08) 0%, transparent 65%);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
 }
-.mg-dt-pause__carbox canvas { width: 100%; height: auto; max-height: 160px; display: block; }
+.mg-dt-pause__carbadge {
+  align-self: flex-end;
+  padding: 2px 7px;
+  border: 1px solid rgba(255, 255, 255, .34);
+  background: rgba(8, 10, 14, .65);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 7.5px;
+  font-weight: 800;
+  letter-spacing: .18em;
+  color: rgba(255, 255, 255, .82);
+}
 .mg-dt-pause__carlbl {
   display: block;
   font-family: var(--mono, ui-monospace, monospace);
   font-size: 8px;
   letter-spacing: .18em;
-  color: rgba(255, 255, 255, .48);
-  padding-bottom: 2px;
+  color: rgba(255, 255, 255, .72);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .9);
 }
 .mg-dt-pause__stats {
   display: grid;
@@ -1731,8 +1749,8 @@ html[data-page="dontoliver"]:not([data-theme="dawn"]) #dt-garage-race .mg-launch
 }
 .mg-dt-pause__stats div {
   padding: 9px 10px;
-  border: 1px solid rgba(255, 255, 255, .16);
-  background: rgba(255, 255, 255, .03);
+  border: 1px solid rgba(255, 255, 255, .2);
+  background: rgba(8, 10, 14, .82);
   font-family: var(--mono, ui-monospace, monospace);
   display: flex;
   flex-direction: column;

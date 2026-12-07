@@ -550,10 +550,14 @@
       bgHost.appendChild(bImg);
     }
 
-    // Mode tabs
+    // Mode tabs (normalize legacy mode keys to first valid mode; hide tab bar for single-mode games)
     const tabsHost = byId('mg-theater-tabs');
     tabsHost.innerHTML = '';
-    const initialMode = modeKey || (def.modes && def.modes[0] && def.modes[0].id) || 'default';
+    const validIds = Array.isArray(def.modes) ? def.modes.map((m) => m.id) : [];
+    const initialMode = (modeKey && validIds.includes(modeKey))
+      ? modeKey
+      : (validIds[0] || 'default');
+    tabsHost.hidden = !(Array.isArray(def.modes) && def.modes.length > 1);
     activeMode = initialMode;
     document.title = `${def.title || '3D Arcade'} · Full-Page Game`;
     const lbDrawer = byId('mg-lb-drawer');
