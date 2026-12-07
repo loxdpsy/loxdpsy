@@ -69,3 +69,46 @@
   pointer-events: none;
   text-transform: none;
 }
+
+/* ---- Hero car loading veil ---------------------------------------------- */
+/* Shown until porsche-911.glb is normalized into the scene, so the player
+ * never sees a stand-in car. */
+.mg-dt-carveil {
+  position: absolute;
+  inset: 0;
+  z-index: 24;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: radial-gradient(120% 90% at 50% 40%, rgba(228, 232, 236, .96) 0%, rgba(206, 211, 216, .98) 100%);
+  color: #14181f;
+  font-family: var(--mono, ui-monospace, monospace);
+  transition: opacity 420ms ease, visibility 420ms ease;
+}
+.mg-dt-carveil.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.mg-dt-carveil__spin {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid rgba(20, 24, 31, .16);
+  border-top-color: #14181f;
+  animation: mgDtCarSpin 900ms linear infinite;
+}
+.mg-dt-carveil__lbl {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .3em;
+  opacity: .72;
+}
+@keyframes mgDtCarSpin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mg-dt-carveil__spin { animation-duration: 2.4s; }
+}

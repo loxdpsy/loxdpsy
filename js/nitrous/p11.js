@@ -386,9 +386,11 @@
         window.__nitrousGarage = garageGroup;
         window.__nitrousRace = raceGroup;
 
+        const carVeil = viewport.querySelector('[data-n="car-veil"]');
         const glbReady = () => {
           try {
             playerRig.visible = true;
+            if (carVeil) carVeil.classList.add('is-done');
             playerRig.position.y = (mode === 'garage') ? 0.10 : 0;
             window.dispatchEvent(new CustomEvent('nitrous:car-ready'));
           } catch {}
@@ -477,6 +479,8 @@
           playerFlames = playerFallback.flames;
           glbReady();
         }
+        // Safety: never leave the veil up if the loader silently stalls.
+        setTimeout(() => { if (carVeil && !playerRig.children.length) carVeil.classList.add('is-done'); }, 12000);
       }
 
       // ── Race, Showroom Orbit & Smoke Plume VFX State ───────────────────────

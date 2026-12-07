@@ -14,6 +14,10 @@
         </div>
         <canvas class="mg-layer-3d"></canvas>
         <canvas class="mg-layer-fx"></canvas>
+        <div class="mg-dt-carveil" data-n="car-veil" aria-live="polite">
+          <div class="mg-dt-carveil__spin" aria-hidden="true"></div>
+          <div class="mg-dt-carveil__lbl">PREPARING NO. 19 PORSCHE</div>
+        </div>
         <div class="mg-dt-slam" data-n="slam" aria-hidden="true">N₂O</div>
         <div class="mg-layer-ui">
           <!-- Monochrome Motorsport Top HUD (matches reference pause/race layout) -->

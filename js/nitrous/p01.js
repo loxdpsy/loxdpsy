@@ -174,9 +174,13 @@
     }
   }
 
-  // Crisp procedural Porsche flat-six engine hum (Web Audio, muted when SFX off)
+  // Soft procedural flat-six engine bed (Web Audio).
+  // Rules: low volume, filtered, and dead silent whenever the player is not
+  // actually racing (garage, briefing, pause, crash, results) or SFX is off.
   function createEngineSynth() {
-    let ctx = null, osc1 = null, osc2 = null, gain = null, filter = null, active = false;
+    let ctx = null, osc1 = null, osc2 = null, sub = null, gain = null, filter = null, master = null, active = false;
+    const SILENT = 0.0001;
+
     function start() {
       if (active || !hub.isSfxOn()) return;
       try {
@@ -185,52 +189,70 @@
         ctx = new AC();
         osc1 = ctx.createOscillator();
         osc2 = ctx.createOscillator();
+        sub = ctx.createOscillator();
         filter = ctx.createBiquadFilter();
         gain = ctx.createGain();
-        // Softer waveform mix — less harsh than pure sawtooth
-        osc1.type = 'triangle';
-        osc2.type = 'sine';
-        osc1.frequency.value = 52;
-        osc2.frequency.value = 104;
         filter.type = 'lowpass';
-        filter.frequency.value = 220;
-        filter.Q.value = 0.7;
-        gain.gain.value = 0.0001;
+        filter.frequency.value = 180;
+        filter.Q.value = 0.6;
+        // Sub sine carries the body, triangle adds the harmonic "six" texture.
+        osc1.type = 'sine';
+        osc2.type = 'triangle';
+        sub.type = 'sine';
+        osc1.frequency.value = 46;
+        osc2.frequency.value = 92;
+        sub.frequency.value = 23;
+        gain.gain.value = SILENT;
         osc1.connect(filter);
         osc2.connect(filter);
+        sub.connect(filter);
         filter.connect(gain);
-        gain.connect(ctx.destination);
+        // Soft-knee limiter so boost swells can never clip or spike.
+        master = ctx.createDynamicsCompressor();
+        master.threshold.value = -28;
+        master.knee.value = 24;
+        master.ratio.value = 8;
+        master.attack.value = 0.02;
+        master.release.value = 0.22;
+        gain.connect(master);
+        master.connect(ctx.destination);
         osc1.start();
         osc2.start();
+        sub.start();
         active = true;
       } catch {}
     }
+
     function update(speedRatio, boosting, inRace) {
       if (!active || !ctx || !gain) return;
       const now = ctx.currentTime;
       if (!hub.isSfxOn() || !inRace) {
-        // Fast, clean silence when not racing
-        gain.gain.setTargetAtTime(0.0001, now, 0.04);
+        // Immediate, click-free silence outside the race itself.
+        gain.gain.setTargetAtTime(SILENT, now, 0.03);
         return;
       }
-      // Gentle pitch curve; boost adds a little presence without screech
-      const baseHz = 48 + speedRatio * 110 + (boosting ? 28 : 0);
-      osc1.frequency.setTargetAtTime(baseHz, now, 0.08);
-      osc2.frequency.setTargetAtTime(baseHz * 2.0, now, 0.08);
-      filter.frequency.setTargetAtTime(180 + speedRatio * 420 + (boosting ? 180 : 0), now, 0.1);
-      // Much quieter overall — was ~0.022–0.06, now ~0.008–0.018
-      const vol = 0.008 + speedRatio * 0.008 + (boosting ? 0.006 : 0);
-      gain.gain.setTargetAtTime(vol, now, 0.08);
+      const r = Math.max(0, Math.min(1, Number(speedRatio) || 0));
+      const baseHz = 42 + r * 74 + (boosting ? 14 : 0);
+      osc1.frequency.setTargetAtTime(baseHz, now, 0.1);
+      osc2.frequency.setTargetAtTime(baseHz * 2.01, now, 0.1);
+      sub.frequency.setTargetAtTime(baseHz * 0.5, now, 0.12);
+      filter.frequency.setTargetAtTime(150 + r * 260 + (boosting ? 110 : 0), now, 0.14);
+      // Deliberately quiet: ~0.004 idle to ~0.013 flat out.
+      const vol = 0.004 + r * 0.006 + (boosting ? 0.003 : 0);
+      gain.gain.setTargetAtTime(vol, now, 0.1);
     }
+
     function stop() {
       if (!active) return;
       active = false;
       try {
-        if (gain) gain.gain.setValueAtTime(0.0001, ctx.currentTime);
-        osc1.stop(); osc2.stop(); ctx.close();
+        if (gain) gain.gain.setTargetAtTime(SILENT, ctx.currentTime, 0.02);
+        [osc1, osc2, sub].forEach((o) => { try { o && o.stop(); } catch {} });
+        try { ctx.close(); } catch {}
       } catch {}
-      ctx = osc1 = osc2 = gain = filter = null;
+      ctx = osc1 = osc2 = sub = gain = filter = master = null;
     }
+
     return { start, update, stop };
   }
 
