@@ -1486,18 +1486,16 @@
         runSwap();
         veil.classList.remove('is-open', 'is-word', 'is-flash-hit', 'is-whiteout');
         veil.classList.add('is-leaving');
+        document.documentElement.classList.remove('gi-veil-active', 'gi-boot-cover');
         if (vid && vid.pause) { try { vid.pause(); } catch {} }
         ldTimers.push(setTimeout(() => {
           if (myGen !== ldGen) return;
           veil.hidden = true;
           veil.setAttribute('aria-hidden', 'true');
           veil.classList.remove('is-leaving');
-          document.documentElement.classList.remove('gi-veil-active');
-          document.documentElement.classList.add('gi-stage-reveal');
-          setTimeout(() => document.documentElement.classList.remove('gi-stage-reveal'), 950);
           stopAllLoaderAudio();
           syncRoomAmb();
-        }, 340));
+        }, 320));
       };
 
       const fireVoiceImpact = () => {
@@ -1515,7 +1513,7 @@
       };
 
       veil.onclick = () => { NitrousSFX.close(); finish(); };
-      document.documentElement.classList.remove('gi-stage-reveal');
+      document.documentElement.classList.remove('gi-stage-reveal', 'gi-boot-cover');
       document.documentElement.classList.add('gi-veil-active');
       veil.hidden = false;
       veil.setAttribute('aria-hidden', 'false');

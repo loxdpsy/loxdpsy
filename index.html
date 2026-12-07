@@ -39,12 +39,13 @@
     var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!rm) {
       if (initPg === 'genshin') r.classList.add('is-loading');
-      else r.classList.add('gi-veil-active');
+      else r.classList.add('gi-boot-cover', 'gi-veil-active');
     }
     try { if (localStorage.getItem('loxdpsy_theme_v1') === 'dawn') r.setAttribute('data-theme', 'dawn'); } catch {}
-    // PR #50: inline anti-stuck reload failsafe (guarantees site reveals even on throttled tabs or flaky mobile networks)
+    // Anti-stuck reload failsafe (guarantees site reveals even on throttled tabs or flaky mobile networks)
     if (!rm) {
       setTimeout(function () {
+        r.classList.remove('gi-boot-cover');
         if (typeof window.__giForceClearLoaders === 'function') {
           if (r.classList.contains('is-loading') || r.classList.contains('gi-veil-active')) {
             window.__giForceClearLoaders('boot-timeout');
@@ -52,16 +53,53 @@
         } else {
           r.classList.remove('is-loading', 'gi-veil-active');
         }
-      }, 7400);
+      }, 6500);
     }
   })();
 </script>
-<noscript><style>.paimon-loader{display:none!important}</style></noscript>
+<style id="gi-boot-guard">
+  /* Zero-latency pre-paint isolation: prevents ANY flash of Genshin sidebar/sections on reload */
+  html:not([data-page="genshin"]) #gi-subnav,
+  html:not([data-page="genshin"]) #subnav-hover-zone,
+  html:not([data-page="genshin"]) #paimon-loader,
+  html:not([data-page="genshin"]) #paimon-vo-toast,
+  html:not([data-page="genshin"]) #top,
+  html:not([data-page="genshin"]) #genshin,
+  html:not([data-page="genshin"]) #showcase,
+  html:not([data-page="genshin"]) #dps,
+  html:not([data-page="genshin"]) #calendar,
+  html:not([data-page="genshin"]) #wishes,
+  html:not([data-page="genshin"]) #versions,
+  html:not([data-page="genshin"]) #livestream { display: none !important; }
+  html:not([data-page="etherealmber"]) #etherealmber,
+  html:not([data-page="skirk"]) #skirk,
+  html:not([data-page="asta"]) #asta,
+  html:not([data-page="dontoliver"]) #dontoliver,
+  html:not([data-page="dontoliver"]) #dt-corner-hazmat,
+  html:not([data-page="dontoliver"]) #dt-smoke-canvas,
+  html:not([data-page="dontoliver"]) #dt-dock,
+  html:not([data-page="dontoliver"]) #dt-menu-pop { display: none !important; }
+  /* Instant page-matched backdrop ONLY until that page's real loader veil/canvas starts */
+  html.gi-boot-cover::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 99985;
+    background: #090c14;
+    pointer-events: none;
+  }
+  html.gi-boot-cover[data-page="skirk"]::after { background: #03040b; }
+  html.gi-boot-cover[data-page="asta"]::after { background: #060306; }
+  html.gi-boot-cover[data-page="dontoliver"]::after { background: #c5c6c4; }
+  html.gi-boot-cover[data-page="etherealmber"]::after { background: #09090b; }
+  html.gi-boot-cover[data-page="etherealmber"][data-theme="dawn"]::after { background: #f6f6f7; }
+</style>
+<noscript><style>.paimon-loader{display:none!important}html.gi-boot-cover::after{display:none!important}</style></noscript>
 
-  <link rel="stylesheet" href="css/base.css?v=51">
-  <link rel="stylesheet" href="css/genshin.css?v=51">
-  <link rel="stylesheet" href="css/pages.css?v=51">
-  <link rel="stylesheet" href="css/fx.css?v=51">
+  <link rel="stylesheet" href="css/base.css?v=52">
+  <link rel="stylesheet" href="css/genshin.css?v=52">
+  <link rel="stylesheet" href="css/pages.css?v=52">
+  <link rel="stylesheet" href="css/fx.css?v=52">
 </head>
 <body>
 <div class="gi-theme-veil" id="gi-theme-veil" aria-hidden="true"></div>
@@ -4641,9 +4679,6 @@
             <button class="skirk-btn skirk-btn--ghost skirk-vo-btn" id="skirk-vo-lang-btn" type="button" title="Toggle Skirk real voice-over language (English / Japanese)" aria-label="Toggle Skirk voice language">
               VO: EN
             </button>
-            <button class="skirk-btn skirk-btn--ghost" type="button" data-go-page="genshin">
-              &larr; Back to Genshin Hub
-            </button>
           </div>
         </div>
 
@@ -5018,9 +5053,6 @@
             <a class="bc-btn" href="https://bclover.jp/en/" target="_blank" rel="noopener noreferrer">
               bclover.jp &rarr;
             </a>
-            <button class="bc-btn" type="button" data-go-page="genshin">
-              &larr; Back to Genshin Hub
-            </button>
           </div>
         </div>
 
@@ -5287,10 +5319,10 @@
               <button class="bc-vo-item" type="button" data-bc-vo="liebe-fifth" data-bc-lang-cat="jp">
                 <span class="bc-vo-item__ico" aria-hidden="true">&#9654;</span>
                 <span>
-                  <span class="bc-vo-item__title">&ldquo;Within a fifth leaf resides a devil&hellip;&rdquo;</span>
-                  <span class="bc-vo-item__sub">Liebe &middot; CV: Nobuhiko Okamoto (JP custom .mp3 slot)</span>
+                  <span class="bc-vo-item__title">&ldquo;This is our power!!&rdquo; &mdash; Asta &times; Liebe Oath</span>
+                  <span class="bc-vo-item__sub">これが俺たちの力だ!! &middot; Five-Leaf Grimoire pact (supports custom Liebe .mp3)</span>
                 </span>
-                <span class="bc-vo-item__tag">LIEBE &middot; JP</span>
+                <span class="bc-vo-item__tag">PACT &middot; JP</span>
               </button>
             </div>
 
@@ -7963,12 +7995,12 @@ const CONFIG = {
    ========================================================================== */
 window.__GUNS_VIEWS_BASE = /*GUNS_VIEWS_START*/27/*GUNS_VIEWS_END*/;
 </script>
-  <script src="js/sakuga-fx.js?v=51" defer></script>
-  <script src="js/core.js?v=51" defer></script>
-  <script src="js/skirk-rift.js?v=51" defer></script>
-  <script src="js/asta.js?v=51" defer></script>
-  <script src="js/chrome.js?v=51" defer></script>
-  <script src="js/nitrous.js?v=51" defer></script>
+  <script src="js/sakuga-fx.js?v=52" defer></script>
+  <script src="js/core.js?v=52" defer></script>
+  <script src="js/skirk-rift.js?v=52" defer></script>
+  <script src="js/asta.js?v=52" defer></script>
+  <script src="js/chrome.js?v=52" defer></script>
+  <script src="js/nitrous.js?v=52" defer></script>
 
 <!-- Custom Per-Page Themed Tooltip (replaces native browser OS title="" popups) -->
 <div id="site-custom-tip" role="tooltip" aria-hidden="true"></div>
@@ -7994,7 +8026,7 @@ window.__GUNS_VIEWS_BASE = /*GUNS_VIEWS_START*/27/*GUNS_VIEWS_END*/;
   <div class="gi-ptr__core" id="gi-ptr-core"></div>
   <div class="gi-ptr__burst" id="gi-ptr-burst"></div>
 </div>
-  <script src="js/runtime.js?v=51" defer></script>
-  <script src="js/cursor.js?v=51" defer></script>
+  <script src="js/runtime.js?v=52" defer></script>
+  <script src="js/cursor.js?v=52" defer></script>
 </body>
 </html>

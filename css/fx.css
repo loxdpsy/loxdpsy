@@ -655,43 +655,12 @@ html[data-page="dontoliver"] #dt-dock {
   opacity: .68 !important;
 }
 
-/* 5. Make page elements appear AFTER loading state ends (clean staggered entrance!) */
-html.gi-veil-active main#main > section:not(.spa-hidden) .dt-topbar,
-html.gi-veil-active main#main > section:not(.spa-hidden) .dt-hero,
-html.gi-veil-active main#main > section:not(.spa-hidden) .dt-sec,
-html.gi-veil-active main#main > section:not(.spa-hidden) > *:not(.dt-grid-bg):not(.dt-wrap),
+/* 5. Keep target page LIVE underneath shattering/wiping loaders (NO opacity:0 delay after loader ends!) */
+html.gi-veil-active main#main > section:not(.spa-hidden),
 html.gi-veil-active #dt-dock,
 html.gi-veil-active #dt-corner-hazmat,
 html.gi-veil-active footer.footer {
-  opacity: 0 !important;
-  transform: translate3d(0, 20px, 0) !important;
   pointer-events: none !important;
-  transition: none !important;
-}
-html.gi-stage-reveal main#main > section:not(.spa-hidden) .dt-topbar,
-html.gi-stage-reveal main#main > section:not(.spa-hidden) .dt-hero,
-html.gi-stage-reveal main#main > section:not(.spa-hidden) .dt-sec,
-html.gi-stage-reveal main#main > section:not(.spa-hidden) > *:not(.dt-grid-bg):not(.dt-wrap),
-html.gi-stage-reveal #dt-dock,
-html.gi-stage-reveal #dt-corner-hazmat,
-html.gi-stage-reveal footer.footer {
-  transition: opacity .52s cubic-bezier(.22,1,.36,1), transform .56s cubic-bezier(.22,1,.36,1) !important;
-}
-html.gi-stage-reveal #dontoliver .dt-topbar { transition-delay: 0ms !important; }
-html.gi-stage-reveal #dontoliver .dt-hero { transition-delay: 70ms !important; }
-html.gi-stage-reveal #dontoliver .dt-sec:nth-of-type(1) { transition-delay: 140ms !important; }
-html.gi-stage-reveal #dontoliver .dt-sec:nth-of-type(2) { transition-delay: 200ms !important; }
-html.gi-stage-reveal #dt-corner-hazmat { transition-delay: 190ms !important; }
-html.gi-stage-reveal #dt-dock { transition-delay: 230ms !important; }
-@media (prefers-reduced-motion: reduce) {
-  html.gi-veil-active main#main > section:not(.spa-hidden) *,
-  html.gi-veil-active #dt-dock,
-  html.gi-veil-active #dt-corner-hazmat,
-  html.gi-veil-active footer.footer {
-    opacity: 1 !important;
-    transform: none !important;
-    pointer-events: auto !important;
-  }
 }
 
 /* 6. Interactive 323-Clip Asta Studio Voice Vault (.bc-vault) */
@@ -1079,9 +1048,13 @@ html[data-page="etherealmber"][data-theme="dawn"] .eth-ld-bg {
 @keyframes ethLetterPop { to { opacity: 1; transform: scale(1); } }
 @keyframes ethWordIn { to { opacity: 1; transform: translateY(0); } }
 
-/* Distinct full-screen Skirk Void Rift backdrop (desktop + mobile) */
+/* Skirk Void Rift canvas: opaque Abyssal backing ONLY during pre-shatter on reload;
+   transparent once glass fractures so the LIVE #skirk page shines right through the shattering shards! */
 .skirk-rift-canvas:not([hidden]) {
-  background: radial-gradient(ellipse 85% 75% at 50% 48%, rgba(22, 16, 52, .94) 0%, rgba(7, 9, 22, .98) 58%, #03040b 100%);
+  background: transparent !important;
+}
+.skirk-rift-canvas.is-pre-shatter:not([hidden]) {
+  background: radial-gradient(ellipse 85% 75% at 50% 48%, rgba(20, 14, 48, .98) 0%, rgba(6, 8, 20, .99) 58%, #03040b 100%) !important;
 }
 .skirk-rift-whisper:not([hidden]) {
   pointer-events: auto;
@@ -1656,87 +1629,148 @@ html.gi-shock-shake-xl main#main {
     inset 0 -3px 6px rgba(0, 0, 0, 0.65),
     inset 0 0 0 6px rgba(211, 188, 142, 0.12) !important;
 }
-/* Stepped bottom parchment page-block thickness (real multi-sheet book bottom rim!) */
+/* Authentic Genshin Impact Adventurer's Handbook warm ivory-cream parchment + stepped bottom rim */
 .gi-advbook__sheet {
   position: relative !important;
-  border-radius: 7px 7px 6px 6px !important;
-  background-image:
+  border-radius: 9px 9px 7px 7px !important;
+  background:
+    radial-gradient(ellipse 38% 82% at 24% 48%, rgba(255, 253, 247, 0.56), transparent 72%),
+    radial-gradient(ellipse 38% 82% at 76% 48%, rgba(255, 253, 247, 0.56), transparent 72%),
     linear-gradient(90deg,
-      rgba(90, 62, 26, 0.09) 0%,
-      rgba(255, 252, 242, 0.12) 10%,
-      rgba(255, 252, 242, 0) 36%,
-      rgba(74, 48, 18, 0.10) 47.5%,
-      rgba(42, 26, 9, 0.28) 50%,
-      rgba(74, 48, 18, 0.09) 52.5%,
-      rgba(255, 252, 242, 0) 64%,
-      rgba(255, 252, 242, 0.12) 90%,
-      rgba(90, 62, 26, 0.09) 100%
+      #e9dec7 0%,
+      #f3ecdc 3%,
+      #f8f3e7 16%,
+      #fbf7ef 39%,
+      #f5eedf 45.5%,
+      #ece0c8 48.6%,
+      #dfd0b1 49.7%,
+      #cbb790 50%,
+      #dfd0b1 50.3%,
+      #ece0c8 51.4%,
+      #f5eedf 54.5%,
+      #fbf7ef 61%,
+      #f8f3e7 84%,
+      #f3ecdc 97%,
+      #e9dec7 100%
     ) !important;
   box-shadow:
-    0 2px 0 #e7dcc5,
-    0 4px 0 #d5c6a7,
-    0 6px 0 #ebe1cc,
-    0 8px 0 #c9b794,
-    0 11px 18px rgba(0, 0, 0, 0.34),
-    inset 0 0 0 1px rgba(138, 102, 46, 0.28) !important;
+    inset 0 2px 5px rgba(96, 70, 32, 0.08),
+    inset 0 -2px 6px rgba(84, 60, 24, 0.10),
+    0 2px 0 #ebe1cc,
+    0 4px 0 #ddd0b4,
+    0 6px 0 #cebd9a,
+    0 8px 0 #baa57c,
+    0 14px 28px rgba(18, 12, 5, 0.36) !important;
 }
 .gi-advbook-outer.is-dark-paper .gi-advbook__sheet {
-  background-image:
+  background:
+    radial-gradient(ellipse 38% 82% at 24% 48%, rgba(120, 162, 230, 0.06), transparent 72%),
+    radial-gradient(ellipse 38% 82% at 76% 48%, rgba(120, 162, 230, 0.06), transparent 72%),
     linear-gradient(90deg,
-      rgba(0, 0, 0, 0.24) 0%,
-      rgba(148, 174, 232, 0.04) 12%,
-      transparent 38%,
-      rgba(0, 0, 0, 0.22) 47.5%,
-      rgba(0, 0, 0, 0.52) 50%,
-      rgba(0, 0, 0, 0.20) 52.5%,
-      transparent 62%,
-      rgba(148, 174, 232, 0.04) 88%,
-      rgba(0, 0, 0, 0.24) 100%
+      #141a28 0%,
+      #1b2335 3%,
+      #1f283b 16%,
+      #253047 39%,
+      #1e273a 45.5%,
+      #171f30 48.6%,
+      #111725 49.7%,
+      #0b101a 50%,
+      #111725 50.3%,
+      #171f30 51.4%,
+      #1e273a 54.5%,
+      #253047 61%,
+      #1f283b 84%,
+      #1b2335 97%,
+      #141a28 100%
     ) !important;
   box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, 0.30),
     0 2px 0 #1f293d,
     0 4px 0 #151c2c,
     0 6px 0 #26324a,
     0 8px 0 #111624,
-    0 11px 22px rgba(0, 0, 0, 0.56),
-    inset 0 0 0 1px rgba(211, 188, 142, 0.22) !important;
+    0 12px 24px rgba(0, 0, 0, 0.54) !important;
 }
 /* Finer layered fore-edge page lines on left & right dynamic stacks */
 .gi-advbook__stack--l {
   background: repeating-linear-gradient(90deg, #b8a381 0px, #f7f1e1 1.2px, #dfd2b6 2.2px, #cbb998 3px) !important;
-  box-shadow: inset 3px 0 6px rgba(42, 24, 6, 0.32), -1px 0 0 rgba(90, 62, 26, 0.45) !important;
+  box-shadow: inset 3px 0 6px rgba(42, 24, 6, 0.28), -1px 0 0 rgba(90, 62, 26, 0.38) !important;
 }
 .gi-advbook__stack--r {
   background: repeating-linear-gradient(90deg, #cbb998 0px, #dfd2b6 0.8px, #f7f1e1 1.8px, #b8a381 3px) !important;
-  box-shadow: inset -3px 0 6px rgba(42, 24, 6, 0.32), 1px 0 0 rgba(90, 62, 26, 0.45) !important;
+  box-shadow: inset -3px 0 6px rgba(42, 24, 6, 0.28), 1px 0 0 rgba(90, 62, 26, 0.38) !important;
 }
-/* Central sewn spine crease with subtle stitched line */
+/* Subtle sewn spine crease seated behind text/cards so event rows stay 100% crisp & readable */
 .gi-advbook__gutter {
-  width: 48px !important;
-  opacity: 0.78 !important;
+  z-index: 1 !important;
+  width: 34px !important;
+  opacity: 0.34 !important;
   background: linear-gradient(90deg,
     transparent 0%,
-    rgba(62, 40, 14, 0.14) 28%,
-    rgba(36, 22, 8, 0.34) 48%,
-    rgba(255, 244, 214, 0.26) 50%,
-    rgba(36, 22, 8, 0.32) 52%,
-    rgba(62, 40, 14, 0.12) 72%,
+    rgba(116, 86, 42, 0.12) 30%,
+    rgba(92, 64, 28, 0.24) 48%,
+    rgba(255, 250, 236, 0.35) 50%,
+    rgba(92, 64, 28, 0.22) 52%,
+    rgba(116, 86, 42, 0.10) 70%,
     transparent 100%) !important;
 }
 .gi-advbook-outer.is-dark-paper .gi-advbook__gutter {
+  z-index: 1 !important;
+  opacity: 0.45 !important;
   background: linear-gradient(90deg,
     transparent 0%,
-    rgba(0, 0, 0, 0.28) 28%,
-    rgba(0, 0, 0, 0.62) 48%,
-    rgba(211, 188, 142, 0.18) 50%,
-    rgba(0, 0, 0, 0.58) 52%,
-    rgba(0, 0, 0, 0.24) 72%,
+    rgba(0, 0, 0, 0.22) 30%,
+    rgba(0, 0, 0, 0.48) 48%,
+    rgba(211, 188, 142, 0.14) 50%,
+    rgba(0, 0, 0, 0.44) 52%,
+    rgba(0, 0, 0, 0.20) 70%,
     transparent 100%) !important;
 }
 /* Ensure smooth anti-aliased edge on 10-segment turning paper leaf */
 #gi-advbook-flipstage.is-active .gi-leaf-seg {
   backface-visibility: visible;
   will-change: transform;
+}
+
+/* PR #52: Transparent live reveal as Asta loader bands/swords wipe apart + click-to-dismiss slash */
+#asta-loader-veil {
+  transition: background-color 240ms ease-out !important;
+}
+#asta-loader-veil.is-phase-wipe {
+  background: transparent !important;
+}
+#asta-loader-veil.is-phase-wipe .bc-ld-gutter,
+#asta-loader-veil.is-phase-wipe .bc-ld-halftone {
+  opacity: 0 !important;
+  transition: opacity 220ms ease-out !important;
+}
+#bc-slash-overlay:not([hidden]) {
+  cursor: pointer;
+}
+
+/* Strict Genshin sidebar lock on non-Genshin pages */
+html:not([data-page="genshin"]) #gi-subnav,
+html:not([data-page="genshin"]) #subnav-hover-zone {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Skirk in-page Full Build Sheet popup modal polish (stays 100% inside #skirk!) */
+html[data-page="skirk"] #gi-char-screen:not([hidden]) {
+  z-index: 99960 !important;
+  background: radial-gradient(ellipse 80% 70% at 50% 42%, rgba(28, 22, 68, 0.96) 0%, rgba(6, 9, 24, 0.98) 64%, #03040d 100%) !important;
+}
+html[data-page="skirk"] #gi-char-screen .gi-cs__roster {
+  display: none !important;
+}
+
+/* Prevent floating hover tooltips from ever clipping off viewport edges */
+#site-custom-tip {
+  max-width: min(260px, calc(100vw - 24px)) !important;
+  white-space: normal !important;
+  line-height: 1.35 !important;
+  overflow-wrap: break-word !important;
 }
 
 /* 5. Minimal, Airy Phone / Mobile Polish Across ALL 5 Pages */

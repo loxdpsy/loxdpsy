@@ -414,6 +414,42 @@
         aw('0193.wav')                            // 9.98s 「魔力がなくても俺は魔法帝になる! 諦めないのが俺の魔法だ!」
       ]
     };
+    const BC_ASTA_SHORT_KIAI = [
+      aw('bt_Voice_235-002-Asta_bt_01_02.wav'),
+      aw('bt_Voice_235-003-Asta_bt_01_03.wav'),
+      aw('bt_Voice_235-005-Asta_bt_02_02.wav'),
+      aw('bt_Voice_235-006-Asta_bt_02_03.wav'),
+      aw('bt_Voice_235-011-Asta_bt_04_01.wav'),
+      aw('bt_Voice_235-031-Asta_bt_09_09.wav'),
+      aw('bt_Voice_235-099-Asta_bt_33_03.wav'),
+      aw('bt_Voice_235-107-Asta_bt_34_05.wav')
+    ];
+    const bcPoolIdx = {};
+    function getPinnedAstaClip(slotId) {
+      try {
+        const pins = JSON.parse(localStorage.getItem('loxdpsy_asta_pins_v1') || '{}');
+        if (pins && typeof pins[slotId] === 'string' && /^assets\/audio\/asta\/[A-Za-z0-9_.-]+\.wav$/.test(pins[slotId])) {
+          return pins[slotId];
+        }
+      } catch {}
+      return null;
+    }
+    function pickFromAstaPool(slotId) {
+      const pinned = getPinnedAstaClip(slotId);
+      if (pinned) return [pinned];
+      const pool = BC_ASTA_POOLS[slotId];
+      if (!pool || !pool.length) return [];
+      const cur = (bcPoolIdx[slotId] || 0) % pool.length;
+      bcPoolIdx[slotId] = cur + 1;
+      return [...pool.slice(cur), ...pool.slice(0, cur)];
+    }
+    window.__bcAstaLibrary = {
+      base: BC_ASTA_BASE,
+      pools: BC_ASTA_POOLS,
+      kiai: BC_ASTA_SHORT_KIAI,
+      bt: [["001-Asta_bt_01_01",0.3],["002-Asta_bt_01_02",0.6],["003-Asta_bt_01_03",1],["004-Asta_bt_02_01",0.3],["005-Asta_bt_02_02",0.4],["006-Asta_bt_02_03",0.8],["007-Asta_bt_02_04",2.3],["008-Asta_bt_02_05",2.6],["009-Asta_bt_03_01",1.3],["010-Asta_bt_03_02",1.7],["011-Asta_bt_04_01",1],["012-Asta_bt_05_01",1.7],["013-Asta_bt_05_02",2],["014-Asta_bt_06_01",1.3],["015-Asta_bt_06_02",2.8],["016-Asta_bt_06_03",2.9],["017-Asta_bt_06_04",1.6],["018-Asta_bt_07_01",1.2],["019-Asta_bt_07_02",1.1],["020-Asta_bt_07_03",0.6],["021-Asta_bt_07_04",1.9],["022-Asta_bt_07_05",2],["023-Asta_bt_09_01",1],["024-Asta_bt_09_02",1.8],["025-Asta_bt_09_03",0.8],["026-Asta_bt_09_04",0.4],["027-Asta_bt_09_05",0.9],["028-Asta_bt_09_06",1.2],["029-Asta_bt_09_07",0.9],["030-Asta_bt_09_08",1.3],["031-Asta_bt_09_09",0.8],["032-Asta_bt_09_10",1.6],["033-Asta_bt_09_10_b",1],["034-Asta_bt_09_11",1.5],["035-Asta_bt_10_01",1.4],["036-Asta_bt_10_02",1.4],["037-Asta_bt_10_03",1.9],["038-Asta_bt_10_04",1],["039-Asta_bt_10_05",1.6],["040-Asta_bt_11_01",1.3],["041-Asta_bt_11_02",1.3],["042-Asta_bt_11_03",1.2],["043-Asta_bt_11_04",1.4],["044-Asta_bt_11_05",1.3],["045-Asta_bt_11_06",1.1],["046-Asta_bt_11_07",1.1],["047-Asta_bt_11_08",1.7],["048-Asta_bt_13_01",2.3],["049-Asta_bt_13_02",3.6],["050-Asta_bt_13_03",4.3],["051-Asta_bt_13_04",2.2],["052-Asta_bt_13_05",3.4],["053-Asta_bt_14_01",7.3],["054-Asta_bt_14_02",6.4],["055-Asta_bt_14_03",6],["056-Asta_bt_14_04",6.9],["057-Asta_bt_14_05",8.1],["058-Asta_bt_18_01",1.4],["059-Asta_bt_18_02",1.1],["060-Asta_bt_18_03",3],["061-Asta_bt_18_04",1.9],["062-Asta_bt_18_05",2.2],["063-Asta_bt_18_06",1.6],["064-Asta_bt_18_07",1.1],["065-Asta_bt_18_08",1.2],["066-Asta_bt_18_09",1.8],["067-Asta_bt_18_10",2],["068-Asta_bt_20_01",6.4],["069-Asta_bt_20_02",4.7],["070-Asta_bt_20_03",8.5],["071-Asta_bt_20_04",4.9],["072-Asta_bt_20_05",7],["073-Asta_bt_21_01",5.1],["074-Asta_bt_21_02",3.6],["075-Asta_bt_22_01",1.7],["076-Asta_bt_23_01",5.6],["077-Asta_bt_23_02",5],["078-Asta_bt_23_03",1.6],["079-Asta_bt_23_04",1.7],["080-Asta_bt_23_06",1.4],["081-Asta_bt_24_01",7.2],["082-Asta_bt_25_01",1.9],["083-Asta_bt_25_02",0.9],["084-Asta_bt_25_03",0.8],["085-Asta_bt_26_01",1.7],["086-Asta_bt_26_02",1.6],["087-Asta_bt_27_01",1.5],["088-Asta_bt_27_02",1.8],["089-Asta_bt_28_01",2.8],["090-Asta_bt_29_01",0.8],["091-Asta_bt_31_01",1.9],["092-Asta_bt_31_02",2.3],["093-Asta_bt_32_01",3.4],["094-Asta_bt_32_02",2.9],["095-Asta_bt_32_03",3.6],["096-Asta_bt_32_04",2.4],["097-Asta_bt_33_01",0.6],["098-Asta_bt_33_02",1],["099-Asta_bt_33_03",0.9],["100-Asta_bt_33_04",1.7],["101-Asta_bt_33_05",2],["102-Asta_bt_33_06",1.7],["103-Asta_bt_34_01",1.9],["104-Asta_bt_34_02",1.5],["105-Asta_bt_34_03",1.6],["106-Asta_bt_34_04",2.7],["107-Asta_bt_34_05",0.9],["108-Asta_bt_34_06",1],["109-Asta_bt_34_07",1.5],["110-Asta_bt_34_08",2.4],["111-Asta_bt_34_09",2.9],["112-Asta_bt_34_10",3.1]],
+      numDurs: [4.9,3.1,2.8,1.9,3.5,5.2,5.9,3.3,2.2,2.7,3.6,5.1,3,6,3.4,3.5,3.1,3.6,3.8,1.6,2.2,1.8,3,1.3,3.4,3.5,3.7,2.1,0.7,1.2,2.1,1.2,1.1,1,0.6,1.8,1.1,0.9,0.5,0.6,1.4,0.9,1.9,0.6,3.4,0.2,0.5,0.5,0.3,1,0.9,0.6,1.5,0.3,0.5,0.5,0.5,0.4,0.2,0.5,0.8,0.5,0.6,1,0.8,1.3,1.1,0.7,0.8,0.7,0.8,1.4,1.3,0.9,1.3,0.5,0.9,0.7,0.9,0.4,0.3,1.3,1.6,1.3,1.4,1.6,1.6,1.6,1.3,1.5,1,1.9,0.9,1,2,1,1.2,1.6,1.3,1.9,0.8,1.5,1.5,0.9,1.5,2.1,1.5,0.8,1.5,2.6,2.4,3.4,3.3,2.9,2.9,2.6,1.1,0.2,0.4,0.4,0.4,0.6,0.5,0.8,0.5,1,0.9,0.9,1,1.2,1.4,0.6,1.6,1.3,1.1,2.6,1.7,2.5,1.3,1.6,1.5,1.7,2.5,1.8,0.4,0.3,0.3,0.4,0.4,0.4,0.6,0.5,0.7,0.6,0.7,0.7,0.4,1.2,0.5,0.7,0.9,1.5,0.8,1.5,1,1.7,1.7,1.5,0.5,0.5,0.8,0.7,0.4,0.5,0.8,0.5,1.2,1.6,1.7,2,3.5,2.4,0.6,1,0.4,1.1,1.1,1.7,0.7,0.5,0.8,4.8,3.3,10,3.9,8.7,4.2,5.1,5.5,6.8,9.2,6.6,3.6,5.6,1.1,1.1,1.2,1,1.1,1.3,0]
+    };
 
     const BC_VOICES = {
       'asta-unite': {
@@ -517,13 +553,20 @@
         fx: 'wizard-king'
       },
       'liebe-fifth': {
-        speaker: 'LIEBE · ANTI-MAGIC DEVIL (JP · CV: NOBUHIKO OKAMOTO)',
-        ava: 'https://bclover.jp/assets/img/character/thum/main/asta.png',
-        line: '“In the fifth leaf resides a devil — let’s tear ’em apart, Asta.”',
-        sub: '五つ葉のクローバーには、悪魔が棲む――。',
+        speaker: 'ASTA × LIEBE · FIVE-LEAF PACT (JP · CV: GAKUTO KAJIWARA)',
+        ava: 'https://bclover.jp/assets/img/character/thum/main/liebe.png',
+        line: '“This is our power!!” — Five-Leaf Grimoire Pact',
+        sub: 'これが俺たちの力だ!! · 俺たちの力を見せてやろうぜ!!',
         isLiebe: true,
+        urls: [
+          aw('bt_Voice_235-067-Asta_bt_18_10.wav'),
+          aw('bt_Voice_235-060-Asta_bt_18_03.wav'),
+          aw('0002.wav')
+        ],
+        poolId: 'asta-unite',
         localKey: 'liebe',
-        localPath: 'assets/audio/liebe-voice.mp3'
+        localPath: 'assets/audio/liebe-voice.mp3',
+        fx: 'grimoire'
       }
     };
 
@@ -1143,19 +1186,23 @@
         if (customAudioUrls.liebe) list.push(customAudioUrls.liebe);
         else if (customAudioUrl) list.push(customAudioUrl);
         if (localRepoAudio.liebe) list.push(clip.localPath);
-        if (!list.length) {
-          BlackCloverSFX.swordDraw();
-          showVoToast(clip, 'Load Liebe .mp3 below for spoken line', 4800);
-          setTimeout(() => {
-            if (gen === voicePlayGen && activeVoBtn && activeVoBtn.classList) {
-              activeVoBtn.classList.remove('is-playing');
-              activeVoBtn = null;
-            }
-          }, 720);
-          return;
-        }
-        showVoToast(clip, 'Saved Liebe VO');
-        playVoiceChain(list, 0, gen, clip, () => showVoToast(clip, 'Saved Liebe VO'), () => {
+        const liebePin = getPinnedAstaClip(id);
+        if (liebePin && !list.includes(liebePin)) list.push(liebePin);
+        if (clip.urls) clip.urls.forEach((u) => { if (!list.includes(u)) list.push(u); });
+        if (clip.poolId) pickFromAstaPool(clip.poolId).forEach((u) => { if (!list.includes(u)) list.push(u); });
+        const hasCustom = Boolean(customAudioUrls.liebe || customAudioUrl || localRepoAudio.liebe);
+        showVoToast(clip, hasCustom ? 'Saved Liebe VO' : 'Studio JP .wav');
+        playVoiceChain(list, 0, gen, clip, (usedUrl, audioEl) => {
+          if (usedUrl && usedUrl.startsWith('assets/audio/asta/')) {
+            const fname = usedUrl.split('/').pop().replace(/^bt_Voice_235-\d+-/, '');
+            showVoToast(clip, 'Studio JP · ' + fname);
+          } else {
+            showVoToast(clip, 'Saved Liebe VO');
+          }
+          if (audioEl && typeof syncActiveSlashToAudio === 'function') {
+            syncActiveSlashToAudio(audioEl);
+          }
+        }, () => {
           BlackCloverSFX.swordDraw();
           showVoToast(clip, 'Sword draw SFX', 4200);
         });
@@ -1415,6 +1462,7 @@
         loaderEl.setAttribute('aria-hidden', 'false');
         loaderEl.classList.add('is-phase-seal');
       }
+      if (document.documentElement) document.documentElement.classList.remove('gi-boot-cover');
       if (whisper) whisper.hidden = false;
 
       let committed = false;
@@ -1426,7 +1474,7 @@
 
       const rm = isRm();
       const timers = [];
-      let activeDuration = rm ? 820 : 4200;
+      let activeDuration = rm ? 680 : 2150;
 
       const playLoaderLiebeVoice = () => {
         if (myLoaderGen !== loaderRunGen || !isSfxOn()) return;
@@ -1449,20 +1497,21 @@
         if (qEl) qEl.textContent = pair.astaLine;
         if (subEl) subEl.textContent = pair.astaSub;
         if (avaEl) avaEl.src = 'https://bclover.jp/assets/img/character/thum/main/asta.png';
-        // Fire massive Devil Union anime/manga Sakuga smash right with the UNITE!! title & Asta's voice!
+        // Refined single Devil Union Sakuga impact synced to UNITE!! banner & Asta's voice
         const fireUniteShock = (audioEl) => {
           if (rm || myLoaderGen !== loaderRunGen) return;
           if (typeof window.__giAstaSakugaImpact === 'function') {
-            try { window.__giAstaSakugaImpact('unite', { durationMs: 2100, audio: audioEl, tailMs: 360 }); } catch {}
+            try { window.__giAstaSakugaImpact('unite', { durationMs: 1180, audio: audioEl, tailMs: 220 }); } catch {}
           }
           if (audioEl && startTs !== null) {
             const stretchLoader = () => {
               if (!loaderActive || myLoaderGen !== loaderRunGen) return;
               if (Number.isFinite(audioEl.duration) && audioEl.duration > 0.25) {
                 const nowMs = performance.now ? performance.now() : Date.now();
-                const needed = Math.round((nowMs - startTs) + audioEl.duration * 1000 + 520);
+                // Keep loader snappy (max 2.85s); voice finishes naturally over the live revealed page!
+                const needed = Math.round((nowMs - startTs) + Math.min(1650, audioEl.duration * 1000) + 320);
                 if (needed > activeDuration) {
-                  activeDuration = Math.min(5900, needed);
+                  activeDuration = Math.min(2850, needed);
                 }
               }
             };
@@ -1474,34 +1523,36 @@
           fireUniteShock(null);
           return;
         }
-        // HARD STOP previous voice (e.g. Liebe or prior spam click) before starting new spoken line!
-        stopAstaAudio(false);
-        const gen = voicePlayGen;
-        BlackCloverSFX.unite();
-        if (eq && eq.classList) eq.classList.add('is-playing');
-        const uClip = BC_VOICES[pair.voId] || BC_VOICES['asta-unite'] || BC_VOICES['asta-madada'];
-        const list = [];
-        if (pair.voId === 'asta-unite' && customAudioUrls.unite) list.push(customAudioUrls.unite);
-        const ldPin = getPinnedAstaClip(pair.voId || 'asta-unite');
-        if (ldPin) list.push(ldPin);
-        if (pair.voId === 'asta-unite' && localRepoAudio.unite) list.push('assets/audio/asta-unite.mp3');
-        if (uClip && uClip.poolId) pickFromAstaPool(uClip.poolId).forEach((u) => { if (!list.includes(u)) list.push(u); });
-        if (uClip && uClip.urls) uClip.urls.forEach((u) => { if (!list.includes(u)) list.push(u); });
-        if (list.length) {
-          let shocked = false;
-          const onceShock = (a) => { if (!shocked) { shocked = true; fireUniteShock(a); } else if (a && typeof window.__giSyncSakugaAudio === 'function') { try { window.__giSyncSakugaAudio(a, { tailMs: 360 }); } catch {} } };
-          playVoiceChain(list, 0, gen, uClip, (_u, a) => onceShock(a), () => onceShock(null));
-          timers.push(setTimeout(() => onceShock(null), 260));
-        } else {
+        try {
+          stopAstaAudio(false);
+          const gen = voicePlayGen;
+          BlackCloverSFX.unite();
+          if (eq && eq.classList) eq.classList.add('is-playing');
+          const uClip = BC_VOICES[pair.voId] || BC_VOICES['asta-unite'] || BC_VOICES['asta-madada'];
+          const list = [];
+          if (pair.voId === 'asta-unite' && customAudioUrls.unite) list.push(customAudioUrls.unite);
+          const ldPin = getPinnedAstaClip(pair.voId || 'asta-unite');
+          if (ldPin) list.push(ldPin);
+          if (pair.voId === 'asta-unite' && localRepoAudio.unite) list.push('assets/audio/asta-unite.mp3');
+          if (uClip && uClip.poolId) pickFromAstaPool(uClip.poolId).forEach((u) => { if (!list.includes(u)) list.push(u); });
+          if (uClip && uClip.urls) uClip.urls.forEach((u) => { if (!list.includes(u)) list.push(u); });
+          if (list.length) {
+            let shocked = false;
+            const onceShock = (a) => {
+              if (!shocked) { shocked = true; fireUniteShock(a); }
+              else if (a && typeof window.__giSyncSakugaAudio === 'function') { try { window.__giSyncSakugaAudio(a, { tailMs: 220 }); } catch {} }
+            };
+            playVoiceChain(list, 0, gen, uClip, (_u, a) => onceShock(a), () => onceShock(null));
+            timers.push(setTimeout(() => onceShock(null), 180));
+          } else {
+            fireUniteShock(null);
+          }
+        } catch {
           fireUniteShock(null);
         }
       };
 
       playLoaderLiebeVoice();
-      // PR #51: Phase 1 (Five-Leaf Grimoire awaken) opening impact — timers cleanly initialized above!
-      if (!rm && typeof window.__giAstaSakugaImpact === 'function') {
-        timers.push(setTimeout(() => { if (loaderActive && myLoaderGen === loaderRunGen) try { window.__giAstaSakugaImpact('grimoire', { durationMs: 880 }); } catch {} }, 90));
-      }
 
       const ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1576,7 +1627,7 @@
       };
       loaderCleanup = cleanup;
 
-      timers.push(setTimeout(() => { if (myLoaderGen === loaderRunGen) cleanup(false); }, rm ? 1100 : 6200));
+      timers.push(setTimeout(() => { if (myLoaderGen === loaderRunGen) cleanup(false); }, rm ? 850 : 3400));
 
       const tick = (now) => {
         if (!loaderActive || myLoaderGen !== loaderRunGen) return;
@@ -1586,36 +1637,31 @@
         if (fill) fill.style.width = pct + '%';
         if (pctEl) pctEl.textContent = pct + '%';
 
-        // Phase 2 (~0.92s): Dual Asta x Liebe cut-in panels + real crossed Anti-Magic swords slam in + purple/invert shock!
-        if (!cutinTriggered && p >= 0.21) {
+        // Phase 2 (~24%): Dual Asta x Liebe cut-in panels + crossed Anti-Magic swords clash + swap target page live underneath!
+        if (!cutinTriggered && p >= 0.24) {
           cutinTriggered = true;
           if (loaderEl) {
             loaderEl.classList.add('is-phase-cutin', 'is-impact');
-            timers.push(setTimeout(() => { if (loaderEl && myLoaderGen === loaderRunGen) loaderEl.classList.remove('is-impact'); }, 150));
+            timers.push(setTimeout(() => { if (loaderEl && myLoaderGen === loaderRunGen) loaderEl.classList.remove('is-impact'); }, 110));
           }
-          if (!rm && typeof window.__giAstaSakugaImpact === 'function') {
-            try { window.__giAstaSakugaImpact('meteorite', { durationMs: 1150 }); } catch {}
-          }
-          if (isSfxOn()) playCc0Layer(BC_CC0_SFX.swordClash, 0.30, 0.92, 0);
+          if (isSfxOn()) playCc0Layer(BC_CC0_SFX.swordClash, 0.28, 0.96, 0);
           fireCommit();
         }
-        // Phase 2B (~1.95s): UNITE!! title banner + official S2 splash + pure spoken Asta voice (live audio-synced!)
-        if (!uniteTriggered && p >= 0.46) {
+        // Phase 2B (~48%): UNITE!! title banner + spoken JP Asta voice + single refined Sakuga smash!
+        if (!uniteTriggered && p >= 0.48) {
           uniteTriggered = true;
           if (loaderEl) {
             loaderEl.classList.add('is-phase-unite', 'is-impact');
-            timers.push(setTimeout(() => { if (loaderEl && myLoaderGen === loaderRunGen) loaderEl.classList.remove('is-impact'); }, 180));
+            timers.push(setTimeout(() => { if (loaderEl && myLoaderGen === loaderRunGen) loaderEl.classList.remove('is-impact'); }, 140));
           }
           playLoaderAstaVoice();
         }
-        // Phase 3 (~86%): Dual Anti-Magic broadsword sweep wipe + crimson guillotine flash (preserves voice!)
-        if (!wipeTriggered && p >= 0.86) {
+        // Phase 3 (~74%): Clean broadsword split wipe — reveals LIVE #asta page straight behind the parting bands!
+        if (!wipeTriggered && p >= 0.74) {
           wipeTriggered = true;
+          fireCommit();
           if (loaderEl) loaderEl.classList.add('is-phase-wipe');
-          if (!rm && typeof window.__giAstaSakugaImpact === 'function') {
-            try { window.__giAstaSakugaImpact('divider', { durationMs: 680 }); } catch {}
-          }
-          if (isSfxOn()) playCc0Layer(BC_CC0_SFX.swordSlash, 0.30, 0.72, 0);
+          if (isSfxOn()) playCc0Layer(BC_CC0_SFX.swordSlash, 0.28, 0.78, 0);
         }
 
         if (ctx) {
@@ -1718,19 +1764,19 @@
             ctx.restore();
           }
 
-          // Phase 3 crisp ink trail fade matching the sweeping real sword renders
-          if (p >= 0.83) {
-            const wp = (p - 0.83) / 0.17;
+          // Phase 3 crisp ink slash & smooth transparent reveal into the live #asta page underneath
+          if (p >= 0.74) {
+            const wp = (p - 0.74) / 0.26;
             ctx.save();
             ctx.translate(cx, cy);
-            ctx.rotate(-0.18);
-            const trailH = (1 - Math.abs(wp - 0.5) * 1.8) * Math.max(48, vh * 0.14);
-            ctx.fillStyle = 'rgba(196,0,2,' + ((1 - wp) * 0.72).toFixed(3) + ')';
+            ctx.rotate(-0.14);
+            const trailH = Math.sin(wp * Math.PI) * Math.max(38, vh * 0.11);
+            ctx.fillStyle = 'rgba(196,0,2,' + ((1 - wp) * 0.78).toFixed(3) + ')';
             ctx.fillRect(-maxR, -trailH * 0.5, maxR * 2, trailH);
-            ctx.fillStyle = 'rgba(255,240,186,' + ((1 - wp) * 0.92).toFixed(3) + ')';
-            ctx.fillRect(-maxR, -2.5, maxR * 2, 5);
+            ctx.fillStyle = 'rgba(255,244,206,' + ((1 - wp) * 0.94).toFixed(3) + ')';
+            ctx.fillRect(-maxR, -2, maxR * 2, 4);
             ctx.restore();
-            if (loaderEl) loaderEl.style.opacity = String(Math.max(0, 1 - Math.max(0, (wp - 0.36) / 0.64)).toFixed(3));
+            if (loaderEl) loaderEl.style.opacity = String(Math.max(0, 1 - Math.pow(wp, 1.35)).toFixed(3));
           } else if (loaderEl && loaderEl.style.opacity) {
             loaderEl.style.opacity = '';
           }
@@ -1739,8 +1785,8 @@
         if (p >= 1) { cleanup(false); return; }
         loaderRaf = requestAnimationFrame(tick);
       };
-      // PR #51: wall-clock deadline (allows voice-synced loader up to ~5.9s while still freeze-proof!)
-      timers.push(setTimeout(() => cleanup(false), rm ? 950 : 6400));
+      // Freeze-proof wall-clock deadline matching snappy ~2.15-2.85s loader
+      timers.push(setTimeout(() => cleanup(false), rm ? 850 : 3600));
       window.__giCleanupAstaLoader = () => cleanup(true);
       loaderRaf = requestAnimationFrame(tick);
       return true;
@@ -1837,27 +1883,39 @@
       slashSubTimers = [];
       if (slashRaf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(slashRaf);
 
+      const forceCloseSlash = () => {
+        clearTimeout(slashOutTimer);
+        clearTimeout(slashTimer);
+        slashSubTimers.forEach((t) => clearTimeout(t));
+        slashSubTimers = [];
+        if (slashRaf && typeof cancelAnimationFrame === 'function') { cancelAnimationFrame(slashRaf); slashRaf = 0; }
+        activeSlashSync = null;
+        overlay.classList.remove('is-flash', 'is-kanji', 'is-cutin', 'is-cutin-out', 'is-invert-frame', 'is-whiteout', 'is-sakuga-shake');
+        overlay.hidden = true;
+      };
+      window.__giCleanupAstaSlash = forceCloseSlash;
+      overlay.onclick = forceCloseSlash;
+
       const scheduleSlashClose = (totalMs) => {
         if (mySlashGen !== slashRunGen) return;
-        liveDur = Math.max(rm ? 520 : 1550, Math.min(6200, Math.round(totalMs)));
+        // Keep cut-in punchy (1.45s - 2.65s max) so long 7-9s speeches keep playing in toast without freezing the screen!
+        liveDur = Math.max(rm ? 480 : 1450, Math.min(2650, Math.round(totalMs)));
         if (overlay.style && overlay.style.setProperty) {
           overlay.style.setProperty('--bc-fx-dur', (liveDur / 1000).toFixed(2) + 's');
         }
         const elapsed = (performance.now ? performance.now() : Date.now()) - launchTs;
-        const rem = Math.max(260, liveDur - elapsed);
+        const rem = Math.max(220, liveDur - elapsed);
         clearTimeout(slashOutTimer);
         clearTimeout(slashTimer);
         slashOutTimer = setTimeout(() => {
           if (mySlashGen !== slashRunGen) return;
           overlay.classList.remove('is-cutin');
           overlay.classList.add('is-cutin-out');
-        }, Math.max(120, Math.round(rem * 0.80)));
+        }, Math.max(110, Math.round(rem * 0.78)));
         slashTimer = setTimeout(() => {
           if (mySlashGen !== slashRunGen) return;
-          activeSlashSync = null;
-          overlay.classList.remove('is-flash', 'is-kanji', 'is-cutin', 'is-cutin-out', 'is-invert-frame', 'is-whiteout', 'is-sakuga-shake');
-          overlay.hidden = true;
-        }, rem + 90);
+          forceCloseSlash();
+        }, rem + 80);
       };
 
       let boundAudio = null;
@@ -1922,36 +1980,48 @@
       void overlay.offsetWidth;
       overlay.classList.add('is-flash', 'is-kanji', 'is-cutin');
 
+      // ALWAYS arm close timers BEFORE audio logic so the overlay can NEVER freeze on screen!
+      scheduleSlashClose(Math.min(1880, liveDur));
+
       // Stop prior voice when launching directly (non-silent); sync apex impact flash & duration to real voice onset!
       if (!silentVoice && isSfxOn()) {
-        if (typeof window.__giStopPaimonAudio === 'function') { try { window.__giStopPaimonAudio(true); } catch {} }
-        if (typeof window.__giStopSkirkAudio === 'function') { try { window.__giStopSkirkAudio(); } catch {} }
-        if (typeof window.__giStopDonToliverAudio === 'function') { try { window.__giStopDonToliverAudio(); } catch {} }
-        stopAstaAudio(false);
-        const voKey = BC_SLASH_VOICE_MAP[k] || 'asta-madada';
-        const clip = BC_VOICES[voKey] || BC_VOICES['asta-madada'];
-        if (clip) {
-          lastVoiceId = voKey;
-          const list = [];
-          if (clip.localKey && customAudioUrls[clip.localKey]) list.push(customAudioUrls[clip.localKey]);
-          const pin = getPinnedAstaClip(voKey);
-          if (pin) list.push(pin);
-          if (clip.localKey && localRepoAudio[clip.localKey]) list.push(clip.localPath);
-          if (clip.poolId) pickFromAstaPool(clip.poolId).forEach((u) => { if (!list.includes(u)) list.push(u); });
-          if (clip.urls) clip.urls.forEach((u) => { if (!list.includes(u)) list.push(u); });
-          const gen = voicePlayGen;
-          showVoToast(clip, 'Spoken JP VO');
-          playVoiceChain(list, 0, gen, clip, (_u, a) => { fireSakugaApex(a); if (a) syncActiveSlashToAudio(a); }, () => fireSakugaApex(null));
-          slashSubTimers.push(setTimeout(() => fireSakugaApex(null), 280));
-        } else {
+        try {
+          if (typeof window.__giStopPaimonAudio === 'function') { try { window.__giStopPaimonAudio(true); } catch {} }
+          if (typeof window.__giStopSkirkAudio === 'function') { try { window.__giStopSkirkAudio(); } catch {} }
+          if (typeof window.__giStopDonToliverAudio === 'function') { try { window.__giStopDonToliverAudio(); } catch {} }
+          stopAstaAudio(false);
+          const voKey = BC_SLASH_VOICE_MAP[k] || 'asta-madada';
+          const clip = BC_VOICES[voKey] || BC_VOICES['asta-madada'];
+          if (clip) {
+            lastVoiceId = voKey;
+            const list = [];
+            if (clip.localKey && customAudioUrls[clip.localKey]) list.push(customAudioUrls[clip.localKey]);
+            const pin = getPinnedAstaClip(voKey);
+            if (pin) list.push(pin);
+            if (clip.localKey && localRepoAudio[clip.localKey]) list.push(clip.localPath);
+            if (clip.poolId) pickFromAstaPool(clip.poolId).forEach((u) => { if (!list.includes(u)) list.push(u); });
+            if (clip.urls) clip.urls.forEach((u) => { if (!list.includes(u)) list.push(u); });
+            const gen = voicePlayGen;
+            showVoToast(clip, 'Studio JP .wav');
+            playVoiceChain(list, 0, gen, clip, (usedUrl, a) => {
+              if (usedUrl && usedUrl.startsWith('assets/audio/asta/')) {
+                const fname = usedUrl.split('/').pop().replace(/^bt_Voice_235-\d+-/, '');
+                showVoToast(clip, (pin === usedUrl ? '★ Pinned · ' : 'Studio JP · ') + fname);
+              }
+              fireSakugaApex(a);
+              if (a) syncActiveSlashToAudio(a);
+            }, () => fireSakugaApex(null));
+            slashSubTimers.push(setTimeout(() => fireSakugaApex(null), 220));
+          } else {
+            fireSakugaApex(null);
+          }
+        } catch {
           fireSakugaApex(null);
         }
       } else {
-        // Called from playAstaVoice: short 160ms window to snap onto actual audio start, then sync live duration!
+        // Called from playAstaVoice: short 140ms window to snap onto actual audio start, then sync live duration!
         slashSubTimers.push(setTimeout(() => fireSakugaApex(null), 140));
       }
-
-      scheduleSlashClose(liveDur);
 
       if (pageEl && !rm) {
         pageEl.classList.remove('is-shaking');

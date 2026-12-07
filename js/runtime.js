@@ -250,7 +250,7 @@
   const initPg = root.getAttribute('data-init-page') || root.getAttribute('data-page') || 'genshin';
   const isRmBoot = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!isRmBoot && initPg !== 'genshin') {
-    setTimeout(() => {
+    const launchInitLoader = () => {
       let launched = false;
       try {
         if (initPg === 'dontoliver' && typeof window.__giPlayDonToliverLoader === 'function') {
@@ -263,19 +263,20 @@
           launched = Boolean(window.__giPlayAtlasLoader('ETHEREALMBER · SWISS COMMERCE ENGINE', null));
         }
       } catch {}
+      root.classList.remove('gi-boot-cover');
       if (!launched) {
         root.classList.remove('gi-veil-active');
-        root.classList.add('gi-stage-reveal');
-        setTimeout(() => root.classList.remove('gi-stage-reveal'), 900);
       }
       setTimeout(() => {
         if (!anyLoaderOpen() && root.classList.contains('gi-veil-active')) {
           root.classList.remove('gi-veil-active');
-          root.classList.add('gi-stage-reveal');
-          setTimeout(() => root.classList.remove('gi-stage-reveal'), 900);
         }
-      }, 2400);
-    }, 30);
+      }, 2200);
+    };
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(launchInitLoader);
+    else setTimeout(launchInitLoader, 0);
+  } else {
+    root.classList.remove('gi-boot-cover');
   }
 
   // Mobile Menu "Replay Current Page Intro" button
@@ -296,8 +297,9 @@
   [skWhisper, skCvs].forEach((el) => {
     if (!el) return;
     el.addEventListener('click', () => {
-      if (skCvs) skCvs.hidden = true;
+      if (skCvs) { skCvs.classList.remove('is-pre-shatter'); skCvs.hidden = true; }
       if (skWhisper) skWhisper.hidden = true;
+      if (typeof window.__giCleanupSkirkRift === 'function') { try { window.__giCleanupSkirkRift(); } catch {} }
       syncVeilState();
     });
   });
@@ -340,11 +342,12 @@
     try { if (typeof window.__giCleanupSkirkRift === 'function') window.__giCleanupSkirkRift(); } catch {}
     try { if (typeof window.__giCleanupAtlasLoader === 'function') window.__giCleanupAtlasLoader(); } catch {}
     try { if (typeof window.__giCleanupAstaLoader === 'function') window.__giCleanupAstaLoader(); } catch {}
+    try { if (typeof window.__giCleanupAstaSlash === 'function') window.__giCleanupAstaSlash(); } catch {}
     try { if (typeof window.__giCleanupDonToliverLoader === 'function') window.__giCleanupDonToliverLoader(); } catch {}
     try { if (typeof window.__giClearSakuga === 'function') window.__giClearSakuga(); } catch {}
 
     const r = document.documentElement;
-    r.classList.remove('is-loading', 'gi-veil-active', 'is-flipping');
+    r.classList.remove('is-loading', 'gi-veil-active', 'gi-boot-cover', 'is-flipping');
     if (document.body) {
       document.body.classList.remove('is-loading');
       document.body.style.overflow = '';
@@ -357,6 +360,7 @@
       'asta-rift-whisper',
       'asta-loader-veil',
       'bc-asta-loader',
+      'bc-slash-overlay',
       'dt-loader-veil',
       'atlas-loader-veil',
       'gi-sakuga-layer'

@@ -967,11 +967,10 @@
       ticksEl.innerHTML = '';
       const ticks = [
         ['2026-12-04', 'Dec 4'],
-        ['2026-12-13', 'Dec 13'],
-        ['2026-12-22', 'Dec 22'],
-        ['2026-12-31', 'Dec 31'],
-        ['2027-01-09', 'Jan 9'],
-        ['2027-01-18', 'Jan 18'],
+        ['2026-12-15', 'Dec 15'],
+        ['2026-12-25', 'Dec 25'],
+        ['2027-01-05', 'Jan 5'],
+        ['2027-01-15', 'Jan 15'],
         ['2027-01-26', 'Jan 26']
       ];
       ticks.forEach(([iso, label], ti) => {
@@ -12536,32 +12535,20 @@
       });
     });
 
-    // Open Full Build Sheet CTA
+    // Open Full Build Sheet CTA — opens Skirk's full Enka/Akasha popup modal RIGHT inside #skirk (never leaves #skirk!)
     const inspBtn = $('skirk-inspect-showcase');
     if (inspBtn) {
       inspBtn.addEventListener('click', () => {
-        const jumpToSheet = () => {
-          if (typeof window.__giSelectEnkaChar === 'function') {
-            try { window.__giSelectEnkaChar('Skirk'); } catch {}
-          }
-          const target = $('enka-showcase-wrap') || $('showcase');
-          if (target && target.scrollIntoView) {
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            if (target.classList) {
-              target.classList.remove('is-jump-highlight');
-              void target.offsetWidth;
-              target.classList.add('is-jump-highlight');
-              setTimeout(() => target.classList.remove('is-jump-highlight'), 1450);
-            }
-          }
-        };
-        if (typeof window.__giSwitchPage === 'function') {
-          window.__giSwitchPage('genshin', { scrollToTop: false, instant: true, skipTransition: true, sfx: false });
-          setTimeout(jumpToSheet, 45);
-        } else {
-          const gTab = $('ptab-genshin');
-          if (gTab) gTab.click();
-          setTimeout(jumpToSheet, 70);
+        if (typeof window.openGenshinCharScreen === 'function') {
+          try {
+            window.openGenshinCharScreen('Skirk', 'attributes');
+            return;
+          } catch {}
+        }
+        const modal = $('gi-char-screen');
+        if (modal) {
+          modal.hidden = false;
+          requestAnimationFrame(() => modal.classList.add('is-open'));
         }
       });
     }
