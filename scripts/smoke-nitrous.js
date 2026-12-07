@@ -228,5 +228,10 @@ if (!reg || reg.key !== 'nitrous') {
     }
   }
   if (mounted && typeof mounted.destroy === 'function') { try { mounted.destroy(); console.log('  ok  destroy() clean'); } catch (e) { console.warn(' FAIL destroy threw', e.message); bad++; } }
+
+  // Veil must be dismissed once the car path settles.
+  const veil = vp.querySelector('[data-n="car-veil"]');
+  console.log((veil ? '  ok  ' : ' FAIL ') + 'car loading veil rendered');
+  if (!veil) bad++;
   process.exit(bad ? 1 : 0);
 })();
