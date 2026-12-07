@@ -2505,6 +2505,22 @@
         countEl.hidden = true;
       }
 
+      // Guarantee the hero car is present before the countdown, even if the
+      // GLB is still streaming (empty rig) or failed to load entirely.
+      function ensureRaceCar() {
+        if (!playerRig) return;
+        if (playerRig.children.length) { playerRig.visible = true; return; }
+        if (!THREE) return;
+        if (!playerFallback) playerFallback = buildFallbackPorsche(THREE, false);
+        playerRig.clear();
+        playerRig.add(playerFallback.group);
+        playerWheels = playerFallback.wheels;
+        playerFlames = playerFallback.flames;
+        playerRig.visible = true;
+        const veil = viewport.querySelector('[data-n="car-veil"]');
+        if (veil) veil.classList.add('is-done');
+      }
+
       function startRace(skipBriefing = false) {
         mode = 'race';
         applyModeVisibility();
@@ -2522,6 +2538,7 @@
           scene.background = bgRaceCol;
           scene.fog.color.copy(fogRaceCol);
         }
+        ensureRaceCar();
         initBoostPads();
         initSongDiscs();
         spawnRivals();
