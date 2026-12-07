@@ -49,7 +49,7 @@ class Obj3D {
     this.matrixWorld = {};
     this.quaternion = { set() {}, copy() {} };
     this.up = vec3();
-    this.rotation = Object.assign(vec3(), { order: 'XYZ', set(x, y, z) { this.x = x; this.y = y; this.z = z; } });
+    this.rotation = Object.assign(vec3(), { order: 'XYZ' });
   }
   add(...o) { o.forEach((c) => { this.children.push(c); if (c) c.parent = this; }); return this; }
   remove(o) { const i = this.children.indexOf(o); if (i >= 0) this.children.splice(i, 1); return this; }
@@ -74,7 +74,11 @@ class Mesh extends Obj3D {
 }
 class Group extends Obj3D {}
 class Geo {
-  constructor(type) { this.type = type || 'BufferGeometry'; }
+  constructor(type) {
+    this.type = type || 'BufferGeometry';
+    this.attributes = { position: { needsUpdate: false, array: new Float32Array(0), count: 0 } };
+    this.index = null;
+  }
   rotateX() { return this; } rotateY() { return this; } rotateZ() { return this; }
   translate() { return this; } computeVertexNormals() { return this; }
   setAttribute() { return this; } setIndex() { return this; } dispose() {}
@@ -204,6 +208,25 @@ if (!reg || reg.key !== 'nitrous') {
   if (rig && rig.traverse) rig.traverse((o) => { if (o.isMesh && o.geometry && /BoxGeometry/.test(o.geometry.type || '')) boxes++; });
   console.log((boxes === 0 ? '  ok  ' : ' FAIL ') + 'no BoxGeometry on hero car rig (' + boxes + ')');
   if (boxes) bad++;
-  if (mounted && typeof mounted.destroy === 'function') { try { mounted.destroy(); } catch (e) { console.warn('destroy threw', e.message); } }
+  // Exercise the real race path: launch, count down, drive, then tear down.
+  if (mounted && typeof mounted.setMode === 'function') {
+    try {
+      mounted.setMode('race');
+      await new Promise((r) => setTimeout(r, 2600));
+      // Simulate holding throttle + boost for a chunk of the countdown/race.
+      const kd = new win.KeyboardEvent('keydown', { key: 'w', bubbles: true });
+      win.dispatchEvent(kd);
+      const ks = new win.KeyboardEvent('keydown', { key: ' ', bubbles: true });
+      win.dispatchEvent(ks);
+      await new Promise((r) => setTimeout(r, 900));
+      win.dispatchEvent(new win.KeyboardEvent('keyup', { key: 'w', bubbles: true }));
+      win.dispatchEvent(new win.KeyboardEvent('keyup', { key: ' ', bubbles: true }));
+      console.log('  ok  race mode ran without throwing');
+    } catch (err) {
+      console.error(' FAIL race mode threw\n', err);
+      bad++;
+    }
+  }
+  if (mounted && typeof mounted.destroy === 'function') { try { mounted.destroy(); console.log('  ok  destroy() clean'); } catch (e) { console.warn(' FAIL destroy threw', e.message); bad++; } }
   process.exit(bad ? 1 : 0);
 })();

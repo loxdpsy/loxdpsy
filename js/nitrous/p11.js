@@ -423,7 +423,7 @@
               playerWheels = applyWhiteNo19Materials(THREE, m);
               // Clean normalized template for the five highway rivals.
               cachedGlbTemplate = m.clone(true);
-              attachNo19Livery(holder);
+              attachNo19Livery(holder, m);
               // Upgrade any already-spawned highway rivals in place.
               rivals.forEach((rv, ri) => {
                 const upgraded = buildRivalCarFromGlb(ri);

@@ -5,24 +5,42 @@
       // Clean livery only. The 911 GLB keeps its own sculpted silhouette: we
       // paint number roundels with decals and NEVER bolt BoxGeometry wings,
       // struts, endplates or fins onto the model.
-      function attachNo19Livery(holder) {
+      //
+      // Positions are derived from the normalized model bounds (not hardcoded
+      // guesses) so the roundels land on the hood and both doors no matter how
+      // the GLB is authored. Everything is expressed in MODEL space; the
+      // caller's holder applies the final yaw.
+      function attachNo19Livery(holder, model) {
+        if (!holder) return;
         const roundelMat = new THREE.MeshBasicMaterial({
-          map: makeRoundelTex('19'), transparent: true, polygonOffset: true, polygonOffsetFactor: -2
+          map: makeRoundelTex('19'), transparent: true,
+          polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4,
+          depthWrite: false, side: THREE.DoubleSide
         });
-        // Hood + both doors. Positions are tuned for the normalized 4.45m car
-        // body; each decal is a thin plane sitting a few mm off the paint.
-        const spots = [
-          { pos: [0, 0.80, 1.24], rot: [-Math.PI / 2 + 0.10, 0, 0], size: 0.62 },   // hood
-          { pos: [0.90, 0.62, -0.10], rot: [0, Math.PI / 2, 0], size: 0.44 },       // right door
-          { pos: [-0.90, 0.62, -0.10], rot: [0, -Math.PI / 2, 0], size: 0.44 }      // left door
-        ];
-        spots.forEach((sp) => {
-          const d = new THREE.Mesh(new THREE.PlaneGeometry(sp.size, sp.size), roundelMat);
-          d.position.set(sp.pos[0], sp.pos[1], sp.pos[2]);
-          d.rotation.set(sp.rot[0], sp.rot[1], sp.rot[2]);
-          d.renderOrder = 2;
+        const box = new THREE.Box3().setFromObject(model || holder);
+        const size = box.getSize(new THREE.Vector3());
+        const min = box.min, max = box.max;
+        const W = Math.max(0.01, size.x);
+        const H = Math.max(0.01, size.y);
+        const L = Math.max(0.01, size.z);
+        const eps = Math.max(W, L) * 0.004;
+
+        const add = (geoSize, pos, rot, renderOrder) => {
+          const d = new THREE.Mesh(new THREE.PlaneGeometry(geoSize, geoSize), roundelMat);
+          d.position.set(pos[0], pos[1], pos[2]);
+          d.rotation.set(rot[0], rot[1], rot[2]);
+          d.renderOrder = renderOrder || 3;
           holder.add(d);
-        });
+          return d;
+        };
+
+        const hoodSize = W * 0.36;
+        // Hood: front deck (model +Z is the nose), lying almost flat.
+        add(hoodSize, [0, min.y + H * 0.60, max.z - L * 0.26], [-Math.PI / 2 + 0.10, 0, 0]);
+        // Doors: mid-body, facing outward on both sides.
+        const doorSize = W * 0.26;
+        add(doorSize, [W * 0.5 + eps, min.y + H * 0.50, L * 0.02], [0, Math.PI / 2, 0]);
+        add(doorSize, [-W * 0.5 - eps, min.y + H * 0.50, L * 0.02], [0, -Math.PI / 2, 0]);
       }
 
       // Back-compat alias for older hotfix snippets that call the old name.
