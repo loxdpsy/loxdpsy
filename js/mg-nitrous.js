@@ -1,5 +1,5 @@
 /* GENERATED FILE — do not edit by hand.
- * Source of truth: js/nitrous/p01..p16.js
+ * Source of truth: js/nitrous/p01..p20.js
  * Rebuild with: node scripts/build-nitrous-bundle.js
  * This bundle is only the offline fallback for js/mg-nitrous-entry.js.
  */
@@ -407,8 +407,51 @@
     return wheels;
   }
 
-  // Deterministic smooth winding road curvature function
+  // ── ROUTE ────────────────────────────────────────────────────────────────
+  // Four stages. Every stage is a short list of authored landmarks measured in
+  // metres from the start of that stage, so the world can be dressed without
+  // guessing where the player is:
+  //
+  //   start  … the launch gantry for the stage
+  //   tunnel … a bore you have to drive THROUGH (unavoidable, road-width)
+  //   gate   … the city name over the road
+  //   end    … hand-off to the next stage
+  //
+  // STAGE_LEN * 4 === TOTAL_DIST, so anything that already maps progress to
+  // distance (HUD, sectors, minimap, rival pacing) keeps working unchanged.
   const TOTAL_DIST = 4800; // meters (~54-60s thrilling race)
+  const STAGE_LEN = TOTAL_DIST / 4;
+  const ROUTE_STAGES = [
+    {
+      key: 'stuttgart', city: 'STUTTGART', tag: 'LAUNCH TUNNEL',
+      tunnel: { at: 40, len: 300, style: 'stuttgart' },
+      skyline: 'industrial', accent: '#d4d4d0'
+    },
+    {
+      key: 'houston', city: 'HOUSTON', tag: 'SHIP CHANNEL BORE',
+      tunnel: { at: 380, len: 360, style: 'houston' },
+      skyline: 'refinery', accent: '#7c3aed'
+    },
+    {
+      key: 'newyork', city: 'NEW YORK', tag: 'HUDSON TUNNEL',
+      tunnel: { at: 700, len: 420, style: 'newyork' },
+      skyline: 'midtown', accent: '#38bdf8'
+    },
+    {
+      key: 'losangeles', city: 'LOS ANGELES', tag: 'HARBOR FREEWAY',
+      tunnel: { at: 640, len: 380, style: 'losangeles' },
+      skyline: 'palm', accent: '#f59e0b'
+    }
+  ];
+  // Absolute Z of a stage landmark (stage index 0..3).
+  function stageZ(stageIdx, offset) {
+    return stageIdx * STAGE_LEN + offset;
+  }
+  // Which stage the player is in, from absolute distance travelled.
+  function stageAt(z) {
+    return Math.max(0, Math.min(3, Math.floor(z / STAGE_LEN)));
+  }
+
   function curveAt(z) {
     return (
       Math.sin(z * 0.0021) * 2.1 +
@@ -1241,6 +1284,11 @@
       let camMode = 0; // 0 = CHASE, 1 = LOW, 2 = HOOD
       const CAM_LABELS = ['CHASE', 'LOW', 'HOOD'];
       let slipstreaming = false;
+      // Atmosphere bookkeeping: only re-apply fog/exposure when the stage or the
+      // inside-a-bore state changes (see updateHighwayGeometry in p15).
+      let stageIdxNow = 0;
+      let lastAtmoStage = -1;
+      let lastInsideTunnel = null;
 
       // High-res offscreen CanvasTexture helper for crisp No. 19 Le Mans roundels & NITROUS banners
       function makeRoundelTex(numText = '19') {
@@ -1282,45 +1330,18 @@
         tex.colorSpace = THREE.SRGBColorSpace;
         return tex;
       }
-      // Clean livery only. The 911 GLB keeps its own sculpted silhouette: we
-      // paint number roundels with decals and NEVER bolt BoxGeometry wings,
-      // struts, endplates or fins onto the model.
+      // ── LIVERY: intentionally empty ──────────────────────────────────────
+      // These used to be three flat PlaneGeometry "roundels" floating a few mm
+      // off the bodywork. On the 911's curved panels they read exactly like the
+      // problem they were meant to solve: a big "19" pasted on top of the car,
+      // hovering off the hood and both doors, and sliding out of alignment the
+      // moment the camera moves. They are gone.
       //
-      // Positions are derived from the normalized model bounds (not hardcoded
-      // guesses) so the roundels land on the hood and both doors no matter how
-      // the GLB is authored. Everything is expressed in MODEL space; the
-      // caller's holder applies the final yaw.
+      // The model's own material set is untouched (applyWhiteNo19Materials in
+      // p01 only re-paints by material name), so the silhouette, shut lines and
+      // trim all stay exactly as authored. No aero is bolted on either.
       function attachNo19Livery(holder, model) {
-        if (!holder) return;
-        const roundelMat = new THREE.MeshBasicMaterial({
-          map: makeRoundelTex('19'), transparent: true,
-          polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4,
-          depthWrite: false, side: THREE.DoubleSide
-        });
-        const box = new THREE.Box3().setFromObject(model || holder);
-        const size = box.getSize(new THREE.Vector3());
-        const min = box.min, max = box.max;
-        const W = Math.max(0.01, size.x);
-        const H = Math.max(0.01, size.y);
-        const L = Math.max(0.01, size.z);
-        const eps = Math.max(W, L) * 0.004;
-
-        const add = (geoSize, pos, rot, renderOrder) => {
-          const d = new THREE.Mesh(new THREE.PlaneGeometry(geoSize, geoSize), roundelMat);
-          d.position.set(pos[0], pos[1], pos[2]);
-          d.rotation.set(rot[0], rot[1], rot[2]);
-          d.renderOrder = renderOrder || 3;
-          holder.add(d);
-          return d;
-        };
-
-        const hoodSize = W * 0.36;
-        // Hood: front deck (model +Z is the nose), lying almost flat.
-        add(hoodSize, [0, min.y + H * 0.60, max.z - L * 0.26], [-Math.PI / 2 + 0.10, 0, 0]);
-        // Doors: mid-body, facing outward on both sides.
-        const doorSize = W * 0.26;
-        add(doorSize, [W * 0.5 + eps, min.y + H * 0.50, L * 0.02], [0, Math.PI / 2, 0]);
-        add(doorSize, [-W * 0.5 - eps, min.y + H * 0.50, L * 0.02], [0, -Math.PI / 2, 0]);
+        return holder;
       }
 
       // Back-compat alias for older hotfix snippets that call the old name.
@@ -1405,6 +1426,23 @@
         rimLight.position.set(-10, 8, -14);
         scene.add(rimLight);
 
+        // Expose the rig so the race can re-balance it per city (p20). The
+        // garage keeps the studio values; only the highway swaps atmosphere.
+        // Ceiling bounce: one broad downward key that stands in for the light
+        // coming back off the slab in p17. Without it the car's roof and the
+        // tops of the props sat in dead shadow while the floor was bright,
+        // which is what made the bay read flat.
+        const bounceLight = new THREE.DirectionalLight(0xffffff, 0.42);
+        bounceLight.position.set(0, 18, 2.5);
+        bounceLight.target.position.set(0, 0, 0);
+        scene.add(bounceLight, bounceLight.target);
+
+        const studioLights = {
+          hemi: scene.children.find((o) => o.isHemisphereLight) || null,
+          key: keyLight, fill: fillLight, rim: rimLight, bounce: bounceLight
+        };
+        window.__nitrousLights = studioLights;
+
         dummy = new THREE.Object3D();
 
         // ── BRIGHT ARCHITECTURAL WHITE GARAGE STUDIO (PR #64 original 3D geometry) ──
@@ -1428,10 +1466,12 @@
           garageGroup.add(lz);
         }
 
-        // Matte-white gallery back wall with embossed NITROUS wordmark
+        // NITROUS wordmark wall. It used to be a free-standing 24m slab at
+        // z=-9.2 floating in an open studio; with the bay closed in (p17) it is
+        // now a panelled feature wall hung on the real back wall instead.
         const wallMat = new THREE.MeshStandardMaterial({ color: 0xeeeeea, roughness: 0.88, metalness: 0.02 });
-        const backWall = new THREE.Mesh(new THREE.BoxGeometry(24, 8.2, 0.4), wallMat);
-        backWall.position.set(0, 4.1, -9.2);
+        const backWall = new THREE.Mesh(new THREE.BoxGeometry(15.6, 5.6, 0.24), wallMat);
+        backWall.position.set(0, 3.6, -15.62);
         garageGroup.add(backWall);
 
         const signCv = document.createElement('canvas');
@@ -1445,7 +1485,7 @@
         sg.fillText('STUTTGART  ·  ENGINEERED ON THE ROAD', 512, 204);
         const signTex = new THREE.CanvasTexture(signCv);
         const signMesh = new THREE.Mesh(new THREE.PlaneGeometry(11.4, 2.85), new THREE.MeshBasicMaterial({ map: signTex }));
-        signMesh.position.set(0, 4.35, -8.96);
+        signMesh.position.set(0, 3.85, -15.48);
         garageGroup.add(signMesh);
 
         // 3 tall glass vitrine collection cases (right wall — COLLECTION preset!)
@@ -1454,7 +1494,7 @@
         const frameMat = new THREE.MeshStandardMaterial({ color: 0x1a1a1c, roughness: 0.35, metalness: 0.7 });
         [-2.2, 0.2, 2.6].forEach((vz, vi) => {
           const vit = new THREE.Group();
-          vit.position.set(6.4, 0, vz - 1.2);
+          vit.position.set(6.9, 0, vz - 1.2);
           const base = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.9, 1.15), pedMat);
           base.position.y = 0.45; vit.add(base);
           const cap = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.08, 1.18), frameMat);
@@ -1534,6 +1574,12 @@
         turntable.add(garageBeams);
         garageGroup.add(turntable);
 
+        // Enclosed bay shell + pit-lane dressing (p17/p18). The old studio
+        // was one flat disc and a single back wall, which read as fog above
+        // the car; these two builders close the room in.
+        buildGarageShell(THREE, garageGroup, { radius: 16.5 });
+        buildGarageDressing(THREE, garageGroup, { radius: 16.5 });
+
         // ── REAL CC0 GLB PROPS AROUND THE TURNTABLE ───────────────────────
         // Loaded from assets/models/props/ via the catalog in
         // js/mg-nitrous-props.js. Positions sit on a ~5.9m radius so nothing
@@ -1544,6 +1590,9 @@
         window.__nitrousPropRoot = propRoot;
 
         // [catalog id, x, z, target height (m), yaw]
+        // The ring is wider now that the bay is a closed room: the inner radius
+        // stays clear of the turntable (r 3.65) and the outer edge stops short
+        // of the walls/mezzanine from p17.
         const GARAGE_PROP_PLAN = [
           ['bookshelf', -6.10, -3.40, 2.30,  0.55],
           ['couch',     -5.55,  3.90, 0.95, -2.35],
@@ -1552,7 +1601,16 @@
           ['plant',      6.30, -2.60, 1.80,  0.90],
           ['lamp',       7.20,  0.60, 1.90,  0.00],
           ['shelf',     -7.40,  0.20, 2.05,  1.30],
-          ['chair',      3.30, -5.90, 1.02, -0.80]
+          ['chair',      3.30, -5.90, 1.02, -0.80],
+          // second pass: the things that make it a working bay
+          ['block',     -9.60, -7.20, 3.20,  0.62],
+          ['planter',   -9.10,  6.80, 0.80,  0.30],
+          ['planter',    9.10,  6.80, 0.80, -0.30],
+          ['planter',   -9.10, -9.10, 0.80,  0.10],
+          ['pitpad',     0.00, 11.40, 0.06,  0.00],
+          ['shelf',      8.90, -6.10, 2.05, -1.10],
+          ['table',     -4.20, -8.40, 0.76,  0.20],
+          ['chair',     -5.60, -8.10, 1.02,  1.90]
         ];
 
         function placeGarageProp(base, x, z, height, yaw) {
@@ -1638,7 +1696,7 @@
         );
         for (let i = 0; i < 6; i++) {
           const a = (i / 6) * Math.PI * 2 + 0.3;
-          dummy.position.set(Math.cos(a) * 11.5, 4.75, Math.sin(a) * 11.5);
+          dummy.position.set(Math.cos(a) * 12.6, 4.75, Math.sin(a) * 12.6);
           dummy.rotation.set(0, 0, 0);
           dummy.scale.set(1, 1, 1);
           dummy.updateMatrix();
@@ -1647,13 +1705,9 @@
         colInst.instanceMatrix.needsUpdate = true;
         garageGroup.add(colInst);
 
-        // Curved light architectural concrete gallery perimeter wall
-        const wall = new THREE.Mesh(
-          new THREE.CylinderGeometry(16.5, 16.5, 10, 36, 1, true),
-          new THREE.MeshStandardMaterial({ color: 0xe6e6e2, roughness: 0.9, side: THREE.BackSide })
-        );
-        wall.position.y = 5;
-        garageGroup.add(wall);
+        // The old open cyclorama cylinder is gone: p17 builds real walls with a
+        // shutter and an office, and a backside-only cylinder inside them just
+        // z-fought the panelling.
 
         scene.add(garageGroup);
 
@@ -1802,46 +1856,55 @@
         }
 
         // 16-Track collectible glowing metallic white N-DISC song pickups (reused pool of 8!)
+        // Photographed N-DISC face. assets/models/props/ndisc-coin.png is a
+        // cut-out of the real shop disc; we load it once, keep the alpha, and
+        // mirror it on the back of the cylinder so the pickup still reads as a
+        // coin from behind. Everything else (rim, halo, spin) is geometry, so
+        // the coin no longer depends on a flat data-URL illustration.
         const makeDiscTex = () => {
-          // Prefer shared coin data-URL (js/mg-nitrous-coin.js); fallback to drawn disc
-          const coinSrc = (typeof window !== 'undefined' && window.__NITROUS_COIN_DATAURL) || COIN_DATAURL || '';
-          if (coinSrc) {
-            const tex = new THREE.TextureLoader().load(coinSrc);
-            tex.colorSpace = THREE.SRGBColorSpace;
-            return tex;
-          }
-          const cv = document.createElement('canvas');
-          cv.width = 128; cv.height = 128;
-          const c = cv.getContext('2d');
-          c.fillStyle = '#c8c8cc';
-          c.beginPath(); c.arc(64, 64, 62, 0, Math.PI * 2); c.fill();
-          c.fillStyle = '#9a9aa0';
-          c.beginPath(); c.arc(64, 64, 48, 0, Math.PI * 2); c.fill();
-          c.fillStyle = '#2a2a2e';
-          c.beginPath(); c.arc(64, 64, 22, 0, Math.PI * 2); c.fill();
-          c.fillStyle = '#e8c84a';
-          c.beginPath(); c.arc(64, 64, 16, 0, Math.PI * 2); c.fill();
-          const tex = new THREE.CanvasTexture(cv);
+          const pngRel = (window.__NITROUS_COIN_PNG) || 'assets/models/props/ndisc-coin.png';
+          const pngUrl = new URL(pngRel, document.baseURI || location.href).href;
+          const tex = new THREE.TextureLoader().load(pngUrl);
           tex.colorSpace = THREE.SRGBColorSpace;
+          tex.anisotropy = 8;
+          tex.center.set(0.5, 0.5);
+          // The cut-out is a top-down photo: the white card sits around 4
+          // o'clock. Rotating the UVs a quarter turn puts the printed face
+          // upright when the coin hangs on the road.
+          tex.rotation = -Math.PI / 2;
           return tex;
         };
-        const discRimGeo = new THREE.TorusGeometry(0.92, 0.08, 8, 22);
-        const discRimMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-        const discFaceGeo = new THREE.CylinderGeometry(0.86, 0.86, 0.14, 22);
+        // The face is a thin cylinder; the PNG is mapped on to it, so the
+        // printed disc shows on both flat sides while the 0.14m edge stays
+        // brushed metal. A torus gives it the machined lip a coin needs when it
+        // spins edge-on to the camera.
+        const discFaceGeo = new THREE.CylinderGeometry(0.88, 0.88, 0.13, 32);
         discFaceGeo.rotateX(Math.PI / 2);
-        const discFaceMat = new THREE.MeshBasicMaterial({ map: makeDiscTex() });
-        const discGlowGeo = new THREE.RingGeometry(0.95, 1.45, 22);
+        const discFaceMat = new THREE.MeshStandardMaterial({
+          map: makeDiscTex(), color: 0xffffff, roughness: 0.28, metalness: 0.62,
+          transparent: true, alphaTest: 0.04, side: THREE.DoubleSide
+        });
+        const discRimGeo = new THREE.TorusGeometry(0.88, 0.075, 8, 32);
+        const discRimMat = new THREE.MeshStandardMaterial({
+          color: 0x9aa1a8, roughness: 0.3, metalness: 0.9, emissive: 0x14161a
+        });
+        // Cool ground halo stays, but softer: the coin itself is now the light.
+        const discGlowGeo = new THREE.RingGeometry(0.95, 1.5, 24);
         discGlowGeo.rotateX(-Math.PI / 2);
-        const discGlowMat = new THREE.MeshBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.42, side: THREE.DoubleSide });
+        const discGlowMat = new THREE.MeshBasicMaterial({
+          color: 0x9fd8ff, transparent: true, opacity: 0.3, side: THREE.DoubleSide, depthWrite: false
+        });
         for (let i = 0; i < 8; i++) {
           const dg = new THREE.Group();
           const spin = new THREE.Group();
           spin.add(new THREE.Mesh(discFaceGeo, discFaceMat), new THREE.Mesh(discRimGeo, discRimMat));
-          spin.position.y = 1.25;
+          spin.position.y = 1.12;
           const halo = new THREE.Mesh(discGlowGeo, discGlowMat);
           halo.position.y = 0.04;
           dg.add(spin, halo);
-          dg.userData = { spin };
+          // `spinYaw` gives every pickup its own phase so the eight on screen
+          // never flip in lockstep; `bob` is the hover offset.
+          dg.userData = { spin, spinYaw: Math.random() * Math.PI * 2 };
           dg.visible = false;
           raceGroup.add(dg);
           discMeshes.push(dg);
@@ -2011,6 +2074,20 @@
           });
         }
         layoutRouteDressing();
+
+        // ── STAGE TUNNELS ─────────────────────────────────────────────────
+        // One real bore per city (p19). Before this the only tunnel was the
+        // 85m launch mouth, so "NEW YORK TUNNEL RUN" happened in open fog.
+        const stageTunnels = buildStageTunnels(THREE, raceGroup, { roadHalf: ROAD_HALF });
+        raceGroup.userData.stageTunnels = stageTunnels;
+
+        // ── PER-CITY SKYLINES ─────────────────────────────────────────────
+        // Four dressing sets (p20) instead of one shared tree/building pass, so
+        // Houston reads as refinery towers, New York as a midtown canyon, LA as
+        // low blocks and palms.
+        const skyLoader = (threeKit && threeKit.GLTFLoader) ? new threeKit.GLTFLoader() : null;
+        const stageSkylines = skyLoader ? buildStageSkylines(THREE, raceGroup, skyLoader) : {};
+        raceGroup.userData.stageSkylines = stageSkylines;
 
         // ── SINGLE HERO PLAYER CAR (No. 19 Porsche 911!) ──────────────────
         // playerRig exists immediately but stays EMPTY and invisible until the
@@ -2334,12 +2411,6 @@
 
         // Carbon swan-neck rear GT/LMP endurance wing
         poly([[-114, 50, -45], [-92, 48, -45], [-92, 48, 45], [-114, 50, 45]], '#0d1017', 'rgba(255,255,255,0.75)', 1.1);
-        // Subtle "19" endurance number stamp near center roof/hood
-        const [nx, ny] = proj(74, 30, 0);
-        c.fillStyle = '#090b10';
-        c.font = '900 11px monospace';
-        c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillText('19', nx, ny);
       }
 
       function initBoostPads() {
@@ -2476,6 +2547,18 @@
           scene.background = isGarage ? bgGarageCol : bgRaceCol;
           scene.fog.color.copy(isGarage ? fogGarageCol : fogRaceCol);
           scene.fog.density = isGarage ? 0.011 : 0.0085;
+          // The bay has its own lighting; the highway overrides it per city in
+          // p20. Restore the studio rig on the way back so the turntable is not
+          // left lit like a night freeway.
+          if (isGarage && window.__nitrousLights) {
+            const L = window.__nitrousLights;
+            if (L.hemi) L.hemi.intensity = 1.45;
+            if (L.key) L.key.intensity = 1.75;
+            if (L.fill) L.fill.intensity = 0.55;
+            if (L.rim) L.rim.intensity = 0.85;
+            if (L.bounce) L.bounce.intensity = 0.42;
+            if (renderer) renderer.toneMappingExposure = 1.24;
+          }
           if (garageGroup) garageGroup.visible = isGarage;
           if (raceGroup) raceGroup.visible = !isGarage;
           if (playerRig) {
@@ -2975,6 +3058,7 @@
           if (lt.visible) lt.position.z = playerZ;
         }
         const baseCurve = curveAt(playerZ);
+        stageIdxNow = stageAt(playerZ);
         let accX = 0;
         const stepOff = playerZ % SEG_LEN;
         const offsets = new Float32Array(ROAD_SEGS + 1);
@@ -3086,8 +3170,13 @@
             dg.visible = true;
             dg.position.set(curveOffset(dz) + sd.x, 0, -dz);
             if (dg.userData && dg.userData.spin) {
-              dg.userData.spin.rotation.y = elapsed * 2.8 + i * 0.7;
-              dg.userData.spin.position.y = 1.2 + Math.sin(elapsed * 3.6 + i) * 0.18;
+              // Continuous coin turnover: ~1.7 revolutions/sec, each pickup
+              // offset by its own phase so they do not mirror each other.
+              const yaw = (dg.userData.spinYaw || 0) + elapsed * 10.7;
+              dg.userData.spin.rotation.y = yaw;
+              // A touch of bank so the face catches the keylight as it turns.
+              dg.userData.spin.rotation.x = Math.sin(yaw * 0.5 + i) * 0.10;
+              dg.userData.spin.position.y = 1.12 + Math.sin(elapsed * 3.6 + i) * 0.16;
             }
           }
         }
@@ -3107,6 +3196,36 @@
           gg.visible = dz > -14 && dz < 260;
           if (gg.visible) gg.position.set(curveOffset(dz), 0, -dz);
         });
+
+        // Stage tunnels (p19). Each bore is authored in absolute metres, so it
+        // stays put in the world and only the nearest one is visible. The
+        // curve offset is applied to the whole group so the bore follows the
+        // road bend instead of sitting on a straight axis.
+        const tuns = (raceGroup && raceGroup.userData && raceGroup.userData.stageTunnels) || [];
+        let insideTunnel = false;
+        if (tuns.length) {
+          updateStageTunnels(tuns, playerZ);
+          for (let i = 0; i < tuns.length; i++) {
+            const g = tuns[i];
+            if (!g.visible) continue;
+            if (g.userData.inside) insideTunnel = true;
+            g.position.x = curveOffset(g.userData.zStart - playerZ);
+          }
+        }
+
+        // Per-city skyline + atmosphere (p20). Both are cheap: the skyline is a
+        // visibility flag over pre-built sets, and applyStageAtmosphere only
+        // writes scalars. Only re-apply when the stage or the tunnel state
+        // actually changes so nothing churns per frame.
+        const skylines = (raceGroup && raceGroup.userData && raceGroup.userData.stageSkylines) || null;
+        if (skylines) updateStageSkylines(skylines, stageIdxNow, playerZ, curveOffset);
+        if (mode !== 'garage' && (stageIdxNow !== lastAtmoStage || insideTunnel !== lastInsideTunnel)) {
+          lastAtmoStage = stageIdxNow;
+          lastInsideTunnel = insideTunnel;
+          if (window.__nitrousLights) {
+            applyStageAtmosphere(THREE, scene, renderer, stageIdxNow, window.__nitrousLights, insideTunnel);
+          }
+        }
 
         // Repeat roadside dressing along the lane (GLB trees / buildings once
         // loaded; instanced box stands-in only until then).
@@ -3584,4 +3703,713 @@
       };
     }
   });
+
+      // ── GARAGE ARCHITECTURE ─────────────────────────────────────────────
+      // p10 built the studio as a flat white disc with one back wall. This
+      // block turns it into an actual enclosed bay: four structural walls with
+      // a roller shutter and a glazed office, an exposed-truss ceiling with
+      // strip lighting, and a parts mezzanine. Everything is boxes/planes and
+      // InstancedMeshes so the whole shell stays inside a couple of draw
+      // calls; the photographed props still do the storytelling.
+      function buildGarageShell(THREE, garageGroup, opts) {
+        const R = (opts && opts.radius) || 16.5;
+        const grp = new THREE.Group();
+        grp.name = 'nitrous-garage-shell';
+
+        const concrete = new THREE.MeshStandardMaterial({ color: 0xdededa, roughness: 0.9, metalness: 0.03 });
+        const concreteDark = new THREE.MeshStandardMaterial({ color: 0xb9b9b3, roughness: 0.94, metalness: 0.02 });
+        const steel = new THREE.MeshStandardMaterial({ color: 0x2a2d33, roughness: 0.42, metalness: 0.82 });
+        const paintLine = new THREE.MeshStandardMaterial({ color: 0x1b1d22, roughness: 0.7, metalness: 0.1 });
+
+        // ── perimeter walls ────────────────────────────────────────────────
+        // Four walls pulled in from the old radius so the bay reads as a room
+        // instead of a cyclorama. Front wall is split to leave a shutter bay.
+        const H = 9.0;
+        const half = R - 0.6;
+        const addWall = (w, h, d, x, y, z, ry, mat) => {
+          const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat || concrete);
+          m.position.set(x, y, z);
+          if (ry) m.rotation.y = ry;
+          m.castShadow = false;
+          m.receiveShadow = true;
+          grp.add(m);
+          return m;
+        };
+        // back (−Z), left (−X), right (+X)
+        addWall(half * 2, H, 0.5, 0, H / 2, -half);
+        addWall(0.5, H, half * 2, -half, H / 2, 0);
+        addWall(0.5, H, half * 2, half, H / 2, 0);
+        // front (+Z): two piers flanking a 9.2m roller-shutter opening
+        const shutW = 9.2;
+        const pier = (half * 2 - shutW) / 2;
+        addWall(pier, H, 0.5, -(shutW / 2 + pier / 2), H / 2, half);
+        addWall(pier, H, 0.5, shutW / 2 + pier / 2, H / 2, half);
+        addWall(shutW, H - 5.4, 0.5, 0, 5.4 + (H - 5.4) / 2, half);
+
+        // Skirting + a painted datum line, the cheapest way to give the walls
+        // scale. Two instanced boxes each, all four walls.
+        const skirtGeo = new THREE.BoxGeometry(1, 0.34, 0.06);
+        const skirt = new THREE.InstancedMesh(skirtGeo, paintLine, 8);
+        const datum = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.055, 0.05), new THREE.MeshStandardMaterial({ color: 0x6f7076, roughness: 0.8 }), 8);
+        const dm = new THREE.Object3D();
+        const runs = [
+          { len: half * 2, x: 0, z: -half + 0.26, ry: 0 },
+          { len: half * 2, x: 0, z: half - 0.26, ry: 0 },
+          { len: half * 2, x: -half + 0.26, z: 0, ry: Math.PI / 2 },
+          { len: half * 2, x: half - 0.26, z: 0, ry: Math.PI / 2 }
+        ];
+        let si = 0;
+        runs.forEach((r) => {
+          [0.17, 1.28].forEach((yy, k) => {
+            dm.position.set(r.x, yy, r.z);
+            dm.rotation.set(0, r.ry, 0);
+            dm.scale.set(r.len, 1, 1);
+            dm.updateMatrix();
+            (k === 0 ? skirt : datum).setMatrixAt(si++, dm.matrix);
+          });
+        });
+        skirt.instanceMatrix.needsUpdate = true;
+        datum.instanceMatrix.needsUpdate = true;
+        skirt.castShadow = false;
+        grp.add(skirt, datum);
+
+        // ── roller shutter ─────────────────────────────────────────────────
+        // Closed shutter with horizontal slats, so the garage feels like a
+        // night-time lock-up rather than an open set.
+        const shutterGrp = new THREE.Group();
+        shutterGrp.position.set(0, 0, half - 0.16);
+        const slatMat = new THREE.MeshStandardMaterial({ color: 0xc9cac6, roughness: 0.62, metalness: 0.34 });
+        const slatGeo = new THREE.BoxGeometry(shutW - 0.35, 0.24, 0.1);
+        const slats = new THREE.InstancedMesh(slatGeo, slatMat, 22);
+        for (let i = 0; i < 22; i++) {
+          dm.position.set(0, 0.32 + i * 0.245, 0);
+          dm.rotation.set(0, 0, 0);
+          dm.scale.set(1, 1, 1);
+          dm.updateMatrix();
+          slats.setMatrixAt(i, dm.matrix);
+        }
+        slats.instanceMatrix.needsUpdate = true;
+        shutterGrp.add(slats);
+        // Shutter guides + head box
+        [-1, 1].forEach((s) => {
+          const g = new THREE.Mesh(new THREE.BoxGeometry(0.16, 5.5, 0.28), steel);
+          g.position.set(s * (shutW / 2 - 0.1), 2.75, 0);
+          shutterGrp.add(g);
+        });
+        const head = new THREE.Mesh(new THREE.BoxGeometry(shutW + 0.1, 0.5, 0.42), steel);
+        head.position.set(0, 5.72, 0);
+        shutterGrp.add(head);
+        grp.add(shutterGrp);
+
+        // Shutter notice plate (same canvas pipeline as the wall sign)
+        const bCv = document.createElement('canvas');
+        bCv.width = 512; bCv.height = 128;
+        const bg2 = bCv.getContext('2d');
+        bg2.fillStyle = '#e8e8e4'; bg2.fillRect(0, 0, 512, 128);
+        bg2.strokeStyle = '#1a1a1a'; bg2.lineWidth = 6; bg2.strokeRect(3, 3, 506, 122);
+        bg2.fillStyle = '#1a1a1a'; bg2.font = '900 40px "Arial Black", sans-serif';
+        bg2.textAlign = 'center'; bg2.fillText('BAY 19', 256, 56);
+        bg2.font = '700 22px ui-monospace, monospace';
+        bg2.fillText('NITROUS · DO NOT BLOCK', 256, 96);
+        const bTex = new THREE.CanvasTexture(bCv);
+        bTex.colorSpace = THREE.SRGBColorSpace;
+        const plate = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 0.85), new THREE.MeshBasicMaterial({ map: bTex }));
+        plate.position.set(0, 4.15, shutterGrp.position.z - 0.08);
+        plate.rotation.y = Math.PI;
+        grp.add(plate);
+
+        // ── glazed office wall on the right ────────────────────────────────
+        // A lit managerial office behind glass: frames + warm interior glow.
+        const office = new THREE.Group();
+        office.position.set(half - 0.3, 0, -3.2);
+        const officeGlow = new THREE.Mesh(
+          new THREE.PlaneGeometry(9.4, 3.5),
+          new THREE.MeshBasicMaterial({ color: 0xfff1d6 })
+        );
+        officeGlow.position.set(0, 2.5, -0.2);
+        officeGlow.rotation.y = -Math.PI / 2;
+        office.add(officeGlow);
+        const glassMat = new THREE.MeshStandardMaterial({
+          color: 0xdbe6ef, transparent: true, opacity: 0.26, roughness: 0.06, metalness: 0.5
+        });
+        const pane = new THREE.Mesh(new THREE.PlaneGeometry(9.4, 3.5), glassMat);
+        pane.position.set(0, 2.5, 0.04);
+        pane.rotation.y = -Math.PI / 2;
+        office.add(pane);
+        // Mullions
+        const mull = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 3.6, 0.12), steel, 8);
+        for (let i = 0; i < 8; i++) {
+          dm.position.set(0, 2.5, -4.5 + (i * 9.0) / 7);
+          dm.rotation.set(0, 0, 0);
+          dm.scale.set(1, 1, 1);
+          dm.updateMatrix();
+          mull.setMatrixAt(i, dm.matrix);
+        }
+        mull.instanceMatrix.needsUpdate = true;
+        office.add(mull);
+        [-1, 1].forEach((s) => {
+          const rail = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.12, 9.4), steel);
+          rail.position.set(0, 2.5 + s * 1.78, 0);
+          office.add(rail);
+        });
+        grp.add(office);
+
+        // ── ceiling ────────────────────────────────────────────────────────
+        // Slab + exposed trusses + strip lights. The old build had no ceiling,
+        // so the white void above the car read as fog rather than a roof.
+        const slab = new THREE.Mesh(new THREE.BoxGeometry(half * 2, 0.4, half * 2), concreteDark);
+        slab.position.set(0, H + 0.2, 0);
+        grp.add(slab);
+
+        const trussMat = new THREE.MeshStandardMaterial({ color: 0x4a4e56, roughness: 0.5, metalness: 0.7 });
+        const trusses = new THREE.InstancedMesh(new THREE.BoxGeometry(half * 2 - 0.4, 0.22, 0.22), trussMat, 9);
+        for (let i = 0; i < 9; i++) {
+          dm.position.set(0, H - 0.42, -half + 1.2 + i * ((half * 2 - 2.4) / 8));
+          dm.rotation.set(0, 0, 0);
+          dm.scale.set(1, 1, 1);
+          dm.updateMatrix();
+          trusses.setMatrixAt(i, dm.matrix);
+        }
+        trusses.instanceMatrix.needsUpdate = true;
+        grp.add(trusses);
+
+        // Continuous LED strip lights hung under the trusses (emissive, no
+        // runtime cost) — these are what actually lift the paint highlights.
+        const ledMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        const leds = new THREE.InstancedMesh(new THREE.BoxGeometry(half * 1.7, 0.07, 0.16), ledMat, 6);
+        for (let i = 0; i < 6; i++) {
+          dm.position.set(0, H - 0.62, -half + 2.6 + i * ((half * 2 - 5.2) / 5));
+          dm.rotation.set(0, 0, 0);
+          dm.scale.set(1, 1, 1);
+          dm.updateMatrix();
+          leds.setMatrixAt(i, dm.matrix);
+        }
+        leds.instanceMatrix.needsUpdate = true;
+        grp.add(leds);
+
+        // ── parts mezzanine over the back-left corner ──────────────────────
+        const mez = new THREE.Group();
+        mez.position.set(-half + 1.0, 0, -half + 1.0);
+        const deck = new THREE.Mesh(new THREE.BoxGeometry(9.0, 0.28, 6.4), concreteDark);
+        deck.position.set(4.5, 4.1, 3.2);
+        mez.add(deck);
+        const railMat = new THREE.MeshStandardMaterial({ color: 0xf0c419, roughness: 0.6, metalness: 0.3 });
+        const railGeo = new THREE.BoxGeometry(9.0, 0.07, 0.07);
+        [4.24, 4.68].forEach((yy) => {
+          const r1 = new THREE.Mesh(railGeo, railMat);
+          r1.position.set(4.5, yy, 6.34);
+          mez.add(r1);
+        });
+        const posts = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.045, 0.045, 1.05, 8), railMat, 9);
+        for (let i = 0; i < 9; i++) {
+          dm.position.set(0.2 + i * 1.075, 4.62, 6.34);
+          dm.rotation.set(0, 0, 0);
+          dm.scale.set(1, 1, 1);
+          dm.updateMatrix();
+          posts.setMatrixAt(i, dm.matrix);
+        }
+        posts.instanceMatrix.needsUpdate = true;
+        mez.add(posts);
+        // Support legs
+        [[0.3, 0.3], [8.7, 0.3], [0.3, 6.2], [8.7, 6.2]].forEach(([px, pz]) => {
+          const leg = new THREE.Mesh(new THREE.BoxGeometry(0.22, 4.1, 0.22), steel);
+          leg.position.set(px, 2.05, pz);
+          mez.add(leg);
+        });
+        grp.add(mez);
+
+        // Real light sources for the fixtures above. Two ceiling points plus a
+        // warm office spill; kept to 3 lights so the per-material cost stays
+        // negligible next to the existing key/fill/rim rig.
+        const ceilA = new THREE.PointLight(0xffffff, 22, 26, 2);
+        ceilA.position.set(-4.5, H - 1.1, 1.5);
+        const ceilB = new THREE.PointLight(0xffffff, 18, 24, 2);
+        ceilB.position.set(5.0, H - 1.1, -3.0);
+        const officeSpill = new THREE.PointLight(0xffe7c2, 12, 18, 2);
+        officeSpill.position.set(half - 1.6, 2.6, -3.2);
+        grp.add(ceilA, ceilB, officeSpill);
+        grp.userData.lights = { ceilA, ceilB, officeSpill };
+
+        garageGroup.add(grp);
+        garageGroup.userData.shell = grp;
+        return grp;
+      }
+
+      // ── GARAGE DRESSING (GLB props) ──────────────────────────────────────
+      // The p10 plan dresses a 5.9m ring with furniture. This adds the things a
+      // real bay has and a turntable shot needs: a tiled pit-lane floor, a tyre
+      // stack wall, a workbench with tools, drums, a floor jack, planters and
+      // back-lot blocks seen through the shutter opening.
+      //
+      // All of it is procedural geometry laid out against the shell from p17;
+      // the CC0 GLBs are layered on top by layoutGarageProps().
+      function buildGarageDressing(THREE, garageGroup, opts) {
+        const R = (opts && opts.radius) || 16.5;
+        const half = R - 0.6;
+        const grp = new THREE.Group();
+        grp.name = 'nitrous-garage-dressing';
+
+        const mk = (geo, mat, x, y, z, ry) => {
+          const m = new THREE.Mesh(geo, mat);
+          m.position.set(x, y, z);
+          if (ry) m.rotation.y = ry;
+          m.castShadow = true;
+          m.receiveShadow = true;
+          grp.add(m);
+          return m;
+        };
+
+        const rubber = new THREE.MeshStandardMaterial({ color: 0x191a1d, roughness: 0.95 });
+        const steel = new THREE.MeshStandardMaterial({ color: 0x33363d, roughness: 0.4, metalness: 0.85 });
+        const wood = new THREE.MeshStandardMaterial({ color: 0x9a7a52, roughness: 0.82 });
+        const yellow = new THREE.MeshStandardMaterial({ color: 0xe8b91d, roughness: 0.55, metalness: 0.25 });
+        const red = new THREE.MeshStandardMaterial({ color: 0xa8271f, roughness: 0.5, metalness: 0.35 });
+
+        // ── tiled pit-lane floor in front of the shutter ───────────────────
+        // 2m porcelain grid laid over the concrete so the bay has a working
+        // edge; the turntable disc still sits on bare floor.
+        const tileGeo = new THREE.BoxGeometry(1.96, 0.012, 1.96);
+        const tileA = new THREE.MeshStandardMaterial({ color: 0xf2f2ef, roughness: 0.34, metalness: 0.06 });
+        const tileB = new THREE.MeshStandardMaterial({ color: 0x2c3037, roughness: 0.36, metalness: 0.1 });
+        const COLS = 7, ROWS = 4;
+        const tiles = new THREE.InstancedMesh(tileGeo, tileA, COLS * ROWS);
+        const dm = new THREE.Object3D();
+        let ti = 0;
+        for (let c = 0; c < COLS; c++) {
+          for (let r = 0; r < ROWS; r++) {
+            dm.position.set((c - (COLS - 1) / 2) * 2.0, 0.006, half - 4.6 - r * 2.0);
+            dm.rotation.set(0, 0, 0);
+            dm.scale.set(1, 1, 1);
+            dm.updateMatrix();
+            tiles.setMatrixAt(ti++, dm.matrix);
+          }
+        }
+        tiles.instanceMatrix.needsUpdate = true;
+        tiles.receiveShadow = true;
+        grp.add(tiles);
+        // Checker accents: a second instanced set pushed 0.6mm above, dark cells
+        const acc = new THREE.InstancedMesh(tileGeo, tileB, 14);
+        let ai = 0;
+        for (let c = 0; c < COLS; c++) {
+          for (let r = 0; r < ROWS; r++) {
+            if ((c + r) % 2 === 0 && ai < 14) {
+              dm.position.set((c - (COLS - 1) / 2) * 2.0, 0.007, half - 4.6 - r * 2.0);
+              dm.updateMatrix();
+              acc.setMatrixAt(ai++, dm.matrix);
+            }
+          }
+        }
+        acc.instanceMatrix.needsUpdate = true;
+        grp.add(acc);
+
+        // ── tyre stack wall along the back-right ───────────────────────────
+        // Stacks of 4 in a 5-wide block: 20 tyres in 1 InstancedMesh.
+        const tyreGeo = new THREE.TorusGeometry(0.42, 0.155, 8, 18);
+        tyreGeo.rotateX(Math.PI / 2);
+        const tyres = new THREE.InstancedMesh(tyreGeo, rubber, 24);
+        let yi = 0;
+        for (let sx = 0; sx < 6; sx++) {
+          const stackH = 3 + (sx % 2);
+          for (let sy = 0; sy < stackH; sy++) {
+            dm.position.set(half - 3.1 - sx * 1.0, 0.16 + sy * 0.31, -half + 2.4 + (sx % 2) * 0.16);
+            dm.rotation.set(0, (sx * 0.7) % Math.PI, 0);
+            dm.scale.set(1, 1, 1);
+            dm.updateMatrix();
+            tyres.setMatrixAt(yi++, dm.matrix);
+          }
+        }
+        tyres.count = yi;
+        tyres.instanceMatrix.needsUpdate = true;
+        tyres.castShadow = true;
+        tyres.receiveShadow = true;
+        grp.add(tyres);
+
+        // ── workbench along the left wall ──────────────────────────────────
+        const bench = new THREE.Group();
+        bench.position.set(-half + 0.9, 0, 1.0);
+        const top = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.1, 4.6), wood);
+        top.position.set(0, 0.94, 0); bench.add(top);
+        const apron = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.34, 4.46), steel);
+        apron.position.set(0, 0.72, 0); bench.add(apron);
+        [[-0.36, -2.1], [0.36, -2.1], [-0.36, 2.1], [0.36, 2.1]].forEach(([px, pz]) => {
+          const leg = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.92, 0.09), steel);
+          leg.position.set(px, 0.46, pz); bench.add(leg);
+        });
+        // Pegboard back panel + hung tools
+        const peg = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.5, 4.4), new THREE.MeshStandardMaterial({ color: 0x6f6a60, roughness: 0.9 }));
+        peg.position.set(-0.47, 1.75, 0); bench.add(peg);
+        const tools = new THREE.InstancedMesh(new THREE.BoxGeometry(0.035, 0.42, 0.09), steel, 12);
+        for (let i = 0; i < 12; i++) {
+          dm.position.set(-0.43, 1.95 + (i % 3) * 0.18, -1.9 + i * 0.34);
+          dm.rotation.set(0, 0, 0);
+          dm.scale.set(1, 1 + (i % 4) * 0.25, 1);
+          dm.updateMatrix();
+          tools.setMatrixAt(i, dm.matrix);
+        }
+        tools.instanceMatrix.needsUpdate = true;
+        bench.add(tools);
+        // Tool chest + parts drawers under the bench
+        const chest = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.85, 1.5), red);
+        chest.position.set(0.02, 0.43, -1.3); bench.add(chest);
+        const drawer = new THREE.InstancedMesh(new THREE.BoxGeometry(0.03, 0.16, 1.36), steel, 5);
+        for (let i = 0; i < 5; i++) {
+          dm.position.set(0.43, 0.12 + i * 0.165, -1.3);
+          dm.rotation.set(0, 0, 0); dm.scale.set(1, 1, 1); dm.updateMatrix();
+          drawer.setMatrixAt(i, dm.matrix);
+        }
+        drawer.instanceMatrix.needsUpdate = true;
+        bench.add(drawer);
+        grp.add(bench);
+
+        // ── oil drums, jack, chocks, extinguisher ─────────────────────────
+        const drumGeo = new THREE.CylinderGeometry(0.29, 0.29, 0.88, 16);
+        [[half - 1.9, -2.2, 0], [half - 1.9, -1.55, 0], [half - 2.6, -1.9, 0]].forEach(([x, z], i) => {
+          const d = mk(drumGeo, i === 1 ? yellow : steel, x, 0.44, z);
+          d.rotation.y = i * 0.9;
+        });
+        // Two-post jack
+        const jack = new THREE.Group();
+        jack.position.set(4.35, 0, 3.1);
+        const jackBase = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.14, 1.05), steel);
+        jackBase.position.y = 0.07; jack.add(jackBase);
+        const jackArm = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.12, 0.9), yellow);
+        jackArm.position.set(0, 0.2, -0.1); jack.add(jackArm);
+        const jackCup = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.1, 12), steel);
+        jackCup.position.set(0, 0.3, 0.3); jack.add(jackCup);
+        const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 1.15, 8), steel);
+        handle.position.set(0, 0.34, -0.6);
+        handle.rotation.x = Math.PI / 2.6;
+        jack.add(handle);
+        grp.add(jack);
+        // Wheel chocks + fire extinguisher by the shutter
+        const chockGeo = new THREE.BoxGeometry(0.34, 0.16, 0.22);
+        [[-2.6, half - 1.5], [2.6, half - 1.5]].forEach(([x, z]) => {
+          const c = mk(chockGeo, rubber, x, 0.08, z);
+          c.rotation.x = 0.18;
+        });
+        const ext = mk(new THREE.CylinderGeometry(0.13, 0.13, 0.62, 14), red, half - 0.9, 0.31, half - 1.1);
+        ext.rotation.z = 0.06;
+        const extTop = mk(new THREE.CylinderGeometry(0.05, 0.05, 0.12, 10), steel, half - 0.9, 0.68, half - 1.1);
+
+        // ── concrete planters flanking the shutter ────────────────────────
+        const planterMat = new THREE.MeshStandardMaterial({ color: 0xb6b6b0, roughness: 0.92 });
+        const shrubMat = new THREE.MeshStandardMaterial({ color: 0x2f4a33, roughness: 0.95 });
+        [[-(half - 3.4), half - 1.2], [half - 3.4, half - 1.2]].forEach(([x, z]) => {
+          mk(new THREE.BoxGeometry(1.5, 0.62, 1.2), planterMat, x, 0.31, z);
+          const bush = mk(new THREE.IcosahedronGeometry(0.46, 1), shrubMat, x, 0.86, z);
+          bush.scale.set(1.25, 0.85, 1.05);
+        });
+
+        // ── back-lot blocks + kerb seen past the shutter ──────────────────
+        // Cheap parallax so the opening is not a flat white card.
+        const lotMat = new THREE.MeshStandardMaterial({ color: 0x8d9096, roughness: 0.95 });
+        const lotGeo = new THREE.BoxGeometry(1, 1, 1);
+        const lot = new THREE.InstancedMesh(lotGeo, lotMat, 10);
+        for (let i = 0; i < 10; i++) {
+          const w = 5 + (i % 3) * 3;
+          const h = 7 + ((i * 7) % 15);
+          dm.position.set(-22 + i * 5.2, h / 2, half + 13 + (i % 4) * 6);
+          dm.rotation.set(0, (i % 5) * 0.09, 0);
+          dm.scale.set(w, h, 6 + (i % 3) * 2);
+          dm.updateMatrix();
+          lot.setMatrixAt(i, dm.matrix);
+        }
+        lot.instanceMatrix.needsUpdate = true;
+        grp.add(lot);
+
+        garageGroup.add(grp);
+        garageGroup.userData.dressing = grp;
+        return grp;
+      }
+
+      // ── CITY TUNNELS ─────────────────────────────────────────────────────
+      // The launch tunnel in p11 only exists for the first 85m, which meant the
+      // "tunnel run" in the stage names was a lie: after Stuttgart you raced
+      // through open fog. This builds one real bore per stage.
+      //
+      // Each bore is a road-width concrete tube the player is forced through:
+      //   - side walls, a curved soffit and a floor apron, all cut to a length
+      //   - a portal facade at each end (the visible "mouth")
+      //   - interior lighting strips and a per-city accent band
+      //   - its own fog/sky overrides while the player is inside
+      //
+      // Geometry is static per stage (no per-frame rebuild), so the cost is a
+      // handful of draw calls for the whole 4-stage route.
+      function buildStageTunnels(THREE, raceGroup, opts) {
+        const ROAD_HALF_ = (opts && opts.roadHalf) || 7.4;
+        const tunnels = [];
+        const INNER = ROAD_HALF_ + 0.9;
+
+        ROUTE_STAGES.forEach((stage, si) => {
+          const t = stage.tunnel;
+          if (!t) return;
+          const zStart = stageZ(si, t.at);
+          const zEnd = zStart + t.len;
+          const grp = new THREE.Group();
+          grp.position.set(0, 0, -zStart);   // world is laid out along −Z
+          grp.visible = false;
+          grp.userData = { zStart, zEnd, stage: si, style: t.style, inside: false };
+
+          const concrete = new THREE.MeshStandardMaterial({ color: 0x3c3f45, roughness: 0.92, metalness: 0.04 });
+          const concreteLite = new THREE.MeshStandardMaterial({ color: 0x54585f, roughness: 0.88, metalness: 0.05 });
+          const accentCol = new THREE.Color(stage.accent || '#ffffff');
+
+          // ── bore sides ──────────────────────────────────────────────────
+          [-1, 1].forEach((s) => {
+            const w = new THREE.Mesh(new THREE.BoxGeometry(0.9, 9.4, t.len), concrete);
+            w.position.set(s * (INNER + 0.45), 4.7, -t.len / 2);
+            grp.add(w);
+            // Skirting ledgeline so the bore reads as tall when you pass through
+            const ledge = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.42, t.len), concreteLite);
+            ledge.position.set(s * (INNER - 0.15), 0.6, -t.len / 2);
+            grp.add(ledge);
+          });
+
+          // ── soffit ──────────────────────────────────────────────────────
+          // Half-cylinder shell so the roof curves like a real bore instead of
+          // being a flat lid with a visible seam.
+          const soffitGeo = new THREE.CylinderGeometry(INNER + 1.35, INNER + 1.35, t.len, 20, 1, true, 0, Math.PI);
+          soffitGeo.rotateZ(Math.PI / 2);
+          soffitGeo.rotateY(Math.PI / 2);
+          const soffit = new THREE.Mesh(soffitGeo, new THREE.MeshStandardMaterial({
+            color: 0x44484e, roughness: 0.9, metalness: 0.05, side: THREE.BackSide
+          }));
+          soffit.position.set(0, 2.9, -t.len / 2);
+          grp.add(soffit);
+
+          // ── road apron ──────────────────────────────────────────────────
+          const apron = new THREE.Mesh(
+            new THREE.PlaneGeometry(INNER * 2 + 0.9, t.len),
+            new THREE.MeshStandardMaterial({ color: 0x14161a, roughness: 0.55, metalness: 0.18 })
+          );
+          apron.rotation.x = -Math.PI / 2;
+          apron.position.set(0, 0.012, -t.len / 2);
+          grp.add(apron);
+
+          // ── interior lighting ───────────────────────────────────────────
+          // Continuous accent strips at head height + cool ceiling lamps. The
+          // strips are what give the speed cue; the lamps light the car.
+          const bandMat = new THREE.MeshBasicMaterial({ color: accentCol });
+          [-1, 1].forEach((s) => {
+            const band = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.16, t.len - 6), bandMat);
+            band.position.set(s * (INNER - 0.02), 3.1, -t.len / 2);
+            grp.add(band);
+          });
+          const lampCount = Math.max(4, Math.floor(t.len / 26));
+          const lampGeo = new THREE.BoxGeometry(3.2, 0.1, 0.5);
+          const lampMat = new THREE.MeshBasicMaterial({ color: 0xf2f7ff });
+          const lamps = new THREE.InstancedMesh(lampGeo, lampMat, lampCount);
+          const dmz = new THREE.Object3D();
+          for (let i = 0; i < lampCount; i++) {
+            dmz.position.set(0, 8.25, -(6 + (i * (t.len - 12)) / Math.max(1, lampCount - 1)));
+            dmz.rotation.set(0, 0, 0);
+            dmz.scale.set(1, 1, 1);
+            dmz.updateMatrix();
+            lamps.setMatrixAt(i, dmz.matrix);
+          }
+          lamps.instanceMatrix.needsUpdate = true;
+          grp.add(lamps);
+
+          // ── portals ─────────────────────────────────────────────────────
+          // Entrance and exit mouths: a slab with the bore knocked out of it,
+          // plus an overhead sign so you know which city you are entering.
+          const portalTex = (() => {
+            const cv = document.createElement('canvas');
+            cv.width = 512; cv.height = 128;
+            const c = cv.getContext('2d');
+            c.fillStyle = '#0b0d11'; c.fillRect(0, 0, 512, 128);
+            c.fillStyle = stage.accent || '#ffffff';
+            c.fillRect(0, 0, 512, 6); c.fillRect(0, 122, 512, 6);
+            c.fillStyle = '#f8fafc';
+            c.font = '900 54px "Arial Black", Impact, sans-serif';
+            c.textAlign = 'center'; c.textBaseline = 'middle';
+            c.fillText(stage.city, 256, 58);
+            c.fillStyle = stage.accent || '#ffffff';
+            c.font = '700 22px ui-monospace, monospace';
+            c.fillText(stage.tag + ' · ' + Math.round(t.len) + ' M', 256, 102);
+            const tex = new THREE.CanvasTexture(cv);
+            tex.colorSpace = THREE.SRGBColorSpace;
+            return tex;
+          })();
+
+          [0, -t.len].forEach((zz, pi) => {
+            const face = new THREE.Group();
+            face.position.z = zz;
+            // Top lintel
+            const lintel = new THREE.Mesh(new THREE.BoxGeometry(INNER * 2 + 6.4, 1.5, 1.1), concreteLite);
+            lintel.position.set(0, 9.25, 0);
+            face.add(lintel);
+            // Side jambs
+            [-1, 1].forEach((s) => {
+              const jamb = new THREE.Mesh(new THREE.BoxGeometry(2.6, 10, 1.1), concreteLite);
+              jamb.position.set(s * (INNER + 1.75), 5, 0);
+              face.add(jamb);
+            });
+            // Signs only face the oncoming driver, so skip the exit face of
+            // the bore (pi === 1 is the far end seen from behind).
+            if (pi === 0) {
+              const sign = new THREE.Mesh(
+                new THREE.PlaneGeometry(9.2, 2.3),
+                new THREE.MeshBasicMaterial({ map: portalTex })
+              );
+              sign.position.set(0, 9.28, 0.6);
+              face.add(sign);
+            }
+            grp.add(face);
+          });
+
+          raceGroup.add(grp);
+          tunnels.push(grp);
+        });
+
+        return tunnels;
+      }
+
+      // Called from the frame loop. Only the bore the player is inside (or
+      // about to reach) is made visible; the rest stay culled.
+      function updateStageTunnels(tunnels, playerZ) {
+        if (!tunnels || !tunnels.length) return;
+        const LOOKAHEAD = 260;
+        for (let i = 0; i < tunnels.length; i++) {
+          const g = tunnels[i];
+          const u = g.userData;
+          const near = playerZ > u.zStart - LOOKAHEAD && playerZ < u.zEnd + 40;
+          g.visible = near;
+          u.inside = playerZ >= u.zStart && playerZ <= u.zEnd;
+        }
+      }
+
+      // ── PER-STAGE SKYLINE ────────────────────────────────────────────────
+      // One dressing set per city, built from CC0 Kenney City blocks plus a few
+      // instanced slabs. Each city gets its own massing and silhouette so the
+      // four stages stop looking like the same fog with a different sign.
+      //
+      // All four sets are built once and toggled by visibility, so the whole
+      // route costs nothing at frame time beyond a flag flip.
+      function buildStageSkylines(THREE, raceGroup, loader) {
+        const sets = {};
+        if (!window.__NITROUS_LOAD_PROP) return sets;
+
+        const cat = window.__NITROUS_PROP_CATALOG || [];
+        const entryOf = (id) => cat.find((p) => p.id === id);
+
+        const profiles = {
+          // [catalogId, height, count, firstOffset, spacing, latMin, latMax]
+          stuttgart: [
+            ['building', 16, 10, 120, 360, 34, 58],
+            ['trees', 8, 12, 60, 300, 14, 26],
+            ['tower2', 26, 4, 520, 300, 46, 74]
+          ],
+          houston: [
+            ['tower2', 34, 7, 140, 300, 40, 70],
+            ['building', 20, 8, 260, 320, 34, 60],
+            ['trees', 6, 8, 90, 380, 15, 24]
+          ],
+          newyork: [
+            ['tower2', 58, 12, 100, 210, 30, 52],
+            ['building', 30, 8, 180, 300, 26, 44]
+          ],
+          losangeles: [
+            ['building', 18, 9, 120, 330, 36, 62],
+            ['trees', 9, 16, 40, 210, 13, 30],
+            ['tower2', 22, 3, 600, 300, 50, 80]
+          ]
+        };
+
+        Object.keys(profiles).forEach((key, si) => {
+          const grp = new THREE.Group();
+          grp.visible = false;
+          grp.userData = { stage: si, key };
+          raceGroup.add(grp);
+          sets[key] = grp;
+
+          profiles[key].forEach(([id, height, count, firstOff, spacing, latMin, latMax]) => {
+            const entry = entryOf(id);
+            if (!entry) return;
+            window.__NITROUS_LOAD_PROP(THREE, loader, entry, (raw) => {
+              if (!raw) return;
+              for (let i = 0; i < count; i++) {
+                const local = firstOff + i * spacing + (i % 3) * 47;
+                if (local > STAGE_LEN + 260) break;
+                const absZ = stageZ(si, local);
+                const side = i % 2 === 0 ? -1 : 1;
+                const lat = latMin + (((i * 7) % 100) / 100) * (latMax - latMin);
+                const obj = raw.clone(true);
+                obj.updateMatrixWorld(true);
+                const b = new THREE.Box3().setFromObject(obj);
+                const sz = b.getSize(new THREE.Vector3());
+                if (sz.y > 0.001) obj.scale.multiplyScalar(height / sz.y);
+                obj.updateMatrixWorld(true);
+                const b2 = new THREE.Box3().setFromObject(obj);
+                const inner = new THREE.Group();
+                obj.position.set(-(b2.min.x + b2.max.x) / 2, -b2.min.y, -(b2.min.z + b2.max.z) / 2);
+                // Face the road instead of spinning randomly: a city street has
+                // its fronts to the kerb.
+                inner.rotation.y = side > 0 ? -Math.PI / 2 : Math.PI / 2;
+                inner.add(obj);
+                inner.visible = false;
+                grp.add(inner);
+                grp.userData.items = grp.userData.items || [];
+                grp.userData.items.push({ absZ, x: side * (ROAD_HALF + lat), obj: inner });
+              }
+            }, () => {});
+          });
+        });
+
+        return sets;
+      }
+
+      // Show only the active city's set and lay its props along the curve.
+      function updateStageSkylines(sets, stageIdx, playerZ, curveOffset) {
+        if (!sets) return;
+        Object.keys(sets).forEach((k) => {
+          const g = sets[k];
+          const on = g.userData.stage === stageIdx;
+          g.visible = on;
+          if (!on || !g.userData.items) return;
+          for (let i = 0; i < g.userData.items.length; i++) {
+            const it = g.userData.items[i];
+            const dz = it.absZ - playerZ;
+            const vis = dz > -40 && dz < 400;
+            it.obj.visible = vis;
+            if (vis) it.obj.position.set(curveOffset(dz) + it.x, 0, -dz);
+          }
+        });
+      }
+
+      // ── PER-STAGE ATMOSPHERE ─────────────────────────────────────────────
+      // Fog density, exposure and key/fill balance per city. This is where the
+      // "improve the lighting" actually lands: the old build ran one white
+      // studio rig and one grey fog for the entire 4-stage route, so night
+      // cities were lit like a showroom and had no depth cues.
+      function applyStageAtmosphere(THREE, scene, renderer, stageIdx, lights, tunnelInside) {
+        const ATM = [
+          // stuttgart: overcast daylight, high key, long soft shadows
+          { fog: 0.0072, exposure: 1.20, hemi: 1.30, key: 1.85, fill: 0.55, rim: 0.80 },
+          // houston: humid night, sodium/haze, strong rim to read the car
+          { fog: 0.0125, exposure: 1.34, hemi: 0.72, key: 1.05, fill: 0.42, rim: 1.15 },
+          // new york: dense blue night, tungsten pockets
+          { fog: 0.0165, exposure: 1.40, hemi: 0.58, key: 0.95, fill: 0.38, rim: 1.25 },
+          // los angeles: dusk haze, warm low sun
+          { fog: 0.0105, exposure: 1.28, hemi: 1.05, key: 1.55, fill: 0.48, rim: 1.00 }
+        ];
+        const a = ATM[stageIdx] || ATM[0];
+        if (scene.fog) {
+          // Going into a bore darkens and thickens the air slightly; it sells
+          // the transition far better than a hard cut.
+          scene.fog.density = a.fog * (tunnelInside ? 1.45 : 1);
+        }
+        if (renderer) renderer.toneMappingExposure = a.exposure * (tunnelInside ? 0.88 : 1);
+        if (lights) {
+          const insideMul = tunnelInside ? 0.55 : 1;
+          if (lights.hemi) lights.hemi.intensity = a.hemi * insideMul;
+          if (lights.key) lights.key.intensity = a.key * insideMul;
+          if (lights.fill) lights.fill.intensity = a.fill * insideMul;
+          if (lights.rim) lights.rim.intensity = a.rim * (tunnelInside ? 1.5 : 1);
+          // The bounce only exists to fill a roofed space. On the open highway
+          // it would wash out the sky, so it fades out as the stage darkens.
+          if (lights.bounce) lights.bounce.intensity = (stageIdx === 0 ? 0.30 : 0.16) * insideMul;
+        }
+      }
+
 })();
