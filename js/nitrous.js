@@ -1827,6 +1827,10 @@
       sprayRaf = 0;
       const onDt = document.documentElement.getAttribute('data-page') === 'dontoliver';
       if (!onDt) { sprayPuffs = []; return; }
+      if (window.__giArcadePaused) {
+        if (typeof requestAnimationFrame === 'function') sprayRaf = requestAnimationFrame(runSprayCanvas);
+        return;
+      }
 
       if (manHorn && Math.abs(targetHornDeg - hornDeg) > 0.08) {
         hornDeg += (targetHornDeg - hornDeg) * 0.24;

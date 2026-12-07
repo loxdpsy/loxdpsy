@@ -2407,6 +2407,10 @@
       let nextArcAt = (performance.now ? performance.now() : Date.now()) + 1200, arcSeed = 1;
       const tick = (nowTs) => {
         if (pageEl.classList.contains('spa-hidden')) { heroRaf = 0; return; }
+        if (window.__giArcadePaused) {
+          if (typeof requestAnimationFrame === 'function') heroRaf = requestAnimationFrame(tick);
+          return;
+        }
         const now = nowTs || (performance.now ? performance.now() : Date.now());
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         for (const e of embers) {

@@ -365,6 +365,30 @@
       popLinks.forEach((a) => mo.observe(a, { attributes: true, attributeFilter: ['class'] }));
     } catch {}
     syncActiveLabel();
+
+    // PR #60: Manual icon-only minimize toggle (Atlas-commerce style)
+    const miniBtn = document.getElementById('gi-subnav-mini-btn');
+    const MINI_KEY = 'loxdpsy_gi_dock_mini';
+    const applyMini = (on) => {
+      nav.classList.toggle('is-dock-mini', Boolean(on));
+      if (miniBtn) {
+        miniBtn.setAttribute('aria-pressed', String(Boolean(on)));
+        miniBtn.setAttribute('data-tooltip', on ? 'Expand Dock' : 'Minimize Dock');
+      }
+    };
+    try {
+      if (localStorage.getItem(MINI_KEY) === '1') applyMini(true);
+    } catch {}
+    if (miniBtn) {
+      miniBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const next = !(nav.classList.contains('is-dock-mini') || nav.classList.contains('is-compact'));
+        if (!next) nav.classList.remove('is-compact');
+        applyMini(next);
+        try { localStorage.setItem(MINI_KEY, next ? '1' : '0'); } catch {}
+      });
+    }
   })();
 
 

@@ -16,7 +16,30 @@
   const U = hub.giUrls;
   const WIKI = 'https://static.wikia.nocookie.net/gensin-impact/images/';
   const ART = {
-    scenery: U('UI_Codex_Scenery_MDxifengdajiaotang'),
+    scenery: [
+      WIKI + '2/26/Windblume%27s_Breath.png/revision/latest?cb=20230301040058',
+      WIKI + 'd/d6/Mondstadt_City.png/revision/latest/scale-to-width-down/1200?cb=20240428102244',
+      ...U('UI_Codex_Scenery_MDxifengdajiaotang')
+    ],
+    // PR #60: Mode-specific live-verified official HoYoverse scenery & web-event key visuals
+    modeBg: {
+      balloons: [
+        WIKI + '2/26/Windblume%27s_Breath.png/revision/latest?cb=20230301040058',
+        WIKI + 'd/d6/Mondstadt_City.png/revision/latest/scale-to-width-down/1200?cb=20240428102244'
+      ],
+      fishing: [
+        WIKI + '1/1f/Cider_Lake.png/revision/latest/scale-to-width-down/1200?cb=20210118123352',
+        WIKI + '4/4b/Starfell_Lake.png/revision/latest/scale-to-width-down/1200?cb=20220626162335'
+      ],
+      lyre: [
+        WIKI + 'a/a6/Windrise.png/revision/latest/scale-to-width-down/1200?cb=20220628025621',
+        WIKI + 'c/cd/Invitation_of_Windblume.png/revision/latest?cb=20210317063847'
+      ],
+      kitchen: [
+        WIKI + '6/67/Slime_Paradise_Event.jpg/revision/latest?cb=20210422044255',
+        WIKI + 'd/d6/Mondstadt_City.png/revision/latest/scale-to-width-down/1200?cb=20240428102244'
+      ]
+    },
     venti: U('UI_Gacha_AvatarImg_Venti'),
     bow: U('UI_EquipIcon_Bow_Fleurfair_Awaken'),
     harp: U('UI_EquipIcon_Bow_Dvalin_Awaken'),
@@ -111,34 +134,40 @@
     page: 'genshin',
     theme: 'paimon',
     desktopOnly: true,
-    title: "Paimon's 3D Arcade",
-    subtitle: 'TEYVAT FESTIVAL SUITE · DESKTOP EDITION',
+    useThree: false,
+    title: "Paimon's Arcade",
+    subtitle: 'OFFICIAL TEYVAT WEB-EVENT ARCHIVE · DESKTOP EDITION',
     backLabel: 'BACK TO GENSHIN',
-    loadingLabel: 'ENTERING MONDSTADT SKY...',
+    loadingLabel: 'ENTERING MONDSTADT...',
     backdrop: ART.scenery,
     modes: [
       { id: 'balloons', label: 'Windblume Balloons', icon: ART.slimes.wind },
       { id: 'fishing', label: 'Teyvat Fishing', icon: ART.fish[6].urls },
       { id: 'lyre', label: 'Ballads of Breeze', icon: ART.venti },
-      { id: 'kitchen', label: 'Sky Feast', icon: ART.foods[0].urls }
+      { id: 'kitchen', label: 'Slime Paradise Feast', icon: ART.foods[0].urls }
     ],
     mount(ctx) {
       const { viewport, threeKit } = ctx;
       const paimonSrc = hub.getPaimonSrc();
 
       viewport.innerHTML = `
-        <canvas class="mg-layer-3d"></canvas>
+        <div class="mg-art-stage" data-p="stage">
+          <div class="mg-art-stage__vignette"></div>
+        </div>
+        <canvas class="mg-layer-3d" hidden></canvas>
         <canvas class="mg-layer-fx"></canvas>
         <div class="mg-layer-billboards"></div>
         <div class="mg-layer-ui">
           <div class="mg-hud-top">
             <div class="mg-hud-cluster">
               <div class="mg-stat-pill"><small>SCORE</small><strong data-p="score">0</strong></div>
+              <div class="mg-stat-pill mg-lv-pill"><small>STAGE</small><strong data-p="lv">LV 1</strong></div>
               <div class="mg-stat-pill"><small>COMBO</small><strong data-p="combo">0×</strong></div>
               <div class="mg-stat-pill"><small>TIME</small><strong data-p="time">45.0s</strong></div>
               <div class="mg-stat-pill"><small>BEST</small><strong data-p="best">0</strong></div>
             </div>
           </div>
+          <div class="mg-lv-banner" data-p="lv-banner" aria-live="polite"></div>
 
           <div class="mg-fish-ui" data-p="fish-ui" hidden>
             <div class="mg-stat-pill" style="padding:5px 14px"><small>HOOKED</small><strong data-p="fish-name" style="font-size:13px">Casting line...</strong></div>
@@ -575,7 +604,55 @@
         }
       }
 
+      const stageEl = q('stage');
+      const lvEl = q('lv');
+      const lvBanner = q('lv-banner');
+      let curLevel = 1, lvBannerT = null, roundDur = 45;
+      let activeStageMode = '';
+      function setStageArt(m) {
+        if (!stageEl || activeStageMode === m) return;
+        activeStageMode = m;
+        const urls = ART.modeBg[m] || ART.scenery;
+        stageEl.querySelectorAll('.mg-art-stage__img').forEach((old) => old.remove());
+        const img = hub.makeImg(urls, '');
+        img.className = 'mg-art-stage__img';
+        const show = () => img.classList.add('is-loaded');
+        img.addEventListener('load', show, { once: true });
+        if (img.complete && img.naturalWidth > 0) show();
+        stageEl.insertBefore(img, stageEl.firstChild);
+        if (ctx.setBackdrop) ctx.setBackdrop(urls);
+      }
+      function updateLevel(forceReset = false) {
+        const elapsedRound = Math.max(0, roundDur - timeLeft);
+        const nextLv = forceReset ? 1 : Math.min(5, 1 + Math.floor(elapsedRound / Math.max(8, roundDur / 5)));
+        if (nextLv !== curLevel || forceReset) {
+          const wentUp = !forceReset && nextLv > curLevel;
+          curLevel = nextLv;
+          if (lvEl) lvEl.textContent = `LV ${curLevel}`;
+          if (wentUp && lvBanner) {
+            const labels = ['', 'WARM-UP BREEZE', 'LEVEL 2 · STEADY WIND', 'LEVEL 3 · FESTIVAL RUSH', 'LEVEL 4 · GALE FORCE', 'LEVEL 5 · WINDBLUME FEVER'];
+            lvBanner.textContent = labels[curLevel] || `LEVEL ${curLevel}`;
+            lvBanner.classList.add('is-show');
+            clearTimeout(lvBannerT);
+            lvBannerT = setTimeout(() => { if (lvBanner) lvBanner.classList.remove('is-show'); }, 1800);
+            playGiUi('tab', 0.28, 1.0 + curLevel * 0.06);
+          }
+        }
+        return curLevel;
+      }
+
+      // PR #60: Official HoYoverse 2.5D Artwork stage — ZERO laggy low-poly WebGL cones/clouds/spheres!
+      const ambPetals = Array.from({ length: 22 }, (_, i) => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 2.2 + (i % 4) * 1.15,
+        vx: 0.012 + (i % 5) * 0.005,
+        vy: 0.014 + (i % 3) * 0.007,
+        ph: i * 1.17,
+        col: i % 3 === 0 ? 'rgba(254,240,138,.58)' : (i % 3 === 1 ? 'rgba(251,207,232,.52)' : 'rgba(186,230,253,.52)')
+      }));
       function configureModeChrome() {
+        setStageArt(mode);
         bowImg.hidden = mode !== 'balloons';
         fishUi.hidden = mode !== 'fishing' || !running;
         fishTray.hidden = mode !== 'fishing';
@@ -605,8 +682,8 @@
         fishUi.hidden = true;
         const best = hub.getBest(BEST_KEY(mode), 0);
         const titles = {
-          balloons: ['Windblume Bullseye Balloons', '3D Mondstadt Archery · Pop official Anemo, Hydro, Cryo & Electro Slimes + golden Bouquet spheres! Dodge angry Pyro Slimes (−60 pts).'],
-          fishing: ['Teyvat Fishing — Cider Lake', 'Keep the tension needle inside the moving golden zone to reel in 10 real official Genshin Impact fish species!'],
+          balloons: ['Windblume Balloons · v1.4 / v3.5 Event', 'Inspired by Invitation of Windblume & Windblume’s Breath. Pop official Anemo, Hydro, Cryo & Electro Slimes + Primogems! Starts gentle at LV 1 and ramps to LV 5 Festival Fever. Dodge Pyro Slimes (−60 pts).'],
+          fishing: ['Teyvat Fishing · Lunar Realm Event', 'Cider Lake & Starfell Lake archive challenge. Hold to keep the needle inside the golden zone and reel in 10 official Genshin Impact fish species! Starts easy at LV 1 and speeds up as you climb.'],
           lyre: ['Ballads of Breeze — Windsong Lyre', 'Iconic Windblume 3D rhythm highway with live Web Audio plucked harp strings across 3 songs!'],
           kitchen: ["Paimon's Sky Feast", 'Guide floating Paimon across the sunlit 3D Mondstadt sky to catch official dishes, Primogems & Intertwined Fates!']
         };
@@ -751,13 +828,15 @@
           scene.add(mesh);
         }
 
+        // Progressive level scaling: LV 1 starts easy & readable, LV 5 ramps speed smoothly
+        const lvSpd = 0.62 + (curLevel - 1) * 0.21;
         targets.push({
           x, y, z,
-          vx: (fromLeft ? 1 : -1) * (1.2 + Math.random() * 2.1),
-          vy: (Math.random() - 0.5) * 0.9,
+          vx: (fromLeft ? 1 : -1) * (1.05 + Math.random() * 1.45) * lvSpd,
+          vy: (Math.random() - 0.5) * 0.65 * lvSpd,
           phase: Math.random() * Math.PI * 2,
-          kind, pts, basePx, el: wrap, mesh, sx: -999, sy: -999, size: basePx,
-          life: 6.5 + Math.random() * 3.5
+          kind, col, pts, basePx: Math.round(basePx * 1.12), el: wrap, mesh: null, sx: -999, sy: -999, size: basePx,
+          life: Math.max(4.6, 8.2 - (curLevel - 1) * 0.55) + Math.random() * 2.2
         });
       }
 
@@ -841,7 +920,7 @@
       function hookNextFish() {
         curFish = ART.fish[Math.floor(Math.random() * ART.fish.length)];
         fishState = 'hooked';
-        fishZoneW = curFish.zone;
+        fishZoneW = Math.max(0.14, curFish.zone + (3 - curLevel) * 0.025);
         fishZonePos = 0.5;
         fishZoneTgt = 0.25 + Math.random() * 0.5;
         fishNeedle = 0.45;
@@ -906,12 +985,16 @@
         configureModeChrome();
 
         if (mode === 'balloons') {
+          roundDur = 45;
           timeLeft = 45;
-          spawnCd = 0;
-          for (let i = 0; i < 6; i++) spawnArcheryTarget();
-          speakPaimon('greet', bubbleEl, 'Ready, aim, fire! Pop all the Windblume slimes & Primogems!');
+          updateLevel(true);
+          spawnCd = 0.2;
+          for (let i = 0; i < 4; i++) spawnArcheryTarget();
+          speakPaimon('greet', bubbleEl, 'Ready, aim, fire! LV 1 starts easy — pop Windblume slimes & Primogems!');
         } else if (mode === 'fishing') {
+          roundDur = 60;
           timeLeft = 60;
+          updateLevel(true);
           fishUi.hidden = false;
           fishState = 'wait';
           fishWaitT = 0.7;
@@ -919,22 +1002,26 @@
           speakPaimon('greet', bubbleEl, "What is it, what is it?! *gasp* Is it another Paimon?!");
         } else if (mode === 'lyre') {
           const song = SONGS[songIdx] || SONGS[0];
-          lyreBeatDur = 60 / song.bpm * 0.72;
+          lyreBeatDur = 60 / song.bpm * 0.78;
           lyreTime = 0;
           lyreSpawnIdx = 0;
-          timeLeft = song.seq.length * lyreBeatDur + 3.2;
+          roundDur = song.seq.length * lyreBeatDur + 3.2;
+          timeLeft = roundDur;
+          updateLevel(true);
           speakPaimon('chat', bubbleEl, `Playing "${song.name}"! Follow the glowing Anemo rings!`);
         } else if (mode === 'kitchen') {
+          roundDur = 45;
           timeLeft = 45;
+          updateLevel(true);
           paimonX = 0;
-          feastCd = 0.2;
+          feastCd = 0.35;
           paimonEl = document.createElement('div');
           paimonEl.className = 'mg-sprite';
           const im = hub.makeImg(paimonSrc, 'Paimon');
-          im.style.filter = 'drop-shadow(0 14px 26px rgba(0,0,0,.65)) drop-shadow(0 0 18px rgba(253,230,138,.55))';
+          im.style.filter = 'drop-shadow(0 8px 14px rgba(0,0,0,.45))';
           paimonEl.appendChild(im);
           bbLayer.appendChild(paimonEl);
-          speakPaimon('food', bubbleEl, "Ooh!! Teyvat's tastiest dishes are raining from the sky! Catch 'em all!");
+          speakPaimon('food', bubbleEl, "Slime Paradise Feast! Catch tasty Teyvat dishes & dodge Pyro Slimes!");
         }
         syncHud();
       }
@@ -1059,64 +1146,111 @@
         }
 
         fx.clearRect(0, 0, W, H);
-        if (!renderer) {
-          // Crisp Mondstadt twilight / Cider Lake 2D canvas fallback when WebGL is disabled
-          const sg = fx.createLinearGradient(0, 0, 0, H);
-          if (mode === 'fishing') {
-            sg.addColorStop(0, 'rgba(14,42,78,.72)');
-            sg.addColorStop(0.55, 'rgba(20,90,128,.65)');
-            sg.addColorStop(1, 'rgba(8,32,58,.9)');
-          } else {
-            sg.addColorStop(0, 'rgba(14,29,64,.72)');
-            sg.addColorStop(0.6, 'rgba(28,74,104,.52)');
-            sg.addColorStop(1, 'rgba(12,24,42,.86)');
+        // Smooth 2.5D parallax on the real official HoYoverse wallpaper backdrop
+        if (stageEl) {
+          const ox = ((0.5 - (mouseX / W)) * 18).toFixed(1);
+          const oy = ((0.5 - (mouseY / H)) * 11).toFixed(1);
+          stageEl.style.setProperty('--px', `${ox}px`);
+          stageEl.style.setProperty('--py', `${oy}px`);
+        }
+        // Soft sunlit Windblume dandelion petals & glowing festival motes (zero square WebGL pixels!)
+        for (let i = 0; i < ambPetals.length; i++) {
+          const p = ambPetals[i];
+          const px = ((p.x + elapsed * p.vx + Math.sin(elapsed * 0.8 + p.ph) * 0.015) % 1.08 - 0.04) * W;
+          const py = ((p.y + elapsed * p.vy) % 1.08 - 0.04) * H;
+          fx.save();
+          fx.translate(px, py);
+          fx.rotate(elapsed * 0.7 + p.ph);
+          fx.fillStyle = p.col;
+          fx.beginPath();
+          fx.ellipse(0, 0, p.r * 1.45, p.r * 0.72, 0, 0, Math.PI * 2);
+          fx.fill();
+          fx.restore();
+        }
+        // Crisp luminous 2.5D Windsong Lyre perspective highway over Windrise artwork
+        if (mode === 'lyre') {
+          const topY = H * 0.24, botY = H * 0.82;
+          const topW = Math.min(W * 0.34, 340), botW = Math.min(W * 0.76, 760);
+          fx.save();
+          const hg = fx.createLinearGradient(0, topY, 0, botY);
+          hg.addColorStop(0, 'rgba(10, 22, 42, .32)');
+          hg.addColorStop(1, 'rgba(10, 22, 42, .74)');
+          fx.fillStyle = hg;
+          fx.beginPath();
+          fx.moveTo(W * 0.5 - topW * 0.5, topY);
+          fx.lineTo(W * 0.5 + topW * 0.5, topY);
+          fx.lineTo(W * 0.5 + botW * 0.5, botY);
+          fx.lineTo(W * 0.5 - botW * 0.5, botY);
+          fx.closePath();
+          fx.fill();
+          fx.strokeStyle = 'rgba(253, 230, 138, .28)';
+          fx.lineWidth = 1.25;
+          for (let l = 0; l <= 7; l++) {
+            const f = l / 7 - 0.5;
+            fx.beginPath();
+            fx.moveTo(W * 0.5 + f * topW, topY);
+            fx.lineTo(W * 0.5 + f * botW, botY);
+            fx.stroke();
           }
-          fx.fillStyle = sg;
-          fx.fillRect(0, 0, W, H);
-          // Drifting glowing Windblume petals
-          fx.fillStyle = 'rgba(253,230,138,.45)';
-          for (let p = 0; p < 14; p++) {
-            const px = ((p * 137 + elapsed * (22 + (p % 4) * 9)) % (W + 40)) - 20;
-            const py = ((p * 89 + Math.sin(elapsed + p) * 28 + elapsed * 14) % (H + 20)) - 10;
-            fx.beginPath(); fx.arc(px, py, 2.2 + (p % 3), 0, Math.PI * 2); fx.fill();
-          }
+          // Glowing cyan Anemo hit judgment line (matches z = 6.2 -> frac ~ 0.92)
+          const hitFrac = (6.2 + 28) / 37;
+          const hitY = topY + (botY - topY) * Math.pow(hitFrac, 1.45);
+          const hitW = topW + (botW - topW) * Math.pow(hitFrac, 1.45);
+          fx.strokeStyle = 'rgba(103, 232, 249, .92)';
+          fx.lineWidth = 3.5;
+          fx.beginPath();
+          fx.moveTo(W * 0.5 - hitW * 0.5, hitY);
+          fx.lineTo(W * 0.5 + hitW * 0.5, hitY);
+          fx.stroke();
+          fx.restore();
         }
 
         if (running) {
           timeLeft -= dt;
+          updateLevel(false);
           if (timeLeft <= 0) {
             timeLeft = 0;
             finishGame();
           } else if (mode === 'balloons') {
+            const maxTargets = 5 + curLevel;
+            const spawnGap = Math.max(0.42, 0.96 - (curLevel - 1) * 0.13);
             spawnCd -= dt;
-            if (spawnCd <= 0 && targets.length < 10) {
+            if (spawnCd <= 0 && targets.length < maxTargets) {
               spawnArcheryTarget();
-              spawnCd = 0.68;
+              spawnCd = spawnGap;
             }
             for (let i = targets.length - 1; i >= 0; i--) {
               const t = targets[i];
               t.x += t.vx * dt;
-              t.y += Math.sin(elapsed * 2.4 + t.phase) * 1.3 * dt;
+              t.y += Math.sin(elapsed * (1.8 + curLevel * 0.25) + t.phase) * 1.15 * dt;
               t.life -= dt;
-              if (t.x < -12 || t.x > 12) t.vx *= -1;
+              if (t.x < -11.5 || t.x > 11.5) t.vx *= -1;
               if (t.life <= 0) {
                 t.el.remove();
-                if (t.mesh && scene) scene.remove(t.mesh);
                 targets.splice(i, 1);
                 continue;
               }
-              if (t.mesh) {
-                t.mesh.position.set(t.x, t.y, t.z);
-                t.mesh.rotation.x = elapsed * 1.6 + t.phase;
-                t.mesh.rotation.y = elapsed * 1.2;
-              }
-              let sx = (t.x / 12 * 0.44 + 0.5) * W;
-              let sy = (0.5 - (t.y - 3.2) / 10) * H;
-              let size = t.basePx;
-              let zIdx = 100;
-              if (THREE && camera) {
-                const pr = hub.projectBillboard(THREE, new THREE.Vector3(t.x, t.y, t.z), camera, W, H, t.basePx, 20);
-                sx = pr.sx; sy = pr.sy; size = pr.size; zIdx = pr.zIndex;
+              const depth = Math.max(0.68, Math.min(1.22, 1.12 - ((-t.z - 2) / 18) * 0.36));
+              const sx = (t.x / 12.2 * 0.43 + 0.5) * W;
+              const sy = (0.50 - (t.y - 3.2) / 9.4) * H;
+              const size = Math.round(t.basePx * depth);
+              const zIdx = Math.round(200 + depth * 100);
+              // Soft glowing elemental halo directly behind the unclipped official sprite
+              const hexCol = typeof t.col === 'number' ? `#${t.col.toString(16).padStart(6, '0')}` : '#67e8f9';
+              const rg = fx.createRadialGradient(sx, sy, size * 0.12, sx, sy, size * 0.62);
+              rg.addColorStop(0, hexCol + '55');
+              rg.addColorStop(0.65, hexCol + '1e');
+              rg.addColorStop(1, 'rgba(0,0,0,0)');
+              fx.fillStyle = rg;
+              fx.beginPath();
+              fx.arc(sx, sy, size * 0.62, 0, Math.PI * 2);
+              fx.fill();
+              if (t.kind === 'primo' || t.kind === 'big') {
+                fx.strokeStyle = 'rgba(254, 240, 138, .62)';
+                fx.lineWidth = 2;
+                fx.beginPath();
+                fx.arc(sx, sy, size * 0.48 + Math.sin(elapsed * 5 + t.phase) * 3, 0, Math.PI * 2);
+                fx.stroke();
               }
               t.sx = sx; t.sy = sy; t.size = size;
               t.el.style.width = `${size}px`;
@@ -1182,7 +1316,7 @@
               if (Math.abs(fishZonePos - fishZoneTgt) < 0.03 || Math.random() < dt * 0.9) {
                 fishZoneTgt = 0.14 + Math.random() * 0.72;
               }
-              fishZonePos += (fishZoneTgt - fishZonePos) * Math.min(1, curFish.speed * 1.45 * dt);
+              fishZonePos += (fishZoneTgt - fishZonePos) * Math.min(1, curFish.speed * (0.98 + (curLevel - 1) * 0.16) * dt);
               const half = fishZoneW / 2;
               const inZone = Math.abs(fishNeedle - fishZonePos) <= half;
               fishProg = Math.max(0, Math.min(1, fishProg + (inZone ? 0.34 : -0.15) * dt));
@@ -1263,14 +1397,34 @@
                 lyreNotes.push({ lane, z: -28, hit: false, mesh });
               }
             }
-            const noteSpeed = 14.5;
+            const noteSpeed = 11.8 + (curLevel - 1) * 1.25;
+            const topY = H * 0.24, botY = H * 0.82;
+            const topW = Math.min(W * 0.34, 340), botW = Math.min(W * 0.76, 760);
             for (let i = lyreNotes.length - 1; i >= 0; i--) {
               const n = lyreNotes[i];
               n.z += noteSpeed * dt;
-              if (n.mesh) n.mesh.position.z = n.z;
+              const frac = Math.max(0, Math.min(1.08, (n.z + 28) / 37));
+              const pf = Math.pow(frac, 1.45);
+              const ny = topY + (botY - topY) * pf;
+              const lw = topW + (botW - topW) * pf;
+              const nx = W * 0.5 + ((n.lane + 0.5) / 7 - 0.5) * lw;
+              const nr = 10 + pf * 22;
+              const ncol = (LYRE_KEYS[n.lane] && LYRE_KEYS[n.lane].col) || '#fde68a';
+              if (!n.hit) {
+                fx.save();
+                fx.fillStyle = ncol + '44';
+                fx.beginPath();
+                fx.ellipse(nx, ny, nr * 1.15, nr * 0.48, 0, 0, Math.PI * 2);
+                fx.fill();
+                fx.strokeStyle = ncol;
+                fx.lineWidth = 3;
+                fx.beginPath();
+                fx.ellipse(nx, ny, nr, nr * 0.42, 0, 0, Math.PI * 2);
+                fx.stroke();
+                fx.restore();
+              }
               if (n.z > 9.0) {
                 if (!n.hit) combo = 0;
-                if (n.mesh && scene) scene.remove(n.mesh);
                 lyreNotes.splice(i, 1);
               }
             }
@@ -1280,19 +1434,17 @@
             if (keysHeld['d'] || keysHeld['arrowright']) paimonX = Math.min(9.5, paimonX + 13 * dt);
             feastCd -= dt;
             if (feastCd <= 0) {
-              const hazard = Math.random() < 0.22;
+              const hazChance = Math.min(0.32, 0.10 + (curLevel - 1) * 0.05);
+              const hazard = Math.random() < hazChance;
               const spec = hazard ? { name: 'Pyro Slime', pts: -80, urls: ART.slimes.fire } : ART.foods[Math.floor(Math.random() * ART.foods.length)];
               const el = document.createElement('div');
               el.className = 'mg-sprite';
-              const holder = document.createElement('div');
-              holder.className = hazard ? 'mg-orb-badge' : '';
               const im = hub.makeImg(spec.urls, spec.name);
-              im.style.filter = hazard ? 'drop-shadow(0 0 18px rgba(248,113,113,.95))' : 'drop-shadow(0 8px 18px rgba(253,230,138,.55))';
-              if (hazard) { holder.appendChild(im); el.appendChild(holder); }
-              else el.appendChild(im);
+              el.appendChild(im);
               bbLayer.appendChild(el);
-              feastItems.push({ x: (Math.random() - 0.5) * 18, y: 11.5, vy: 5.5 + Math.random() * 4.2, hazard, spec, el });
-              feastCd = 0.42;
+              const fallMul = 0.68 + (curLevel - 1) * 0.16;
+              feastItems.push({ x: (Math.random() - 0.5) * 18, y: 11.5, vy: (4.4 + Math.random() * 2.8) * fallMul, hazard, spec, el });
+              feastCd = Math.max(0.28, 0.60 - (curLevel - 1) * 0.075);
             }
             const pxScreen = (paimonX / 10 * 0.44 + 0.5) * W;
             const pyScreen = H * 0.78;

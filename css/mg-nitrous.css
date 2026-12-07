@@ -698,6 +698,57 @@ html[data-page="dontoliver"]:not([data-theme="dawn"]) #dt-garage-race .mg-launch
   font-family: var(--mono, monospace);
   box-shadow: 0 12px 28px rgba(0, 0, 0, .48);
   pointer-events: auto;
+  transition: top 220ms cubic-bezier(0.22, 1, 0.36, 1), bottom 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+}
+/* PR #60: During race mode, dock radio cleanly top-left UNDER the race HUD so it NEVER overlaps L/R/N2O/BRK pedals! */
+.mg-dt-radio.is-race-mode {
+  top: 76px;
+  bottom: auto;
+  left: clamp(12px, 2vw, 24px);
+  padding: 4px 7px 4px 9px;
+  background: rgba(9, 11, 16, .84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.mg-dt-radio.is-race-mode .mg-dt-radio__meta {
+  max-width: 128px;
+}
+/* PR #60: Sleek monochrome 3-room camera preset strip (STUDIO / GARAGE / COLLECTION) */
+.mg-dt-garage {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.mg-dt-room-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(8, 10, 14, .88);
+  border: 1px solid rgba(255, 255, 255, .18);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .45);
+  pointer-events: auto;
+}
+.mg-dt-room-btn {
+  height: 28px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, .64);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease;
+}
+.mg-dt-room-btn:hover { color: #ffffff; background: rgba(255, 255, 255, .08); }
+.mg-dt-room-btn.is-active {
+  background: #ffffff;
+  color: #090b10;
 }
 .mg-dt-radio__eq {
   display: inline-flex;
