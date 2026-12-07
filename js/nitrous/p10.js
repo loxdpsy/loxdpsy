@@ -231,6 +231,10 @@
           ['chair',     -5.60, -8.10, 1.02,  1.90]
         ];
 
+        // The plan is exported so later parts (p18b) can append furniture
+        // without a second loader pass or an edit here.
+        window.__NITROUS_GARAGE_PLAN = GARAGE_PROP_PLAN;
+
         function placeGarageProp(base, x, z, height, yaw) {
           const inst = base.clone(true);
           inst.updateMatrixWorld(true);

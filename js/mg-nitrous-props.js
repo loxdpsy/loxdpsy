@@ -55,7 +55,8 @@
     'Studio props: Quaternius Ultimate House Interior Pack (CC0-1.0)',
     'City + support vehicles: Kenney City Kit / Racing Kit (CC0 / MIT)',
     'Trees + foliage: Quaternius Nature Pack (CC0-1.0)',
-    'Hero car: Porsche 911 Carrera 4S by Karol Miklas (CC-BY-SA-4.0)'
+    'Hero car: Porsche 919 Hybrid Evo by Amerbiy (CC-BY-4.0)',
+    'Spare car: Porsche 911 Carrera 4S by Karol Miklas (CC-BY-SA-4.0)'
   ];
 
   // Placeholder constants kept for older hotfix snippets that looked them up.

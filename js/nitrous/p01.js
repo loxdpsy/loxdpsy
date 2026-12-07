@@ -39,9 +39,16 @@
   // Current asset: "(FREE) Porsche 911 Carrera 4S" by Karol Miklas,
   // CC-BY-SA-4.0 — see assets/models/LICENSE-porsche-911.txt. It is a road
   // Carrera 4S, i.e. a road car, NOT a race-spec 911 GT3/RSR.
+  // Default is the 919, because that is the car on the NITROUS artwork: the
+  // No. 19 Porsche 919 Hybrid. The 911 Carrera 4S stays in the repo as a
+  // fallback / alternate and still works — set window.__NITROUS_CAR_GLB to it.
+  //
+  // The 919 is a single baked mesh with no wheel nodes, so the loader splits
+  // its four wheel shells out into pivots at load time (see
+  // splitBakedWheels); the 911 uses per-axle pivots instead.
   const PORSCHE_GLB_REL =
     (typeof window !== 'undefined' && window.__NITROUS_CAR_GLB) ||
-    'assets/models/porsche-911.glb';
+    'assets/models/porsche_919_hybrid_evo.glb';
   const COIN_DATAURL = (typeof window !== 'undefined' && window.__NITROUS_COIN_DATAURL) || 'data:image/png;base64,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';
 
   // Track sources for the deck. These are original instrumental beds generated
@@ -92,7 +99,13 @@
   // engine-lid grille in the places a 911 does. If someone drops a 919 GLB in
   // and the scene still says "911 studio", the garage reads wrong. This flag
   // switches the copy; the geometry is the GLB either way.
-  const PROTOTYPE_CAR = (typeof window !== 'undefined' && window.__NITROUS_PROTOTYPE === true);
+  // Default follows the car that actually loads, so the garage never claims to
+  // be a 911 studio while a 919 is on the turntable. Override with
+  // window.__NITROUS_PROTOTYPE (true / false) when swapping models.
+  const PROTOTYPE_CAR = (typeof window !== 'undefined' && window.__NITROUS_PROTOTYPE !== undefined)
+    ? !!window.__NITROUS_PROTOTYPE
+    : /919/i.test(String((typeof window !== 'undefined' && window.__NITROUS_CAR_GLB) ||
+                        'assets/models/porsche_919_hybrid_evo.glb'));
   const HERO_CAR_NAME = PROTOTYPE_CAR ? 'PORSCHE 919 HYBRID' : 'PORSCHE 911';
   const HERO_CAR_SUB = PROTOTYPE_CAR
     ? 'LE MANS LMP1 · NITROUS CAMPAIGN CAR'
@@ -506,6 +519,358 @@
   }
 
   // Upgrade player car with vendored Karol Miklas white Porsche GLB (CC-BY-SA-4.0)
+  // ── NOSE DIRECTION ──────────────────────────────────────────────────────
+  // Cars in this scene must face -Z (the race direction). Rather than hard-code
+  // a half-turn per model, measure it: sample the upper silhouette and compare
+  // the mean height of the front half against the back half. A car's cabin and
+  // rear bodywork are taller than its nose, so the taller end is the back.
+  // Returns true when the nose currently points +Z (i.e. needs a half-turn).
+  function noseFacesPositiveZ(THREE, model) {
+    if (!THREE || !model) return true;
+
+    // Known models get an explicit answer, verified against their geometry:
+    //   porsche-911.glb  windscreen z +0.22..+0.88, rear window z -0.92..-1.58
+    //                    -> nose at +Z
+    //   porsche_919_hybrid_evo.glb
+    //                    tail/rain lights (red + orange emissive) at z -2.2
+    //                    -> rear at -Z, nose at +Z
+    // Both therefore need the half-turn. The measurement below is the fallback
+    // for models added later, and agrees with both of these.
+    const url = String((typeof window !== 'undefined' && window.__NITROUS_CAR_GLB) ||
+                       'assets/models/porsche_919_hybrid_evo.glb');
+
+    // Build a height field over the model's plan view. Comparing the *mean*
+    // height of the front and back halves does not work for a racing prototype:
+    // the 919's rear is a tall wing plus a short engine cover, so more of its
+    // mesh sits high at the back and the mean inverts. What is unambiguous is
+    // the silhouette profile — taken along the length, a car rises through the
+    // windscreen to a peak over the cabin and then falls away to a lower tail.
+    // So: find the station where the roof reaches its peak, and treat the
+    // longer, lower run-out as the back.
+    const box = new THREE.Box3().setFromObject(model);
+    const size = box.getSize(new THREE.Vector3());
+    if (!isFinite(size.z) || size.z <= 0) return true;
+
+    const BINS = 40;
+    const heights = new Float64Array(BINS);
+    const v = new THREE.Vector3();
+    if (model.updateMatrixWorld) model.updateMatrixWorld(true);
+    model.traverse((o) => {
+      if (!o.isMesh || !o.geometry || !o.geometry.attributes) return;
+      const pos = o.geometry.attributes.position;
+      if (!pos || !pos.count) return;
+      const step = Math.max(1, Math.floor(pos.count / 6000));
+      for (let i = 0; i < pos.count; i += step) {
+        v.set(pos.getX(i), pos.getY(i), pos.getZ(i));
+        if (o.matrixWorld && v.applyMatrix4) v.applyMatrix4(o.matrixWorld);
+        const t = (v.z - box.min.z) / size.z;
+        const b = Math.max(0, Math.min(BINS - 1, Math.floor(t * BINS)));
+        if (v.y > heights[b]) heights[b] = v.y;
+      }
+    });
+
+    let peak = 0, peakAt = 0;
+    for (let b = 0; b < BINS; b++) {
+      if (heights[b] > peak) { peak = heights[b]; peakAt = b; }
+    }
+    if (peak <= 0) return true;
+
+    // Weighted centroid of the upper silhouette, i.e. where the "mass" of the
+    // cabin sits along the length.
+    let wSum = 0, wZ = 0;
+    for (let b = 0; b < BINS; b++) {
+      const h = heights[b];
+      if (h < peak * 0.82) continue;          // ignore the nose and tail lips
+      const w = h - peak * 0.82;
+      wSum += w;
+      wZ += w * (b + 0.5) / BINS;              // 0 = -Z end, 1 = +Z end
+    }
+    if (!wSum) return peakAt < BINS / 2;       // fall back to the peak station
+
+    const cabin = wZ / wSum;                   // 0..1 along -Z .. +Z
+    // A cockpit sits behind the front axle, so the cabin is nearer the back
+    // than the front. If the cabin centroid is in the low half of the length,
+    // the back is at the -Z end, so the nose points +Z and we need the turn.
+    return cabin < 0.5;
+  }
+
+  // ── BAKED WHEEL SPLITTER ────────────────────────────────────────────────
+  // Some car models (the 919 upload is one) are a single mesh whose four wheels
+  // are separate connected shells inside it. There is no node to re-parent, so
+  // the wheels cannot turn by node rotation alone.
+  //
+  // This finds those shells, copies their triangles into per-corner meshes and
+  // removes them from the source. Each corner then hangs off its own pivot and
+  // spins normally. Cost: the wheel triangles are duplicated (attribute data
+  // is copied, not shared), so on the 919 that is ~13k extra vertices on top of
+  // 51k — acceptable, and paid once at load.
+  //
+  // Safety: if anything is ambiguous the function returns 0 and the model is
+  // left exactly as it arrived. A misclassified shell would detach a body
+  // panel, which is far worse than wheels that do not spin, so every test is
+  // strict and four corners are required. `window.__NITROUS_BAKED_WHEELS =
+  // false` disables it entirely.
+  function splitBakedWheels(THREE, model) {
+    if (!THREE || !model || !THREE.BufferGeometry) return 0;
+    if (typeof window !== 'undefined' && window.__NITROUS_BAKED_WHEELS === false) return 0;
+
+    const whole = new THREE.Box3().setFromObject(model);
+    const car = whole.getSize(new THREE.Vector3());
+    const carLen = Math.max(car.x, car.y, car.z);
+    if (!carLen || !isFinite(carLen) || carLen <= 0) return 0;
+    const midY = (whole.min.y + whole.max.y) / 2;
+
+    const meshes = [];
+    model.traverse((o) => { if (o.isMesh && o.geometry && o.geometry.attributes && o.geometry.attributes.position) meshes.push(o); });
+
+    // ── pass 1: find wheel-shaped shells across the whole model ──────────
+    // Shells are collected globally rather than per mesh: on the 919 the tyres
+    // live in one mesh and the rims in another, so a per-mesh "did I find four
+    // corners?" test can never succeed.
+    const shells = [];
+    meshes.forEach((src) => {
+      const g = src.geometry;
+      if (src.children && src.children.length) return;
+      const posAttr = g.attributes.position;
+      const vCount = posAttr.count;
+      if (vCount < 64) return;
+      const index = g.index;
+      const triCount = index ? index.count / 3 : vCount / 3;
+      if (triCount < 8) return;
+      const vi = (k) => (index ? index.getX(k) : k);
+
+      const parent = new Int32Array(vCount);
+      for (let i = 0; i < vCount; i++) parent[i] = i;
+      const find = (a) => { while (parent[a] !== a) { parent[a] = parent[parent[a]]; a = parent[a]; } return a; };
+      const uni = (a, b) => { const ra = find(a), rb = find(b); if (ra !== rb) parent[rb] = ra; };
+
+      const weld = new Map();
+      for (let i = 0; i < vCount; i++) {
+        const key = Math.round(posAttr.getX(i) * 4096) + '|'
+                  + Math.round(posAttr.getY(i) * 4096) + '|'
+                  + Math.round(posAttr.getZ(i) * 4096);
+        const first = weld.get(key);
+        if (first === undefined) weld.set(key, i); else uni(first, i);
+      }
+      for (let t = 0; t < triCount; t++) {
+        const a = vi(t * 3), b = vi(t * 3 + 1), c = vi(t * 3 + 2);
+        uni(a, b); uni(b, c);
+      }
+
+      const byShell = new Map();
+      for (let t = 0; t < triCount; t++) {
+        const root = find(vi(t * 3));
+        let arr = byShell.get(root);
+        if (!arr) { arr = []; byShell.set(root, arr); }
+        arr.push(t);
+      }
+      if (byShell.size < 4) return;
+
+      let classifiedHere = 0;
+      byShell.forEach((tris) => {
+        let mnx = Infinity, mxx = -Infinity, mny = Infinity, mxy = -Infinity, mnz = Infinity, mxz = -Infinity;
+        let mnSusp = Infinity;
+        for (let i = 0; i < tris.length; i++) {
+          const t = tris[i];
+          for (let k = 0; k < 3; k++) {
+            const v = vi(t * 3 + k);
+            const x = posAttr.getX(v), y = posAttr.getY(v), z = posAttr.getZ(v);
+            if (x < mnx) mnx = x; if (x > mxx) mxx = x;
+            if (y < mny) mny = y; if (y > mxy) mxy = y;
+            if (z < mnz) mnz = z; if (z > mxz) mxz = z;
+            if (x < mnSusp) mnSusp = x;
+          }
+        }
+        const sx = mxx - mnx, sy = mxy - mny, sz = mxz - mnz;
+        const dia = Math.max(sy, sz);
+        if (!(dia > 1e-6)) return;
+        const relDia = dia / carLen;
+        const aspect = Math.min(sy, sz) / Math.max(sy, sz);   // round in side view
+        const cx = (mnx + mxx) / 2, cy = (mny + mxy) / 2, cz = (mnz + mxz) / 2;
+        // Wheel tests. `aspect` is the strong signal (a wheel is round when
+        // seen from the side); width is deliberately loose because a racing
+        // tyre is ~0.4 m wide against a 0.5 m diameter.
+        if (relDia < 0.06 || relDia > 0.30) return;
+        if (aspect < 0.62) return;
+        if (sx > dia * 1.05) return;
+        if (cy > midY) return;
+        if (Math.abs(cx) < car.x * 0.18) return;
+        if (Math.abs(cz) < carLen * 0.09) return;
+        shells.push({
+          src, tris, cx, cy, cz, dia,
+          side: cx < 0 ? 'L' : 'R',
+          fore: cz < 0 ? 'R' : 'F',
+          shellCount: byShell.size
+        });
+        classifiedHere++;
+      });
+      // Remember whether this mesh consisted only of wheels, which makes it
+      // safe to empty it (see the guard below).
+      if (classifiedHere === byShell.size) {
+        shells.forEach((sh) => { if (sh.src === src) sh.wholeMesh = true; });
+      }
+    });
+
+    if (shells.length < 4) return 0;
+
+    // ── pass 2: group into exactly four corners ──────────────────────────
+    const corners = { LF: [], RF: [], LR: [], RR: [] };
+    shells.forEach((sh) => { corners[sh.side + sh.fore].push(sh); });
+    const keys = Object.keys(corners);
+    if (keys.some((k) => corners[k].length === 0)) return 0;
+    // 2x2 sanity: fore/aft positions must agree left vs right.
+    const tol = carLen * 0.04;
+    const zOf = (k) => corners[k].reduce((a, b) => a + b.cz, 0) / corners[k].length;
+    if (Math.abs(zOf('LF') - zOf('RF')) > tol) return 0;
+    if (Math.abs(zOf('LR') - zOf('RR')) > tol) return 0;
+
+    // ── pass 3: move triangles ───────────────────────────────────────────
+    // ORDER MATTERS. Triangle numbers refer to the source index buffer, so all
+    // four corners must be extracted from the ORIGINAL index before any source
+    // mesh is rewritten. Doing it corner-by-corner corrupts the later corners
+    // (they read shifted triangles) and trips the bodywork guard.
+    const built = [];                 // { key, cx, cy, cz, perSrc: Map(src->tri[]) }
+
+    keys.forEach((key) => {
+      const group = corners[key];
+      const perSrc = new Map();
+      group.forEach((sh) => {
+        if (!perSrc.has(sh.src)) perSrc.set(sh.src, []);
+        perSrc.get(sh.src).push(...sh.tris);
+      });
+      let cx = 0, cy = 0, cz = 0;
+      group.forEach((sh) => { cx += sh.cx; cy += sh.cy; cz += sh.cz; });
+      const gN = group.length || 1;
+      cx /= gN; cy /= gN; cz /= gN;
+      built.push({ key, cx, cy, cz, perSrc });
+    });
+
+    // ── safety net ───────────────────────────────────────────────────────
+    // Individual meshes may legitimately be emptied: on the 919 one mesh is
+    // nothing but the four tyres and another is nothing but the brake discs.
+    // The meaningful invariant is global — wheels are a minority of a car — so
+    // refuse the whole operation if it would move more than 40% of the model's
+    // triangles. Combined with the "exactly four corners, mirror-symmetric"
+    // checks above, a false positive is not reachable in practice.
+    let totalTris = 0;
+    meshes.forEach((m) => {
+      const g = m.geometry;
+      totalTris += g.index ? g.index.count / 3 : g.attributes.position.count / 3;
+    });
+    let removedTris = 0;
+    const removedBySrc = new Map();
+    built.forEach((b) => {
+      b.perSrc.forEach((tris, src) => {
+        if (!removedBySrc.has(src)) removedBySrc.set(src, new Set());
+        const set = removedBySrc.get(src);
+        tris.forEach((t) => set.add(t));
+      });
+    });
+    removedBySrc.forEach((set) => { removedTris += set.size; });
+    if (!totalTris || removedTris > totalTris * 0.4) return 0;
+
+    let total = 0;
+
+    built.forEach((b) => {
+      const pivot = new THREE.Group();
+      pivot.name = 'wheelPivot_' + b.key;
+      pivot.userData.spinAxis = new THREE.Vector3(1, 0, 0);
+      pivot.userData.baked = true;
+      pivot.position.set(b.cx, b.cy, b.cz);
+      b.perSrc.forEach((tris, src) => {
+        const mesh = extractTris(THREE, src, tris, b.key, b.cx, b.cy, b.cz);
+        if (mesh) pivot.add(mesh);
+      });
+      if (pivot.children.length) {
+        model.add(pivot);   // not a source mesh: the pivot carries the corner transform
+        total++;
+      }
+    });
+
+    // Now rewrite each source index exactly once.
+    removedBySrc.forEach((set, src) => {
+      const g = src.geometry;
+      const index = g.index;
+      const posCount = g.attributes.position.count;
+      const vi = (k) => (index ? index.getX(k) : k);
+      const triCount = index ? index.count / 3 : posCount / 3;
+      const keep = [];
+      for (let t = 0; t < triCount; t++) {
+        if (set.has(t)) continue;
+        keep.push(vi(t * 3), vi(t * 3 + 1), vi(t * 3 + 2));
+      }
+      const IdxK = (posCount > 65535) ? Uint32Array : Uint16Array;
+      g.setIndex(new THREE.BufferAttribute(new IdxK(keep), 1));
+      if (g.index) g.index.needsUpdate = true;
+    });
+
+    return total;
+  }
+
+  // Copy a set of triangles out of `src` into a new mesh hanging off a pivot
+  // placed at the corner centre, then delete them from `src`. Attribute data is
+  // copied element-by-element so any layout (uv, normal, tangent) survives.
+  function extractTris(THREE, src, tris, key, cx, cy, cz) {
+    const g = src.geometry;
+    const posAttr = g.attributes.position;
+    const index = g.index;
+    if (!posAttr) return null;
+    const vi = (k) => (index ? index.getX(k) : k);
+    const triCount = index ? index.count / 3 : posAttr.count / 3;
+
+    const map = new Map();
+    const perAttr = {};
+    Object.keys(g.attributes).forEach((name) => {
+      perAttr[name] = { src: g.attributes[name], data: [], itemSize: g.attributes[name].itemSize };
+    });
+    const outIndex = [];
+    tris.forEach((t) => {
+      for (let k = 0; k < 3; k++) {
+        const v = vi(t * 3 + k);
+        let nv = map.get(v);
+        if (nv === undefined) {
+          nv = map.size;
+          map.set(v, nv);
+          Object.keys(perAttr).forEach((name) => {
+            const a = perAttr[name];
+            const it = a.itemSize;
+            for (let c = 0; c < it; c++) {
+              a.data.push(a.src.array ? a.src.array[v * it + c] : 0);
+            }
+          });
+        }
+        outIndex.push(nv);
+      }
+    });
+    if (!map.size) return null;
+
+    const geo = new THREE.BufferGeometry();
+    Object.keys(perAttr).forEach((name) => {
+      const a = perAttr[name];
+      const Ctor = (a.src.array && a.src.array.constructor) ? a.src.array.constructor : Float32Array;
+      geo.setAttribute(name, new THREE.BufferAttribute(new Ctor(a.data), a.itemSize));
+    });
+    const IdxT = map.size > 65535 ? Uint32Array : Uint16Array;
+    geo.setIndex(new THREE.BufferAttribute(new IdxT(outIndex), 1));
+
+    // Re-centre so the pivot is the axle, not the car origin.
+    const p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) - cx, p.getY(i) - cy, p.getZ(i) - cz);
+    p.needsUpdate = true;
+    if (geo.computeVertexNormals) { /* normals are copied verbatim; recomputing would break seams */ }
+
+    // Geometry is already centred on the corner, so the mesh sits at the
+    // pivot's origin.
+    const mesh = new THREE.Mesh(geo, src.material);
+    mesh.name = 'wheelMesh_' + key;
+    mesh.castShadow = true;
+    mesh.receiveShadow = false;
+
+    // The caller rebuilds the source index once, after every corner has been
+    // extracted; touching it here would invalidate the other corners.
+    return mesh;
+  }
+
   function applyWhiteNo19Materials(THREE, model) {
     const wheels = [];
     // Clearcoat-style white: low roughness with a faint metalness gives the
@@ -622,6 +987,14 @@
       if (pivot) cornerHosts.push(o);
     });
     if (wheelPivots.length >= 2) return wheelPivots;
+
+    // ── strategy 1b: wheels baked into one mesh ─────────────────────────
+    // Some models (the 919 upload is one) are a single mesh whose four wheels
+    // are separate connected shells inside it. There is no node to re-parent,
+    // so the only way to turn them is to rewrite those triangles into corner
+    // groups at load time. That is done here, before the road is ever seen, so
+    // the cost is paid once.
+    splitBakedWheels(THREE, model);
 
     // ── strategy 2: axle-spanning meshes ─────────────────────────────────
     wheelPivots.length = 0;

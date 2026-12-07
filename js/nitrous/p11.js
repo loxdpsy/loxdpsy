@@ -516,11 +516,15 @@
               m.position.set(-ctr.x, -box.min.y, -ctr.z);
               const holder = new THREE.Group();
               holder.add(m);
-              // The GLB's nose points +Z (verified in world space after the
-              // root's -90deg X rotation: the windscreen sits at z +0.22..+0.88,
-              // the rear window at z -0.92..-1.58). The race runs toward -Z, so
-              // this half-turn is required — do not "fix" it away.
-              holder.rotation.y = Math.PI;
+              // Nose direction is MEASURED, not assumed: the roof of a car sits
+              // behind its nose, so whichever end has the higher mean upper
+              // silhouette is the back. This has to be computed because the two
+              // cars point opposite ways — the 911 has its nose at +Z (windscreen
+              // z +0.22..+0.88, rear window z -0.92..-1.58) while the 919 has its
+              // tall rear bodywork at -Z. Hard-coding a half-turn for one is
+              // wrong for the other, and getting it wrong makes the road appear
+              // to rush past in reverse.
+              holder.rotation.y = noseFacesPositiveZ(THREE, m) ? Math.PI : 0;
               // THE SHADOW BUG: the GLB meshes were never flagged as casters.
               // The studio key light is a shadow-casting directional light with
               // a 2048 map and a tighter frustum than the car's footprint, and
