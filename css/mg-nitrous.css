@@ -2189,3 +2189,36 @@ html[data-page="dontoliver"]:not([data-theme="dawn"]) #dt-garage-race .mg-launch
 .mg-dt-radio.is-playing .mg-dt-radio__meta strong {
   color: #f8fafc;
 }
+
+
+/* ===== UX polish pass: garage-first, bottom radio, cleaner nitro ===== */
+.mg-dt-radio:not(.is-custom-pos) {
+  left: 50% !important;
+  right: auto !important;
+  bottom: 18px !important;
+  top: auto !important;
+  transform: translateX(-50%);
+  max-width: min(420px, calc(100vw - 24px));
+}
+.mg-dt-radio.is-race-mode:not(.is-custom-pos) {
+  left: 50% !important;
+  bottom: 16px !important;
+  top: auto !important;
+  transform: translateX(-50%);
+}
+.mg-dt-radio__bar {
+  justify-content: center;
+}
+/* Hide dual mode tabs when only one mode is registered */
+.mg-mode-tabs, .mg-modes, [data-mg-modes] {
+  display: none !important;
+}
+.mg-dt-boost-btn strong {
+  letter-spacing: 0.12em;
+  font-size: 11px;
+}
+.mg-dt-slam {
+  font-size: clamp(48px, 12vw, 96px);
+  letter-spacing: 0.2em;
+  opacity: 0.85;
+}
