@@ -1,0 +1,335 @@
+/* js/nitrous/p13.js — mode visibility, launch, results, wiring
+   SPLIT PART 13 of 16 — do not close/reopen the IIFE here.
+   Loaded by js/mg-nitrous-entry.js (concatenated p01..p16 inside the
+   existing mg-nitrous IIFE). Keep edits inside that closure. */
+        const isGarage = mode === 'garage';
+        garageUi.hidden = !isGarage;
+        raceHud.hidden = isGarage;
+        progEl.hidden = isGarage;
+        tachoEl.hidden = isGarage;
+        pedalsEl.hidden = isGarage;
+        if (radioEl) radioEl.classList.toggle('is-race-mode', !isGarage);
+        if (lvBanner) lvBanner.classList.remove('is-show');
+        if (songToastEl) songToastEl.classList.remove('is-show');
+        finishEl.hidden = true;
+        briefEl.hidden = true;
+        pauseModal.hidden = true;
+        crashModal.hidden = true;
+        lightsEl.hidden = true;
+        countEl.hidden = true;
+        slamEl.classList.remove('is-active');
+        hintEl.textContent = isGarage
+          ? 'Drag to orbit 360° · [M] Play/Pause · [1-5] Songs · [[ ]] Prev/Next · [K] Move Songs · [C] Cam · [R] Rev · [H] Lights · [?] Keys'
+          : 'A/D Steer · SPACE/SHIFT Boost · [M] Radio · [1-5] Songs · [[ ]] Prev/Next · [K] Move Songs · [C] Cam · [P/ESC] Pause · [?] Keys';
+
+        if (THREE && scene) {
+          scene.background = isGarage ? bgGarageCol : bgRaceCol;
+          scene.fog.color.copy(isGarage ? fogGarageCol : fogRaceCol);
+          scene.fog.density = isGarage ? 0.011 : 0.0085;
+          if (garageGroup) garageGroup.visible = isGarage;
+          if (raceGroup) raceGroup.visible = !isGarage;
+          if (playerRig) {
+            playerRig.position.set(0, isGarage ? 0.10 : 0, 0);
+            playerRig.rotation.set(0, 0, 0);
+          }
+          if (playerFlames) playerFlames.visible = false;
+        }
+        setRoomAmbience(isGarage);
+      }
+
+      function beginLaunchSequence() {
+        briefEl.hidden = true;
+        engine.start();
+        dtSfx('whoosh');
+        // PR #64: Auto-start official NITROUS album song on user launch gesture!
+        if (!radioPlaying) {
+          radioPlaying = true;
+          mountTrackIframe();
+        }
+        raceState = 'count';
+        countT = 2.45;
+        lastCountStep = 4;
+        lightDots.forEach((d) => { d.className = ''; });
+        if (lightsLbl) lightsLbl.textContent = 'GET READY';
+        lightsEl.hidden = false;
+        countEl.hidden = true;
+      }
+
+      function startRace(skipBriefing = false) {
+        mode = 'race';
+        applyModeVisibility();
+        setRoomAmbience(false);
+        playerZ = 0; playerX = 0; playerVx = 0; speedKmh = 0; topSpeedKmh = 0;
+        n2o = 100; boosting = false; wasBoosting = false; raceMs = 0; slamT = 0;
+        shields = 3; crashCd = 0; checkpointZ = 0; lastHitMs = 0;
+        renderShields();
+        activeSectorIdx = 0;
+        if (sectorEl) sectorEl.textContent = ROUTE_SECTORS[0].name;
+        if (lvEl) lvEl.textContent = '1 / 4';
+        if (THREE && scene) {
+          bgRaceCol.setHex(ROUTE_SECTORS[0].bgHex);
+          fogRaceCol.setHex(ROUTE_SECTORS[0].fogHex);
+          scene.background = bgRaceCol;
+          scene.fog.color.copy(fogRaceCol);
+        }
+        initBoostPads();
+        initSongDiscs();
+        spawnRivals();
+        updateRouteMaps(0);
+        updateBestLabel();
+        if (renderer && scene && camera) updateHighwayGeometry();
+
+        let savedSkip = false;
+        try { savedSkip = localStorage.getItem(STORE_BRIEF_SKIP) === '1'; } catch {}
+        if (!skipBriefing && !savedSkip) {
+          raceState = 'brief';
+          if (briefSkipCb) briefSkipCb.checked = false;
+          briefEl.hidden = false;
+        } else {
+          beginLaunchSequence();
+        }
+      }
+
+      function finishRace(earlyRetire = false) {
+        raceState = 'done';
+        crashModal.hidden = true;
+        pauseModal.hidden = true;
+        lightsEl.hidden = true;
+        if (wasBoosting) { dtSfx('blastEnd'); wasBoosting = false; }
+        boosting = false;
+        if (playerFlames) playerFlames.visible = false;
+        dtSfx('playVoice');
+
+        const pos = 1 + rivals.filter((r) => r.z > playerZ).length;
+        const uname = (userInp.value || 'DRIVER').toUpperCase().trim() || 'DRIVER';
+        const gotCount = songDiscs.filter((d) => d.collected).length;
+        const fullStamp = !earlyRetire && gotCount >= 16;
+        const top = earlyRetire ? loadLb() : saveLb(uname, raceMs);
+        updateBestLabel();
+        const personalBest = Number(localStorage.getItem(STORE_BEST) || 0);
+
+        if (!earlyRetire) {
+          // Hardened Supabase score: matches schema.sql (nitrous/race time_ms 28000..1800000, score <= 2500)
+          const clampedMs = Math.max(28000, Math.min(1800000, Math.round(raceMs)));
+          const scoreVal = Math.max(100, Math.min(2500, Math.round(60000000 / clampedMs) + gotCount * 15));
+          hub.recordScore('nitrous', 'race', Math.min(2500, scoreVal), {
+            timeMs: clampedMs,
+            meta: { car: HERO_CAR.name, topKmh: Math.round(topSpeedKmh), topMph: kmhToMph(topSpeedKmh), pos, tracks: gotCount }
+          });
+        }
+
+        // Check official track reward unlocks
+        const prevUnlocks = loadUnlocks();
+        const newly = [];
+        if (!earlyRetire) {
+          REWARDS.forEach((r) => {
+            if (r.unlock(raceMs) && !prevUnlocks.includes(r.id)) {
+              prevUnlocks.push(r.id);
+              newly.push(r.title);
+            }
+          });
+          saveUnlocks(prevUnlocks);
+          renderRewards();
+        }
+
+        let browseIdx = 0;
+        let songsOpen = false;
+        const renderResultHtml = () => {
+          const collectedSet = new Set(songDiscs.filter((d) => d.collected).map((d) => d.n));
+          const focusSong = albumQueue[browseIdx] || albumQueue[0];
+          const pctDone = Math.round(Math.min(100, (playerZ / TOTAL_DIST) * 100));
+          finishPanel.innerHTML = `
+            <div class="mg-dt-res">
+              <div class="mg-dt-res__head">
+                <div>
+                  <div class="mg-dt-res__eye">${earlyRetire ? 'RUN RECORDED · RETIRED AT ' + pctDone + '%' : 'CHECKERED FLAG · STUTTGART TO LOS ANGELES'}</div>
+                  <div class="mg-dt-res__driver"><small>DRIVER</small><h2>${uname}</h2></div>
+                  ${newly.length ? `<div class="mg-dt-res__unlock">UNLOCKED BONUS: <strong>${newly.join(' · ')}</strong></div>` : ''}
+                </div>
+                <div class="mg-dt-res__stamp ${fullStamp ? 'is-earned' : ''}" title="${fullStamp ? '16/16 NITROUS Stamp Earned' : 'Collect all 16 tracks for full N stamp'}">
+                  <span>N</span>
+                  <small>${fullStamp ? '16/16 STAMP' : pad2(gotCount) + ' / 16'}</small>
+                </div>
+              </div>
+
+              <div class="mg-dt-res__grid">
+                <div><small>FINISH</small><strong>${earlyRetire ? 'DNF' : 'P' + pos}</strong></div>
+                <div><small>ELAPSED TIME</small><strong>${fmtMs(raceMs)}</strong></div>
+                <div><small>TOP SPEED</small><strong>${kmhToMph(topSpeedKmh)} MPH</strong></div>
+                <div><small>PERSONAL BEST</small><strong>${personalBest > 0 ? fmtMs(personalBest) : '--:--.--'}</strong></div>
+              </div>
+
+              <div class="mg-dt-res__tbar">
+                <div class="mg-dt-res__tbar-hd">
+                  <span>TRACK COLLECTION · <strong>${pad2(gotCount)} / 16</strong></span>
+                  <button type="button" class="mg-dt-pill-toggle" data-res="toggle-songs">${songsOpen ? 'HIDE SONGS' : 'SONGS (16) · MOVE / PLAY'}</button>
+                </div>
+                <div class="mg-dt-res__meter"><i style="width:${Math.round((gotCount / 16) * 100)}%"></i></div>
+              </div>
+
+              ${songsOpen ? `
+                <div class="mg-dt-res__songs">
+                  <div class="mg-dt-res__browser">
+                    <button type="button" data-res="s-prev">PREV</button>
+                    <div class="mg-dt-res__focus">
+                      <small>${pad2(browseIdx + 1)} / 16 · ${collectedSet.has(focusSong.n) ? 'COLLECTED' : 'MISSED'}</small>
+                      <strong>${focusSong.title}</strong>
+                      <span>${focusSong.feat}</span>
+                    </div>
+                    <button type="button" data-res="s-play">PLAY</button>
+                    <button type="button" data-res="s-next">NEXT</button>
+                  </div>
+                  <div class="mg-dt-res__slist">
+                    ${albumQueue.map((s, idx) => `
+                      <div class="mg-dt-res__srow ${collectedSet.has(s.n) ? 'is-got' : ''} ${idx === browseIdx ? 'is-focus' : ''}">
+                        <span class="mg-dt-res__sn">${pad2(idx + 1)}</span>
+                        <span class="mg-dt-res__st">${s.title} <small>${s.feat}</small></span>
+                        <span class="mg-dt-res__sact">
+                          <button type="button" data-rsplay="${idx}">PLAY</button>
+                          <button type="button" data-rsmv="${idx}" data-rsdir="-1" ${idx === 0 ? 'disabled' : ''}>UP</button>
+                          <button type="button" data-rsmv="${idx}" data-rsdir="1" ${idx === albumQueue.length - 1 ? 'disabled' : ''}>DN</button>
+                        </span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              <div class="mg-dt-lb">
+                ${top.slice(0, 5).map((row, idx) => `
+                  <div class="mg-dt-lb__row ${row.you ? 'is-you' : ''}">
+                    <span>#${idx + 1}</span>
+                    <strong>${row.name}</strong>
+                    <small>${row.car}</small>
+                    <b>${fmtMs(row.timeMs)}</b>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="mg-dt-res__acts">
+                <button class="mg-dt-slant mg-dt-slant--white" type="button" data-f="again"><span>DRIVE AGAIN</span></button>
+                <button class="mg-dt-slant mg-dt-slant--dark" type="button" data-f="lb"><span>LEADERBOARD</span></button>
+                <button class="mg-dt-slant mg-dt-slant--dark" type="button" data-f="garage"><span>GARAGE</span></button>
+              </div>
+            </div>
+          `;
+          finishPanel.querySelector('[data-f="again"]').addEventListener('click', () => startRace(true));
+          finishPanel.querySelector('[data-f="lb"]').addEventListener('click', () => hub.openLeaderboard());
+          finishPanel.querySelector('[data-f="garage"]').addEventListener('click', () => {
+            mode = 'garage';
+            raceState = 'idle';
+            applyModeVisibility();
+          });
+          const togBtn = finishPanel.querySelector('[data-res="toggle-songs"]');
+          if (togBtn) togBtn.addEventListener('click', () => { songsOpen = !songsOpen; renderResultHtml(); });
+          const sp = finishPanel.querySelector('[data-res="s-prev"]');
+          const sn = finishPanel.querySelector('[data-res="s-next"]');
+          const spl = finishPanel.querySelector('[data-res="s-play"]');
+          if (sp) sp.addEventListener('click', () => { browseIdx = (browseIdx - 1 + albumQueue.length) % albumQueue.length; renderResultHtml(); });
+          if (sn) sn.addEventListener('click', () => { browseIdx = (browseIdx + 1) % albumQueue.length; renderResultHtml(); });
+          if (spl) spl.addEventListener('click', () => {
+            const al = albumQueue[browseIdx];
+            if (al) { radioPlaying = true; mountTrackIframe(al.yt, al.title, `TRACK ${al.n} · ${al.feat}`); }
+          });
+          finishPanel.querySelectorAll('[data-rsplay]').forEach((b) => {
+            b.addEventListener('click', () => {
+              browseIdx = Number(b.getAttribute('data-rsplay'));
+              const al = albumQueue[browseIdx];
+              if (al) { radioPlaying = true; mountTrackIframe(al.yt, al.title, `TRACK ${al.n} · ${al.feat}`); }
+              renderResultHtml();
+            });
+          });
+          finishPanel.querySelectorAll('[data-rsmv]').forEach((b) => {
+            b.addEventListener('click', () => {
+              const i = Number(b.getAttribute('data-rsmv'));
+              const d = Number(b.getAttribute('data-rsdir'));
+              moveSongItem('album', i, i + d);
+              browseIdx = Math.max(0, Math.min(albumQueue.length - 1, i + d));
+              renderResultHtml();
+            });
+          });
+        };
+
+        finishEl.hidden = false;
+        renderResultHtml();
+      }
+
+      startBtn.addEventListener('click', () => startRace(false));
+      const camBtn = q('cam-btn');
+      function cycleCam() {
+        camMode = (camMode + 1) % 3;
+        if (camBtn) camBtn.textContent = `CAM: ${CAM_LABELS[camMode]} [V]`;
+        dtSfx('tick');
+      }
+      if (camBtn) camBtn.addEventListener('click', cycleCam);
+      const pauseHudBtn = q('pause-btn');
+      if (pauseHudBtn) pauseHudBtn.addEventListener('click', openPauseModal);
+
+      // Briefing modal buttons
+      const briefGoBtn = viewport.querySelector('[data-brief="go"]');
+      const briefBackBtn = viewport.querySelector('[data-brief="back"]');
+      if (briefGoBtn) briefGoBtn.addEventListener('click', () => {
+        if (briefSkipCb && briefSkipCb.checked) {
+          try { localStorage.setItem(STORE_BRIEF_SKIP, '1'); } catch {}
+        }
+        beginLaunchSequence();
+      });
+      if (briefBackBtn) briefBackBtn.addEventListener('click', () => {
+        mode = 'garage';
+        raceState = 'idle';
+        applyModeVisibility();
+      });
+
+      // Monochrome /// GAME PAUSED modal actions
+      viewport.querySelectorAll('[data-p]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const act = btn.getAttribute('data-p');
+          if (act === 'resume') resumeFromPause();
+          else if (act === 'restart') startRace(true);
+          else if (act === 'garage') {
+            mode = 'garage';
+            raceState = 'idle';
+            applyModeVisibility();
+          } else if (act === 'sound') {
+            hub.toggleSfx();
+            syncPauseSoundLabel();
+          } else if (act === 'songs') {
+            toggleRadioQueue(true);
+          }
+        });
+      });
+
+      // Crash checkpoint modal actions
+      viewport.querySelectorAll('[data-cr]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const act = btn.getAttribute('data-cr');
+          if (act === 'continue') {
+            crashModal.hidden = true;
+            playerZ = Math.max(0, checkpointZ);
+            playerX = 0; playerVx = 0;
+            speedKmh = 120;
+            shields = 3; crashCd = 2.6;
+            renderShields();
+            raceState = 'go';
+            lastTs = performance.now();
+            dtSfx('whoosh');
+          } else if (act === 'end') {
+            finishRace(true);
+          } else if (act === 'restart') {
+            startRace(true);
+          }
+        });
+      });
+
+      // Touch drive pedals
+      viewport.querySelectorAll('[data-pad]').forEach((btn) => {
+        const k = btn.getAttribute('data-pad');
+        const set = (v) => { pads[k] = v; btn.classList.toggle('is-down', v); };
+        btn.addEventListener('pointerdown', (e) => { e.preventDefault(); set(true); });
+        btn.addEventListener('pointerup', () => set(false));
+        btn.addEventListener('pointercancel', () => set(false));
+        btn.addEventListener('pointerleave', () => set(false));
+      });
+
+      // Orbit camera controls inside Garage Showroom
+      const onDown = (e) => {

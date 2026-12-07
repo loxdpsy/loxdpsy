@@ -1,0 +1,329 @@
+/* js/nitrous/p12.js — race state, VFX helpers, rivals, pause
+   SPLIT PART 12 of 16 — do not close/reopen the IIFE here.
+   Loaded by js/mg-nitrous-entry.js (concatenated p01..p16 inside the
+   existing mg-nitrous IIFE). Keep edits inside that closure. */
+      let mode = ctx.mode || 'garage';
+      let destroyed = false, rafId = 0, lastTs = performance.now(), elapsed = 0;
+      let orbitAng = 0.58, orbitPitch = 0.24, orbitDist = 7.4, orbiting = false, orbitPx = 0, orbitPy = 0;
+
+      // Pressurized N2O smoke plume particles (matches #dontoliver page smoke!)
+      let smokePts = [];
+      function spawnNitrousSmoke(count = 16, centerBurst = false) {
+        for (let i = 0; i < count; i++) {
+          if (smokePts.length > 68) smokePts.shift();
+          const leftSide = i % 2 === 0;
+          smokePts.push({
+            x: centerBurst ? W * (0.35 + Math.random() * 0.3) : W * (leftSide ? 0.43 : 0.57) + (Math.random() - 0.5) * 26,
+            y: centerBurst ? H * (0.42 + Math.random() * 0.22) : H * 0.78 + (Math.random() - 0.5) * 14,
+            vx: centerBurst ? (Math.random() - 0.5) * 320 : (leftSide ? -1 : 1) * (40 + Math.random() * 110),
+            vy: centerBurst ? -40 - Math.random() * 90 : 35 + Math.random() * 95,
+            r: centerBurst ? 26 + Math.random() * 44 : 18 + Math.random() * 26,
+            life: 1.0,
+            tint: Math.random() < 0.36 ? '56,189,248' : '232,239,248'
+          });
+        }
+      }
+
+      // Race telemetry
+      let raceState = 'idle'; // 'idle' | 'brief' | 'count' | 'go' | 'paused' | 'crash' | 'done'
+      let pausedFromState = 'go';
+      let countT = 0, lastCountStep = 4;
+      let playerZ = 0, playerX = 0, playerVx = 0, speedKmh = 0, topSpeedKmh = 0;
+      let n2o = 100, boosting = false, wasBoosting = false, slamT = 0, raceMs = 0;
+      let shields = 3, crashCd = 0, checkpointZ = 0, lastHitMs = 0;
+      let shakeT = 0, slowFrameAvg = 16.6;
+      const keys = Object.create(null);
+      const pads = { left: false, right: false, n2o: false, brake: false };
+      const engine = createEngineSynth();
+
+      // Sample points along the curved HUD & pause SVG route polyline
+      function sampleMiniPt(t, large) {
+        const u = Math.max(0, Math.min(1, t));
+        const pts = large
+          ? [[16, 36], [56, 26], [92, 16], [118, 18], [168, 28], [224, 24], [276, 14], [324, 14]]
+          : [[10, 34], [36, 24], [58, 15], [74, 16], [108, 26], [134, 26], [174, 13], [210, 14]];
+        const seg = u * (pts.length - 1);
+        const i = Math.min(pts.length - 2, Math.floor(seg));
+        const f = seg - i;
+        return [
+          pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f,
+          pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f
+        ];
+      }
+
+      function updateRouteMaps(pct01) {
+        const [mx, my] = sampleMiniPt(pct01, false);
+        if (mapClipEl) mapClipEl.setAttribute('width', String(Math.max(4, mx + 2)));
+        if (mapDotEl) {
+          mapDotEl.setAttribute('cx', mx.toFixed(1));
+          mapDotEl.setAttribute('cy', my.toFixed(1));
+        }
+        const [px, py] = sampleMiniPt(pct01, true);
+        if (prClipEl) prClipEl.setAttribute('width', String(Math.max(8, px + 2)));
+        if (prDotEl) {
+          prDotEl.setAttribute('cx', px.toFixed(1));
+          prDotEl.setAttribute('cy', py.toFixed(1));
+        }
+      }
+
+      function renderShields() {
+        if (!shieldsEl) return;
+        const bars = shieldsEl.querySelectorAll('i');
+        bars.forEach((b, idx) => {
+          b.classList.toggle('is-lost', idx >= shields);
+        });
+      }
+
+      // Draw crisp rotating monochrome N-DISC coin in briefing modal
+      function drawBriefCoin(t) {
+        if (!coinCv || briefEl.hidden) return;
+        const c = coinCv.getContext('2d');
+        const cw = coinCv.width, ch = coinCv.height;
+        c.clearRect(0, 0, cw, ch);
+        const spinX = Math.max(0.18, Math.abs(Math.cos(t * 2.1)));
+        const cx = cw * 0.5, cy = ch * 0.5;
+        c.save();
+        // Ground shadow
+        c.fillStyle = 'rgba(255,255,255,0.12)';
+        c.beginPath(); c.ellipse(cx, cy + 36, 26 * spinX + 8, 5, 0, 0, Math.PI * 2); c.fill();
+        // Rotating metallic rim
+        c.translate(cx, cy - 2 + Math.sin(t * 3.2) * 3);
+        c.scale(spinX, 1);
+        const grad = c.createRadialGradient(-10, -12, 4, 0, 0, 34);
+        grad.addColorStop(0, '#ffffff');
+        grad.addColorStop(0.55, '#cbd5e1');
+        grad.addColorStop(1, '#334155');
+        c.fillStyle = '#090b10';
+        c.beginPath(); c.arc(0, 0, 34, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = grad;
+        c.lineWidth = 4.5;
+        c.beginPath(); c.arc(0, 0, 31, 0, Math.PI * 2); c.stroke();
+        c.strokeStyle = 'rgba(255,255,255,0.35)';
+        c.lineWidth = 1.4;
+        c.beginPath(); c.arc(0, 0, 23, 0, Math.PI * 2); c.stroke();
+        c.fillStyle = '#ffffff';
+        c.font = '900 32px system-ui, sans-serif';
+        c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillText('N', 0, 2);
+        c.restore();
+      }
+
+      // Draw sleek rotating monochrome white No. 19 Porsche turntable preview in Pause modal (zero extra WebGL context!)
+      function drawPauseCar(t) {
+        if (!pauseCarCv || pauseModal.hidden) return;
+        const c = pauseCarCv.getContext('2d');
+        const cw = pauseCarCv.width, ch = pauseCarCv.height;
+        c.clearRect(0, 0, cw, ch);
+        const cx = cw * 0.5, cy = ch * 0.62;
+        const ang = t * 0.72;
+        const cosA = Math.cos(ang), sinA = Math.sin(ang);
+
+        // Soft studio glow & turntable ring
+        const bg = c.createRadialGradient(cx, cy - 18, 12, cx, cy, 175);
+        bg.addColorStop(0, 'rgba(255,255,255,0.14)');
+        bg.addColorStop(1, 'rgba(255,255,255,0)');
+        c.fillStyle = bg;
+        c.fillRect(0, 0, cw, ch);
+
+        c.strokeStyle = 'rgba(255,255,255,0.22)';
+        c.lineWidth = 1.2;
+        c.beginPath(); c.ellipse(cx, cy + 20, 146, 28, 0, 0, Math.PI * 2); c.stroke();
+        c.strokeStyle = 'rgba(255,255,255,0.08)';
+        c.beginPath(); c.ellipse(cx, cy + 20, 118, 22, 0, 0, Math.PI * 2); c.stroke();
+
+        // 3D orthographic turntable projection of sculpted No. 19 endurance Porsche profile
+        const proj = (x, y, z) => {
+          const rx = x * cosA - z * sinA;
+          const rz = x * sinA + z * cosA;
+          const p = 1 / (1 + rz * 0.0022);
+          return [cx + rx * p, cy + 12 - y * p + rz * 0.19 * p, rz];
+        };
+
+        const poly = (pts, fill, stroke, lw = 1) => {
+          c.beginPath();
+          pts.forEach((pt, idx) => {
+            const [px, py] = proj(pt[0], pt[1], pt[2]);
+            if (idx === 0) c.moveTo(px, py); else c.lineTo(px, py);
+          });
+          c.closePath();
+          if (fill) { c.fillStyle = fill; c.fill(); }
+          if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw; c.stroke(); }
+        };
+
+        // Ground shadow under chassis
+        poly([[-112, -2, -46], [112, -2, -46], [112, -2, 46], [-112, -2, 46]], 'rgba(0,0,0,0.58)');
+
+        // Wheels (sorted back-to-front)
+        const wheelCoords = [[-66, 14, -44], [66, 14, -44], [-66, 14, 44], [66, 14, 44]]
+          .map((w) => ({ w, z: w[0] * sinA + w[2] * cosA }))
+          .sort((a, b) => b.z - a.z);
+        wheelCoords.forEach(({ w }) => {
+          const [wx, wy] = proj(w[0], w[1], w[2]);
+          const rx = Math.max(8, Math.abs(cosA) * 19 + 5);
+          c.fillStyle = '#090b10';
+          c.beginPath(); c.ellipse(wx, wy, rx, 19, 0, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = 'rgba(255,255,255,0.52)';
+          c.lineWidth = 2;
+          c.beginPath(); c.ellipse(wx, wy, rx * 0.58, 11, 0, 0, Math.PI * 2); c.stroke();
+        });
+
+        // Lower body white metallic sides + hood + deck
+        const sideProf = [[-108, 12], [-104, 28], [-62, 34], [-18, 36], [56, 35], [104, 26], [110, 12]];
+        const faces = [
+          {
+            z: proj(0, 22, -42)[2],
+            draw: () => poly(sideProf.map(([x, y]) => [x, y, -42]), '#d8dee9', 'rgba(255,255,255,0.65)', 1)
+          },
+          {
+            z: proj(0, 22, 42)[2],
+            draw: () => poly(sideProf.map(([x, y]) => [x, y, 42]), '#f4f6fa', '#ffffff', 1.1)
+          },
+          {
+            z: proj(106, 20, 0)[2],
+            draw: () => {
+              poly([[104, 26, -42], [104, 26, 42], [110, 12, 42], [110, 12, -42]], '#e5e9f0', 'rgba(255,255,255,0.5)');
+              // White LED headlights
+              poly([[107, 22, -34], [107, 22, -18], [109, 17, -18], [109, 17, -34]], '#ffffff');
+              poly([[107, 22, 18], [107, 22, 34], [109, 17, 34], [109, 17, 18]], '#ffffff');
+            }
+          },
+          {
+            z: proj(-106, 20, 0)[2],
+            draw: () => {
+              poly([[-104, 28, -42], [-104, 28, 42], [-108, 12, 42], [-108, 12, -42]], '#1f2430', 'rgba(255,255,255,0.35)');
+              // Signature crimson full-width Porsche tail lightbar
+              poly([[-106, 24, -36], [-106, 24, 36], [-106, 20, 36], [-106, 20, -36]], '#ff1e2d');
+            }
+          }
+        ].sort((a, b) => b.z - a.z);
+        faces.forEach((f) => f.draw());
+
+        // Top white hood & rear deck
+        poly([[-104, 28, -42], [104, 26, -42], [104, 26, 42], [-104, 28, 42]], '#ffffff', 'rgba(15,23,42,0.18)', 0.9);
+        // Dark sculpted glasshouse cabin dome
+        poly([[-52, 34, -30], [-14, 58, -24], [24, 56, -24], [54, 34, -30]], '#11151f', 'rgba(255,255,255,0.32)', 0.9);
+        poly([[-52, 34, 30], [-14, 58, 24], [24, 56, 24], [54, 34, 30]], '#171c28', 'rgba(255,255,255,0.42)', 0.9);
+        poly([[-14, 58, -24], [24, 56, -24], [24, 56, 24], [-14, 58, 24]], '#f8fafc', '#ffffff', 0.9);
+        poly([[24, 56, -24], [54, 34, -30], [54, 34, 30], [24, 56, 24]], 'rgba(15,23,42,0.88)', 'rgba(255,255,255,0.45)', 0.9);
+        poly([[-52, 34, -30], [-14, 58, -24], [-14, 58, 24], [-52, 34, 30]], 'rgba(15,23,42,0.9)', 'rgba(255,255,255,0.28)', 0.9);
+
+        // Carbon swan-neck rear GT/LMP endurance wing
+        poly([[-114, 50, -45], [-92, 48, -45], [-92, 48, 45], [-114, 50, 45]], '#0d1017', 'rgba(255,255,255,0.75)', 1.1);
+        // Subtle "19" endurance number stamp near center roof/hood
+        const [nx, ny] = proj(74, 30, 0);
+        c.fillStyle = '#090b10';
+        c.font = '900 11px monospace';
+        c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillText('19', nx, ny);
+      }
+
+      function initBoostPads() {
+        boostPads = [];
+        for (let d = 420; d < TOTAL_DIST - 300; d += 460) {
+          boostPads.push({ z: d, x: ((Math.floor(d / 460) % 3) - 1) * 3.8, hit: false });
+        }
+      }
+
+      function initSongDiscs() {
+        songDiscs = [];
+        const laneSeq = [0, -3.2, 3.0, -1.5, 3.4, -3.4, 1.2, 0, -2.8, 2.8, 0.4, -3.6, 3.2, -1.2, 2.2, 0];
+        const span = TOTAL_DIST - 460;
+        for (let i = 0; i < 16; i++) {
+          const item = albumQueue[i] || DEFAULT_ALBUM_16[i];
+          const zPos = Math.round(240 + (i / 15) * span);
+          songDiscs.push({
+            idx: i,
+            n: item.n,
+            title: item.title,
+            feat: item.feat,
+            yt: item.yt,
+            z: zPos,
+            x: laneSeq[i % laneSeq.length],
+            collected: false
+          });
+        }
+        updateSongHud();
+      }
+
+      function clearRivals() {
+        rivals.forEach((rv) => {
+          if (rv.mesh && raceGroup) raceGroup.remove(rv.mesh);
+        });
+        rivals = [];
+      }
+
+      function spawnRivals() {
+        clearRivals();
+        const lanes = [-4.2, -1.8, 1.8, 4.2, 0];
+        for (let i = 0; i < 5; i++) {
+          const glbRival = cachedGlbTemplate ? buildRivalCarFromGlb(i) : null;
+          const built = !glbRival && THREE && raceGroup ? buildFallbackPorsche(THREE, true) : null;
+          const mesh = glbRival || (built ? built.group : null);
+          if (mesh && raceGroup) raceGroup.add(mesh);
+          rivals.push({
+            z: 28 + i * 24,
+            x: lanes[i],
+            baseX: lanes[i],
+            spdKmh: 248 + i * 16 + (i % 2) * 8,
+            ph: i * 1.4,
+            mesh,
+            wheels: built ? built.wheels : []
+          });
+        }
+      }
+
+      function updateBestLabel() {
+        const b = Number(localStorage.getItem(STORE_BEST) || 0);
+        bestEl.textContent = b > 0 ? fmtMs(b) : '--:--.--';
+      }
+
+      function syncPauseSoundLabel() {
+        if (pSoundBtn) pSoundBtn.textContent = hub.isSfxOn() ? 'SOUND: ON' : 'SOUND: OFF';
+      }
+
+      function openPauseModal() {
+        if (mode !== 'race' || (raceState !== 'go' && raceState !== 'count')) return;
+        pausedFromState = raceState;
+        raceState = 'paused';
+        if (wasBoosting) { dtSfx('blastEnd'); wasBoosting = false; }
+        boosting = false;
+        engine.update(0, false, false);
+        const pct01 = Math.max(0, Math.min(1, playerZ / TOTAL_DIST));
+        const pct = Math.round(pct01 * 100);
+        const got = songDiscs.filter((d) => d.collected).length;
+        const sec = ROUTE_SECTORS[activeSectorIdx] || ROUTE_SECTORS[0];
+        if (pStageEl) pStageEl.textContent = `STAGE ${sec.lv} / 4`;
+        if (pCityEl) pCityEl.textContent = sec.name;
+        if (pTracksEl) pTracksEl.textContent = `${pad2(got)} / 16`;
+        if (pProgEl) pProgEl.textContent = `${pct}%`;
+        if (pTimeEl) pTimeEl.textContent = fmtMs(raceMs);
+        if (pLeftEl) pLeftEl.textContent = `${Math.max(0, 100 - pct)}% LEFT`;
+        updateRouteMaps(pct01);
+        syncPauseSoundLabel();
+        pauseModal.hidden = false;
+        dtSfx('tick');
+      }
+
+      function resumeFromPause() {
+        if (raceState !== 'paused') return;
+        pauseModal.hidden = true;
+        raceState = pausedFromState || 'go';
+        lastTs = performance.now();
+        dtSfx('tick');
+      }
+
+      function openCrashModal() {
+        raceState = 'crash';
+        if (wasBoosting) { dtSfx('blastEnd'); wasBoosting = false; }
+        boosting = false;
+        engine.update(0, false, false);
+        const sec = ROUTE_SECTORS[activeSectorIdx] || ROUTE_SECTORS[0];
+        const got = songDiscs.filter((d) => d.collected).length;
+        if (crashDesc) {
+          crashDesc.textContent = `Heavy impact in ${sec.name} (${pad2(got)} / 16 tracks collected). Continue from checkpoint ${Math.round(checkpointZ)}M or end your run to view results.`;
+        }
+        crashModal.hidden = false;
+        dtSfx('tick');
+      }
+
+      function applyModeVisibility() {
