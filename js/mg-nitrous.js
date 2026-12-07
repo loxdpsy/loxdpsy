@@ -182,12 +182,14 @@
         osc2 = ctx.createOscillator();
         filter = ctx.createBiquadFilter();
         gain = ctx.createGain();
-        osc1.type = 'sawtooth';
-        osc2.type = 'triangle';
-        osc1.frequency.value = 64;
-        osc2.frequency.value = 128;
+        // Softer waveform mix — less harsh than pure sawtooth
+        osc1.type = 'triangle';
+        osc2.type = 'sine';
+        osc1.frequency.value = 52;
+        osc2.frequency.value = 104;
         filter.type = 'lowpass';
-        filter.frequency.value = 280;
+        filter.frequency.value = 220;
+        filter.Q.value = 0.7;
         gain.gain.value = 0.0001;
         osc1.connect(filter);
         osc2.connect(filter);
@@ -202,19 +204,26 @@
       if (!active || !ctx || !gain) return;
       const now = ctx.currentTime;
       if (!hub.isSfxOn() || !inRace) {
-        gain.gain.setTargetAtTime(0.0001, now, 0.08);
+        // Fast, clean silence when not racing
+        gain.gain.setTargetAtTime(0.0001, now, 0.04);
         return;
       }
-      const baseHz = 54 + speedRatio * 155 + (boosting ? 46 : 0);
-      osc1.frequency.setTargetAtTime(baseHz, now, 0.06);
-      osc2.frequency.setTargetAtTime(baseHz * 2.02, now, 0.06);
-      filter.frequency.setTargetAtTime(240 + speedRatio * 780 + (boosting ? 520 : 0), now, 0.07);
-      gain.gain.setTargetAtTime(0.022 + speedRatio * 0.024 + (boosting ? 0.016 : 0), now, 0.06);
+      // Gentle pitch curve; boost adds a little presence without screech
+      const baseHz = 48 + speedRatio * 110 + (boosting ? 28 : 0);
+      osc1.frequency.setTargetAtTime(baseHz, now, 0.08);
+      osc2.frequency.setTargetAtTime(baseHz * 2.0, now, 0.08);
+      filter.frequency.setTargetAtTime(180 + speedRatio * 420 + (boosting ? 180 : 0), now, 0.1);
+      // Much quieter overall — was ~0.022–0.06, now ~0.008–0.018
+      const vol = 0.008 + speedRatio * 0.008 + (boosting ? 0.006 : 0);
+      gain.gain.setTargetAtTime(vol, now, 0.08);
     }
     function stop() {
       if (!active) return;
       active = false;
-      try { osc1.stop(); osc2.stop(); ctx.close(); } catch {}
+      try {
+        if (gain) gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        osc1.stop(); osc2.stop(); ctx.close();
+      } catch {}
       ctx = osc1 = osc2 = gain = filter = null;
     }
     return { start, update, stop };
@@ -376,8 +385,7 @@
     loadingLabel: 'OPENING THE GARAGE...',
     backdrop: [SHOP_SHARE, SHOP_COVER],
     modes: [
-      { id: 'garage', label: 'Garage Showroom', icon: [SHOP_COVER] },
-      { id: 'race',   label: 'Highway Race',    icon: [SHOP_SHARE] }
+      { id: 'garage', label: 'Garage', icon: [SHOP_COVER] }
     ],
     mount(ctx) {
       const { viewport, threeKit } = ctx;
@@ -422,7 +430,7 @@
         </div>
         <canvas class="mg-layer-3d"></canvas>
         <canvas class="mg-layer-fx"></canvas>
-        <div class="mg-dt-slam" data-n="slam" aria-hidden="true">NITROUS</div>
+        <div class="mg-dt-slam" data-n="slam" aria-hidden="true">N₂O</div>
         <div class="mg-layer-ui">
           <!-- Monochrome Motorsport Top HUD (matches reference pause/race layout) -->
           <div class="mg-dt-top" data-n="race-hud" hidden>
@@ -520,7 +528,7 @@
             <button class="mg-dt-boost-btn" type="button" data-pad="n2o" data-n="boost-btn">
               <span class="mg-dt-boost-btn__fill" data-n="n2o-fill"></span>
               <span class="mg-dt-boost-btn__inner">
-                <strong>NITROUS</strong>
+                <strong>N₂O</strong>
                 <svg class="mg-dt-boost-wire" viewBox="0 0 180 44" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
                   <path d="M12 31 L24 22 L54 17 L78 8 L118 8 L142 16 L166 20 L170 29 L156 32 H144 M120 32 H62 M38 32 H16 Z"/>
                   <path d="M84 9 L128 10 L146 18 L82 18 Z" opacity=".7"/>
@@ -528,7 +536,7 @@
                   <circle cx="50" cy="31" r="9"/><circle cx="50" cy="31" r="4" opacity=".6"/>
                   <circle cx="132" cy="31" r="9"/><circle cx="132" cy="31" r="4" opacity=".6"/>
                 </svg>
-                <small data-n="n2o-txt">N2O CHARGE · 100%</small>
+                <small data-n="n2o-txt">CHARGE · 100%</small>
               </span>
               <span class="mg-dt-boost-btn__key">SHIFT / N</span>
             </button>
@@ -837,7 +845,7 @@
           activeCustomSub = '';
         }
         rTitle.textContent = activeCustomTitle || t.title;
-        rSub.textContent = radioPlaying ? ('NOW PLAYING · ' + (activeCustomSub || t.sub)) : 'NITROUS RADIO';
+        rSub.textContent = radioPlaying ? ('PLAYING · ' + (activeCustomSub || t.sub)) : 'RADIO';
         radioEl.classList.toggle('is-playing', radioPlaying);
         rPlayBtn.textContent = radioPlaying ? 'PAUSE' : 'PLAY';
         // Keep YouTube embed fully hidden — native radio bar is the only visible UI
@@ -1251,14 +1259,7 @@
         fin.position.set(0, 1.16, -0.78);
         holder.add(fin);
 
-        // Windshield top sunstrip ("NITROUS")
-        const strip = new THREE.Mesh(
-          new THREE.PlaneGeometry(1.16, 0.14),
-          new THREE.MeshBasicMaterial({ map: makeBannerTex('ENGINEERED ON THE ROAD', '#07090e', '#e2e8f0') })
-        );
-        strip.position.set(0, 1.12, 0.54);
-        strip.rotation.x = -0.58;
-        holder.add(strip);
+        // Frontal sunstrip removed — cleaner nose matching showroom reference
       }
 
       function buildRivalCarFromGlb(rivalIdx) {
