@@ -1,0 +1,37 @@
+/* Hotfix overrides — loaded after mg-nitrous.css */
+.mg-dt-slam:empty { display: none !important; }
+.mg-dt-slam {
+  pointer-events: none;
+  font-size: clamp(28px, 6vw, 56px) !important;
+  letter-spacing: 0.28em;
+  opacity: 0.55;
+  font-weight: 800;
+}
+.mg-dt-radio:not(.is-custom-pos) {
+  left: 50% !important;
+  right: auto !important;
+  bottom: 18px !important;
+  top: auto !important;
+  transform: translateX(-50%);
+  max-width: min(420px, calc(100vw - 24px));
+}
+.mg-dt-radio.is-race-mode:not(.is-custom-pos) {
+  left: 50% !important;
+  bottom: 16px !important;
+  top: auto !important;
+  transform: translateX(-50%);
+}
+.mg-dt-radio__host,
+[data-n="r-embed"] {
+  position: fixed !important;
+  width: 1px !important;
+  height: 1px !important;
+  left: -9999px !important;
+  top: -9999px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  clip: rect(0 0 0 0) !important;
+}
+.mg-mode-tabs, .mg-modes, [data-mg-modes] {
+  display: none !important;
+}
