@@ -1,34 +1,81 @@
 /* ============================================================================
-   js/mg-paimon.js — #genshin "Paimon Quest" 16-Bit Pixel-Art Roguelite
-   PR #64: Full low-lag pixel-art sprite engine (pre-baked offscreen canvas
-   stamps, imageSmoothingEnabled = false, integer pixel blits, zero per-frame
-   radial gradient churn or DOM sprite thrashing).
+   js/mg-paimon.js — #genshin "Paimon Quest" pixel-art survivor & Wish game
+   PR #65: Five regional biomes and bosses, 16-character roster, character-
+   specific combat, elemental reactions, persistent progression, and Limited /
+   Standard banner pulls with pity, guarantees, constellations, and save import.
    Features:
-     - Halftone purple title screen + bouncing pixel slime parade
-     - 8 playable pixel heroes (Xiangling, Fischl, Chongyun, Xingqiu, Traveler,
-       Klee, Bennett, Lisa) in colorful elemental vertical roster columns
-     - Distinct Normal / [C] Charged / [E] Elemental Skill / [Q] Elemental Burst
-       for EVERY character (including Xiangling's spinning Pyronado!)
-     - Full Elemental Reactions w/ outlined damage numbers & serif callouts
-       (vaporize, melt, overload, frozen, superconduct, electro-charged, swirl)
-     - 5 pixel elemental slimes + Hilichurl + Pyro Grenadier + Mitachurl +
-       Large Anemo Slime King mini-boss + Abyss Herald boss
-     - "Assemble Your Build" amber/navy horizontal upgrade rows w/ level pips
-     - Persistent Settings drawer (Master/SFX/BGM volume sliders, Fullscreen,
-       Auto-open level-up, Auto normal attack, Touch D-pad, Damage numbers, BGM)
-     - Lightweight Web Audio 16-bit SFX & soft harp/flute loop
-   100% original code & procedural pixel matrices. Zero emojis.
+     - Pre-baked canvas sprites and fixed-step 60 Hz combat simulation
+     - Region select, distinct terrain/weather, wave progression, and boss phases
+     - Normal / charged / skill / burst attacks and elemental reactions
+     - Roster, unlocks, builds, constellations, Primogem economy, and Wish reveals
+     - Persistent settings plus validated save import/export
+     - Lightweight Web Audio chiptune SFX and background music
+   All pixel sprites are procedurally drawn in original code. Zero emojis.
    ============================================================================ */
 (() => {
   'use strict';
   const hub = window.__giMinigameHub;
   if (!hub) return;
 
-  const WIKI = 'https://static.wikia.nocookie.net/gensin-impact/images/';
-  const BACKDROP = [
-    WIKI + 'a/a6/Windrise.png/revision/latest/scale-to-width-down/1200?cb=20220628025621',
-    WIKI + '4/4b/Starfell_Lake.png/revision/latest/scale-to-width-down/1200?cb=20220626162335'
+  const CDN = {
+    enka: 'https://enka.network/ui/',
+    nanoka: 'https://static.nanoka.cc/assets/gi/',
+    yatta: 'https://gi.yatta.moe/assets/UI/'
+  };
+  const STARTER_IDS = ['traveler', 'amber', 'kaeya', 'lisa', 'barbara', 'xiangling', 'noelle'];
+  const STANDARD_IDS = ['diluc', 'jean', 'mona', 'keqing', 'qiqi', 'tighnari', 'dehya', 'mizuki'];
+  const CHARACTER_ART = {
+    traveler: 'PlayerBoy', amber: 'Ambor', kaeya: 'Kaya', lisa: 'Lisa',
+    barbara: 'Barbara', xiangling: 'Xiangling', noelle: 'Noel', skirk: 'SkirkNew',
+    diluc: 'Diluc', jean: 'Jean', mona: 'Mona', keqing: 'Keqing',
+    qiqi: 'Qiqi', tighnari: 'Tighnari', dehya: 'Dehya', mizuki: 'YumemizukiMizuki'
+  };
+  function officialArtUrls(id, kind = 'avatar') {
+    const name = String(id || '').replace(/\.png$|\.webp$/i, '');
+    if (kind === 'splash') return [CDN.enka + name + '.png', CDN.nanoka + name + '.webp', CDN.yatta + name + '.png'];
+    if (kind === 'namecard') return [CDN.nanoka + name + '.webp', CDN.yatta + name + '.png', CDN.enka + name + '.png'];
+    return [CDN.enka + name + '.png', CDN.nanoka + name + '.webp', CDN.yatta + name + '.png'];
+  }
+  function characterArtId(id, kind = 'splash') {
+    const suffix = CHARACTER_ART[id] || 'PlayerBoy';
+    return `UI_Gacha_AvatarImg_${suffix}`;
+  }
+
+  const REGIONS = [
+    { id: 'mondstadt', name: 'Mondstadt', sub: 'Windrise Meadow', tag: 'WIND & WILDFLOWERS', mult: 1.0, element: 'anemo', boss: 'Stormterror’s Echo', bossShape: 'dragon', art: 'UI_NameCardPic_MondstadtP', base: '#76c743', light: '#9be65a', dark: '#4e9d34', path: '#d2a56c', edge: '#795333', prop: '#9a5f26', weather: '#fff4bf', weatherType: 'petal' },
+    { id: 'liyue', name: 'Liyue', sub: 'Guili Plains', tag: 'MOUNTAIN STONE & AUTUMN', mult: 1.15, element: 'geo', boss: 'Primo Geovishap', bossShape: 'geovishap', art: 'UI_NameCardPic_LiyueP', base: '#a6b849', light: '#d0cf70', dark: '#667d3b', path: '#d8a36d', edge: '#744d34', prop: '#93714a', weather: '#ffd48b', weatherType: 'leaf' },
+    { id: 'inazuma', name: 'Inazuma', sub: 'Narukami Shrine', tag: 'SAKURA & STORM', mult: 1.3, element: 'electro', boss: 'Thunder Manifestation', bossShape: 'thunder', art: 'UI_NameCardPic_InazumaP', base: '#7775b5', light: '#b28ad0', dark: '#3f467e', path: '#c78fa3', edge: '#513d6e', prop: '#7d5389', weather: '#ffcfec', weatherType: 'sakura' },
+    { id: 'fontaine', name: 'Fontaine', sub: 'Court of Elynas Shore', tag: 'TIDELINES & TURQUOISE', mult: 1.45, element: 'hydro', boss: 'Emperor of Fire and Iron', bossShape: 'crab', art: 'UI_NameCardPic_FontaineP', base: '#55b9a8', light: '#86ded0', dark: '#287d80', path: '#d7cba8', edge: '#597d75', prop: '#538f92', weather: '#d4fbff', weatherType: 'bubble' },
+    { id: 'abyss', name: 'The Abyss', sub: 'Starless Rift', tag: 'VOID & CRYSTAL', mult: 1.75, element: 'cryo', boss: 'Abyssal Sovereign', bossShape: 'void', art: 'UI_NameCardPic_AbyssP', base: '#29284f', light: '#5b5191', dark: '#17152e', path: '#6e6289', edge: '#29233f', prop: '#524c7f', weather: '#c7d5ff', weatherType: 'star' }
   ];
+  const BACKDROP = REGIONS.map((r) => officialArtUrls(r.art, 'namecard')[0]);
+  const PROGRESS_KEY = 'loxdpsy_pq_progress_v3';
+  function defaultProgress() {
+    return { version: 3, primos: 3200, unlocked: STARTER_IDS.slice(), constellations: {}, limitedPity: 0, standardPity: 0, limitedFourPity: 0, standardFourPity: 0, guaranteedLimited: false, dailyDay: '', selectedHero: 'traveler', selectedRegion: 'mondstadt' };
+  }
+  function loadProgress() {
+    const base = defaultProgress();
+    try {
+      const raw = JSON.parse(localStorage.getItem(PROGRESS_KEY) || 'null');
+      if (!raw || typeof raw !== 'object') return base;
+      const out = Object.assign(base, raw);
+      out.primos = Math.max(0, Math.min(2000000, Math.floor(Number(out.primos) || 0)));
+      const validIds = new Set(HEROES.map((h) => h.id));
+      out.unlocked = Array.isArray(out.unlocked) ? Array.from(new Set([...STARTER_IDS, ...out.unlocked.filter((x) => validIds.has(x))])) : STARTER_IDS.slice();
+      const rawConst = out.constellations && typeof out.constellations === 'object' ? out.constellations : {};
+      out.constellations = {};
+      Object.keys(rawConst).forEach((id) => { if (validIds.has(id)) out.constellations[id] = Math.max(0, Math.min(6, Math.floor(Number(rawConst[id]) || 0))); });
+      out.limitedPity = Math.max(0, Math.min(89, Math.floor(Number(out.limitedPity) || 0)));
+      out.standardPity = Math.max(0, Math.min(89, Math.floor(Number(out.standardPity) || 0)));
+      out.limitedFourPity = Math.max(0, Math.min(9, Math.floor(Number(out.limitedFourPity) || 0)));
+      out.standardFourPity = Math.max(0, Math.min(9, Math.floor(Number(out.standardFourPity) || 0)));
+      out.guaranteedLimited = !!out.guaranteedLimited;
+      return out;
+    } catch { return base; }
+  }
+  function saveProgressData(data) {
+    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(data)); } catch {}
+  }
 
   const BEST_KEY = 'loxdpsy_gi_mg_best_quest';
   const SET_KEY  = 'loxdpsy_pq_settings_v2';
@@ -59,82 +106,28 @@
     electro: { label: 'ELECTRO', col: '#c084fc', hi: '#f0d9ff', dark: '#6b21a8', bg: 'linear-gradient(180deg,#9333ea,#581c87)' },
     cryo:    { label: 'CRYO',    col: '#7dd3fc', hi: '#e0f7ff', dark: '#0e7490', bg: 'linear-gradient(180deg,#38bdf8,#0e7490)' },
     hydro:   { label: 'HYDRO',   col: '#3b82f6', hi: '#bfdbfe', dark: '#1d4ed8', bg: 'linear-gradient(180deg,#2563eb,#1e3a8a)' },
-    anemo:   { label: 'ANEMO',   col: '#5eead4', hi: '#ccfbf1', dark: '#0f766e', bg: 'linear-gradient(180deg,#14b8a6,#115e59)' }
+    anemo:   { label: 'ANEMO',   col: '#5eead4', hi: '#ccfbf1', dark: '#0f766e', bg: 'linear-gradient(180deg,#14b8a6,#115e59)' },
+    geo:     { label: 'GEO',     col: '#e8bc68', hi: '#fff0b3', dark: '#936329', bg: 'linear-gradient(180deg,#e6ad49,#9c6428)' },
+    dendro:  { label: 'DENDRO',  col: '#8ad66b', hi: '#dcffab', dark: '#328343', bg: 'linear-gradient(180deg,#6fb84c,#246641)' }
   };
 
   const HEROES = [
-    {
-      id: 'xiangling', name: 'Xiangling', elem: 'pyro', weapon: 'Polearm',
-      hp: 130, spd: 218, atk: 24,
-      hair: '#1f294d', hairHi: '#3d518c', skin: '#ffe0c4', outfit: '#f97316', trim: '#fde047', acc: '#dc2626', hat: 'buns',
-      na: { name: 'Dough-Fu Thrust', cd: 0.34, desc: 'Fast 3-bolt spear flame jab' },
-      ca: { name: 'Fire Drill Dash', cd: 3.4, desc: 'Lunge forward leaving embers' },
-      es: { name: 'Guoba Attack', cd: 6.5, desc: 'Drop spicy bear turret (4 bursts)' },
-      eb: { name: 'Pyronado', cost: 100, desc: 'Massive orbiting fire wheel (9s)' }
-    },
-    {
-      id: 'fischl', name: 'Fischl', elem: 'electro', weapon: 'Bow',
-      hp: 112, spd: 230, atk: 22,
-      hair: '#f5d76e', hairHi: '#fff0a6', skin: '#ffe4cf', outfit: '#4c1d95', trim: '#e9d5ff', acc: '#111827', hat: 'patch',
-      na: { name: 'Bolts of Downfall', cd: 0.28, desc: 'Rapid twin violet arrows' },
-      ca: { name: 'Thundering Arrow', cd: 3.2, desc: 'Piercing lightning sniper bolt' },
-      es: { name: 'Nightrider (Oz)', cd: 6.8, desc: 'Summon raven turret shooting bolts' },
-      eb: { name: 'Midnight Raven', cost: 100, desc: 'High-speed bolt storm around you' }
-    },
-    {
-      id: 'chongyun', name: 'Chongyun', elem: 'cryo', weapon: 'Claymore',
-      hp: 145, spd: 204, atk: 29,
-      hair: '#a5e8f8', hairHi: '#e2f9ff', skin: '#ffe5d0', outfit: '#f1f5f9', trim: '#38bdf8', acc: '#1e3a8a', hat: 'spike',
-      na: { name: 'Demonbane Cleave', cd: 0.44, desc: 'Wide frosty claymore wave' },
-      ca: { name: 'Frost Whirlwind', cd: 3.8, desc: '360-degree spinning ice slash' },
-      es: { name: 'Layered Frost', cd: 7.0, desc: 'Icy AoE field chilling all foes' },
-      eb: { name: 'Cloud-Parting Star', cost: 100, desc: 'Drop 5 giant spirit ice blades' }
-    },
-    {
-      id: 'xingqiu', name: 'Xingqiu', elem: 'hydro', weapon: 'Sword',
-      hp: 126, spd: 222, atk: 23,
-      hair: '#1d4c7a', hairHi: '#3b82c4', skin: '#ffe2c9', outfit: '#1e40af', trim: '#f5d061', acc: '#93c5fd', hat: 'bob',
-      na: { name: 'Guhua Style', cd: 0.32, desc: 'Crisp double hydro arc slash' },
-      ca: { name: 'Rain Cutter Thrust', cd: 3.3, desc: 'Triple piercing water needles' },
-      es: { name: 'Fatal Rainscreen', cd: 7.2, desc: '4 orbiting shield swords + heal' },
-      eb: { name: 'Raincutter', cost: 100, desc: 'Fires homing hydro sword volleys (9s)' }
-    },
-    {
-      id: 'traveler', name: 'Traveler', elem: 'anemo', weapon: 'Sword',
-      hp: 136, spd: 228, atk: 24,
-      hair: '#f2cb57', hairHi: '#fff0ad', skin: '#ffe2c6', outfit: '#2b2436', trim: '#5eead4', acc: '#f8fafc', hat: 'scarf',
-      na: { name: 'Foreign Ironwind', cd: 0.34, desc: 'Crisp dual windblade wave' },
-      ca: { name: 'Gale Cross-Slash', cd: 3.1, desc: 'Wide criss-cross swirl burst' },
-      es: { name: 'Palm Vortex', cd: 5.8, desc: 'Pull enemies inward & swirl!' },
-      eb: { name: 'Gust Surge', cost: 100, desc: 'Twin sweeping Anemo tornadoes' }
-    },
-    {
-      id: 'klee', name: 'Klee', elem: 'pyro', weapon: 'Catalyst',
-      hp: 110, spd: 220, atk: 28,
-      hair: '#f5df98', hairHi: '#fff5ce', skin: '#ffe4cf', outfit: '#dc2626', trim: '#fef3c7', acc: '#991b1b', hat: 'beret',
-      na: { name: 'Kaboom Spark', cd: 0.42, desc: 'Explosive bouncing clover bomb' },
-      ca: { name: 'Pounding Surprise', cd: 3.6, desc: 'Giant crimson clover beam blast' },
-      es: { name: 'Jumpy Dumpty', cd: 6.2, desc: 'Drops 4 proximity blast mines' },
-      eb: { name: 'Sparks n Splash', cost: 100, desc: 'Orbiting lasers zap foes (8s)' }
-    },
-    {
-      id: 'bennett', name: 'Bennett', elem: 'pyro', weapon: 'Sword',
-      hp: 152, spd: 224, atk: 25,
-      hair: '#e6dec8', hairHi: '#ffffff', skin: '#f8d3b2', outfit: '#27272a', trim: '#f59e0b', acc: '#60a5fa', hat: 'goggles',
-      na: { name: 'Strike of Fortune', cd: 0.33, desc: 'Fiery forward sword lunge' },
-      ca: { name: 'Passion Overload', cd: 3.4, desc: 'Heavy uppercut flame shockwave' },
-      es: { name: 'Blazing Spark', cd: 5.2, desc: 'Fast AoE pyro burst + energy' },
-      eb: { name: 'Fantastic Voyage', cost: 100, desc: 'Heal + ATK boost thumbs-up zone' }
-    },
-    {
-      id: 'lisa', name: 'Lisa', elem: 'electro', weapon: 'Catalyst',
-      hp: 114, spd: 212, atk: 26,
-      hair: '#b0865c', hairHi: '#d4ae82', skin: '#ffe4d0', outfit: '#5b21b6', trim: '#f4c44e', acc: '#f8fafc', hat: 'witch',
-      na: { name: 'Lightning Touch', cd: 0.36, desc: 'Homing electro spark orb' },
-      ca: { name: 'Arc Overload', cd: 3.9, desc: 'Wide chain-zap fan wave' },
-      es: { name: 'Violet Arc Nova', cd: 6.4, desc: 'Huge conductive shock ring' },
-      eb: { name: 'Lightning Rose', cost: 100, desc: 'Summon pulsing rose turret (10s)' }
-    }
+    { id: 'traveler', name: 'Traveler', elem: 'anemo', weapon: 'Sword', style: 'sword', star: 4, free: true, hp: 138, spd: 232, atk: 25, hair: '#d5ad48', hairHi: '#fff0ad', skin: '#ffe2c6', outfit: '#2b2436', trim: '#5eead4', acc: '#f8fafc', hat: 'scarf', na: { name: 'Foreign Ironwind', cd: .34, desc: 'Twin windblades; the final cut pulls foes in.' }, ca: { name: 'Gale Cross-Slash', cd: 3.1, desc: 'A broad crossing slash with a Swirl gust.' }, es: { name: 'Palm Vortex', cd: 5.8, desc: 'Draw nearby enemies into a wind funnel.' }, eb: { name: 'Gust Surge', cost: 100, desc: 'Twin sweeping Anemo tornadoes.' } },
+    { id: 'amber', name: 'Amber', elem: 'pyro', weapon: 'Bow', style: 'bow', star: 4, free: true, hp: 118, spd: 238, atk: 23, hair: '#9c3c27', hairHi: '#f09455', skin: '#ffe3c8', outfit: '#9b2632', trim: '#f5b454', acc: '#382c28', hat: 'ribbon', na: { name: 'Sharpshooter', cd: .32, desc: 'Quick Pyro arrows with a bright ember trail.' }, ca: { name: 'Fiery Aim', cd: 3.4, desc: 'Charge a piercing, long-range flame arrow.' }, es: { name: 'Explosive Puppet', cd: 6.2, desc: 'Deploy Baron Bunny as a taunting Pyro decoy.' }, eb: { name: 'Fiery Rain', cost: 100, desc: 'A marked circle fills with a volley of fire.' } },
+    { id: 'kaeya', name: 'Kaeya', elem: 'cryo', weapon: 'Sword', style: 'sword', star: 4, free: true, hp: 132, spd: 232, atk: 25, hair: '#26426e', hairHi: '#7cbfe9', skin: '#f4d4c1', outfit: '#18366a', trim: '#70d7f5', acc: '#f6f2e4', hat: 'eyepatch', na: { name: 'Ceremonial Bladework', cd: .32, desc: 'Three crisp Cryo-infused sword arcs.' }, ca: { name: 'Frostgnaw', cd: 3.2, desc: 'A frosty crescent cuts a line through foes.' }, es: { name: 'Frostgnaw', cd: 5.6, desc: 'A sharp Cryo fan that freezes primed enemies.' }, eb: { name: 'Glacial Waltz', cost: 100, desc: 'Three ice blades orbit and strike nearby foes.' } },
+    { id: 'lisa', name: 'Lisa', elem: 'electro', weapon: 'Catalyst', style: 'catalyst', star: 4, free: true, hp: 116, spd: 215, atk: 27, hair: '#8d6545', hairHi: '#dbb18b', skin: '#ffe4d0', outfit: '#5b21b6', trim: '#f4c44e', acc: '#f8fafc', hat: 'witch', na: { name: 'Lightning Touch', cd: .36, desc: 'Homing Electro sparks arc toward nearby foes.' }, ca: { name: 'Violet Arc', cd: 3.8, desc: 'A charged thunderbolt pierces a line of enemies.' }, es: { name: 'Violet Arc Nova', cd: 6.4, desc: 'A conductive ring shocks every nearby target.' }, eb: { name: 'Lightning Rose', cost: 100, desc: 'Summon a pulsing Rose turret for ten seconds.' } },
+    { id: 'barbara', name: 'Barbara', elem: 'hydro', weapon: 'Catalyst', style: 'catalyst', star: 4, free: true, hp: 148, spd: 224, atk: 20, hair: '#e3b85b', hairHi: '#fff0ad', skin: '#ffe6d2', outfit: '#41a5d4', trim: '#f9e6d0', acc: '#286d9c', hat: 'braids', na: { name: 'Whisper of Water', cd: .42, desc: 'Gentle Hydro notes ripple into small waves.' }, ca: { name: 'Let the Show Begin', cd: 3.6, desc: 'Send a broad restorative water ring outward.' }, es: { name: 'Melody Loop', cd: 7.0, desc: 'Hydro notes heal you and wet nearby enemies.' }, eb: { name: 'Shining Miracle', cost: 100, desc: 'A bright Hydro burst restores a large share of HP.' } },
+    { id: 'xiangling', name: 'Xiangling', elem: 'pyro', weapon: 'Polearm', style: 'spear', star: 4, free: true, hp: 132, spd: 224, atk: 26, hair: '#242443', hairHi: '#596496', skin: '#ffe0c4', outfit: '#cf4938', trim: '#f2c452', acc: '#1e3a8a', hat: 'buns', na: { name: 'Dough-Fu Thrust', cd: .31, desc: 'A quick five-step spear combo leaves sparks.' }, ca: { name: 'Fire Drill Dash', cd: 3.4, desc: 'Lunge forward in a long Pyro sweep.' }, es: { name: 'Guoba Attack', cd: 6.5, desc: 'Drop a pepper-loving Pyro turret.' }, eb: { name: 'Pyronado', cost: 100, desc: 'A layered fire wheel orbits for nine seconds.' } },
+    { id: 'noelle', name: 'Noelle', elem: 'geo', weapon: 'Claymore', style: 'claymore', star: 4, free: true, hp: 168, spd: 205, atk: 29, hair: '#9c3544', hairHi: '#f09eaa', skin: '#ffe2ca', outfit: '#f4eee1', trim: '#d5b45d', acc: '#53745e', hat: 'headband', na: { name: 'Favonius Bladework', cd: .48, desc: 'Weighty Geo claymore strikes with wide reach.' }, ca: { name: 'Sweeping Time', cd: 4.0, desc: 'A full-circle Geo claymore sweep.' }, es: { name: 'Breastplate', cd: 7.2, desc: 'Gain a Geo guard and mend a little HP.' }, eb: { name: 'Sweeping Time', cost: 100, desc: 'A radiant Geo greatsword crushes the arena.' } },
+    { id: 'skirk', name: 'Skirk', elem: 'cryo', weapon: 'Sword', style: 'skirk', star: 5, free: false, hp: 156, spd: 246, atk: 33, hair: '#d9e7ef', hairHi: '#ffffff', skin: '#ffe4d8', outfit: '#253047', trim: '#8be5ff', acc: '#aab6d8', hat: 'abyss', na: { name: 'Seven-Phase Flash', cd: .24, desc: 'Seven razor-fast Cryo cuts trace a star.' }, ca: { name: 'Serpent’s Subtlety', cd: 3.2, desc: 'Phase-step through a line of foes.' }, es: { name: 'Void Rift', cd: 6.0, desc: 'Open three rifts; each releases an Abyssal slash.' }, eb: { name: 'Havoc: Ruin', cost: 100, desc: 'Shatter the false sky with a multi-angle void strike.' } },
+    { id: 'diluc', name: 'Diluc', elem: 'pyro', weapon: 'Claymore', style: 'claymore', star: 5, free: false, hp: 164, spd: 218, atk: 36, hair: '#7d3033', hairHi: '#c36b52', skin: '#f4d4c3', outfit: '#342d34', trim: '#db4137', acc: '#f3c66d', hat: 'longhair', na: { name: 'Tempered Sword', cd: .42, desc: 'A heavy claymore chain with crimson sparks.' }, ca: { name: 'Searing Onslaught', cd: 3.3, desc: 'Three fiery forward slashes.' }, es: { name: 'Searing Onslaught', cd: 5.8, desc: 'A red-hot cleave burns a path ahead.' }, eb: { name: 'Dawn', cost: 100, desc: 'A phoenix-shaped fire wave sweeps the field.' } },
+    { id: 'jean', name: 'Jean', elem: 'anemo', weapon: 'Sword', style: 'sword', star: 5, free: false, hp: 166, spd: 230, atk: 31, hair: '#e3cda0', hairHi: '#fff4ce', skin: '#f7dbc8', outfit: '#f0eee5', trim: '#69caa9', acc: '#bc4242', hat: 'ponytail', na: { name: 'Favonius Bladework', cd: .34, desc: 'A precise Anemo sword string.' }, ca: { name: 'Gale Blade', cd: 3.6, desc: 'Pull foes in, then send them flying.' }, es: { name: 'Gale Blade', cd: 6.2, desc: 'A palm gust launches a line of enemies.' }, eb: { name: 'Dandelion Breeze', cost: 100, desc: 'A healing field pulses with Anemo force.' } },
+    { id: 'mona', name: 'Mona', elem: 'hydro', weapon: 'Catalyst', style: 'catalyst', star: 5, free: false, hp: 124, spd: 232, atk: 34, hair: '#3f3a76', hairHi: '#8586cf', skin: '#f7ddca', outfit: '#272c70', trim: '#f2d36d', acc: '#bd4e9c', hat: 'astrologer', na: { name: 'Ripple of Fate', cd: .35, desc: 'Hydro stars seek enemies and leave droplets.' }, ca: { name: 'Mirror Reflection', cd: 3.5, desc: 'A charged wave marks and bursts the nearest foe.' }, es: { name: 'Mirror Reflection', cd: 6.2, desc: 'A phantom decoy detonates in a Hydro ring.' }, eb: { name: 'Stellaris Phantasm', cost: 100, desc: 'A starry Hydro field traps then detonates.' } },
+    { id: 'keqing', name: 'Keqing', elem: 'electro', weapon: 'Sword', style: 'sword', star: 5, free: false, hp: 128, spd: 248, atk: 34, hair: '#74539d', hairHi: '#c7a7ec', skin: '#ffe4d1', outfit: '#4c267c', trim: '#c4a5ec', acc: '#f5df85', hat: 'twin-tail', na: { name: 'Yunlai Swordsmanship', cd: .28, desc: 'Rapid Electro twin cuts with a violet edge.' }, ca: { name: 'Stellar Restoration', cd: 3.0, desc: 'A quick dash slash through a marked target.' }, es: { name: 'Stellar Restoration', cd: 5.4, desc: 'Blink to a thunder mark and burst outward.' }, eb: { name: 'Starward Sword', cost: 100, desc: 'A lightning-fast multi-slash storm.' } },
+    { id: 'qiqi', name: 'Qiqi', elem: 'cryo', weapon: 'Sword', style: 'sword', star: 5, free: false, hp: 158, spd: 218, atk: 27, hair: '#a8d8dc', hairHi: '#f2ffff', skin: '#ffe5d5', outfit: '#9fc6d2', trim: '#7e496c', acc: '#e5c36c', hat: 'talisman', na: { name: 'Ancient Sword Art', cd: .38, desc: 'Cool blue Cryo sword arcs.' }, ca: { name: 'Adeptus Art', cd: 3.6, desc: 'A talisman slash marks nearby foes.' }, es: { name: 'Herald of Frost', cd: 7.2, desc: 'A healing spirit orbits and chills enemies.' }, eb: { name: 'Adeptus Art: Preserver', cost: 100, desc: 'Mark all enemies; hits restore your HP.' } },
+    { id: 'tighnari', name: 'Tighnari', elem: 'dendro', weapon: 'Bow', style: 'bow', star: 5, free: false, hp: 136, spd: 235, atk: 32, hair: '#33463c', hairHi: '#8aaa6b', skin: '#f1d2bb', outfit: '#c8ad75', trim: '#77b852', acc: '#e1cb9e', hat: 'ears', na: { name: 'Khanda Barrier-Buster', cd: .34, desc: 'Dendro arrows bloom into leaf sigils.' }, ca: { name: 'Vijnana-Phala Mine', cd: 3.4, desc: 'A charged arrow splits into homing blooms.' }, es: { name: 'Vijnana-Phala Mine', cd: 6.4, desc: 'Create a Dendro field with tracking seeds.' }, eb: { name: 'Fashioner’s Tanglevine Shaft', cost: 100, desc: 'A volley of homing Dendro shafts.' } },
+    { id: 'dehya', name: 'Dehya', elem: 'pyro', weapon: 'Claymore', style: 'claymore', star: 5, free: false, hp: 186, spd: 222, atk: 35, hair: '#5e303b', hairHi: '#ba6872', skin: '#c98966', outfit: '#292532', trim: '#d84d42', acc: '#e5b55d', hat: 'mane', na: { name: 'Gold-Duster Assault', cd: .42, desc: 'Powerful Pyro greatsword combo.' }, ca: { name: 'Molten Inferno', cd: 3.8, desc: 'A flaming leap lands in a broad shock ring.' }, es: { name: 'Molten Inferno', cd: 7.0, desc: 'Create a fiery field and absorb a hit.' }, eb: { name: 'The Lioness’s Bite', cost: 100, desc: 'A blazing rush of rapid fist strikes.' } },
+    { id: 'mizuki', name: 'Mizuki', elem: 'anemo', weapon: 'Catalyst', style: 'catalyst', star: 5, free: false, hp: 142, spd: 240, atk: 31, hair: '#d8bfd7', hairHi: '#fff0f6', skin: '#f8decf', outfit: '#40314e', trim: '#e9a9c8', acc: '#c7a45d', hat: 'fox', na: { name: 'Aisa Utamakura', cd: .36, desc: 'Dreamlike Anemo fans spiral toward foes.' }, ca: { name: 'Dreamdrifter', cd: 3.4, desc: 'A floating gust gathers foes into a swirl.' }, es: { name: 'Floating Dream', cd: 6.4, desc: 'Sail through a wide, healing wind field.' }, eb: { name: 'Secret Spring Fairy', cost: 100, desc: 'A dreamy Anemo cyclone deals repeated Swirl.' } }
   ];
 
   // "Assemble Your Build" upgrade pool (matches image-255 style w/ level pips!)
@@ -184,203 +177,261 @@
     return c;
   }
 
+  function shade(hex, amount) {
+    const raw = String(hex || '#ffffff').replace('#', '');
+    const n = parseInt(raw.length === 3 ? raw.split('').map((x) => x + x).join('') : raw, 16) || 0xffffff;
+    const r = Math.max(0, Math.min(255, ((n >> 16) & 255) + amount));
+    const gg = Math.max(0, Math.min(255, ((n >> 8) & 255) + amount));
+    const b = Math.max(0, Math.min(255, (n & 255) + amount));
+    return `rgb(${r},${gg},${b})`;
+  }
+
+  // Offscreen-baked 32x36 chibi character art. Every sprite is shaded once;
+  // the arena only performs nearest-neighbour blits, never per-frame drawing.
   function bakeHero(h, frame) {
-    const [c, g] = mkCanvas(16, 18);
-    const bob = frame === 1 ? 1 : 0;
-    const legL = frame === 1 ? 1 : 0;
-    const legR = frame === 1 ? 0 : 1;
-    // Shadow
-    px(g, 4, 16, 8, 2, 'rgba(0,0,0,0.28)');
-    // Legs / boots
-    px(g, 5, 13 + legL, 2, 3, '#1e1b2e');
-    px(g, 9, 13 + legR, 2, 3, '#1e1b2e');
-    // Hair back
-    px(g, 3, 3 + bob, 10, 6, '#14111f');
-    px(g, 4, 4 + bob, 8, 6, h.hair);
-    // Cape / outfit body
-    px(g, 3, 9 + bob, 10, 5, '#14111f');
-    px(g, 4, 9 + bob, 8, 4, h.outfit);
-    px(g, 6, 9 + bob, 4, 4, h.trim);
-    px(g, 5, 11 + bob, 6, 1, h.acc);
-    // Arms
-    px(g, 3, 10 + bob, 1, 3, h.skin);
-    px(g, 12, 10 + bob, 1, 3, h.skin);
-    // Head outline + face
-    px(g, 4, 2 + bob, 8, 7, '#14111f');
-    px(g, 5, 4 + bob, 6, 5, h.skin);
-    // Cute pixel eyes
-    px(g, 6, 6 + bob, 1, 2, '#16132b');
-    px(g, 9, 6 + bob, 1, 2, h.hat === 'patch' ? '#090710' : '#16132b');
-    if (h.hat === 'patch') px(g, 9, 5 + bob, 2, 1, '#111');
-    // Hair bangs + highlight
-    px(g, 4, 2 + bob, 8, 3, h.hair);
-    px(g, 5, 2 + bob, 5, 1, h.hairHi);
-    px(g, 4, 5 + bob, 1, 3, h.hair);
-    px(g, 11, 5 + bob, 1, 3, h.hair);
-    // Signature hat / accessory
+    const [c, g] = mkCanvas(32, 36);
+    const bob = frame ? 1 : 0;
+    const outline = '#251a29';
+    const hairShade = shade(h.hair, -32);
+    const clothShade = shade(h.outfit, -34);
+    const clothHi = shade(h.outfit, 32);
+    const gold = h.trim || '#f4c44e';
+    // Ground shadow, boots and articulated legs
+    px(g, 6, 33, 20, 2, 'rgba(0,0,0,.30)');
+    px(g, 10, 28 + bob, 5, 5, outline); px(g, 18, 28 + (frame ? 0 : 1), 5, 5, outline);
+    px(g, 11, 29 + bob, 3, 3, '#352d38'); px(g, 19, 29 + (frame ? 0 : 1), 3, 3, '#352d38');
+    px(g, 9, 31 + bob, 7, 3, h.acc || '#483c37'); px(g, 17, 31 + (frame ? 0 : 1), 7, 3, h.acc || '#483c37');
+    px(g, 8, 33 + bob, 9, 2, shade(h.acc || '#483c37', -28)); px(g, 16, 33 + (frame ? 0 : 1), 9, 2, shade(h.acc || '#483c37', -28));
+    // Back hair, cape and shoulder silhouette
+    px(g, 8, 5 + bob, 17, 15, outline);
+    px(g, 7, 12 + bob, 18, 14, outline);
+    px(g, 8, 14 + bob, 16, 12, clothShade);
+    px(g, 9, 15 + bob, 14, 10, h.outfit);
+    px(g, 10, 16 + bob, 4, 8, clothHi);
+    px(g, 18, 16 + bob, 4, 9, shade(h.outfit, -16));
+    px(g, 14, 16 + bob, 4, 10, gold);
+    px(g, 14, 19 + bob, 4, 2, h.acc || '#f4c44e');
+    px(g, 11, 24 + bob, 11, 3, shade(h.outfit, -10));
+    // Cape tails / element-colored trim
+    px(g, 6, 19 + bob, 3, 8, h.trim); px(g, 23, 18 + bob, 3, 8, h.trim);
+    px(g, 7, 25 + bob, 3, 3, shade(h.trim, -30)); px(g, 23, 24 + bob, 3, 4, shade(h.trim, -30));
+    // Arms with shaded cuffs and gloves
+    px(g, 5, 15 + bob, 5, 9, outline); px(g, 22, 15 + bob, 5, 9, outline);
+    px(g, 6, 16 + bob, 3, 6, h.skin); px(g, 23, 16 + bob, 3, 6, h.skin);
+    px(g, 5, 21 + bob, 5, 3, h.acc || '#f2d0b7'); px(g, 23, 21 + bob, 4, 3, h.acc || '#f2d0b7');
+    px(g, 6, 22 + bob, 3, 1, '#fff0d9'); px(g, 23, 22 + bob, 3, 1, '#fff0d9');
+    // Head outline and warm shaded face
+    px(g, 8, 3 + bob, 16, 15, outline);
+    px(g, 9, 5 + bob, 14, 12, h.skin);
+    px(g, 10, 6 + bob, 12, 2, shade(h.skin, 14));
+    px(g, 9, 10 + bob, 2, 4, shade(h.skin, -12)); px(g, 21, 10 + bob, 2, 4, shade(h.skin, -12));
+    px(g, 11, 12 + bob, 2, 2, '#ee9a9a'); px(g, 19, 12 + bob, 2, 2, '#ee9a9a');
+    // Face: eye glints, eyebrows and little confident smile
+    px(g, 11, 9 + bob, 4, 1, hairShade); px(g, 18, 9 + bob, 4, 1, hairShade);
+    px(g, 12, 10 + bob, 2, 3, '#21182a'); px(g, 19, 10 + bob, 2, 3, '#21182a');
+    px(g, 12, 10 + bob, 1, 1, '#ffffff'); px(g, 19, 10 + bob, 1, 1, '#ffffff');
+    px(g, 15, 14 + bob, 3, 1, '#9f4b57');
+    // Layered fringe and side locks
+    px(g, 7, 3 + bob, 18, 7, outline);
+    px(g, 8, 3 + bob, 16, 5, h.hair);
+    px(g, 9, 3 + bob, 11, 2, h.hairHi);
+    px(g, 8, 5 + bob, 5, 7, h.hair); px(g, 20, 5 + bob, 4, 8, h.hair);
+    px(g, 12, 7 + bob, 5, 3, h.hair); px(g, 17, 6 + bob, 3, 3, h.hairHi);
+    px(g, 9, 7 + bob, 2, 3, hairShade); px(g, 22, 8 + bob, 2, 3, hairShade);
+    // Signature silhouette/accessory — deliberately distinct by hero.
     if (h.hat === 'buns') {
-      px(g, 2, 1 + bob, 3, 3, h.hair);
-      px(g, 11, 1 + bob, 3, 3, h.hair);
-      px(g, 3, 2 + bob, 1, 1, '#fde047');
-      px(g, 12, 2 + bob, 1, 1, '#fde047');
-    } else if (h.hat === 'beret') {
-      px(g, 3, 0 + bob, 10, 3, '#b91c1c');
-      px(g, 5, 0 + bob, 6, 2, '#ef4444');
-      px(g, 10, 1 + bob, 2, 1, '#fef3c7');
-    } else if (h.hat === 'witch') {
-      px(g, 1, 2 + bob, 14, 2, '#3b0764');
-      px(g, 4, 0 + bob, 8, 2, '#5b21b6');
-      px(g, 5, 2 + bob, 6, 1, '#f4c44e');
-    } else if (h.hat === 'goggles') {
-      px(g, 4, 2 + bob, 8, 1, '#44403c');
-      px(g, 5, 2 + bob, 2, 1, '#60a5fa');
-      px(g, 9, 2 + bob, 2, 1, '#60a5fa');
-    } else if (h.hat === 'spike') {
-      px(g, 6, 0 + bob, 2, 2, h.hair);
-      px(g, 9, 1 + bob, 2, 1, h.hairHi);
-    } else if (h.hat === 'scarf') {
-      px(g, 4, 9 + bob, 8, 1, '#f8fafc');
-      px(g, 11, 10 + bob, 2, 3, '#5eead4');
+      px(g, 4, 2 + bob, 6, 6, outline); px(g, 5, 2 + bob, 4, 4, h.hair); px(g, 6, 2 + bob, 2, 1, gold);
+      px(g, 22, 2 + bob, 6, 6, outline); px(g, 23, 2 + bob, 4, 4, h.hair); px(g, 24, 2 + bob, 2, 1, gold);
+    } else if (h.hat === 'beret' || h.hat === 'ribbon') {
+      px(g, 8, 1 + bob, 17, 5, outline); px(g, 9, 1 + bob, 14, 3, h.hat === 'beret' ? '#a92c31' : '#bd4038');
+      px(g, 11, 1 + bob, 8, 1, shade(h.outfit, 45)); px(g, 23, 2 + bob, 5, 4, gold);
+    } else if (h.hat === 'witch' || h.hat === 'astrologer') {
+      px(g, 5, 3 + bob, 23, 3, outline); px(g, 7, 2 + bob, 18, 3, h.hat === 'witch' ? '#47236f' : '#292756');
+      px(g, 12, 0 + bob, 12, 4, h.hat === 'witch' ? '#5b21b6' : '#4b438e'); px(g, 14, 4 + bob, 8, 1, gold);
+      px(g, 20, 2 + bob, 2, 2, '#fbe6a2');
+    } else if (h.hat === 'scarf' || h.hat === 'headband' || h.hat === 'talisman') {
+      px(g, 8, 3 + bob, 17, 2, h.hat === 'headband' ? '#8d2838' : '#f2ead8');
+      px(g, 17, 4 + bob, 8, 2, gold);
+      if (h.hat === 'talisman') { px(g, 13, 0 + bob, 7, 4, '#f4efe0'); px(g, 15, 1 + bob, 3, 1, '#ac3b45'); }
+    } else if (h.hat === 'eyepatch') {
+      px(g, 18, 9 + bob, 5, 4, '#171421'); px(g, 17, 8 + bob, 7, 1, '#d8ecf0');
+      px(g, 6, 7 + bob, 3, 8, h.hair); px(g, 24, 9 + bob, 4, 8, h.hair);
+    } else if (h.hat === 'abyss') {
+      px(g, 5, 4 + bob, 5, 13, '#f4f2ed'); px(g, 23, 4 + bob, 5, 15, '#d8e8f4');
+      px(g, 6, 4 + bob, 2, 7, '#ffffff'); px(g, 24, 5 + bob, 2, 8, '#ffffff');
+      px(g, 11, 1 + bob, 10, 2, '#dff7ff');
+    } else if (h.hat === 'ears' || h.hat === 'fox') {
+      px(g, 6, 0 + bob, 7, 8, outline); px(g, 7, 1 + bob, 4, 6, h.hair);
+      px(g, 20, 0 + bob, 7, 8, outline); px(g, 21, 1 + bob, 4, 6, h.hair);
+      px(g, 8, 2 + bob, 2, 3, h.trim); px(g, 22, 2 + bob, 2, 3, h.trim);
+    } else if (h.hat === 'twin-tail' || h.hat === 'ponytail' || h.hat === 'longhair' || h.hat === 'mane' || h.hat === 'braids') {
+      px(g, 23, 5 + bob, 5, 12, h.hair); px(g, 24, 8 + bob, 4, 8, h.hairHi);
+      if (h.hat === 'twin-tail') { px(g, 5, 5 + bob, 5, 12, h.hair); px(g, 6, 8 + bob, 3, 8, h.hairHi); }
+      if (h.hat === 'mane') { px(g, 3, 9 + bob, 5, 14, hairShade); px(g, 24, 8 + bob, 5, 15, hairShade); }
     }
+    // Elemental brooch and stitch highlights
+    px(g, 15, 18 + bob, 3, 3, ELEM[h.elem].dark); px(g, 16, 18 + bob, 1, 1, '#ffffff');
+    px(g, 10, 25 + bob, 3, 1, gold); px(g, 20, 26 + bob, 3, 1, gold);
     return c;
   }
 
   function bakePaimon(frame) {
-    const [c, g] = mkCanvas(16, 16);
-    const b = frame ? 1 : 0;
-    // Golden floating halo crown
-    px(g, 5, 0 + b, 6, 1, '#f59e0b');
-    px(g, 4, 1 + b, 8, 1, '#fde047');
-    // Starry cape
-    px(g, 3, 8 + b, 10, 6, '#1e1b4b');
-    px(g, 5, 10 + b, 1, 1, '#fde047');
-    px(g, 10, 11 + b, 1, 1, '#93c5fd');
-    // Hair
-    px(g, 3, 2 + b, 10, 7, '#1e1b33');
-    px(g, 4, 3 + b, 8, 5, '#f1f5f9');
-    px(g, 5, 3 + b, 5, 1, '#ffffff');
-    // Face
-    px(g, 5, 5 + b, 6, 4, '#ffe4cf');
-    px(g, 6, 6 + b, 1, 2, '#1e1b4b');
-    px(g, 9, 6 + b, 1, 2, '#1e1b4b');
-    // White & gold tunic
-    px(g, 5, 9 + b, 6, 4, '#ffffff');
-    px(g, 7, 9 + b, 2, 4, '#f4c44e');
+    const [c, g] = mkCanvas(32, 32);
+    const bob = frame ? 1 : 0;
+    px(g, 6, 29, 20, 2, 'rgba(0,0,0,.24)');
+    // Star-ring and tiny floating cape
+    px(g, 10, 1 + bob, 12, 2, '#4d3d74'); px(g, 7, 3 + bob, 18, 2, '#f4c44e');
+    px(g, 9, 4 + bob, 14, 2, '#fff2b3'); px(g, 14, 0 + bob, 5, 2, '#f9dc72');
+    px(g, 4, 17 + bob, 24, 11, '#1c1b45'); px(g, 7, 19 + bob, 18, 8, '#25275c');
+    px(g, 8, 21 + bob, 5, 2, '#f4c44e'); px(g, 20, 22 + bob, 4, 2, '#70d8fa');
+    px(g, 6, 25 + bob, 7, 3, '#f7f5f0'); px(g, 20, 25 + bob, 7, 3, '#f7f5f0');
+    // Flowing white hair / head, finely stepped fringe
+    px(g, 7, 7 + bob, 18, 13, '#342445');
+    px(g, 8, 7 + bob, 16, 11, '#f9f6ed');
+    px(g, 10, 6 + bob, 12, 2, '#ffffff'); px(g, 8, 9 + bob, 4, 7, '#ffffff');
+    px(g, 20, 8 + bob, 5, 8, '#eeebef');
+    px(g, 6, 12 + bob, 4, 10, '#e7e4eb'); px(g, 22, 13 + bob, 4, 9, '#e7e4eb');
+    px(g, 9, 16 + bob, 14, 3, '#f3d9c9');
+    px(g, 11, 15 + bob, 2, 1, '#27223d'); px(g, 19, 15 + bob, 2, 1, '#27223d');
+    px(g, 13, 17 + bob, 2, 1, '#c9717e'); px(g, 17, 17 + bob, 2, 1, '#c9717e');
+    // Sleeves, star cuffs, gold buttons
+    px(g, 4, 19 + bob, 5, 7, '#e7e3ea'); px(g, 23, 19 + bob, 5, 7, '#e7e3ea');
+    px(g, 4, 24 + bob, 6, 3, '#d3a563'); px(g, 22, 24 + bob, 6, 3, '#d3a563');
+    px(g, 14, 21 + bob, 4, 4, '#f4c44e'); px(g, 15, 22 + bob, 2, 2, '#fff6d2');
+    // Paimon holds a little red-and-gold treasure chest on the title splash
+    px(g, 19, 22 + bob, 10, 6, '#5b291a'); px(g, 20, 21 + bob, 8, 2, '#a64a23');
+    px(g, 20, 23 + bob, 8, 4, '#bd5a2b'); px(g, 19, 24 + bob, 10, 2, '#f2c44f');
+    px(g, 23, 23 + bob, 2, 5, '#ffe893'); px(g, 24, 25 + bob, 1, 2, '#fff6d1');
+    // Floating star
+    px(g, 27, 11 + bob, 3, 3, '#fff4b8'); px(g, 28, 10 + bob, 1, 5, '#ffffff');
     return c;
   }
 
   function bakeSlime(kind, frame) {
-    const [c, g] = mkCanvas(16, 16);
-    const sq = frame ? 1 : 0;
+    const [c, g] = mkCanvas(28, 28);
+    const hop = frame ? 1 : 0;
     const cols = {
-      pyro:    { o: '#7c1d0a', m: '#f97316', h: '#fdba74', t: '#fde047' },
-      hydro:   { o: '#0c366b', m: '#38bdf8', h: '#bae6fd', t: '#e0f2fe' },
-      cryo:    { o: '#0b4a5e', m: '#67e8f9', h: '#ecfeff', t: '#cbd5e1' },
-      electro: { o: '#3b0764', m: '#a855f7', h: '#e9d5ff', t: '#fde047' },
-      anemo:   { o: '#064e3b', m: '#34d399', h: '#a7f3d0', t: '#ffffff' }
-    }[kind];
-    px(g, 3, 14, 10, 2, 'rgba(0,0,0,0.28)');
-    // Outline dome
-    px(g, 3 - sq, 7 + sq, 10 + sq * 2, 7 - sq, cols.o);
-    px(g, 4, 5 + sq, 8, 9 - sq, cols.o);
-    // Main jelly body
-    px(g, 4 - sq, 8 + sq, 8 + sq * 2, 5 - sq, cols.m);
-    px(g, 5, 6 + sq, 6, 7 - sq, cols.m);
-    // Glossy highlight
-    px(g, 5, 7 + sq, 2, 2, cols.h);
-    // Angry cute eyes
-    px(g, 5, 10, 2, 2, '#110d1b');
-    px(g, 9, 10, 2, 2, '#110d1b');
-    px(g, 5, 10, 1, 1, '#ffffff');
-    px(g, 9, 10, 1, 1, '#ffffff');
-    // Signature top antenna / cap (matches image-257!)
+      pyro:    { o: '#702817', d: '#c94322', m: '#f47a35', h: '#ffc176', t: '#ffe66d', low: '#b73720' },
+      hydro:   { o: '#17426e', d: '#1874a8', m: '#43b9e9', h: '#b7f1ff', t: '#f0ffff', low: '#267bb4' },
+      cryo:    { o: '#326074', d: '#4ba9c2', m: '#8ee4ed', h: '#f5ffff', t: '#ffffff', low: '#588fa5' },
+      electro: { o: '#49336f', d: '#7842b3', m: '#ae6ce0', h: '#efd5ff', t: '#fff2a6', low: '#70409a' },
+      anemo:   { o: '#235e51', d: '#32977a', m: '#58cca0', h: '#c7ffe8', t: '#ffffff', low: '#318b70' },
+      geo:     { o: '#71502f', d: '#aa793b', m: '#d8ae59', h: '#ffebaa', t: '#fff4c6', low: '#986738' },
+      dendro:  { o: '#365e35', d: '#4c984c', m: '#83d76a', h: '#dcffb7', t: '#fff7c9', low: '#47823f' }
+    }[kind] || { o: '#17426e', d: '#1874a8', m: '#43b9e9', h: '#b7f1ff', t: '#f0ffff', low: '#267bb4' };
+    const y = hop;
+    px(g, 5, 26, 18, 2, 'rgba(0,0,0,.25)');
+    // Hand-stepped outline, deep side-shading, softly rounded dome
+    px(g, 8, 8 + y, 12, 2, cols.o); px(g, 5, 10 + y, 18, 3, cols.o);
+    px(g, 3, 13 + y, 22, 9 - y, cols.o); px(g, 5, 21 + y, 18, 3, cols.o);
+    px(g, 7, 9 + y, 14, 3, cols.d); px(g, 5, 12 + y, 18, 9 - y, cols.m);
+    px(g, 7, 19 + y, 14, 3, cols.d); px(g, 6, 14 + y, 3, 7, cols.low);
+    px(g, 9, 11 + y, 6, 2, cols.h); px(g, 7, 13 + y, 3, 3, cols.h);
+    px(g, 18, 14 + y, 3, 6, shade(cols.m, 24));
+    // Big glossy vertical eyes, cheeks and small gleams
+    px(g, 9, 16 + y, 3, 6, '#183046'); px(g, 17, 16 + y, 3, 6, '#183046');
+    px(g, 10, 17 + y, 1, 3, '#ffffff'); px(g, 18, 17 + y, 1, 3, '#ffffff');
+    px(g, 7, 19 + y, 2, 1, '#ffd7ce'); px(g, 20, 19 + y, 2, 1, '#ffd7ce');
+    // Elemental crest / cap distinct for each slime type
     if (kind === 'pyro') {
-      px(g, 6, 2 + sq, 4, 3, '#ef4444');
-      px(g, 7, 1 + sq, 2, 3, '#fde047');
+      px(g, 12, 4 + y, 5, 5, '#cf3e28'); px(g, 13, 2 + y, 3, 5, '#ff8b39');
+      px(g, 14, 1 + y, 2, 4, '#ffe26d'); px(g, 10, 7 + y, 3, 2, '#ffbc55');
     } else if (kind === 'hydro') {
-      px(g, 7, 2 + sq, 2, 3, cols.m);
-      px(g, 8, 1 + sq, 2, 2, cols.h);
-      px(g, 10, 9, 2, 1, cols.h);
+      px(g, 11, 6 + y, 7, 4, '#277ab4'); px(g, 13, 4 + y, 5, 4, '#8ee6ff');
+      px(g, 17, 6 + y, 4, 3, '#d5faff'); px(g, 20, 11 + y, 2, 2, '#ffffff');
     } else if (kind === 'cryo') {
-      px(g, 3, 5 + sq, 10, 2, '#e2f8ff');
-      px(g, 5, 3 + sq, 2, 2, '#bae6fd');
-      px(g, 9, 3 + sq, 2, 2, '#bae6fd');
-      px(g, 7, 2 + sq, 2, 3, '#ffffff');
+      px(g, 4, 9 + y, 20, 4, '#e9fcff'); px(g, 7, 7 + y, 5, 3, '#ffffff');
+      px(g, 17, 7 + y, 5, 3, '#d9f8ff'); px(g, 13, 5 + y, 3, 4, '#ffffff');
+      px(g, 14, 6 + y, 1, 4, '#71cce2'); px(g, 12, 7 + y, 5, 1, '#71cce2');
     } else if (kind === 'electro') {
-      px(g, 7, 3 + sq, 2, 2, '#fde047');
-      px(g, 8, 1 + sq, 2, 2, '#fde047');
-      px(g, 6, 2 + sq, 1, 1, '#fff');
+      px(g, 8, 8 + y, 3, 4, '#f4d64e'); px(g, 7, 5 + y, 3, 4, '#ba78ed');
+      px(g, 6, 4 + y, 2, 3, '#ffe873'); px(g, 20, 8 + y, 3, 3, '#f4d64e');
+      px(g, 21, 5 + y, 3, 3, '#ba78ed'); px(g, 22, 4 + y, 2, 3, '#ffe873');
+      px(g, 11, 15 + y, 8, 1, '#efdbff');
     } else if (kind === 'anemo') {
-      px(g, 1, 6 + sq, 2, 3, '#ffffff');
-      px(g, 13, 6 + sq, 2, 3, '#ffffff');
-      px(g, 7, 3 + sq, 2, 2, '#a7f3d0');
+      px(g, 4, 11 + y, 3, 4, '#effff5'); px(g, 21, 11 + y, 3, 4, '#effff5');
+      px(g, 12, 5 + y, 5, 4, '#9bf0cc'); px(g, 13, 6 + y, 3, 2, '#ffffff');
+    } else if (kind === 'geo') {
+      px(g, 11, 6 + y, 8, 5, '#d39a45'); px(g, 13, 4 + y, 5, 4, '#f7d786');
+      px(g, 15, 7 + y, 2, 4, '#fff2b3');
+    } else if (kind === 'dendro') {
+      px(g, 11, 5 + y, 3, 7, '#4b9e47'); px(g, 14, 3 + y, 5, 6, '#86db62');
+      px(g, 17, 5 + y, 5, 4, '#c8f78a'); px(g, 14, 5 + y, 2, 2, '#eaffb8');
     }
     return c;
   }
 
   function bakeHili(variant, frame) {
-    const isBig = variant === 'mita' || variant === 'herald';
-    const sz = isBig ? 22 : 16;
-    const [c, g] = mkCanvas(sz, sz);
+    const big = variant === 'mita' || variant === 'herald';
+    const size = big ? 48 : 32;
+    const [c, g] = mkCanvas(size, size);
     const b = frame ? 1 : 0;
-    if (variant === 'herald') {
-      px(g, 4, 19, 14, 3, 'rgba(0,0,0,0.34)');
-      px(g, 6, 6 + b, 10, 12, '#0f172a');
-      px(g, 7, 7 + b, 8, 10, '#1d4ed8');
-      px(g, 9, 7 + b, 4, 10, '#38bdf8');
-      px(g, 7, 2 + b, 8, 5, '#0b1020');
-      px(g, 9, 3 + b, 4, 2, '#7dd3fc');
-      // Crown horns
-      px(g, 5, 0 + b, 2, 4, '#cbd5e1');
-      px(g, 15, 0 + b, 2, 4, '#cbd5e1');
-      // Twin hydro blades
-      px(g, 1, 8 + b, 5, 2, '#7dd3fc');
-      px(g, 16, 8 + b, 5, 2, '#7dd3fc');
-      return c;
-    }
     if (variant === 'mita') {
-      px(g, 4, 19, 14, 3, 'rgba(0,0,0,0.35)');
-      px(g, 4, 5 + b, 14, 13, '#1f1612');
-      px(g, 5, 6 + b, 12, 10, '#4a3529');
-      // Fur mane
-      px(g, 3, 4 + b, 16, 4, '#92400e');
-      // Bone mask + horns
-      px(g, 7, 3 + b, 8, 6, '#f5f0e1');
-      px(g, 9, 5 + b, 1, 2, '#b91c1c');
-      px(g, 12, 5 + b, 1, 2, '#b91c1c');
-      px(g, 4, 1 + b, 3, 3, '#cbd5e1');
-      px(g, 15, 1 + b, 3, 3, '#cbd5e1');
-      // Heavy axe
-      px(g, 18, 4 + b, 3, 12, '#78350f');
-      px(g, 17, 3 + b, 4, 4, '#94a3b8');
+      px(g, 6, 44, 36, 3, 'rgba(0,0,0,.32)');
+      px(g, 13, 32 + b, 9, 10, '#2b211d'); px(g, 28, 32 + (frame ? 0 : 1), 9, 10, '#2b211d');
+      px(g, 11, 38 + b, 13, 6, '#382a25'); px(g, 26, 38 + (frame ? 0 : 1), 13, 6, '#382a25');
+      px(g, 9, 17 + b, 31, 20, '#201916'); px(g, 12, 18 + b, 25, 17, '#593e2d');
+      px(g, 8, 14 + b, 33, 8, '#a85221'); px(g, 10, 12 + b, 30, 8, '#d17a30');
+      px(g, 14, 16 + b, 21, 13, '#34231e'); px(g, 16, 18 + b, 17, 9, '#f4ead6');
+      px(g, 20, 19 + b, 4, 4, '#271d1e'); px(g, 27, 19 + b, 4, 4, '#271d1e');
+      px(g, 21, 20 + b, 2, 2, '#ffe7a5'); px(g, 28, 20 + b, 2, 2, '#ffe7a5');
+      // carved sun-swirl mask and dark rabbit-ear silhouette
+      px(g, 23, 23 + b, 3, 2, '#b54a31'); px(g, 25, 21 + b, 3, 2, '#b54a31');
+      px(g, 6, 6 + b, 9, 13, '#2a211f'); px(g, 9, 2 + b, 5, 13, '#dddfdc');
+      px(g, 34, 7 + b, 8, 12, '#2a211f'); px(g, 35, 1 + b, 5, 14, '#d6d9d6');
+      px(g, 8, 4 + b, 3, 8, '#7b7068'); px(g, 37, 3 + b, 2, 9, '#6e665f');
+      // Massive wood haft and blazing axe head
+      px(g, 40, 16 + b, 4, 27, '#58331e'); px(g, 41, 20 + b, 2, 19, '#a36a31');
+      px(g, 35, 10 + b, 12, 12, '#292431'); px(g, 34, 8 + b, 13, 8, '#96a2a4');
+      px(g, 36, 9 + b, 9, 5, '#d8dedb'); px(g, 37, 10 + b, 5, 2, '#fff4d4');
+      px(g, 35, 13 + b, 10, 2, '#6f7b83'); px(g, 38, 8 + b, 7, 2, '#fd8e39');
+      px(g, 12, 29 + b, 24, 3, '#d9a348'); px(g, 14, 32 + b, 20, 2, '#30251f');
       return c;
     }
-    // Classic Hilichurl & Pyro Grenadier (matches image-256!)
-    px(g, 4, 14, 8, 2, 'rgba(0,0,0,0.28)');
-    px(g, 5, 11 + b, 2, 3, '#1f1918');
-    px(g, 9, 12 - b, 2, 3, '#1f1918');
-    px(g, 4, 7 + b, 8, 5, '#2b2220');
-    px(g, 5, 8 + b, 6, 3, variant === 'bomb' ? '#b91c1c' : '#574238');
-    // Fluffy ears & mane
-    px(g, 3, 3 + b, 10, 5, '#e7e0d2');
-    // Round iconic bone mask
-    px(g, 5, 3 + b, 6, 5, '#fffaf0');
-    px(g, 6, 5 + b, 1, 1, '#111');
-    px(g, 9, 5 + b, 1, 1, '#111');
-    px(g, 7, 3 + b, 2, 1, '#dc2626');
-    if (variant === 'bomb') {
-      // Holding sizzling Pyro slime bomb above head
-      px(g, 11, 2 + b, 4, 4, '#f97316');
-      px(g, 12, 1 + b, 2, 1, '#fde047');
-    } else {
-      // Wooden club
-      px(g, 12, 6 + b, 2, 6, '#92400e');
+    if (variant === 'herald') {
+      px(g, 7, 44, 34, 3, 'rgba(0,0,0,.34)');
+      px(g, 12, 18 + b, 25, 23, '#101a31'); px(g, 15, 20 + b, 19, 18, '#263e77');
+      px(g, 19, 21 + b, 10, 17, '#38bdf8'); px(g, 14, 11 + b, 22, 12, '#14182a');
+      px(g, 17, 13 + b, 16, 8, '#314677'); px(g, 20, 14 + b, 10, 6, '#8deaff');
+      px(g, 22, 15 + b, 5, 3, '#0f213a');
+      px(g, 11, 8 + b, 7, 12, '#dbeeff'); px(g, 32, 8 + b, 7, 12, '#dbeeff');
+      px(g, 12, 5 + b, 4, 7, '#ffffff'); px(g, 34, 5 + b, 4, 7, '#ffffff');
+      px(g, 5, 22 + b, 12, 4, '#65d9f2'); px(g, 32, 22 + b, 12, 4, '#65d9f2');
+      px(g, 8, 23 + b, 5, 2, '#e3fbff'); px(g, 36, 23 + b, 5, 2, '#e3fbff');
+      px(g, 18, 34 + b, 12, 4, '#a1efff'); px(g, 20, 37 + b, 8, 3, '#d8f9ff');
+      return c;
     }
+    // 32x32 Hilichurl / Pyro Berserker, with layered fur, carved mask, ears and gear.
+    px(g, 6, 30, 20, 2, 'rgba(0,0,0,.29)');
+    px(g, 10, 24 + b, 5, 6, '#2a211e'); px(g, 19, 24 + (frame ? 0 : 1), 5, 6, '#2a211e');
+    px(g, 8, 28 + b, 8, 3, '#39251d'); px(g, 18, 28 + (frame ? 0 : 1), 8, 3, '#39251d');
+    px(g, 7, 15 + b, 19, 12, '#241b1b'); px(g, 9, 16 + b, 15, 9, variant === 'bomb' ? '#9c342a' : '#71533c');
+    px(g, 5, 12 + b, 23, 7, '#544136'); px(g, 7, 10 + b, 19, 6, '#c9b89b');
+    px(g, 10, 11 + b, 14, 9, '#f3ead7'); px(g, 12, 12 + b, 10, 6, '#e0d6c4');
+    // Face mask with tiny carved swirl and black eye slits
+    px(g, 12, 14 + b, 3, 3, '#211d1d'); px(g, 19, 14 + b, 3, 3, '#211d1d');
+    px(g, 13, 14 + b, 1, 1, '#fff4dc'); px(g, 20, 14 + b, 1, 1, '#fff4dc');
+    px(g, 16, 12 + b, 2, 2, '#b83e33'); px(g, 15, 16 + b, 4, 2, '#bd5a38');
+    px(g, 17, 17 + b, 3, 2, '#9e4434'); px(g, 19, 17 + b, 2, 1, '#f0c186');
+    // Rabbit ears in soot-dark fur, beige ridges and wood/pyro props
+    px(g, 7, 3 + b, 6, 11, '#211a1c'); px(g, 9, 1 + b, 3, 11, '#c9c3b8');
+    px(g, 21, 4 + b, 6, 11, '#211a1c'); px(g, 22, 2 + b, 3, 11, '#d5cec1');
+    px(g, 10, 3 + b, 1, 6, '#837a72'); px(g, 23, 4 + b, 1, 6, '#837a72');
+    if (variant === 'bomb') {
+      px(g, 25, 8 + b, 6, 7, '#73251c'); px(g, 26, 7 + b, 4, 8, '#f97316');
+      px(g, 27, 5 + b, 2, 4, '#fde047'); px(g, 26, 10 + b, 3, 2, '#fff0a2');
+      px(g, 24, 7 + b, 2, 2, '#f4c44e');
+    } else {
+      px(g, 26, 12 + b, 3, 14, '#744322'); px(g, 27, 14 + b, 1, 9, '#ba7b3c');
+      px(g, 24, 10 + b, 7, 5, '#d1d5d2'); px(g, 25, 9 + b, 5, 2, '#f0f1e8');
+    }
+    px(g, 9, 20 + b, 5, 2, '#d9c38d'); px(g, 20, 20 + b, 4, 2, '#d9c38d');
     return c;
   }
 
   function bakeIcon(kind) {
-    const [c, g] = mkCanvas(12, 12);
+    const [c, g] = mkCanvas(24, 24);
+    g.scale(2, 2);
     if (kind === 'wheel') {
       px(g, 3, 1, 6, 10, '#f4c44e'); px(g, 1, 3, 10, 6, '#f4c44e');
       px(g, 3, 3, 6, 6, '#7c3aed'); px(g, 5, 5, 2, 2, '#fde047');
@@ -415,46 +466,129 @@
   }
 
   function bakeMeadowTile() {
-    // Crisp tufted spring-green 16-bit meadow pattern (matches image-256!)
-    const [c, g] = mkCanvas(128, 128);
-    px(g, 0, 0, 128, 128, '#72c240');
-    // Subtle checkerboard pasture patches
-    px(g, 0, 0, 64, 64, '#76c743');
-    px(g, 64, 64, 64, 64, '#76c743');
-    const tufts = [[12,18],[44,10],[88,22],[112,48],[26,56],[62,40],[98,74],[18,98],[52,110],[82,102],[116,12],[36,80]];
-    for (const [tx, ty] of tufts) {
-      px(g, tx, ty + 2, 6, 2, '#5aa42d');
-      px(g, tx - 2, ty, 2, 4, '#529927');
-      px(g, tx + 2, ty - 2, 2, 4, '#8de052');
-      px(g, tx + 6, ty, 2, 4, '#529927');
+    return bakeRegionTile(REGIONS[0]);
+  }
+
+  function bakeRegionTile(region) {
+    const [c, g] = mkCanvas(192, 192);
+    const seed = region.id.split('').reduce((a, ch) => a + ch.charCodeAt(0), 11);
+    const next = (() => { let n = seed; return () => { n = (n * 1664525 + 1013904223) >>> 0; return n / 4294967296; }; })();
+    px(g, 0, 0, 192, 192, region.base);
+    // Softly broken-up ground planes: original, baked pixel terrain for each biome.
+    for (let y = 0; y < 192; y += 32) for (let x = 0; x < 192; x += 32) {
+      if ((Math.floor(x / 32) + Math.floor(y / 32)) % 2 === 0) px(g, x, y, 32, 32, shade(region.base, 5));
     }
-    // Tiny wildflowers
-    px(g, 30, 30, 3, 3, '#fff9db'); px(g, 31, 31, 1, 1, '#f59e0b');
-    px(g, 96, 44, 3, 3, '#ffe4e6'); px(g, 97, 45, 1, 1, '#fb7185');
-    px(g, 68, 92, 3, 3, '#e0f2fe'); px(g, 69, 93, 1, 1, '#38bdf8');
+    for (let i = 0; i < 48; i++) {
+      const x = Math.floor(next() * 188), y = Math.floor(next() * 188);
+      const kind = Math.floor(next() * 4);
+      if (kind === 0) {
+        px(g, x, y + 3, 7, 2, region.dark); px(g, x + 2, y, 2, 5, region.light); px(g, x + 7, y + 1, 2, 4, region.dark);
+      } else if (kind === 1) {
+        px(g, x, y, 3, 3, region.weather); px(g, x + 3, y + 2, 2, 2, region.prop);
+      } else if (kind === 2) {
+        px(g, x, y + 2, 8, 4, shade(region.dark, 8)); px(g, x + 2, y, 4, 3, shade(region.light, -5));
+      } else {
+        px(g, x, y, 4, 2, shade(region.base, 18)); px(g, x + 5, y + 4, 3, 2, shade(region.dark, 14));
+      }
+    }
+    // Region-specific stones, blossoms, ripple marks and crystal shards.
+    if (region.id === 'inazuma') {
+      for (let i = 0; i < 9; i++) { const x = Math.floor(next() * 178), y = Math.floor(next() * 178); px(g, x, y, 3, 9, '#785d8f'); px(g, x - 3, y + 3, 9, 2, '#d9a5dc'); }
+    } else if (region.id === 'fontaine') {
+      for (let i = 0; i < 10; i++) { const x = Math.floor(next() * 176), y = Math.floor(next() * 176); px(g, x, y, 11, 2, '#c7f7ed'); px(g, x + 3, y + 4, 7, 2, '#3d9d9a'); }
+    } else if (region.id === 'abyss') {
+      for (let i = 0; i < 10; i++) { const x = Math.floor(next() * 180), y = Math.floor(next() * 180); px(g, x, y, 3, 8, '#b7a4f2'); px(g, x - 2, y + 3, 7, 2, '#e0d7ff'); }
+    } else if (region.id === 'liyue') {
+      for (let i = 0; i < 9; i++) { const x = Math.floor(next() * 176), y = Math.floor(next() * 176); px(g, x, y, 10, 5, '#8d7255'); px(g, x + 2, y - 2, 6, 3, '#d1b071'); }
+    } else {
+      for (let i = 0; i < 10; i++) { const x = Math.floor(next() * 180), y = Math.floor(next() * 180); px(g, x, y, 3, 3, '#fff4c2'); px(g, x + 1, y - 1, 1, 5, '#ffffff'); }
+    }
+    return c;
+  }
+
+  function bakeBoss(region, frame) {
+    const [c, g] = mkCanvas(64, 64);
+    const base = region.bossShape === 'dragon' ? '#29394c' : region.bossShape === 'geovishap' ? '#684e36' : region.bossShape === 'thunder' ? '#35294f' : region.bossShape === 'crab' ? '#573b38' : '#211c43';
+    const mid = region.bossShape === 'dragon' ? '#52758c' : region.bossShape === 'geovishap' ? '#ba8848' : region.bossShape === 'thunder' ? '#8c56c9' : region.bossShape === 'crab' ? '#d77a4f' : '#6256a5';
+    const glow = region.bossShape === 'dragon' ? '#91e3dd' : region.bossShape === 'geovishap' ? '#f5d07b' : region.bossShape === 'thunder' ? '#e7a6ff' : region.bossShape === 'crab' ? '#ffe1a2' : '#b9d3ff';
+    const step = frame ? 2 : 0;
+    px(g, 7, 59, 50, 4, 'rgba(0,0,0,.36)');
+    // Broad silhouette wings / horns and layered torso
+    if (region.bossShape === 'dragon') {
+      px(g, 3, 18 + step, 18, 20, base); px(g, 43, 18 - step, 18, 20, base);
+      px(g, 6, 15 + step, 14, 15, mid); px(g, 44, 15 - step, 14, 15, mid);
+      px(g, 10, 18 + step, 9, 13, glow); px(g, 45, 18 - step, 8, 13, glow);
+    } else if (region.bossShape === 'geovishap') {
+      px(g, 8, 22, 12, 17, base); px(g, 44, 22, 12, 17, base);
+      px(g, 7, 17, 8, 9, glow); px(g, 49, 17, 8, 9, glow);
+      px(g, 13, 12, 10, 8, mid); px(g, 41, 12, 10, 8, mid);
+    } else if (region.bossShape === 'thunder') {
+      px(g, 8, 23 + step, 12, 18, base); px(g, 44, 23 - step, 12, 18, base);
+      px(g, 3, 15 + step, 14, 7, mid); px(g, 47, 15 - step, 14, 7, mid);
+      px(g, 8, 10, 10, 7, glow); px(g, 46, 10, 10, 7, glow);
+    } else if (region.bossShape === 'crab') {
+      px(g, 5, 30, 14, 12, base); px(g, 45, 30, 14, 12, base);
+      px(g, 2, 23 + step, 12, 9, mid); px(g, 50, 23 - step, 12, 9, mid);
+      px(g, 5, 19, 8, 6, glow); px(g, 51, 19, 8, 6, glow);
+    } else {
+      px(g, 2, 22 + step, 16, 17, base); px(g, 46, 22 - step, 16, 17, base);
+      px(g, 5, 16 + step, 12, 13, mid); px(g, 47, 16 - step, 12, 13, mid);
+      px(g, 8, 10, 8, 10, glow); px(g, 48, 10, 8, 10, glow);
+    }
+    // Main carapace, head, face, layered plates and crest
+    px(g, 17, 17, 30, 34, '#171528'); px(g, 20, 15, 24, 33, base);
+    px(g, 22, 17, 20, 27, mid); px(g, 24, 18, 15, 23, shade(mid, 18));
+    px(g, 23, 9, 19, 17, '#181626'); px(g, 26, 11, 14, 12, base);
+    px(g, 28, 13, 10, 7, glow); px(g, 29, 14, 3, 3, '#21182a'); px(g, 35, 14, 3, 3, '#21182a');
+    px(g, 30, 14, 1, 1, '#ffffff'); px(g, 36, 14, 1, 1, '#ffffff');
+    px(g, 31, 18, 5, 2, shade(glow, -28));
+    // Crown/horns unique to boss silhouette
+    if (region.bossShape === 'dragon') {
+      px(g, 24, 4 + step, 5, 11, '#29384d'); px(g, 37, 4 - step, 5, 11, '#29384d');
+      px(g, 25, 4 + step, 2, 8, glow); px(g, 38, 4 - step, 2, 8, glow);
+      px(g, 18, 24 + step, 10, 4, '#72c4d4'); px(g, 39, 24 - step, 9, 4, '#72c4d4');
+    } else if (region.bossShape === 'geovishap') {
+      px(g, 17, 7, 12, 10, '#61452f'); px(g, 35, 7, 12, 10, '#61452f');
+      px(g, 18, 7, 8, 5, '#e6bb65'); px(g, 38, 7, 8, 5, '#e6bb65');
+    } else if (region.bossShape === 'thunder') {
+      px(g, 20, 8, 9, 10, '#32254c'); px(g, 35, 8, 9, 10, '#32254c');
+      px(g, 22, 5, 4, 8, '#c289ed'); px(g, 38, 5, 4, 8, '#c289ed');
+    } else if (region.bossShape === 'crab') {
+      px(g, 16, 7, 11, 11, '#553832'); px(g, 37, 7, 11, 11, '#553832');
+      px(g, 17, 6, 7, 8, '#ffd080'); px(g, 40, 6, 7, 8, '#ffd080');
+    } else {
+      px(g, 17, 5, 12, 12, '#201a3d'); px(g, 35, 5, 12, 12, '#201a3d');
+      px(g, 20, 4, 6, 11, '#bbafff'); px(g, 39, 4, 6, 11, '#bbafff');
+    }
+    // Chest plates, talons and elemental glow facets
+    px(g, 20, 29, 24, 4, shade(base, -18)); px(g, 23, 34, 18, 3, glow);
+    px(g, 26, 40, 12, 7, shade(base, -24)); px(g, 28, 47, 8, 5, '#171528');
+    px(g, 16, 42, 8, 8, shade(base, -10)); px(g, 40, 42, 8, 8, shade(base, -10));
+    px(g, 18, 47, 5, 6, '#e3daca'); px(g, 41, 47, 5, 6, '#e3daca');
+    px(g, 25, 24, 3, 7, region.element === 'cryo' ? '#e7fbff' : glow);
+    px(g, 37, 24, 3, 7, region.element === 'hydro' ? '#e3ffff' : glow);
+    if (frame) { px(g, 30, 21, 5, 2, '#ffffff'); px(g, 29, 32, 7, 2, '#ffffff'); }
     return c;
   }
 
   const SPRITES = {
-    heroes: {},
-    paimon: [bakePaimon(0), bakePaimon(1)],
-    slimes: {},
-    hili: [bakeHili('norm', 0), bakeHili('norm', 1)],
-    hiliF: null,
-    bomb: [bakeHili('bomb', 0), bakeHili('bomb', 1)],
-    bombF: null,
-    mita: [bakeHili('mita', 0), bakeHili('mita', 1)],
-    mitaF: null,
-    herald: [bakeHili('herald', 0), bakeHili('herald', 1)],
-    heraldF: null,
-    icons: {},
-    meadow: bakeMeadowTile()
+    heroes: {}, paimon: [bakePaimon(0), bakePaimon(1)], slimes: {},
+    hili: [bakeHili('norm', 0), bakeHili('norm', 1)], hiliF: null,
+    bomb: [bakeHili('bomb', 0), bakeHili('bomb', 1)], bombF: null,
+    mita: [bakeHili('mita', 0), bakeHili('mita', 1)], mitaF: null,
+    herald: [bakeHili('herald', 0), bakeHili('herald', 1)], heraldF: null,
+    bosses: {}, regions: {}, icons: {}, meadow: null
   };
   HEROES.forEach((h) => { SPRITES.heroes[h.id] = [bakeHero(h, 0), bakeHero(h, 1)]; });
-  ['pyro', 'hydro', 'cryo', 'electro', 'anemo'].forEach((k) => {
+  ['pyro', 'hydro', 'cryo', 'electro', 'anemo', 'geo', 'dendro'].forEach((k) => {
     const f0 = bakeSlime(k, 0), f1 = bakeSlime(k, 1);
     SPRITES.slimes[k] = [f0, f1, flashCopy(f0)];
   });
+  REGIONS.forEach((r) => {
+    SPRITES.regions[r.id] = bakeRegionTile(r);
+    SPRITES.bosses[r.id] = [bakeBoss(r, 0), bakeBoss(r, 1)];
+  });
+  SPRITES.meadow = SPRITES.regions.mondstadt;
   SPRITES.hiliF = flashCopy(SPRITES.hili[0]);
   SPRITES.bombF = flashCopy(SPRITES.bomb[0]);
   SPRITES.mitaF = flashCopy(SPRITES.mita[0]);
@@ -471,7 +605,11 @@
     if (pair === 'cryo+hydro')    return { name: 'frozen',          mult: 1.15, col: '#7dd3fc', freeze: 2.0 };
     if (pair === 'cryo+electro')  return { name: 'superconduct',    mult: 1.3,  col: '#c4b5fd', aoe: 82 };
     if (pair === 'electro+hydro') return { name: 'electro-charged', mult: 1.35, col: '#d8b4fe', chain: true };
+    if (pair === 'dendro+electro') return { name: 'quicken', mult: 1.5, col: '#a3e635', aoe: 70 };
+    if (pair === 'dendro+hydro') return { name: 'bloom', mult: 1.5, col: '#86efac', aoe: 86 };
+    if (pair === 'dendro+pyro') return { name: 'burning', mult: 1.7, col: '#fb923c', aoe: 64 };
     if (pair.startsWith('anemo+')) return { name: 'swirl',          mult: 1.35, col: '#5eead4', aoe: 96, spread: pair.split('+')[1] };
+    if (pair.startsWith('geo+')) return { name: 'crystallize', mult: 1.25, col: '#f4c44e', aoe: 74 };
     return null;
   }
 
@@ -547,11 +685,15 @@
     loadingLabel: 'LOADING PAIMON QUEST...',
     backdrop: BACKDROP,
     modes: [
-      { id: 'quest', label: 'Paimon Quest', icon: WIKI + 'd/d4/Item_Primogem.png/revision/latest?cb=20201117071158' }
+      { id: 'quest', label: 'Paimon Quest', icon: 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%23f4c44e%22 stroke=%22%23161028%22 stroke-width=%221.5%22 d=%22m12 1 2.7 7.3L22 11l-7.3 2.7L12 21l-2.7-7.3L2 11l7.3-2.7z%22/%3E%3C/svg%3E' }
     ],
     mount(ctx) {
       const { viewport } = ctx;
       let settings = loadSettings();
+      const progress = loadProgress();
+      const today = new Date().toISOString().slice(0, 10);
+      const dailyReceived = progress.dailyDay === today;
+      if (!dailyReceived) { progress.primos += 1600; progress.dailyDay = today; saveProgressData(progress); }
       const audio = createAudio(() => settings);
 
       viewport.innerHTML = `
@@ -562,7 +704,7 @@
             <div class="mg-pq-topbar">
               <div class="mg-pq-cluster">
                 <div class="mg-pq-hpcard">
-                  <canvas width="16" height="18" data-p="hico"></canvas>
+                  <div class="mg-pq-hpcard__ava"><canvas width="32" height="36" data-p="hico"></canvas></div>
                   <div class="mg-pq-hpmeta">
                     <div class="mg-pq-hpname"><span data-p="hname">XIANGLING</span><span data-p="hptxt">130/130</span></div>
                     <div class="mg-pq-hptrack" data-p="hptr"><i data-p="hpbar" style="width:100%"></i></div>
@@ -572,6 +714,7 @@
                 <div class="mg-pq-stat">WAVE <strong data-p="wave">1</strong></div>
                 <div class="mg-pq-stat">SCORE <strong data-p="score">0</strong></div>
                 <div class="mg-pq-stat">KO <strong data-p="ko">0</strong></div>
+                <div class="mg-pq-stat">PRIMOS <strong data-p="primos">${progress.primos.toLocaleString()}</strong></div>
               </div>
               <div class="mg-pq-cluster">
                 <button type="button" class="mg-pq-lvpill" data-p="lvbtn" hidden>LEVEL UP! [TAB]</button>
@@ -581,8 +724,9 @@
               </div>
             </div>
             <div class="mg-pq-bossbar" data-p="boss" hidden>
-              <div class="mg-pq-bossbar__head"><span data-p="bname">BOSS</span><span data-p="bhp">100%</span></div>
-              <div class="mg-pq-bossbar__track"><i data-p="bfill" style="width:100%"></i></div>
+              <canvas class="mg-pq-bossbar__ico" width="64" height="64" data-p="bico"></canvas>
+              <div class="mg-pq-bossbar__body"><div class="mg-pq-bossbar__head"><span data-p="bname">BOSS</span><span data-p="bhp">100%</span></div>
+              <div class="mg-pq-bossbar__track"><i data-p="bfill" style="width:100%"></i></div></div>
             </div>
             <div class="mg-pq-paimon-tip" data-p="tip"></div>
             <div class="mg-pq-builds-hud" data-p="bhud"></div>
@@ -608,12 +752,18 @@
       const hudEl = q('hud');
       const ovEl = q('overlay');
       const touchEl = q('touch');
-      const meadowPat = g.createPattern(SPRITES.meadow, 'repeat');
+      let activeRegion = REGIONS.find((r) => r.id === progress.selectedRegion) || REGIONS[0];
+      let regionPat = g.createPattern(SPRITES.regions[activeRegion.id], 'repeat');
 
       let W = 1280, H = 720, destroyed = false, rafId = 0, lastTs = performance.now();
-      let screen = 'title'; // 'title' | 'roster' | 'play' | 'draft' | 'pause' | 'settings' | 'over'
+      let screen = 'title'; // title, region, roster, wish, play, draft, pause, settings, over
       let prevScreen = 'title';
-      let heroIdx = 0;
+      let heroIdx = Math.max(0, HEROES.findIndex((h) => h.id === progress.selectedHero));
+      let wishBanner = 'limited';
+      let wishReturn = 'title';
+      let rosterReturn = 'title';
+      let wishRaf = 0;
+      let wishTimer = 0;
 
       // Simulation state (zero DOM nodes per enemy!)
       let player = null;
@@ -626,7 +776,12 @@
       const keys = Object.create(null);
       const tDir = { u: false, d: false, l: false, r: false };
       const WORLD_R = 1400;
-      let fences = [], shrine = { x: 260, y: -180, cd: 0 };
+      let fences = [], props = [], shrine = { x: 260, y: -180, cd: 0 };
+      let regionWeather = [];
+      const isUnlocked = (id) => progress.unlocked.includes(id);
+      const constellationLevel = (id = hero().id) => Math.max(0, Math.min(6, Math.floor(Number(progress.constellations[id]) || 0)));
+      const saveProgress = () => saveProgressData(progress);
+      const saveSelection = () => { progress.selectedHero = hero().id; progress.selectedRegion = activeRegion.id; saveProgress(); };
 
       function hero() { return HEROES[heroIdx] || HEROES[0]; }
 
@@ -650,12 +805,18 @@
       }
 
       function initFences() {
-        fences = [];
-        for (let i = 0; i < 16; i++) {
-          const ang = (i / 16) * Math.PI * 2;
-          const dist = 420 + (i % 3) * 260;
-          fences.push({ x: Math.cos(ang) * dist, y: Math.sin(ang) * dist, w: 96 });
+        fences = []; props = [];
+        for (let i = 0; i < 24; i++) {
+          const ang = (i / 24) * Math.PI * 2;
+          const dist = 390 + (i % 5) * 210;
+          fences.push({ x: Math.cos(ang) * dist, y: Math.sin(ang) * dist, w: 78 + (i % 3) * 12 });
         }
+        for (let i = 0; i < 64; i++) {
+          const a = i * 2.399963229728653;
+          const r = 110 + (i % 9) * 112;
+          props.push({ x: Math.cos(a) * r, y: Math.sin(a) * r, kind: i % 5, seed: i });
+        }
+        regionWeather = Array.from({ length: 48 }, (_, i) => ({ seed: i * 73 + 19, phase: i * .71 }));
       }
 
       function syncTouchVisibility() {
@@ -673,10 +834,10 @@
           chip.className = 'mg-pq-bchip';
           chip.title = `${b.name} Lv.${lv}`;
           const ic = document.createElement('canvas');
-          ic.width = 12; ic.height = 12;
+          ic.width = 24; ic.height = 24;
           const ig = ic.getContext('2d');
           ig.imageSmoothingEnabled = false;
-          ig.drawImage(SPRITES.icons[b.icon], 0, 0);
+          ig.drawImage(SPRITES.icons[b.icon], 0, 0, 24, 24);
           const sp = document.createElement('span');
           sp.textContent = lv;
           chip.append(ic, sp);
@@ -697,12 +858,13 @@
         q('wave').textContent = wave;
         q('score').textContent = Math.round(score).toLocaleString();
         q('ko').textContent = kills;
+        q('primos').textContent = progress.primos.toLocaleString();
         const m = Math.floor(elapsed / 60), s = Math.floor(elapsed % 60);
         q('time').textContent = `${m}:${s < 10 ? '0' : ''}${s}`;
         q('lvbtn').hidden = pendingLevels <= 0;
         if (pendingLevels > 0) q('lvbtn').textContent = `BUILD UP (${pendingLevels}) [TAB]`;
 
-        const cdMult = Math.pow(0.86, builds.fav || 0);
+        const cdMult = Math.pow(0.86, builds.fav || 0) * Math.max(.76, 1 - constellationLevel(h.id) * .025);
         const setSk = (k, cd, maxCd, readyTxt, pctFill) => {
           const btn = viewport.querySelector(`[data-sk="${k}"]`);
           const ready = cd <= 0;
@@ -723,7 +885,8 @@
         const bb = q('boss');
         if (boss) {
           bb.hidden = false;
-          q('bname').textContent = boss.bossName;
+          q('bname').textContent = `${activeRegion.name.toUpperCase()} · ${boss.bossName}`;
+          const bi = q('bico'); const big = bi.getContext('2d'); big.imageSmoothingEnabled = false; big.clearRect(0, 0, 64, 64); big.drawImage(SPRITES.bosses[activeRegion.id][(animT * 5) & 1], 0, 0);
           const bp = Math.max(0, (boss.hp / boss.maxHp) * 100);
           q('bhp').textContent = `${Math.ceil(bp)}%`;
           q('bfill').style.width = `${bp.toFixed(1)}%`;
@@ -733,6 +896,86 @@
       }
 
       // ── Overlays: Title (image-258), Roster (image-253), Build (image-255), Settings (image-259)
+      function artMarkup(id, kind, cls = '', alt = '') {
+        const url = officialArtUrls(id, kind)[0];
+        const safeAlt = String(alt).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+        return `<img class="mg-pq-art-image mg-img-loading ${cls}" data-art-id="${id}" data-art-kind="${kind}" src="${url}" alt="${safeAlt}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
+      }
+
+      function wireArtImages(root = ovEl) {
+        root.querySelectorAll('img[data-art-id]:not([data-art-wired])').forEach((img) => {
+          img.dataset.artWired = '1';
+          const urls = officialArtUrls(img.dataset.artId, img.dataset.artKind || 'avatar');
+          let idx = 0;
+          const loaded = () => img.classList.remove('mg-img-loading', 'mg-img-failed');
+          const failed = () => {
+            idx++;
+            if (idx < urls.length) img.src = urls[idx];
+            else { img.classList.remove('mg-img-loading'); img.classList.add('mg-img-failed'); }
+          };
+          img.addEventListener('load', loaded);
+          img.addEventListener('error', failed);
+          if (img.complete && img.naturalWidth > 0) loaded();
+          else if (img.complete && img.naturalWidth === 0) failed();
+        });
+      }
+
+      function exportSave() {
+        const blob = new Blob([JSON.stringify({ app: 'Paimon Quest', version: 3, exportedAt: new Date().toISOString(), progress }, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'paimon-quest-save.json';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        audio.sfx(740, .08, 'triangle', .1, 1046);
+      }
+
+      function importSaveText(text) {
+        try {
+          const parsed = JSON.parse(text);
+          const src = parsed && parsed.progress ? parsed.progress : parsed;
+          if (!src || typeof src !== 'object' || !Array.isArray(src.unlocked)) throw new Error('This file does not look like a Paimon Quest save.');
+          const allowed = new Set(HEROES.map((h) => h.id));
+          const unlocked = Array.from(new Set([...STARTER_IDS, ...src.unlocked.filter((id) => allowed.has(id))]));
+          progress.primos = Math.max(0, Math.min(2000000, Math.floor(Number(src.primos) || 0)));
+          progress.unlocked = unlocked;
+          const rawConst = src.constellations && typeof src.constellations === 'object' ? src.constellations : {};
+          progress.constellations = {};
+          Object.keys(rawConst).forEach((id) => { if (allowed.has(id)) progress.constellations[id] = Math.max(0, Math.min(6, Math.floor(Number(rawConst[id]) || 0))); });
+          progress.limitedPity = Math.max(0, Math.min(89, Math.floor(Number(src.limitedPity) || 0)));
+          progress.standardPity = Math.max(0, Math.min(89, Math.floor(Number(src.standardPity) || 0)));
+          progress.limitedFourPity = Math.max(0, Math.min(9, Math.floor(Number(src.limitedFourPity) || 0)));
+          progress.standardFourPity = Math.max(0, Math.min(9, Math.floor(Number(src.standardFourPity) || 0)));
+          progress.guaranteedLimited = !!src.guaranteedLimited;
+          progress.dailyDay = typeof src.dailyDay === 'string' ? src.dailyDay : '';
+          progress.selectedHero = allowed.has(src.selectedHero) && unlocked.includes(src.selectedHero) ? src.selectedHero : STARTER_IDS[0];
+          progress.selectedRegion = REGIONS.some((r) => r.id === src.selectedRegion) ? src.selectedRegion : REGIONS[0].id;
+          saveProgress();
+          heroIdx = Math.max(0, HEROES.findIndex((h) => h.id === progress.selectedHero));
+          activeRegion = REGIONS.find((r) => r.id === progress.selectedRegion) || REGIONS[0];
+          regionPat = g.createPattern(SPRITES.regions[activeRegion.id], 'repeat');
+          renderTitle();
+          showTip('Save imported. Your heroes and wishes are ready!');
+        } catch (err) {
+          window.alert(err && err.message ? err.message : 'Could not import that save file.');
+        }
+      }
+
+      function bindSaveControls() {
+        const exp = ovEl.querySelector('[data-act="export"]');
+        if (exp) exp.onclick = exportSave;
+        const imp = ovEl.querySelector('[data-act="import"]');
+        const file = ovEl.querySelector('[data-act="import-file"]');
+        if (imp && file) {
+          imp.onclick = () => file.click();
+          file.onchange = () => {
+            const chosen = file.files && file.files[0];
+            if (!chosen) return;
+            chosen.text().then(importSaveText).catch(() => window.alert('Could not read that save file.'));
+          };
+        }
+      }
+
       function renderTitle() {
         screen = 'title';
         hudEl.hidden = true;
@@ -740,110 +983,249 @@
         ovEl.className = 'mg-pq-overlay';
         ovEl.style.padding = '0';
         const best = hub.getBest(BEST_KEY, 0);
+        const h = hero();
         ovEl.innerHTML = `
           <div class="mg-pq-title-screen">
-            <div class="mg-pq-title-hero">
-              <canvas class="mg-pq-title-sil" width="16" height="18" data-t="sil"></canvas>
-              <div class="mg-pq-logo-row">
-                <canvas class="mg-pq-logo-paimon" width="16" height="16" data-t="pm"></canvas>
-                <h1 class="mg-pq-logo-text">Paimon<br/>Quest</h1>
-              </div>
-              <div class="mg-pq-logo-sub">16-BIT PIXEL SURVIVOR &middot; BEST ${best.toLocaleString()}</div>
-              <div class="mg-pq-slime-parade" data-t="slimes"></div>
+            <div class="mg-pq-title-band" aria-hidden="true"></div>
+            <div class="mg-pq-title-top">
+              <div class="mg-pq-primo-pill" aria-label="Primogems balance"><span aria-hidden="true">◆</span><strong data-ui="primos">${progress.primos.toLocaleString()}</strong> Primogems</div>
+              <div class="mg-pq-slime-strip" data-t="slimes" aria-label="Elemental slime parade"></div>
             </div>
-            <div class="mg-pq-menu">
-              <button type="button" class="mg-pq-menu-btn is-primary" data-act="start"><i></i>Start</button>
-              <button type="button" class="mg-pq-menu-btn" data-act="roster"><i></i>Roster (${hero().name})</button>
-              <button type="button" class="mg-pq-menu-btn" data-act="settings"><i></i>Settings</button>
-              <button type="button" class="mg-pq-menu-btn" data-act="quit"><i></i>Quit</button>
+            <div class="mg-pq-sil-wrap" aria-hidden="true">
+              ${artMarkup(characterArtId(h.id, 'splash'), 'splash', 'mg-pq-sil-img', h.name)}
+              ${artMarkup(characterArtId(h.id, 'splash'), 'splash', 'mg-pq-sil-ghost is-l', '')}
+              ${artMarkup(characterArtId(h.id, 'splash'), 'splash', 'mg-pq-sil-ghost is-r', '')}
+            </div>
+            <div class="mg-pq-title-right">
+              <div class="mg-pq-logo-lockup">
+                <div class="mg-pq-logo-top"><canvas class="mg-pq-logo-paimon" width="32" height="32" data-t="pm" aria-label="Paimon holding a treasure chest"></canvas><div class="mg-pq-word-paimon">Paimon</div></div>
+                <div class="mg-pq-word-quest">Quest</div>
+              </div>
+              <div class="mg-pq-menu">
+                <button type="button" class="mg-pq-menu-btn is-primary" data-act="start"><i></i><span>Start</span><small>REGION SELECT</small></button>
+                <button type="button" class="mg-pq-menu-btn" data-act="wish"><i></i><span>Wish</span><small>5★ SKIRK</small></button>
+                <button type="button" class="mg-pq-menu-btn" data-act="roster"><i></i><span>Roster</span><small>${progress.unlocked.length}/16</small></button>
+                <button type="button" class="mg-pq-menu-btn" data-act="settings"><i></i><span>Settings</span></button>
+                <button type="button" class="mg-pq-menu-btn" data-act="quit"><i></i><span>Quit</span></button>
+              </div>
+              <div class="mg-pq-phone-tip">WASD / arrows to move<br>Tap the left side to move on touch screens</div>
             </div>
             <div class="mg-pq-title-foot">
-              <span>WASD / ARROWS MOVE &middot; [C] CHARGED &middot; [E] SKILL &middot; [Q] BURST</span>
-              <span>Original fan-made pixel survivor inspired by Teyvat lore &middot; Zero external lag</span>
+              <div class="mg-pq-title-foot__left"><span class="mg-pq-disc">${activeRegion.name} &middot; ${activeRegion.sub}</span><span class="mg-pq-disc">BEST RUN ${best.toLocaleString()}</span><span class="mg-pq-disc">DAILY SUPPLY +1,600 RECEIVED</span></div>
+              <div class="mg-pq-title-foot__right"><button class="mg-pq-save-btn" type="button" data-act="export">Export Save</button><button class="mg-pq-save-btn" type="button" data-act="import">Import Save</button><input type="file" accept="application/json,.json" data-act="import-file" hidden><span class="mg-pq-disc">Lv.${h.star === 5 ? '5★' : '4★'} &middot; ${h.name} &middot; ${progress.constellations[h.id] || 0} constellations</span></div>
             </div>
           </div>
         `;
-        const sil = ovEl.querySelector('[data-t="sil"]').getContext('2d');
-        sil.imageSmoothingEnabled = false;
-        sil.drawImage(SPRITES.heroes[hero().id][0], 0, 0);
-        const pm = ovEl.querySelector('[data-t="pm"]').getContext('2d');
-        pm.imageSmoothingEnabled = false;
-        pm.drawImage(SPRITES.paimon[0], 0, 0);
+        const pm = ovEl.querySelector('[data-t="pm"]');
+        const pmg = pm.getContext('2d'); pmg.imageSmoothingEnabled = false; pmg.drawImage(SPRITES.paimon[0], 0, 0);
         const parade = ovEl.querySelector('[data-t="slimes"]');
-        ['cryo', 'electro', 'hydro', 'pyro', 'anemo'].forEach((k) => {
-          const sc = document.createElement('canvas');
-          sc.width = 16; sc.height = 16;
-          const sg = sc.getContext('2d');
-          sg.imageSmoothingEnabled = false;
-          sg.drawImage(SPRITES.slimes[k][0], 0, 0);
-          parade.appendChild(sc);
+        ['cryo', 'electro', 'hydro', 'pyro'].forEach((k, i) => {
+          const sc = document.createElement('canvas'); sc.width = 28; sc.height = 28;
+          sc.getContext('2d').drawImage(SPRITES.slimes[k][0], 0, 0); sc.setAttribute('aria-hidden', 'true');
+          sc.style.animationDelay = `${i * .15}s`; parade.appendChild(sc);
         });
-        ovEl.querySelector('[data-act="start"]').onclick = () => { audio.sfx(660, 0.1, 'triangle', 0.12, 880); renderRoster(); };
-        ovEl.querySelector('[data-act="roster"]').onclick = () => { audio.sfx(560, 0.08, 'triangle', 0.1); renderRoster(); };
-        ovEl.querySelector('[data-act="settings"]').onclick = () => { audio.sfx(520, 0.08, 'triangle', 0.1); prevScreen = 'title'; renderSettings(); };
+        wireArtImages(); bindSaveControls();
+        ovEl.querySelector('[data-act="start"]').onclick = () => { audio.sfx(660, .1, 'triangle', .12, 880); renderRegionSelect(); };
+        ovEl.querySelector('[data-act="wish"]').onclick = () => { wishBanner = 'limited'; wishReturn = 'title'; audio.sfx(720, .1, 'triangle', .12, 1100); renderWish(); };
+        ovEl.querySelector('[data-act="roster"]').onclick = () => { rosterReturn = 'title'; audio.sfx(560, .08, 'triangle', .1); renderRoster(); };
+        ovEl.querySelector('[data-act="settings"]').onclick = () => { audio.sfx(520, .08, 'triangle', .1); prevScreen = 'title'; renderSettings(); };
         ovEl.querySelector('[data-act="quit"]').onclick = () => { if (ctx.close) ctx.close(); else { const b = document.getElementById('mg-theater-back'); if (b) b.click(); } };
       }
 
+      function renderRegionSelect() {
+        screen = 'region'; hudEl.hidden = true; ovEl.hidden = false;
+        ovEl.className = 'mg-pq-overlay'; ovEl.style.padding = '0';
+        ovEl.innerHTML = `
+          <div class="mg-pq-region-screen">
+            <div class="mg-pq-screen-bar"><div><span class="mg-pq-disc">TEYVAT EXPEDITION &middot; ${REGIONS.length} REGIONS</span><h2 class="mg-pq-ribbon">Choose Your Region</h2></div><span class="mg-pq-primo-pill">◆ ${progress.primos.toLocaleString()} Primogems</span></div>
+            <div class="mg-pq-region-grid">${REGIONS.map((r) => `<button type="button" class="mg-pq-rcard ${r.id === activeRegion.id ? 'is-active' : ''}" data-region="${r.id}" style="background:radial-gradient(circle at 22% 25%,${r.light},transparent 48%),linear-gradient(145deg,${r.base},${r.dark})"><img class="mg-pq-rcard__bg mg-pq-art-image mg-img-loading" data-art-id="${r.art}" data-art-kind="namecard" src="${officialArtUrls(r.art, 'namecard')[0]}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="mg-pq-rcard__scrim"></span><span class="mg-pq-rcard__mult">${r.mult.toFixed(2)}×</span><span class="mg-pq-rcard__body"><span class="mg-pq-rcard__tag">${r.tag}</span><h3>${r.name}</h3><span class="mg-pq-rcard__sub">${r.sub}</span><span class="mg-pq-rcard__boss">REGION BOSS &middot; ${r.boss}</span></span></button>`).join('')}</div>
+            <div class="mg-pq-screen-bar"><button type="button" class="mg-pq-btn is-ghost" data-act="back">&larr; Title</button><span class="mg-pq-disc">Distinct pixel biome &middot; weather &middot; multi-phase boss &middot; score multiplier</span><button type="button" class="mg-pq-btn" data-act="party">Assemble Party &rarr;</button></div>
+          </div>`;
+        wireArtImages();
+        ovEl.querySelectorAll('[data-region]').forEach((btn) => btn.onclick = () => {
+          activeRegion = REGIONS.find((r) => r.id === btn.dataset.region) || REGIONS[0];
+          regionPat = g.createPattern(SPRITES.regions[activeRegion.id], 'repeat');
+          progress.selectedRegion = activeRegion.id; saveProgress(); audio.sfx(620, .07, 'triangle', .1);
+          renderRegionSelect();
+        });
+        ovEl.querySelector('[data-act="back"]').onclick = () => renderTitle();
+        ovEl.querySelector('[data-act="party"]').onclick = () => { rosterReturn = 'region'; renderRoster(); };
+      }
+
       function renderRoster() {
-        screen = 'roster';
-        hudEl.hidden = true;
-        ovEl.hidden = false;
-        ovEl.className = 'mg-pq-overlay';
-        ovEl.style.padding = '0';
+        screen = 'roster'; hudEl.hidden = true; ovEl.hidden = false;
+        ovEl.className = 'mg-pq-overlay'; ovEl.style.padding = '0';
         const cur = hero();
         ovEl.innerHTML = `
           <div class="mg-pq-roster-screen">
-            <div class="mg-pq-roster-head">
-              <h2>A Familiar Roster</h2>
-              <button type="button" class="mg-pq-btn is-ghost" style="background:#1a163f;color:#fde89b" data-act="back">&larr; Title</button>
-            </div>
-            <div class="mg-pq-roster-cols" data-r="cols"></div>
+            <div class="mg-pq-screen-bar"><div><span class="mg-pq-disc">${activeRegion.name} &middot; ${activeRegion.sub} &middot; ${progress.unlocked.length}/16 CHARACTERS</span><h2 class="mg-pq-ribbon">A Familiar Roster</h2></div><div class="mg-pq-primo-pill">◆ ${progress.primos.toLocaleString()} Primogems</div></div>
+            <div class="mg-pq-roster-scroll" data-r="cols"></div>
             <div class="mg-pq-roster-foot">
-              <div class="mg-pq-roster-kit">
-                <div><strong>[LMB] ${cur.na.name}</strong>${cur.na.desc}</div>
-                <div><strong>[C] ${cur.ca.name}</strong>${cur.ca.desc}</div>
-                <div><strong>[E] ${cur.es.name}</strong>${cur.es.desc}</div>
-                <div><strong>[Q] ${cur.eb.name}</strong>${cur.eb.desc}</div>
-              </div>
-              <button type="button" class="mg-pq-btn" style="padding:14px 26px;font-size:14px" data-act="go">PLAY AS ${cur.name.toUpperCase()} &rarr;</button>
+              <div class="mg-pq-roster-port"><canvas width="32" height="36" data-r="portrait"></canvas>${artMarkup(characterArtId(cur.id, 'avatar'), 'avatar', 'mg-pq-roster-art', cur.name)}</div>
+              <div class="mg-pq-roster-detail"><div class="mg-pq-roster-detail__head"><strong>${cur.name}</strong><span>${'★'.repeat(cur.star)} &middot; ${ELEM[cur.elem].label} &middot; ${cur.weapon} &middot; C${progress.constellations[cur.id] || 0}</span></div><div class="mg-pq-roster-kit"><div><strong>[NA] ${cur.na.name}</strong>${cur.na.desc}</div><div><strong>[C] ${cur.ca.name}</strong>${cur.ca.desc}</div><div><strong>[E] ${cur.es.name}</strong>${cur.es.desc}</div><div><strong>[Q] ${cur.eb.name}</strong>${cur.eb.desc}</div></div></div>
+              <div class="mg-pq-roster-actions"><button type="button" class="mg-pq-btn is-ghost" data-act="wish">Wish</button><button type="button" class="mg-pq-btn is-ghost" data-act="back">Back</button><button type="button" class="mg-pq-btn" data-act="go" ${isUnlocked(cur.id) ? '' : 'disabled'}>PLAY AS ${cur.name.toUpperCase()} &rarr;</button></div>
             </div>
-          </div>
-        `;
+          </div>`;
+        const portrait = ovEl.querySelector('[data-r="portrait"]');
+        const pg = portrait.getContext('2d'); pg.imageSmoothingEnabled = false; pg.drawImage(SPRITES.heroes[cur.id][0], 0, 0);
         const cols = ovEl.querySelector('[data-r="cols"]');
         HEROES.forEach((h, i) => {
-          const el = ELEM[h.elem];
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'mg-pq-hcol' + (i === heroIdx ? ' is-active' : '');
-          btn.style.background = el.bg;
-          if (i === heroIdx) {
-            const tag = document.createElement('span');
-            tag.className = 'mg-pq-hcol__you';
-            tag.innerHTML = 'You &#9660;';
-            btn.appendChild(tag);
-          }
-          const top = document.createElement('span');
-          top.className = 'mg-pq-hcol__elem';
-          top.textContent = el.label;
-          const sp = document.createElement('canvas');
-          sp.width = 16; sp.height = 18;
-          const sg = sp.getContext('2d');
-          sg.imageSmoothingEnabled = false;
-          sg.drawImage(SPRITES.heroes[h.id][i === heroIdx ? 1 : 0], 0, 0);
-          const nm = document.createElement('span');
-          nm.className = 'mg-pq-hcol__name';
-          nm.textContent = h.name;
-          btn.append(top, sp, nm);
-          btn.onclick = () => {
-            heroIdx = i;
-            audio.sfx(600 + i * 35, 0.07, 'triangle', 0.09);
-            renderRoster();
+          const unlocked = isUnlocked(h.id);
+          const col = document.createElement('button'); col.type = 'button';
+          col.className = `mg-pq-hcol ${i === heroIdx ? 'is-active' : ''} ${unlocked ? '' : 'is-locked'}`;
+          col.style.background = `linear-gradient(180deg,${ELEM[h.elem].col} 0%,${ELEM[h.elem].dark} 100%)`;
+          if (i === heroIdx) { const tag = document.createElement('span'); tag.className = 'mg-pq-hcol__you'; tag.innerHTML = 'You<i></i>'; col.appendChild(tag); }
+          col.innerHTML += `<span class="mg-pq-hcol__top"><b>${ELEM[h.elem].label}</b><span class="mg-pq-hcol__stars">${'★'.repeat(h.star)}</span></span>`;
+          const sprite = document.createElement('canvas'); sprite.width = 32; sprite.height = 36; sprite.setAttribute('aria-hidden', 'true');
+          sprite.getContext('2d').drawImage(SPRITES.heroes[h.id][i === heroIdx ? 1 : 0], 0, 0);
+          const name = document.createElement('span'); name.className = 'mg-pq-hcol__name'; name.textContent = h.name;
+          const constBadge = document.createElement('span'); constBadge.className = 'mg-pq-hcol__const'; constBadge.textContent = unlocked ? `C${progress.constellations[h.id] || 0}` : 'LOCKED';
+          col.append(sprite, name, constBadge); col.setAttribute('aria-label', `${h.name}, ${h.star} star${unlocked ? '' : ', locked'}`);
+          col.onclick = () => {
+            if (!unlocked) { wishBanner = h.id === 'skirk' ? 'limited' : 'standard'; wishReturn = 'roster'; renderWish(); return; }
+            heroIdx = i; saveSelection(); audio.sfx(600 + i * 20, .07, 'triangle', .09); renderRoster();
           };
-          cols.appendChild(btn);
+          cols.appendChild(col);
         });
-        ovEl.querySelector('[data-act="back"]').onclick = () => renderTitle();
-        ovEl.querySelector('[data-act="go"]').onclick = () => startRun();
+        wireArtImages();
+        ovEl.querySelector('[data-act="back"]').onclick = () => rosterReturn === 'region' ? renderRegionSelect() : renderTitle();
+        ovEl.querySelector('[data-act="wish"]').onclick = () => { wishBanner = 'limited'; wishReturn = 'roster'; renderWish(); };
+        ovEl.querySelector('[data-act="go"]').onclick = () => { if (isUnlocked(hero().id)) startRun(); };
       }
+
+      const FOUR_STAR_POOL = STARTER_IDS.slice();
+      function pullCharacter(banner) {
+        const pityKey = banner === 'limited' ? 'limitedPity' : 'standardPity';
+        const fourKey = banner === 'limited' ? 'limitedFourPity' : 'standardFourPity';
+        const pity = progress[pityKey] + 1;
+        const chance5 = pity >= 90 ? 1 : (pity >= 74 ? Math.min(.99, .006 + (pity - 73) * .06) : .006);
+        const is5 = Math.random() < chance5;
+        progress[pityKey] = pity;
+        progress[fourKey] = (progress[fourKey] || 0) + 1;
+        if (is5) {
+          progress[pityKey] = 0; progress[fourKey] = 0;
+          if (banner === 'limited') {
+            if (progress.guaranteedLimited || Math.random() < .5) {
+              progress.guaranteedLimited = false; return { hero: HEROES.find((h) => h.id === 'skirk'), rarity: 5, featured: true };
+            }
+            progress.guaranteedLimited = true;
+          }
+          const id = STANDARD_IDS[Math.floor(Math.random() * STANDARD_IDS.length)];
+          return { hero: HEROES.find((h) => h.id === id), rarity: 5, featured: false };
+        }
+        if (progress[fourKey] >= 10 || Math.random() < .051) {
+          progress[fourKey] = 0;
+          const id = FOUR_STAR_POOL[Math.floor(Math.random() * FOUR_STAR_POOL.length)];
+          return { hero: HEROES.find((h) => h.id === id), rarity: 4, featured: false };
+        }
+        const weapons = ['Silver Sword', 'Cool Steel', 'Harbinger of Dawn', 'Slingshot', 'Thrilling Tales'];
+        return { item: weapons[Math.floor(Math.random() * weapons.length)], rarity: 3 };
+      }
+
+      function renderWish() {
+        screen = 'wish'; hudEl.hidden = true; ovEl.hidden = false;
+        ovEl.className = 'mg-pq-overlay'; ovEl.style.padding = '0';
+        const limited = wishBanner === 'limited';
+        const featured = HEROES.find((h) => h.id === 'skirk');
+        const standard = ['diluc', 'jean', 'mona'].map((id) => HEROES.find((h) => h.id === id));
+        const bannerArt = limited
+          ? artMarkup(characterArtId(featured.id, 'splash'), 'splash', 'is-main', 'Skirk featured 5-star artwork')
+          : `<div class="mg-pq-banner-trio">${standard.map((h) => artMarkup(characterArtId(h.id, 'splash'), 'splash', '', h.name)).join('')}</div>`;
+        const pity = limited ? progress.limitedPity : progress.standardPity;
+        ovEl.innerHTML = `
+          <div class="mg-pq-wish-screen">
+            <div class="mg-pq-screen-bar"><div><span class="mg-pq-disc">PAIMON QUEST &middot; WISHING PLATFORM</span><h2 class="mg-pq-ribbon">Wish Upon the Stars</h2></div><div class="mg-pq-primo-pill">◆ <strong data-ui="primos">${progress.primos.toLocaleString()}</strong> Primogems</div></div>
+            <div class="mg-pq-wish-tabs"><button type="button" class="mg-pq-wtab ${limited ? 'is-active' : ''}" data-banner="limited">Limited Event &middot; Void Star’s Return</button><button type="button" class="mg-pq-wtab ${!limited ? 'is-active' : ''}" data-banner="standard">Standard &middot; Wanderlust Invocation</button></div>
+            <article class="mg-pq-banner-card ${limited ? 'is-skirk' : 'is-std'}">
+              <div class="mg-pq-banner-info"><span class="mg-pq-banner-tag">${limited ? 'LIMITED EVENT WISH' : 'STANDARD WISH'}</span><h2>${limited ? 'Void Star’s Return' : 'Wanderlust Invocation'}</h2><p>${limited ? 'A starless rift opens. The featured 5★ Cryo Sword wielder is Skirk; a lost 50/50 guarantees the featured hero on your next 5★.' : 'The permanent standard wish. 5★ characters: Diluc, Jean, Mona, Keqing, Qiqi, Tighnari, Dehya, and Mizuki.'}</p><div class="mg-pq-banner-rateup"><span class="mg-pq-ratechip is-5">${limited ? artMarkup(characterArtId(featured.id, 'avatar'), 'avatar', '', '') : artMarkup(characterArtId(standard[0].id, 'avatar'), 'avatar', '', '')}<b>5★ ${limited ? 'Skirk' : 'Standard characters'}</b></span><span class="mg-pq-ratechip">4★ starters &amp; refinements</span></div></div>
+              <div class="mg-pq-banner-art">${bannerArt}</div>
+            </article>
+            <div class="mg-pq-wish-foot"><div class="mg-pq-pity"><span>5★ pity <strong>${pity}/90</strong></span><span>Soft pity <strong>74</strong> &middot; hard pity <strong>90</strong></span><span>${limited ? (progress.guaranteedLimited ? 'Next event 5★ is guaranteed featured' : 'Featured 5★: 50/50') : '8 standard 5★ characters'}</span><span>Daily supply: <strong>+1,600</strong></span></div><div class="mg-pq-wish-btns"><button type="button" class="mg-pq-pull-btn" data-wish-count="1" ${progress.primos < 160 ? 'disabled' : ''}>Wish ×1<small>160 Primogems</small></button><button type="button" class="mg-pq-pull-btn" data-wish-count="10" ${progress.primos < 1600 ? 'disabled' : ''}>Wish ×10<small>1,600 Primogems</small></button></div></div>
+            <div class="mg-pq-screen-bar"><button type="button" class="mg-pq-btn is-ghost" data-act="back">&larr; ${wishReturn === 'roster' ? 'Roster' : 'Title'}</button><span class="mg-pq-disc">Duplicates raise constellations up to C6; constellations improve damage, HP, and cooldowns.</span><button type="button" class="mg-pq-btn is-ghost" data-act="roster">A Familiar Roster &rarr;</button></div>
+          </div>`;
+        wireArtImages();
+        ovEl.querySelectorAll('[data-banner]').forEach((btn) => btn.onclick = () => { wishBanner = btn.dataset.banner; audio.sfx(560, .07, 'triangle', .1); renderWish(); });
+        ovEl.querySelectorAll('[data-wish-count]').forEach((btn) => btn.onclick = () => performWish(Number(btn.dataset.wishCount)));
+        ovEl.querySelector('[data-act="back"]').onclick = () => wishReturn === 'roster' ? renderRoster() : renderTitle();
+        ovEl.querySelector('[data-act="roster"]').onclick = () => renderRoster();
+      }
+
+      function performWish(count) {
+        const cost = count * 160;
+        if (progress.primos < cost) { audio.sfx(150, .12, 'square', .08, 90); return; }
+        progress.primos -= cost;
+        const results = [];
+        let gotFour = false;
+        for (let i = 0; i < count; i++) {
+          let result = pullCharacter(wishBanner);
+          if (count === 10 && i === 9 && !gotFour && result.rarity < 4) {
+            const id = FOUR_STAR_POOL[Math.floor(Math.random() * FOUR_STAR_POOL.length)];
+            result = { hero: HEROES.find((h) => h.id === id), rarity: 4, featured: false };
+            progress[wishBanner === 'limited' ? 'limitedFourPity' : 'standardFourPity'] = 0;
+          }
+          if (result.rarity >= 4) gotFour = true;
+          if (result.hero) {
+            const already = isUnlocked(result.hero.id);
+            if (!already) progress.unlocked.push(result.hero.id);
+            else {
+              const old = Math.max(0, Number(progress.constellations[result.hero.id]) || 0);
+              if (old < 6) progress.constellations[result.hero.id] = old + 1;
+              else progress.primos += result.rarity === 5 ? 160 : 40;
+            }
+            result.duplicate = already;
+            result.constellation = Math.min(6, Number(progress.constellations[result.hero.id]) || 0);
+          } else if (result.rarity === 3) {
+            progress.primos += 20;
+          }
+          results.push(result);
+        }
+        saveProgress(); audio.sfx(660, .11, 'triangle', .13, 990); setTimeout(() => audio.sfx(880, .16, 'sine', .12, 1320), 125);
+        renderWish(); showWishReveal(results);
+      }
+
+      function showWishReveal(results) {
+        screen = 'wish'; hudEl.hidden = true; ovEl.hidden = false;
+        ovEl.className = 'mg-pq-overlay'; ovEl.style.padding = '0';
+        const cards = results.map((r, i) => {
+          if (r.hero) return `<article class="mg-pq-rcell r${r.rarity}" style="animation-delay:${Math.min(i * 70, 630)}ms">${artMarkup(characterArtId(r.hero.id, 'splash'), 'splash', '', r.hero.name)}<span class="mg-pq-rcell__badge">${r.duplicate ? `C${r.constellation}` : 'NEW'}</span><span class="mg-pq-rcell__nm">${r.hero.name}${r.featured ? ' &middot; RATE-UP' : ''}</span><span class="mg-pq-rcell__st">${'★'.repeat(r.rarity)}</span></article>`;
+          return `<article class="mg-pq-rcell" style="animation-delay:${Math.min(i * 70, 630)}ms"><span class="mg-pq-rcell__nm">${r.item}</span><span class="mg-pq-rcell__st">★★★</span><span class="mg-pq-disc">+20 Primogems</span></article>`;
+        }).join('');
+        ovEl.innerHTML = `<div class="mg-pq-wish-fx"><canvas data-wfx="canvas"></canvas><button type="button" class="mg-pq-wish-skip" data-wfx="skip">SKIP &rarr;</button><div class="mg-pq-wish-reveal-head" data-wfx="head" hidden><h2>Wish Results</h2><span>Primogems remaining: ${progress.primos.toLocaleString()}</span></div><div class="mg-pq-reveal-grid" data-wfx="grid" hidden>${cards}</div><button type="button" class="mg-pq-btn" data-wfx="close" hidden>Continue</button></div>`;
+        const canvas = ovEl.querySelector('[data-wfx="canvas"]');
+        const ctx2 = canvas.getContext('2d');
+        const resizeFx = () => { const rect = ovEl.getBoundingClientRect(); canvas.width = Math.max(1, Math.floor(rect.width)); canvas.height = Math.max(1, Math.floor(rect.height)); };
+        resizeFx();
+        const started = performance.now();
+        const stars = Array.from({ length: 72 }, (_, i) => ({ x: ((i * 7919) % 997) / 997, y: ((i * 3571) % 991) / 991, r: 1 + (i % 3), a: .24 + (i % 5) * .12 }));
+        const paint = (now) => {
+          if (!canvas.isConnected) return;
+          const w = canvas.width, h = canvas.height, t = (now - started) / 1000;
+          ctx2.fillStyle = '#040610'; ctx2.fillRect(0, 0, w, h);
+          for (const st of stars) { ctx2.globalAlpha = st.a * (.65 + .35 * Math.sin(t * 2 + st.x * 20)); ctx2.fillStyle = '#eaf4ff'; ctx2.fillRect(st.x * w, st.y * h, st.r, st.r); }
+          ctx2.globalAlpha = 1;
+          const x = ((t * .8) % 1.4 - .2) * w, y = h * (.88 - t * .62);
+          const grad = ctx2.createLinearGradient(x - 150, y + 60, x + 30, y - 60);
+          grad.addColorStop(0, 'rgba(87,164,255,0)'); grad.addColorStop(.65, 'rgba(123,201,255,.8)'); grad.addColorStop(1, 'rgba(255,246,176,1)');
+          ctx2.strokeStyle = grad; ctx2.lineWidth = Math.max(3, w * .006); ctx2.beginPath(); ctx2.moveTo(x - 150, y + 60); ctx2.lineTo(x + 25, y - 60); ctx2.stroke();
+          ctx2.fillStyle = '#fff8c8'; ctx2.beginPath(); ctx2.arc(x + 25, y - 60, 5 + 2 * Math.sin(t * 9), 0, Math.PI * 2); ctx2.fill();
+          if (now - started < 1350 && canvas.isConnected) wishRaf = requestAnimationFrame(paint);
+        };
+        wishRaf = requestAnimationFrame(paint);
+        const reveal = () => {
+          clearTimeout(wishTimer); cancelAnimationFrame(wishRaf); wishRaf = 0;
+          const grid = ovEl.querySelector('[data-wfx="grid"]'); if (!grid) return;
+          ovEl.querySelector('[data-wfx="canvas"]').style.opacity = '.18';
+          ovEl.querySelector('[data-wfx="skip"]').hidden = true;
+          ovEl.querySelector('[data-wfx="head"]').hidden = false;
+          grid.hidden = false;
+          const close = ovEl.querySelector('[data-wfx="close"]'); close.hidden = false;
+          wireArtImages();
+          close.onclick = () => renderWish();
+        };
+        ovEl.querySelector('[data-wfx="skip"]').onclick = reveal;
+        wishTimer = setTimeout(reveal, 1450);
+      }
+
 
       function renderSettings() {
         screen = 'settings';
@@ -863,6 +1245,7 @@
             <div class="mg-pq-set-row"><span>Touch Screen Input (D-Pad)</span><input type="checkbox" ${settings.touchInput ? 'checked' : ''} data-sc="touchInput"/></div>
             <div class="mg-pq-set-row"><span>Show Damage &amp; Reaction Numbers</span><input type="checkbox" ${settings.showDmg ? 'checked' : ''} data-sc="showDmg"/></div>
             <div class="mg-pq-set-row"><span>Randomize BGM Melody</span><input type="checkbox" ${settings.randBgm ? 'checked' : ''} data-sc="randBgm"/></div>
+            <div class="mg-pq-set-row"><span>Adventure Save</span><span><button type="button" class="mg-pq-btn is-ghost" data-act="export">Export JSON</button> <button type="button" class="mg-pq-btn is-ghost" data-act="import">Import JSON</button><input type="file" accept="application/json,.json" data-act="import-file" hidden></span></div>
             <div class="mg-pq-set-actions">
               <button type="button" class="mg-pq-btn is-ghost" data-s="reset">Reset Defaults</button>
               <button type="button" class="mg-pq-btn" data-s="done">Done</button>
@@ -898,6 +1281,7 @@
           syncTouchVisibility();
           renderSettings();
         };
+        bindSaveControls();
         ovEl.querySelector('[data-s="done"]').onclick = () => {
           if (prevScreen === 'play') { screen = 'play'; ovEl.hidden = true; lastTs = performance.now(); }
           else if (prevScreen === 'pause') renderPause();
@@ -923,7 +1307,7 @@
         ovEl.hidden = false;
         ovEl.className = 'mg-pq-overlay mg-pq-draft-bg';
         ovEl.style.padding = '20px';
-        ovEl.innerHTML = `<div class="mg-pq-draft-box"><h2 class="mg-pq-draft-title">Assemble Your Build</h2><div data-d="list" style="display:flex;flex-direction:column;gap:12px"></div></div>`;
+        ovEl.innerHTML = `<div class="mg-pq-draft-box"><h2 class="mg-pq-ribbon">Assemble Your Build</h2><div data-d="list" style="display:flex;flex-direction:column;gap:12px"></div></div>`;
         const list = ovEl.querySelector('[data-d="list"]');
         draftChoices.forEach((b, i) => {
           const cur = builds[b.id] || 0;
@@ -949,10 +1333,10 @@
             </div>
           `;
           const ic = document.createElement('canvas');
-          ic.width = 12; ic.height = 12;
+          ic.width = 24; ic.height = 24;
           const ig = ic.getContext('2d');
           ig.imageSmoothingEnabled = false;
-          ig.drawImage(SPRITES.icons[b.icon], 0, 0);
+          ig.drawImage(SPRITES.icons[b.icon], 0, 0, 24, 24);
           card.querySelector('.mg-pq-card__ico').appendChild(ic);
           card.onclick = () => pickDraft(i);
           list.appendChild(card);
@@ -1005,10 +1389,11 @@
         const isBest = finalScore > prevBest;
         if (isBest) hub.setBest(BEST_KEY, finalScore);
         if (hub.recordScore) {
-          hub.recordScore('paimon', 'balloons', finalScore, {
+          hub.recordScore('paimon', 'quest', finalScore, {
             meta: {
               submode: 'paimon_quest',
               hero: hero().id,
+              region: activeRegion.id,
               wave,
               level: player ? player.lv : 1,
               kills,
@@ -1042,9 +1427,12 @@
 
       function startRun() {
         const h = hero();
+        if (!isUnlocked(h.id)) { renderWish(); return; }
+        progress.selectedHero = h.id; progress.selectedRegion = activeRegion.id; saveProgress();
+        regionPat = g.createPattern(SPRITES.regions[activeRegion.id], 'repeat');
         player = {
           x: 0, y: 0, vx: 0, vy: 0, facing: 1, aimAng: 0,
-          hp: h.hp, maxHp: h.hp, lv: 1, xp: 0, xpNeed: 24,
+          hp: Math.round(h.hp * (1 + constellationLevel(h.id) * .045)), maxHp: Math.round(h.hp * (1 + constellationLevel(h.id) * .045)), lv: 1, xp: 0, xpNeed: 24,
           cdNa: 0, cdCa: 0, cdEs: 0, energy: 35,
           invuln: 0, dashT: 0, dashVx: 0, dashVy: 0,
           pyronadoT: 0, rainT: 0, rainTick: 0, sparksT: 0, sparksTick: 0,
@@ -1055,13 +1443,13 @@
         elapsed = 0; spawnCd = 0.4; chestCd = 15; score = 0; kills = 0; reactions = 0; wave = 1;
         autoDumptyCd = 1.5; autoRainCd = 1.2; autoOzCd = 1.4; autoFrostCd = 1.8; autoWindCd = 2.0;
         nextTipCd = 10; shakeT = 0;
-        shrine = { x: 280, y: -190, cd: 0 };
+        shrine = { x: activeRegion.id === 'abyss' ? -210 : 280, y: activeRegion.id === 'inazuma' ? 210 : -190, cd: 0 };
         initFences();
 
         // Draw HUD hero avatar once
         const hico = q('hico').getContext('2d');
         hico.imageSmoothingEnabled = false;
-        hico.clearRect(0, 0, 16, 18);
+        hico.clearRect(0, 0, 32, 36);
         hico.drawImage(SPRITES.heroes[h.id][0], 0, 0);
         q('nm-na').textContent = h.na.name;
         q('nm-ca').textContent = h.ca.name;
@@ -1098,9 +1486,10 @@
       function atkPower() {
         const h = hero();
         const witch = 1 + (builds.witch || 0) * 0.22;
+        const constellation = 1 + constellationLevel(h.id) * .065;
         const lvScale = 1 + (player.lv - 1) * 0.08;
         const buff = player.atkBuffT > 0 ? 1.45 : 1;
-        return h.atk * witch * lvScale * buff;
+        return h.atk * witch * constellation * lvScale * buff;
       }
 
       function gainEnergy(amt) {
@@ -1163,13 +1552,14 @@
         if (e.hp <= 0) {
           e.dead = true;
           kills++;
-          score += e.boss ? 900 : (e.kind === 'mita' ? 140 : 35);
+          score += Math.round((e.boss ? 1050 : (e.kind === 'mita' ? 160 : 40)) * activeRegion.mult);
           gainEnergy(e.boss ? 35 : 5);
           addSparks(e.x, e.y, e.elem ? ELEM[e.elem].col : '#fde047', e.boss ? 16 : 6);
           gems.push({ x: e.x, y: e.y, val: e.xp, big: e.boss || e.kind === 'mita' });
           if (e.boss) {
-            chests.push({ x: e.x + 18, y: e.y });
-            showTip(`${e.bossName} defeated! Grab the treasure chest!`);
+            chests.push({ x: e.x + 24, y: e.y });
+            progress.primos += Math.round(80 * activeRegion.mult); saveProgress();
+            showTip(`${e.bossName} defeated! +${Math.round(80 * activeRegion.mult)} Primogems and a treasure chest!`);
           }
         }
       }
@@ -1191,161 +1581,211 @@
         return Math.atan2(mouseY - H * 0.5, mouseX - W * 0.5);
       }
 
+      function ringStrike(x, y, radius, elem, scale = 1, knock = 0) {
+        const color = ELEM[elem].col;
+        zones.push({ x, y, r: radius, col: color, t: 0, life: .34, ring: true });
+        for (const e of enemies) {
+          if (e.dead) continue;
+          const dx = e.x - x, dy = e.y - y, d = Math.max(1, Math.hypot(dx, dy));
+          if (d < radius + e.r) damageEnemy(e, atkPower() * scale, elem, dx / d * knock, dy / d * knock);
+        }
+      }
+
       function castNormal() {
         const h = hero();
         if (player.cdNa > 0) return;
         player.cdNa = h.na.cd;
-        const a = aimAngle();
-        player.aimAng = a;
-        if (Math.cos(a) !== 0) player.facing = Math.cos(a) >= 0 ? 1 : -1;
-        const atk = atkPower();
-        const col = ELEM[h.elem].col;
-        if (h.id === 'xiangling') {
-          for (const off of [-0.14, 0, 0.14]) {
-            projs.push({ x: player.x, y: player.y, vx: Math.cos(a + off) * 440, vy: Math.sin(a + off) * 440, r: 9, dmg: atk * 0.68, elem: 'pyro', col, life: 0.42, pierce: 2, shape: 'spear' });
-          }
-        } else if (h.id === 'fischl') {
-          for (const off of [-0.08, 0.08]) {
-            projs.push({ x: player.x, y: player.y, vx: Math.cos(a + off) * 560, vy: Math.sin(a + off) * 560, r: 7, dmg: atk * 0.72, elem: 'electro', col, life: 0.75, pierce: 1, shape: 'arrow' });
-          }
-        } else if (h.id === 'chongyun') {
-          projs.push({ x: player.x + Math.cos(a) * 20, y: player.y + Math.sin(a) * 20, vx: Math.cos(a) * 300, vy: Math.sin(a) * 300, r: 22, dmg: atk * 1.15, elem: 'cryo', col, life: 0.36, pierce: 4, shape: 'arc' });
-        } else if (h.id === 'klee') {
-          projs.push({ x: player.x, y: player.y, vx: Math.cos(a) * 340, vy: Math.sin(a) * 340, r: 11, dmg: atk * 1.1, elem: 'pyro', col: '#ef4444', life: 0.72, pierce: 0, explode: 66, shape: 'bomb' });
-        } else if (h.id === 'lisa') {
-          projs.push({ x: player.x, y: player.y, vx: Math.cos(a) * 360, vy: Math.sin(a) * 360, r: 10, dmg: atk * 0.95, elem: 'electro', col, life: 0.9, pierce: 0, homing: true, shape: 'orb' });
+        const a = aimAngle(); player.aimAng = a;
+        if (Math.cos(a)) player.facing = Math.cos(a) >= 0 ? 1 : -1;
+        const atk = atkPower(), col = ELEM[h.elem].col;
+        const push = (offset, speed, radius, scale, shape, pierce = 1, life = .72) => {
+          projs.push({ x: player.x + Math.cos(a + offset) * 14, y: player.y + Math.sin(a + offset) * 14, vx: Math.cos(a + offset) * speed, vy: Math.sin(a + offset) * speed, r: radius, dmg: atk * scale, elem: h.elem, col, life, pierce, shape });
+        };
+        if (h.style === 'skirk') {
+          for (const off of [-.13, 0, .13]) push(off, 640, 9, .78, 'rift', 2, .62);
+          if (Math.random() < .2) addFloat(player.x, player.y - 34, 'SEVEN-PHASE FLASH', '#d9f7ff', 'react');
+        } else if (h.style === 'bow') {
+          push(0, 590, 8, 1.08, h.elem === 'dendro' ? 'leaf' : 'arrow', 1, .9);
+        } else if (h.style === 'spear') {
+          for (const off of [-.18, -.06, .06, .18]) push(off, 490, 9, .55, 'spear', 1, .55);
+        } else if (h.style === 'claymore') {
+          push(0, 350, 22, 1.45, 'arc', 4, .44);
+          zones.push({ x: player.x + Math.cos(a) * 32, y: player.y + Math.sin(a) * 32, r: 32, col, t: 0, life: .24, ring: true });
+        } else if (h.style === 'catalyst') {
+          push(0, 360, 11, 1.08, h.elem === 'dendro' ? 'leaf' : 'orb', 1, 1.05);
+          const p = projs[projs.length - 1]; p.homing = true;
         } else {
-          for (const off of [-0.12, 0.12]) {
-            projs.push({ x: player.x, y: player.y, vx: Math.cos(a + off) * 430, vy: Math.sin(a + off) * 430, r: 11, dmg: atk * 0.78, elem: h.elem, col, life: 0.48, pierce: 2, shape: 'arc' });
-          }
+          for (const off of [-.12, .12]) push(off, 450, 12, .82, 'blade', 2, .58);
         }
-        audio.sfx(h.id === 'chongyun' ? 240 : 480, 0.05, 'square', 0.045, 310);
+        audio.sfx(h.elem === 'cryo' ? 330 : h.elem === 'electro' ? 520 : 480, .05, 'square', .05, 300);
       }
 
       function castCharged() {
-        const h = hero();
-        if (player.cdCa > 0) return;
-        const cdMult = Math.pow(0.86, builds.fav || 0);
+        const h = hero(); if (player.cdCa > 0) return;
+        const cdMult = Math.pow(.86, builds.fav || 0) * Math.max(.76, 1 - constellationLevel(h.id) * .025);
         player.cdCa = h.ca.cd * cdMult;
-        const a = aimAngle();
-        const atk = atkPower();
-        const col = ELEM[h.elem].col;
+        const a = aimAngle(), atk = atkPower(), col = ELEM[h.elem].col;
         gainEnergy(12);
-        if (h.id === 'xiangling') {
-          player.dashT = 0.24; player.dashVx = Math.cos(a) * 640; player.dashVy = Math.sin(a) * 640; player.invuln = 0.32;
-          for (let i = 0; i < 6; i++) {
-            zones.push({ x: player.x + Math.cos(a) * (i * 28), y: player.y + Math.sin(a) * (i * 28), r: 38, col: '#fb923c', elem: 'pyro', dmg: atk * 0.55, t: 0, life: 1.4, tick: 0.1 });
+        if (h.style === 'skirk') {
+          player.dashT = .19; player.dashVx = Math.cos(a) * 560; player.dashVy = Math.sin(a) * 560; player.invuln = .28;
+          for (let i = 0; i < 7; i++) {
+            const d = 30 + i * 24, x = player.x + Math.cos(a) * d, y = player.y + Math.sin(a) * d;
+            zones.push({ x, y, r: 35 + (i % 2) * 10, col: i % 2 ? '#a8ecff' : '#e7f9ff', t: 0, life: .26, ring: true });
+            for (const e of enemies) if (!e.dead && Math.hypot(e.x - x, e.y - y) < 43) damageEnemy(e, atk * .48, 'cryo');
           }
-        } else if (h.id === 'fischl') {
-          projs.push({ x: player.x, y: player.y, vx: Math.cos(a) * 760, vy: Math.sin(a) * 760, r: 16, dmg: atk * 2.4, elem: 'electro', col: '#e9d5ff', life: 0.9, pierce: 8, shape: 'arrow' });
-        } else if (h.id === 'chongyun') {
-          zones.push({ x: player.x, y: player.y, r: 118, col: '#7dd3fc', t: 0, life: 0.35, ring: true });
-          for (const e of enemies) {
-            if (!e.dead && Math.hypot(e.x - player.x, e.y - player.y) < 126) {
-              damageEnemy(e, atk * 2.1, 'cryo', (e.x - player.x) * 1.4, (e.y - player.y) * 1.4);
-            }
+          addFloat(player.x, player.y - 45, 'SERPENT’S SUBTLETY', '#d9f7ff', 'react');
+        } else if (h.style === 'bow') {
+          for (let i = -1; i <= 1; i++) {
+            const ang = a + i * .09;
+            projs.push({ x: player.x, y: player.y, vx: Math.cos(ang) * 740, vy: Math.sin(ang) * 740, r: i ? 9 : 14, dmg: atk * (i ? .9 : 2.05), elem: h.elem, col, life: .92, pierce: 4, shape: h.elem === 'dendro' ? 'leaf' : 'arrow' });
           }
-        } else if (h.id === 'xingqiu') {
-          for (let i = -2; i <= 2; i++) {
-            const ang = a + i * 0.11;
-            projs.push({ x: player.x, y: player.y, vx: Math.cos(ang) * 560, vy: Math.sin(ang) * 560, r: 10, dmg: atk * 1.05, elem: 'hydro', col, life: 0.72, pierce: 3, shape: 'spear' });
+        } else if (h.style === 'spear') {
+          player.dashT = .22; player.dashVx = Math.cos(a) * 600; player.dashVy = Math.sin(a) * 600; player.invuln = .3;
+          for (let i = 0; i < 5; i++) {
+            const x = player.x + Math.cos(a) * i * 30, y = player.y + Math.sin(a) * i * 30;
+            ringStrike(x, y, 33, h.elem, .46, 36);
           }
-        } else if (h.id === 'klee') {
-          const tx = player.x + Math.cos(a) * 120, ty = player.y + Math.sin(a) * 120;
-          zones.push({ x: tx, y: ty, r: 112, col: '#ef4444', t: 0, life: 0.42, ring: true });
-          for (const e of enemies) if (!e.dead && Math.hypot(e.x - tx, e.y - ty) < 118) damageEnemy(e, atk * 2.6, 'pyro', (e.x - tx), (e.y - ty));
-          shakeT = 0.18;
-        } else if (h.id === 'bennett') {
-          zones.push({ x: player.x + Math.cos(a) * 55, y: player.y + Math.sin(a) * 55, r: 105, col: '#f59e0b', t: 0, life: 0.38, ring: true });
-          for (const e of enemies) if (!e.dead && Math.hypot(e.x - player.x, e.y - player.y) < 130) damageEnemy(e, atk * 2.25, 'pyro', (e.x - player.x) * 1.8, (e.y - player.y) * 1.8);
+        } else if (h.style === 'claymore') {
+          ringStrike(player.x, player.y, 118, h.elem, 2.05, 80); shakeT = .14;
+        } else if (h.style === 'catalyst') {
+          projs.push({ x: player.x, y: player.y, vx: Math.cos(a) * 530, vy: Math.sin(a) * 530, r: 21, dmg: atk * 2.1, elem: h.elem, col, life: .88, pierce: 4, explode: 62, shape: h.elem === 'dendro' ? 'leaf' : 'orb' });
         } else {
-          for (let i = -3; i <= 3; i++) {
-            const ang = a + i * 0.18;
-            projs.push({ x: player.x, y: player.y, vx: Math.cos(ang) * 440, vy: Math.sin(ang) * 440, r: 12, dmg: atk * 0.95, elem: h.elem, col, life: 0.56, pierce: 3, shape: 'arc' });
-          }
+          player.dashT = .12; player.dashVx = Math.cos(a) * 420; player.dashVy = Math.sin(a) * 420;
+          for (const off of [-.22, 0, .22]) projs.push({ x: player.x, y: player.y, vx: Math.cos(a + off) * 610, vy: Math.sin(a + off) * 610, r: 18, dmg: atk * 1.15, elem: h.elem, col, life: .5, pierce: 4, shape: 'blade' });
         }
-        audio.sfx(340, 0.14, 'sawtooth', 0.09, 640);
+        audio.sfx(320, .12, 'sawtooth', .09, 640);
       }
 
       function castSkill() {
-        const h = hero();
-        if (player.cdEs > 0) return;
-        const cdMult = Math.pow(0.86, builds.fav || 0);
+        const h = hero(); if (player.cdEs > 0) return;
+        const cdMult = Math.pow(.86, builds.fav || 0) * Math.max(.76, 1 - constellationLevel(h.id) * .025);
         player.cdEs = h.es.cd * cdMult;
-        const atk = atkPower();
-        gainEnergy(22);
-        if (h.id === 'xiangling') {
-          turrets.push({ kind: 'guoba', x: player.x + player.facing * 42, y: player.y, elem: 'pyro', col: '#f97316', dmg: atk * 1.45, life: 6.2, tick: 0.2, rate: 1.15 });
-        } else if (h.id === 'fischl') {
-          turrets.push({ kind: 'oz', x: player.x + player.facing * 46, y: player.y - 24, elem: 'electro', col: '#c084fc', dmg: atk * 1.15, life: 8.5, tick: 0.1, rate: 0.55 });
-        } else if (h.id === 'chongyun') {
-          zones.push({ x: player.x, y: player.y, r: 150, col: '#7dd3fc', elem: 'cryo', dmg: atk * 0.85, t: 0, life: 6.5, tick: 0.15, slow: true });
-        } else if (h.id === 'xingqiu') {
-          player.rainShield = 4;
-          player.hp = Math.min(player.maxHp, player.hp + player.maxHp * 0.12);
-          zones.push({ x: player.x, y: player.y, r: 110, col: '#3b82f6', t: 0, life: 0.35, ring: true });
-          for (const e of enemies) if (!e.dead && Math.hypot(e.x - player.x, e.y - player.y) < 118) damageEnemy(e, atk * 1.6, 'hydro');
-        } else if (h.id === 'traveler') {
-          zones.push({ x: player.x, y: player.y, r: 175, col: '#5eead4', t: 0, life: 0.45, ring: true });
-          for (const e of enemies) {
-            if (e.dead) continue;
-            const d = Math.hypot(e.x - player.x, e.y - player.y);
-            if (d < 210) {
-              if (!e.boss) { e.x += (player.x - e.x) * 0.42; e.y += (player.y - e.y) * 0.42; }
-              damageEnemy(e, atk * 1.8, 'anemo');
+        const atk = atkPower(), a = aimAngle(); gainEnergy(22);
+        const close = (elem = h.elem, range = 148, scale = 1.7, knock = 54) => ringStrike(player.x, player.y, range, elem, scale, knock);
+        switch (h.id) {
+          case 'traveler': {
+            zones.push({ x: player.x, y: player.y, r: 196, col: '#5eead4', t: 0, life: .48, ring: true });
+            for (const e of enemies) if (!e.dead && Math.hypot(e.x - player.x, e.y - player.y) < 210) { if (!e.boss) { e.x += (player.x - e.x) * .34; e.y += (player.y - e.y) * .34; } damageEnemy(e, atk * 1.9, 'anemo'); }
+            break;
+          }
+          case 'amber':
+            turrets.push({ kind: 'baron', x: player.x + Math.cos(a) * 62, y: player.y + Math.sin(a) * 62, elem: 'pyro', col: '#f97316', dmg: atk * 1.65, life: 7.5, tick: .15, rate: .55 });
+            ringStrike(player.x + Math.cos(a) * 60, player.y + Math.sin(a) * 60, 54, 'pyro', .9, 20); break;
+          case 'kaeya':
+            close('cryo', 142, 1.5, 35); break;
+          case 'lisa':
+            turrets.push({ kind: 'rose', x: player.x, y: player.y - 10, elem: 'electro', col: '#c084fc', dmg: atk * 1.25, life: 8.5, tick: .1, rate: .52 });
+            close('electro', 102, 1.0, 0); break;
+          case 'barbara':
+            player.hp = Math.min(player.maxHp, player.hp + player.maxHp * .18);
+            player.rainShield = Math.max(player.rainShield, 2);
+            close('hydro', 150, 1.1, 0); showTip('Melody Loop: healing notes and Hydro ripples!'); break;
+          case 'xiangling':
+            turrets.push({ kind: 'guoba', x: player.x + player.facing * 46, y: player.y, elem: 'pyro', col: '#f97316', dmg: atk * 1.55, life: 6.4, tick: .2, rate: 1.05 }); break;
+          case 'noelle':
+            player.rainShield = Math.max(player.rainShield, 4); player.hp = Math.min(player.maxHp, player.hp + player.maxHp * .1); close('geo', 132, 1.35, 85); break;
+          case 'skirk': {
+            addFloat(player.x, player.y - 45, 'VOID RIFT', '#dff9ff', 'react');
+            for (let i = 0; i < 3; i++) {
+              const ang = a + (i - 1) * .58, x = player.x + Math.cos(ang) * (82 + i * 13), y = player.y + Math.sin(ang) * (82 + i * 13);
+              zones.push({ x, y, r: 86, col: '#8be4ff', t: 0, life: .46, ring: true });
+              for (const e of enemies) if (!e.dead && Math.hypot(e.x - x, e.y - y) < 90) damageEnemy(e, atk * 1.65, 'cryo', (e.x - x) * .55, (e.y - y) * .55);
+              for (let j = -1; j <= 1; j++) projs.push({ x, y, vx: Math.cos(ang + j * .2) * 420, vy: Math.sin(ang + j * .2) * 420, r: 9, dmg: atk * .65, elem: 'cryo', col: j ? '#b6eaff' : '#ffffff', life: .55, pierce: 2, shape: 'rift' });
             }
+            break;
           }
-        } else if (h.id === 'klee') {
-          for (let i = 0; i < 4; i++) {
-            const ang = (i / 4) * Math.PI * 2 + elapsed;
-            projs.push({ x: player.x, y: player.y, vx: Math.cos(ang) * 190, vy: Math.sin(ang) * 190, r: 13, dmg: atk * 1.9, elem: 'pyro', col: '#ef4444', life: 3.4, pierce: 0, explode: 88, friction: 0.92, shape: 'bomb' });
+          case 'diluc':
+            for (let i = 0; i < 3; i++) setTimeout(() => { if (!destroyed && player) ringStrike(player.x + Math.cos(a) * (44 + i * 25), player.y + Math.sin(a) * (44 + i * 25), 60, 'pyro', 1.05, 25); }, i * 95); break;
+          case 'jean':
+            zones.push({ x: player.x, y: player.y, r: 160, col: '#70ead3', t: 0, life: .42, ring: true });
+            for (const e of enemies) if (!e.dead && Math.hypot(e.x - player.x, e.y - player.y) < 170) { if (!e.boss) { e.x += (player.x - e.x) * .3; e.y += (player.y - e.y) * .3; } damageEnemy(e, atk * 1.65, 'anemo'); }
+            player.hp = Math.min(player.maxHp, player.hp + 18); break;
+          case 'mona':
+            turrets.push({ kind: 'mirror', x: player.x + Math.cos(a) * 48, y: player.y + Math.sin(a) * 48, elem: 'hydro', col: '#54c5f8', dmg: atk * 1.35, life: 6.5, tick: .1, rate: .6 });
+            close('hydro', 126, 1.3, 18); break;
+          case 'keqing': {
+            const target = nearestEnemy(380);
+            if (target) { player.x = target.x - Math.cos(a) * 26; player.y = target.y - Math.sin(a) * 26; }
+            player.invuln = .24; close('electro', 115, 1.95, 64); break;
           }
-        } else if (h.id === 'bennett') {
-          gainEnergy(18);
-          zones.push({ x: player.x, y: player.y, r: 132, col: '#fb923c', t: 0, life: 0.38, ring: true });
-          for (const e of enemies) if (!e.dead && Math.hypot(e.x - player.x, e.y - player.y) < 138) damageEnemy(e, atk * 2.0, 'pyro', (e.x - player.x) * 1.5, (e.y - player.y) * 1.5);
-        } else {
-          zones.push({ x: player.x, y: player.y, r: 168, col: '#c084fc', t: 0, life: 0.42, ring: true });
-          for (const e of enemies) if (!e.dead && Math.hypot(e.x - player.x, e.y - player.y) < 175) damageEnemy(e, atk * 2.1, 'electro');
+          case 'qiqi':
+            player.hp = Math.min(player.maxHp, player.hp + player.maxHp * .16);
+            turrets.push({ kind: 'frostSpirit', x: player.x, y: player.y, elem: 'cryo', col: '#97eaff', dmg: atk * 1.15, life: 7.5, tick: .1, rate: .62 });
+            close('cryo', 120, 1.4, 15); break;
+          case 'tighnari':
+            for (let i = 0; i < 5; i++) {
+              const ang = a + (i - 2) * .22;
+              projs.push({ x: player.x, y: player.y, vx: Math.cos(ang) * 390, vy: Math.sin(ang) * 390, r: 10, dmg: atk * 1.05, elem: 'dendro', col: '#a2e66d', life: 1.1, pierce: 2, homing: true, shape: 'leaf' });
+            } break;
+          case 'dehya':
+            player.rainShield = Math.max(player.rainShield, 3); player.atkBuffT = 4.2;
+            zones.push({ x: player.x, y: player.y, r: 160, col: '#f47b42', elem: 'pyro', dmg: atk * .95, t: 0, life: 5.2, tick: .15, ring: false }); break;
+          case 'mizuki':
+            zones.push({ x: player.x, y: player.y, r: 184, col: '#83ead6', t: 0, life: .46, ring: true });
+            for (const e of enemies) if (!e.dead && Math.hypot(e.x - player.x, e.y - player.y) < 192) { if (!e.boss) { e.x += (player.x - e.x) * .22; e.y += (player.y - e.y) * .22; } damageEnemy(e, atk * 1.75, 'anemo'); }
+            player.hp = Math.min(player.maxHp, player.hp + 12); break;
+          default: close();
         }
-        audio.sfx(520, 0.16, 'triangle', 0.11, 880);
-        addFloat(player.x, player.y - 36, h.es.name, ELEM[h.elem].hi, 'react');
+        audio.sfx(h.elem === 'electro' ? 520 : h.elem === 'cryo' ? 430 : 560, .15, 'triangle', .11, 900);
+        addFloat(player.x, player.y - 38, h.es.name.toUpperCase(), ELEM[h.elem].hi, 'react');
       }
 
       function castBurst() {
-        const h = hero();
-        if (player.energy < h.eb.cost) return;
-        player.energy = 0;
-        const atk = atkPower();
-        shakeT = 0.25;
-        addFloat(player.x, player.y - 48, h.eb.name.toUpperCase() + '!', '#fde047', 'react');
-        audio.sfx(220, 0.28, 'triangle', 0.15, 880);
-        if (h.id === 'xiangling') {
-          player.pyronadoT = 9.0;
-        } else if (h.id === 'fischl') {
-          player.ravenT = 5.5; player.invuln = 1.2;
-        } else if (h.id === 'chongyun') {
-          for (let i = 0; i < 5; i++) {
-            const ang = (i / 5) * Math.PI * 2;
-            const bx = player.x + Math.cos(ang) * 95, by = player.y + Math.sin(ang) * 95;
-            zones.push({ x: bx, y: by, r: 86, col: '#7dd3fc', t: 0, life: 0.5, ring: true });
-            for (const e of enemies) if (!e.dead && Math.hypot(e.x - bx, e.y - by) < 92) damageEnemy(e, atk * 3.1, 'cryo');
+        const h = hero(); if (player.energy < h.eb.cost) return;
+        player.energy = 0; const atk = atkPower(), a = aimAngle(), r = h.elem === 'anemo' ? '#91fff0' : ELEM[h.elem].hi;
+        shakeT = .22; addFloat(player.x, player.y - 50, h.eb.name.toUpperCase() + '!', '#fde047', 'react');
+        audio.sfx(220, .28, 'triangle', .15, 880);
+        switch (h.id) {
+          case 'xiangling': player.pyronadoT = 9; break;
+          case 'traveler':
+          case 'mizuki':
+            for (const side of [-.34, .34]) projs.push({ x: player.x, y: player.y, vx: Math.cos(a + side) * 195, vy: Math.sin(a + side) * 195, r: 44, dmg: atk * 1.5, elem: 'anemo', col: '#5eead4', life: 3.2, pierce: 99, hitCd: true, shape: 'tornado' }); break;
+          case 'amber':
+            for (let i = 0; i < 8; i++) { const ang = (i / 8) * Math.PI * 2; ringStrike(player.x + Math.cos(ang) * 86, player.y + Math.sin(ang) * 86, 72, 'pyro', 1.2, 24); }
+            break;
+          case 'kaeya':
+            ringStrike(player.x, player.y, 148, 'cryo', 1.8, 42);
+            for (let i = 0; i < 6; i++) { const ang = i * Math.PI / 3; projs.push({ x: player.x, y: player.y, vx: Math.cos(ang) * 240, vy: Math.sin(ang) * 240, r: 12, dmg: atk * 1.1, elem: 'cryo', col: '#c9f3ff', life: 2.2, pierce: 4, shape: 'blade' }); }
+            break;
+          case 'lisa':
+            turrets.push({ kind: 'rose', x: player.x, y: player.y, elem: 'electro', col: '#d5a6ff', dmg: atk * 1.6, life: 10, tick: .1, rate: .35 }); ringStrike(player.x, player.y, 170, 'electro', 1.35, 20); break;
+          case 'barbara':
+            player.hp = player.maxHp; player.rainShield = Math.max(player.rainShield, 5); ringStrike(player.x, player.y, 190, 'hydro', .9, 0); showTip('Shining Miracle: the party is fully restored!'); break;
+          case 'noelle':
+            player.rainShield = Math.max(player.rainShield, 6); player.hp = Math.min(player.maxHp, player.hp + player.maxHp * .35); ringStrike(player.x, player.y, 208, 'geo', 2.35, 115); break;
+          case 'skirk': {
+            addFloat(player.x, player.y - 55, 'HAVOC: RUIN', '#e7f9ff', 'react');
+            zones.push({ x: player.x, y: player.y, r: 255, col: '#83ddff', t: 0, life: .66, ring: true });
+            for (const e of enemies) if (!e.dead) {
+              const dx = e.x - player.x, dy = e.y - player.y, d = Math.max(1, Math.hypot(dx, dy));
+              if (d < 276) damageEnemy(e, atk * (3.2 + Math.random() * .9), 'cryo', dx / d * 95, dy / d * 95);
+            }
+            for (let i = 0; i < 7; i++) {
+              const ang = a + (i - 3) * .18;
+              projs.push({ x: player.x, y: player.y, vx: Math.cos(ang) * 540, vy: Math.sin(ang) * 540, r: 20, dmg: atk * 1.1, elem: 'cryo', col: i % 2 ? '#abebff' : '#ffffff', life: .78, pierce: 8, shape: 'rift' });
+            }
+            break;
           }
-        } else if (h.id === 'xingqiu') {
-          player.rainT = 9.5;
-        } else if (h.id === 'traveler') {
-          const a = aimAngle();
-          for (const s of [-0.35, 0.35]) {
-            projs.push({ x: player.x, y: player.y, vx: Math.cos(a + s) * 195, vy: Math.sin(a + s) * 195, r: 44, dmg: atk * 1.4, elem: 'anemo', col: '#5eead4', life: 3.4, pierce: 99, hitCd: true, shape: 'tornado' });
-          }
-        } else if (h.id === 'klee') {
-          player.sparksT = 8.5;
-        } else if (h.id === 'bennett') {
-          player.atkBuffT = 9.5;
-          player.hp = Math.min(player.maxHp, player.hp + player.maxHp * 0.45);
-          zones.push({ x: player.x, y: player.y, r: 175, col: '#f59e0b', elem: 'pyro', dmg: atk * 0.95, t: 0, life: 9.0, tick: 0.5, heal: true });
-        } else {
-          turrets.push({ kind: 'rose', x: player.x, y: player.y, elem: 'electro', col: '#c084fc', dmg: atk * 1.35, life: 10.0, tick: 0.15, rate: 0.5 });
+          case 'diluc':
+            ringStrike(player.x + Math.cos(a) * 100, player.y + Math.sin(a) * 100, 230, 'pyro', 3.2, 125);
+            projs.push({ x: player.x, y: player.y, vx: Math.cos(a) * 360, vy: Math.sin(a) * 360, r: 44, dmg: atk * 2.4, elem: 'pyro', col: '#ffb45c', life: 1.1, pierce: 99, shape: 'tornado' }); break;
+          case 'jean':
+            player.hp = Math.min(player.maxHp, player.hp + player.maxHp * .65); ringStrike(player.x, player.y, 210, 'anemo', 2.0, 180); break;
+          case 'mona':
+            zones.push({ x: player.x, y: player.y, r: 235, col: '#80d9ff', t: 0, life: .55, ring: true });
+            for (const e of enemies) if (!e.dead && Math.hypot(e.x - player.x, e.y - player.y) < 250) damageEnemy(e, atk * 3.25, 'hydro'); break;
+          case 'keqing':
+            for (let i = 0; i < 12; i++) { const ang = i * Math.PI / 6; const x = player.x + Math.cos(ang) * 112, y = player.y + Math.sin(ang) * 112; ringStrike(x, y, 84, 'electro', .95, 32); }
+            player.invuln = .5; break;
+          case 'qiqi':
+            player.hp = Math.min(player.maxHp, player.hp + player.maxHp * .72); ringStrike(player.x, player.y, 176, 'cryo', 2.15, 28); break;
+          case 'tighnari':
+            for (let i = 0; i < 10; i++) { const ang = a + (i - 4.5) * .09; projs.push({ x: player.x, y: player.y, vx: Math.cos(ang) * 460, vy: Math.sin(ang) * 460, r: 11, dmg: atk * 1.7, elem: 'dendro', col: '#b1f07b', life: 1.25, pierce: 4, homing: true, shape: 'leaf' }); } break;
+          case 'dehya':
+            player.atkBuffT = 9; player.rainShield = Math.max(player.rainShield, 6);
+            zones.push({ x: player.x, y: player.y, r: 190, col: '#ff713b', elem: 'pyro', dmg: atk * 1.2, t: 0, life: 8, tick: .35, ring: true });
+            ringStrike(player.x, player.y, 220, 'pyro', 2.3, 90); break;
+          default: ringStrike(player.x, player.y, 165, h.elem, 2.1, 75);
         }
       }
 
@@ -1358,31 +1798,33 @@
         const y = Math.max(-WORLD_R + 40, Math.min(WORLD_R - 40, player.y + Math.sin(ang) * dist));
         const sc = 1 + (wave - 1) * 0.24;
 
-        if (forceBoss === 'slimeKing') {
-          enemies.push({ x, y, r: 34, hp: 780 * sc, maxHp: 780 * sc, spd: 86, dmg: 18, kind: 'slime', elem: 'anemo', aura: 'anemo', auraT: 99, xp: 65, flashT: 0, freezeT: 0, boss: true, bossName: 'LARGE ANEMO SLIME KING' });
-          showTip('Whoa! Large Anemo Slime King appeared!');
-          return;
-        }
-        if (forceBoss === 'herald') {
-          enemies.push({ x, y, r: 34, hp: 1350 * sc, maxHp: 1350 * sc, spd: 104, dmg: 22, kind: 'herald', elem: 'hydro', aura: 'hydro', auraT: 99, xp: 100, flashT: 0, freezeT: 0, boss: true, bossName: 'ABYSS HERALD · WICKED TORRENTS' });
-          showTip('Abyss Herald ahead! Use Cryo & Electro!');
+        if (forceBoss === 'regionalBoss') {
+          const bossHp = 1240 * sc * activeRegion.mult;
+          enemies.push({
+            x, y, r: 50, hp: bossHp, maxHp: bossHp, spd: 74, dmg: 24,
+            kind: 'boss', elem: activeRegion.element, aura: activeRegion.element, auraT: 99,
+            xp: 180, flashT: 0, freezeT: 0, boss: true, bossName: activeRegion.boss,
+            phase: 1, attackCd: 2.3, attackT: 0, targetX: x, targetY: y,
+            telegraphR: 118, phaseCallout: 0
+          });
+          showTip(`${activeRegion.boss} descends! Watch for the glowing ground telegraph!`);
           return;
         }
 
         const roll = Math.random();
-        const slimeElems = ['pyro', 'hydro', 'cryo', 'electro', 'anemo'];
-        if (roll < 0.56) {
+        const slimeElems = ['pyro', 'hydro', 'cryo', 'electro', 'anemo', 'geo', 'dendro'];
+        if (roll < 0.55) {
           const el = slimeElems[Math.floor(Math.random() * slimeElems.length)];
-          enemies.push({ x, y, r: 16, hp: 36 * sc, maxHp: 36 * sc, spd: 74 + Math.random() * 24, dmg: 9, kind: 'slime', elem: el, aura: Math.random() < 0.45 ? el : null, auraT: 6, xp: 7, flashT: 0, freezeT: 0 });
+          enemies.push({ x, y, r: 19, hp: 42 * sc, maxHp: 42 * sc, spd: 74 + Math.random() * 24, dmg: 9, kind: 'slime', elem: el, aura: Math.random() < 0.45 ? el : null, auraT: 6, xp: 8, flashT: 0, freezeT: 0 });
         } else if (roll < 0.80) {
-          enemies.push({ x, y, r: 17, hp: 52 * sc, maxHp: 52 * sc, spd: 86 + Math.random() * 20, dmg: 12, kind: 'hili', elem: null, aura: null, auraT: 0, xp: 10, flashT: 0, freezeT: 0 });
+          enemies.push({ x, y, r: 19, hp: 64 * sc, maxHp: 64 * sc, spd: 86 + Math.random() * 20, dmg: 12, kind: 'hili', elem: null, aura: null, auraT: 0, xp: 12, flashT: 0, freezeT: 0 });
         } else if (roll < 0.93 && wave >= 2) {
-          enemies.push({ x, y, r: 17, hp: 48 * sc, maxHp: 48 * sc, spd: 72, dmg: 12, kind: 'bomb', elem: 'pyro', aura: 'pyro', auraT: 6, xp: 13, flashT: 0, freezeT: 0, throwCd: 2.2 });
+          enemies.push({ x, y, r: 19, hp: 58 * sc, maxHp: 58 * sc, spd: 72, dmg: 12, kind: 'bomb', elem: 'pyro', aura: 'pyro', auraT: 6, xp: 14, flashT: 0, freezeT: 0, throwCd: 2.2 });
         } else if (wave >= 2) {
-          enemies.push({ x, y, r: 24, hp: 148 * sc, maxHp: 148 * sc, spd: 64, dmg: 18, kind: 'mita', elem: null, aura: null, auraT: 0, xp: 24, flashT: 0, freezeT: 0 });
+          enemies.push({ x, y, r: 31, hp: 188 * sc, maxHp: 188 * sc, spd: 64, dmg: 20, kind: 'mita', elem: null, aura: null, auraT: 0, xp: 30, flashT: 0, freezeT: 0 });
         } else {
-          const el = slimeElems[Math.floor(Math.random() * 4)];
-          enemies.push({ x, y, r: 16, hp: 36 * sc, maxHp: 36 * sc, spd: 78, dmg: 9, kind: 'slime', elem: el, aura: el, auraT: 5, xp: 7, flashT: 0, freezeT: 0 });
+          const el = slimeElems[Math.floor(Math.random() * slimeElems.length)];
+          enemies.push({ x, y, r: 19, hp: 42 * sc, maxHp: 42 * sc, spd: 78, dmg: 9, kind: 'slime', elem: el, aura: el, auraT: 5, xp: 8, flashT: 0, freezeT: 0 });
         }
       }
 
@@ -1397,8 +1839,8 @@
         if (nextWave !== wave) {
           wave = nextWave;
           score += wave * 120;
-          if (wave === 3) spawnEnemy('slimeKing');
-          else if (wave >= 5 && wave % 3 === 2) spawnEnemy('herald');
+          if (wave === 3) spawnEnemy('regionalBoss');
+          else if (wave >= 5 && wave % 3 === 2) spawnEnemy('regionalBoss');
           else showTip(`Wave ${wave}! Elemental hordes incoming!`);
         }
 
@@ -1420,7 +1862,7 @@
         if (mx && my) { mx *= 0.7071; my *= 0.7071; }
         if (mx) player.facing = mx > 0 ? 1 : -1;
 
-        const spdMult = (1 + (builds.magnet || 0) * 0.09) * (player.ravenT > 0 ? 1.38 : 1);
+        const spdMult = (1 + (builds.magnet || 0) * .09) * (1 + constellationLevel(h.id) * .018) * (player.ravenT > 0 ? 1.38 : 1);
         if (player.dashT > 0) {
           player.dashT -= dt;
           player.x += player.dashVx * dt;
@@ -1656,6 +2098,41 @@
           e.flashT = Math.max(0, e.flashT - dt);
           if (e.auraT > 0 && !e.boss) { e.auraT -= dt; if (e.auraT <= 0) e.aura = null; }
           if (e.freezeT > 0) { e.freezeT -= dt; continue; }
+          if (e.boss) {
+            const ratio = e.hp / e.maxHp;
+            const phaseNow = ratio <= .28 ? 3 : (ratio <= .66 ? 2 : 1);
+            if (phaseNow !== e.phase) {
+              e.phase = phaseNow; e.spd += 11; e.attackCd = .6;
+              addFloat(e.x, e.y - 74, `PHASE ${phaseNow}`, '#ffe69a', 'react');
+              showTip(`${activeRegion.boss}: phase ${phaseNow} — keep moving through the telegraph!`);
+              addSparks(e.x, e.y, ELEM[activeRegion.element].hi, 14);
+            }
+            if (e.attackT > 0) {
+              e.attackT -= dt;
+              if (e.attackT <= 0 && !e.attackResolved) {
+                e.attackResolved = true;
+                zones.push({ x: e.targetX, y: e.targetY, r: e.telegraphR, col: '#fb7185', t: 0, life: .28, ring: true });
+                if (Math.hypot(player.x - e.targetX, player.y - e.targetY) < e.telegraphR + 20) hurtPlayer(e.dmg * (.85 + e.phase * .22));
+                addSparks(e.targetX, e.targetY, '#fb7185', e.phase >= 3 ? 14 : 9);
+                if (e.phase >= 2) {
+                  const n = e.phase >= 3 ? 7 : 4;
+                  for (let b = 0; b < n; b++) {
+                    const ang = (b / n) * Math.PI * 2 + elapsed;
+                    projs.push({ x: e.x, y: e.y, vx: Math.cos(ang) * (170 + e.phase * 28), vy: Math.sin(ang) * (170 + e.phase * 28), r: 9, dmg: e.dmg * .34, col: ELEM[activeRegion.element].col, life: 1.35, hostile: true, shape: 'orb' });
+                  }
+                }
+              }
+            } else {
+              e.attackCd -= dt;
+              if (e.attackCd <= 0) {
+                e.attackCd = e.phase >= 3 ? 1.55 : (e.phase === 2 ? 2.1 : 2.8);
+                e.attackT = e.phase >= 3 ? .52 : .78;
+                e.attackResolved = false; e.targetX = player.x; e.targetY = player.y;
+                e.telegraphR = e.phase >= 3 ? 166 : (e.phase === 2 ? 138 : 112);
+                zones.push({ x: e.targetX, y: e.targetY, r: e.telegraphR, col: '#ffb45c', t: 0, life: e.attackT, ring: true, telegraph: true });
+              }
+            }
+          }
           const dx = player.x - e.x, dy = player.y - e.y;
           const d = Math.max(1, Math.hypot(dx, dy));
           e.x += (dx / d) * e.spd * dt;
@@ -1761,8 +2238,8 @@
 
         // Cached repeating tufted spring-green meadow
         g.save();
-        g.translate(-(camX & 127), -(camY & 127));
-        g.fillStyle = meadowPat;
+        g.translate(-((camX % 192 + 192) % 192), -((camY % 192 + 192) % 192));
+        g.fillStyle = regionPat;
         g.fillRect(0, 0, W + 256, H + 256);
         g.restore();
 
@@ -1773,35 +2250,69 @@
         g.save();
         g.translate(-camX, -camY);
 
-        // Decorative meadow fences (matches image-256!)
+        // A winding, sand-edged region trail threads through the pre-baked biome.
+        g.beginPath();
+        for (let py = -WORLD_R - 120, first = true; py <= WORLD_R + 120; py += 44) {
+          const x = Math.sin(py / 315) * 310 + Math.cos(py / 160) * 84;
+          if (first) { g.moveTo(x, py); first = false; } else g.lineTo(x, py);
+        }
+        g.lineCap = 'square'; g.lineJoin = 'bevel';
+        g.strokeStyle = activeRegion.edge; g.lineWidth = 72; g.stroke();
+        g.strokeStyle = activeRegion.path; g.lineWidth = 54; g.stroke();
+        g.strokeStyle = shade(activeRegion.path, 22); g.lineWidth = 4; g.setLineDash([14, 22]); g.stroke(); g.setLineDash([]);
+
+        // Region props are immutable world geometry, culled before drawing.
+        for (const prop of props) {
+          if (Math.abs(prop.x - player.x) > W * .62 || Math.abs(prop.y - player.y) > H * .62) continue;
+          const x = Math.round(prop.x), y = Math.round(prop.y);
+          g.fillStyle = 'rgba(0,0,0,.19)'; g.fillRect(x - 10, y + 8, 22, 5);
+          if (prop.kind === 0) {
+            g.fillStyle = activeRegion.dark; g.fillRect(x - 5, y, 12, 4); g.fillRect(x - 8, y + 2, 4, 5);
+            g.fillStyle = activeRegion.light; g.fillRect(x - 2, y - 4, 4, 6); g.fillRect(x + 6, y - 2, 3, 5);
+          } else if (prop.kind === 1) {
+            g.fillStyle = activeRegion.edge; g.fillRect(x - 8, y - 2, 17, 10); g.fillStyle = activeRegion.path; g.fillRect(x - 5, y - 5, 10, 5); g.fillStyle = '#f6e3bb'; g.fillRect(x - 4, y - 4, 3, 2);
+          } else if (prop.kind === 2) {
+            g.fillStyle = activeRegion.prop; g.fillRect(x, y - 9, 3, 12); g.fillRect(x - 5, y - 4, 13, 3);
+            g.fillStyle = activeRegion.weather; g.fillRect(x - 4, y - 7, 3, 3); g.fillRect(x + 4, y - 7, 3, 3); g.fillRect(x, y - 12, 3, 3);
+          } else if (prop.kind === 3) {
+            g.fillStyle = activeRegion.prop; g.fillRect(x - 15, y - 2, 30, 4); g.fillRect(x - 15, y + 5, 30, 3);
+            g.fillStyle = shade(activeRegion.prop, 24); g.fillRect(x - 13, y - 7, 4, 15); g.fillRect(x - 2, y - 7, 4, 15); g.fillRect(x + 9, y - 7, 4, 15);
+          } else {
+            g.fillStyle = '#302b38'; g.fillRect(x - 5, y - 12, 12, 18); g.fillStyle = ELEM[activeRegion.element].dark; g.fillRect(x - 3, y - 9, 8, 11);
+            g.fillStyle = ELEM[activeRegion.element].hi; g.fillRect(x - 1, y - 7, 4, 6);
+          }
+        }
+
+        // Region-specific fences, posts and little cast shadows.
         for (const f of fences) {
           if (Math.abs(f.x - player.x) > W * 0.65 || Math.abs(f.y - player.y) > H * 0.65) continue;
           g.fillStyle = 'rgba(0,0,0,0.2)';
           g.fillRect(f.x - 48, f.y + 12, f.w, 6);
-          g.fillStyle = '#7c4a1d';
+          g.fillStyle = activeRegion.edge;
           g.fillRect(f.x - 48, f.y - 2, f.w, 5);
           g.fillRect(f.x - 48, f.y + 6, f.w, 4);
-          g.fillStyle = '#9a5f26';
+          g.fillStyle = activeRegion.prop;
           for (let px0 = -48; px0 <= 44; px0 += 23) g.fillRect(f.x + px0, f.y - 10, 6, 24);
         }
 
         // Waypoint Shrine
         g.fillStyle = 'rgba(0,0,0,0.22)';
         g.fillRect(shrine.x - 16, shrine.y + 10, 32, 8);
-        g.fillStyle = '#cbd5e1';
+        g.fillStyle = activeRegion.path;
         g.fillRect(shrine.x - 8, shrine.y - 22, 16, 34);
-        g.fillStyle = shrine.cd <= 0 ? '#5eead4' : '#64748b';
+        g.fillStyle = shrine.cd <= 0 ? ELEM[activeRegion.element].col : '#64748b';
         g.fillRect(shrine.x - 4, shrine.y - 18, 8, 12);
 
         // Ground zones & AoE rings
         for (const z of zones) {
           const al = Math.max(0.08, 1 - z.t / z.life);
-          g.globalAlpha = z.ring ? al * 0.65 : 0.24;
+          g.globalAlpha = z.telegraph ? .08 + .15 * (z.t / z.life) : (z.ring ? al * .45 : .24);
           g.fillStyle = z.col;
           g.beginPath(); g.arc(z.x, z.y, z.ring ? z.r * (0.45 + 0.55 * (z.t / z.life)) : z.r, 0, Math.PI * 2); g.fill();
-          g.globalAlpha = z.ring ? al : 0.7;
-          g.strokeStyle = z.col; g.lineWidth = 3;
-          g.stroke();
+          g.globalAlpha = z.telegraph ? .88 : (z.ring ? al : .7);
+          g.strokeStyle = z.col; g.lineWidth = z.telegraph ? 5 : 3;
+          if (z.telegraph) g.setLineDash([10, 8]);
+          g.stroke(); if (z.telegraph) g.setLineDash([]);
         }
         g.globalAlpha = 1;
 
@@ -1827,8 +2338,9 @@
         for (const e of enemies) {
           const ex = Math.round(e.x), ey = Math.round(e.y);
           let img;
-          const sz = e.boss ? 84 : (e.kind === 'mita' ? 62 : 44);
-          if (e.kind === 'slime') img = e.flashT > 0 ? SPRITES.slimes[e.elem][2] : SPRITES.slimes[e.elem][fr];
+          const sz = e.boss ? 112 : (e.kind === 'mita' ? 80 : (e.kind === 'slime' ? 56 : 54));
+          if (e.kind === 'boss') img = SPRITES.bosses[activeRegion.id][fr];
+          else if (e.kind === 'slime') img = e.flashT > 0 ? SPRITES.slimes[e.elem][2] : SPRITES.slimes[e.elem][fr];
           else if (e.kind === 'bomb') img = e.flashT > 0 ? SPRITES.bombF : SPRITES.bomb[fr];
           else if (e.kind === 'mita') img = e.flashT > 0 ? SPRITES.mitaF : SPRITES.mita[fr];
           else if (e.kind === 'herald') img = e.flashT > 0 ? SPRITES.heraldF : SPRITES.herald[fr];
@@ -1841,8 +2353,9 @@
             g.strokeRect(ex - sz * 0.36, ey - sz * 0.36, sz * 0.72, sz * 0.72);
           }
           if (e.aura) {
-            g.fillStyle = '#0e0a20'; g.fillRect(ex - 5, ey + sz * 0.42 - 1, 10, 10);
-            g.fillStyle = ELEM[e.aura].col; g.fillRect(ex - 4, ey + sz * 0.42, 8, 8);
+            g.fillStyle = '#10162b'; g.beginPath(); g.arc(ex, ey + sz * .42 + 3, 9, 0, Math.PI * 2); g.fill();
+            g.strokeStyle = ELEM[e.aura].hi; g.lineWidth = 2; g.stroke();
+            g.fillStyle = ELEM[e.aura].col; g.beginPath(); g.arc(ex, ey + sz * .42 + 3, 5, 0, Math.PI * 2); g.fill();
           }
           if (!e.boss && e.hp < e.maxHp) {
             const bw = 30;
@@ -1859,35 +2372,51 @@
           g.fillStyle = '#fde047'; g.fillRect(tx - 4, ty - 4, 8, 8);
         }
 
-        // Orbiting passive Wheel of Misfortune + Rainscreen swords + Xiangling Pyronado (matches image-256!)
+        // Orbiting elemental blades and Rainscreen swords have crisp outlines + glints.
         if (builds.wheel) {
           const cnt = 1 + builds.wheel;
           for (let i = 0; i < cnt; i++) {
             const a = elapsed * 3.4 + (i / cnt) * Math.PI * 2;
             const ox = Math.round(player.x + Math.cos(a) * 72), oy = Math.round(player.y + Math.sin(a) * 72);
-            g.fillStyle = '#140d22'; g.fillRect(ox - 10, oy - 10, 20, 20);
-            g.fillStyle = '#fde047'; g.fillRect(ox - 8, oy - 8, 16, 16);
-            g.fillStyle = ELEM[hero().elem].col; g.fillRect(ox - 4, oy - 4, 8, 8);
+            g.save(); g.translate(ox, oy); g.rotate(a + Math.PI / 4);
+            g.fillStyle = '#21162b'; g.fillRect(-10, -10, 20, 20);
+            g.fillStyle = '#f4c44e'; g.fillRect(-7, -7, 14, 14);
+            g.fillStyle = ELEM[hero().elem].col; g.fillRect(-4, -4, 8, 8);
+            g.fillStyle = '#ffffff'; g.fillRect(-1, -7, 2, 5); g.restore();
           }
         }
         if (player.rainShield > 0) {
           for (let i = 0; i < player.rainShield; i++) {
             const a = -elapsed * 4.2 + (i / player.rainShield) * Math.PI * 2;
-            const ox = Math.round(player.x + Math.cos(a) * 34), oy = Math.round(player.y + Math.sin(a) * 34);
-            g.fillStyle = '#60a5fa'; g.fillRect(ox - 3, oy - 9, 6, 18);
+            const ox = Math.round(player.x + Math.cos(a) * 39), oy = Math.round(player.y + Math.sin(a) * 39);
+            g.save(); g.translate(ox, oy); g.rotate(a + Math.PI / 2);
+            g.fillStyle = '#102b55'; g.fillRect(-4, -16, 8, 32);
+            g.fillStyle = '#38bdf8'; g.fillRect(-2, -13, 4, 23);
+            g.fillStyle = '#e7fbff'; g.fillRect(-1, -15, 2, 8);
+            g.fillStyle = '#f4c44e'; g.fillRect(-2, 10, 4, 6); g.restore();
           }
         }
         if (player.pyronadoT > 0) {
-          const pAng = elapsed * 5.6;
-          for (let k = 0; k < 2; k++) {
-            const ox = Math.round(player.x + Math.cos(pAng + k * Math.PI) * 96);
-            const oy = Math.round(player.y + Math.sin(pAng + k * Math.PI) * 96);
-            // Layered pixel tornado like image-256!
-            g.fillStyle = '#b91c1c'; g.fillRect(ox - 24, oy - 14, 48, 28);
-            g.fillStyle = '#f97316'; g.fillRect(ox - 20, oy - 22, 40, 36);
-            g.fillStyle = '#fde047'; g.fillRect(ox - 12, oy - 26, 24, 30);
-            g.fillStyle = '#fffbeb'; g.fillRect(ox - 6, oy - 16, 12, 16);
+          // Multi-ring, orange/black-smoke Pyronado vortex (no per-frame gradients).
+          g.save(); g.translate(player.x, player.y); g.rotate(elapsed * 2.8);
+          for (let i = 0; i < 5; i++) {
+            const rad = 42 + i * 12;
+            g.globalAlpha = .42 + (i % 2) * .12;
+            g.strokeStyle = i % 2 ? '#fb923c' : '#251b21'; g.lineWidth = i % 2 ? 7 : 11;
+            g.beginPath(); g.ellipse(0, 0, rad + 10, rad * .62, i * .18, elapsed * 3 + i, elapsed * 3 + i + Math.PI * 1.25); g.stroke();
+            g.strokeStyle = i % 2 ? '#ffe176' : '#854235'; g.lineWidth = 3;
+            g.beginPath(); g.ellipse(0, 0, rad + 5, rad * .58, -i * .14, -elapsed * 4 - i, -elapsed * 4 - i + Math.PI * 1.1); g.stroke();
           }
+          g.globalAlpha = 1;
+          for (let k = 0; k < 8; k++) {
+            const a = elapsed * 5.6 + (k / 8) * Math.PI * 2, d = 74 + (k % 2) * 17;
+            const fx = Math.cos(a) * d, fy = Math.sin(a) * d;
+            g.fillStyle = '#241a20'; g.fillRect(fx - 11, fy - 10, 22, 22);
+            g.fillStyle = '#b93824'; g.fillRect(fx - 8, fy - 11, 16, 19);
+            g.fillStyle = '#fb923c'; g.fillRect(fx - 6, fy - 15, 12, 17);
+            g.fillStyle = '#fff0a6'; g.fillRect(fx - 2, fy - 10, 5, 10);
+          }
+          g.globalAlpha = 1; g.restore();
         }
 
         // Player Pixel Hero
@@ -1902,18 +2431,45 @@
         // Cute bobbing Paimon companion trailing slightly behind!
         const pmx = Math.round(player.x - player.facing * 36);
         const pmy = Math.round(player.y - 26 + Math.sin(animT * 5.2) * 5);
-        g.drawImage(SPRITES.paimon[fr], pmx - 16, pmy - 16, 32, 32);
+        g.drawImage(SPRITES.paimon[fr], pmx - 20, pmy - 20, 40, 40);
 
-        // Projectiles
+        // Elemental attacks: high-contrast pixel blades, leaves, orbs and rift cuts.
         for (const p of projs) {
           const x = Math.round(p.x), y = Math.round(p.y);
+          const angle = Math.atan2(p.vy, p.vx);
           if (p.shape === 'tornado') {
-            g.fillStyle = 'rgba(94,234,212,0.55)'; g.fillRect(x - 32, y - 34, 64, 68);
-            g.fillStyle = '#ccfbf1'; g.fillRect(x - 16, y - 28, 32, 56);
+            g.save(); g.translate(x, y); g.rotate(elapsed * 2.2);
+            for (let ring = 0; ring < 4; ring++) {
+              g.globalAlpha = .32 + ring * .1; g.strokeStyle = p.col || '#5eead4'; g.lineWidth = 8 - ring;
+              g.beginPath(); g.ellipse(0, 0, 24 + ring * 8, 40 + ring * 7, ring * .2, elapsed * 3 + ring, elapsed * 3 + ring + Math.PI * 1.5); g.stroke();
+            }
+            g.globalAlpha = .9; g.fillStyle = '#e2fff7'; g.fillRect(-5, -22, 10, 44); g.restore();
           } else if (p.shape === 'bomb') {
-            g.fillStyle = '#180c0c'; g.fillRect(x - 10, y - 10, 20, 20);
-            g.fillStyle = p.col; g.fillRect(x - 8, y - 8, 16, 16);
-            g.fillStyle = '#fde047'; g.fillRect(x - 2, y - 12, 4, 4);
+            g.save(); g.translate(x, y); g.fillStyle = '#24161b'; g.fillRect(-12, -11, 24, 23); g.fillStyle = p.col; g.fillRect(-9, -9, 18, 18);
+            g.fillStyle = '#ffd56c'; g.fillRect(-5, -8, 5, 6); g.fillRect(-2, -15, 5, 5); g.fillStyle = '#ffffff'; g.fillRect(-4, -5, 3, 3); g.restore();
+          } else if (p.shape === 'rift' || p.shape === 'blade' || p.shape === 'arrow' || p.shape === 'spear' || p.shape === 'leaf' || p.shape === 'arc' || p.shape === 'orb') {
+            g.save(); g.translate(x, y); g.rotate(angle);
+            const len = p.shape === 'rift' ? 38 : (p.shape === 'spear' ? 30 : (p.shape === 'arc' ? 32 : 26));
+            if (p.shape === 'rift') {
+              g.fillStyle = '#153450'; g.fillRect(-len, -7, len * 2, 14);
+              g.fillStyle = p.col; g.fillRect(-len + 5, -3, len * 2 - 10, 6);
+              g.fillStyle = '#ffffff'; g.fillRect(-len + 10, -1, len * 2 - 20, 2);
+              g.fillStyle = '#75dfff'; g.fillRect(-7, -15, 14, 2); g.fillRect(-3, 9, 9, 2);
+            } else if (p.shape === 'leaf') {
+              g.fillStyle = '#193522'; g.fillRect(-12, -9, 24, 18); g.fillStyle = p.col; g.fillRect(-9, -6, 18, 12);
+              g.fillStyle = '#dfffaa'; g.fillRect(-2, -5, 4, 10); g.fillRect(-7, -1, 14, 2); g.fillStyle = '#ffffff'; g.fillRect(3, -4, 3, 3);
+            } else if (p.shape === 'orb') {
+              g.fillStyle = '#16233c'; g.beginPath(); g.arc(0, 0, Math.max(9, p.r), 0, Math.PI * 2); g.fill();
+              g.fillStyle = p.col; g.beginPath(); g.arc(0, 0, Math.max(6, p.r - 3), 0, Math.PI * 2); g.fill();
+              g.strokeStyle = '#effaff'; g.lineWidth = 2; g.beginPath(); g.arc(0, 0, Math.max(4, p.r - 6), -1.1, 1.4); g.stroke();
+            } else {
+              g.fillStyle = '#191728'; g.fillRect(-len, -6, len * 2, 12);
+              g.fillStyle = p.col; g.fillRect(-len + 3, -3, len * 2 - 6, 6);
+              g.fillStyle = '#f8fcff'; g.fillRect(-len + 8, -1, len * 2 - 16, 2);
+              if (p.shape === 'spear' || p.shape === 'arrow') { g.fillStyle = '#f4c44e'; g.fillRect(-len - 5, -3, 5, 6); }
+              if (p.shape === 'arc') { g.fillStyle = '#fff'; g.fillRect(-5, -8, 10, 3); g.fillRect(3, 4, 7, 3); }
+            }
+            g.restore();
           } else {
             g.fillStyle = '#110d1f'; g.fillRect(x - p.r, y - p.r, p.r * 2, p.r * 2);
             g.fillStyle = p.col; g.fillRect(x - p.r + 2, y - p.r + 2, p.r * 2 - 4, p.r * 2 - 4);
@@ -1939,7 +2495,7 @@
             g.fillStyle = f.col;
             g.fillText(f.text, Math.round(f.x), Math.round(f.y));
           } else {
-            g.font = '900 15px "Courier New", monospace';
+            g.font = '900 17px Georgia, "Times New Roman", serif';
             g.lineWidth = 3.5; g.strokeStyle = '#0e0a1a';
             g.strokeText(f.text, Math.round(f.x), Math.round(f.y));
             g.fillStyle = f.col;
@@ -1948,21 +2504,38 @@
         }
         g.globalAlpha = 1;
         g.restore();
+        if (player && regionWeather.length) {
+          g.save(); g.globalAlpha = .78;
+          for (const p of regionWeather) {
+            const x = (p.seed * 43 + animT * (activeRegion.weatherType === 'star' ? 10 : 25) + p.phase * 80) % (W + 24) - 12;
+            const y = (p.seed * 67 + animT * (activeRegion.weatherType === 'bubble' ? -14 : 18) + p.phase * 57) % (H + 24) - 12;
+            const sz = activeRegion.weatherType === 'bubble' ? 3 : 2 + (p.seed % 3);
+            g.fillStyle = activeRegion.weather;
+            if (activeRegion.weatherType === 'bubble') { g.beginPath(); g.arc(x, y, sz, 0, Math.PI * 2); g.strokeStyle = activeRegion.weather; g.lineWidth = 1; g.stroke(); }
+            else { g.fillRect(x, y, sz, activeRegion.weatherType === 'sakura' ? 2 : sz); if (activeRegion.weatherType === 'star') g.fillRect(x + 2, y - 2, 1, 5); }
+          }
+          g.restore();
+        }
       }
 
+      let accumulator = 0;
+      const FIXED_STEP = 1 / 60;
       function tick(now) {
         if (destroyed) return;
         rafId = requestAnimationFrame(tick);
-        const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+        const frameDt = Math.min(.2, Math.max(0, (now - lastTs) / 1000));
         lastTs = now;
-        if (screen === 'play') {
-          update(dt);
-          hudAcc += dt;
-          if (hudAcc >= 0.08) { hudAcc = 0; syncHud(); }
-        } else {
-          animT += dt;
+        accumulator = Math.min(.2, accumulator + frameDt);
+        let steps = 0;
+        while (accumulator >= FIXED_STEP && steps < 5) {
+          if (screen === 'play') {
+            update(FIXED_STEP); hudAcc += FIXED_STEP;
+            if (hudAcc >= .08) { hudAcc = 0; syncHud(); }
+          } else animT += FIXED_STEP;
+          accumulator -= FIXED_STEP; steps++;
         }
-        draw();
+        // Fixed 60 Hz simulation/render cap keeps crowded boss fights steady.
+        if (steps > 0) draw();
       }
 
       // ── Inputs ──────────────────────────────────────────────────────────────
@@ -2034,6 +2607,7 @@
           destroyed = true;
           cancelAnimationFrame(rafId);
           audio.stopBgm();
+          cancelAnimationFrame(wishRaf); clearTimeout(wishTimer);
           clearTimeout(paimonTipTimer);
           window.removeEventListener('keydown', onKeyDown);
           window.removeEventListener('keyup', onKeyUp);

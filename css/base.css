@@ -9600,3 +9600,24 @@ html[data-theme="dawn"] .enka-btab[aria-selected="true"] .enka-btab__txt small{ 
   from{ transform:rotate(0deg); }
   to{ transform:rotate(360deg); }
 }
+
+
+/* PR #65 — Skirk abyssal art fades in only after a successful CDN response. */
+#skirk .skirk-hero__art #skirk-splash-img,
+#skirk .skirk-hero__nc #skirk-nc-img {
+  transition: opacity .42s ease, transform .6s cubic-bezier(.16, 1, .3, 1), filter .42s ease;
+}
+#skirk .skirk-hero__art #skirk-splash-img.is-image-loading,
+#skirk .skirk-hero__nc #skirk-nc-img.is-image-loading { opacity: 0; }
+#skirk .skirk-hero__art #skirk-splash-img.is-image-loaded { opacity: 1; }
+#skirk .skirk-hero__nc #skirk-nc-img.is-image-loaded { opacity: .22; }
+#skirk .skirk-hero__art #skirk-splash-img.is-image-failed,
+#skirk .skirk-hero__nc #skirk-nc-img.is-image-failed { display: none !important; }
+#skirk .skirk-hero__art { min-height: clamp(300px, 42vw, 480px); }
+#skirk .skirk-hero__body { min-width: 0; }
+#skirk .skirk-kit-strip { align-items: stretch; }
+#skirk .skirk-kit-card { min-height: 220px; }
+@media (max-width: 780px) {
+  #skirk .skirk-kit-strip { margin-block: 26px !important; }
+  #skirk .skirk-kit-card { min-height: 0; }
+}
