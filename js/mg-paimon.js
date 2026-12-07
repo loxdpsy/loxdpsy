@@ -14,6 +14,7 @@
   if (!hub) return;
 
   const U = hub.giUrls;
+  const WIKI = 'https://static.wikia.nocookie.net/gensin-impact/images/';
   const ART = {
     scenery: U('UI_Codex_Scenery_MDxifengdajiaotang'),
     venti: U('UI_Gacha_AvatarImg_Venti'),
@@ -23,22 +24,24 @@
     primo: U('UI_ItemIcon_201'),
     mora: U('UI_ItemIcon_202'),
     fate: U('UI_ItemIcon_223'),
+    // PR #59: Exact live-verified full uncropped 3D Archive slime renders (never flat bottom-cropped!)
     slimes: {
-      wind: U('UI_MonsterIcon_Slime_Wind_02'),
-      water: U('UI_MonsterIcon_Slime_Water_02'),
-      fire: U('UI_MonsterIcon_Slime_Fire_02'),
-      ice: U('UI_MonsterIcon_Slime_Ice_02'),
-      elec: U('UI_MonsterIcon_Slime_Electric_02'),
-      bigWind: U('UI_MonsterIcon_Slime_Wind_03')
+      wind:    [WIKI + 'e/e9/Enemy_Anemo_Slime.png/revision/latest/scale-to-width-down/400?cb=20260606154935', ...U('UI_MonsterIcon_Slime_Wind_02')],
+      water:   [WIKI + '7/73/Enemy_Hydro_Slime.png/revision/latest/scale-to-width-down/400?cb=20260606154910', ...U('UI_MonsterIcon_Slime_Water_02')],
+      fire:    [WIKI + '4/40/Enemy_Pyro_Slime.png/revision/latest/scale-to-width-down/400?cb=20260606154900', ...U('UI_MonsterIcon_Slime_Fire_02')],
+      ice:     [WIKI + '1/14/Enemy_Cryo_Slime.png/revision/latest/scale-to-width-down/400?cb=20260606155108', ...U('UI_MonsterIcon_Slime_Ice_02')],
+      elec:    [WIKI + 'a/a6/Enemy_Electro_Slime.png/revision/latest/scale-to-width-down/400?cb=20260606154946', ...U('UI_MonsterIcon_Slime_Electric_02')],
+      bigWind: [WIKI + '3/36/Enemy_Large_Anemo_Slime.png/revision/latest/scale-to-width-down/420', WIKI + 'e/e9/Enemy_Anemo_Slime.png/revision/latest/scale-to-width-down/400?cb=20260606154935', ...U('UI_MonsterIcon_Slime_Wind_03')]
     },
+    // PR #59: Real plated official Genshin dish icons (replacing paper recipe scrolls!)
     foods: [
       { name: "Adeptus' Temptation", pts: 180, urls: U('UI_ItemIcon_108123') },
       { name: 'Primogem ×10', pts: 220, urls: U('UI_ItemIcon_201') },
       { name: 'Intertwined Fate', pts: 350, urls: U('UI_ItemIcon_223') },
       { name: 'Mora Pouch', pts: 90, urls: U('UI_ItemIcon_202') },
-      { name: 'Sweet Madame', pts: 130, urls: U('UI_ItemIcon_Recipe_1004') },
-      { name: 'Sticky Honey Roast', pts: 150, urls: U('UI_ItemIcon_Recipe_2005') },
-      { name: 'Mondstadt Hash Brown', pts: 120, urls: U('UI_ItemIcon_Recipe_3003') }
+      { name: 'Sweet Madame', pts: 130, urls: [WIKI + '1/12/Item_Sweet_Madame.png/revision/latest?cb=20210415134415', ...U('UI_ItemIcon_108012')] },
+      { name: 'Sticky Honey Roast', pts: 150, urls: [WIKI + '8/85/Item_Sticky_Honey_Roast.png/revision/latest?cb=20210416222832', ...U('UI_ItemIcon_108093')] },
+      { name: 'Mondstadt Hash Brown', pts: 120, urls: [WIKI + 'e/e8/Item_Mondstadt_Hash_Brown.png/revision/latest?cb=20210416221824', ...U('UI_ItemIcon_108046')] }
     ],
     fish: [
       { id: 'medaka', name: 'Medaka', pts: 100, speed: 0.72, zone: 0.30, urls: U('UI_ItemIcon_131000') },
@@ -442,15 +445,16 @@
         } else if (mode === 'kitchen') {
           for (let i = feastItems.length - 1; i >= 0; i--) {
             const f = feastItems[i];
-            if (f.bad) continue;
+            if (f.hazard) continue;
             feastItems.splice(i, 1);
             if (f.el) f.el.remove();
             combo++; maxCombo = Math.max(maxCombo, combo);
-            const pts = Math.round((f.pts || 100) * 1.25);
+            const pts = Math.round(((f.spec && f.spec.pts) || 120) * 1.25);
             score += pts; gained += pts; hits++;
-            vortexGauge = Math.min(100, vortexGauge + 15);
+            vortexGauge = Math.min(100, vortexGauge + 14);
           }
         }
+        emitPopSparks(W * 0.5, H * 0.48, '#5eead4', 20);
         hub.spawnPop(uiLayer, W * 0.5, H * 0.36, hits > 0 ? `ANEMO GUST · +${gained}` : 'ANEMO GUST', '#5eead4', 22);
         speakPaimon('fish-almost', bubbleEl, "Yeah! You've nearly got 'em!");
         syncHud();
@@ -472,6 +476,7 @@
               combo++; maxCombo = Math.max(maxCombo, combo);
               const pts = Math.round(t.pts * 1.8);
               score += pts; gained += pts;
+              emitPopSparks(t.sx, t.sy, '#fde68a', 8);
             }
           }
         } else if (mode === 'kitchen') {
@@ -479,16 +484,40 @@
             const f = feastItems[i];
             if (f.el) f.el.remove();
             feastItems.splice(i, 1);
-            if (!f.bad) {
+            if (!f.hazard) {
               combo++; maxCombo = Math.max(maxCombo, combo);
-              const pts = Math.round((f.pts || 100) * 1.8);
+              const pts = Math.round(((f.spec && f.spec.pts) || 120) * 1.8);
               score += pts; gained += pts;
             }
           }
         }
+        emitPopSparks(W * 0.5, H * 0.42, '#fde68a', 26);
         hub.spawnPop(uiLayer, W * 0.5, H * 0.38, `WINDBLUME VORTEX · +${gained}`, '#fde68a', 28);
         speakPaimon('fish-rare', bubbleEl, 'Yay! Time to celebrate!');
         syncHud();
+      }
+
+      // PR #59: Lightweight particle burst pool + charged bow / Paimon Sky Dash state
+      const popSparks = [];
+      let bowCharge = 0, pDashCd = 0, pDashT = 0;
+      function emitPopSparks(x, y, col, n = 10) {
+        for (let i = 0; i < n; i++) {
+          if (popSparks.length > 90) popSparks.shift();
+          const a = Math.random() * Math.PI * 2;
+          const sp = 70 + Math.random() * 190;
+          popSparks.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 35, col, sz: 3 + Math.random() * 4, life: 1 });
+        }
+      }
+      function castSkyDash() {
+        if (!running || mode !== 'kitchen' || pDashCd > 0) return;
+        pDashCd = 1.25;
+        pDashT = 0.24;
+        const dir = (keysHeld['d'] || keysHeld['arrowright']) ? 1 : ((keysHeld['a'] || keysHeld['arrowleft']) ? -1 : ((mouseX / W) >= 0.5 ? 1 : -1));
+        paimonX = Math.max(-9.5, Math.min(9.5, paimonX + dir * 4.4));
+        const pxS = (paimonX / 10 * 0.44 + 0.5) * W;
+        emitPopSparks(pxS, H * 0.78, '#fde68a', 14);
+        playGiUi('task', 0.28, 1.32);
+        hub.spawnPop(uiLayer, pxS, H * 0.72, 'SKY DASH!', '#fef08a', 14);
       }
       pBtnE.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); castAnemoGust(); });
       pBtnQ.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); castWindblumeVortex(); });
@@ -563,10 +592,10 @@
         }
 
         const hints = {
-          balloons: 'Move mouse to aim Windblume Ode · Left-Click to fire Anemo arrows · Avoid Pyro/Ersatz targets!',
+          balloons: 'Move mouse to aim · Tap to shoot · Hold 0.4s for Golden Charged AoE Shot · [E] Anemo Gust · [Q] Windblume Vortex!',
           fishing: 'Hold LEFT-CLICK or SPACE to raise tension inside the golden bar · Release to drop!',
           lyre: 'Press A · S · D · F · J · K · L (or click glowing notes) right as rings hit the cyan line!',
-          kitchen: 'Move mouse or A / D / ← → to fly Paimon & catch Teyvat delicacies · Dodge Pyro Slimes!'
+          kitchen: 'Move mouse or A / D to fly Paimon · [SHIFT] Sky Dash · [E] Anemo Gust · [Q] Windblume Vortex · Dodge Pyro Slimes!'
         };
         hintEl.textContent = hints[mode] || '';
       }
@@ -678,27 +707,46 @@
 
         const wrap = document.createElement('div');
         wrap.className = 'mg-sprite';
+        const orb = document.createElement('div');
+        orb.className = 'mg-orb-badge';
         const im = hub.makeImg(urls, kind);
         im.style.filter = kind === 'fire'
-          ? 'drop-shadow(0 0 18px rgba(248,113,113,.9))'
-          : 'drop-shadow(0 12px 20px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(103,232,249,.45))';
-        wrap.appendChild(im);
+          ? 'drop-shadow(0 0 18px rgba(248,113,113,.92))'
+          : 'drop-shadow(0 10px 18px rgba(0,0,0,.52)) drop-shadow(0 0 14px rgba(103,232,249,.5))';
+        orb.appendChild(im);
+        wrap.appendChild(orb);
         if (kind === 'fire') {
           const tag = document.createElement('span');
           tag.className = 'mg-sprite__tag';
-          tag.style.background = 'rgba(185,28,28,.9)';
+          tag.style.background = 'rgba(185,28,28,.92)';
           tag.textContent = 'DODGE!';
           wrap.appendChild(tag);
         }
         bbLayer.appendChild(wrap);
 
-        // 3D glowing aura ring around each floating target inside WebGL!
+        // Real 3D target core mesh (spinning Primogem crystal OR glossy translucent Slime bubble + Windblume ring!)
         let mesh = null;
         if (THREE && scene) {
-          mesh = new THREE.Mesh(
-            new THREE.TorusGeometry(0.95, 0.055, 8, 28),
-            new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.65 })
+          mesh = new THREE.Group();
+          const ring = new THREE.Mesh(
+            new THREE.TorusGeometry(0.98, 0.06, 8, 28),
+            new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.72 })
           );
+          mesh.add(ring);
+          if (kind === 'primo') {
+            const gem = new THREE.Mesh(
+              new THREE.OctahedronGeometry(0.62, 0),
+              new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf59e0b, emissiveIntensity: 0.75, metalness: 0.7, roughness: 0.12 })
+            );
+            gem.scale.set(0.85, 1.35, 0.48);
+            mesh.add(gem);
+          } else {
+            const bubble = new THREE.Mesh(
+              new THREE.SphereGeometry(0.72, 16, 12),
+              new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.28, roughness: 0.08, metalness: 0.15, transparent: true, opacity: 0.28 })
+            );
+            mesh.add(bubble);
+          }
           mesh.position.set(x, y, z);
           scene.add(mesh);
         }
@@ -713,18 +761,47 @@
         });
       }
 
-      function fireArrow(px, py) {
+      function fireArrow(px, py, charged = false) {
         if (!running || mode !== 'balloons') return;
-        bowRecoil = 1;
-        hub.playTone(540, 0.09, 'triangle', 0.08, 220);
-        arrows.push({ sx: W * 0.82, sy: H * 0.86, tx: px, ty: py, t: 0, dur: 0.14 });
+        bowRecoil = charged ? 1.55 : 1;
+        hub.playTone(charged ? 680 : 540, charged ? 0.14 : 0.09, 'triangle', charged ? 0.11 : 0.08, charged ? 320 : 220);
+        arrows.push({ sx: W * 0.82, sy: H * 0.86, tx: px, ty: py, t: 0, dur: charged ? 0.11 : 0.14, charged });
+
+        if (charged) {
+          // Golden Windblume Charged AoE Shot: hits all non-Pyro targets within 155px for 1.5x pts!
+          emitPopSparks(px, py, '#fde68a', 18);
+          playGiUi('type', 0.32, 1.28);
+          let cleared = 0, totalGain = 0;
+          for (let i = targets.length - 1; i >= 0; i--) {
+            const t = targets[i];
+            if (t.kind === 'fire') continue;
+            if (Math.hypot(px - t.sx, py - t.sy) <= 155 + t.size * 0.35) {
+              targets.splice(i, 1);
+              if (t.el) t.el.remove();
+              if (t.mesh && scene) scene.remove(t.mesh);
+              combo++; maxCombo = Math.max(maxCombo, combo);
+              vortexGauge = Math.min(100, vortexGauge + 14);
+              const gain = Math.round(t.pts * 1.5 * (1 + Math.min(2.0, Math.floor(combo / 4) * 0.25)));
+              score += gain; totalGain += gain; cleared++;
+              emitPopSparks(t.sx, t.sy, '#5eead4', 9);
+            }
+          }
+          if (cleared > 0) {
+            hub.playPluck(783.99, 0.12);
+            hub.spawnPop(uiLayer, px, py - 24, `WINDBLUME CHARGE ×${cleared} · +${totalGain}`, '#fde68a', 21);
+          } else {
+            hub.spawnPop(uiLayer, px, py - 18, 'CHARGED SHOT!', '#fef08a', 14);
+          }
+          syncHud();
+          return;
+        }
 
         // Check nearest overlapping projected target (front-most first!)
         let hitIdx = -1;
         let bestDist = Infinity;
         for (let i = 0; i < targets.length; i++) {
           const t = targets[i];
-          const hitR = Math.max(36, t.size * 0.56);
+          const hitR = Math.max(38, t.size * 0.58);
           const d = Math.hypot(px - t.sx, py - t.sy);
           if (d <= hitR && t.z > -999 && d < bestDist) {
             bestDist = d;
@@ -738,6 +815,7 @@
           if (t.kind === 'fire') {
             combo = 0;
             score = Math.max(0, score - 60);
+            emitPopSparks(t.sx, t.sy, '#f87171', 12);
             hub.playTone(150, 0.24, 'sawtooth', 0.1, 80);
             hub.spawnPop(uiLayer, t.sx, t.sy, '−60 PYRO!', '#fca5a5', 21);
             bubbleEl.innerHTML = '<strong>PAIMON</strong>Ouch!! Watch out for the fiery Pyro Slimes!';
@@ -748,6 +826,7 @@
             const mult = 1 + Math.min(2.0, Math.floor(combo / 4) * 0.25);
             const gain = Math.round(t.pts * mult);
             score += gain;
+            emitPopSparks(t.sx, t.sy, t.kind === 'primo' ? '#fde68a' : '#5eead4', 11);
             playGiUi('task', 0.24, Math.min(1.42, 0.96 + combo * 0.03));
             hub.playPluck(523.25 * Math.pow(1.06, Math.min(12, combo)), 0.09);
             hub.spawnPop(uiLayer, t.sx, t.sy, `+${gain}${combo >= 5 ? ` · ${combo}×` : ''}`, t.kind === 'primo' ? '#fde68a' : '#7dd3fc', t.kind === 'primo' ? 24 : 19);
@@ -817,6 +896,9 @@
       function startGame() {
         clearSprites();
         score = 0; combo = 0; maxCombo = 0;
+        skillCdE = 0; vortexGauge = 0; skillFlash = 0;
+        bowCharge = 0; pDashCd = 0; pDashT = 0;
+        popSparks.length = 0;
         running = true;
         screenEl.hidden = true;
         fishTray.innerHTML = '';
@@ -892,12 +974,19 @@
       const onPointerDown = (e) => {
         if (e.target.closest('button, .mg-screen, .mg-paimon-buddy__img')) return;
         pointerDown = true;
+        bowCharge = 0;
         const r = viewport.getBoundingClientRect();
         mouseX = e.clientX - r.left;
         mouseY = e.clientY - r.top;
-        if (mode === 'balloons' && running) fireArrow(mouseX, mouseY);
+        if (mode === 'balloons' && running) fireArrow(mouseX, mouseY, false);
       };
-      const onPointerUp = () => { pointerDown = false; };
+      const onPointerUp = () => {
+        if (pointerDown && running && mode === 'balloons' && bowCharge >= 0.40) {
+          fireArrow(mouseX, mouseY, true);
+        }
+        pointerDown = false;
+        bowCharge = 0;
+      };
       const onKeyDown = (e) => {
         if (e.target && e.target.tagName === 'INPUT') return;
         const k = e.key.toLowerCase();
@@ -908,6 +997,7 @@
         } else if (running && !e.repeat && (mode === 'balloons' || mode === 'kitchen')) {
           if (k === 'e') { e.preventDefault(); castAnemoGust(); }
           else if (k === 'q') { e.preventDefault(); castWindblumeVortex(); }
+          else if (k === 'shift' && mode === 'kitchen') { e.preventDefault(); castSkyDash(); }
         }
         if (k === ' ' && mode === 'fishing' && running) e.preventDefault();
       };
@@ -929,6 +1019,11 @@
         elapsed += dt;
         bowRecoil = Math.max(0, bowRecoil - dt * 6.5);
         skillCdE = Math.max(0, skillCdE - dt);
+        pDashCd = Math.max(0, pDashCd - dt);
+        pDashT = Math.max(0, pDashT - dt);
+        if (pointerDown && running && mode === 'balloons') {
+          bowCharge = Math.min(1, bowCharge + dt * 1.45);
+        }
         if (skillFlash > 0) skillFlash = Math.max(0, skillFlash - dt * 2.4);
 
         // Animate 3D Mondstadt world continuously (even behind start menu!)
@@ -1039,14 +1134,29 @@
               const cy = a.sy + (a.ty - a.sy) * f - Math.sin(f * Math.PI) * 32;
               const bx = a.sx + (a.tx - a.sx) * Math.max(0, f - 0.35);
               const by = a.sy + (a.ty - a.sy) * Math.max(0, f - 0.35);
-              fx.strokeStyle = `rgba(103, 232, 249, ${1 - f * 0.6})`;
-              fx.lineWidth = 4 * (1 - f * 0.4);
+              fx.strokeStyle = a.charged ? `rgba(253, 224, 71, ${1 - f * 0.45})` : `rgba(103, 232, 249, ${1 - f * 0.6})`;
+              fx.lineWidth = (a.charged ? 7.5 : 4) * (1 - f * 0.4);
               fx.beginPath(); fx.moveTo(bx, by); fx.lineTo(cx, cy); fx.stroke();
               if (f >= 1) arrows.splice(i, 1);
             }
-            // Golden Celestia archery reticle
+            // Golden Celestia archery reticle + live Charged AoE Ring
             fx.save();
             fx.translate(mouseX, mouseY);
+            if (bowCharge > 0.08) {
+              const ready = bowCharge >= 0.40;
+              fx.strokeStyle = ready ? 'rgba(253, 224, 71, 0.95)' : 'rgba(94, 234, 212, 0.72)';
+              fx.lineWidth = ready ? 3.2 : 2.2;
+              fx.beginPath();
+              fx.arc(0, 0, 28, -Math.PI / 2, -Math.PI / 2 + Math.min(1, bowCharge / 0.40) * Math.PI * 2);
+              fx.stroke();
+              if (ready) {
+                fx.setLineDash([6, 6]);
+                fx.strokeStyle = 'rgba(253, 224, 71, 0.38)';
+                fx.lineWidth = 1.6;
+                fx.beginPath(); fx.arc(0, 0, 155, 0, Math.PI * 2); fx.stroke();
+                fx.setLineDash([]);
+              }
+            }
             fx.strokeStyle = 'rgba(248, 228, 174, 0.92)';
             fx.lineWidth = 1.8;
             fx.beginPath(); fx.arc(0, 0, 18 + bowRecoil * 10, 0, Math.PI * 2); fx.stroke();
@@ -1174,9 +1284,12 @@
               const spec = hazard ? { name: 'Pyro Slime', pts: -80, urls: ART.slimes.fire } : ART.foods[Math.floor(Math.random() * ART.foods.length)];
               const el = document.createElement('div');
               el.className = 'mg-sprite';
+              const holder = document.createElement('div');
+              holder.className = hazard ? 'mg-orb-badge' : '';
               const im = hub.makeImg(spec.urls, spec.name);
               im.style.filter = hazard ? 'drop-shadow(0 0 18px rgba(248,113,113,.95))' : 'drop-shadow(0 8px 18px rgba(253,230,138,.55))';
-              el.appendChild(im);
+              if (hazard) { holder.appendChild(im); el.appendChild(holder); }
+              else el.appendChild(im);
               bbLayer.appendChild(el);
               feastItems.push({ x: (Math.random() - 0.5) * 18, y: 11.5, vy: 5.5 + Math.random() * 4.2, hazard, spec, el });
               feastCd = 0.42;
@@ -1188,7 +1301,7 @@
               paimonEl.style.width = `${psz}px`;
               paimonEl.style.height = `${psz}px`;
               paimonEl.style.zIndex = '5000';
-              paimonEl.style.transform = `translate3d(${pxScreen - psz / 2}px, ${pyScreen - psz / 2 + Math.sin(elapsed * 5) * 6}px, 0)`;
+              paimonEl.style.transform = `translate3d(${pxScreen - psz / 2}px, ${pyScreen - psz / 2 + Math.sin(elapsed * 5) * 6}px, 0) scale(${pDashT > 0 ? 1.14 : 1})`;
             }
             for (let i = feastItems.length - 1; i >= 0; i--) {
               const f = feastItems[i];
@@ -1199,17 +1312,20 @@
               f.el.style.width = `${fsz}px`;
               f.el.style.height = `${fsz}px`;
               f.el.style.transform = `translate3d(${fxS - fsz / 2}px, ${fyS - fsz / 2}px, 0) rotate(${Math.sin(elapsed * 3 + i) * 12}deg)`;
-              if (Math.hypot(fxS - pxScreen, fyS - pyScreen) < 76) {
+              if (Math.hypot(fxS - pxScreen, fyS - pyScreen) < 78) {
                 f.el.remove();
                 feastItems.splice(i, 1);
                 if (f.hazard) {
                   combo = 0; score = Math.max(0, score - 80);
+                  emitPopSparks(fxS, fyS, '#f87171', 12);
                   hub.playTone(140, 0.25, 'sawtooth', 0.1, 70);
                   hub.spawnPop(uiLayer, fxS, fyS, 'TOO SPICY! −80', '#fca5a5', 20);
                 } else {
                   combo++; maxCombo = Math.max(maxCombo, combo);
+                  vortexGauge = Math.min(100, vortexGauge + 12);
                   const gain = f.spec.pts + Math.min(120, combo * 8);
                   score += gain;
+                  emitPopSparks(fxS, fyS, '#fde68a', 9);
                   hub.playPluck(587.33 + Math.min(360, combo * 24), 0.11);
                   hub.spawnPop(uiLayer, fxS, fyS, `+${gain} ${f.spec.name}`, '#fde68a', 17);
                 }
@@ -1222,6 +1338,17 @@
           }
           timeEl.textContent = `${Math.max(0, timeLeft).toFixed(1)}s`;
         }
+
+        // Draw crisp lightweight confetti/sparkle pop particles across all modes
+        for (let i = popSparks.length - 1; i >= 0; i--) {
+          const sp = popSparks[i];
+          sp.x += sp.vx * dt; sp.y += sp.vy * dt; sp.vy += 220 * dt; sp.life -= dt * 2.6;
+          if (sp.life <= 0) { popSparks.splice(i, 1); continue; }
+          fx.globalAlpha = sp.life;
+          fx.fillStyle = sp.col;
+          fx.beginPath(); fx.arc(sp.x, sp.y, sp.sz * sp.life, 0, Math.PI * 2); fx.fill();
+        }
+        fx.globalAlpha = 1;
 
         if (skillFlash > 0) {
           fx.fillStyle = `rgba(94,234,212,${(skillFlash * 0.24).toFixed(3)})`;

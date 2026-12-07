@@ -347,6 +347,7 @@
               <div class="mg-stat-pill"><small>BEST</small><strong data-n="best">--:--.--</strong></div>
             </div>
             <div class="mg-hud-cluster">
+              <button class="mg-dt-ghost-btn" data-n="cam-btn" type="button">CAM: CHASE [V]</button>
               <button class="mg-dt-ghost-btn" data-n="to-garage" type="button">GARAGE</button>
               <button class="mg-dt-ghost-btn" data-n="restart-btn" type="button">RESTART</button>
             </div>
@@ -546,10 +547,128 @@
         zOff: (i / TOWER_COUNT) * 240
       }));
 
-      // 5 rival cars (simple crisp sculpted low-draw Porsche silhouettes)
+      // 5 rival cars (upgraded automatically to real cloned GLB Porsches once loaded!)
       let rivals = [];
       let boostPads = [];
       let boostPadMeshes = [];
+      let gantryMeshes = [];
+      let envTarget = null;
+      let cachedGlbTemplate = null;
+      let camMode = 0; // 0 = CHASE, 1 = LOW, 2 = HOOD
+      const CAM_LABELS = ['CHASE', 'LOW', 'HOOD'];
+      let slipstreaming = false;
+
+      // High-res offscreen CanvasTexture helper for crisp No. 19 Le Mans roundels & NITROUS banners
+      function makeRoundelTex(numText = '19') {
+        const cv = document.createElement('canvas');
+        cv.width = 256; cv.height = 256;
+        const c = cv.getContext('2d');
+        c.fillStyle = '#090b10';
+        c.fillRect(0, 0, 256, 256);
+        c.strokeStyle = '#ffffff';
+        c.lineWidth = 10;
+        c.strokeRect(12, 12, 232, 232);
+        c.fillStyle = '#38bdf8';
+        c.fillRect(18, 18, 220, 26);
+        c.fillStyle = '#090b10';
+        c.font = '900 18px monospace';
+        c.textAlign = 'center';
+        c.fillText('NITROUS', 128, 37);
+        c.fillStyle = '#ffffff';
+        c.font = '900 132px system-ui, sans-serif';
+        c.textBaseline = 'middle';
+        c.fillText(numText, 128, 148);
+        const tex = new THREE.CanvasTexture(cv);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      function makeBannerTex(text = 'NITROUS · ENGINEERED ON THE ROAD', bg = '#090b10', fg = '#f8fafc') {
+        const cv = document.createElement('canvas');
+        cv.width = 512; cv.height = 64;
+        const c = cv.getContext('2d');
+        c.fillStyle = bg;
+        c.fillRect(0, 0, 512, 64);
+        c.fillStyle = fg;
+        c.font = '900 28px monospace';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText(text, 256, 33);
+        const tex = new THREE.CanvasTexture(cv);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      function attachNo19AeroAndDecals(holder) {
+        const carbon = new THREE.MeshStandardMaterial({ color: 0x11141a, roughness: 0.32, metalness: 0.55 });
+        const roundelMat = new THREE.MeshBasicMaterial({ map: makeRoundelTex('19'), polygonOffset: true, polygonOffsetFactor: -2 });
+
+        // Hood No. 19 endurance number box
+        const hoodDecal = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 0.66), roundelMat);
+        hoodDecal.rotation.x = -Math.PI / 2 + 0.14;
+        hoodDecal.position.set(0, 0.77, 1.32);
+        holder.add(hoodDecal);
+
+        // Sculpted carbon swan-neck rear GT/LMP endurance wing + endplates
+        const wingBlade = new THREE.Mesh(new THREE.BoxGeometry(1.88, 0.055, 0.34), carbon);
+        wingBlade.position.set(0, 1.18, -1.96);
+        wingBlade.rotation.x = 0.09;
+        holder.add(wingBlade);
+        [-0.46, 0.46].forEach((sx) => {
+          const strut = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.36, 0.18), carbon);
+          strut.position.set(sx, 0.99, -1.90);
+          holder.add(strut);
+        });
+        [-0.95, 0.95].forEach((ex) => {
+          const ep = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.24, 0.44), carbon);
+          ep.position.set(ex, 1.16, -1.96);
+          holder.add(ep);
+        });
+
+        // Full-width glowing crimson rear LED tail lightbar (Porsche 911/919 signature!)
+        const tailBar = new THREE.Mesh(
+          new THREE.BoxGeometry(1.52, 0.055, 0.04),
+          new THREE.MeshBasicMaterial({ color: 0xff1e2d })
+        );
+        tailBar.position.set(0, 0.66, -2.18);
+        holder.add(tailBar);
+
+        // Roof dorsal shark-fin strip (919 Hybrid tribute accent)
+        const fin = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.16, 0.85), carbon);
+        fin.position.set(0, 1.16, -0.78);
+        holder.add(fin);
+
+        // Windshield top sunstrip ("NITROUS")
+        const strip = new THREE.Mesh(
+          new THREE.PlaneGeometry(1.16, 0.14),
+          new THREE.MeshBasicMaterial({ map: makeBannerTex('ENGINEERED ON THE ROAD', '#07090e', '#e2e8f0') })
+        );
+        strip.position.set(0, 1.12, 0.54);
+        strip.rotation.x = -0.58;
+        holder.add(strip);
+      }
+
+      function buildRivalCarFromGlb(rivalIdx) {
+        if (!cachedGlbTemplate || !THREE) return null;
+        const clone = cachedGlbTemplate.clone(true);
+        const paints = [0x1c212c, 0x3b4252, 0x94a3b8, 0x1e293b, 0x0f172a];
+        const bodyCol = paints[rivalIdx % paints.length];
+        const bodyMat = new THREE.MeshStandardMaterial({ color: bodyCol, roughness: 0.20, metalness: 0.78 });
+        clone.traverse((o) => {
+          if (!o.isMesh) return;
+          const nm = (o.name || '').toLowerCase();
+          if (nm.includes('paint') || nm.includes('body') || nm.includes('hood') || nm.includes('door') || nm.includes('boot') || nm.includes('bumper')) {
+            o.material = bodyMat;
+          }
+        });
+        const holder = new THREE.Group();
+        holder.add(clone);
+        holder.rotation.y = Math.PI;
+        const tl = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.06, 0.05), new THREE.MeshBasicMaterial({ color: 0xff2233 }));
+        tl.position.set(0, 0.66, -2.18);
+        holder.add(tl);
+        return holder;
+      }
 
       if (renderer && THREE) {
         bgGarageCol = new THREE.Color(0x0c0e13);
@@ -560,6 +679,16 @@
         scene = new THREE.Scene();
         scene.background = bgGarageCol;
         scene.fog = new THREE.FogExp2(0x0c0e13, 0.011);
+
+        // PR #59: One-shot PMREM RoomEnvironment IBL reflections for photorealistic car paint & glass!
+        if (threeKit && threeKit.RoomEnvironment) {
+          try {
+            const pmrem = new THREE.PMREMGenerator(renderer);
+            envTarget = pmrem.fromScene(new threeKit.RoomEnvironment(), 0.04);
+            scene.environment = envTarget.texture;
+            pmrem.dispose();
+          } catch {}
+        }
 
         camera = new THREE.PerspectiveCamera(44, 16 / 9, 0.15, 320);
 
@@ -733,6 +862,32 @@
           boostPadMeshes.push(pm);
         }
 
+        // PR #59: 3D Highway Checkpoint Gantry Arches (1000M..4000M + FINISH!)
+        const pillarGeo = new THREE.BoxGeometry(0.45, 7.6, 0.45);
+        const pillarMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4, metalness: 0.7 });
+        const gantryMarks = [
+          { z: 1000, lbl: '1000M · SECTOR 1', fg: '#7dd3fc' },
+          { z: 2000, lbl: '2000M · SECTOR 2', fg: '#7dd3fc' },
+          { z: 3000, lbl: '3000M · SECTOR 3', fg: '#7dd3fc' },
+          { z: 4000, lbl: '4000M · FINAL SPRINT', fg: '#fde047' },
+          { z: TOTAL_DIST, lbl: 'FINISH · NITROUS', fg: '#ffffff' }
+        ];
+        gantryMarks.forEach((gm) => {
+          const gg = new THREE.Group();
+          const pl = new THREE.Mesh(pillarGeo, pillarMat); pl.position.set(-ROAD_HALF - 0.5, 3.8, 0);
+          const pr = new THREE.Mesh(pillarGeo, pillarMat); pr.position.set(ROAD_HALF + 0.5, 3.8, 0);
+          const sign = new THREE.Mesh(
+            new THREE.PlaneGeometry(ROAD_HALF * 2 + 1.2, 1.55),
+            new THREE.MeshBasicMaterial({ map: makeBannerTex(gm.lbl, gm.z === TOTAL_DIST ? '#0c4a6e' : '#090d16', gm.fg), side: THREE.DoubleSide })
+          );
+          sign.position.set(0, 6.8, 0);
+          gg.add(pl, pr, sign);
+          gg.userData = { zMark: gm.z };
+          gg.visible = false;
+          raceGroup.add(gg);
+          gantryMeshes.push(gg);
+        });
+
         // Distant moon / cyan horizon glow
         const moon = new THREE.Mesh(
           new THREE.CircleGeometry(14, 24),
@@ -773,6 +928,19 @@
               holder.add(m);
               holder.rotation.y = Math.PI; // face -Z down the highway
               const glbWheels = applyWhiteNo19Materials(THREE, m);
+              // Cache clean normalized GLB template for upgrading highway rivals to real 3D Porsches!
+              cachedGlbTemplate = m.clone(true);
+              attachNo19AeroAndDecals(holder);
+              // Upgrade any already-spawned highway rivals in place
+              rivals.forEach((rv, ri) => {
+                const upgraded = buildRivalCarFromGlb(ri);
+                if (upgraded && raceGroup) {
+                  if (rv.mesh) raceGroup.remove(rv.mesh);
+                  raceGroup.add(upgraded);
+                  rv.mesh = upgraded;
+                  rv.wheels = [];
+                }
+              });
               const sh = new THREE.Mesh(
                 new THREE.PlaneGeometry(2.55, 5.15),
                 new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.58, depthWrite: false })
@@ -852,15 +1020,17 @@
         clearRivals();
         const lanes = [-4.2, -1.8, 1.8, 4.2, 0];
         for (let i = 0; i < 5; i++) {
-          const built = THREE && raceGroup ? buildFallbackPorsche(THREE, true) : null;
-          if (built && raceGroup) raceGroup.add(built.group);
+          const glbRival = cachedGlbTemplate ? buildRivalCarFromGlb(i) : null;
+          const built = !glbRival && THREE && raceGroup ? buildFallbackPorsche(THREE, true) : null;
+          const mesh = glbRival || (built ? built.group : null);
+          if (mesh && raceGroup) raceGroup.add(mesh);
           rivals.push({
             z: 28 + i * 24,
             x: lanes[i],
             baseX: lanes[i],
             spdKmh: 248 + i * 16 + (i % 2) * 8,
             ph: i * 1.4,
-            mesh: built ? built.group : null,
+            mesh,
             wheels: built ? built.wheels : []
           });
         }
@@ -883,7 +1053,7 @@
         slamEl.classList.remove('is-active');
         hintEl.textContent = isGarage
           ? 'Drag to orbit No. 19 Porsche 360° · Use NITROUS Radio pill bottom-left · Click START RACE'
-          : 'Auto-throttle (or W/Up) · A/D steer · SPACE / SHIFT N2O boost · Hit cyan strips for +28% N2O';
+          : 'Auto-throttle (W/Up) · A/D steer · SPACE/SHIFT N2O · Draft behind rivals for +N2O · [V] Camera view';
 
         if (THREE && scene) {
           scene.background = isGarage ? bgGarageCol : bgRaceCol;
@@ -980,6 +1150,13 @@
       }
 
       startBtn.addEventListener('click', startRace);
+      const camBtn = q('cam-btn');
+      function cycleCam() {
+        camMode = (camMode + 1) % 3;
+        if (camBtn) camBtn.textContent = `CAM: ${CAM_LABELS[camMode]} [V]`;
+        dtSfx('tick');
+      }
+      if (camBtn) camBtn.addEventListener('click', cycleCam);
       q('restart-btn').addEventListener('click', startRace);
       q('to-garage').addEventListener('click', () => {
         if (wasBoosting) { dtSfx('blastEnd'); wasBoosting = false; }
@@ -1019,6 +1196,7 @@
         const k = e.key.toLowerCase();
         keys[k] = true;
         if (k === ' ' && mode === 'race') e.preventDefault();
+        if (k === 'v' && mode === 'race' && !e.repeat) { e.preventDefault(); cycleCam(); }
       };
       const onKeyUp = (e) => { keys[e.key.toLowerCase()] = false; };
 
@@ -1149,6 +1327,13 @@
         }
         for (; bmIdx < boostPadMeshes.length; bmIdx++) boostPadMeshes[bmIdx].visible = false;
 
+        // Position visible 3D checkpoint gantry arches (1000M..4000M + FINISH)
+        gantryMeshes.forEach((gg) => {
+          const dz = gg.userData.zMark - playerZ;
+          gg.visible = dz > -10 && dz < 235;
+          if (gg.visible) gg.position.set(curveOffset(dz), 0, -dz);
+        });
+
         // Position visible rival cars
         rivals.forEach((rv) => {
           if (!rv.mesh) return;
@@ -1277,8 +1462,21 @@
               if (slamT <= 0) slamEl.classList.remove('is-active');
             }
 
-            const maxSpd = HERO_CAR.topKmh * (boosting ? 1.24 : 1.0);
-            const targetAccel = braking ? -260 : (HERO_CAR.accel * (boosting ? 1.75 : 1.0));
+            // Check slipstream drafting behind any rival Porsche ahead!
+            slipstreaming = false;
+            for (const rv of rivals) {
+              const dz = rv.z - playerZ;
+              if (dz > 5.5 && dz < 28 && Math.abs(rv.x - playerX) < 1.95) {
+                slipstreaming = true;
+                break;
+              }
+            }
+            if (slipstreaming && !boosting) {
+              n2o = Math.min(100, n2o + 13 * dt);
+            }
+
+            const maxSpd = HERO_CAR.topKmh * (boosting ? 1.24 : (slipstreaming ? 1.07 : 1.0));
+            const targetAccel = braking ? -260 : (HERO_CAR.accel * (boosting ? 1.75 : (slipstreaming ? 1.18 : 1.0)));
             speedKmh = Math.max(0, Math.min(maxSpd, speedKmh + targetAccel * dt));
             topSpeedKmh = Math.max(topSpeedKmh, speedKmh);
 
@@ -1345,14 +1543,25 @@
             shakeT = Math.max(0, shakeT - dt);
             const sx = shakeT > 0 ? (Math.random() - 0.5) * 0.25 : 0;
             const sy = shakeT > 0 ? (Math.random() - 0.5) * 0.16 : 0;
-            const targetFov = 54 + (speedKmh / HERO_CAR.topKmh) * 14 + (boosting ? 11 : 0);
+            const targetFov = (camMode === 2 ? 64 : (camMode === 1 ? 58 : 54)) + (speedKmh / HERO_CAR.topKmh) * 14 + (boosting ? 11 : (slipstreaming ? 4 : 0));
             if (Math.abs(targetFov - lastFov) > 0.06) {
               camera.fov = lastFov + (targetFov - lastFov) * Math.min(1, 7 * dt);
               lastFov = camera.fov;
               camera.updateProjectionMatrix();
             }
-            camera.position.set(playerX * 0.72 + sx, 2.35 + sy, 6.2 + (boosting ? 0.65 : 0));
-            camera.lookAt(playerX * 0.45, 0.85, -24);
+            if (camMode === 2) {
+              // Hood cockpit cam
+              camera.position.set(playerX + sx * 0.4, 1.26 + sy * 0.3, -0.35);
+              camera.lookAt(playerX * 0.85, 0.92, -40);
+            } else if (camMode === 1) {
+              // Low Le Mans bumper chase cam
+              camera.position.set(playerX * 0.84 + sx, 1.38 + sy, 4.5 + (boosting ? 0.45 : 0));
+              camera.lookAt(playerX * 0.55, 0.72, -28);
+            } else {
+              // Classic wide Autobahn chase cam
+              camera.position.set(playerX * 0.72 + sx, 2.35 + sy, 6.2 + (boosting ? 0.65 : 0));
+              camera.lookAt(playerX * 0.45, 0.85, -24);
+            }
           }
 
           // Throttle HUD DOM updates to ~16 Hz for zero layout thrash
@@ -1367,7 +1576,7 @@
             progFill.style.width = `${pct.toFixed(1)}%`;
             kmhEl.textContent = String(Math.round(speedKmh));
             gearEl.textContent = String(Math.min(7, Math.max(1, Math.ceil(speedKmh / 54))));
-            n2oTxt.textContent = boosting ? 'N2O ACTIVE' : `N2O ${Math.round(n2o)}%`;
+            n2oTxt.textContent = boosting ? 'N2O ACTIVE' : (slipstreaming ? `DRAFT +N2O ${Math.round(n2o)}%` : `N2O ${Math.round(n2o)}%`);
             n2oFill.style.width = `${n2o.toFixed(1)}%`;
           }
         }
@@ -1437,6 +1646,7 @@
           window.removeEventListener('keydown', onKeyDown);
           window.removeEventListener('keyup', onKeyUp);
           window.removeEventListener('resize', resize);
+          if (envTarget) { try { envTarget.dispose(); } catch {} }
           if (renderer) { try { renderer.dispose(); } catch {} }
         }
       };

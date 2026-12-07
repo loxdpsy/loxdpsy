@@ -38,12 +38,13 @@
     { id: 'slasher', name: 'Demon-Slasher', sub: 'ZETTEN ×1.35', window: 2.05, bonus: 1.35, col: 0xd8b34c, img: BCW + '3/34/Demon-Slasher_Katana.png/revision/latest/scale-to-width-down/1200?cb=20210330141541' }
   ];
 
+  // PR #59: Exact live-verified Black Clover Wiki Dark Triad & Devil Boss renders for incoming spells!
   const SPELL_TYPES = [
-    { name: 'Wind Lance', col: 0x34d399, hex: '#34d399', glow: 'rgba(52,211,153,.45)' },
-    { name: 'Flame Meteor', col: 0xf97316, hex: '#fb923c', glow: 'rgba(251,146,60,.45)' },
-    { name: 'Spatial Rupture', col: 0xa855f7, hex: '#c084fc', glow: 'rgba(192,132,252,.45)' },
-    { name: 'Gravity Orb', col: 0xef4444, hex: '#ff4d52', glow: 'rgba(255,77,82,.5)' },
-    { name: 'Mercury Spear', col: 0x38bdf8, hex: '#7dd3fc', glow: 'rgba(125,211,252,.45)' }
+    { name: 'Gravity Orb · Dante',     col: 0xef4444, hex: '#ff4d52', glow: 'rgba(255,77,82,.55)',   img: BCW + '3/3d/Dante_profile.png/revision/latest/scale-to-width-down/240?cb=20200403215050' },
+    { name: 'Spatial Rupture · Zenon', col: 0xa855f7, hex: '#c084fc', glow: 'rgba(192,132,252,.55)', img: BCW + 'd/d6/Zenon_profile.png/revision/latest/scale-to-width-down/240?cb=20191226164219' },
+    { name: 'Blood Curse · Vanica',    col: 0xf43f5e, hex: '#fb7185', glow: 'rgba(244,63,94,.55)',   img: BCW + 'c/cf/Vanica_profile.png/revision/latest/scale-to-width-down/240?cb=20200403215248' },
+    { name: 'Word Soul · Zagred',      col: 0x34d399, hex: '#34d399', glow: 'rgba(52,211,153,.52)',  img: BCW + '7/74/Zagred_profile.png/revision/latest/scale-to-width-down/240?cb=20190805163348' },
+    { name: 'Devil King · Lucifero',   col: 0xf59e0b, hex: '#fbbf24', glow: 'rgba(245,158,11,.55)',  img: BCW + '9/9f/Lucifero_profile.png/revision/latest/scale-to-width-down/240?cb=20220221145736' }
   ];
 
   const BEST_KEY = (m) => `loxdpsy_bc_mg_best_${m}`;
@@ -125,6 +126,7 @@
       const c3d = viewport.querySelector('.mg-layer-3d');
       const cfx = viewport.querySelector('.mg-layer-fx');
       const fx = cfx.getContext('2d');
+      const bbLayer = viewport.querySelector('.mg-layer-billboards');
       const uiLayer = viewport.querySelector('.mg-layer-ui');
       const q = (k) => viewport.querySelector(`[data-a="${k}"]`);
 
@@ -141,11 +143,15 @@
 
       const heroRig = hub.makeImg([ART.astaFull, ART.astaThumb], 'Asta', 'mg-bc-hero-rig');
       uiLayer.appendChild(heroRig);
+      // PR #59: Real equipped official Anti-Magic Sword floating beside Asta
+      const heldSword = hub.makeImg([SWORDS[0].img], SWORDS[0].name, 'mg-bc-held-sword');
+      uiLayer.appendChild(heldSword);
 
       // ── Three.js r160 3D Spade Kingdom Gothic Cathedral ────────────────────
       const THREE = threeKit && threeKit.THREE;
       const renderer = THREE ? hub.createRenderer(THREE, c3d, { alpha: true, toneMapping: true, exposure: 1.25, maxDpr: 1.3 }) : null;
       let scene = null, camera = null, pillars = [], arches = [], gateRing = null, floorSeal = null, embers = null, laneRails = null;
+      let envTarget = null;
 
       if (renderer && THREE) {
         scene = new THREE.Scene();
@@ -153,6 +159,14 @@
         camera = new THREE.PerspectiveCamera(60, 16 / 9, 0.1, 160);
         camera.position.set(0, 4.3, 11.4);
         camera.lookAt(0, 1.5, -16);
+        if (threeKit.RoomEnvironment) {
+          try {
+            const pmrem = new THREE.PMREMGenerator(renderer);
+            envTarget = pmrem.fromScene(new threeKit.RoomEnvironment(), 0.04);
+            scene.environment = envTarget.texture;
+            pmrem.dispose();
+          } catch {}
+        }
 
         scene.add(new THREE.HemisphereLight(0xffd0d0, 0x200509, 1.35));
         const redKey = new THREE.PointLight(0xff262e, 9, 65);
@@ -309,7 +323,10 @@
       }
 
       function clearEntities() {
-        spells.forEach((s) => s.mesh && scene && scene.remove(s.mesh));
+        spells.forEach((s) => {
+          if (s.mesh && scene) scene.remove(s.mesh);
+          if (s.el) s.el.remove();
+        });
         spells = [];
         obstacles.forEach((o) => o.mesh && scene && scene.remove(o.mesh));
         obstacles = [];
@@ -317,6 +334,12 @@
       }
 
       function syncHeroRig() {
+        const sw = SWORDS[swordIdx] || SWORDS[0];
+        if (heldSword && heldSword.dataset.sw !== sw.id) {
+          heldSword.dataset.sw = sw.id;
+          heldSword.src = sw.img;
+          heldSword.alt = sw.name;
+        }
         if (mode === 'deflect') {
           const pct = playerLane === 0 ? 28 : (playerLane === 2 ? 72 : 50);
           heroRig.style.left = `${pct}%`;
@@ -324,6 +347,13 @@
           heroRig.style.height = 'clamp(145px, 26vh, 240px)';
           heroRig.style.transform = `translateX(-50%)`;
           heroRig.src = unionTimer > 0 ? ART.blackAsta : ART.astaFull;
+          if (heldSword) {
+            const ang = playerLane === 0 ? -42 : (playerLane === 2 ? 42 : -14);
+            heldSword.style.left = `calc(${pct}% + ${playerLane === 0 ? -74 : 74}px)`;
+            heldSword.style.bottom = '112px';
+            heldSword.style.transform = `translateX(-50%) rotate(${ang}deg)`;
+            heldSword.style.opacity = '0.96';
+          }
         } else {
           const p = proj(flyerX, flyerY, 5.2) || { x: W * 0.5, y: H * 0.6 };
           heroRig.style.left = `${p.x}px`;
@@ -332,6 +362,12 @@
           const tiltDeg = Math.max(-28, Math.min(28, flyerTilt * 11));
           heroRig.style.transform = `translateX(-50%) rotate(${tiltDeg.toFixed(1)}deg) scale(${homing ? 1.12 : 1})`;
           heroRig.src = (unionTimer > 0 || homing) ? ART.blackAsta : ART.astaFull;
+          if (heldSword) {
+            heldSword.style.left = `${p.x}px`;
+            heldSword.style.bottom = `${Math.max(24, H - p.y - 84)}px`;
+            heldSword.style.transform = `translateX(-50%) rotate(${(tiltDeg + 88).toFixed(1)}deg)`;
+            heldSword.style.opacity = '0.92';
+          }
         }
       }
 
@@ -620,13 +656,22 @@
           mesh = new THREE.Mesh(
             spellGeo,
             new THREE.MeshStandardMaterial({
-              color: spec.col, emissive: spec.col, emissiveIntensity: 1.15, roughness: 0.15, metalness: 0.3
+              color: spec.col, emissive: spec.col, emissiveIntensity: 1.15, roughness: 0.14, metalness: 0.55
             })
           );
           mesh.position.set((lane - 1) * 3.8, 1.35, -40);
           scene.add(mesh);
         }
-        spells.push({ lane, z: -40, spd, reflected: false, spec, mesh });
+        // PR #59: Real official Black Clover Dark Triad / Devil anime crest riding on the 3D spell!
+        let el = null;
+        if (spec.img && bbLayer) {
+          el = document.createElement('div');
+          el.className = 'mg-sprite mg-bc-spell-crest';
+          el.style.setProperty('--sp-col', spec.hex);
+          el.appendChild(hub.makeImg([spec.img], spec.name));
+          bbLayer.appendChild(el);
+        }
+        spells.push({ lane, z: -40, spd, reflected: false, spec, mesh, el });
       }
 
       function spawnObstacle() {
@@ -866,10 +911,17 @@
                 s.mesh.rotation.x += 4.5 * dt;
                 s.mesh.rotation.y += 3.5 * dt;
               }
-              // Draw crisp timing ring / orb halo on 2D FX layer (enhances 3D readability AND powers 2D fallback!)
+              // Project official Dark Triad / Devil crest onto the rushing 3D spell + Zetten ring!
               const pp = proj((s.lane - 1) * 3.8, 1.35, s.z);
               if (pp) {
-                const rad = Math.max(7, pp.s * (s.reflected ? 1.15 : 0.92));
+                const rad = Math.max(8, pp.s * (s.reflected ? 1.18 : 0.96));
+                if (s.el) {
+                  const sz = Math.max(24, Math.min(108, rad * 2.1));
+                  s.el.style.width = `${sz.toFixed(0)}px`;
+                  s.el.style.height = `${sz.toFixed(0)}px`;
+                  s.el.style.transform = `translate3d(${(pp.x - sz / 2).toFixed(1)}px, ${(pp.y - sz / 2).toFixed(1)}px, 0)`;
+                  s.el.classList.toggle('is-reflected', !!s.reflected);
+                }
                 if (!renderer) {
                   fx.fillStyle = s.reflected ? '#140406' : s.spec.hex;
                   fx.beginPath(); fx.arc(pp.x, pp.y, rad, 0, Math.PI * 2); fx.fill();
@@ -880,17 +932,19 @@
                 if (inWin) {
                   fx.strokeStyle = Math.abs(s.z - 4.6) < 1.0 ? '#fde047' : '#ff4d52';
                   fx.lineWidth = 3.5;
-                  fx.beginPath(); fx.arc(pp.x, pp.y, rad * 1.45, 0, Math.PI * 2); fx.stroke();
+                  fx.beginPath(); fx.arc(pp.x, pp.y, rad * 1.48, 0, Math.PI * 2); fx.stroke();
                 }
               }
 
               if (s.reflected && s.z < -42) {
                 if (s.mesh && scene) scene.remove(s.mesh);
+                if (s.el) s.el.remove();
                 spells.splice(i, 1);
                 continue;
               }
               if (!s.reflected && s.z > 8.4) {
                 if (s.mesh && scene) scene.remove(s.mesh);
+                if (s.el) s.el.remove();
                 spells.splice(i, 1);
                 if (unionTimer > 0) {
                   score += 80;
@@ -1107,6 +1161,7 @@
           destroyed = true;
           cancelAnimationFrame(rafId);
           clearEntities();
+          if (envTarget) { try { envTarget.dispose(); } catch {} }
           theater.classList.remove('is-union-mode');
           window.removeEventListener('keydown', onKeyDown);
           window.removeEventListener('keyup', onKeyUp);
