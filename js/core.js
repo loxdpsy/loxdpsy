@@ -1928,14 +1928,21 @@
       toggleBtn.addEventListener('click', () => {
         const next = !GenshinSFX.isEnabled();
         GenshinSFX.setEnabled(next);
-        if (next) GenshinSFX.tab();
-        (() => {
-          const pg = (document.documentElement && document.documentElement.getAttribute('data-page')) || 'genshin';
-          showToast(next ? (pg === 'genshin' ? 'Genshin UI sound effects enabled.' : 'Sound effects enabled.') : 'Sound effects muted.');
-        })();
+        const pg = (document.documentElement && document.documentElement.getAttribute('data-page')) || 'genshin';
+        if (next) {
+          if (pg === 'dontoliver' && window.NitrousSFX && typeof window.NitrousSFX.save === 'function') {
+            try { window.NitrousSFX.save(true); } catch {}
+          } else {
+            GenshinSFX.tab();
+          }
+        }
+        showToast(next ? (pg === 'genshin' ? 'Genshin UI sound effects enabled.' : 'Sound effects enabled.') : 'Sound effects muted.');
       });
     }
     document.addEventListener('click', (e) => {
+      const pg = (document.documentElement && document.documentElement.getAttribute('data-page')) || 'genshin';
+      // Never bleed Genshin harp chimes onto Don Toliver NITROUS — it uses official dontoliver.com audio MP3s!
+      if (pg === 'dontoliver') return;
       const target = e.target && typeof e.target.closest === 'function' ? e.target.closest('button, .nav__links a, .hub-jump a') : null;
       if (!target) return;
       const id = target.id || '';

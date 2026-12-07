@@ -2452,3 +2452,408 @@ html[data-page="dontoliver"][data-theme="night"] .dt-vinyl-hole {
     gap: 10px 8px !important;
   }
 }
+
+/* ============================================================================
+   PR #54: OFFICIAL DONTOLIVER.COM PUSH-NITRO "NITROUS" WORDMARK + BUTTON VFX
+   - Displays staggered intro "N I T R O U S" slam wordmark + live EQ voice pill
+     through billowing N₂O smoke whenever pushing nitro (PURGE / spray / hold)
+   - Foreground studio N₂O micro-puffs, shock rings, whoosh mist & specular
+     softbox sweeps on EVERY desktop & touch button interaction on #dontoliver
+   ============================================================================ */
+html:not([data-page="dontoliver"]) #dt-nitro-word-fx,
+html:not([data-page="dontoliver"]) #dt-ui-vfx-layer,
+html[data-dt-fx="off"] #dt-ui-vfx-layer {
+  display: none !important;
+}
+
+/* Lift spray smoke over cards ONLY while actively blasting nitro, then return behind */
+html[data-page="dontoliver"].dt-is-spraying #dt-smoke-canvas {
+  z-index: 86 !important;
+  opacity: .92;
+}
+
+.dt-nitro-word-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 88;
+  display: grid;
+  place-items: center;
+  pointer-events: none !important;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity .24s ease;
+}
+.dt-nitro-word-fx[hidden] { display: none !important; }
+.dt-nitro-word-fx.is-open { opacity: 1; }
+.dt-nitro-word-fx.is-leaving {
+  opacity: 0;
+  transition: opacity .42s cubic-bezier(.4, 0, .2, 1);
+}
+
+.dt-nitro-word-fx__bloom {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 68% 48% at 50% 50%,
+    rgba(255, 255, 255, .74) 0%,
+    rgba(241, 243, 245, .36) 44%,
+    rgba(241, 243, 245, 0) 78%
+  );
+  opacity: 0;
+  transform: scale(.92);
+  transition: opacity .28s ease, transform .55s cubic-bezier(.16, 1, .3, 1);
+}
+html[data-page="dontoliver"][data-theme="dawn"] .dt-nitro-word-fx__bloom {
+  background: radial-gradient(ellipse 68% 48% at 50% 50%,
+    rgba(12, 15, 22, .72) 0%,
+    rgba(16, 20, 30, .34) 46%,
+    rgba(10, 12, 18, 0) 78%
+  );
+}
+.dt-nitro-word-fx.is-word .dt-nitro-word-fx__bloom {
+  opacity: 1;
+  transform: scale(1.04);
+}
+.dt-nitro-word-fx.is-leaving .dt-nitro-word-fx__bloom {
+  opacity: 0;
+  transform: scale(1.14);
+}
+
+.dt-nitro-word-fx__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 1.3vw, 14px);
+  padding: 0 18px;
+  text-align: center;
+}
+.dt-nitro-word-fx__mark {
+  color: rgba(17, 18, 20, .62);
+  opacity: 0;
+  transform: translateY(8px) scale(.85);
+  transition: opacity .24s ease, transform .34s cubic-bezier(.16, 1, .3, 1);
+}
+html[data-page="dontoliver"][data-theme="dawn"] .dt-nitro-word-fx__mark {
+  color: rgba(244, 208, 63, .85);
+}
+.dt-nitro-word-fx.is-word .dt-nitro-word-fx__mark {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.dt-nitro-word-fx__word {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3px, 1.1vw, 16px);
+  font-family: 'NitrousNewsCycle', 'News Cycle', 'Inter', sans-serif;
+  font-size: clamp(3rem, 12.8vw, 8.8rem);
+  font-weight: 900;
+  line-height: .88;
+  letter-spacing: .05em;
+  color: #0f1012;
+  text-transform: uppercase;
+  text-shadow:
+    0 4px 30px rgba(255, 255, 255, .94),
+    0 14px 48px rgba(255, 255, 255, .72),
+    0 1px 0 rgba(255, 255, 255, .85);
+}
+html[data-page="dontoliver"][data-theme="dawn"] .dt-nitro-word-fx__word {
+  color: #ffffff;
+  text-shadow:
+    0 0 34px rgba(244, 208, 63, .38),
+    0 10px 44px rgba(0, 0, 0, .75);
+}
+.dt-nitro-word-fx__word span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(24px) scale(1.18);
+  filter: blur(8px);
+  transition:
+    opacity .26s ease,
+    transform .38s cubic-bezier(.16, 1, .3, 1),
+    filter .30s ease;
+  transition-delay: calc(var(--i) * 34ms);
+}
+.dt-nitro-word-fx.is-word .dt-nitro-word-fx__word span {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+.dt-nitro-word-fx.is-leaving .dt-nitro-word-fx__word span {
+  opacity: 0;
+  transform: translateY(-10px) scale(1.06);
+  filter: blur(6px);
+  transition-delay: calc(var(--i) * 18ms);
+}
+.dt-nitro-word-fx.is-flash-hit .dt-nitro-word-fx__word {
+  animation: dtNitroWordSlam .34s cubic-bezier(.22, 1, .36, 1);
+}
+.dt-nitro-word-fx.is-held .dt-nitro-word-fx__word {
+  animation: dtNitroWordSlam .34s cubic-bezier(.22, 1, .36, 1), dtNitroHoldJitter 1.4s ease-in-out .34s infinite alternate;
+}
+@keyframes dtNitroWordSlam {
+  0%   { transform: scale(1.10); letter-spacing: .18em; }
+  100% { transform: scale(1);    letter-spacing: .05em; }
+}
+@keyframes dtNitroHoldJitter {
+  0%   { transform: scale(1) translate3d(0, 0, 0); }
+  50%  { transform: scale(1.015) translate3d(0, -1px, 0); }
+  100% { transform: scale(1.006) translate3d(0, 1px, 0); }
+}
+
+.dt-nitro-word-fx__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(15, 16, 19, .90);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, .18);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .24);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .20em;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .26s ease .12s, transform .32s ease .12s;
+}
+.dt-nitro-word-fx.is-word .dt-nitro-word-fx__pill {
+  opacity: 1;
+  transform: translateY(0);
+}
+.dt-nitro-word-fx__tag {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #f4d03f;
+  color: #0f1012;
+  font-size: 9px;
+  letter-spacing: .12em;
+}
+
+/* Foreground Button / Touch Studio VFX Layer */
+.dt-ui-vfx-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 96;
+  pointer-events: none !important;
+  overflow: hidden;
+}
+.dt-ui-vfx-layer[hidden] { display: none !important; }
+
+.dt-vfx-ring {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  margin-top: -7px;
+  border-radius: 50%;
+  border: 1.5px solid var(--dt-vfx-tint, rgba(17, 18, 20, .55));
+  box-shadow: 0 0 10px rgba(255, 255, 255, .72), inset 0 0 6px rgba(255, 255, 255, .45);
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: dtVfxRing .46s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+html[data-page="dontoliver"][data-theme="dawn"] .dt-vfx-ring {
+  border-color: var(--dt-vfx-tint, rgba(244, 208, 63, .72));
+  box-shadow: 0 0 12px rgba(244, 208, 63, .30);
+}
+.dt-vfx-ring--whoosh {
+  border-color: rgba(17, 18, 20, .42);
+  animation-name: dtVfxRingWide;
+}
+.dt-vfx-ring--blast {
+  border: 2px solid #f4d03f;
+  box-shadow: 0 0 22px rgba(255, 255, 255, .88), 0 0 14px rgba(244, 208, 63, .55);
+  animation: dtVfxRingBlast .60s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+.dt-vfx-ring--blast2 {
+  border: 1.5px solid rgba(255, 255, 255, .88);
+  animation: dtVfxRingBlast2 .74s cubic-bezier(.16, 1, .3, 1) .06s forwards;
+  opacity: 0;
+}
+@keyframes dtVfxRing {
+  0%   { transform: scale(.65); opacity: .92; }
+  100% { transform: scale(4.2); opacity: 0; }
+}
+@keyframes dtVfxRingWide {
+  0%   { transform: scale(.8); opacity: .88; }
+  100% { transform: scale(6.2); opacity: 0; }
+}
+@keyframes dtVfxRingBlast {
+  0%   { transform: scale(.8); opacity: 1; }
+  100% { transform: scale(11.5); opacity: 0; }
+}
+@keyframes dtVfxRingBlast2 {
+  0%   { transform: scale(1.1); opacity: .85; }
+  100% { transform: scale(15.5); opacity: 0; }
+}
+
+.dt-vfx-flash {
+  position: fixed;
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  margin-top: -13px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, .95) 0%, rgba(244, 208, 63, .38) 44%, transparent 74%);
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: dtVfxFlash .30s ease-out forwards;
+}
+.dt-vfx-flash--blast {
+  width: 82px;
+  height: 82px;
+  margin-left: -41px;
+  margin-top: -41px;
+}
+@keyframes dtVfxFlash {
+  0%   { transform: scale(.45); opacity: .95; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+.dt-vfx-puff {
+  position: fixed;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 38% 36%,
+    rgba(255, 255, 255, .86) 0%,
+    rgba(228, 231, 235, .56) 52%,
+    rgba(190, 194, 200, 0) 100%
+  );
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: dtVfxPuff .52s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+html[data-page="dontoliver"][data-theme="dawn"] .dt-vfx-puff {
+  background: radial-gradient(circle at 38% 36%,
+    rgba(220, 238, 255, .56) 0%,
+    rgba(160, 195, 235, .24) 55%,
+    rgba(120, 150, 200, 0) 100%
+  );
+}
+@keyframes dtVfxPuff {
+  0%   { transform: translate(-50%, -50%) scale(.45); opacity: .88; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.95); opacity: 0; }
+}
+
+.dt-vfx-hover-wisp {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, .55) 0%, rgba(215, 218, 222, .18) 52%, transparent 74%);
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: dtVfxHoverWisp .38s ease-out forwards;
+}
+@keyframes dtVfxHoverWisp {
+  0%   { transform: scale(.5); opacity: .72; }
+  100% { transform: scale(2.15) translateY(-6px); opacity: 0; }
+}
+
+.dt-vfx-whoosh {
+  position: fixed;
+  left: -20vw;
+  width: 140vw;
+  height: 68px;
+  margin-top: -34px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(255, 255, 255, .42) 32%,
+    rgba(255, 255, 255, .74) 50%,
+    rgba(244, 208, 63, .18) 62%,
+    transparent 100%
+  );
+  filter: blur(12px);
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: dtVfxWhoosh .50s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+@keyframes dtVfxWhoosh {
+  0%   { transform: translateX(-48%) skewX(-18deg); opacity: 0; }
+  22%  { opacity: .85; }
+  100% { transform: translateX(48%) skewX(-18deg); opacity: 0; }
+}
+
+/* Tactile dontoliver.com softbox specular sheen + crisp recoil on touched controls */
+html[data-page="dontoliver"] .dt-btn,
+html[data-page="dontoliver"] .dt-filter-btn,
+html[data-page="dontoliver"] .dt-era-tab,
+html[data-page="dontoliver"] .dt-cart-pill,
+html[data-page="dontoliver"] .dt-dock__btn,
+html[data-page="dontoliver"] .dt-menu-pop__item,
+html[data-page="dontoliver"] .dt-ed-save,
+html[data-page="dontoliver"] .dt-ed-mini-btn {
+  position: relative;
+  overflow: hidden;
+}
+html[data-page="dontoliver"] .dt-btn::after,
+html[data-page="dontoliver"] .dt-filter-btn::after,
+html[data-page="dontoliver"] .dt-era-tab::after,
+html[data-page="dontoliver"] .dt-cart-pill::after,
+html[data-page="dontoliver"] .dt-dock__btn::after,
+html[data-page="dontoliver"] .dt-menu-pop__item::after,
+html[data-page="dontoliver"] .dt-ed-save::after,
+html[data-page="dontoliver"] .dt-ed-mini-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg,
+    transparent 20%,
+    rgba(255, 255, 255, .42) 48%,
+    rgba(244, 208, 63, .20) 56%,
+    transparent 78%
+  );
+  transform: translateX(-130%);
+  opacity: 0;
+}
+html[data-page="dontoliver"] .is-dt-sheen::after {
+  opacity: 1;
+  animation: dtBtnSheen .42s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+@keyframes dtBtnSheen {
+  0%   { transform: translateX(-125%); opacity: .95; }
+  100% { transform: translateX(125%); opacity: 0; }
+}
+html[data-page="dontoliver"] .is-dt-hit {
+  animation: dtBtnHit .24s cubic-bezier(.22, 1, .36, 1);
+}
+@keyframes dtBtnHit {
+  0%   { transform: scale(.965); }
+  55%  { transform: scale(1.018); }
+  100% { transform: scale(1); }
+}
+
+@media (max-width: 520px) {
+  .dt-nitro-word-fx__word {
+    font-size: clamp(2.4rem, 15.5vw, 4.4rem);
+    letter-spacing: .04em;
+  }
+  .dt-nitro-word-fx__pill {
+    font-size: 9px;
+    letter-spacing: .14em;
+    padding: 4px 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dt-nitro-word-fx__word span {
+    filter: none !important;
+    transform: none !important;
+    transition: opacity .15s ease !important;
+  }
+  .dt-nitro-word-fx.is-flash-hit .dt-nitro-word-fx__word,
+  .dt-nitro-word-fx.is-held .dt-nitro-word-fx__word,
+  html[data-page="dontoliver"] .is-dt-hit,
+  html[data-page="dontoliver"] .is-dt-sheen::after {
+    animation: none !important;
+  }
+}

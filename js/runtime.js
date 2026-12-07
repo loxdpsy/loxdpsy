@@ -430,12 +430,23 @@
     const smoke = byId('dt-smoke-canvas');
     const dock = byId('dt-dock');
     const pop = byId('dt-menu-pop');
+    const wordFx = byId('dt-nitro-word-fx');
+    const uiVfx = byId('dt-ui-vfx-layer');
     if (haz) {
       haz.hidden = !isDt;
       if (!isDt) haz.classList.remove('is-spraying');
     }
     if (dock) dock.hidden = !isDt;
     if (pop && !isDt) pop.hidden = true;
+    if (wordFx && !isDt) {
+      wordFx.hidden = true;
+      wordFx.classList.remove('is-open', 'is-word', 'is-flash-hit', 'is-held', 'is-leaving');
+    }
+    if (uiVfx) {
+      uiVfx.hidden = !isDt;
+      if (!isDt) uiVfx.innerHTML = '';
+    }
+    if (!isDt) root.classList.remove('dt-is-spraying');
     if (smoke) {
       smoke.hidden = !isDt;
       if (!isDt && smoke.getContext) {
