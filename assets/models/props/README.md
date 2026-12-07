@@ -1,21 +1,49 @@
-# Garage & route props (free GLB)
+# Garage & route props — vendored free GLB
 
-Drop **CC0 / CC-BY** `.glb` files here. Prefer hand-made packs, not AI assets.
+Every `.glb` in this folder is a hand-authored **CC0 / MIT** model, committed
+locally so the NITROUS garage never depends on a third-party CDN. Nothing here
+is copied from `dontoliver.com` (their meshes / audio / site code are
+proprietary and are **not** used).
 
-## Recommended downloads
+Catalog wiring lives in [`js/mg-nitrous-props.js`](../../js/mg-nitrous-props.js).
 
-| Pack | License | Use |
-|------|---------|-----|
-| [Kenney Furniture Kit](https://kenney.nl/assets/furniture-kit) | CC0 | chairs, tables, shelves |
-| [Kenney Nature Kit](https://kenney.nl/assets/nature-kit) | CC0 | trees along highway |
-| [Quaternius](https://quaternius.com) interiors / city | CC0 | studio props |
-| [Low Poly City Kit](https://github.com/kayquer/kit-cidade-lowpoly) | CC0 | buildings, cars, roads |
-| [Khronos Sample Models](https://github.com/KhronosGroup/glTF-Sample-Models) | sample | already loaded via CDN in `js/mg-nitrous-props.js` |
+## Files and credits
 
-## Naming (optional)
+| File | Model | Pack | Author | License |
+|------|-------|-------|--------|---------|
+| `chair.glb` | `Chair_1` | [Ultimate House Interior Pack](https://quaternius.com/packs/ultimatehomeinterior.html) | Quaternius | CC0-1.0 |
+| `table.glb` | `Table_RoundLarge` | Ultimate House Interior Pack | Quaternius | CC0-1.0 |
+| `plant.glb` | `Houseplant_2` | Ultimate House Interior Pack | Quaternius | CC0-1.0 |
+| `lamp.glb` | `Light_Floor1` | Ultimate House Interior Pack | Quaternius | CC0-1.0 |
+| `couch.glb` | `Couch_Large1` | Ultimate House Interior Pack | Quaternius | CC0-1.0 |
+| `shelf.glb` | `Shelf_1` | Ultimate House Interior Pack | Quaternius | CC0-1.0 |
+| `bookshelf.glb` | `Bookshelf` | Ultimate House Interior Pack | Quaternius | CC0-1.0 |
+| `building.glb` | `building-small-a` | [City Kit — Buildings](https://kenney.nl/assets/city-kit-buildings) sample from `KennneyNL/Starter-Kit-City-Builder` | Kenney | CC0-1.0 |
+| `trees.glb` | `grass-trees-tall` | City Kit sample (as above) | Kenney | CC0-1.0 |
+| `truck.glb` | `vehicle-truck-red` | [Racing Kit](https://kenney.nl/assets/racing-kit) sample from `KenneyNL/Starter-Kit-Racing` | Kenney | CC0-1.0 |
+| `Textures/colormap.png` | palette atlas | City Kit sample | Kenney | CC0-1.0 |
+| `Textures/colormap-racing.png` | palette atlas | Racing Kit sample | Kenney | CC0-1.0 |
 
-`chair.glb`, `speaker.glb`, `plant.glb`, `table.glb`, `tree.glb`, `building.glb`
+- Full legal text: [`LICENSE-cc0.txt`](LICENSE-cc0.txt) (CC0-1.0) and
+  [`LICENSE-kenney.txt`](LICENSE-kenney.txt) (MIT, as shipped with the Kenney
+  starter kits).
+- Quaternius and Kenney both release these packs as public domain; attribution
+  is optional and given here as a courtesy.
+- `js/mg-nitrous-props.js` will fall back to Khronos glTF Sample Models on a
+  CDN only if a local file is missing — the local files always win.
 
-The runtime catalog in `js/mg-nitrous-props.js` looks for these paths first, then falls back to Khronos CDN samples.
+## Notes
 
-**Do not** copy meshes from dontoliver.com — those are proprietary.
+- Kenney models keep their palette texture (`Textures/colormap*.png`), so the
+  two `Textures/` files must stay next to the `.glb` files. `truck.glb` was
+  repointed to `Textures/colormap-racing.png` because the Racing Kit ships a
+  different palette than the City Kit.
+- Hero car: [`../porsche-911.glb`](../porsche-911.glb) — Porsche 911 Carrera 4S
+  by Karol Miklas, CC-BY-SA-4.0 (see `../LICENSE-porsche-911.txt`). Not a prop;
+  never replace it with a scraped official model.
+
+## Want to add more?
+
+Drop a CC0 `.glb` here (keep it under ~150 KB), add a row to
+`__NITROUS_PROP_CATALOG` in `js/mg-nitrous-props.js`, and add a line to the
+table above.
