@@ -555,6 +555,21 @@
       if (mode === 'race') startRace(false);
       rafId = requestAnimationFrame(tick);
 
+      // Publish the handles p23..p26 need. They run AFTER p16 closes the IIFE,
+      // so the window is their only channel into the scene.
+      //
+      // This has to happen *inside* mount(). A near-identical block used to sit
+      // at the end of p22, outside the closure, where `threeKit` is not in
+      // scope at all: it published `null` on every load and silently disabled
+      // the whole new-asset layer (studio kit, route furniture, garage
+      // surfaces) in the browser, while the node harnesses kept passing because
+      // they inject those globals themselves.
+      try {
+        window.__NITROUS_THREE_KIT = (typeof threeKit !== 'undefined') ? threeKit : null;
+        window.__NITROUS_STAGE_LEN = (typeof STAGE_LEN !== 'undefined') ? STAGE_LEN : 1800;
+        window.__NITROUS_TOTAL_DIST = (typeof TOTAL_DIST !== 'undefined') ? TOTAL_DIST : 7200;
+      } catch (e) {}
+
       return {
         setMode(next) {
           if (next === 'race') {
@@ -581,6 +596,15 @@
         },
         destroy() {
           destroyed = true;
+          // The next mount builds a fresh scene; leaving these pointing at a
+          // dead one is how you get a studio kit parented to nothing.
+          try {
+            window.__NITROUS_THREE_KIT = null;
+            window.__nitrousGarage = null;
+            window.__nitrousRace = null;
+            window.__nitrousScene = null;
+            window.__nitrousPlayerRig = null;
+          } catch (e) {}
           cancelAnimationFrame(rafId);
           clearTimeout(lvBannerTimer);
           clearTimeout(songToastTimer);
