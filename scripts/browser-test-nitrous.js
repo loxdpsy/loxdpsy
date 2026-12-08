@@ -364,6 +364,31 @@ const CAPTURE_HELPER = `
       const len = Math.max(sx, sz);
       // Upright + plausible size: a real car is ~4.5 m long, 1.0-1.5 m tall,
       // and sits on the floor rather than floating or sinking.
+      const seat = await page.evaluate(() => {
+        const holder = window.__nitrousCarHolder;
+        const rig = window.__nitrousPlayerRig;
+        if (!holder || !rig) return null;
+        // Lowest point of each wheel, which is what should touch the road.
+        const wheels = [];
+        holder.traverse((o) => {
+          if (!o.userData || !o.userData.spinAxis) return;
+          let lo = Infinity;
+          o.updateMatrixWorld(true);
+          o.traverse((m) => {
+            if (!m.isMesh || !m.geometry || !m.geometry.attributes.position) return;
+            const p = m.geometry.attributes.position;
+            const e = m.matrixWorld.elements;
+            const step = Math.max(1, Math.floor(p.count / 500));
+            for (let i = 0; i < p.count; i += step) {
+              const wy = e[1] * p.getX(i) + e[5] * p.getY(i) + e[9] * p.getZ(i) + e[13];
+              if (wy < lo) lo = wy;
+            }
+          });
+          wheels.push({ name: o.name, lo: isFinite(lo) ? +lo.toFixed(3) : null });
+        });
+        return { rigY: +rig.position.y.toFixed(3), holderY: +holder.position.y.toFixed(3), wheels };
+      });
+      ann('notice', 'seat: ' + JSON.stringify(seat));
       check('car sits on the floor (no sinking / floating)',
         carInfo.minY > -0.06 && carInfo.minY < 0.35, 'minY = ' + carInfo.minY.toFixed(3));
       check('car is a plausible length', len > 3.4 && len < 5.6, len.toFixed(2) + ' m');
