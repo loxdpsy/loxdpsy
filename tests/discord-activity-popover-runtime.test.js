@@ -55,7 +55,15 @@ class MockNode extends EventTarget {
     this.attributes.delete(name);
     if (name === 'hidden') this.hidden = false;
   }
-  appendChild(child) { child.parentNode = this; this.children.push(child); return child; }
+  appendChild(child) {
+    if (child.parentNode && Array.isArray(child.parentNode.children)) {
+      const oldIndex = child.parentNode.children.indexOf(child);
+      if (oldIndex >= 0) child.parentNode.children.splice(oldIndex, 1);
+    }
+    child.parentNode = this;
+    this.children.push(child);
+    return child;
+  }
   replaceChildren(...children) {
     this.children.forEach((child) => { child.parentNode = null; });
     this.children = [];
@@ -92,6 +100,7 @@ function buildHarness() {
   headerTrigger.appendChild(new MockNode('i', { class: 'nav__discord-dot' }));
 
   const dialog = add('discord-activity-dialog', 'dialog');
+  const cursor = add('gi-page-cursor', 'div', { class: 'gi-ptr' });
   dialog.panel = new MockNode('section', { class: 'discord-dialog__panel' });
   dialog.appendChild(dialog.panel);
   add('discord-dialog-close', 'button');
@@ -124,6 +133,7 @@ function buildHarness() {
   document.documentElement = new MockNode('html');
   document.documentElement.setAttribute('data-page', 'genshin');
   document.body = new MockNode('body');
+  document.body.appendChild(cursor);
   document.getElementById = (id) => ids.get(id) || null;
   document.createElement = (tag) => new MockNode(tag);
   document.createTextNode = (text) => { const node = new MockNode('#text'); node.textContent = String(text); return node; };
@@ -204,6 +214,10 @@ test('the dialog follows the selected live activity and renders presence details
   assert.equal(ids.get('discord-dialog-activity-sub').textContent, 'Adventure Rank 60');
   assert.equal(ids.get('discord-dialog-devices').hidden, false);
   assert.equal(ids.get('discord-dialog-devices').children.length, 2);
+  assert.deepEqual(ids.get('discord-dialog-devices').children.map((node) => node.getAttribute('data-device')), ['desktop', 'web']);
+  assert.deepEqual(ids.get('discord-dialog-devices').children.map((node) => node.getAttribute('aria-label')), ['Active on Desktop', 'Active on Web']);
+  assert.equal(ids.get('discord-dialog-devices').children[0].getAttribute('role'), 'img');
+  assert.match(ids.get('discord-dialog-devices').children[0].innerHTML, /<svg/);
   assert.equal(ids.get('discord-dialog-custom-status').hidden, false);
   assert.match(ids.get('discord-dialog-custom-status').textContent, /Exploring Teyvat/);
   assert.equal(ids.get('discord-dialog-extras').hidden, false);
@@ -231,20 +245,24 @@ test('hover-like pointer events do not open the dialog; a click opens the modal'
   assert.equal(ids.get('discord-activity-dialog').getAttribute('data-open-mode'), 'modal');
 });
 
-test('the top-bar launcher opens the modal, reveals the native cursor, and restores focus on close', () => {
+test('the top-bar launcher keeps the themed cursor above the modal and restores it on close', () => {
   const { ids, headerTrigger, document } = buildHarness();
   const root = document.documentElement;
+  const dialog = ids.get('discord-activity-dialog');
+  const cursor = ids.get('gi-page-cursor');
 
   headerTrigger.dispatchEvent(new Event('click'));
-  assert.equal(ids.get('discord-activity-dialog').open, true);
-  assert.equal(ids.get('discord-activity-dialog').getAttribute('data-open-mode'), 'modal');
-  assert.equal(ids.get('discord-activity-dialog').getAttribute('aria-modal'), 'true');
+  assert.equal(dialog.open, true);
+  assert.equal(dialog.getAttribute('data-open-mode'), 'modal');
+  assert.equal(dialog.getAttribute('aria-modal'), 'true');
   assert.equal(headerTrigger.getAttribute('aria-expanded'), 'true');
   assert.equal(root.classList.contains('discord-activity-open'), true);
+  assert.equal(cursor.parentNode, dialog, 'the cursor is reparented into the modal top layer');
   ids.get('discord-dialog-close').dispatchEvent(new Event('click'));
-  assert.equal(ids.get('discord-activity-dialog').open, false);
+  assert.equal(dialog.open, false);
   assert.equal(headerTrigger.getAttribute('aria-expanded'), 'false');
   assert.equal(root.classList.contains('discord-activity-open'), false);
+  assert.equal(cursor.parentNode, document.body, 'the cursor returns to its page layer after close');
   assert.equal(headerTrigger.focused, true);
 });
 

@@ -2127,8 +2127,11 @@
       if (page === 'dontoliver' && typeof window.__giPlayDonToliverLoader === 'function') return window.__giPlayDonToliverLoader(null);
       if (page === 'skirk' && typeof window.__giPlaySkirkRift === 'function') return window.__giPlaySkirkRift(null);
       if (page === 'etherealmber' && typeof window.__giPlayAtlasLoader === 'function') return window.__giPlayAtlasLoader('ETHEREALMBER · ATLAS COMMERCE', null);
+      if (typeof window.__giReplayPaimonLoader === 'function') {
+        return window.__giReplayPaimonLoader();
+      }
       if (typeof GenshinSFX !== 'undefined' && GenshinSFX.enter) GenshinSFX.enter();
-      playPaimonVoice('random', { showToast: true, forceToast: true });
+      playPaimonVoice('greet', { showToast: true, forceToast: true });
     });
   }
 
@@ -9563,6 +9566,9 @@
         } else if (document.documentElement) {
           document.documentElement.setAttribute('data-page', target);
         }
+        if (target !== 'genshin' && typeof window.__giStopPaimonLoader === 'function') {
+          try { window.__giStopPaimonLoader({ preserveRootLoading: Boolean(suppressTabSfx) }); } catch {}
+        }
         const showSet = new Set(PAGE_SECTIONS[target]);
         const allIds = [...new Set(Object.values(PAGE_SECTIONS).flat())];
         allIds.forEach((id) => {
@@ -9614,8 +9620,12 @@
         }
       };
 
-      // 4 distinct desktop-only page-switch loading screens (zero cross-brand mixing!)
+      // Route into Genshin through Paimon's shared return transition; other pages keep their own loaders.
       if (opts.sfx && !opts.skipTransition && !opts.instant && target !== prevPage) {
+        if (target === 'genshin' && typeof window.__giPlayPaimonTransition === 'function') {
+          const started = window.__giPlayPaimonTransition(() => commitSwitch(true));
+          if (started) return;
+        }
         if (target === 'skirk' && typeof window.__giPlaySkirkRift === 'function') {
           const started = window.__giPlaySkirkRift(() => commitSwitch(true));
           if (started) return;
@@ -12443,7 +12453,7 @@
   if (typeof CONFIG === 'object' && CONFIG) CONFIG.discordRpc = DISCORD_RPC_CONFIG;
 
   function setupDiscordRpc() {
-    const card = $('gi-rpc-card');
+    const card = $('gi-rpc-card') || $('discord-dialog-profile-card');
     const cfg = DISCORD_RPC_CONFIG;
     const activityHistoryApi = window.LoxdpsyDiscordActivityHistory;
     const activityHistoryClient = activityHistoryApi && typeof activityHistoryApi.create === 'function'
@@ -12452,7 +12462,7 @@
     const wsPill = $('gi-rpc-ws-pill');
     const wsLabel = $('gi-rpc-ws-label');
     const mainAva = $('gi-rpc-main-avatar');
-    const dcAva = $('gi-rpc-dc-avatar');
+    const dcAva = $('gi-rpc-dc-avatar') || $('discord-dialog-avatar');
     const statusDot = $('gi-rpc-status-dot');
     const statusTxt = $('gi-rpc-status-txt');
     const userEl = $('gi-rpc-username');
@@ -12460,18 +12470,18 @@
     const clanWrap = $('gi-rpc-clan');
     const clanImg = $('gi-rpc-clan-img');
     const clanTag = $('gi-rpc-clan-tag');
-    const devEl = $('gi-rpc-devices');
+    const devEl = $('gi-rpc-devices') || $('discord-dialog-devices');
     const eqEl = $('gi-rpc-eq');
-    const actTypeEl = $('gi-rpc-act-type');
-    const actTitleEl = $('gi-rpc-act-title');
-    const actSubEl = $('gi-rpc-act-sub');
-    const artWrap = $('gi-rpc-art-wrap');
-    const artImg = $('gi-rpc-art');
-    const progWrap = $('gi-rpc-progress');
-    const tCurEl = $('gi-rpc-t-cur');
-    const tEndEl = $('gi-rpc-t-end');
-    const barFill = $('gi-rpc-bar-fill');
-    const elapsedEl = $('gi-rpc-elapsed');
+    const actTypeEl = $('gi-rpc-act-type') || $('discord-dialog-activity-type');
+    const actTitleEl = $('gi-rpc-act-title') || $('discord-dialog-activity-title');
+    const actSubEl = $('gi-rpc-act-sub') || $('discord-dialog-activity-sub');
+    const artWrap = $('gi-rpc-art-wrap') || $('discord-dialog-art-wrap');
+    const artImg = $('gi-rpc-art') || $('discord-dialog-art');
+    const progWrap = $('gi-rpc-progress') || $('discord-dialog-primary-progress');
+    const tCurEl = $('gi-rpc-t-cur') || $('discord-dialog-progress-current');
+    const tEndEl = $('gi-rpc-t-end') || $('discord-dialog-progress-total');
+    const barFill = $('gi-rpc-bar-fill') || $('discord-dialog-progress-fill');
+    const elapsedEl = $('gi-rpc-elapsed') || $('discord-dialog-primary-time');
     const noteEl = $('gi-rpc-note');
     const copyBtn = $('gi-rpc-copy-user');
 
@@ -12613,7 +12623,7 @@
     const artSmImg = $('gi-rpc-art-sm');
     const dcDecoImg = $('gi-rpc-dc-deco');
     const badgesEl = $('gi-rpc-badges');
-    const displayEl = $('gi-rpc-display');
+    const displayEl = $('gi-rpc-display') || $('discord-dialog-title');
     const locEl = $('gi-rpc-location');
     const localTimeEl = $('gi-rpc-local-time');
     const noteTextEl = $('gi-rpc-note-text');

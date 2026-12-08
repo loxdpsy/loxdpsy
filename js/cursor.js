@@ -13,6 +13,10 @@
       wrap.innerHTML = '<div class="gi-ptr__ring" id="gi-ptr-ring"></div><div class="gi-ptr__core" id="gi-ptr-core"></div><div class="gi-ptr__burst" id="gi-ptr-burst"></div>';
       document.body.appendChild(wrap);
     }
+    const dialog = document.getElementById('discord-activity-dialog');
+    if (wrap && root.classList.contains('discord-activity-open') && dialog && !dialog.contains(wrap)) {
+      dialog.appendChild(wrap);
+    }
     return {
       wrap,
       core: document.getElementById('gi-ptr-core'),

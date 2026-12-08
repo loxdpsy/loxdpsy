@@ -10,6 +10,7 @@ const baseCss = fs.readFileSync(path.join(root, 'css', 'base.css'), 'utf8');
 const genshinCss = fs.readFileSync(path.join(root, 'css', 'genshin.css'), 'utf8');
 const fxCss = fs.readFileSync(path.join(root, 'css', 'fx.css'), 'utf8');
 const popover = fs.readFileSync(path.join(root, 'js', 'discord-activity-popover.js'), 'utf8');
+const paimonLoader = fs.readFileSync(path.join(root, 'js', 'paimon-loader.js'), 'utf8');
 const core = fs.readFileSync(path.join(root, 'js', 'core.js'), 'utf8');
 
 test('Genshin hero copy stays local while all shared page tabs remain intact', () => {
@@ -26,17 +27,36 @@ test('Genshin hero copy stays local while all shared page tabs remain intact', (
   for (const page of ['GENSHIN', 'SKIRK', 'ASTA', 'DON TOLIVER', 'ETHEREALMBER']) assert.match(tabs, new RegExp(page));
 });
 
-test('global Discord activity dialog replaces the embedded Genshin card and keeps history collapsed', () => {
-  assert.doesNotMatch(html, /id="gi-rpc-card"|id="gi-rpc-socials"|id="gi-rpc-bio"|id="gi-rpc-views-count"/);
+test('global Discord dialog restores the former profile details beside the live activity and keeps history collapsed', () => {
+  const dialogStart = html.indexOf('<dialog class="discord-activity-dialog" id="discord-activity-dialog"');
+  const dialogEnd = html.indexOf('</dialog>', dialogStart);
+  const dialog = html.slice(dialogStart, dialogEnd);
+
+  assert.doesNotMatch(html, /id="gi-rpc-card"/);
   assert.match(html, /id="discord-activity-trigger"[^>]*aria-haspopup="dialog"/);
-  assert.match(html, /<dialog class="discord-activity-dialog" id="discord-activity-dialog"/);
-  assert.match(html, /id="discord-dialog-devices"/);
-  assert.match(html, /id="discord-dialog-custom-status"/);
-  assert.match(html, /id="discord-dialog-activities"/);
-  assert.match(html, /id="discord-dialog-primary-progress"/);
-  assert.match(html, /<details class="discord-dialog__history gi-rpc__history" id="gi-rpc-history">\s*<summary>/);
-  assert.doesNotMatch(html.match(/<details class="discord-dialog__history[\s\S]*?<\/details>/)[0], /\sopen(?:\s|>)/);
+  assert.match(html, /id="discord-activity-trigger"[^>]*aria-controls="discord-activity-dialog"/);
+  assert.match(dialog, /class="discord-dialog__panel gi-rpc"/);
+  for (const id of [
+    'discord-dialog-profile-card', 'discord-dialog-title', 'gi-rpc-main-avatar', 'gi-rpc-bio', 'gi-rpc-local-time',
+    'gi-rpc-views-count', 'gi-rpc-socials', 'gi-rpc-ws-pill', 'gi-rpc-status-dot',
+    'discord-dialog-avatar', 'discord-dialog-devices', 'discord-dialog-custom-status',
+    'discord-dialog-activities', 'discord-dialog-primary-progress'
+  ]) assert.match(dialog, new RegExp(`id="${id}"`), `${id} stays in the shared dialog`);
+  assert.match(dialog, /aria-label="Discord profile"/);
+  assert.match(dialog, /aria-label="Live Discord activity"/);
+  assert.match(dialog, /<details class="discord-dialog__history gi-rpc__history" id="gi-rpc-history">\s*<summary>/);
+  assert.doesNotMatch(dialog.match(/<details class="discord-dialog__history[\s\S]*?<\/details>/)[0], /\sopen(?:\s|>)/);
   assert.doesNotMatch(html, /discord-dialog-history-toggle|discord-dialog-full-card/);
+
+  assert.match(core, /const card = \$\('gi-rpc-card'\) \|\| \$\('discord-dialog-profile-card'\)/);
+  assert.match(core, /const dcAva = \$\('gi-rpc-dc-avatar'\) \|\| \$\('discord-dialog-avatar'\)/);
+  assert.match(core, /const devEl = \$\('gi-rpc-devices'\) \|\| \$\('discord-dialog-devices'\)/);
+  assert.match(core, /const actTitleEl = \$\('gi-rpc-act-title'\) \|\| \$\('discord-dialog-activity-title'\)/);
+  assert.match(core, /const displayEl = \$\('gi-rpc-display'\) \|\| \$\('discord-dialog-title'\)/);
+  assert.match(popover, /window\.addEventListener\('loxdpsy:discord-presence', acceptPresence\)/);
+  const dialogStyles = refinements.slice(refinements.indexOf('/* Restored RPC profile, paired'));
+  assert.match(dialogStyles, /\.discord-dialog__layout\s*\{[\s\S]*?grid-template-columns: minmax\(0, \.88fr\) 14px minmax\(0, 1\.12fr\)/);
+  assert.match(dialogStyles, /@media \(max-width: 820px\)[\s\S]*?\.discord-dialog__layout\s*\{[\s\S]*?grid-template-columns: minmax\(0, 1fr\)/);
 });
 
 test('the Genshin-only navigation rail is removed while shared page tabs remain', () => {
@@ -108,9 +128,22 @@ test('Discord dialog is click/tap-only and has no legacy hover, pinned, or full-
   assert.match(popover, /event\.target === dialog/);
 });
 
+test('Discord dialog follows each page theme and keeps the active themed cursor in the top layer', () => {
+  for (const page of ['skirk', 'asta', 'dontoliver', 'etherealmber']) {
+    assert.match(refinements, new RegExp(`html\\[data-page="${page}"\\]`), `${page} has its own activity palette`);
+  }
+  assert.match(refinements, /\.discord-dialog__panel\.gi-rpc\s*\{[\s\S]*?background: var\(--activity-surface\) !important/);
+  assert.match(refinements, /\.discord-dialog__layout \.gi-rpc__presence\s*\{[\s\S]*?color-mix\(in srgb, var\(--activity-surface\)/);
+  assert.match(refinements, /\.discord-activity-dialog\[open\] > #gi-page-cursor/);
+  assert.match(popover, /dialog\.appendChild\(cursor\)/);
+  assert.match(popover, /document\.body\.appendChild\(cursor\)/);
+  assert.doesNotMatch(refinements, /html\.discord-activity-open #gi-page-cursor\s*\{[\s\S]*?display: none/);
+  assert.doesNotMatch(refinements, /discord-activity-open body \*[^\{]*\{\s*cursor: auto !important/);
+});
+
 test('Discord presence and activity history run without the removed live card', () => {
   const history = fs.readFileSync(path.join(root, 'js', 'discord-activity-history.js'), 'utf8');
-  assert.match(core, /function setupDiscordRpc\(\) \{[\s\S]*?const card = \$\('gi-rpc-card'\);[\s\S]*?const activityHistoryClient/);
+  assert.match(core, /function setupDiscordRpc\(\) \{[\s\S]*?const card = \$\('gi-rpc-card'\) \|\| \$\('discord-dialog-profile-card'\);[\s\S]*?const activityHistoryClient/);
   assert.doesNotMatch(core, /function setupDiscordRpc\(\) \{\s*const card = \$\('gi-rpc-card'\);\s*if \(!card\) return/);
   assert.match(core, /if \(card\) card\.setAttribute\('data-status'/);
   assert.match(core, /publishDiscordPresenceSnapshot\(d\)/);
@@ -120,12 +153,13 @@ test('Discord presence and activity history run without the removed live card', 
   assert.match(history, /if \(detailsEl\.open[\s\S]*?load\(\)/);
 });
 
-test('Asta Unite artwork and merge interaction remain unchanged by the shared-control refinements', () => {
+test('Asta visual switcher removes the Unite merge pill and its dedicated stage', () => {
   const asta = fs.readFileSync(path.join(root, 'js', 'asta.js'), 'utf8');
-  assert.match(html, /id="bc-unite-merge-btn"[^>]*data-bc-vis="unite"/);
-  assert.match(html, /id="bc-unite-stage"/);
-  assert.match(asta, /function triggerUniteMerge\(\)/);
-  assert.match(asta, /triggerUniteMerge,/);
+  assert.doesNotMatch(html, /bc-unite-pill|bc-unite-merge-btn|bc-unite-stage/);
+  assert.doesNotMatch(asta, /triggerUniteMerge|bc-unite-merge-btn|bc-unite-stage/);
+  assert.match(html, /data-bc-vis="asta"/);
+  assert.match(html, /data-bc-vis="liebe"/);
+  assert.match(asta, /document\.querySelectorAll\('\.bc-vis-dot\[data-bc-vis\]'\)/);
   assert.match(asta, /function selectVisual\(key\)/);
 });
 
@@ -141,8 +175,12 @@ test('intro replay keeps each page loader and mobile shortcut on the shared acti
     assert.match(core, new RegExp(`page === '${page}'[\\s\\S]*?window\\.${hook}`));
     assert.match(fs.readFileSync(path.join(root, file), 'utf8'), new RegExp(`window\\.${hook} =`));
   }
-  assert.match(core, /GenshinSFX\.enter\(\)/);
-  assert.match(core, /playPaimonVoice\('random'/);
+  assert.match(html, /js\/paimon-loader\.js\?v=1/);
+  assert.match(html, /if \(page === 'genshin' && !reduceMotion\) root\.classList\.add\('is-loading'\)/);
+  assert.match(core, /return window\.__giReplayPaimonLoader\(\)/);
+  assert.match(core, /target === 'genshin'[\s\S]*?window\.__giPlayPaimonTransition/);
+  assert.match(paimonLoader, /window\.__giReplayPaimonLoader = replayLoader/);
+  assert.match(paimonLoader, /root\.classList\.contains\('is-loading'\)[\s\S]*?startLoader\(\)/);
   assert.match(runtime, /deskIntro && deskIntro\.click\) deskIntro\.click\(\)/);
 });
 
@@ -171,15 +209,29 @@ test('Genshin clock readouts stay separated and shared labels have room to wrap'
   assert.match(refinements, /@media \(min-width:\s*1200px\)[\s\S]*?\.hero__crest \.tclock__wheel/);
 });
 
-test('custom cursor stays visible generally but yields to the Discord popup native cursor', () => {
+test('custom cursor stays visible and is reparented into the Discord modal top layer', () => {
   assert.match(html, /id="gi-page-cursor"/);
   assert.match(refinements, /#gi-page-cursor\.gi-ptr\.is-visible\s*\{[\s\S]*?opacity:\s*1 !important/);
   assert.match(popover, /setDialogCursorMode\(true\)/);
   assert.match(popover, /setDialogCursorMode\(false\)/);
-  assert.match(refinements, /html\.discord-activity-open #gi-page-cursor\s*\{[\s\S]*?display: none !important/);
-  assert.match(refinements, /html\.discord-activity-open body \*,[\s\S]*?cursor: auto !important/);
+  assert.match(popover, /dialog\.appendChild\(cursor\)/);
+  assert.match(popover, /document\.body\.appendChild\(cursor\)/);
+  assert.match(refinements, /\.discord-activity-dialog\[open\] > #gi-page-cursor/);
+  assert.match(fs.readFileSync(path.join(root, 'js', 'cursor.js'), 'utf8'), /dialog\.appendChild\(wrap\)/);
+  assert.doesNotMatch(refinements, /html\.discord-activity-open #gi-page-cursor\s*\{[\s\S]*?display: none !important/);
+  assert.doesNotMatch(refinements, /html\.discord-activity-open body \*,[\s\S]*?cursor: auto !important/);
   assert.match(refinements, /\.discord-dialog__activity-list\s*\{[\s\S]*?max-height: none !important;[\s\S]*?overflow: visible !important/);
   assert.match(fs.readFileSync(path.join(root, 'js', 'cursor.js'), 'utf8'), /root\.classList\.add\('gi-ptr-live'\)/);
+});
+
+test('compact desktop header retains a compact Discord launcher without clipping live activity text', () => {
+  const compact = refinements.slice(refinements.lastIndexOf('/* Compact desktop topbar:'));
+  assert.match(compact, /\.nav__page-tabs\s*\{[\s\S]*?width: 0 !important;[\s\S]*?max-width: 0 !important/);
+  assert.match(compact, /\.burger\s*\{\s*display: none !important/);
+  assert.match(compact, /\.nav__discord-btn\.has-activity\s*\{[\s\S]*?width: 34px !important;[\s\S]*?max-width: 34px !important;[\s\S]*?flex: 0 0 34px !important/);
+  assert.match(compact, /\.nav__discord-btn\.has-activity \.nav__discord-activity\s*\{\s*display: none !important/);
+  assert.match(compact, /\.nav__discord-dot\s*\{[\s\S]*?position: absolute !important/);
+  assert.match(popover, /node\.classList\.toggle\('has-activity', Boolean\(statusAndActivity\)\)/);
 });
 
 test('compact topbar initializes at restored scroll and Don Toliver footer/legal contrast is improved', () => {

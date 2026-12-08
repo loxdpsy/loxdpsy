@@ -58,7 +58,17 @@
 
   function setDialogCursorMode(active) {
     const root = document.documentElement;
-    if (root && root.classList) root.classList.toggle('discord-activity-open', Boolean(active));
+    const cursor = document.getElementById('gi-page-cursor');
+    const enabled = Boolean(active);
+    if (root && root.classList) root.classList.toggle('discord-activity-open', enabled);
+    if (!cursor) return;
+    if (enabled && !dialog.contains(cursor)) {
+      // Native modal dialogs occupy the top layer; moving the themed cursor inside
+      // keeps it above the panel instead of leaving it underneath the backdrop.
+      dialog.appendChild(cursor);
+    } else if (!enabled && cursor.parentNode === dialog && document.body) {
+      document.body.appendChild(cursor);
+    }
   }
 
   function cleanHttpsUrl(value) {
@@ -129,12 +139,27 @@
   function renderDevices(devices) {
     if (!fields.devices) return;
     const names = Array.isArray(devices) ? devices.filter(Boolean).map(String) : [];
+    const deviceIcons = {
+      desktop: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A1.5 1.5 0 0 1 3.5 1h9A1.5 1.5 0 0 1 14 2.5v7A1.5 1.5 0 0 1 12.5 11H9.2l.6 1.8h1.4a.6.6 0 1 1 0 1.2H4.8a.6.6 0 1 1 0-1.2h1.4l.6-1.8H3.5A1.5 1.5 0 0 1 2 9.5v-7Zm1.5 0v7h9v-7h-9Z"/></svg>',
+      mobile: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1.2A1.5 1.5 0 0 0 3.5 2.7v10.6A1.5 1.5 0 0 0 5 14.8h6a1.5 1.5 0 0 0 1.5-1.5V2.7A1.5 1.5 0 0 0 11 1.2H5Zm0 1.5h6v8.8H5V2.7Zm3 10.7a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Z"/></svg>',
+      web: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm4.9 6h-2.1a11 11 0 0 0-.9-3.5A5.5 5.5 0 0 1 12.9 7ZM8 2.6c.7.9 1.3 2.5 1.5 4.4h-3c.2-1.9.8-3.5 1.5-4.4ZM6.1 3.5A11 11 0 0 0 5.2 7H3.1a5.5 5.5 0 0 1 3-3.5ZM3.1 9h2.1c.2 1.3.5 2.5.9 3.5A5.5 5.5 0 0 1 3.1 9ZM8 13.4c-.7-.9-1.3-2.5-1.5-4.4h3c-.2 1.9-.8 3.5-1.5 4.4Zm1.9-.9c.4-1 .7-2.2.9-3.5h2.1a5.5 5.5 0 0 1-3 3.5Z"/></svg>'
+    };
     fields.devices.replaceChildren();
     fields.devices.hidden = names.length === 0;
     names.forEach((name) => {
+      const deviceKey = name.toLowerCase();
+      const label = 'Active on ' + name;
       const chip = document.createElement('span');
       chip.className = 'discord-dialog__device';
-      chip.textContent = name;
+      chip.setAttribute('data-device', deviceKey);
+      chip.setAttribute('role', 'img');
+      chip.setAttribute('aria-label', label);
+      chip.title = label;
+      if (deviceIcons[deviceKey]) chip.innerHTML = deviceIcons[deviceKey];
+      const screenReaderLabel = document.createElement('span');
+      screenReaderLabel.className = 'sr-only';
+      screenReaderLabel.textContent = name;
+      chip.appendChild(screenReaderLabel);
       fields.devices.appendChild(chip);
     });
   }

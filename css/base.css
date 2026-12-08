@@ -1112,6 +1112,138 @@ a.stack-item:hover{border-color:var(--border-gold);background:var(--surface-hove
 }
 .toast.is-shown{opacity:1;transform:translate(-50%, 0)}
 
+/* Official Pure-White Genshin Impact Loading Screen + Tap to Continue */
+.paimon-loader{
+  position:fixed;inset:0;z-index:260;display:none;flex-direction:column;
+  align-items:center;justify-content:center;gap:16px;padding:28px 24px 64px;
+  background:radial-gradient(circle at 50% 42%, #ffffff 0%, #fcfbf8 60%, #f3efe6 100%);
+  color:#4f4c46;cursor:default;user-select:none;
+  opacity:1;transition:opacity .5s cubic-bezier(.22,1,.36,1), visibility .5s ease, transform .5s ease;
+}
+.paimon-loader::before{
+  content:'';position:absolute;inset:16px;pointer-events:none;
+  border:1px solid rgba(196,174,132,.36);border-radius:8px;
+}
+.paimon-loader::after{
+  content:'';position:absolute;inset:22px;pointer-events:none;
+  border:1px solid rgba(196,174,132,.18);border-radius:5px;
+}
+.paimon-loader.is-ready{cursor:pointer}
+html.js.is-loading .paimon-loader,.paimon-loader.is-leaving{display:flex}
+.paimon-loader.is-leaving{opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.024)}
+.paimon-loader__stage{
+  position:relative;display:grid;place-items:center;width:244px;height:244px;margin-bottom:2px;
+}
+.paimon-loader__ring{
+  position:absolute;inset:8px;border-radius:50%;
+  border:1px solid rgba(198,176,134,.44);animation:giRingSpin 26s linear infinite;pointer-events:none;
+}
+.paimon-loader__ring::before,.paimon-loader__ring::after{
+  content:'';position:absolute;width:7px;height:7px;background:#c9b180;
+  transform:rotate(45deg);left:50%;margin-left:-3.5px;
+}
+.paimon-loader__ring::before{top:-4px}
+.paimon-loader__ring::after{bottom:-4px}
+.paimon-loader__ring--inner{
+  inset:24px;border-style:dashed;border-color:rgba(198,176,134,.3);
+  animation:giRingSpinRev 34s linear infinite;
+}
+@keyframes giRingSpin{to{transform:rotate(360deg)}}
+@keyframes giRingSpinRev{to{transform:rotate(-360deg)}}
+.paimon-loader__glow{
+  position:absolute;inset:32px;border-radius:50%;
+  background:radial-gradient(circle, rgba(218,197,154,.3) 0%, rgba(255,255,255,0) 70%);
+  pointer-events:none;
+}
+.paimon-loader__img{
+  position:relative;z-index:2;width:192px;height:192px;object-fit:contain;
+  filter:drop-shadow(0 16px 24px rgba(102,91,70,.16));
+  animation:paimonBob 2.2s ease-in-out infinite;
+}
+@media (max-width:520px){
+  .paimon-loader__stage{width:196px;height:196px}
+  .paimon-loader__img{width:154px;height:154px}
+}
+@keyframes paimonBob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.018)}}
+.paimon-loader__brand{
+  font-family:var(--serif);font-size:clamp(13px,1.5vw,16.5px);font-weight:700;
+  letter-spacing:.26em;text-transform:uppercase;color:#625c52;white-space:nowrap;
+}
+/* Official 7-element progressive fill row */
+.paimon-elements{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  gap:clamp(14px,2.4vw,24px);margin-top:4px;padding:6px 12px;
+}
+.paimon-el-wrap{
+  position:relative;width:clamp(28px,3.8vw,38px);height:clamp(28px,3.8vw,38px);
+  display:grid;place-items:center;transition:transform .28s cubic-bezier(.22,1,.36,1);
+}
+.paimon-el-wrap svg{width:100%;height:100%;display:block}
+.paimon-el-base{color:#e6e2d9}
+.paimon-el-fill{
+  position:absolute;inset:0;color:#666158;
+  clip-path:inset(0 100% 0 0);transition:clip-path .14s linear, color .24s ease;
+}
+.paimon-el-wrap.is-lit .paimon-el-fill{clip-path:inset(0 0% 0 0)}
+.paimon-el-wrap.is-active{transform:scale(1.1)}
+.paimon-loader.is-ready .paimon-el-wrap.is-lit .paimon-el-fill{color:#8c7449}
+.paimon-loader.is-ready .paimon-el-wrap{animation:giElemPulse 2.4s ease-in-out infinite}
+.paimon-loader.is-ready .paimon-el-wrap:nth-child(2){animation-delay:.12s}
+.paimon-loader.is-ready .paimon-el-wrap:nth-child(3){animation-delay:.24s}
+.paimon-loader.is-ready .paimon-el-wrap:nth-child(4){animation-delay:.36s}
+.paimon-loader.is-ready .paimon-el-wrap:nth-child(5){animation-delay:.48s}
+.paimon-loader.is-ready .paimon-el-wrap:nth-child(6){animation-delay:.6s}
+.paimon-loader.is-ready .paimon-el-wrap:nth-child(7){animation-delay:.72s}
+@keyframes giElemPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.paimon-bar{width:min(360px, 82vw);height:2px;border-radius:999px;background:#e8e3d8;overflow:hidden}
+.paimon-bar__fill{width:0%;height:100%;background:linear-gradient(90deg, #b89f6f 0%, #666158 100%);transition:width .1s linear}
+.paimon-loader__meta{
+  display:flex;align-items:center;justify-content:space-between;
+  width:min(360px, 82vw);margin-top:-10px;font-size:11.5px;color:#8c8578;letter-spacing:.03em;
+}
+.paimon-loader__pct{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:700;color:#7a6a4b}
+.paimon-loader__lore{
+  position:absolute;bottom:24px;left:50%;transform:translateX(-50%);
+  width:min(680px, 90vw);text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;
+}
+.paimon-loader__lore-title{
+  font-family:var(--serif);font-size:13.5px;font-weight:700;color:#5a544a;letter-spacing:.05em;white-space:nowrap;
+}
+.paimon-loader__lore-text{font-size:12px;line-height:1.45;color:#8a8376;max-width:62ch}
+.paimon-tap{
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  margin-top:6px;opacity:0;transform:translateY(10px);pointer-events:none;
+  transition:opacity .42s ease, transform .42s cubic-bezier(.22,1,.36,1);
+}
+.paimon-loader.is-ready .paimon-tap{opacity:1;transform:translateY(0);pointer-events:auto}
+.paimon-tap__btn{
+  display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0 34px;border-radius:999px;
+  border:1.5px solid #c7b081;background:linear-gradient(180deg, #fffdf9 0%, #f1eadc 100%);
+  color:#3c372f;font-family:var(--serif);font-size:15.5px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;cursor:pointer;
+  box-shadow:0 8px 24px rgba(132,110,68,.16), inset 0 0 0 2px #ffffff;
+  animation:giTapBreath 2s ease-in-out infinite;
+  transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.paimon-tap__btn:hover{
+  transform:translateY(-2px) scale(1.02);border-color:#9e824c;
+  box-shadow:0 12px 28px rgba(132,110,68,.26), inset 0 0 0 2px #ffffff;
+}
+.paimon-tap__diamond{width:7px;height:7px;background:#b99c62;transform:rotate(45deg);flex:none}
+@keyframes giTapBreath{0%,100%{opacity:1}50%{opacity:.76}}
+.paimon-tap__hint{font-size:11px;color:#938b7d;letter-spacing:.04em;white-space:nowrap}
+.paimon-loader__skip{
+  position:absolute;top:28px;right:28px;z-index:4;min-height:30px;padding:0 14px;
+  border:1px solid #d9d0be;border-radius:999px;background:rgba(255,255,255,.88);
+  color:#746c5f;font-size:11.5px;font-weight:600;white-space:nowrap;cursor:pointer;
+  transition:border-color .16s ease, color .16s ease, background .16s ease;
+}
+.paimon-loader__skip:hover{border-color:#a88f5d;background:#f7f2e7;color:#3d372e}
+.paimon-loader__ver{
+  position:absolute;top:33px;left:30px;z-index:4;
+  font-family:var(--mono);font-size:10.5px;color:#9b9384;letter-spacing:.05em;white-space:nowrap;
+}
+
 @keyframes giRingSpin{to{transform:rotate(360deg)}}
 
 /* ==========================================================================
