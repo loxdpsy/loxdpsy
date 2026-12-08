@@ -525,73 +525,121 @@
   // the mean height of the front half against the back half. A car's cabin and
   // rear bodywork are taller than its nose, so the taller end is the back.
   // Returns true when the nose currently points +Z (i.e. needs a half-turn).
+  /* ── GLB LOADER ───────────────────────────────────────────────────────────
+   * Every uploaded .glb that the user cares about is Draco-compressed
+   * (`gasstation`, `skyscrapers`, `porsche-911`), and glTF requires
+   * KHR_draco_mesh_compression to be honoured. A bare GLTFLoader throws
+   *
+   *     THREE.GLTFLoader: No DRACOLoader instance provided.
+   *
+   * on the first Draco primitive, so those files never appeared at all —
+   * the service station, the skyscrapers and the 911 were all silently dead.
+   * Only the hero-car loader ever attached a decoder; everything else used a
+   * bare loader.
+   *
+   * One factory now, used by every loader in the mode. If three.js was built
+   * without a DRACOLoader we still return a loader: a Draco file will fail, but
+   * an uncompressed one keeps working.
+   */
+  function makeGltfLoader(kit) {
+    if (!kit || !kit.GLTFLoader) return null;
+    const loader = new kit.GLTFLoader();
+    if (kit.DRACOLoader) {
+      try {
+        const draco = new kit.DRACOLoader();
+        // The decoder ships with the site, so nothing is fetched from a CDN.
+        draco.setDecoderPath(new URL('assets/models/draco/', document.baseURI || window.location.href).href);
+        if (draco.setDecoderConfig) draco.setDecoderConfig({ type: 'wasm' });
+        loader.setDRACOLoader(draco);
+        loader.userData = { draco: true, path: 'assets/models/draco/' };
+      } catch (err) {
+        console.warn('[nitrous] DRACOLoader unavailable, compressed GLBs will be skipped:', err && err.message);
+      }
+    }
+    return loader;
+  }
+
+  if (typeof window !== 'undefined') window.__NITROUS_MAKE_LOADER = makeGltfLoader;
+
+  /* Which way does the car face?
+   *
+   * Returns true when the nose is at +Z. The race runs toward -Z, so p11 turns
+   * the holder by PI when this is true.
+   *
+   * The two vendored cars point OPPOSITE ways, and getting it wrong makes the
+   * car drive backwards — the road appears to rush past the windscreen. There
+   * are three independent measurements for each:
+   *
+   *   porsche_919_hybrid_evo.glb  NOSE AT -Z
+   *     - rear wing: z +1.0..+2.6, y 0.4..1.08, spans the full 1.87 m width
+   *     - tail-light materials (.119/.121/.122, orange + red) sit at
+   *       z -2.27..-2.15, y 0.35..0.40 — at the -Z end, by the diffuser
+   *     - the nose end is only 0.51..0.69 m tall; the +Z end is 1.08 m
+   *
+   *   porsche-911.glb             NOSE AT +Z
+   *     - windscreen z +0.22..+0.88, rear window z -0.92..-1.58
+   *     - door mirrors z +0.40..+0.91, which sit beside the A-pillar
+   *     - the model is authored Z-up; GLTFLoader applies the -90 deg X
+   *       correction, which also turns Z into Y, so read the AUTHORED axes
+   *
+   * Known files get the measured answer. Anything else falls back to the
+   * silhouette: whichever half of the car is taller is the back, because a
+   * car's rear bodywork and wing always stand higher than its nose. The
+   * earlier version of this function looked for the cockpit centroid, which is
+   * wrong for a prototype — the 919's cockpit sits AHEAD of centre, so it
+   * concluded the nose was at +Z and flipped the car.
+   */
+  const NOSE_TABLE = {
+    // url fragment -> true when nose is at +Z
+    'porsche_919_hybrid_evo': false,
+    'porsche-911': true
+  };
+
   function noseFacesPositiveZ(THREE, model) {
-    if (!THREE || !model) return true;
+    if (!THREE || !model) return false;
 
-    // Known models get an explicit answer, verified against their geometry:
-    //   porsche-911.glb  windscreen z +0.22..+0.88, rear window z -0.92..-1.58
-    //                    -> nose at +Z
-    //   porsche_919_hybrid_evo.glb
-    //                    tail/rain lights (red + orange emissive) at z -2.2
-    //                    -> rear at -Z, nose at +Z
-    // Both therefore need the half-turn. The measurement below is the fallback
-    // for models added later, and agrees with both of these.
-    const url = String((typeof window !== 'undefined' && window.__NITROUS_CAR_GLB) ||
-                       'assets/models/porsche_919_hybrid_evo.glb');
+    const url = String(
+      (typeof window !== 'undefined' && window.__NITROUS_CAR_GLB) ||
+      (typeof PORSCHE_GLB_REL !== 'undefined' ? PORSCHE_GLB_REL : '') || ''
+    );
+    for (const key in NOSE_TABLE) {
+      if (url.indexOf(key) >= 0) return NOSE_TABLE[key];
+    }
 
-    // Build a height field over the model's plan view. Comparing the *mean*
-    // height of the front and back halves does not work for a racing prototype:
-    // the 919's rear is a tall wing plus a short engine cover, so more of its
-    // mesh sits high at the back and the mean inverts. What is unambiguous is
-    // the silhouette profile — taken along the length, a car rises through the
-    // windscreen to a peak over the cabin and then falls away to a lower tail.
-    // So: find the station where the roof reaches its peak, and treat the
-    // longer, lower run-out as the back.
+    // Unknown model: the back of a car is always the taller end. Compare the
+    // peak height of the outer bodywork at each end of the long axis — a nose
+    // tapers down to ~0.5 m, the tail carries the wing at ~1.1 m.
     const box = new THREE.Box3().setFromObject(model);
     const size = box.getSize(new THREE.Vector3());
-    if (!isFinite(size.z) || size.z <= 0) return true;
-
-    const BINS = 40;
-    const heights = new Float64Array(BINS);
+    const lo = Math.min(box.min.z, box.min.x);
+    const span = Math.max(size.z, size.x);
+    if (!isFinite(span) || span <= 0) return false;
+    const longIsZ = size.z >= size.x;
+    const halfW = longIsZ ? size.x : size.z;
+    const midW = (longIsZ ? box.min.x + box.max.x : box.min.z + box.max.z) / 2;
+    const endY = [-Infinity, -Infinity];      // 0 = low end, 1 = high end
     const v = new THREE.Vector3();
     if (model.updateMatrixWorld) model.updateMatrixWorld(true);
     model.traverse((o) => {
       if (!o.isMesh || !o.geometry || !o.geometry.attributes) return;
       const pos = o.geometry.attributes.position;
       if (!pos || !pos.count) return;
-      const step = Math.max(1, Math.floor(pos.count / 6000));
+      const step = Math.max(1, Math.floor(pos.count / 8000));
       for (let i = 0; i < pos.count; i += step) {
         v.set(pos.getX(i), pos.getY(i), pos.getZ(i));
         if (o.matrixWorld && v.applyMatrix4) v.applyMatrix4(o.matrixWorld);
-        const t = (v.z - box.min.z) / size.z;
-        const b = Math.max(0, Math.min(BINS - 1, Math.floor(t * BINS)));
-        if (v.y > heights[b]) heights[b] = v.y;
+        // ignore the centreline: aerials and wing pylons live there
+        const lateral = longIsZ ? Math.abs(v.x - midW) : Math.abs(v.z - midW);
+        if (halfW > 0 && lateral < halfW * 0.35) continue;
+        const t = (longIsZ ? v.z : v.x) - lo;
+        const end = t / span < 0.5 ? 0 : 1;
+        if (v.y > endY[end]) endY[end] = v.y;
       }
     });
-
-    let peak = 0, peakAt = 0;
-    for (let b = 0; b < BINS; b++) {
-      if (heights[b] > peak) { peak = heights[b]; peakAt = b; }
-    }
-    if (peak <= 0) return true;
-
-    // Weighted centroid of the upper silhouette, i.e. where the "mass" of the
-    // cabin sits along the length.
-    let wSum = 0, wZ = 0;
-    for (let b = 0; b < BINS; b++) {
-      const h = heights[b];
-      if (h < peak * 0.82) continue;          // ignore the nose and tail lips
-      const w = h - peak * 0.82;
-      wSum += w;
-      wZ += w * (b + 0.5) / BINS;              // 0 = -Z end, 1 = +Z end
-    }
-    if (!wSum) return peakAt < BINS / 2;       // fall back to the peak station
-
-    const cabin = wZ / wSum;                   // 0..1 along -Z .. +Z
-    // A cockpit sits behind the front axle, so the cabin is nearer the back
-    // than the front. If the cabin centroid is in the low half of the length,
-    // the back is at the -Z end, so the nose points +Z and we need the turn.
-    return cabin < 0.5;
+    if (!isFinite(endY[0]) || !isFinite(endY[1])) return false;
+    // The low end is the nose. A taller -Z end means the tail is at -Z, so the
+    // nose points +Z — and only then should p11 turn the car.
+    return endY[1] < endY[0];
   }
 
   // ── BAKED WHEEL SPLITTER ────────────────────────────────────────────────
