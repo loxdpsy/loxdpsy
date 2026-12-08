@@ -53,10 +53,19 @@
         briefEl.hidden = true;
         engine.start();
         dtSfx('whoosh');
-        // PR #64: Auto-start official NITROUS album song on user launch gesture!
-        if (!radioPlaying) {
-          radioPlaying = true;
-          mountTrackIframe();
+        // START THE RACE IN SILENCE.
+        //
+        // This used to force the deck on at launch ("auto-start official
+        // NITROUS album song on user launch gesture"). The result was music
+        // nobody asked for: it started on every race, whether or not the player
+        // had ever pressed play. Music is now strictly opt-in — the deck plays
+        // only while `radioPlaying` is true, which only the user's own play
+        // button (or a keyboard track shortcut) sets.
+        //
+        // If the user IS listening, the deck is already playing and nothing
+        // needs doing here.
+        if (radioPlaying) {
+          try { deckPlayer.play(); } catch {}
         }
         raceState = 'count';
         countT = 2.45;
@@ -72,15 +81,12 @@
       function ensureRaceCar() {
         if (!playerRig) return;
         if (playerRig.children.length) { playerRig.visible = true; return; }
-        if (!THREE) return;
-        if (!playerFallback) playerFallback = buildFallbackPorsche(THREE, false);
-        playerRig.clear();
-        playerRig.add(playerFallback.group);
-        playerWheels = playerFallback.wheels;
-        playerFlames = playerFallback.flames;
-        playerRig.visible = true;
-        const veil = viewport.querySelector('[data-n="car-veil"]');
-        if (veil) veil.classList.add('is-done');
+        // NO PROCEDURAL CAR. This used to build a JS box-Porsche here whenever
+        // the GLB had not arrived yet, which is how a stand-in ended up on the
+        // start line. The user's rule is GLB or nothing, so the rig simply
+        // stays invisible and the loading veil stays up until the real model
+        // lands; p11 calls glbReady() at that point and reveals the car.
+        playerRig.visible = false;
       }
 
       function startRace(skipBriefing = false) {
@@ -267,13 +273,13 @@
           if (sn) sn.addEventListener('click', () => { browseIdx = (browseIdx + 1) % albumQueue.length; renderResultHtml(); });
           if (spl) spl.addEventListener('click', () => {
             const al = albumQueue[browseIdx];
-            if (al) { radioPlaying = true; mountTrackIframe(al.yt, al.title, `TRACK ${al.n} · ${al.feat}`); }
+            if (al) { radioPlaying = true; mountTrackIframe(al.audioKey || al.yt, al.title, `TRACK ${al.n} · ${al.feat}`); }
           });
           finishPanel.querySelectorAll('[data-rsplay]').forEach((b) => {
             b.addEventListener('click', () => {
               browseIdx = Number(b.getAttribute('data-rsplay'));
               const al = albumQueue[browseIdx];
-              if (al) { radioPlaying = true; mountTrackIframe(al.yt, al.title, `TRACK ${al.n} · ${al.feat}`); }
+              if (al) { radioPlaying = true; mountTrackIframe(al.audioKey || al.yt, al.title, `TRACK ${al.n} · ${al.feat}`); }
               renderResultHtml();
             });
           });
@@ -395,12 +401,29 @@
           const act = btn.getAttribute('data-cr');
           if (act === 'continue') {
             crashModal.hidden = true;
-            playerZ = Math.max(0, checkpointZ);
+            // A CRASH SENDS YOU BACK TO THE START. Not to the last tunnel
+            // checkpoint, and not to where you crashed.
+            //
+            // Respawning at a checkpoint put you back at speed 130 km/h with
+            // the rivals still exactly where they were — and they drive at
+            // 193-265 km/h, so they arrived on top of you within a second. The
+            // simulation of that exact frame is 28 contact frames in 12 s, all
+            // with the crash cooldown already expired: losing a race and then
+            // being crashed again before you can steer. Starting from zero is
+            // the honest penalty, and it also cannot be farmed as a shortcut.
+            playerZ = 0;
             playerX = 0; playerVx = 0;
-            speedKmh = 130;
-            shields = 3; crashCd = 2.8;
+            speedKmh = 0;
+            checkpointZ = 0;
+            activeSectorIdx = 0;
+            shields = 3; crashCd = 3.0;
             crashShakeT = 0; crashFlashT = 0;
+            n2o = Math.max(0, n2o);
             renderShields();
+            // Rebuild the field so nobody is parked on your bumper at the line.
+            if (typeof clearRivals === 'function' && typeof spawnRivals === 'function') {
+              spawnRivals();
+            }
             raceState = 'go';
             lastTs = performance.now();
             // If the crash cut the deck, hand it back where it left off.

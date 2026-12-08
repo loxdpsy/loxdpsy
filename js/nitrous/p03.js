@@ -294,7 +294,7 @@
                 <div><small>SHIELDS LEFT</small><strong data-n="crash-shields">0</strong></div>
               </div>
               <div class="mg-dt-pause__btns">
-                <button type="button" class="mg-dt-slant mg-dt-slant--white" data-cr="continue"><span>RECOVER AT CHECKPOINT</span></button>
+                <button type="button" class="mg-dt-slant mg-dt-slant--white" data-cr="continue"><span>BACK TO THE START LINE</span></button>
                 <button type="button" class="mg-dt-slant mg-dt-slant--dark" data-cr="end"><span>END RUN &amp; VIEW RESULTS</span></button>
                 <button type="button" class="mg-dt-slant mg-dt-slant--dark" data-cr="restart"><span>RESTART RACE</span></button>
               </div>
