@@ -126,6 +126,7 @@ const CAPTURE_HELPER = `
   let page = null;
   const consoleErrors = [];
   const failedRequests = [];
+  const allConsole = [];
 
   try {
     // Launch INSIDE the try: if the browser cannot start (missing shared libs
@@ -152,7 +153,11 @@ const CAPTURE_HELPER = `
       deviceScaleFactor: 1
     });
     page = await ctx.newPage();
-    page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
+    page.on('console', (m) => {
+    const t = m.type();
+    if (t === 'error') consoleErrors.push(m.text());
+    allConsole.push('[' + t + '] ' + m.text());
+  });
     page.on('pageerror', (e) => consoleErrors.push('pageerror: ' + e.message));
     page.on('requestfailed', (r) => failedRequests.push(r.url() + ' :: ' + (r.failure() && r.failure().errorText)));
     await page.addInitScript(CAPTURE_HELPER);
@@ -223,10 +228,40 @@ const CAPTURE_HELPER = `
       const visible = page.locator(`[data-mg-open="${SERVICE}"]:visible`).first();
       check('a launch control is actually visible', true, visibleCount + ' visible of ' + openCount);
       await visible.scrollIntoViewIfNeeded().catch(() => {});
+      // A button can have a box and still be unclickable because something is
+      // painted over it. Ask the browser what is actually at that point.
+      const hit = await page.evaluate(() => {
+        const btn = document.querySelector('[data-mg-open="nitrous"]');
+        const r = btn.getBoundingClientRect();
+        const el = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+        return {
+          atPoint: el ? (el.tagName + '.' + (el.className || '').toString().slice(0, 60)) : null,
+          isTheButton: !!(el && (el === btn || btn.contains(el))),
+          rect: [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)]
+        };
+      });
+      ann('notice', 'hit test: ' + JSON.stringify(hit));
       await visible.click({ timeout: 20000 }).catch(async (e) => {
         console.log('    click retry: ' + (e && e.message || e).split('\n')[0]);
-        await visible.click({ force: true });
+        // Dispatch the click straight at the element as a last resort.
+        await page.evaluate(() => document.querySelector('[data-mg-open="nitrous"]').click());
       });
+      await page.waitForTimeout(500);
+      // If the click did not open the theater, try the API directly. This
+      // separates "the button is not wired" from "the game is not registered"
+      // without another CI round trip.
+      const opened = await page.evaluate(() => document.documentElement.classList.contains('mg-theater-open'));
+      if (!opened) {
+        const api = await page.evaluate(() => {
+          const h = window.__giMinigameHub;
+          if (!h) return 'no hub';
+          try { h.open('nitrous', 'garage'); } catch (e) { return 'threw: ' + e.message; }
+          return 'called';
+        });
+        await page.waitForTimeout(1200);
+        const opened2 = await page.evaluate(() => document.documentElement.classList.contains('mg-theater-open'));
+        ann('error', 'click did not open the theater; hub.open() -> ' + api + ', theaterOpen=' + opened2);
+      }
       await page.waitForTimeout(6000);
       await shot('02-garage');
       ann('notice', 'harness: garage opened');
@@ -245,7 +280,18 @@ const CAPTURE_HELPER = `
           threeLoaded: !!(window.__NITROUS_THREE_OK || null)
         }));
         ann('error', 'garage did not mount: ' + JSON.stringify(why));
-        ann('error', 'console: ' + (consoleErrors.slice(0, 5).join(' || ') || 'none'));
+        const reg = await page.evaluate(() => {
+          const h = window.__giMinigameHub;
+          return {
+            hub: !!h,
+            hubOpen: !!(h && typeof h.open === 'function'),
+            theaterEl: !!document.getElementById('mg-theater'),
+            htmlClasses: document.documentElement.className,
+            dataPage: document.documentElement.getAttribute('data-page')
+          };
+        });
+        ann('error', 'registration: ' + JSON.stringify(reg));
+        ann('error', 'all console (' + allConsole.length + '): ' + allConsole.slice(0, 8).join(' || ').slice(0, 600));
         ann('error', 'failed requests: ' + (failedRequests.slice(0, 5).join(' || ') || 'none'));
       }
 
