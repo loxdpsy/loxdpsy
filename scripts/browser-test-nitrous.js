@@ -170,16 +170,53 @@ const CAPTURE_HELPER = `
     await shot('01-landing');
     check('page loaded', true, BASE);
     ann('notice', 'harness: page booted');
+    // Did the split runtime actually evaluate? The loader logs a per-fragment
+    // parse warning that is misleading (fragments are not valid standalone JS),
+    // so record the authoritative flag and the real error, if any.
+    const split = await page.evaluate(() => window.__NITROUS_SPLIT || null);
+    check('split runtime evaluated', !!(split && split.ok), JSON.stringify(split) + ' parts=' + (split && split.parts));
+    ann('notice', 'harness: split=' + JSON.stringify(split));
 
     /* ── 2. open the garage ───────────────────────────────────────────── */
-    // Several launch controls exist and some are hidden in a collapsed panel;
-    // clicking `.first()` hits an invisible one. Choose a VISIBLE control.
+    // The garage card lives mid-page behind a scroll-reveal, so it is not
+    // "visible" until it is scrolled to — exactly like a real visitor. Scroll
+    // to the section, let the reveal finish, then use whatever is visible.
+    const section = page.locator('#dt-garage-race');
+    if (await section.count()) {
+      await section.scrollIntoViewIfNeeded().catch(() => {});
+      await page.waitForTimeout(1800);   // reveal transition
+      await shot('01b-garage-card');
+    }
+
     const openCount = await page.locator(`[data-mg-open="${SERVICE}"]`).count();
     check('nitrous launch buttons exist', openCount > 0, openCount + ' found');
-    const visible = page.locator(`[data-mg-open="${SERVICE}"]:visible`).first();
+
     const visibleCount = await page.locator(`[data-mg-open="${SERVICE}"]:visible`).count();
-    check('a launch control is actually visible', visibleCount > 0, visibleCount + ' visible of ' + openCount);
+    if (!visibleCount) {
+      // Report WHY, instead of just "not visible".
+      const diag = await page.evaluate(() => {
+        const els = Array.from(document.querySelectorAll('[data-mg-open="nitrous"]'));
+        return els.map((el) => {
+          const r = el.getBoundingClientRect();
+          const cs = getComputedStyle(el);
+          let hiddenAncestor = null;
+          for (let n = el; n && n !== document.body; n = n.parentElement) {
+            const s2 = getComputedStyle(n);
+            if (s2.display === 'none' || s2.visibility === 'hidden' || parseFloat(s2.opacity) === 0) {
+              hiddenAncestor = (n.id || n.className || n.tagName) + ' {' + s2.display + '/' + s2.visibility + '/op' + s2.opacity + '}';
+              break;
+            }
+          }
+          return { rect: [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)],
+                   opacity: cs.opacity, hiddenAncestor };
+        });
+      });
+      check('a launch control is actually visible', false, JSON.stringify(diag).slice(0, 500));
+    }
+
     if (visibleCount > 0) {
+      const visible = page.locator(`[data-mg-open="${SERVICE}"]:visible`).first();
+      check('a launch control is actually visible', true, visibleCount + ' visible of ' + openCount);
       await visible.scrollIntoViewIfNeeded().catch(() => {});
       await visible.click({ timeout: 20000 }).catch(async (e) => {
         console.log('    click retry: ' + (e && e.message || e).split('\n')[0]);

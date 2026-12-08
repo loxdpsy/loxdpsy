@@ -50,9 +50,9 @@ jobs:
       - name: Unit + regression tests
         run: |
           set -e
-          for t in test-car-orientation test-glb-loaders test-919-wheels test-wheel-pivots \
-                   test-wheel-spin test-deck-audio test-stream-audio test-race-physics \
-                   test-studio-props test-studio-layout test-garage-surfaces; do
+          for t in test-split-loader test-car-orientation test-glb-loaders test-919-wheels \
+                   test-wheel-pivots test-wheel-spin test-deck-audio test-stream-audio \
+                   test-race-physics test-studio-props test-studio-layout test-garage-surfaces; do
             echo "::group::$t"
             if [ -f "scripts/$t.js" ]; then node "scripts/$t.js"; else echo "skip: not present"; fi
             echo "::endgroup::"
