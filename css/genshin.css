@@ -9475,4 +9475,155 @@ html[data-theme="dawn"] .paimon-vo-toast__head { color: #8f6415; }
   .paimon-vo-toast { left: 12px; right: 12px; bottom: 16px; max-width: none; }
 }
 
+/* Persistent archive for the public Lanyard Discord Rich Presence stream */
+.gi-rpc__history {
+  min-width: 0;
+  border-top: 1px solid rgba(216,195,148,.20);
+  padding-top: 8px;
+}
+.gi-rpc__history > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  list-style: none;
+  color: #e9d7ae;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .035em;
+}
+.gi-rpc__history > summary::-webkit-details-marker { display: none; }
+.gi-rpc__history > summary::after {
+  content: '⌄';
+  flex: 0 0 auto;
+  color: #d8c394;
+  font-size: 15px;
+  line-height: 1;
+  transition: transform .18s ease;
+}
+.gi-rpc__history[open] > summary::after { transform: rotate(180deg); }
+.gi-rpc__history > summary:focus-visible {
+  outline: 2px solid rgba(216,195,148,.72);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.gi-rpc__history-count {
+  margin-left: auto;
+  color: #9fb1cc;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.gi-rpc__history-body { padding-top: 8px; }
+.gi-rpc__history-note,
+.gi-rpc__history-status {
+  margin: 0 0 7px;
+  color: #9fb1cc;
+  font-size: 10px;
+  line-height: 1.45;
+}
+.gi-rpc__history-status[data-state="unavailable"] { color: #e4b8a8; }
+.gi-rpc__history-status[data-state="empty"] { color: #b7c6dc; }
+.gi-rpc__history-list {
+  display: grid;
+  gap: 7px;
+  max-height: 280px;
+  overflow: auto;
+  margin: 0;
+  padding: 0 3px 0 0;
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(216,195,148,.4) transparent;
+}
+.gi-rpc__history-item {
+  min-width: 0;
+  padding: 8px 9px;
+  border: 1px solid rgba(216,195,148,.16);
+  border-radius: 8px;
+  background: rgba(8,13,24,.48);
+}
+.gi-rpc__history-heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  margin-bottom: 3px;
+}
+.gi-rpc__history-kind {
+  flex: 0 0 auto;
+  padding: 1px 5px;
+  border: 1px solid rgba(216,195,148,.28);
+  border-radius: 999px;
+  color: #e6d4a9;
+  font-family: var(--mono);
+  font-size: 8.3px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.gi-rpc__history-item[data-kind="spotify"] .gi-rpc__history-kind,
+.gi-rpc__history-item[data-kind="music"] .gi-rpc__history-kind {
+  border-color: rgba(77,212,128,.35);
+  color: #85e6a7;
+}
+.gi-rpc__history-name,
+.gi-rpc__history-title,
+.gi-rpc__history-subtitle {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gi-rpc__history-name {
+  color: #aabbd3;
+  font-size: 9.5px;
+}
+.gi-rpc__history-title {
+  display: block;
+  color: #f6f0e4;
+  font-size: 11.2px;
+  line-height: 1.4;
+}
+.gi-rpc__history-subtitle {
+  display: block;
+  margin-top: 1px;
+  color: #9fb1cc;
+  font-size: 9.8px;
+  line-height: 1.35;
+}
+.gi-rpc__history-time {
+  display: block;
+  margin-top: 5px;
+  color: #d6c18f;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme="dawn"] .gi-rpc__history { border-top-color: rgba(160,130,72,.28); }
+html[data-theme="dawn"] .gi-rpc__history > summary { color: #60471c; }
+html[data-theme="dawn"] .gi-rpc__history-count,
+html[data-theme="dawn"] .gi-rpc__history-note,
+html[data-theme="dawn"] .gi-rpc__history-name,
+html[data-theme="dawn"] .gi-rpc__history-subtitle { color: #6d5d43; }
+html[data-theme="dawn"] .gi-rpc__history-item {
+  border-color: rgba(160,130,72,.24);
+  background: rgba(255,251,241,.62);
+}
+html[data-theme="dawn"] .gi-rpc__history-title { color: #2d2417; }
+html[data-theme="dawn"] .gi-rpc__history-time { color: #806020; }
+html[data-theme="dawn"] .gi-rpc__history-kind { color: #73561e; border-color: rgba(160,130,72,.36); }
+html[data-theme="dawn"] .gi-rpc__history-item[data-kind="spotify"] .gi-rpc__history-kind,
+html[data-theme="dawn"] .gi-rpc__history-item[data-kind="music"] .gi-rpc__history-kind {
+  color: #267344;
+  border-color: rgba(38,115,68,.35);
+}
+html[data-theme="dawn"] .gi-rpc__history-status[data-state="unavailable"] { color: #9b4d34; }
+@media (max-width: 600px) {
+  .gi-rpc__history > summary { font-size: 10.5px; }
+  .gi-rpc__history-list { max-height: 240px; }
+}
+
 

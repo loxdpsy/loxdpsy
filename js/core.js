@@ -12460,6 +12460,10 @@
     const card = $('gi-rpc-card');
     if (!card) return;
     const cfg = DISCORD_RPC_CONFIG;
+    const activityHistoryApi = window.LoxdpsyDiscordActivityHistory;
+    const activityHistoryClient = activityHistoryApi && typeof activityHistoryApi.create === 'function'
+      ? activityHistoryApi.create({ root: window, document })
+      : null;
     const wsPill = $('gi-rpc-ws-pill');
     const wsLabel = $('gi-rpc-ws-label');
     const mainAva = $('gi-rpc-main-avatar');
@@ -12673,6 +12677,15 @@
     let lastLivePayload = null;
     let unmonitoredByLanyard = false;
 
+    if (activityHistoryClient) {
+      window.setInterval(() => {
+        if (lastLivePayload && wsMode === 'live' && currentActivities.length) activityHistoryClient.sync(currentActivities);
+      }, 120000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && lastLivePayload && wsMode === 'live' && currentActivities.length) activityHistoryClient.sync(currentActivities);
+      });
+    }
+
     function setLoading(on) {
       if (loadingTimer) { clearTimeout(loadingTimer); loadingTimer = null; }
       if (!presPane) return;
@@ -12849,6 +12862,12 @@
         list.push({
           kind: 'spotify',
           isMusic: true,
+          historyKind: 'spotify',
+          activityType: 2,
+          activityName: 'Spotify',
+          applicationId: '',
+          externalId: sp.track_id ? String(sp.track_id) : '',
+          startedAt: sp.timestamps && sp.timestamps.start ? Number(sp.timestamps.start) : 0,
           eyebrow: 'Listening to Spotify',
           title: sp.song || 'Spotify Track',
           link: sp.track_id ? ('https://open.spotify.com/track/' + encodeURIComponent(String(sp.track_id))) : '',
@@ -12875,6 +12894,14 @@
         list.push({
           kind: isMusic ? 'music' : 'app',
           isMusic,
+          historyKind: a.type === 0 ? 'game' : (isMusic ? 'music' : 'activity'),
+          activityType: Number(a.type),
+          activityName: a.name || verb,
+          applicationId: a.application_id || '',
+          externalId: a.type === 0
+            ? String(a.application_id || a.name || '')
+            : [a.application_id || '', a.name || '', isMusic ? (a.details || '') : ''].filter(Boolean).join(':'),
+          startedAt: a.timestamps && a.timestamps.start ? Number(a.timestamps.start) : 0,
           eyebrow: verb + (a.name ? (' ' + a.name) : ''),
           title: a.details || a.name || verb,
           link: (a.type === 1 && a.url) ? a.url : '',
@@ -13031,6 +13058,7 @@
       currentActivities = buildActivityList(d);
       setWsState('live', 'Live WS');
       paintSelectedActivity(d);
+      if (activityHistoryClient) activityHistoryClient.sync(currentActivities);
     }
 
     // Zero-auth live Discord profile hydration via dcdn.dstn.to (open CORS, cached 5m in sessionStorage)
@@ -13544,7 +13572,6 @@
     let lastScrollY = window.scrollY || window.pageYOffset || 0;
     let accumDelta = 0;
     let lastDir = 0; // 1 = down, -1 = up
-    let chromeMinimized = false;
 
     const canCompact = () => {
       return typeof window.matchMedia === 'function'
@@ -13582,7 +13609,6 @@
     };
 
     const applyChromeState = (minimized, scrolledUp) => {
-      chromeMinimized = minimized;
       nav.classList.toggle('is-compact', minimized);
       nav.classList.toggle('is-scroll-up', Boolean(scrolledUp && !minimized));
       if (sub) {
@@ -13631,8 +13657,9 @@
           applyChromeState(false, true);
         }
       } else {
-        // Initial load / resize / programmatic jump sync
-        applyChromeState(y > 56 && chromeMinimized, false);
+        // Initial load / restored scroll position / resize sync: start compact
+        // whenever the page is already beyond the expanded hero threshold.
+        applyChromeState(y > 56, false);
       }
     };
 
