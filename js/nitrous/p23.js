@@ -68,8 +68,30 @@
     return !!(state.THREE && state.kit && state.kit.GLTFLoader);
   }
 
+  /* Draco-aware. p23 loads the uploaded city/route assets (gas station,
+   * skyscrapers, sign gantries) and several of them are Draco-compressed, so a
+   * bare GLTFLoader throws "No DRACOLoader instance provided" and the model
+   * never appears — that was the round-7 "the new things don't load at all".
+   *
+   * makeGltfLoader lives in p01, and p01 publishes it on the window because
+   * p23 runs outside that IIFE. There is deliberately NO bare-loader fallback:
+   * silently loading without Draco is exactly the bug. If the factory is
+   * missing we still attach a decoder by hand.
+   */
   function loader() {
-    return new state.kit.GLTFLoader();
+    const kit = state.kit;
+    if (typeof window.__NITROUS_MAKE_LOADER === 'function') {
+      return window.__NITROUS_MAKE_LOADER(kit);
+    }
+    const l = new kit.GLTFLoader();
+    if (kit.DRACOLoader) {
+      const draco = new kit.DRACOLoader();
+      draco.setDecoderPath(new URL('assets/models/draco/', document.baseURI || location.href).href);
+      l.setDRACOLoader(draco);
+    } else {
+      console.warn('[nitrous] no DRACOLoader available; compressed assets will fail');
+    }
+    return l;
   }
 
   /* Procedural fallback published by p24. Returns null when the item has no
