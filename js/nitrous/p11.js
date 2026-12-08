@@ -403,7 +403,7 @@
           if (!threeKit || !threeKit.GLTFLoader || !window.__NITROUS_LOAD_PROP) return;
           const cat = window.__NITROUS_PROP_CATALOG || [];
           const entryOf = (id) => cat.find((p) => p.id === id);
-          const loader = new threeKit.GLTFLoader();
+          const loader = makeGltfLoader(threeKit);
           // [catalogId, height, count, firstZ, spacing, lateralMin, lateralMax]
           const rows = [
             ['trees', 7.5, 14, 260, 190, 13.5, 26],
@@ -458,7 +458,7 @@
         // Four dressing sets (p20) instead of one shared tree/building pass, so
         // Houston reads as refinery towers, New York as a midtown canyon, LA as
         // low blocks and palms.
-        const skyLoader = (threeKit && threeKit.GLTFLoader) ? new threeKit.GLTFLoader() : null;
+        const skyLoader = makeGltfLoader(threeKit);
         const stageSkylines = skyLoader ? buildStageSkylines(THREE, raceGroup, skyLoader) : {};
         raceGroup.userData.stageSkylines = stageSkylines;
 
@@ -478,6 +478,8 @@
         // Exposed for runtime fixes / prop placement.
         window.__nitrousPlayerRig = playerRig;
         window.__nitrousScene = scene;
+        // p23..p26 run outside this IIFE and need the same Draco-aware loader.
+        window.__NITROUS_MAKE_LOADER = makeGltfLoader;
         window.__nitrousGarage = garageGroup;
         window.__nitrousRace = raceGroup;
 
@@ -497,16 +499,38 @@
 
         if (threeKit && threeKit.GLTFLoader) {
           try {
-            const loader = new threeKit.GLTFLoader();
-            if (threeKit.DRACOLoader) {
-              const draco = new threeKit.DRACOLoader();
-              draco.setDecoderPath(new URL('assets/models/draco/', document.baseURI || window.location.href).href);
-              loader.setDRACOLoader(draco);
-            }
+            // One shared factory (p01) so every loader in the mode gets Draco.
+            const loader = makeGltfLoader(threeKit);
             const glbUrl = new URL(PORSCHE_GLB_REL, document.baseURI || window.location.href).href;
             loader.load(glbUrl, (gltf) => {
               if (destroyed || !gltf || !gltf.scene) return;
               const m = gltf.scene;
+              // The 911 GLB ships a baked ground/shadow quad ("Plane", a flat
+              // 0.02 m sliver spanning the full 2.8 m width at y = -0.62). Left
+              // in it draws a grey slab under the car, and because it is the
+              // lowest thing in the file the sit-on-floor offset parks the
+              // TYRES below the road. Strip any mesh that is both flat in Y and
+              // much wider than it is thick.
+              const doomed = [];
+              m.updateMatrixWorld(true);
+              // Car-sized reference, so the thresholds are scale-independent:
+              // the plane we want gone spans the whole car and is paper-thin.
+              const carBox0 = new THREE.Box3().setFromObject(m);
+              const carLen = Math.max(0.01, carBox0.max.z - carBox0.min.z);
+              m.traverse((o) => {
+                if (!o.isMesh || !o.geometry) return;
+                if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+                const b = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld);
+                const h = b.max.y - b.min.y;                       // thickness
+                const span = Math.max(b.max.x - b.min.x, b.max.z - b.min.z);
+                // Wall-thin AND most of the car's length: nothing on a car is
+                // both. The 919's smallest real parts are 0.03 m tall but only
+                // 0.06 m across, so those are safe.
+                if (h < carLen * 0.01 && span > carLen * 0.5) doomed.push(o);
+              });
+              doomed.forEach((o) => { if (o.parent) o.parent.remove(o); });
+              if (doomed.length) console.info('[nitrous] stripped', doomed.length, 'baked ground plane(s) from the car GLB');
+
               const box = new THREE.Box3().setFromObject(m);
               const sz = box.getSize(new THREE.Vector3());
               const scale = 4.45 / Math.max(0.01, sz.z);
@@ -516,15 +540,17 @@
               m.position.set(-ctr.x, -box.min.y, -ctr.z);
               const holder = new THREE.Group();
               holder.add(m);
-              // Nose direction is MEASURED, not assumed: the roof of a car sits
-              // behind its nose, so whichever end has the higher mean upper
-              // silhouette is the back. This has to be computed because the two
-              // cars point opposite ways — the 911 has its nose at +Z (windscreen
-              // z +0.22..+0.88, rear window z -0.92..-1.58) while the 919 has its
-              // tall rear bodywork at -Z. Hard-coding a half-turn for one is
-              // wrong for the other, and getting it wrong makes the road appear
-              // to rush past in reverse.
+              // Which way does the nose point? Measured, never assumed — the
+              // two vendored cars point OPPOSITE ways and p01 documents how each
+              // was established. The 919's nose is at -Z (rear wing at
+              // z +1.0..+2.6); the 911's is at +Z (front bumper at z +1.5..+2.2,
+              // rear window at -1.6..-0.9). Getting this wrong points the car
+              // down the road backwards.
+              // The race runs toward -Z, so a car already facing -Z is left alone.
               holder.rotation.y = noseFacesPositiveZ(THREE, m) ? Math.PI : 0;
+              window.__NITROUS_CAR_YAW = holder.rotation.y;
+              console.info('[nitrous] hero car nose',
+                noseFacesPositiveZ(THREE, m) ? 'faces +Z -> turned 180\u00b0' : 'faces -Z -> left alone');
               // THE SHADOW BUG: the GLB meshes were never flagged as casters.
               // The studio key light is a shadow-casting directional light with
               // a 2048 map and a tighter frustum than the car's footprint, and

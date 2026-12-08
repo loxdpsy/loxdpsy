@@ -262,7 +262,9 @@
           const ids = [];
           GARAGE_PROP_PLAN.forEach(([id]) => { if (byId.has(id) && ids.indexOf(id) < 0) ids.push(id); });
           if (!ids.length) return;
-          const loader = new threeKit.GLTFLoader();
+          // Draco-aware: the shared factory lives in p01 so every loader in the
+          // mode agrees on how compressed GLBs are decoded.
+          const loader = makeGltfLoader(threeKit);
           let done = 0;
           ids.forEach((id) => {
             const entry = byId.get(id);

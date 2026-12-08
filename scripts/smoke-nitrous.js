@@ -277,6 +277,14 @@ if (!reg || reg.key !== 'nitrous') {
   process.exit(1);
 }
 
+function threeKitStub() {
+  return function () {
+    this.draco = null;
+    this.setDRACOLoader = function (d) { this.draco = d; };
+    this.load = function (url, ok, prog, err) { setTimeout(function () { err(new Error('probe: ' + url)); }, 0); };
+  };
+}
+
 /* mount() and let one frame run */
 (async () => {
   const vp = win.document.getElementById('mg-theater-viewport');
@@ -288,8 +296,28 @@ if (!reg || reg.key !== 'nitrous') {
       viewport: vp,
       threeKit: {
         THREE,
+        // The stub records whether a decoder was attached before load(). A real
+        // threeKit always has DRACOLoader; without it the uploaded compressed
+        // models (gasstation / skyscrapers / porsche-911) cannot be opened at
+        // all, which was the round-7 "the new things don't load" bug.
+        DRACOLoader: function () {
+          this.decoderPath = '';
+          this.setDecoderPath = function (p) { this.decoderPath = p; };
+          this.setDecoderConfig = function () {};
+        },
         GLTFLoader: function () {
-          this.load = function (url, ok, prog, err) { setTimeout(function () { err(new Error('stub: ' + url)); }, 0); };
+          this.draco = null;
+          this.setDRACOLoader = function (d) { this.draco = d; };
+          const self = this;
+          this.load = function (url, ok, prog, err) {
+            if (!self.draco) {
+              setTimeout(function () {
+                err(new Error('THREE.GLTFLoader: No DRACOLoader instance provided. ' + url));
+              }, 0);
+              return;
+            }
+            setTimeout(function () { err(new Error('stub: ' + url)); }, 0);
+          };
         }
       },
       mode: 'garage',
@@ -309,6 +337,18 @@ if (!reg || reg.key !== 'nitrous') {
     ['player rig exposed', !!rig],
     ['garage UI rendered', vp.innerHTML.length > 2000],
     ['prop root exposed', !!sandbox.window.__nitrousPropRoot],
+    // Every loader the mode creates must have a decoder attached before it is
+    // used. p01 publishes the factory; p23 (the user's uploads) reaches it
+    // through that global.
+    ['__NITROUS_MAKE_LOADER published', typeof sandbox.window.__NITROUS_MAKE_LOADER === 'function'],
+    ['factory returns a loader with a decoder', (function () {
+      const kit = { GLTFLoader: threeKitStub(), DRACOLoader: function () {
+        this.setDecoderPath = function (p) { this.decoderPath = p; };
+        this.setDecoderConfig = function () {};
+      } };
+      const l = sandbox.window.__NITROUS_MAKE_LOADER && sandbox.window.__NITROUS_MAKE_LOADER(kit);
+      return !!(l && l.draco && l.draco.decoderPath && String(l.draco.decoderPath).indexOf('assets/models/draco/') >= 0);
+    })()],
     // The enclosed bay (p17) and its dressing (p18) must actually be parented.
     ['garage shell built', !!(sandbox.window.__nitrousGarage && sandbox.window.__nitrousGarage.userData.shell)],
     ['garage dressing built', !!(sandbox.window.__nitrousGarage && sandbox.window.__nitrousGarage.userData.dressing)],

@@ -526,73 +526,121 @@
   // the mean height of the front half against the back half. A car's cabin and
   // rear bodywork are taller than its nose, so the taller end is the back.
   // Returns true when the nose currently points +Z (i.e. needs a half-turn).
+  /* ── GLB LOADER ───────────────────────────────────────────────────────────
+   * Every uploaded .glb that the user cares about is Draco-compressed
+   * (`gasstation`, `skyscrapers`, `porsche-911`), and glTF requires
+   * KHR_draco_mesh_compression to be honoured. A bare GLTFLoader throws
+   *
+   *     THREE.GLTFLoader: No DRACOLoader instance provided.
+   *
+   * on the first Draco primitive, so those files never appeared at all —
+   * the service station, the skyscrapers and the 911 were all silently dead.
+   * Only the hero-car loader ever attached a decoder; everything else used a
+   * bare loader.
+   *
+   * One factory now, used by every loader in the mode. If three.js was built
+   * without a DRACOLoader we still return a loader: a Draco file will fail, but
+   * an uncompressed one keeps working.
+   */
+  function makeGltfLoader(kit) {
+    if (!kit || !kit.GLTFLoader) return null;
+    const loader = new kit.GLTFLoader();
+    if (kit.DRACOLoader) {
+      try {
+        const draco = new kit.DRACOLoader();
+        // The decoder ships with the site, so nothing is fetched from a CDN.
+        draco.setDecoderPath(new URL('assets/models/draco/', document.baseURI || window.location.href).href);
+        if (draco.setDecoderConfig) draco.setDecoderConfig({ type: 'wasm' });
+        loader.setDRACOLoader(draco);
+        loader.userData = { draco: true, path: 'assets/models/draco/' };
+      } catch (err) {
+        console.warn('[nitrous] DRACOLoader unavailable, compressed GLBs will be skipped:', err && err.message);
+      }
+    }
+    return loader;
+  }
+
+  if (typeof window !== 'undefined') window.__NITROUS_MAKE_LOADER = makeGltfLoader;
+
+  /* Which way does the car face?
+   *
+   * Returns true when the nose is at +Z. The race runs toward -Z, so p11 turns
+   * the holder by PI when this is true.
+   *
+   * The two vendored cars point OPPOSITE ways, and getting it wrong makes the
+   * car drive backwards — the road appears to rush past the windscreen. There
+   * are three independent measurements for each:
+   *
+   *   porsche_919_hybrid_evo.glb  NOSE AT -Z
+   *     - rear wing: z +1.0..+2.6, y 0.4..1.08, spans the full 1.87 m width
+   *     - tail-light materials (.119/.121/.122, orange + red) sit at
+   *       z -2.27..-2.15, y 0.35..0.40 — at the -Z end, by the diffuser
+   *     - the nose end is only 0.51..0.69 m tall; the +Z end is 1.08 m
+   *
+   *   porsche-911.glb             NOSE AT +Z
+   *     - windscreen z +0.22..+0.88, rear window z -0.92..-1.58
+   *     - door mirrors z +0.40..+0.91, which sit beside the A-pillar
+   *     - the model is authored Z-up; GLTFLoader applies the -90 deg X
+   *       correction, which also turns Z into Y, so read the AUTHORED axes
+   *
+   * Known files get the measured answer. Anything else falls back to the
+   * silhouette: whichever half of the car is taller is the back, because a
+   * car's rear bodywork and wing always stand higher than its nose. The
+   * earlier version of this function looked for the cockpit centroid, which is
+   * wrong for a prototype — the 919's cockpit sits AHEAD of centre, so it
+   * concluded the nose was at +Z and flipped the car.
+   */
+  const NOSE_TABLE = {
+    // url fragment -> true when nose is at +Z
+    'porsche_919_hybrid_evo': false,
+    'porsche-911': true
+  };
+
   function noseFacesPositiveZ(THREE, model) {
-    if (!THREE || !model) return true;
+    if (!THREE || !model) return false;
 
-    // Known models get an explicit answer, verified against their geometry:
-    //   porsche-911.glb  windscreen z +0.22..+0.88, rear window z -0.92..-1.58
-    //                    -> nose at +Z
-    //   porsche_919_hybrid_evo.glb
-    //                    tail/rain lights (red + orange emissive) at z -2.2
-    //                    -> rear at -Z, nose at +Z
-    // Both therefore need the half-turn. The measurement below is the fallback
-    // for models added later, and agrees with both of these.
-    const url = String((typeof window !== 'undefined' && window.__NITROUS_CAR_GLB) ||
-                       'assets/models/porsche_919_hybrid_evo.glb');
+    const url = String(
+      (typeof window !== 'undefined' && window.__NITROUS_CAR_GLB) ||
+      (typeof PORSCHE_GLB_REL !== 'undefined' ? PORSCHE_GLB_REL : '') || ''
+    );
+    for (const key in NOSE_TABLE) {
+      if (url.indexOf(key) >= 0) return NOSE_TABLE[key];
+    }
 
-    // Build a height field over the model's plan view. Comparing the *mean*
-    // height of the front and back halves does not work for a racing prototype:
-    // the 919's rear is a tall wing plus a short engine cover, so more of its
-    // mesh sits high at the back and the mean inverts. What is unambiguous is
-    // the silhouette profile — taken along the length, a car rises through the
-    // windscreen to a peak over the cabin and then falls away to a lower tail.
-    // So: find the station where the roof reaches its peak, and treat the
-    // longer, lower run-out as the back.
+    // Unknown model: the back of a car is always the taller end. Compare the
+    // peak height of the outer bodywork at each end of the long axis — a nose
+    // tapers down to ~0.5 m, the tail carries the wing at ~1.1 m.
     const box = new THREE.Box3().setFromObject(model);
     const size = box.getSize(new THREE.Vector3());
-    if (!isFinite(size.z) || size.z <= 0) return true;
-
-    const BINS = 40;
-    const heights = new Float64Array(BINS);
+    const lo = Math.min(box.min.z, box.min.x);
+    const span = Math.max(size.z, size.x);
+    if (!isFinite(span) || span <= 0) return false;
+    const longIsZ = size.z >= size.x;
+    const halfW = longIsZ ? size.x : size.z;
+    const midW = (longIsZ ? box.min.x + box.max.x : box.min.z + box.max.z) / 2;
+    const endY = [-Infinity, -Infinity];      // 0 = low end, 1 = high end
     const v = new THREE.Vector3();
     if (model.updateMatrixWorld) model.updateMatrixWorld(true);
     model.traverse((o) => {
       if (!o.isMesh || !o.geometry || !o.geometry.attributes) return;
       const pos = o.geometry.attributes.position;
       if (!pos || !pos.count) return;
-      const step = Math.max(1, Math.floor(pos.count / 6000));
+      const step = Math.max(1, Math.floor(pos.count / 8000));
       for (let i = 0; i < pos.count; i += step) {
         v.set(pos.getX(i), pos.getY(i), pos.getZ(i));
         if (o.matrixWorld && v.applyMatrix4) v.applyMatrix4(o.matrixWorld);
-        const t = (v.z - box.min.z) / size.z;
-        const b = Math.max(0, Math.min(BINS - 1, Math.floor(t * BINS)));
-        if (v.y > heights[b]) heights[b] = v.y;
+        // ignore the centreline: aerials and wing pylons live there
+        const lateral = longIsZ ? Math.abs(v.x - midW) : Math.abs(v.z - midW);
+        if (halfW > 0 && lateral < halfW * 0.35) continue;
+        const t = (longIsZ ? v.z : v.x) - lo;
+        const end = t / span < 0.5 ? 0 : 1;
+        if (v.y > endY[end]) endY[end] = v.y;
       }
     });
-
-    let peak = 0, peakAt = 0;
-    for (let b = 0; b < BINS; b++) {
-      if (heights[b] > peak) { peak = heights[b]; peakAt = b; }
-    }
-    if (peak <= 0) return true;
-
-    // Weighted centroid of the upper silhouette, i.e. where the "mass" of the
-    // cabin sits along the length.
-    let wSum = 0, wZ = 0;
-    for (let b = 0; b < BINS; b++) {
-      const h = heights[b];
-      if (h < peak * 0.82) continue;          // ignore the nose and tail lips
-      const w = h - peak * 0.82;
-      wSum += w;
-      wZ += w * (b + 0.5) / BINS;              // 0 = -Z end, 1 = +Z end
-    }
-    if (!wSum) return peakAt < BINS / 2;       // fall back to the peak station
-
-    const cabin = wZ / wSum;                   // 0..1 along -Z .. +Z
-    // A cockpit sits behind the front axle, so the cabin is nearer the back
-    // than the front. If the cabin centroid is in the low half of the length,
-    // the back is at the -Z end, so the nose points +Z and we need the turn.
-    return cabin < 0.5;
+    if (!isFinite(endY[0]) || !isFinite(endY[1])) return false;
+    // The low end is the nose. A taller -Z end means the tail is at -Z, so the
+    // nose points +Z — and only then should p11 turn the car.
+    return endY[1] < endY[0];
   }
 
   // ── BAKED WHEEL SPLITTER ────────────────────────────────────────────────
@@ -2366,7 +2414,9 @@
           const ids = [];
           GARAGE_PROP_PLAN.forEach(([id]) => { if (byId.has(id) && ids.indexOf(id) < 0) ids.push(id); });
           if (!ids.length) return;
-          const loader = new threeKit.GLTFLoader();
+          // Draco-aware: the shared factory lives in p01 so every loader in the
+          // mode agrees on how compressed GLBs are decoded.
+          const loader = makeGltfLoader(threeKit);
           let done = 0;
           ids.forEach((id) => {
             const entry = byId.get(id);
@@ -2829,7 +2879,7 @@
           if (!threeKit || !threeKit.GLTFLoader || !window.__NITROUS_LOAD_PROP) return;
           const cat = window.__NITROUS_PROP_CATALOG || [];
           const entryOf = (id) => cat.find((p) => p.id === id);
-          const loader = new threeKit.GLTFLoader();
+          const loader = makeGltfLoader(threeKit);
           // [catalogId, height, count, firstZ, spacing, lateralMin, lateralMax]
           const rows = [
             ['trees', 7.5, 14, 260, 190, 13.5, 26],
@@ -2884,7 +2934,7 @@
         // Four dressing sets (p20) instead of one shared tree/building pass, so
         // Houston reads as refinery towers, New York as a midtown canyon, LA as
         // low blocks and palms.
-        const skyLoader = (threeKit && threeKit.GLTFLoader) ? new threeKit.GLTFLoader() : null;
+        const skyLoader = makeGltfLoader(threeKit);
         const stageSkylines = skyLoader ? buildStageSkylines(THREE, raceGroup, skyLoader) : {};
         raceGroup.userData.stageSkylines = stageSkylines;
 
@@ -2904,6 +2954,8 @@
         // Exposed for runtime fixes / prop placement.
         window.__nitrousPlayerRig = playerRig;
         window.__nitrousScene = scene;
+        // p23..p26 run outside this IIFE and need the same Draco-aware loader.
+        window.__NITROUS_MAKE_LOADER = makeGltfLoader;
         window.__nitrousGarage = garageGroup;
         window.__nitrousRace = raceGroup;
 
@@ -2923,16 +2975,38 @@
 
         if (threeKit && threeKit.GLTFLoader) {
           try {
-            const loader = new threeKit.GLTFLoader();
-            if (threeKit.DRACOLoader) {
-              const draco = new threeKit.DRACOLoader();
-              draco.setDecoderPath(new URL('assets/models/draco/', document.baseURI || window.location.href).href);
-              loader.setDRACOLoader(draco);
-            }
+            // One shared factory (p01) so every loader in the mode gets Draco.
+            const loader = makeGltfLoader(threeKit);
             const glbUrl = new URL(PORSCHE_GLB_REL, document.baseURI || window.location.href).href;
             loader.load(glbUrl, (gltf) => {
               if (destroyed || !gltf || !gltf.scene) return;
               const m = gltf.scene;
+              // The 911 GLB ships a baked ground/shadow quad ("Plane", a flat
+              // 0.02 m sliver spanning the full 2.8 m width at y = -0.62). Left
+              // in it draws a grey slab under the car, and because it is the
+              // lowest thing in the file the sit-on-floor offset parks the
+              // TYRES below the road. Strip any mesh that is both flat in Y and
+              // much wider than it is thick.
+              const doomed = [];
+              m.updateMatrixWorld(true);
+              // Car-sized reference, so the thresholds are scale-independent:
+              // the plane we want gone spans the whole car and is paper-thin.
+              const carBox0 = new THREE.Box3().setFromObject(m);
+              const carLen = Math.max(0.01, carBox0.max.z - carBox0.min.z);
+              m.traverse((o) => {
+                if (!o.isMesh || !o.geometry) return;
+                if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+                const b = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld);
+                const h = b.max.y - b.min.y;                       // thickness
+                const span = Math.max(b.max.x - b.min.x, b.max.z - b.min.z);
+                // Wall-thin AND most of the car's length: nothing on a car is
+                // both. The 919's smallest real parts are 0.03 m tall but only
+                // 0.06 m across, so those are safe.
+                if (h < carLen * 0.01 && span > carLen * 0.5) doomed.push(o);
+              });
+              doomed.forEach((o) => { if (o.parent) o.parent.remove(o); });
+              if (doomed.length) console.info('[nitrous] stripped', doomed.length, 'baked ground plane(s) from the car GLB');
+
               const box = new THREE.Box3().setFromObject(m);
               const sz = box.getSize(new THREE.Vector3());
               const scale = 4.45 / Math.max(0.01, sz.z);
@@ -2942,15 +3016,17 @@
               m.position.set(-ctr.x, -box.min.y, -ctr.z);
               const holder = new THREE.Group();
               holder.add(m);
-              // Nose direction is MEASURED, not assumed: the roof of a car sits
-              // behind its nose, so whichever end has the higher mean upper
-              // silhouette is the back. This has to be computed because the two
-              // cars point opposite ways — the 911 has its nose at +Z (windscreen
-              // z +0.22..+0.88, rear window z -0.92..-1.58) while the 919 has its
-              // tall rear bodywork at -Z. Hard-coding a half-turn for one is
-              // wrong for the other, and getting it wrong makes the road appear
-              // to rush past in reverse.
+              // Which way does the nose point? Measured, never assumed — the
+              // two vendored cars point OPPOSITE ways and p01 documents how each
+              // was established. The 919's nose is at -Z (rear wing at
+              // z +1.0..+2.6); the 911's is at +Z (front bumper at z +1.5..+2.2,
+              // rear window at -1.6..-0.9). Getting this wrong points the car
+              // down the road backwards.
+              // The race runs toward -Z, so a car already facing -Z is left alone.
               holder.rotation.y = noseFacesPositiveZ(THREE, m) ? Math.PI : 0;
+              window.__NITROUS_CAR_YAW = holder.rotation.y;
+              console.info('[nitrous] hero car nose',
+                noseFacesPositiveZ(THREE, m) ? 'faces +Z -> turned 180\u00b0' : 'faces -Z -> left alone');
               // THE SHADOW BUG: the GLB meshes were never flagged as casters.
               // The studio key light is a shadow-casting directional light with
               // a 2048 map and a tighter frustum than the car's footprint, and
@@ -6274,8 +6350,30 @@
     return !!(state.THREE && state.kit && state.kit.GLTFLoader);
   }
 
+  /* Draco-aware. p23 loads the uploaded city/route assets (gas station,
+   * skyscrapers, sign gantries) and several of them are Draco-compressed, so a
+   * bare GLTFLoader throws "No DRACOLoader instance provided" and the model
+   * never appears — that was the round-7 "the new things don't load at all".
+   *
+   * makeGltfLoader lives in p01, and p01 publishes it on the window because
+   * p23 runs outside that IIFE. There is deliberately NO bare-loader fallback:
+   * silently loading without Draco is exactly the bug. If the factory is
+   * missing we still attach a decoder by hand.
+   */
   function loader() {
-    return new state.kit.GLTFLoader();
+    const kit = state.kit;
+    if (typeof window.__NITROUS_MAKE_LOADER === 'function') {
+      return window.__NITROUS_MAKE_LOADER(kit);
+    }
+    const l = new kit.GLTFLoader();
+    if (kit.DRACOLoader) {
+      const draco = new kit.DRACOLoader();
+      draco.setDecoderPath(new URL('assets/models/draco/', document.baseURI || location.href).href);
+      l.setDRACOLoader(draco);
+    } else {
+      console.warn('[nitrous] no DRACOLoader available; compressed assets will fail');
+    }
+    return l;
   }
 
   /* Procedural fallback published by p24. Returns null when the item has no
