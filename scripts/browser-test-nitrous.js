@@ -233,6 +233,21 @@ const CAPTURE_HELPER = `
 
       const mounted = await page.evaluate(() => !!document.querySelector('#mg-theater-viewport, .mg-dt, [data-n="radio"]'));
       check('garage UI mounted', mounted);
+      if (!mounted) {
+        // Surface WHY rather than just "not mounted": mount() failures are
+        // logged by mg-core and are the only clue available.
+        const why = await page.evaluate(() => ({
+          theaterOpen: document.documentElement.classList.contains('mg-theater-open'),
+          viewportHtml: (document.querySelector('#mg-theater-viewport') || {}).innerHTML?.length || 0,
+          loaderHidden: (document.querySelector('#mg-theater-loader') || {}).hidden,
+          loaderText: (document.querySelector('#mg-theater-loader-txt') || {}).textContent,
+          split: window.__NITROUS_SPLIT || null,
+          threeLoaded: !!(window.__NITROUS_THREE_OK || null)
+        }));
+        ann('error', 'garage did not mount: ' + JSON.stringify(why));
+        ann('error', 'console: ' + (consoleErrors.slice(0, 5).join(' || ') || 'none'));
+        ann('error', 'failed requests: ' + (failedRequests.slice(0, 5).join(' || ') || 'none'));
+      }
 
       const entryVersion = await page.evaluate(() => {
         const s = document.querySelector('script[src*="mg-nitrous-entry"]');
