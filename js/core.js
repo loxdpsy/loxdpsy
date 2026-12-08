@@ -2127,8 +2127,11 @@
       if (page === 'dontoliver' && typeof window.__giPlayDonToliverLoader === 'function') return window.__giPlayDonToliverLoader(null);
       if (page === 'skirk' && typeof window.__giPlaySkirkRift === 'function') return window.__giPlaySkirkRift(null);
       if (page === 'etherealmber' && typeof window.__giPlayAtlasLoader === 'function') return window.__giPlayAtlasLoader('ETHEREALMBER · ATLAS COMMERCE', null);
+      if (typeof window.__giReplayPaimonLoader === 'function') {
+        return window.__giReplayPaimonLoader();
+      }
       if (typeof GenshinSFX !== 'undefined' && GenshinSFX.enter) GenshinSFX.enter();
-      playPaimonVoice('random', { showToast: true, forceToast: true });
+      playPaimonVoice('greet', { showToast: true, forceToast: true });
     });
   }
 
@@ -9549,7 +9552,6 @@
       dontoliver: '#dontoliver',
       etherealmber: '#etherealember'
     };
-    const subnav = $('gi-subnav');
     const tabs = Array.from(document.querySelectorAll('[data-page-tab]'));
     let activePage = 'genshin';
 
@@ -9563,6 +9565,9 @@
           try { window.__applyPageChrome(target); } catch {}
         } else if (document.documentElement) {
           document.documentElement.setAttribute('data-page', target);
+        }
+        if (target !== 'genshin' && typeof window.__giStopPaimonLoader === 'function') {
+          try { window.__giStopPaimonLoader({ preserveRootLoading: Boolean(suppressTabSfx) }); } catch {}
         }
         const showSet = new Set(PAGE_SECTIONS[target]);
         const allIds = [...new Set(Object.values(PAGE_SECTIONS).flat())];
@@ -9581,7 +9586,6 @@
             el.classList.add('spa-entering');
           }
         });
-        if (subnav) subnav.classList.toggle('spa-hidden', target !== 'genshin');
         if (target !== 'genshin' && typeof window.__giStopPaimonAudio === 'function') {
           try { window.__giStopPaimonAudio(true); } catch {}
         }
@@ -9600,8 +9604,6 @@
         if (target === 'dontoliver' && typeof window.__giOnDonToliverEnter === 'function') {
           try { window.__giOnDonToliverEnter(); } catch {}
         }
-        const subZoneEl = $('subnav-hover-zone');
-        if (subZoneEl) subZoneEl.classList.toggle('spa-hidden', target !== 'genshin');
         tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pageTab === target)));
         if (opts.updateHash !== false && typeof history !== 'undefined' && history.replaceState) {
           try {
@@ -9618,8 +9620,12 @@
         }
       };
 
-      // 4 distinct desktop-only page-switch loading screens (zero cross-brand mixing!)
+      // Route into Genshin through Paimon's shared return transition; other pages keep their own loaders.
       if (opts.sfx && !opts.skipTransition && !opts.instant && target !== prevPage) {
+        if (target === 'genshin' && typeof window.__giPlayPaimonTransition === 'function') {
+          const started = window.__giPlayPaimonTransition(() => commitSwitch(true));
+          if (started) return;
+        }
         if (target === 'skirk' && typeof window.__giPlaySkirkRift === 'function') {
           const started = window.__giPlaySkirkRift(() => commitSwitch(true));
           if (started) return;
@@ -9670,16 +9676,6 @@
       });
     });
 
-    document.querySelectorAll('#gi-subnav .gi-subnav__link').forEach((link) => {
-      link.addEventListener('click', () => {
-        document.querySelectorAll('#gi-subnav .gi-subnav__link').forEach((x) => x.classList.remove('is-active'));
-        link.classList.add('is-active');
-        const bk = link.getAttribute('data-open-book');
-        if (bk !== null && typeof window.__setAdvBookPage === 'function') {
-          window.__setAdvBookPage(Number(bk), { sound: true });
-        }
-      });
-    });
 
     function handleHash(instant) {
       const h = (typeof location !== 'undefined' ? location.hash : '') || '';
@@ -12438,10 +12434,10 @@
     gunsViewsBase: (typeof window.__GUNS_VIEWS_BASE === 'number' ? window.__GUNS_VIEWS_BASE : 27),
     gunsViewsSyncedAt: '2026-12-05',
     fallback: {
-      status: 'dnd',
-      eyebrow: 'Discord Status · Do Not Disturb',
-      title: 'currently doing nothing',
-      sub: 'No active activity',
+      status: 'unknown',
+      eyebrow: 'Waiting for live Discord presence',
+      title: 'Connecting to Lanyard',
+      sub: 'The public Discord status will appear here when available.',
       artUrl: '',
       isMusic: false
     },
@@ -12457,13 +12453,16 @@
   if (typeof CONFIG === 'object' && CONFIG) CONFIG.discordRpc = DISCORD_RPC_CONFIG;
 
   function setupDiscordRpc() {
-    const card = $('gi-rpc-card');
-    if (!card) return;
+    const card = $('gi-rpc-card') || $('discord-dialog-profile-card');
     const cfg = DISCORD_RPC_CONFIG;
+    const activityHistoryApi = window.LoxdpsyDiscordActivityHistory;
+    const activityHistoryClient = activityHistoryApi && typeof activityHistoryApi.create === 'function'
+      ? activityHistoryApi.create({ root: window, document })
+      : null;
     const wsPill = $('gi-rpc-ws-pill');
     const wsLabel = $('gi-rpc-ws-label');
     const mainAva = $('gi-rpc-main-avatar');
-    const dcAva = $('gi-rpc-dc-avatar');
+    const dcAva = $('gi-rpc-dc-avatar') || $('discord-dialog-avatar');
     const statusDot = $('gi-rpc-status-dot');
     const statusTxt = $('gi-rpc-status-txt');
     const userEl = $('gi-rpc-username');
@@ -12471,18 +12470,18 @@
     const clanWrap = $('gi-rpc-clan');
     const clanImg = $('gi-rpc-clan-img');
     const clanTag = $('gi-rpc-clan-tag');
-    const devEl = $('gi-rpc-devices');
+    const devEl = $('gi-rpc-devices') || $('discord-dialog-devices');
     const eqEl = $('gi-rpc-eq');
-    const actTypeEl = $('gi-rpc-act-type');
-    const actTitleEl = $('gi-rpc-act-title');
-    const actSubEl = $('gi-rpc-act-sub');
-    const artWrap = $('gi-rpc-art-wrap');
-    const artImg = $('gi-rpc-art');
-    const progWrap = $('gi-rpc-progress');
-    const tCurEl = $('gi-rpc-t-cur');
-    const tEndEl = $('gi-rpc-t-end');
-    const barFill = $('gi-rpc-bar-fill');
-    const elapsedEl = $('gi-rpc-elapsed');
+    const actTypeEl = $('gi-rpc-act-type') || $('discord-dialog-activity-type');
+    const actTitleEl = $('gi-rpc-act-title') || $('discord-dialog-activity-title');
+    const actSubEl = $('gi-rpc-act-sub') || $('discord-dialog-activity-sub');
+    const artWrap = $('gi-rpc-art-wrap') || $('discord-dialog-art-wrap');
+    const artImg = $('gi-rpc-art') || $('discord-dialog-art');
+    const progWrap = $('gi-rpc-progress') || $('discord-dialog-primary-progress');
+    const tCurEl = $('gi-rpc-t-cur') || $('discord-dialog-progress-current');
+    const tEndEl = $('gi-rpc-t-end') || $('discord-dialog-progress-total');
+    const barFill = $('gi-rpc-bar-fill') || $('discord-dialog-progress-fill');
+    const elapsedEl = $('gi-rpc-elapsed') || $('discord-dialog-primary-time');
     const noteEl = $('gi-rpc-note');
     const copyBtn = $('gi-rpc-copy-user');
 
@@ -12591,7 +12590,8 @@
       online:  { cls: 'is-online',  short: 'Online',  label: 'Online' },
       idle:    { cls: 'is-idle',    short: 'Idle',    label: 'Idle' },
       dnd:     { cls: 'is-dnd',     short: 'DND',     label: 'Do Not Disturb' },
-      offline: { cls: 'is-offline', short: 'Offline', label: 'Offline' }
+      offline: { cls: 'is-offline', short: 'Offline', label: 'Offline' },
+      unknown: { cls: 'is-unknown', short: '—',       label: 'Status unavailable' }
     };
 
     function fmtMs(ms) {
@@ -12623,7 +12623,7 @@
     const artSmImg = $('gi-rpc-art-sm');
     const dcDecoImg = $('gi-rpc-dc-deco');
     const badgesEl = $('gi-rpc-badges');
-    const displayEl = $('gi-rpc-display');
+    const displayEl = $('gi-rpc-display') || $('discord-dialog-title');
     const locEl = $('gi-rpc-location');
     const localTimeEl = $('gi-rpc-local-time');
     const noteTextEl = $('gi-rpc-note-text');
@@ -12673,6 +12673,15 @@
     let lastLivePayload = null;
     let unmonitoredByLanyard = false;
 
+    if (activityHistoryClient) {
+      window.setInterval(() => {
+        if (lastLivePayload && wsMode === 'live' && currentActivities.length) activityHistoryClient.sync(currentActivities);
+      }, 120000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && lastLivePayload && wsMode === 'live' && currentActivities.length) activityHistoryClient.sync(currentActivities);
+      });
+    }
+
     function setLoading(on) {
       if (loadingTimer) { clearTimeout(loadingTimer); loadingTimer = null; }
       if (!presPane) return;
@@ -12705,6 +12714,8 @@
         noteTextEl.textContent = parts.join(' · ');
       } else if (wsMode === 'connecting') {
         noteTextEl.textContent = 'Connecting wss://api.lanyard.rest/socket…';
+      } else if (wsMode === 'rest') {
+        noteTextEl.textContent = 'Lanyard REST snapshot · waiting for live WebSocket…';
       } else if (wsMode === 'setup') {
         const inv = safeUrl(cfg.lanyardInviteUrl || 'https://discord.gg/lanyard');
         noteTextEl.innerHTML = 'Instant live WS: <a class="gi-rpc__note-link" href="' + inv + '" target="_blank" rel="noopener noreferrer">join discord.gg/lanyard &rarr;</a>';
@@ -12719,15 +12730,22 @@
         wsPill.classList.toggle('is-live', mode === 'live');
         wsPill.classList.toggle('is-connecting', mode === 'connecting');
         wsPill.classList.toggle('is-setup', mode === 'setup');
-        wsPill.classList.toggle('is-fallback', mode === 'fallback');
+        wsPill.classList.toggle('is-fallback', mode === 'fallback' || mode === 'rest');
         wsPill.title = mode === 'live'
           ? ('Real-time Lanyard WebSocket connected' + (wsPingMs != null ? (' (' + wsPingMs + 'ms)') : '') + ' — click to refresh')
-          : (mode === 'setup'
-            ? 'Join discord.gg/lanyard once so Lanyard streams your live Discord RPC — click to re-check'
-            : 'Click to reconnect live Discord WebSocket');
+          : (mode === 'rest'
+            ? 'Showing the latest Lanyard REST snapshot while the live WebSocket connects'
+            : (mode === 'setup'
+              ? 'Join discord.gg/lanyard once so Lanyard streams your live Discord RPC — click to re-check'
+              : 'Click to reconnect live Discord WebSocket'));
       }
       if (wsLabel) wsLabel.textContent = text;
       paintNoteLine();
+      if (typeof window.dispatchEvent === 'function' && typeof window.CustomEvent === 'function') {
+        window.dispatchEvent(new window.CustomEvent('loxdpsy:discord-connection', {
+          detail: { mode: wsMode, pingMs: wsPingMs, lastLiveAt }
+        }));
+      }
     }
 
     function setArtBackdrop(url) {
@@ -12744,7 +12762,7 @@
     function applyStatus(rawStatus) {
       const key = STATUS_MAP[rawStatus] ? rawStatus : 'offline';
       const meta = STATUS_MAP[key];
-      card.setAttribute('data-status', key);
+      if (card) card.setAttribute('data-status', key);
       if (statusDot) {
         statusDot.className = 'gi-rpc__status-dot ' + meta.cls;
         statusDot.title = meta.label;
@@ -12816,7 +12834,7 @@
       currentActivities = [];
       selectedActIdx = 0;
       if (actNavEl) actNavEl.hidden = true;
-      card.classList.remove('is-spotify');
+      if (card) card.classList.remove('is-spotify');
       applyStatus(fb.status);
       if (userEl) userEl.textContent = cfg.username;
       if (eqEl) eqEl.hidden = !fb.isMusic;
@@ -12834,10 +12852,11 @@
         if (artWrap) artWrap.hidden = true;
         setArtBackdrop('');
       }
-      card.classList.toggle('is-idle', !fb.isMusic && fb.title === 'currently doing nothing');
+      if (card) card.classList.toggle('is-idle', !fb.isMusic && fb.title === 'currently doing nothing');
       activeTimestamps = null;
       setLoading(mode === 'connecting');
       setWsState(mode || 'fallback', reasonLabel || 'guns.lol sync');
+      publishDiscordPresenceSnapshot(null);
       updateTimeDisplay();
     }
 
@@ -12849,6 +12868,12 @@
         list.push({
           kind: 'spotify',
           isMusic: true,
+          historyKind: 'spotify',
+          activityType: 2,
+          activityName: 'Spotify',
+          applicationId: '',
+          externalId: sp.track_id ? String(sp.track_id) : '',
+          startedAt: sp.timestamps && sp.timestamps.start ? Number(sp.timestamps.start) : 0,
           eyebrow: 'Listening to Spotify',
           title: sp.song || 'Spotify Track',
           link: sp.track_id ? ('https://open.spotify.com/track/' + encodeURIComponent(String(sp.track_id))) : '',
@@ -12857,6 +12882,8 @@
           largeText: sp.album || sp.song || 'Spotify',
           smallImg: '',
           smallText: '',
+          party: null,
+          joinable: false,
           timestamps: sp.timestamps && sp.timestamps.start
             ? { start: Number(sp.timestamps.start), end: Number(sp.timestamps.end || 0), mode: 'progress' }
             : null
@@ -12875,6 +12902,14 @@
         list.push({
           kind: isMusic ? 'music' : 'app',
           isMusic,
+          historyKind: a.type === 0 ? 'game' : (isMusic ? 'music' : 'activity'),
+          activityType: Number(a.type),
+          activityName: a.name || verb,
+          applicationId: a.application_id || '',
+          externalId: a.type === 0
+            ? String(a.application_id || a.name || '')
+            : [a.application_id || '', a.name || '', isMusic ? (a.details || '') : ''].filter(Boolean).join(':'),
+          startedAt: a.timestamps && a.timestamps.start ? Number(a.timestamps.start) : 0,
           eyebrow: verb + (a.name ? (' ' + a.name) : ''),
           title: a.details || a.name || verb,
           link: (a.type === 1 && a.url) ? a.url : '',
@@ -12883,12 +12918,71 @@
           largeText: (a.assets && a.assets.large_text) || a.name || '',
           smallImg: (lImg && sImg && sImg !== lImg) ? sImg : '',
           smallText: (a.assets && a.assets.small_text) || '',
+          party: a.party && Array.isArray(a.party.size) ? { size: a.party.size.slice(0, 2) } : null,
+          joinable: Boolean(a.secrets && a.secrets.join),
           timestamps: a.timestamps && a.timestamps.start
             ? { start: Number(a.timestamps.start), end: Number(a.timestamps.end || 0), mode: (isMusic && a.timestamps.end) ? 'progress' : 'elapsed' }
             : null
         });
       });
       return list;
+    }
+
+    function publishDiscordPresenceSnapshot(data) {
+      if (typeof window.dispatchEvent !== 'function' || typeof window.CustomEvent !== 'function') return;
+      const user = data && data.discord_user && typeof data.discord_user === 'object' ? data.discord_user : {};
+      const status = data && STATUS_MAP[data.discord_status] ? data.discord_status : (data ? 'offline' : 'unknown');
+      const avatar = user.id && user.avatar
+        ? safeUrl('https://cdn.discordapp.com/avatars/' + encodeURIComponent(user.id) + '/' + encodeURIComponent(user.avatar) + '.' + (String(user.avatar).startsWith('a_') ? 'gif' : 'webp') + '?size=256')
+        : safeUrl(cfg.discordAvatar);
+      const custom = data && Array.isArray(data.activities)
+        ? data.activities.find((activity) => activity && activity.type === 4 && (activity.state || activity.emoji))
+        : null;
+      const emoji = custom && custom.emoji ? custom.emoji : null;
+      const emojiImage = emoji && emoji.id
+        ? safeUrl('https://cdn.discordapp.com/emojis/' + encodeURIComponent(String(emoji.id)) + '.' + (emoji.animated ? 'gif' : 'webp') + '?size=48')
+        : '';
+      const activities = currentActivities.map((item) => ({
+        kind: String(item.kind || 'activity'),
+        name: String(item.activityName || ''),
+        eyebrow: String(item.eyebrow || 'Discord activity'),
+        title: String(item.title || item.activityName || 'Activity'),
+        subtitle: String(item.sub || ''),
+        art: item.largeImg ? safeUrl(item.largeImg) : '',
+        secondaryArt: item.smallImg ? safeUrl(item.smallImg) : '',
+        secondaryText: String(item.smallText || ''),
+        link: item.link ? safeUrl(item.link) : '',
+        startedAt: Number(item.timestamps && item.timestamps.start) || 0,
+        endsAt: Number(item.timestamps && item.timestamps.end) || 0,
+        timestampMode: String(item.timestamps && item.timestamps.mode || ''),
+        party: item.party && typeof item.party === 'object' ? item.party : null,
+        joinable: Boolean(item.joinable),
+        isMusic: Boolean(item.isMusic)
+      }));
+      const devices = [];
+      if (data && data.active_on_discord_desktop) devices.push('Desktop');
+      if (data && data.active_on_discord_mobile) devices.push('Mobile');
+      if (data && data.active_on_discord_web) devices.push('Web');
+
+      window.dispatchEvent(new window.CustomEvent('loxdpsy:discord-presence', {
+        detail: {
+          displayName: String(user.global_name || user.display_name || user.username || cfg.displayName),
+          username: String(user.username || cfg.username),
+          avatar: avatar || safeUrl(cfg.discordAvatar),
+          status,
+          connectionMode: wsMode,
+          pingMs: wsPingMs,
+          lastUpdated: lastLiveAt || Date.now(),
+          devices,
+          activities,
+          selectedIndex: Math.max(0, Math.min(selectedActIdx, Math.max(0, activities.length - 1))),
+          customStatus: custom ? {
+            text: String(custom.state || ''),
+            emojiText: String(emoji && emoji.name || ''),
+            emojiImage
+          } : null
+        }
+      }));
     }
 
     function paintSelectedActivity(d) {
@@ -12898,8 +12992,8 @@
         if (selectedActIdx >= currentActivities.length) selectedActIdx = 0;
         if (selectedActIdx < 0) selectedActIdx = currentActivities.length - 1;
         const item = currentActivities[selectedActIdx];
-        card.classList.toggle('is-spotify', item.kind === 'spotify');
-        card.classList.remove('is-idle');
+        if (card) card.classList.toggle('is-spotify', item.kind === 'spotify');
+        if (card) card.classList.remove('is-idle');
         if (eqEl) eqEl.hidden = !item.isMusic;
         if (actTypeEl) actTypeEl.textContent = item.eyebrow;
         setTitleContent(item.title, item.link, null);
@@ -12930,7 +13024,7 @@
           if (actIdxEl) actIdxEl.textContent = (selectedActIdx + 1) + '/' + currentActivities.length;
         }
       } else {
-        card.classList.remove('is-spotify');
+        if (card) card.classList.remove('is-spotify');
         if (actNavEl) actNavEl.hidden = true;
         if (eqEl) eqEl.hidden = true;
         if (artWrap) artWrap.hidden = true;
@@ -12942,7 +13036,7 @@
         if (actTypeEl) actTypeEl.textContent = 'Discord Status · ' + stLabel;
         setTitleContent(customText || 'currently doing nothing', '', customAct ? customAct.emoji : null);
         if (actSubEl) actSubEl.textContent = d.discord_status === 'offline' ? 'Offline on Discord' : 'No active activity';
-        card.classList.toggle('is-idle', !hasCustom);
+        if (card) card.classList.toggle('is-idle', !hasCustom);
         activeTimestamps = null;
       }
       updateTimeDisplay();
@@ -12953,6 +13047,7 @@
         if (!lastLivePayload || currentActivities.length <= 1) return;
         selectedActIdx = (selectedActIdx - 1 + currentActivities.length) % currentActivities.length;
         paintSelectedActivity(lastLivePayload);
+        publishDiscordPresenceSnapshot(lastLivePayload);
       });
     }
     if (actNextBtn) {
@@ -12960,6 +13055,7 @@
         if (!lastLivePayload || currentActivities.length <= 1) return;
         selectedActIdx = (selectedActIdx + 1) % currentActivities.length;
         paintSelectedActivity(lastLivePayload);
+        publishDiscordPresenceSnapshot(lastLivePayload);
       });
     }
 
@@ -12974,7 +13070,7 @@
       }
     }
 
-    function renderLanyardPresence(d) {
+    function renderLanyardPresence(d, source) {
       if (!d || typeof d !== 'object') return;
       lastLivePayload = d;
       lastLiveAt = Date.now();
@@ -13029,8 +13125,12 @@
       }
 
       currentActivities = buildActivityList(d);
-      setWsState('live', 'Live WS');
+      if (!(source === 'rest' && wsMode === 'live')) {
+        setWsState(source === 'rest' ? 'rest' : 'live', source === 'rest' ? 'Lanyard REST' : 'Live WS');
+      }
       paintSelectedActivity(d);
+      if (activityHistoryClient && wsMode === 'live') activityHistoryClient.sync(currentActivities);
+      publishDiscordPresenceSnapshot(d);
     }
 
     // Zero-auth live Discord profile hydration via dcdn.dstn.to (open CORS, cached 5m in sessionStorage)
@@ -13226,7 +13326,7 @@
         .then((j) => {
           if (j && j.success && j.data && j.data.discord_user) {
             gotLivePayload = true;
-            renderLanyardPresence(j.data);
+            renderLanyardPresence(j.data, 'rest');
           } else if (!gotLivePayload) {
             const unmonitored = Boolean(j && j.error && j.error.code === 'user_not_monitored');
             if (unmonitored) {
@@ -13315,7 +13415,7 @@
             const isIdleAct = /doing nothing/i.test(g.activity.title);
             if (eqEl) eqEl.hidden = isIdleAct;
             if (artWrap && isIdleAct) artWrap.hidden = true;
-            card.classList.toggle('is-idle', isIdleAct);
+            if (card) card.classList.toggle('is-idle', isIdleAct);
             setWsState('fallback', 'Live · guns.lol');
           }
           return g;
@@ -13357,48 +13457,6 @@
         if (ws) { try { ws.close(); } catch {} }
       });
     }
-  }
-
-  function setupMobileSubnavDrawer() {
-    const burger = $('gi-subnav-burger');
-    const drawer = $('gi-subnav-drawer');
-    const curLbl = $('gi-subnav-current');
-    if (!burger || !drawer) return;
-    const links = Array.from(drawer.querySelectorAll('.gi-subnav__dlink'));
-
-    const closeDrawer = () => {
-      drawer.hidden = true;
-      burger.setAttribute('aria-expanded', 'false');
-    };
-    const toggleDrawer = (e) => {
-      if (e && e.stopPropagation) e.stopPropagation();
-      const willOpen = drawer.hidden;
-      drawer.hidden = !willOpen;
-      burger.setAttribute('aria-expanded', String(willOpen));
-      if (typeof GenshinSFX !== 'undefined' && GenshinSFX.click) GenshinSFX.click();
-    };
-
-    burger.addEventListener('click', toggleDrawer);
-    links.forEach((lnk) => {
-      lnk.addEventListener('click', () => {
-        links.forEach((x) => x.classList.toggle('is-active', x === lnk));
-        if (curLbl) {
-          const cloneTxt = (lnk.childNodes && lnk.childNodes[0] && lnk.childNodes[0].textContent)
-            ? lnk.childNodes[0].textContent.trim()
-            : lnk.textContent.trim();
-          if (cloneTxt) curLbl.textContent = cloneTxt;
-        }
-        closeDrawer();
-      });
-    });
-    document.addEventListener('click', (e) => {
-      if (drawer.hidden) return;
-      if (e && e.target && (burger.contains(e.target) || drawer.contains(e.target))) return;
-      closeDrawer();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e && e.key === 'Escape' && !drawer.hidden) closeDrawer();
-    });
   }
 
   function setupProfileBookMaxLock() {
@@ -13446,7 +13504,7 @@
   function setupSmartAnchorScroll() {
     const getHeaderOffset = () => {
       const isDesk = typeof window.matchMedia === 'function' ? window.matchMedia('(min-width: 769px)').matches : true;
-      // Floating Dynamic-Island topbar floats at top:12px with height:50px (~66px safe clearance); #gi-subnav is a left floating sidebar!
+      // Leave room for the floating topbar and its safe-area inset.
       if (isDesk) return 72;
       const nav = document.querySelector && document.querySelector('header.nav, .nav');
       return (nav && nav.offsetHeight) ? (nav.offsetHeight + 8) : 68;
@@ -13479,7 +13537,7 @@
 
     document.addEventListener('click', (e) => {
       const link = e && e.target && typeof e.target.closest === 'function'
-        ? e.target.closest('.hero__cta a[href^="#"], .gi-subnav__link[href^="#"], #mobile-menu a[href^="#"]')
+        ? e.target.closest('.hero__cta a[href^="#"], #mobile-menu a[href^="#"]')
         : null;
       if (!link) return;
       const href = link.getAttribute('href') || '';
@@ -13533,18 +13591,13 @@
   function setupFloatingTopbar() {
     const nav = $('site-nav');
     const zone = $('nav-hover-zone');
-    const sub = $('gi-subnav');
-    const subZone = $('subnav-hover-zone');
     if (!nav) return;
 
     let navPeekTimer = null;
-    let subPeekTimer = null;
     let pointerInsideNav = false;
-    let pointerInsideSub = false;
     let lastScrollY = window.scrollY || window.pageYOffset || 0;
     let accumDelta = 0;
     let lastDir = 0; // 1 = down, -1 = up
-    let chromeMinimized = false;
 
     const canCompact = () => {
       return typeof window.matchMedia === 'function'
@@ -13566,37 +13619,14 @@
       }
     };
 
-    const setSubPeek = (on, immediate) => {
-      if (!sub) return;
-      if (subPeekTimer) { clearTimeout(subPeekTimer); subPeekTimer = null; }
-      if (on) {
-        sub.classList.add('is-peek');
-      } else if (immediate) {
-        sub.classList.remove('is-peek');
-      } else {
-        subPeekTimer = setTimeout(() => {
-          if (!pointerInsideSub) sub.classList.remove('is-peek');
-          subPeekTimer = null;
-        }, 260);
-      }
-    };
-
     const applyChromeState = (minimized, scrolledUp) => {
-      chromeMinimized = minimized;
       nav.classList.toggle('is-compact', minimized);
       nav.classList.toggle('is-scroll-up', Boolean(scrolledUp && !minimized));
-      if (sub) {
-        sub.classList.toggle('is-compact', minimized);
-        sub.classList.toggle('is-scroll-up', Boolean(scrolledUp && !minimized));
-        if (subZone) subZone.classList.toggle('spa-hidden', sub.classList.contains('spa-hidden'));
-      }
     };
 
     const updateCompact = () => {
       if (!canCompact()) {
         nav.classList.remove('is-compact', 'is-peek', 'is-scroll-up');
-        if (sub) sub.classList.remove('is-compact', 'is-peek', 'is-scroll-up');
-        if (subZone) subZone.classList.add('spa-hidden');
         lastScrollY = window.scrollY || window.pageYOffset || 0;
         return;
       }
@@ -13621,22 +13651,21 @@
           lastDir = dir;
           accumDelta = Math.abs(dy);
         }
-        // Scrolling DOWN past 42px with >=8px movement -> smoothly shrink floating bar into minimal capsule
+        // Scrolling down past 42px with >=8px movement smoothly minimizes the floating bar.
         if (dir === 1 && y > 42 && accumDelta >= 8) {
           applyChromeState(true, false);
           if (!pointerInsideNav) setNavPeek(false, true);
         }
-        // Scrolling UP with >=24px intentional movement -> smoothly expand back
+        // Scrolling up with >=24px intentional movement expands it again.
         else if (dir === -1 && accumDelta >= 24) {
           applyChromeState(false, true);
         }
       } else {
-        // Initial load / resize / programmatic jump sync
-        applyChromeState(y > 56 && chromeMinimized, false);
+        // On restored scroll positions and resize, compact the bar below the hero threshold.
+        applyChromeState(y > 56, false);
       }
     };
 
-    // Topbar hover + focus listeners
     nav.addEventListener('pointerenter', () => { pointerInsideNav = true; setNavPeek(true, true); });
     nav.addEventListener('pointerleave', () => { pointerInsideNav = false; setNavPeek(false, false); });
     nav.addEventListener('focusin', () => setNavPeek(true, true));
@@ -13646,40 +13675,15 @@
       zone.addEventListener('pointerleave', () => { if (!pointerInsideNav) setNavPeek(false, false); });
     }
 
-    // Sidebar matching hover + focus listeners
-    if (sub) {
-      sub.addEventListener('pointerenter', () => { pointerInsideSub = true; setSubPeek(true, true); });
-      sub.addEventListener('pointerleave', () => { pointerInsideSub = false; setSubPeek(false, false); });
-      sub.addEventListener('focusin', () => setSubPeek(true, true));
-      sub.addEventListener('focusout', () => setSubPeek(false, false));
-    }
-    if (subZone) {
-      subZone.addEventListener('pointerenter', () => setSubPeek(true, true));
-      subZone.addEventListener('pointerleave', () => { if (!pointerInsideSub) setSubPeek(false, false); });
-    }
-
     if (typeof window.addEventListener === 'function') {
-      window.addEventListener('mousemove', (e) => {
+      window.addEventListener('mousemove', (event) => {
         if (!canCompact()) return;
-        const cx = e && typeof e.clientX === 'number' ? e.clientX : 9999;
-        const cy = e && typeof e.clientY === 'number' ? e.clientY : 9999;
-        // Top edge cursor detection (with smooth hysteresis gap 68px -> 104px)
-        if (nav.classList.contains('is-compact')) {
-          if (cy <= 68) {
-            setNavPeek(true, true);
-          } else if (!pointerInsideNav && cy > 104 && nav.classList.contains('is-peek')) {
-            setNavPeek(false, false);
-          }
-        }
-        // Left edge cursor detection for floating sidebar (hysteresis gap 48px -> 218px)
-        if (sub && !sub.classList.contains('spa-hidden')) {
-          const vh = window.innerHeight || 800;
-          const inVerticalBand = cy >= vh * 0.1 && cy <= vh * 0.9;
-          if (cx <= 48 && inVerticalBand) {
-            setSubPeek(true, true);
-          } else if (!pointerInsideSub && (cx > 218 || !inVerticalBand) && sub.classList.contains('is-peek')) {
-            setSubPeek(false, false);
-          }
+        const clientY = event && typeof event.clientY === 'number' ? event.clientY : 9999;
+        if (!nav.classList.contains('is-compact')) return;
+        if (clientY <= 68) {
+          setNavPeek(true, true);
+        } else if (!pointerInsideNav && clientY > 104 && nav.classList.contains('is-peek')) {
+          setNavPeek(false, false);
         }
       }, { passive: true });
       window.addEventListener('scroll', updateCompact, { passive: true });
@@ -13687,73 +13691,6 @@
     }
     updateCompact();
     window.__giUpdateFloatingTopbar = updateCompact;
-  }
-
-  function setupSidebarScrollSpy() {
-    const sub = $('gi-subnav');
-    if (!sub || !sub.querySelectorAll) return;
-    const links = Array.from(sub.querySelectorAll('.gi-subnav__link'));
-    if (!links.length) return;
-    let currentBookPage = 0;
-
-    const setActiveLink = (matchEl) => {
-      if (!matchEl) return;
-      links.forEach((l) => l.classList.toggle('is-active', l === matchEl));
-    };
-
-    const syncBookHighlight = (pg) => {
-      currentBookPage = Number(pg) || 0;
-      const found = links.find((l) => {
-        const s = l.getAttribute('data-spy-book');
-        if (!s) return false;
-        return s.split(',').map(Number).includes(currentBookPage);
-      });
-      if (found) setActiveLink(found);
-    };
-
-    // Wrap window.__giSetAdvPage if available so flipping the handbook updates the active sidebar icon!
-    const origSetAdv = window.__giSetAdvPage;
-    if (typeof origSetAdv === 'function' && !origSetAdv.__spyWrapped) {
-      const wrapped = function (pg, opts) {
-        const r = origSetAdv.apply(this, arguments);
-        syncBookHighlight(pg);
-        return r;
-      };
-      wrapped.__spyWrapped = true;
-      window.__giSetAdvPage = wrapped;
-    }
-
-    const targets = ['top', 'gi-profile-book', 'enka-showcase-wrap', 'calendar', 'showcase', 'dps'];
-    let rafId = null;
-    const onScroll = () => {
-      if (rafId || sub.classList.contains('spa-hidden')) return;
-      const run = () => {
-        rafId = null;
-        const vh = window.innerHeight || 800;
-        const anchorY = vh * 0.36;
-        let bestId = 'top';
-        let bestDist = Infinity;
-        for (const id of targets) {
-          const el = $(id);
-          if (!el || typeof el.getBoundingClientRect !== 'function') continue;
-          const r = el.getBoundingClientRect();
-          if (!r.height) continue;
-          if (r.top <= anchorY && r.bottom >= anchorY) { bestId = id; bestDist = 0; break; }
-          const dist = Math.min(Math.abs(r.top - anchorY), Math.abs(r.bottom - anchorY));
-          if (dist < bestDist) { bestDist = dist; bestId = id; }
-        }
-        if (bestId === 'calendar') {
-          syncBookHighlight(currentBookPage);
-        } else {
-          const match = links.find((l) => l.getAttribute('data-spy') === bestId);
-          if (match) setActiveLink(match);
-        }
-      };
-      if (typeof requestAnimationFrame === 'function') rafId = requestAnimationFrame(run);
-      else run();
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
   }
 
   function setupGenshinSelects() {
@@ -13940,14 +13877,12 @@
 
   function bootPr14() {
     setupPageRouter();
-    setupMobileSubnavDrawer();
     setupDiscordRpc();
     setupUnifiedHandbook();
     setupProfileBook();
     setupProfileBookMaxLock();
     setupSmartAnchorScroll();
     setupFloatingTopbar();
-    setupSidebarScrollSpy();
     setupGenshinSelects();
     setupSkirkCursorFX();
     setupShowcaseArchive();

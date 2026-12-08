@@ -34,7 +34,6 @@
         src: 'https://bclover.jp/assets/img/character/full/main/asta.png',
         fallback: 'https://bclover.jp/assets/img/character/thum/main/asta.png',
         poster: false,
-        unite: false,
         tag: 'ANTI-MAGIC · 0 MANA',
         cap: 'Official Studio Pierrot S2 Render'
       },
@@ -42,18 +41,9 @@
         src: 'https://bclover.jp/assets/img/character/full/main/liebe.png',
         fallback: 'https://bclover.jp/assets/img/character/thum/main/liebe.png',
         poster: false,
-        unite: false,
         tag: 'SWORN BROTHER · LIEBE',
         cap: 'Official Anti-Magic Devil Render'
       },
-      unite: {
-        src: 'https://static.wikia.nocookie.net/blackclover/images/c/c8/Asta_united_with_Liebe.png/revision/latest/scale-to-width-down/1200?cb=20261017171453',
-        fallback: 'https://static.wikia.nocookie.net/blackclover/images/6/62/Chapter_327.png/revision/latest?cb=20220324030409|https://static.wikia.nocookie.net/blackclover/images/0/0c/Black_Asta.png/revision/latest?cb=20190304215704',
-        poster: true,
-        unite: true,
-        tag: 'DEVIL UNION · UNITE!',
-        cap: 'Equal Contract Fusion · Asta × Liebe'
-      }
     };
 
     const BC_CHARAS = {
@@ -2450,126 +2440,30 @@
     }
     window.__giAstaPlayDryClip = playDryAstaClip;
 
-    // Switchers (Visual: ONLY Asta, Liebe & dramatic UNITE! Devil Union Merge sequence!)
-    let uniteTimers = [];
-    let isMerging = false;
-    function clearUniteTimers() {
-      uniteTimers.forEach((t) => clearTimeout(t));
-      uniteTimers = [];
-      isMerging = false;
-      const st = byId('bc-unite-stage');
-      if (st) {
-        st.hidden = true;
-        st.classList.remove('is-running', 'is-phase-1', 'is-phase-2', 'is-phase-3', 'is-fadeout');
-      }
-      const art = document.querySelector('#asta .bc-hero__art');
-      if (art) art.classList.remove('is-merging');
-    }
-    function syncUniteBtn(isUnited) {
-      const btn = byId('bc-unite-merge-btn');
-      if (!btn) return;
-      btn.classList.toggle('is-active', Boolean(isUnited));
-      btn.setAttribute('aria-pressed', String(Boolean(isUnited)));
-      const lbl = btn.querySelector('.bc-unite-pill__txt');
-      if (lbl) lbl.textContent = isUnited ? 'SPLIT' : 'UNITE!';
-      btn.title = isUnited ? 'Release Devil Union back to Asta' : 'Merge Asta & Liebe into Devil Union (Unite!)';
-    }
-    function applyVisualInstant(key) {
-      const v = BC_VISUALS[key] || BC_VISUALS.asta;
-      currentVis = key;
-      const img = byId('bc-hero-img'), cap = byId('bc-art-caption');
-      const art = document.querySelector('#asta .bc-hero__art');
-      if (art) art.classList.toggle('is-united', Boolean(v.unite));
-      if (img) {
-        img.setAttribute('data-bc-fallback', v.fallback);
-        img.src = v.src;
-        img.classList.toggle('is-poster', Boolean(v.poster));
-        img.classList.toggle('is-unite-art', Boolean(v.unite));
-        img.classList.remove('is-swapping');
-      }
-      if (cap) cap.innerHTML = '<span>' + v.tag + '</span><em>' + v.cap + '</em>';
-      document.querySelectorAll('[data-bc-vis]').forEach((b) => {
-        const on = b.getAttribute('data-bc-vis') === key;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-pressed', String(on));
-      });
-      syncUniteBtn(Boolean(v.unite));
-    }
-    function triggerUniteMerge() {
-      if (isMerging) return;
-      if (currentVis === 'unite') {
-        // Crisp de-fusion back to Asta!
-        clearUniteTimers();
-        selectVisual('asta');
-        return;
-      }
-      clearUniteTimers();
-      const stage = byId('bc-unite-stage');
-      const art = document.querySelector('#asta .bc-hero__art');
-      const img = byId('bc-hero-img');
-      const rm = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      BlackCloverSFX.swordDraw();
-      playDryAstaClip('asta-unite');
-      if (!stage || rm) {
-        applyVisualInstant('unite');
-        burstSplashFx('hero', 'unite');
-        return;
-      }
-      isMerging = true;
-      if (art) art.classList.add('is-merging');
-      // Preload Devil Union target frame immediately during Phase 1
-      try { const pre = new Image(); pre.referrerPolicy = 'no-referrer'; pre.src = BC_VISUALS.unite.src; } catch {}
-      stage.hidden = false;
-      stage.classList.remove('is-phase-1', 'is-phase-2', 'is-phase-3', 'is-fadeout');
-      void stage.offsetWidth;
-      stage.classList.add('is-running', 'is-phase-1');
-      if (img) img.classList.add('is-swapping');
-      burstSplashFx('hero', 'unite');
-
-      // Phase 2: Asta & Liebe collide at center w/ spinning 5-leaf seal & X-slash
-      uniteTimers.push(setTimeout(() => {
-        stage.classList.add('is-phase-2');
-        try { BlackCloverSFX.grimoireTick(); } catch {}
-      }, 420));
-
-      // Phase 3: White-crimson impact strobe -> swap directly into Devil Union Asta!
-      uniteTimers.push(setTimeout(() => {
-        stage.classList.add('is-phase-3');
-        applyVisualInstant('unite');
-        burstSplashFx('hero', 'true-union');
-      }, 780));
-
-      // Phase 4: Dissolve merge veil revealing united Devil Union portrait!
-      uniteTimers.push(setTimeout(() => {
-        stage.classList.add('is-fadeout');
-        if (art) art.classList.remove('is-merging');
-      }, 980));
-
-      uniteTimers.push(setTimeout(() => {
-        clearUniteTimers();
-      }, 1380));
-    }
+    // Asta and Liebe remain the only selectable hero artwork states.
     function selectVisual(key) {
-      if (key === 'unite') { triggerUniteMerge(); return; }
-      const v = BC_VISUALS[key]; if (!v) return;
-      clearUniteTimers();
+      const visual = BC_VISUALS[key];
+      if (!visual) return;
       currentVis = key;
-      const img = byId('bc-hero-img'), cap = byId('bc-art-caption');
-      const art = document.querySelector('#asta .bc-hero__art');
-      if (art) art.classList.remove('is-united');
-      syncUniteBtn(false);
       BlackCloverSFX.swordDraw();
-      if (img) {
-        img.classList.add('is-swapping'); img.setAttribute('data-bc-fallback', v.fallback);
+      const image = byId('bc-hero-img');
+      const caption = byId('bc-art-caption');
+      if (image) {
+        image.classList.add('is-swapping');
+        image.setAttribute('data-bc-fallback', visual.fallback);
         setTimeout(() => {
-          img.src = v.src;
-          img.classList.toggle('is-poster', Boolean(v.poster));
-          img.classList.remove('is-unite-art', 'is-swapping');
+          image.src = visual.src;
+          image.classList.toggle('is-poster', Boolean(visual.poster));
+          image.classList.remove('is-unite-art', 'is-swapping');
           burstSplashFx('hero', key === 'liebe' ? 'divider' : 'unite');
         }, 85);
       }
-      if (cap) cap.innerHTML = '<span>' + v.tag + '</span><em>' + v.cap + '</em>';
-      document.querySelectorAll('[data-bc-vis]').forEach((b) => { const on = b.getAttribute('data-bc-vis') === key; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
+      if (caption) caption.innerHTML = '<span>' + visual.tag + '</span><em>' + visual.cap + '</em>';
+      document.querySelectorAll('.bc-vis-dot[data-bc-vis]').forEach((button) => {
+        const selected = button.getAttribute('data-bc-vis') === key;
+        button.classList.toggle('is-active', selected);
+        button.setAttribute('aria-pressed', String(selected));
+      });
     }
 
     function filterVoices(cat) {
@@ -2795,7 +2689,6 @@
     }
 
     window.__giAstaApi = {
-      triggerUniteMerge,
       getState: () => ({
         voLang: voLangPref, visual: currentVis, chara: currentChara, form: currentForm,
         loaderActive, activeVoices: activeAstaAudios.size, activeSfx: activeAstaSfxAudios.size,

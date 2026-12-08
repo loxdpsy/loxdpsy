@@ -968,17 +968,26 @@
 
     // Soft ambient cursor vapor trail & resize handled inside single unified PR #46/#54 canvas engine below.
 
-    // Bottom-left dock wiring (MENU | EFFECTS ON | SOUND ON)
+    // The NITROUS dock keeps one explicit menu toggle beside the shared page controls.
     const dockMenu = byId('dt-dock-menu'), menuPop = byId('dt-menu-pop');
+    const setDockMenuOpen = (open) => {
+      if (!dockMenu || !menuPop) return;
+      const next = Boolean(open);
+      menuPop.hidden = !next;
+      dockMenu.setAttribute('aria-expanded', String(next));
+      dockMenu.setAttribute('aria-label', next ? 'Close NITROUS quick menu' : 'Open NITROUS quick menu');
+    };
+    const closeDockMenu = () => setDockMenuOpen(false);
     if (dockMenu && menuPop) {
-      dockMenu.addEventListener('click', () => {
-        const open = menuPop.hidden;
-        menuPop.hidden = !open;
-        dockMenu.setAttribute('aria-expanded', String(open));
+      setDockMenuOpen(false);
+      dockMenu.addEventListener('click', (event) => {
+        event.preventDefault();
+        setDockMenuOpen(menuPop.hidden);
       });
-      menuPop.querySelectorAll('a, button').forEach((it) => {
-        it.addEventListener('click', () => { menuPop.hidden = true; dockMenu.setAttribute('aria-expanded', 'false'); });
-      });
+      menuPop.querySelectorAll('a, button').forEach((it) => it.addEventListener('click', closeDockMenu));
+      document.addEventListener('pointerdown', (event) => {
+        if (!menuPop.hidden && !dockMenu.contains(event.target) && !menuPop.contains(event.target)) closeDockMenu();
+      }, { passive: true });
     }
     const dockFx = byId('dt-dock-fx');
     if (dockFx) {
@@ -1117,7 +1126,7 @@
 
     const replayBtn = byId('dt-replay-btn'), menuIntro = byId('dt-menu-intro');
     replayBtn && replayBtn.addEventListener('click', () => window.__giPlayDonToliverLoader && window.__giPlayDonToliverLoader(null));
-    menuIntro && menuIntro.addEventListener('click', () => { if (menuPop) menuPop.hidden = true; if (dockMenu) dockMenu.setAttribute('aria-expanded', 'false'); window.__giPlayDonToliverLoader && window.__giPlayDonToliverLoader(null); });
+    menuIntro && menuIntro.addEventListener('click', () => { closeDockMenu(); window.__giPlayDonToliverLoader && window.__giPlayDonToliverLoader(null); });
 
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
@@ -1126,7 +1135,7 @@
       if (inspectModal && !inspectModal.hidden) inspectModal.hidden = true;
       if (savedModal && !savedModal.hidden) savedModal.hidden = true;
       if (vidModal && !vidModal.hidden) closeVideoModal();
-      if (menuPop && !menuPop.hidden) { menuPop.hidden = true; dockMenu && dockMenu.setAttribute('aria-expanded', 'false'); }
+      if (menuPop && !menuPop.hidden) closeDockMenu();
     });
 
     // Boot UI immediately

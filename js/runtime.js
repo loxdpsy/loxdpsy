@@ -337,6 +337,7 @@
   // PR #50: Global Anti-Stuck Reload / bfcache / Background-Tab Loader Rescue
   // ---------------------------------------------------------------------------
   window.__giForceClearLoaders = function forceClearLoaders() {
+    try { if (typeof window.__giStopPaimonLoader === 'function') window.__giStopPaimonLoader({ preserveRootLoading: true }); } catch {}
     try { if (typeof window.__giCleanupSkirkRift === 'function') window.__giCleanupSkirkRift(); } catch {}
     try { if (typeof window.__giCleanupAtlasLoader === 'function') window.__giCleanupAtlasLoader(); } catch {}
     try { if (typeof window.__giCleanupAstaLoader === 'function') window.__giCleanupAstaLoader(); } catch {}
@@ -351,6 +352,7 @@
       document.body.style.overflow = '';
     }
     const ids = [
+      'paimon-loader',
       'skirk-rift-canvas',
       'skirk-rift-whisper',
       'asta-rift-canvas',
