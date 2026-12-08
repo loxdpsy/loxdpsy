@@ -115,30 +115,39 @@ const CAPTURE_HELPER = `
 (async function main() {
   fs.mkdirSync(SHOTS, { recursive: true });
   const srv = await serve(8099);
-  const browser = await chromium.launch({
-    args: [
-      // Let the browser start cross-origin media without a gesture so the test
-      // is measuring playback, not the autoplay policy.
-      '--autoplay-policy=no-user-gesture-required',
-      '--use-fake-ui-for-media-stream',
-      '--mute-audio'   // never make noise on a CI runner; we measure the graph
-    ]
-  });
-  const ctx = await browser.newContext({
-    viewport: { width: 1600, height: 1000 },
-    deviceScaleFactor: 1
-  });
-  const page = await ctx.newPage();
-
+  let browser = null;
+  let page = null;
   const consoleErrors = [];
   const failedRequests = [];
-  page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
-  page.on('pageerror', (e) => consoleErrors.push('pageerror: ' + e.message));
-  page.on('requestfailed', (r) => failedRequests.push(r.url() + ' :: ' + (r.failure() && r.failure().errorText)));
-
-  await page.addInitScript(CAPTURE_HELPER);
 
   try {
+    // Launch INSIDE the try: if the browser cannot start (missing shared libs
+    // on a bare runner, sandbox restrictions) that is a result to report, not a
+    // crash with no output.
+    browser = await chromium.launch({
+      args: [
+        // Let the browser start cross-origin media without a gesture so the test
+        // is measuring playback, not the autoplay policy.
+        '--autoplay-policy=no-user-gesture-required',
+        '--use-fake-ui-for-media-stream',
+        '--mute-audio',              // never make noise on CI; we measure the graph
+        '--no-sandbox',              // required in most CI containers
+        '--disable-dev-shm-usage',   // /dev/shm is small in containers
+        '--use-gl=swiftshader',      // software WebGL: no GPU on runners
+        '--enable-unsafe-swiftshader',
+        '--disable-gpu-sandbox'
+      ]
+    });
+    const ctx = await browser.newContext({
+      viewport: { width: 1600, height: 1000 },
+      deviceScaleFactor: 1
+    });
+    page = await ctx.newPage();
+    page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
+    page.on('pageerror', (e) => consoleErrors.push('pageerror: ' + e.message));
+    page.on('requestfailed', (r) => failedRequests.push(r.url() + ' :: ' + (r.failure() && r.failure().errorText)));
+    await page.addInitScript(CAPTURE_HELPER);
+    check('Chromium launched', true);
     /* ── 1. boot ──────────────────────────────────────────────────────── */
     await page.goto(BASE + '/index.html', { waitUntil: 'domcontentloaded', timeout: 60000 });
     const shot = async (name) => {
@@ -354,12 +363,12 @@ const CAPTURE_HELPER = `
 
   } catch (err) {
     console.error('HARNESS ERROR:', err && err.stack || err);
-    check('harness completed without throwing', false, String((err && err.message) || err));
-    try { await page.screenshot({ path: path.join(SHOTS, '99-error.png') }); } catch {}
+    check('harness completed without throwing', false, String((err && err.message) || err).slice(0, 300));
+    try { if (page) await page.screenshot({ path: path.join(SHOTS, '99-error.png') }); } catch {}
   } finally {
-    fs.writeFileSync(path.join(SHOTS, 'results.json'), JSON.stringify({ failures, results }, null, 2));
-    await browser.close();
-    srv.close();
+    try { fs.writeFileSync(path.join(SHOTS, 'results.json'), JSON.stringify({ failures, results }, null, 2)); } catch {}
+    if (browser) { try { await browser.close(); } catch {} }
+    try { srv.close(); } catch {}
   }
 
   // Write the outcome into the GitHub step summary. Artifacts can be missing or

@@ -77,13 +77,24 @@ jobs:
           npm init -y >/dev/null 2>&1 || true
           npm install --no-save --no-audit --no-fund playwright@1.49.0 >/dev/null
           npx playwright install --with-deps chromium
+      - name: Prepare output directory
+        run: mkdir -p .ci-shots
       - name: Drive the app
         env:
           BASE_URL: http://127.0.0.1:8099
           SHOTS: .ci-shots
         # The harness starts its own static server on 8099, so a page that fails
-        # to boot is a real failure rather than a wiring problem.
-        run: node scripts/browser-test-nitrous.js
+        # to boot is a real failure rather than a wiring problem. Its output is
+        # tee'd so the per-check lines appear in the job log even when the step
+        # fails, which makes the run diagnosable without downloading anything.
+        run: |
+          set -o pipefail
+          node scripts/browser-test-nitrous.js 2>&1 | tee .ci-shots/harness.log
+      - name: Show screenshots that were captured
+        if: always()
+        run: |
+          echo "## Captured screenshots"
+          ls -la .ci-shots/ || true
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4
