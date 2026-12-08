@@ -12,8 +12,6 @@
 
   function anyLoaderOpen() {
     if (root.classList.contains('is-loading')) return true;
-    const pl = byId('paimon-loader');
-    if (pl && !pl.hidden && pl.classList && pl.classList.contains('is-open') && !pl.classList.contains('is-leaving')) return true;
     for (const id of VEIL_IDS) {
       const el = byId(id);
       if (!el || el.hidden) continue;
@@ -54,7 +52,7 @@
   if (typeof MutationObserver !== 'undefined') {
     const mo = new MutationObserver(syncVeilState);
     mo.observe(root, { attributes: true, attributeFilter: ['class'] });
-    [...VEIL_IDS, 'paimon-loader'].forEach((id) => {
+    VEIL_IDS.forEach((id) => {
       const el = byId(id);
       if (el) mo.observe(el, { attributes: true, attributeFilter: ['hidden', 'class', 'aria-hidden'] });
     });
@@ -353,7 +351,6 @@
       document.body.style.overflow = '';
     }
     const ids = [
-      'paimon-loader',
       'skirk-rift-canvas',
       'skirk-rift-whisper',
       'asta-rift-canvas',
@@ -370,13 +367,7 @@
       if (!el) return;
       el.classList.remove('is-open', 'is-ready', 'is-visible', 'is-word', 'is-flash-hit', 'is-whiteout', 'is-leaving');
       el.setAttribute('aria-hidden', 'true');
-      if (id !== 'paimon-loader') {
-        el.hidden = true;
-      } else {
-        el.style.pointerEvents = 'none';
-        el.style.opacity = '0';
-        el.style.visibility = 'hidden';
-      }
+      el.hidden = true;
     });
   };
 

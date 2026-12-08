@@ -843,10 +843,7 @@ html[data-page="asta"][data-theme="dawn"] .bc-vault__item {
            BOOT LOADERS, FULL PHONE POLISH & ANTI-COPY PROTECTION
    ============================================================================ */
 
-/* 1. Never flash Genshin Paimon loader on unrelated page reloads; hide Genshin divider stars off Genshin */
-html:not([data-page="genshin"]) .paimon-loader:not(.is-quick-switch) {
-  display: none !important;
-}
+/* Hide Genshin section dividers on the other tribute pages. */
 html:not([data-page="genshin"]) .section__divider-star {
   display: none !important;
 }
@@ -2490,14 +2487,6 @@ html:not([data-page="dontoliver"]) .dt-nitro-word-fx {
   display: none !important;
 }
 
-/* PR #56: Ensure Genshin page-switch loader renders reliably when switching INTO #genshin */
-html.is-loading #paimon-loader.is-quick-switch:not(.is-leaving) {
-  display: flex !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  pointer-events: auto !important;
-}
-
 /* ============================================================================
    PR #58: Minimal Floating Bottom Pill Docks (#gi-subnav & #dt-dock)
            Replaces tall vertical Genshin sidebar with sleek bottom-left pill
@@ -2773,12 +2762,6 @@ html[data-page="dontoliver"] #dt-dock .dt-dock__btn {
     background: rgba(164, 126, 62, .16);
     color: #20190e;
   }
-  .gi-subnav__docklink--arcade {
-    color: #f5d996;
-  }
-  html[data-theme="dawn"] .gi-subnav__docklink--arcade {
-    color: #7c5616;
-  }
   .gi-subnav__badge-inline {
     display: inline-flex;
     align-items: center;
@@ -2860,22 +2843,6 @@ html[data-page="dontoliver"] #dt-dock .dt-dock__btn {
     white-space: nowrap !important;
     overflow: hidden !important;
     text-overflow: ellipsis !important;
-  }
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav .gi-subnav__link--arcade {
-    grid-column: 1 / -1 !important;
-    color: #f6db9b !important;
-    background: rgba(235, 206, 142, .08) !important;
-    border-color: rgba(235, 206, 142, .24) !important;
-  }
-  html[data-page="genshin"][data-theme="dawn"] nav.gi-subnav#gi-subnav .gi-subnav__link--arcade {
-    color: #6f4b10 !important;
-    background: rgba(164, 126, 62, .10) !important;
-    border-color: rgba(164, 126, 62, .28) !important;
-  }
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav .gi-subnav__link--arcade:hover,
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav .gi-subnav__link--arcade.is-active {
-    background: rgba(235, 206, 142, .18) !important;
-    border-color: rgba(235, 206, 142, .52) !important;
   }
   html[data-page="genshin"] nav.gi-subnav#gi-subnav .gi-subnav__badge {
     margin-left: auto;

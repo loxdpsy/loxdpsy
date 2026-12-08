@@ -66,7 +66,7 @@
       const key = PAGE_CHROME[pageKey] ? pageKey : 'genshin';
       const meta = PAGE_CHROME[key];
       if (document.documentElement) document.documentElement.setAttribute('data-page', key);
-      if (meta.title && !document.documentElement.classList.contains('mg-theater-open')) {
+      if (meta.title) {
         document.title = meta.title;
       }
       const fav = document.getElementById('site-favicon');
@@ -100,7 +100,7 @@
       }
       const introBtn = document.getElementById('replay-loader-btn');
       const introTips = {
-        genshin: 'Replay Genshin Impact white loading screen',
+        genshin: 'Play a Paimon voice clip',
         skirk: 'Replay Skirk Havoc: Ruin void-shatter intro',
         asta: 'Replay Black Clover Asta × Liebe anime cut-in intro (w/ Unite VO)',
         dontoliver: 'Replay Don Toliver NITROUS pressurized intro',
@@ -425,11 +425,6 @@
     let lastKeyTs = 0;
 
     function runKeyword(word) {
-      const inTheater = document.documentElement.classList.contains('mg-theater-open');
-      // Always broadcast so active mini-games can perform custom interactive effects
-      const ev = new CustomEvent('loxdpsy:keyword', { detail: { word, handled: false } });
-      window.dispatchEvent(ev);
-      if (ev.detail.handled) return;
 
       if (word === 'centerstage' || word === 'party' || word === 'e85') {
         const idxMap = { centerstage: 0, party: 1, e85: 4 };
@@ -441,7 +436,7 @@
           showKbdToast(`SWITCHING TO DON TOLIVER · ${word.toUpperCase()}`, true);
         }
       } else if (word === 'nitrous') {
-        if (!inTheater) goPage('dontoliver');
+        goPage('dontoliver');
         if (window.NitrousSFX && typeof window.NitrousSFX.whoosh === 'function') {
           try { window.NitrousSFX.whoosh(); } catch {}
         }
@@ -459,10 +454,10 @@
         if (typeof window.__giPlaySkirkCombatVo === 'function') {
           try { window.__giPlaySkirkCombatVo('burst'); } catch {}
         }
-        if (!inTheater) goPage('skirk');
+        goPage('skirk');
         showKbdToast('ABYSSAL RIFT AWAKENED');
       } else if (word === 'unite') {
-        if (!inTheater) goPage('asta');
+        goPage('asta');
         showKbdToast('DEVIL UNION · UNITE!');
       } else if (word === 'legal') {
         openLegalDisclaimer();
@@ -495,7 +490,7 @@
         return;
       }
 
-      // `?` toggles Keyboard Shortcuts modal anywhere (even inside mini-games!)
+      // `?` toggles Keyboard Shortcuts modal from any page.
       if (k === '?' || (e.shiftKey && k === '/')) {
         e.preventDefault();
         openKbdModal(kbdModal ? kbdModal.hidden : false);
@@ -509,9 +504,8 @@
         return;
       }
 
-      // Alt+1..5 quick page switch (when not inside a mini-game)
-      const inTheater = document.documentElement.classList.contains('mg-theater-open');
-      if (e.altKey && !inTheater && ['1', '2', '3', '4', '5'].includes(k)) {
+      // Alt+1..5 quick page switch.
+      if (e.altKey && ['1', '2', '3', '4', '5'].includes(k)) {
         const pages = ['etherealmber', 'genshin', 'skirk', 'dontoliver', 'asta'];
         const labels = ['HOME', 'GENSHIN', 'SKIRK', 'DON TOLIVER', 'ASTA'];
         const idx = Number(k) - 1;
@@ -521,9 +515,9 @@
         return;
       }
 
-      // Global #dontoliver page music hotkeys (outside mini-games; mini-games handle their own keys)
+      // Global #dontoliver page music hotkeys.
       const curPage = document.documentElement.getAttribute('data-page') || '';
-      if (!inTheater && !e.altKey && (!kbdModal || kbdModal.hidden)) {
+      if (!e.altKey && (!kbdModal || kbdModal.hidden)) {
         if (curPage === 'dontoliver' && window.__dtJukebox) {
           if (kl === 'm') {
             const res = window.__dtJukebox.toggle();
