@@ -356,6 +356,12 @@ const CAPTURE_HELPER = `
       };
     }, null, { timeout: 60000 }).then((h) => h.jsonValue()).catch(() => null);
 
+    // Lowest point of the car in world space = model min + the rig's lift.
+    const seatOf = (info, seat) => {
+      const rigY = (seat && seat.rigY) || 0;
+      return { rigY, bottom: (info ? info.minY : 0) + rigY };
+    };
+
     check('hero car GLB decoded into the scene', !!carInfo && carInfo.meshes > 0,
       carInfo ? carInfo.meshes + ' meshes, ' + carInfo.tris + ' tris' : 'nothing under __nitrousPlayerRig');
 
@@ -389,8 +395,14 @@ const CAPTURE_HELPER = `
         return { rigY: +rig.position.y.toFixed(3), holderY: +holder.position.y.toFixed(3), wheels };
       });
       ann('notice', 'seat: ' + JSON.stringify(seat));
+      // The car should sit ON the road. Take the model's own lowest point and
+      // the rig's y offset; a negative sum means bodywork or tyres are sunk
+      // into the asphalt, which is what "the car is buried" looks like.
+      const ride = seatOf(carInfo, seat);
       check('car sits on the floor (no sinking / floating)',
-        carInfo.minY > -0.06 && carInfo.minY < 0.35, 'minY = ' + carInfo.minY.toFixed(3));
+        ride.bottom > -0.06 && ride.bottom < 0.35,
+        'lowest point ' + ride.bottom.toFixed(3) + ' m (rig y ' + ride.rigY +
+        ', model min ' + carInfo.minY.toFixed(3) + ')');
       check('car is a plausible length', len > 3.4 && len < 5.6, len.toFixed(2) + ' m');
       check('car is upright, not stood on its nose',
         sy > 0.7 && sy < 2.0 && sy < len, 'height ' + sy.toFixed(2) + ' vs length ' + len.toFixed(2));
@@ -501,6 +513,13 @@ const CAPTURE_HELPER = `
       ann('notice', 'harness: submitted the name gate');
       // Wait for the countdown to actually finish. The wheels only spin in
       // raceState 'go', so sampling earlier reports 0 for a healthy car.
+      // The race opens on a briefing modal; the countdown only starts when the
+      // visitor presses LAUNCH RACE.
+      const briefGo = page.locator('[data-brief="go"]');
+      if (await briefGo.count()) {
+        await briefGo.click({ force: true }).catch(() => {});
+        ann('notice', 'harness: pressed LAUNCH RACE on the briefing');
+      }
       const reached = await page.waitForFunction(() => {
         const d = window.__NITROUS_DEBUG && window.__NITROUS_DEBUG();
         return !!(d && d.raceState === 'go');
