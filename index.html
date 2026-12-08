@@ -96,15 +96,16 @@
 </style>
 <noscript><style>.paimon-loader{display:none!important}html.gi-boot-cover::after{display:none!important}</style></noscript>
 
-<link rel="stylesheet" href="css/base.css?v=67">
-<link rel="stylesheet" href="css/genshin.css?v=67">
-<link rel="stylesheet" href="css/pages.css?v=67">
-<link rel="stylesheet" href="css/fx.css?v=67">
-<link rel="stylesheet" href="css/mg-core.css?v=67">
+<link rel="stylesheet" href="css/base.css?v=65">
+<link rel="stylesheet" href="css/genshin.css?v=65">
+<link rel="stylesheet" href="css/pages.css?v=65">
+<link rel="stylesheet" href="css/fx.css?v=65">
+<link rel="stylesheet" href="css/mg-core.css?v=75">
 <link rel="stylesheet" href="css/mg-paimon.css?v=90">
-<link rel="stylesheet" href="css/mg-skirk.css?v=67">
-<link rel="stylesheet" href="css/mg-asta.css?v=67">
-<link rel="stylesheet" href="css/mg-nitrous.css?v=67">
+<link rel="stylesheet" href="css/mg-skirk.css?v=65">
+<link rel="stylesheet" href="css/mg-asta.css?v=65">
+<link rel="stylesheet" href="css/mg-nitrous.css?v=78">
+<link rel="stylesheet" href="css/mg-nitrous-overrides.css?v=78">
 </head>
 <body>
 <div class="gi-theme-veil" id="gi-theme-veil" aria-hidden="true"></div>
@@ -6505,11 +6506,11 @@ const CONFIG = {
       "level": 90,
       "constellation": 0,
       "friendship": 10,
-      "talents": "2 / 11 / 9",
+      "talents": "2 / 11 / 10",
       "talentRaw": [
         2,
         10,
-        9
+        10
       ],
       "talentExtra": [
         0,
@@ -7029,7 +7030,7 @@ const CONFIG = {
       "rarity": 5,
       "level": 90,
       "constellation": 1,
-      "friendship": 8,
+      "friendship": 9,
       "talents": "1 / 11 / 8",
       "talentRaw": [
         1,
@@ -7568,8 +7569,8 @@ const CONFIG = {
       "calcRef": 5,
       "calcUrl": "https://akasha.cv/leaderboards/1000008701/110er",
       "result": 716861,
-      "ranking": 10231,
-      "outOf": 852347,
+      "ranking": 10232,
+      "outOf": 852534,
       "topPct": 1.2,
       "sets": "4pc Marechaussee Hunter"
     },
@@ -7588,8 +7589,8 @@ const CONFIG = {
       "calcRef": 5,
       "calcUrl": "https://akasha.cv/leaderboards/1000008914/210er",
       "result": 379081,
-      "ranking": 87676,
-      "outOf": 293438,
+      "ranking": 87713,
+      "outOf": 293528,
       "topPct": 29.9,
       "sets": "4pc Golden Troupe"
     },
@@ -7608,8 +7609,8 @@ const CONFIG = {
       "calcRef": 1,
       "calcUrl": "https://akasha.cv/leaderboards/1000011401/",
       "result": 1265266,
-      "ranking": 569514,
-      "outOf": 789269,
+      "ranking": 569880,
+      "outOf": 789776,
       "topPct": 72.2,
       "sets": "4pc Finale of the Deep Galleries"
     },
@@ -7628,8 +7629,8 @@ const CONFIG = {
       "calcRef": 1,
       "calcUrl": "https://akasha.cv/leaderboards/1000010101/",
       "result": 573043,
-      "ranking": 316713,
-      "outOf": 424893,
+      "ranking": 316990,
+      "outOf": 425251,
       "topPct": 74.5,
       "sets": "4pc Obsidian Codex"
     },
@@ -7648,8 +7649,8 @@ const CONFIG = {
       "calcRef": 5,
       "calcUrl": "https://akasha.cv/leaderboards/1000001603/",
       "result": 153688,
-      "ranking": 440228,
-      "outOf": 562885,
+      "ranking": 440397,
+      "outOf": 563101,
       "topPct": 78.2,
       "sets": "Mixed"
     },
@@ -7668,9 +7669,9 @@ const CONFIG = {
       "calcRef": 1,
       "calcUrl": "https://akasha.cv/leaderboards/1000010900/",
       "result": 723114,
-      "ranking": 226919,
-      "outOf": 279301,
-      "topPct": 81.2,
+      "ranking": 227486,
+      "outOf": 279933,
+      "topPct": 81.3,
       "sets": "Mixed"
     },
     {
@@ -7688,8 +7689,8 @@ const CONFIG = {
       "calcRef": 5,
       "calcUrl": "https://akasha.cv/leaderboards/1000012004/",
       "result": 996129,
-      "ranking": 580302,
-      "outOf": 708929,
+      "ranking": 580714,
+      "outOf": 709445,
       "topPct": 81.9,
       "sets": "4pc Night of the Sky's Unveiling"
     },
@@ -7708,8 +7709,8 @@ const CONFIG = {
       "calcRef": 5,
       "calcUrl": "https://akasha.cv/leaderboards/1000010210/",
       "result": 560813,
-      "ranking": 418915,
-      "outOf": 479274,
+      "ranking": 419168,
+      "outOf": 479571,
       "topPct": 87.4,
       "sets": "2pc Obsidian Codex"
     }
@@ -8391,19 +8392,22 @@ const CONFIG = {
    ========================================================================== */
 window.__GUNS_VIEWS_BASE = /*GUNS_VIEWS_START*/27/*GUNS_VIEWS_END*/;
 </script>
-<script src="js/sakuga-fx.js?v=67" defer></script>
-<script src="js/core.js?v=67" defer></script>
-<script src="js/skirk-rift.js?v=67" defer></script>
-<script src="js/asta.js?v=67" defer></script>
-<script src="js/chrome.js?v=67" defer></script>
+<script src="js/sakuga-fx.js?v=65" defer></script>
+<script src="js/core.js?v=65" defer></script>
+<script src="js/skirk-rift.js?v=65" defer></script>
+<script src="js/asta.js?v=65" defer></script>
+<script src="js/chrome.js?v=65" defer></script>
 <script src="js/nitrous.js?v=67" defer></script>
-<script src="js/supabase-config.js?v=67" defer></script>
-<script src="js/mg-supabase.js?v=67" defer></script>
-<script src="js/mg-core.js?v=67" defer></script>
+<script src="js/supabase-config.js?v=65" defer></script>
+<script src="js/mg-supabase.js?v=65" defer></script>
+<script src="js/mg-core.js?v=65" defer></script>
 <script src="js/mg-paimon.js?v=91" defer></script>
 <script src="js/mg-skirk.js?v=67" defer></script>
-<script src="js/mg-asta.js?v=67" defer></script>
-<script src="js/mg-nitrous.js?v=67" defer></script>
+<script src="js/mg-asta.js?v=65" defer></script>
+<script src="js/mg-nitrous-props.js?v=78" defer></script>
+<script src="js/mg-nitrous-coin.js?v=75" defer></script>
+<script src="js/mg-nitrous-hotfix.js?v=71" defer></script>
+<script src="js/mg-nitrous-entry.js?v=90" defer></script>
 
 <!-- Custom Per-Page Themed Tooltip (replaces native browser OS title="" popups) -->
 <div id="site-custom-tip" role="tooltip" aria-hidden="true"></div>
@@ -8429,7 +8433,7 @@ window.__GUNS_VIEWS_BASE = /*GUNS_VIEWS_START*/27/*GUNS_VIEWS_END*/;
   <div class="gi-ptr__core" id="gi-ptr-core"></div>
   <div class="gi-ptr__burst" id="gi-ptr-burst"></div>
 </div>
-<script src="js/runtime.js?v=67" defer></script>
-<script src="js/cursor.js?v=67" defer></script>
+<script src="js/runtime.js?v=65" defer></script>
+<script src="js/cursor.js?v=65" defer></script>
 </body>
 </html>
