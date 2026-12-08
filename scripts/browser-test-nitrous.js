@@ -175,6 +175,14 @@ const CAPTURE_HELPER = `
       return p;
     };
     await page.waitForTimeout(2500);
+    // The site auto-prompts for a nickname; it is a real modal that covers the
+    // launch card, so a click lands on it instead. Skip it like a visitor would.
+    const skip = page.locator('#mg-nick-skip');
+    if (await skip.count()) {
+      await skip.click().catch(() => {});
+      await page.waitForTimeout(400);
+      check('nickname modal dismissed', (await page.locator('#mg-nick-modal').count()) === 0);
+    }
     await shot('01-landing');
     check('page loaded', true, BASE);
     const pageId = await page.evaluate(() => document.documentElement.getAttribute('data-page'));
@@ -304,8 +312,11 @@ const CAPTURE_HELPER = `
 
     /* ── 3. the hero car GLB really decoded ───────────────────────────── */
     // Wait for the app to tell us the model is in the scene.
+    // Measure the car GROUP (__nitrousCarHolder), not the rig: the rig also
+    // holds the exhaust-flame meshes, so rig bounds include billboard quads and
+    // a ground glow that are not the car at all.
     const carInfo = await page.waitForFunction(() => {
-      const rig = window.__nitrousPlayerRig;
+      const rig = window.__nitrousCarHolder || window.__nitrousPlayerRig;
       if (!rig || !rig.children || !rig.children.length) return null;
       let meshes = 0, tris = 0;
       const box = { min: [Infinity, Infinity, Infinity], max: [-Infinity, -Infinity, -Infinity] };
@@ -368,7 +379,7 @@ const CAPTURE_HELPER = `
     // Sample the quaternions across time. A pivot whose quaternion never
     // changes is a wheel that is not turning, however many pivots exist.
     const spin = await page.evaluate(async () => {
-      const rig = window.__nitrousPlayerRig;
+      const rig = window.__nitrousCarHolder || window.__nitrousPlayerRig;
       if (!rig) return { error: 'no rig' };
       const pivots = [];
       rig.traverse((o) => { if (o.userData && o.userData.spinAxis) pivots.push(o); });
@@ -390,6 +401,23 @@ const CAPTURE_HELPER = `
     results.push({ name: 'wheel rotation sampled (garage)', ok: true, detail: JSON.stringify(spin) });
 
     /* ── 5. audio: is there real sound? ───────────────────────────────── */
+    // Nothing auto-plays by design, so the deck has no media element until the
+    // user presses PLAY. Press it, then look.
+    const playBtn = page.locator('[data-r="play"]').first();
+    if (await playBtn.count()) {
+      await playBtn.click({ force: true }).catch(() => {});
+      await page.waitForTimeout(5000);
+      const label = await page.evaluate(() => {
+        const sub = document.querySelector('[data-n="r-sub"]');
+        const b = document.querySelector('[data-r="play"]');
+        return { sub: sub && sub.textContent, btn: b && b.textContent };
+      });
+      check('deck reported a state after PLAY', !!label.sub, JSON.stringify(label));
+      await shot('03b-deck-playing');
+    } else {
+      results.push({ name: 'deck PLAY button present', ok: false, detail: 'not found' }); failures++;
+    }
+
     // Find whatever media element the deck mounted, then measure its output.
     const audioEl = await page.evaluate(() => {
       const ifr = document.querySelector('[data-n="r-embed"] iframe, .mg-dt-radio__host iframe');
@@ -427,15 +455,25 @@ const CAPTURE_HELPER = `
     /* ── 6. start a race and look at it ───────────────────────────────── */
     const startBtn = page.locator('[data-n="start-race"]').first();
     if (await startBtn.count()) {
-      await startBtn.click({ force: true }).catch(() => {});
-      await page.waitForTimeout(800);
+      // The gate may already be open from the previous step; it is a two-step
+      // flow (START RACE -> username -> GO).
+      const gateVisible = await page.locator('[data-n="name-gate"]:visible').count();
+      if (!gateVisible) await startBtn.click({ force: true }).catch(() => {});
+      await page.waitForTimeout(900);
       await shot('04-name-gate');
+      const inp = page.locator('[data-n="gate-username"]').first();
+      if (await inp.count()) {
+        await inp.click({ force: true }).catch(() => {});
+        await inp.fill('CI_TEST').catch(() => {});
+      }
       const go = page.locator('[data-n="gate-go"]').first();
       if (await go.count()) {
-        const inp = page.locator('[data-n="gate-username"]').first();
-        if (await inp.count()) await inp.fill('CI_TEST').catch(() => {});
         await go.click({ force: true }).catch(() => {});
+      } else {
+        // No GO button in the DOM means the gate submits with the form/Enter.
+        await inp.press('Enter').catch(() => {});
       }
+      ann('notice', 'harness: submitted the name gate');
       await page.waitForTimeout(9000);
       await shot('05-race');
 
