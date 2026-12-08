@@ -38,6 +38,8 @@
         { ang: 0.92, pitch: 0.62, dist: 8.4, label: 'TOP STUDIO' }
       ];
       let playerWheels = [], playerFlames = null;
+      // One retry only, so a genuinely missing/blocked GLB does not loop.
+      let carRetried = false;
       // Reused per-frame scratch for wheel rotation (zero allocation in the loop).
       let WHEEL_SPIN_Q = null;
       let WHEEL_FALLBACK_AXIS = null;

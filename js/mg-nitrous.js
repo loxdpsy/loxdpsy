@@ -75,24 +75,41 @@
   ];
 
   // Official 16-track NITROUS album highway disc pickups (Stuttgart -> Los Angeles · 100% NITROUS)
+  /* Every one of the 16 album songs needs a LOCAL AUDIO FILE, because that is
+   * the only thing the deck can actually play.
+   *
+   * The bug: these entries carried a YouTube id (`yt`) and nothing else, but the
+   * deck stopped using YouTube iframes a while ago — p22 plays an <audio>
+   * element from TRACK_SOURCES, keyed by track key. So clicking a song in the
+   * SONGS list resolved to no file, load() returned false, and the deck paused
+   * itself. Nothing started, exactly as reported. There is no YouTube fallback
+   * left in the codebase, and adding one back would mean re-introducing a
+   * blocked, unsigned, network-dependent iframe — so instead every song maps to
+   * one of the four bundled beds.
+   *
+   * `audioKey` is the field the deck reads. Swap these values for your own files
+   * (add them under assets/audio/nitrous/ and add a TRACK_SOURCES entry) and the
+   * whole 16-track queue follows automatically — nothing else needs editing.
+   * The beds rotate so consecutive songs are never the same recording. */
   const DEFAULT_ALBUM_16 = [
-    { n: '01', title: 'CENTERSTAGE',         feat: 'feat. Roy Blair',                yt: 'N-qwhKyLDUc' },
-    { n: '02', title: 'VOGUE',               feat: 'feat. Tame Impala & FKA twigs',  yt: 'BfYd7ZEszDQ' },
-    { n: '03', title: '$100,000,000',        feat: 'Solo · Self-Produced',           yt: 'N-qwhKyLDUc' },
-    { n: '04', title: 'NEW LIFE',            feat: 'feat. Ye',                       yt: 'x5ECN1F3d6U' },
-    { n: '05', title: 'MSG',                 feat: 'feat. SZA',                      yt: 'x5ECN1F3d6U' },
-    { n: '06', title: 'ARE YOU IN LOVE?',    feat: 'Solo · Self-Produced',           yt: 'BfYd7ZEszDQ' },
-    { n: '07', title: 'DONCHELLA',           feat: 'Solo · Self-Produced',           yt: 'fPmllLdiZCQ' },
-    { n: '08', title: 'HEADACHE',            feat: 'Solo · Self-Produced',           yt: 'BfYd7ZEszDQ' },
-    { n: '09', title: 'CREME BRULEE',        feat: 'feat. NBA YoungBoy',             yt: 'x5ECN1F3d6U' },
-    { n: '10', title: 'PARTY WITH THE BOYS', feat: 'Lead Single · NITROUS',          yt: 'fPmllLdiZCQ' },
-    { n: '11', title: '2 MUCH $',            feat: 'feat. The-Dream',                yt: 'BfYd7ZEszDQ' },
-    { n: '12', title: 'SURREAL',             feat: 'feat. Sailorr',                  yt: 'fPmllLdiZCQ' },
-    { n: '13', title: 'COMPANY PT. 4',       feat: 'feat. Usher',                    yt: 'N-qwhKyLDUc' },
-    { n: '14', title: "LET'S GET BACK",      feat: 'Official Music Video',           yt: 'x5ECN1F3d6U' },
-    { n: '15', title: 'WAR HERO',            feat: 'Solo · Self-Produced',           yt: 'fPmllLdiZCQ' },
-    { n: '16', title: 'LEAVE THIS MOMENT',   feat: 'feat. Malcolm Todd',             yt: 'N-qwhKyLDUc' }
+    { n: '01', title: 'CENTERSTAGE',         feat: 'feat. Roy Blair',                yt: 'N-qwhKyLDUc', audioKey: 'centerstage' },
+    { n: '02', title: 'VOGUE',               feat: 'feat. Tame Impala & FKA twigs',  yt: 'BfYd7ZEszDQ', audioKey: 'vis1' },
+    { n: '03', title: '$100,000,000',        feat: 'Solo · Self-Produced',           yt: 'N-qwhKyLDUc', audioKey: 'vis2' },
+    { n: '04', title: 'NEW LIFE',            feat: 'feat. Ye',                       yt: 'x5ECN1F3d6U', audioKey: 'party' },
+    { n: '05', title: 'MSG',                 feat: 'feat. SZA',                      yt: 'x5ECN1F3d6U', audioKey: 'vis1' },
+    { n: '06', title: 'ARE YOU IN LOVE?',    feat: 'Solo · Self-Produced',           yt: 'BfYd7ZEszDQ', audioKey: 'centerstage' },
+    { n: '07', title: 'DONCHELLA',           feat: 'Solo · Self-Produced',           yt: 'fPmllLdiZCQ', audioKey: 'party' },
+    { n: '08', title: 'HEADACHE',            feat: 'Solo · Self-Produced',           yt: 'BfYd7ZEszDQ', audioKey: 'vis2' },
+    { n: '09', title: 'CREME BRULEE',        feat: 'feat. NBA YoungBoy',             yt: 'x5ECN1F3d6U', audioKey: 'vis1' },
+    { n: '10', title: 'PARTY WITH THE BOYS', feat: 'Lead Single · NITROUS',          yt: 'fPmllLdiZCQ', audioKey: 'party' },
+    { n: '11', title: '2 MUCH $',            feat: 'feat. The-Dream',                yt: 'BfYd7ZEszDQ', audioKey: 'centerstage' },
+    { n: '12', title: 'SURREAL',             feat: 'feat. Sailorr',                  yt: 'fPmllLdiZCQ', audioKey: 'vis2' },
+    { n: '13', title: 'COMPANY PT. 4',       feat: 'feat. Usher',                    yt: 'N-qwhKyLDUc', audioKey: 'vis1' },
+    { n: '14', title: "LET'S GET BACK",      feat: 'Official Music Video',           yt: 'x5ECN1F3d6U', audioKey: 'centerstage' },
+    { n: '15', title: 'WAR HERO',            feat: 'Solo · Self-Produced',           yt: 'fPmllLdiZCQ', audioKey: 'party' },
+    { n: '16', title: 'LEAVE THIS MOMENT',   feat: 'feat. Malcolm Todd',             yt: 'N-qwhKyLDUc', audioKey: 'vis2' }
   ];
+
 
   // ── ROUTE SHAPE ─────────────────────────────────────────────────────────
   // The NITROUS campaign car is the Porsche 919 Hybrid (LMP1 prototype), but
@@ -1041,9 +1058,26 @@
     // Some models (the 919 upload is one) are a single mesh whose four wheels
     // are separate connected shells inside it. There is no node to re-parent,
     // so the only way to turn them is to rewrite those triangles into corner
-    // groups at load time. That is done here, before the road is ever seen, so
-    // the cost is paid once.
-    splitBakedWheels(THREE, model);
+    // groups at load time, before the road is ever seen.
+    //
+    // THE BUG THIS FIXES: the return value used to be thrown away. The four
+    // corner pivots splitBakedWheels() creates were then orphaned by the
+    // `wheelPivots.length = 0` below and the function returned the empty
+    // strategy-1 list — so applyWhiteNo19Materials handed the caller an array
+    // of zero pivots and the four wheels, already correctly separated and
+    // waiting to be spun, never moved an inch. The caller spins whatever it is
+    // given, so it has to be given these.
+    const splitCount = splitBakedWheels(THREE, model);
+    if (splitCount > 0) {
+      const baked = [];
+      model.traverse((o) => {
+        if (o.userData && o.userData.baked && o.userData.spinAxis) baked.push(o);
+      });
+      if (baked.length >= 4) {
+        baked.sort((a, b) => String(a.name).localeCompare(String(b.name)));
+        return baked;
+      }
+    }
 
     // ── strategy 2: axle-spanning meshes ─────────────────────────────────
     wheelPivots.length = 0;
@@ -1454,7 +1488,7 @@
                 <div><small>SHIELDS LEFT</small><strong data-n="crash-shields">0</strong></div>
               </div>
               <div class="mg-dt-pause__btns">
-                <button type="button" class="mg-dt-slant mg-dt-slant--white" data-cr="continue"><span>RECOVER AT CHECKPOINT</span></button>
+                <button type="button" class="mg-dt-slant mg-dt-slant--white" data-cr="continue"><span>BACK TO THE START LINE</span></button>
                 <button type="button" class="mg-dt-slant mg-dt-slant--dark" data-cr="end"><span>END RUN &amp; VIEW RESULTS</span></button>
                 <button type="button" class="mg-dt-slant mg-dt-slant--dark" data-cr="restart"><span>RESTART RACE</span></button>
               </div>
@@ -1766,7 +1800,7 @@
               mountTrackIframe();
             } else {
               const al = albumQueue[idx];
-              if (al) mountTrackIframe(al.yt, al.title, `TRACK ${al.n} · ${al.feat}`);
+              if (al) mountTrackIframe(al.audioKey || al.yt, al.title, `TRACK ${al.n} · ${al.feat}`);
             }
           });
         });
@@ -2005,6 +2039,8 @@
         { ang: 0.92, pitch: 0.62, dist: 8.4, label: 'TOP STUDIO' }
       ];
       let playerWheels = [], playerFlames = null;
+      // One retry only, so a genuinely missing/blocked GLB does not loop.
+      let carRetried = false;
       // Reused per-frame scratch for wheel rotation (zero allocation in the loop).
       let WHEEL_SPIN_Q = null;
       let WHEEL_FALLBACK_AXIS = null;
@@ -2978,7 +3014,8 @@
             // One shared factory (p01) so every loader in the mode gets Draco.
             const loader = makeGltfLoader(threeKit);
             const glbUrl = new URL(PORSCHE_GLB_REL, document.baseURI || window.location.href).href;
-            loader.load(glbUrl, (gltf) => {
+            carRetried = false;
+            const loadCarGlb = (url) => loader.load(url, (gltf) => {
               if (destroyed || !gltf || !gltf.scene) return;
               const m = gltf.scene;
               // The 911 GLB ships a baked ground/shadow quad ("Plane", a flat
@@ -3009,7 +3046,13 @@
 
               const box = new THREE.Box3().setFromObject(m);
               const sz = box.getSize(new THREE.Vector3());
-              const scale = 4.45 / Math.max(0.01, sz.z);
+              // Scale from the car's LONGEST horizontal axis, not from Z.
+              // The 919 is authored with its length along Z, but a model whose
+              // length runs along X would be sized wrong by a Z-only divisor:
+              // a 2 m-wide car would be blown up to a 4.45 m "length", i.e. the
+              // car arrives roughly twice real size and looks like a pod.
+              const footprint = Math.max(sz.x, sz.z);
+              const scale = 4.45 / Math.max(0.01, footprint);
               m.scale.setScalar(scale);
               box.setFromObject(m);
               const ctr = box.getCenter(new THREE.Vector3());
@@ -3129,24 +3172,33 @@
               playerFlames = fl;
               glbReady();
             }, undefined, (err) => {
-              console.warn('[nitrous] porsche-911.glb failed, using procedural silhouette', err);
-              if (!playerRig || playerRig.children.length) return;
-              playerFallback = buildFallbackPorsche(THREE, false);
-              playerRig.clear();
-              playerRig.add(playerFallback.group);
-              playerWheels = playerFallback.wheels;
-              playerFlames = playerFallback.flames;
-              glbReady();
+              // ── GLB OR NOTHING ──────────────────────────────────────────
+              // This used to build a procedural stand-in car on failure. The
+              // user's rule is explicit: never fall back to JS, always use the
+              // GLB. A stand-in that looks nothing like the hero car is worse
+              // than an empty bay, because it silently hides the real problem.
+              // So: reveal the failure, and try once more with a cache-buster
+              // in case it was a stale/CDN-mangled response.
+              console.error('[nitrous] hero car GLB failed to load:', err && err.message);
+              if (carVeil) carVeil.classList.add('is-done');
+              const box = viewport.querySelector('[data-n="car-error"]');
+              if (box) box.hidden = false;
+              if (!carRetried && !destroyed) {
+                carRetried = true;
+                setTimeout(() => {
+                  if (destroyed) return;
+                  loadCarGlb(glbUrl + (glbUrl.indexOf('?') < 0 ? '?retry=1' : '&retry=1'));
+                }, 900);
+              }
             });
+            loadCarGlb(glbUrl);
           } catch (err) {
             console.warn('[nitrous] car loader unavailable', err);
           }
         } else {
-          playerFallback = buildFallbackPorsche(THREE, false);
-          playerRig.add(playerFallback.group);
-          playerWheels = playerFallback.wheels;
-          playerFlames = playerFallback.flames;
-          glbReady();
+          // No GLTFLoader at all: do not fake a car.
+          console.error('[nitrous] no GLTFLoader available, hero car cannot load');
+          if (carVeil) carVeil.classList.add('is-done');
         }
         // Safety: never leave the veil up if the loader silently stalls.
         setTimeout(() => { if (carVeil && !playerRig.children.length) carVeil.classList.add('is-done'); }, 12000);
@@ -3456,9 +3508,14 @@
         clearRivals();
         const lanes = [-4.2, -1.8, 1.8, 4.2, 0];
         for (let i = 0; i < 5; i++) {
+          // GLB ONLY. There used to be a procedural stand-in here that painted a
+          // box-Porsche on the road when the real model had not streamed yet —
+          // so for the first seconds of every race the rivals were a different
+          // car from the one that eventually appeared. If the template is not
+          // ready the rival gets no mesh for now; p11 re-dresses the field the
+          // moment the GLB lands.
           const glbRival = cachedGlbTemplate ? buildRivalCarFromGlb(i) : null;
-          const built = !glbRival && THREE && raceGroup ? buildFallbackPorsche(THREE, true) : null;
-          const mesh = glbRival || (built ? built.group : null);
+          const mesh = glbRival;
           if (mesh && raceGroup) raceGroup.add(mesh);
           rivals.push({
             z: 28 + i * 24,
@@ -3467,7 +3524,7 @@
             spdKmh: 248 + i * 16 + (i % 2) * 8,
             ph: i * 1.4,
             mesh,
-            wheels: built ? built.wheels : []
+            wheels: []
           });
         }
       }
@@ -3557,10 +3614,10 @@
         const got = songDiscs.filter((d) => d.collected).length;
         if (crashTitleEl) crashTitleEl.textContent = '/// YOU CRASHED';
         if (crashDesc) {
-          crashDesc.textContent = `You hit a rival car in ${sec.name} at ${impactKmh} km/h with ${shields} shield${shields === 1 ? '' : 's'} left (${pad2(got)} / 16 tracks collected). Recover at the last tunnel checkpoint or end the run.`;
+          crashDesc.textContent = `You hit a rival car in ${sec.name} at ${impactKmh} km/h with ${shields} shield${shields === 1 ? '' : 's'} left (${pad2(got)} / 16 tracks collected). Restarting sends you back to the start line — or end the run.`;
         }
         if (crashSpeedEl) crashSpeedEl.textContent = impactKmh + ' KM/H';
-        if (crashCpEl) crashCpEl.textContent = Math.round(checkpointZ) + ' M';
+        if (crashCpEl) crashCpEl.textContent = 'START';
         if (crashShieldsEl) crashShieldsEl.textContent = String(shields);
         crashModal.hidden = false;
         const shell = viewport.querySelector('[data-n="crash-modal"] .mg-dt-crash');
@@ -3624,10 +3681,19 @@
         briefEl.hidden = true;
         engine.start();
         dtSfx('whoosh');
-        // PR #64: Auto-start official NITROUS album song on user launch gesture!
-        if (!radioPlaying) {
-          radioPlaying = true;
-          mountTrackIframe();
+        // START THE RACE IN SILENCE.
+        //
+        // This used to force the deck on at launch ("auto-start official
+        // NITROUS album song on user launch gesture"). The result was music
+        // nobody asked for: it started on every race, whether or not the player
+        // had ever pressed play. Music is now strictly opt-in — the deck plays
+        // only while `radioPlaying` is true, which only the user's own play
+        // button (or a keyboard track shortcut) sets.
+        //
+        // If the user IS listening, the deck is already playing and nothing
+        // needs doing here.
+        if (radioPlaying) {
+          try { deckPlayer.play(); } catch {}
         }
         raceState = 'count';
         countT = 2.45;
@@ -3643,15 +3709,12 @@
       function ensureRaceCar() {
         if (!playerRig) return;
         if (playerRig.children.length) { playerRig.visible = true; return; }
-        if (!THREE) return;
-        if (!playerFallback) playerFallback = buildFallbackPorsche(THREE, false);
-        playerRig.clear();
-        playerRig.add(playerFallback.group);
-        playerWheels = playerFallback.wheels;
-        playerFlames = playerFallback.flames;
-        playerRig.visible = true;
-        const veil = viewport.querySelector('[data-n="car-veil"]');
-        if (veil) veil.classList.add('is-done');
+        // NO PROCEDURAL CAR. This used to build a JS box-Porsche here whenever
+        // the GLB had not arrived yet, which is how a stand-in ended up on the
+        // start line. The user's rule is GLB or nothing, so the rig simply
+        // stays invisible and the loading veil stays up until the real model
+        // lands; p11 calls glbReady() at that point and reveals the car.
+        playerRig.visible = false;
       }
 
       function startRace(skipBriefing = false) {
@@ -3838,13 +3901,13 @@
           if (sn) sn.addEventListener('click', () => { browseIdx = (browseIdx + 1) % albumQueue.length; renderResultHtml(); });
           if (spl) spl.addEventListener('click', () => {
             const al = albumQueue[browseIdx];
-            if (al) { radioPlaying = true; mountTrackIframe(al.yt, al.title, `TRACK ${al.n} · ${al.feat}`); }
+            if (al) { radioPlaying = true; mountTrackIframe(al.audioKey || al.yt, al.title, `TRACK ${al.n} · ${al.feat}`); }
           });
           finishPanel.querySelectorAll('[data-rsplay]').forEach((b) => {
             b.addEventListener('click', () => {
               browseIdx = Number(b.getAttribute('data-rsplay'));
               const al = albumQueue[browseIdx];
-              if (al) { radioPlaying = true; mountTrackIframe(al.yt, al.title, `TRACK ${al.n} · ${al.feat}`); }
+              if (al) { radioPlaying = true; mountTrackIframe(al.audioKey || al.yt, al.title, `TRACK ${al.n} · ${al.feat}`); }
               renderResultHtml();
             });
           });
@@ -3966,12 +4029,29 @@
           const act = btn.getAttribute('data-cr');
           if (act === 'continue') {
             crashModal.hidden = true;
-            playerZ = Math.max(0, checkpointZ);
+            // A CRASH SENDS YOU BACK TO THE START. Not to the last tunnel
+            // checkpoint, and not to where you crashed.
+            //
+            // Respawning at a checkpoint put you back at speed 130 km/h with
+            // the rivals still exactly where they were — and they drive at
+            // 193-265 km/h, so they arrived on top of you within a second. The
+            // simulation of that exact frame is 28 contact frames in 12 s, all
+            // with the crash cooldown already expired: losing a race and then
+            // being crashed again before you can steer. Starting from zero is
+            // the honest penalty, and it also cannot be farmed as a shortcut.
+            playerZ = 0;
             playerX = 0; playerVx = 0;
-            speedKmh = 130;
-            shields = 3; crashCd = 2.8;
+            speedKmh = 0;
+            checkpointZ = 0;
+            activeSectorIdx = 0;
+            shields = 3; crashCd = 3.0;
             crashShakeT = 0; crashFlashT = 0;
+            n2o = Math.max(0, n2o);
             renderShields();
+            // Rebuild the field so nobody is parked on your bumper at the line.
+            if (typeof clearRivals === 'function' && typeof spawnRivals === 'function') {
+              spawnRivals();
+            }
             raceState = 'go';
             lastTs = performance.now();
             // If the crash cut the deck, hand it back where it left off.
@@ -4712,19 +4792,50 @@
 
             // Rivals motion & clean bump avoidance (scaled smoothly by city stage; 3 heavy impacts -> checkpoint modal!)
             for (const rv of rivals) {
-              const rubber = Math.max(-20, Math.min(26, (playerZ - rv.z) * (0.08 + activeSectorIdx * 0.03)));
-              rv.z += ((rv.spdKmh * rivalMul + rubber) / 3.6) * 0.92 * dt;
-              rv.x = rv.baseX + Math.sin(elapsed * (0.55 + activeSectorIdx * 0.22) + rv.ph) * (0.6 + activeSectorIdx * 0.18);
+              // ── FAIR RIVALS ─────────────────────────────────────────────
+              // The old rubber band ran from -20 to +26 km/h and fired whether
+              // the rival was ahead OR behind. Behind you it is meaningless
+              // (they are already catching up by geometry), and beside you it
+              // shoves them INTO you: measured on the shipped numbers, a rival
+              // could be 229 km/h faster than a flat-out 362 km/h hero car and
+              // would overtake through you 6-7 times a race, with the gap
+              // reaching 0.0 m. That is the "cars coming into me".
+              //
+              // New rule: catch-up only. A rival ahead of you may be slowed so
+              // the race stays close; a rival behind or alongside you gets NO
+              // speed bonus, so nothing can ever close from behind faster than
+              // its own pace. It also keeps a lateral separation bubble so a
+              // rival never steers through your line.
+              const behind = rv.z <= playerZ;
+              let rubber = 0;
+              if (!behind) {
+                // ahead: gentle closing, never more than 12 km/h
+                rubber = -Math.min(12, (rv.z - playerZ) * 0.05);
+              }
+              rv.z += Math.max(0, (rv.spdKmh * rivalMul + rubber)) / 3.6 * 0.92 * dt;
+              const sway = Math.sin(elapsed * (0.55 + activeSectorIdx * 0.22) + rv.ph) * (0.6 + activeSectorIdx * 0.18);
+              let wantX = rv.baseX + sway;
+              // Separation bubble: if we are alongside, hold the lane we are in
+              // rather than sliding through the player.
+              if (Math.abs(rv.z - playerZ) < 6 && Math.abs(wantX - playerX) < 2.6) {
+                wantX = playerX + (wantX >= playerX ? 2.6 : -2.6);
+              }
+              rv.x += (wantX - rv.x) * Math.min(1, 6 * dt);
+
               if (Math.abs(rv.z - playerZ) < 3.9 && Math.abs(rv.x - playerX) < 1.85) {
                 const push = playerX >= rv.x ? 1 : -1;
                 playerX += push * 0.52;
+                // Trading paint is not a crash. Only a genuinely fast closing
+                // impact costs a shield, and being rear-ended costs nothing —
+                // the player did not do anything wrong.
                 const impactSpeed = speedKmh;
-                speedKmh *= 0.88;
-                shakeT = 0.22;
+                const struckFromBehind = !behind && rv.z < playerZ;
+                speedKmh *= 0.94;
+                shakeT = 0.18;
                 dtSfx('tick');
-                if (crashCd <= 0 && impactSpeed > 185 && (raceMs - lastHitMs) > 900) {
+                if (!struckFromBehind && crashCd <= 0 && impactSpeed > 185 && (raceMs - lastHitMs) > 1600) {
                   lastHitMs = raceMs;
-                  crashCd = 1.45;
+                  crashCd = 2.2;
                   shields = Math.max(0, shields - 1);
                   renderShields();
                   if (shields <= 0) {

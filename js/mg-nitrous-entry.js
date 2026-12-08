@@ -12,7 +12,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '88';
+  var VERSION = '89';
   var COUNT = 26;
   var parts = [];
   for (var i = 1; i <= COUNT; i++) parts.push('p' + (i < 10 ? '0' : '') + i);

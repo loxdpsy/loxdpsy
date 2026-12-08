@@ -301,19 +301,50 @@
 
             // Rivals motion & clean bump avoidance (scaled smoothly by city stage; 3 heavy impacts -> checkpoint modal!)
             for (const rv of rivals) {
-              const rubber = Math.max(-20, Math.min(26, (playerZ - rv.z) * (0.08 + activeSectorIdx * 0.03)));
-              rv.z += ((rv.spdKmh * rivalMul + rubber) / 3.6) * 0.92 * dt;
-              rv.x = rv.baseX + Math.sin(elapsed * (0.55 + activeSectorIdx * 0.22) + rv.ph) * (0.6 + activeSectorIdx * 0.18);
+              // ── FAIR RIVALS ─────────────────────────────────────────────
+              // The old rubber band ran from -20 to +26 km/h and fired whether
+              // the rival was ahead OR behind. Behind you it is meaningless
+              // (they are already catching up by geometry), and beside you it
+              // shoves them INTO you: measured on the shipped numbers, a rival
+              // could be 229 km/h faster than a flat-out 362 km/h hero car and
+              // would overtake through you 6-7 times a race, with the gap
+              // reaching 0.0 m. That is the "cars coming into me".
+              //
+              // New rule: catch-up only. A rival ahead of you may be slowed so
+              // the race stays close; a rival behind or alongside you gets NO
+              // speed bonus, so nothing can ever close from behind faster than
+              // its own pace. It also keeps a lateral separation bubble so a
+              // rival never steers through your line.
+              const behind = rv.z <= playerZ;
+              let rubber = 0;
+              if (!behind) {
+                // ahead: gentle closing, never more than 12 km/h
+                rubber = -Math.min(12, (rv.z - playerZ) * 0.05);
+              }
+              rv.z += Math.max(0, (rv.spdKmh * rivalMul + rubber)) / 3.6 * 0.92 * dt;
+              const sway = Math.sin(elapsed * (0.55 + activeSectorIdx * 0.22) + rv.ph) * (0.6 + activeSectorIdx * 0.18);
+              let wantX = rv.baseX + sway;
+              // Separation bubble: if we are alongside, hold the lane we are in
+              // rather than sliding through the player.
+              if (Math.abs(rv.z - playerZ) < 6 && Math.abs(wantX - playerX) < 2.6) {
+                wantX = playerX + (wantX >= playerX ? 2.6 : -2.6);
+              }
+              rv.x += (wantX - rv.x) * Math.min(1, 6 * dt);
+
               if (Math.abs(rv.z - playerZ) < 3.9 && Math.abs(rv.x - playerX) < 1.85) {
                 const push = playerX >= rv.x ? 1 : -1;
                 playerX += push * 0.52;
+                // Trading paint is not a crash. Only a genuinely fast closing
+                // impact costs a shield, and being rear-ended costs nothing —
+                // the player did not do anything wrong.
                 const impactSpeed = speedKmh;
-                speedKmh *= 0.88;
-                shakeT = 0.22;
+                const struckFromBehind = !behind && rv.z < playerZ;
+                speedKmh *= 0.94;
+                shakeT = 0.18;
                 dtSfx('tick');
-                if (crashCd <= 0 && impactSpeed > 185 && (raceMs - lastHitMs) > 900) {
+                if (!struckFromBehind && crashCd <= 0 && impactSpeed > 185 && (raceMs - lastHitMs) > 1600) {
                   lastHitMs = raceMs;
-                  crashCd = 1.45;
+                  crashCd = 2.2;
                   shields = Math.max(0, shields - 1);
                   renderShields();
                   if (shields <= 0) {

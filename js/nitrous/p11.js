@@ -502,7 +502,8 @@
             // One shared factory (p01) so every loader in the mode gets Draco.
             const loader = makeGltfLoader(threeKit);
             const glbUrl = new URL(PORSCHE_GLB_REL, document.baseURI || window.location.href).href;
-            loader.load(glbUrl, (gltf) => {
+            carRetried = false;
+            const loadCarGlb = (url) => loader.load(url, (gltf) => {
               if (destroyed || !gltf || !gltf.scene) return;
               const m = gltf.scene;
               // The 911 GLB ships a baked ground/shadow quad ("Plane", a flat
@@ -533,7 +534,13 @@
 
               const box = new THREE.Box3().setFromObject(m);
               const sz = box.getSize(new THREE.Vector3());
-              const scale = 4.45 / Math.max(0.01, sz.z);
+              // Scale from the car's LONGEST horizontal axis, not from Z.
+              // The 919 is authored with its length along Z, but a model whose
+              // length runs along X would be sized wrong by a Z-only divisor:
+              // a 2 m-wide car would be blown up to a 4.45 m "length", i.e. the
+              // car arrives roughly twice real size and looks like a pod.
+              const footprint = Math.max(sz.x, sz.z);
+              const scale = 4.45 / Math.max(0.01, footprint);
               m.scale.setScalar(scale);
               box.setFromObject(m);
               const ctr = box.getCenter(new THREE.Vector3());
@@ -653,24 +660,33 @@
               playerFlames = fl;
               glbReady();
             }, undefined, (err) => {
-              console.warn('[nitrous] porsche-911.glb failed, using procedural silhouette', err);
-              if (!playerRig || playerRig.children.length) return;
-              playerFallback = buildFallbackPorsche(THREE, false);
-              playerRig.clear();
-              playerRig.add(playerFallback.group);
-              playerWheels = playerFallback.wheels;
-              playerFlames = playerFallback.flames;
-              glbReady();
+              // ── GLB OR NOTHING ──────────────────────────────────────────
+              // This used to build a procedural stand-in car on failure. The
+              // user's rule is explicit: never fall back to JS, always use the
+              // GLB. A stand-in that looks nothing like the hero car is worse
+              // than an empty bay, because it silently hides the real problem.
+              // So: reveal the failure, and try once more with a cache-buster
+              // in case it was a stale/CDN-mangled response.
+              console.error('[nitrous] hero car GLB failed to load:', err && err.message);
+              if (carVeil) carVeil.classList.add('is-done');
+              const box = viewport.querySelector('[data-n="car-error"]');
+              if (box) box.hidden = false;
+              if (!carRetried && !destroyed) {
+                carRetried = true;
+                setTimeout(() => {
+                  if (destroyed) return;
+                  loadCarGlb(glbUrl + (glbUrl.indexOf('?') < 0 ? '?retry=1' : '&retry=1'));
+                }, 900);
+              }
             });
+            loadCarGlb(glbUrl);
           } catch (err) {
             console.warn('[nitrous] car loader unavailable', err);
           }
         } else {
-          playerFallback = buildFallbackPorsche(THREE, false);
-          playerRig.add(playerFallback.group);
-          playerWheels = playerFallback.wheels;
-          playerFlames = playerFallback.flames;
-          glbReady();
+          // No GLTFLoader at all: do not fake a car.
+          console.error('[nitrous] no GLTFLoader available, hero car cannot load');
+          if (carVeil) carVeil.classList.add('is-done');
         }
         // Safety: never leave the veil up if the loader silently stalls.
         setTimeout(() => { if (carVeil && !playerRig.children.length) carVeil.classList.add('is-done'); }, 12000);
