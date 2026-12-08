@@ -43,10 +43,36 @@
         }, 2100);
       }
 
-      // One persistent audio element for the whole deck (p22). Track changes
-      // re-point its source instead of tearing down an iframe, which is what
-      // made "next song" silently do nothing.
-      const deckPlayer = createDeckPlayer({
+      // ── THE DECK STREAMS ─────────────────────────────────────────────────
+      // Music comes from a streaming provider (YouTube), not from bundled
+      // files. One iframe is created for the session and re-pointed with
+      // loadVideoById on every track change; tearing the iframe down per song
+      // is what used to leave the deck silent.
+      //
+      // The bundled Ogg beds are no longer the source of truth. They survive as
+      // an OFFLINE FALLBACK only: if the provider is blocked (extension, no
+      // network, embed disabled by the rights holder) the deck switches to the
+      // matching local bed instead of going quiet. `usingFallback` tracks that
+      // so the UI can say which one you are hearing.
+      let usingFallback = false;
+      let activeYtId = null;
+      let activeFileKey = null;
+
+      const rHost = viewport.querySelector('[data-n="r-embed"]');
+      // YT.Player() REPLACES its host node with the iframe, so give it a child
+      // that is allowed to be destroyed. The wrapper stays put for styling.
+      let ytMount = null;
+      function ensureYtMount() {
+        if (ytMount && ytMount.parentNode) return ytMount;
+        if (!rHost) return null;
+        ytMount = document.createElement('div');
+        ytMount.className = 'mg-dt-radio__yt';
+        rHost.appendChild(ytMount);
+        return ytMount;
+      }
+
+      const deckPlayer = createYouTubePlayer({
+        get host() { return ensureYtMount(); },
         volume: 0.85,
         onEnded: () => {
           // Auto-advance so the deck behaves like a player, not a loop button.
@@ -55,11 +81,15 @@
         }
       });
 
+      // Offline path: the same surface, backed by <audio>.
+      const filePlayer = createDeckPlayer({ volume: 0.85 });
+
       // Deck state drives the bar; the bar never guesses.
       deckPlayer.on('change', (st) => {
         const t = TRACKS[trackIdx] || TRACKS[0] || {};
-        if (rPlayBtn) rPlayBtn.textContent = st.playing ? 'PAUSE' : 'PLAY';
-        if (radioEl) radioEl.classList.toggle('is-playing', st.playing);
+        const anyPlaying = usingFallback ? filePlayer.state.playing : st.playing;
+        if (rPlayBtn) rPlayBtn.textContent = anyPlaying ? 'PAUSE' : 'PLAY';
+        if (radioEl) radioEl.classList.toggle('is-playing', !!(usingFallback ? filePlayer.state.playing : st.playing));
         // The bar must name the track that is ACTUALLY on. It used to print the
         // *sublabel* under "PLAYING", which is why the user could not tell which
         // song was playing.
@@ -68,9 +98,21 @@
           rTitle.textContent = st.playing ? name : (name || 'READY');
         }
         if (rSub) {
-          if (st.failed) rSub.textContent = 'UNAVAILABLE · SYNTH';
-          else if (st.playing) rSub.textContent = 'PLAYING · ' + (t.num || '01') + ' · TRACK ' + (trackIdx + 1) + '/' + TRACKS.length;
-          else rSub.textContent = 'PAUSED · TRACK ' + (trackIdx + 1) + '/' + TRACKS.length;
+          const n = ' · TRACK ' + (trackIdx + 1) + '/' + TRACKS.length;
+          if (usingFallback) {
+            // Say which source is actually producing sound. The old label said
+            // "PLAYING" whether or not anything was audible.
+            const fp = filePlayer.state;
+            rSub.textContent = (fp.playing ? 'PLAYING · OFFLINE BED' : 'OFFLINE BED · PAUSED') + n;
+          } else if (st.failed) {
+            rSub.textContent = 'STREAM BLOCKED' + n;
+          } else if (st.playing) {
+            rSub.textContent = 'STREAMING · ' + (t.num || '01') + n;
+          } else if (st.buffering) {
+            rSub.textContent = 'BUFFERING' + n;
+          } else {
+            rSub.textContent = 'PAUSED' + n;
+          }
         }
         if (progressEl) {
           progressEl.style.width = st.duration > 0 ? Math.min(100, (st.currentTime / st.duration) * 100).toFixed(1) + '%' : '0%';
@@ -82,11 +124,40 @@
           progressEl.style.width = Math.min(100, (st.currentTime / st.duration) * 100).toFixed(1) + '%';
         }
       });
+      filePlayer.on('progress', (st) => {
+        if (!usingFallback) return;
+        if (progressEl && st && st.duration > 0) {
+          progressEl.style.width = Math.min(100, (st.currentTime / st.duration) * 100).toFixed(1) + '%';
+        }
+      });
+      // While the offline bed is the active source, its state changes must drive
+      // the same UI the streamer does.
+      filePlayer.on('change', (st) => {
+        if (!usingFallback) return;
+        const anyPlaying = !!(st && st.playing);
+        if (rPlayBtn) rPlayBtn.textContent = anyPlaying ? 'PAUSE' : 'PLAY';
+        if (radioEl) radioEl.classList.toggle('is-playing', anyPlaying);
+        const t = TRACKS[trackIdx] || TRACKS[0] || {};
+        if (rTitle) rTitle.textContent = activeCustomTitle || t.title || 'NITROUS';
+        if (rSub) {
+          rSub.textContent = (anyPlaying ? 'PLAYING · OFFLINE BED' : 'OFFLINE BED · PAUSED')
+            + ' · TRACK ' + (trackIdx + 1) + '/' + TRACKS.length;
+        }
+      });
       deckPlayer.on('error', () => {
-        // Fall back to the procedural bed so the deck is audible rather than
-        // silently broken when a source is missing or blocked.
+        // The provider refused (blocked API, embedding disabled, video pulled).
+        // Do not go silent and do not claim to be playing: switch to the
+        // matching bundled bed, and only if there is not one, the synth.
+        if (activeFileKey && filePlayer.load(activeFileKey)) {
+          usingFallback = true;
+          try { dtSfx('tick'); } catch {}
+          if (rSub) rSub.textContent = 'OFFLINE BED · STREAM BLOCKED';
+          setDeckBed(false);
+          filePlayer.play().then((ok) => { if (!ok) setDeckBed(true); });
+          return;
+        }
         try { dtSfx('tick'); } catch {}
-        if (rSub) rSub.textContent = 'SYNTH BED · NO FILE';
+        if (rSub) rSub.textContent = 'SYNTH BED · NO SOURCE';
         setDeckBed(true);
       });
 
@@ -101,9 +172,15 @@
         } catch {}
       }
 
-      function mountTrackIframe(forceKey, customTitle, customSub) {
+      function mountTrackIframe(forceKey, customTitle, customSub, fallbackFileKey) {
         const t = TRACKS[trackIdx] || TRACKS[0] || {};
-        const key = forceKey || t.key || t.id;
+        // `forceKey` is a YouTube video id when the deck is streaming. The
+        // deck's own rows carry theirs in `id`; album rows pass it explicitly.
+        const ytId = forceKey || t.id || null;
+        activeYtId = ytId;
+        // What to play if the stream is unavailable: the track's own bed.
+        activeFileKey = fallbackFileKey || t.key || null;
+        usingFallback = false;
         if (customTitle) {
           activeCustomTitle = customTitle;
           activeCustomSub = customSub || 'NITROUS · 16-TRACK ROUTE';
@@ -115,19 +192,24 @@
         if (radioEl) radioEl.classList.toggle('is-playing', radioPlaying);
         if (rPlayBtn) rPlayBtn.textContent = (radioPlaying && deckPlayer.state.playing) ? 'PAUSE' : 'PLAY';
 
-        // Point the player at this track. If we have a file we play it; if we
-        // do not, we say so and run the synth bed instead of faking playback.
-        const hasFile = deckPlayer.load(key);
+        // Point the provider at this track.
+        const hasStream = !!ytId && deckPlayer.load(ytId);
         if (radioPlaying) {
-          if (hasFile) {
+          if (hasStream) {
             setDeckBed(false);
             deckPlayer.play();
+          } else if (activeFileKey && filePlayer.load(activeFileKey)) {
+            // No video id for this entry: use its bed rather than nothing.
+            usingFallback = true;
+            deckPlayer.pause();
+            filePlayer.play();
           } else {
             deckPlayer.pause();
             setDeckBed(true);
           }
         } else {
           deckPlayer.pause();
+          filePlayer.pause();
           setDeckBed(false);
         }
         renderRadioQueue();
