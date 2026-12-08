@@ -303,7 +303,7 @@
       new THREE.Vector3(-W / 2 - 0.07, 0.008, 0.01),
       new THREE.Vector3(-W / 2 - 0.09, 0.006, 0.07)
     ]);
-    g.add(mesh(THREE, new THREE.TubeGeometry(cable, 24, 0.0035, 6, false), M.rubber));
+    g.add(mesh(THREE, new THREE.TubeGeometry(cable, 24, 0.0035, 6), M.rubber));
 
     return g;
   }
@@ -338,7 +338,7 @@
       new THREE.Vector3(0.03, 0.02, -0.08),
       new THREE.Vector3(0.12, 0.006, -0.1)
     ]);
-    g.add(mesh(THREE, new THREE.TubeGeometry(cable, 20, 0.004, 6, false), M.rubber));
+    g.add(mesh(THREE, new THREE.TubeGeometry(cable, 20, 0.004, 6), M.rubber));
 
     return g;
   }
@@ -389,12 +389,18 @@
       const a = i * 0.9;
       pts.push(new THREE.Vector3(0.118 + Math.cos(a) * 0.011, 0.044 - i * 0.0016, Math.sin(a) * 0.011));
     }
-    body.add(mesh(THREE, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, 0.0026, 6, false), M.rubber));
+    body.add(mesh(THREE, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, 0.0026, 6), M.rubber));
 
     return g;
   }
 
-  const BUILDERS = { djdeck: buildDeck, laptop: buildLaptop, monitor: buildMonitor, casque: buildCasque };
+  // `deck` is the asset id the garage plan and the GLB registry use, `djdeck`
+  // is the spelling the plan's alias column uses. Both must resolve, or the
+  // booth silently disappears (p23 asks for 'deck').
+  const BUILDERS = {
+    deck: buildDeck, djdeck: buildDeck,
+    laptop: buildLaptop, monitor: buildMonitor, casque: buildCasque
+  };
 
   window.__NITROUS_STUDIO_PROC = {
     has(id) { return Object.prototype.hasOwnProperty.call(BUILDERS, id); },
