@@ -78,29 +78,29 @@ jobs:
           npm install --no-save --no-audit --no-fund playwright@1.49.0 >/dev/null
           npx playwright install --with-deps chromium
       - name: Prepare output directory
-        run: mkdir -p .ci-shots
+        run: mkdir -p ci-shots
       - name: Drive the app
         env:
           BASE_URL: http://127.0.0.1:8099
-          SHOTS: .ci-shots
+          SHOTS: ci-shots
         # The harness starts its own static server on 8099, so a page that fails
         # to boot is a real failure rather than a wiring problem. Its output is
         # tee'd so the per-check lines appear in the job log even when the step
         # fails, which makes the run diagnosable without downloading anything.
         run: |
           set -o pipefail
-          node scripts/browser-test-nitrous.js 2>&1 | tee .ci-shots/harness.log
+          node scripts/browser-test-nitrous.js 2>&1 | tee ci-shots/harness.log
       - name: Show screenshots that were captured
         if: always()
         run: |
           echo "## Captured screenshots"
-          ls -la .ci-shots/ || true
+          ls -la ci-shots/ || true
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: nitrous-browser-shots
-          path: .ci-shots/
+          path: ci-shots/**
           retention-days: 30
           if-no-files-found: error
       - name: Screenshot gallery in the job summary
@@ -109,10 +109,10 @@ jobs:
           {
             echo "## NITROUS browser run";
             echo "";
-            if [ -f .ci-shots/results.json ]; then
+            if [ -f ci-shots/results.json ]; then
               echo '```';
               node -e "
-                const r = require('./.ci-shots/results.json');
+                const r = require('./ci-shots/results.json');
                 r.results.forEach(x => console.log((x.ok ? 'ok   ' : 'FAIL ') + x.name + (x.detail ? '  — ' + x.detail : '')));
                 console.log('');
                 console.log(r.failures ? 'FAILURES: ' + r.failures : 'all checks passed');

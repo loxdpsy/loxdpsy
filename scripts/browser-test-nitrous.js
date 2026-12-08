@@ -21,7 +21,7 @@
  *
  * Usage: node scripts/browser-test-nitrous.js [--headed]
  * Env:  BASE_URL   default http://127.0.0.1:8099
- *       SHOTS      default .ci-shots
+ *       SHOTS      default ci-shots
  *       SERVICE    default nitrous   (which [data-mg-open] to launch)
  */
 'use strict';
@@ -41,7 +41,7 @@ try {
 
 const ROOT = path.resolve(__dirname, '..');
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:8099';
-const SHOTS = path.resolve(ROOT, process.env.SHOTS || '.ci-shots');
+const SHOTS = path.resolve(ROOT, process.env.SHOTS || 'ci-shots');
 const SERVICE = process.env.SERVICE || 'nitrous';
 
 let failures = 0;
@@ -172,14 +172,18 @@ const CAPTURE_HELPER = `
     ann('notice', 'harness: page booted');
 
     /* ── 2. open the garage ───────────────────────────────────────────── */
-    const opener = page.locator(`[data-mg-open="${SERVICE}"][data-mg-mode="garage"]`).first();
+    // Several launch controls exist and some are hidden in a collapsed panel;
+    // clicking `.first()` hits an invisible one. Choose a VISIBLE control.
     const openCount = await page.locator(`[data-mg-open="${SERVICE}"]`).count();
     check('nitrous launch buttons exist', openCount > 0, openCount + ' found');
-    if (openCount > 0) {
-      await opener.scrollIntoViewIfNeeded().catch(() => {});
-      await opener.click({ timeout: 15000 }).catch(async () => {
-        // Fall back to the play button if the chip is covered on small screens.
-        await page.locator(`[data-mg-open="${SERVICE}"]`).first().click({ force: true });
+    const visible = page.locator(`[data-mg-open="${SERVICE}"]:visible`).first();
+    const visibleCount = await page.locator(`[data-mg-open="${SERVICE}"]:visible`).count();
+    check('a launch control is actually visible', visibleCount > 0, visibleCount + ' visible of ' + openCount);
+    if (visibleCount > 0) {
+      await visible.scrollIntoViewIfNeeded().catch(() => {});
+      await visible.click({ timeout: 20000 }).catch(async (e) => {
+        console.log('    click retry: ' + (e && e.message || e).split('\n')[0]);
+        await visible.click({ force: true });
       });
       await page.waitForTimeout(6000);
       await shot('02-garage');
