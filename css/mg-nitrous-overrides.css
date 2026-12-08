@@ -6,13 +6,22 @@
  */
 
 /* ---- Native radio dock -------------------------------------------------- */
-/* The NITROUS track deck is audio-only: the YouTube nocookie iframe may exist
- * in the DOM but it must never be visible or focusable. The native bottom dock
- * is the only radio surface the player sees. */
+/* The NITROUS track deck is audio-only: the provider's iframe is moved off
+ * screen and made unclickable, so the native bottom dock is the only radio
+ * surface the player sees.
+ *
+ * DO NOT ADD `visibility: hidden` OR `display: none` HERE.
+ * Both of those make the browser treat the iframe as not rendered, and a
+ * not-rendered media element is not allowed to play — the deck goes silent with
+ * no error anywhere. Off-screen positioning, 1px size, opacity 0 and
+ * pointer-events: none are safe; "hidden" is not. The hotfix script used to
+ * force visibility: hidden onto this node, which would have broken streaming
+ * outright. */
 .mg-dt-radio__host,
 [data-n="r-embed"],
 .mg-dt-radio iframe,
 .mg-dt-radio__frame,
+.mg-dt-radio__yt,
 #r-embed iframe {
   position: fixed !important;
   width: 1px !important;
@@ -22,10 +31,9 @@
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
-  opacity: 0 !important;
+  opacity: 0.001 !important;
   overflow: hidden !important;
   pointer-events: none !important;
-  visibility: hidden !important;
   clip: rect(0 0 0 0) !important;
   clip-path: inset(50%) !important;
 }
