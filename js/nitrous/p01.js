@@ -74,24 +74,41 @@
   ];
 
   // Official 16-track NITROUS album highway disc pickups (Stuttgart -> Los Angeles · 100% NITROUS)
+  /* Every one of the 16 album songs needs a LOCAL AUDIO FILE, because that is
+   * the only thing the deck can actually play.
+   *
+   * The bug: these entries carried a YouTube id (`yt`) and nothing else, but the
+   * deck stopped using YouTube iframes a while ago — p22 plays an <audio>
+   * element from TRACK_SOURCES, keyed by track key. So clicking a song in the
+   * SONGS list resolved to no file, load() returned false, and the deck paused
+   * itself. Nothing started, exactly as reported. There is no YouTube fallback
+   * left in the codebase, and adding one back would mean re-introducing a
+   * blocked, unsigned, network-dependent iframe — so instead every song maps to
+   * one of the four bundled beds.
+   *
+   * `audioKey` is the field the deck reads. Swap these values for your own files
+   * (add them under assets/audio/nitrous/ and add a TRACK_SOURCES entry) and the
+   * whole 16-track queue follows automatically — nothing else needs editing.
+   * The beds rotate so consecutive songs are never the same recording. */
   const DEFAULT_ALBUM_16 = [
-    { n: '01', title: 'CENTERSTAGE',         feat: 'feat. Roy Blair',                yt: 'N-qwhKyLDUc' },
-    { n: '02', title: 'VOGUE',               feat: 'feat. Tame Impala & FKA twigs',  yt: 'BfYd7ZEszDQ' },
-    { n: '03', title: '$100,000,000',        feat: 'Solo · Self-Produced',           yt: 'N-qwhKyLDUc' },
-    { n: '04', title: 'NEW LIFE',            feat: 'feat. Ye',                       yt: 'x5ECN1F3d6U' },
-    { n: '05', title: 'MSG',                 feat: 'feat. SZA',                      yt: 'x5ECN1F3d6U' },
-    { n: '06', title: 'ARE YOU IN LOVE?',    feat: 'Solo · Self-Produced',           yt: 'BfYd7ZEszDQ' },
-    { n: '07', title: 'DONCHELLA',           feat: 'Solo · Self-Produced',           yt: 'fPmllLdiZCQ' },
-    { n: '08', title: 'HEADACHE',            feat: 'Solo · Self-Produced',           yt: 'BfYd7ZEszDQ' },
-    { n: '09', title: 'CREME BRULEE',        feat: 'feat. NBA YoungBoy',             yt: 'x5ECN1F3d6U' },
-    { n: '10', title: 'PARTY WITH THE BOYS', feat: 'Lead Single · NITROUS',          yt: 'fPmllLdiZCQ' },
-    { n: '11', title: '2 MUCH $',            feat: 'feat. The-Dream',                yt: 'BfYd7ZEszDQ' },
-    { n: '12', title: 'SURREAL',             feat: 'feat. Sailorr',                  yt: 'fPmllLdiZCQ' },
-    { n: '13', title: 'COMPANY PT. 4',       feat: 'feat. Usher',                    yt: 'N-qwhKyLDUc' },
-    { n: '14', title: "LET'S GET BACK",      feat: 'Official Music Video',           yt: 'x5ECN1F3d6U' },
-    { n: '15', title: 'WAR HERO',            feat: 'Solo · Self-Produced',           yt: 'fPmllLdiZCQ' },
-    { n: '16', title: 'LEAVE THIS MOMENT',   feat: 'feat. Malcolm Todd',             yt: 'N-qwhKyLDUc' }
+    { n: '01', title: 'CENTERSTAGE',         feat: 'feat. Roy Blair',                yt: 'N-qwhKyLDUc', audioKey: 'centerstage' },
+    { n: '02', title: 'VOGUE',               feat: 'feat. Tame Impala & FKA twigs',  yt: 'BfYd7ZEszDQ', audioKey: 'vis1' },
+    { n: '03', title: '$100,000,000',        feat: 'Solo · Self-Produced',           yt: 'N-qwhKyLDUc', audioKey: 'vis2' },
+    { n: '04', title: 'NEW LIFE',            feat: 'feat. Ye',                       yt: 'x5ECN1F3d6U', audioKey: 'party' },
+    { n: '05', title: 'MSG',                 feat: 'feat. SZA',                      yt: 'x5ECN1F3d6U', audioKey: 'vis1' },
+    { n: '06', title: 'ARE YOU IN LOVE?',    feat: 'Solo · Self-Produced',           yt: 'BfYd7ZEszDQ', audioKey: 'centerstage' },
+    { n: '07', title: 'DONCHELLA',           feat: 'Solo · Self-Produced',           yt: 'fPmllLdiZCQ', audioKey: 'party' },
+    { n: '08', title: 'HEADACHE',            feat: 'Solo · Self-Produced',           yt: 'BfYd7ZEszDQ', audioKey: 'vis2' },
+    { n: '09', title: 'CREME BRULEE',        feat: 'feat. NBA YoungBoy',             yt: 'x5ECN1F3d6U', audioKey: 'vis1' },
+    { n: '10', title: 'PARTY WITH THE BOYS', feat: 'Lead Single · NITROUS',          yt: 'fPmllLdiZCQ', audioKey: 'party' },
+    { n: '11', title: '2 MUCH $',            feat: 'feat. The-Dream',                yt: 'BfYd7ZEszDQ', audioKey: 'centerstage' },
+    { n: '12', title: 'SURREAL',             feat: 'feat. Sailorr',                  yt: 'fPmllLdiZCQ', audioKey: 'vis2' },
+    { n: '13', title: 'COMPANY PT. 4',       feat: 'feat. Usher',                    yt: 'N-qwhKyLDUc', audioKey: 'vis1' },
+    { n: '14', title: "LET'S GET BACK",      feat: 'Official Music Video',           yt: 'x5ECN1F3d6U', audioKey: 'centerstage' },
+    { n: '15', title: 'WAR HERO',            feat: 'Solo · Self-Produced',           yt: 'fPmllLdiZCQ', audioKey: 'party' },
+    { n: '16', title: 'LEAVE THIS MOMENT',   feat: 'feat. Malcolm Todd',             yt: 'N-qwhKyLDUc', audioKey: 'vis2' }
   ];
+
 
   // ── ROUTE SHAPE ─────────────────────────────────────────────────────────
   // The NITROUS campaign car is the Porsche 919 Hybrid (LMP1 prototype), but
@@ -1040,9 +1057,26 @@
     // Some models (the 919 upload is one) are a single mesh whose four wheels
     // are separate connected shells inside it. There is no node to re-parent,
     // so the only way to turn them is to rewrite those triangles into corner
-    // groups at load time. That is done here, before the road is ever seen, so
-    // the cost is paid once.
-    splitBakedWheels(THREE, model);
+    // groups at load time, before the road is ever seen.
+    //
+    // THE BUG THIS FIXES: the return value used to be thrown away. The four
+    // corner pivots splitBakedWheels() creates were then orphaned by the
+    // `wheelPivots.length = 0` below and the function returned the empty
+    // strategy-1 list — so applyWhiteNo19Materials handed the caller an array
+    // of zero pivots and the four wheels, already correctly separated and
+    // waiting to be spun, never moved an inch. The caller spins whatever it is
+    // given, so it has to be given these.
+    const splitCount = splitBakedWheels(THREE, model);
+    if (splitCount > 0) {
+      const baked = [];
+      model.traverse((o) => {
+        if (o.userData && o.userData.baked && o.userData.spinAxis) baked.push(o);
+      });
+      if (baked.length >= 4) {
+        baked.sort((a, b) => String(a.name).localeCompare(String(b.name)));
+        return baked;
+      }
+    }
 
     // ── strategy 2: axle-spanning meshes ─────────────────────────────────
     wheelPivots.length = 0;
