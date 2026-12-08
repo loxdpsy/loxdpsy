@@ -1983,7 +1983,7 @@
       const target = e.target && typeof e.target.closest === 'function' ? e.target.closest('button, .nav__links a, .hub-jump a') : null;
       if (!target) return;
       const id = target.id || '';
-      if (id === 'paimon-tap-btn' || id === 'paimon-skip-btn' || id === 'sfx-toggle-btn' || id === 'gi-cs-close' || id === 'gi-cs-switch-btn') return;
+      if (id === 'paimon-voice-btn' || id === 'paimon-vo-toast-next' || id === 'paimon-vo-toast-close' || id === 'sfx-toggle-btn' || id === 'gi-cs-close' || id === 'gi-cs-switch-btn') return;
       if (target.getAttribute('role') === 'tab' || target.classList.contains('dps-preset-btn') || target.classList.contains('dps-buff-chip')) {
         GenshinSFX.tab();
       } else {
@@ -1992,446 +1992,144 @@
     });
   }
 
-  // ── Official Pure-White Genshin Impact Loading Screen + Tap to Continue ──
-  const LOADER_TIPS = [
-    { t: 'Snezhnaya · Version 7.3', b: 'In the pale starlight of Zapolyarny Palace, seven elements answer the call of every Traveler.' },
-    { t: 'Elemental Resonance', b: 'Shattering Ice (2× Cryo) adds +15% CRIT Rate vs Frozen foes; Soothing Water (2× Hydro) adds +25% Max HP.' },
-    { t: 'Character Inspection', b: 'Tap any character in the Adventure Record, Showcase, or Phase 1 & 2 wish cards to open the in-game screen.' },
-    { t: 'The World She Loves', b: 'Phase 1 features Anastasya & Danica (Dec 16); Phase 2 brings Nicole & Varka reruns (Jan 5).' }
-  ];
-
-  let runLoaderFn = null;
-  function setupPaimonLoader() {
-    const root = document.documentElement;
-    const overlay = $('paimon-loader');
-    if (!overlay) return;
-
-    const fillEl = $('paimon-bar-fill');
-    const pctEl = $('paimon-pct');
-    const tipEl = $('paimon-tip');
-    const skipBtn = $('paimon-skip-btn');
-    const tapBtn = $('paimon-tap-btn');
-    const loreTitle = $('paimon-lore-title');
-    const loreText = $('paimon-lore-text');
-    const elWraps = Array.from(overlay.querySelectorAll('.paimon-el-wrap'));
-
-    let state = 'idle'; // 'loading' | 'ready' | 'done'
-    let pct = 0;
-    let lastLit = 0;
-    let tickTimer = null;
-
-    function setProgress(val) {
-      pct = Math.max(0, Math.min(100, val));
-      const rounded = Math.round(pct);
-      if (fillEl) fillEl.style.transform = 'scaleX(' + (pct / 100).toFixed(4) + ')';
-      if (pctEl) pctEl.textContent = rounded + '%';
-      const total = elWraps.length || 7;
-      const exact = (pct / 100) * total;
-      const fullLit = Math.floor(exact);
-      if (fullLit > lastLit) {
-        GenshinSFX.elementTick(fullLit - 1);
-        lastLit = fullLit;
-      }
-      elWraps.forEach((wrap, i) => {
-        const sub = Math.max(0, Math.min(1, exact - i));
-        wrap.classList.toggle('is-lit', sub >= 0.85);
-        wrap.classList.toggle('is-active', sub > 0.12 && sub < 0.85);
-      });
-      if (tipEl) {
-        if (rounded >= 100) tipEl.textContent = 'All Seven Elements Aligned';
-        else if (rounded >= 72) tipEl.textContent = 'Synchronizing Enka.Network Archive...';
-        else if (rounded >= 38) tipEl.textContent = 'Loading Version 7.3 Celestial Data...';
-        else tipEl.textContent = 'Resonating with Statues of The Seven...';
-      }
-    }
-
-    function enterReady() {
-      if (state !== 'loading') return;
-      state = 'ready';
-      if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
-      setProgress(100);
-      overlay.classList.add('is-ready');
-      const lq = $('paimon-loader-quote');
-      const lqt = $('paimon-loader-quote-text');
-      if (lq && lqt && !lq.classList.contains('is-visible')) {
-        lqt.textContent = "Traveler, you're here!";
-        lq.classList.add('is-visible');
-      }
-      // PR #50: never leave user stranded behind Paimon splash on page refresh — smooth auto-enter!
-      const readyRun = paimonRunGen;
-      setTimeout(() => {
-        if (readyRun === paimonRunGen && state === 'ready' && overlay && !overlay.classList.contains('is-leaving')) {
-          dismiss(false);
-        }
-      }, 950);
-      if (tapBtn && typeof tapBtn.focus === 'function') {
-        try { tapBtn.focus({ preventScroll: true }); } catch {}
-      }
-    }
-
-    // PR #34: Real Official Paimon EN Voice-Overs (Genshin Impact Wiki CDN — ZERO AI TTS!)
+  // ── Official Paimon voice clips (standalone media; no game loader) ──
+  function setupPaimonVoice() {
     const PAIMON_CDN = 'https://static.wikia.nocookie.net/gensin-impact/images/';
-    const PAIMON_VOICE_CLIPS = [
-      { id: 'hello-1',   tag: 'boot',    line: "Traveler, you're here!",                                                        url: PAIMON_CDN + 'b/b6/Vo_paimon_mimitomo_hello_01.ogg/revision/latest?cb=20260110121117' },
-      { id: 'hello-2',   tag: 'greet',   line: 'Anything interesting you wanna talk about today?',                              url: PAIMON_CDN + 'd/d1/Vo_paimon_mimitomo_hello_02.ogg/revision/latest?cb=20260110121119' },
-      { id: 'vol-a',     tag: 'classic', line: 'Paimon coming in, Paimon coming in! Is this level okay? Can you hear Paimon?',  url: PAIMON_CDN + 'a/a4/Vo_vol_paimon_01_a.ogg/revision/latest?cb=20260103064353' },
-      { id: 'vol-b',     tag: 'classic', line: 'Hey! Are you just messing with Paimon?',                                        url: PAIMON_CDN + '4/4d/Vo_vol_paimon_01_b.ogg/revision/latest?cb=20260103064355' },
-      { id: 'oob',       tag: 'classic', line: 'How about we explore the area ahead of us later?',                              url: PAIMON_CDN + 'c/c2/Vo_tips_paimon_10.ogg/revision/latest?cb=20260117130954' },
-      { id: 'gift-1',    tag: 'food',    line: "Whooaa! That was the tastiest food in the whole wide world! You're the best!",  url: PAIMON_CDN + '1/1e/VO_Paimon_Receiving_a_Gift_-_01.ogg/revision/latest?cb=20230402164554' },
-      { id: 'gift-2',    tag: 'food',    line: "Mmm, tastes really good! Come and have some! Let's eat together.",              url: PAIMON_CDN + '0/02/VO_Paimon_Receiving_a_Gift_-_02.ogg/revision/latest?cb=20230402164556' },
-      { id: 'cider-4',   tag: 'chat',    line: 'Tee-hee!',                                                                      url: PAIMON_CDN + 'f/fc/Vo_paimon_mimitomo_ciderlake_04.ogg/revision/latest?cb=20260110120912' },
-      { id: 'cider-5',   tag: 'chat',    line: 'Paimon always has room for tasty drinks.',                                      url: PAIMON_CDN + '6/6c/Vo_paimon_mimitomo_ciderlake_05.ogg/revision/latest?cb=20260110120914' },
-      { id: 'morning-1', tag: 'morning', line: 'Morning! Are we going out for some tasty food today?',                          url: PAIMON_CDN + '2/2a/Vo_paimon_mimitomo_morning_01.ogg/revision/latest' },
-      { id: 'morning-2', tag: 'morning', line: "Paimon's ready to go anytime!",                                                 url: PAIMON_CDN + 'b/b4/Vo_paimon_mimitomo_morning_02.ogg/revision/latest' },
-      { id: 'night-1',   tag: 'night',   line: 'Nighty night, Traveler, and sweet dreams!',                                     url: PAIMON_CDN + '5/56/Vo_paimon_mimitomo_night_01.ogg/revision/latest' },
-      { id: 'night-2',   tag: 'night',   line: "And don't you worry, Paimon'll be with you all the way!",                       url: PAIMON_CDN + 'b/b7/Vo_paimon_mimitomo_night_02.ogg/revision/latest' },
-      // PR #58: Verified official Genshin Impact Fishing voice-overs (deterministic MediaWiki MD5 paths)
-      { id: 'fish-3s-1', tag: 'fish-catch',  line: 'Whoa! Nice catch!',                                                         url: PAIMON_CDN + '5/59/Vo_tips_fishing_capture_3stars_paimon_01.ogg/revision/latest' },
-      { id: 'fish-3s-4', tag: 'fish-catch',  line: "Wow, Paimon's stomach is rumbling already!",                                url: PAIMON_CDN + 'd/d6/Vo_tips_fishing_capture_3stars_paimon_04.ogg/revision/latest' },
-      { id: 'fish-3s-5', tag: 'fish-catch',  line: 'What is it, what is it? Is it another Paimon?',                             url: PAIMON_CDN + '9/94/Vo_tips_fishing_capture_3stars_paimon_05.ogg/revision/latest' },
-      { id: 'fish-4s-1', tag: 'fish-rare',   line: 'Yay! Time to celebrate!',                                                   url: PAIMON_CDN + '3/36/Vo_tips_fishing_capture_4stars_paimon_01.ogg/revision/latest' },
-      { id: 'fish-4s-2', tag: 'fish-rare',   line: "Phew! Well, you couldn't have done it without Paimon!",                     url: PAIMON_CDN + '9/9f/Vo_tips_fishing_capture_4stars_paimon_02.ogg/revision/latest' },
-      { id: 'fish-4s-3', tag: 'fish-rare',   line: 'You made that look easy!',                                                  url: PAIMON_CDN + 'e/e9/Vo_tips_fishing_capture_4stars_paimon_03.ogg/revision/latest' },
-      { id: 'fish-al-1', tag: 'fish-almost', line: "Yeah! You've nearly got 'em!",                                              url: PAIMON_CDN + '5/5b/Vo_tips_fishing_capture_almost_paimon_01.ogg/revision/latest' },
-      { id: 'fish-al-2', tag: 'fish-almost', line: "Steady now! It's the final stretch!",                                       url: PAIMON_CDN + 'e/eb/Vo_tips_fishing_capture_almost_paimon_02.ogg/revision/latest' },
-      { id: 'fish-al-5', tag: 'fish-almost', line: 'Victory is almost ours!',                                                   url: PAIMON_CDN + 'f/fb/Vo_tips_fishing_capture_almost_paimon_05.ogg/revision/latest' },
-      { id: 'fish-fl-1', tag: 'fish-fail',   line: "What a shame... Let's try again!",                                          url: PAIMON_CDN + '0/06/Vo_tips_fishing_fail_paimon_01.ogg/revision/latest' },
-      { id: 'fish-fl-2', tag: 'fish-fail',   line: "Don't give up! You'll get the hang of it~",                                 url: PAIMON_CDN + '4/4a/Vo_tips_fishing_fail_paimon_02.ogg/revision/latest' }
+    const clips = [
+      { id: 'hello-1', tag: 'greet', line: "Traveler, you're here!", url: PAIMON_CDN + 'b/b6/Vo_paimon_mimitomo_hello_01.ogg/revision/latest?cb=20260110121117' },
+      { id: 'hello-2', tag: 'greet', line: 'Anything interesting you wanna talk about today?', url: PAIMON_CDN + 'd/d1/Vo_paimon_mimitomo_hello_02.ogg/revision/latest?cb=20260110121119' },
+      { id: 'vol-a', tag: 'classic', line: 'Paimon coming in, Paimon coming in! Is this level okay? Can you hear Paimon?', url: PAIMON_CDN + 'a/a4/Vo_vol_paimon_01_a.ogg/revision/latest?cb=20260103064353' },
+      { id: 'vol-b', tag: 'classic', line: 'Hey! Are you just messing with Paimon?', url: PAIMON_CDN + '4/4d/Vo_vol_paimon_01_b.ogg/revision/latest?cb=20260103064355' },
+      { id: 'oob', tag: 'classic', line: 'How about we explore the area ahead of us later?', url: PAIMON_CDN + 'c/c2/Vo_tips_paimon_10.ogg/revision/latest' },
+      { id: 'cider-4', tag: 'chat', line: 'Tee-hee!', url: PAIMON_CDN + 'f/fc/Vo_paimon_mimitomo_ciderlake_04.ogg/revision/latest?cb=20260110120912' },
+      { id: 'cider-5', tag: 'chat', line: 'Paimon always has room for tasty drinks.', url: PAIMON_CDN + '6/6c/Vo_paimon_mimitomo_ciderlake_05.ogg/revision/latest?cb=20260110120914' },
+      { id: 'morning-1', tag: 'morning', line: 'Morning! Are we going out for some tasty food today?', url: PAIMON_CDN + '2/2a/Vo_paimon_mimitomo_morning_01.ogg/revision/latest' },
+      { id: 'morning-2', tag: 'morning', line: "Paimon's ready to go anytime!", url: PAIMON_CDN + 'b/b4/Vo_paimon_mimitomo_morning_02.ogg/revision/latest' },
+      { id: 'night-1', tag: 'night', line: 'Nighty night, Traveler, and sweet dreams!', url: PAIMON_CDN + '5/56/Vo_paimon_mimitomo_night_01.ogg/revision/latest' },
+      { id: 'night-2', tag: 'night', line: "And don't you worry, Paimon'll be with you all the way!", url: PAIMON_CDN + 'b/b7/Vo_paimon_mimitomo_night_02.ogg/revision/latest' }
     ];
-
-    let activePaimonAudio = null;
-    let paimonToastTimer = null;
-    let paimonDeck = [];
-    let lastPaimonId = '';
-    let hasPlayedBootGreeting = false;
-
     const paimonBtn = $('paimon-voice-btn');
-    const paimonToast = $('paimon-vo-toast');
-    const paimonToastLine = $('paimon-vo-toast-line');
-    const paimonToastNext = $('paimon-vo-toast-next');
-    const paimonToastClose = $('paimon-vo-toast-close');
-    const loaderQuote = $('paimon-loader-quote');
-    const loaderQuoteText = $('paimon-loader-quote-text');
+    const toast = $('paimon-vo-toast');
+    const toastLine = $('paimon-vo-toast-line');
+    const toastNext = $('paimon-vo-toast-next');
+    const toastClose = $('paimon-vo-toast-close');
+    let activeAudio = null;
+    let toastTimer = null;
+    let deck = [];
+    let lastId = '';
 
-    function setPaimonSpeaking(on) {
+    function setSpeaking(on) {
       if (paimonBtn) paimonBtn.classList.toggle('is-speaking', Boolean(on));
-      if (paimonToast) paimonToast.classList.toggle('is-speaking', Boolean(on));
+      if (toast) toast.classList.toggle('is-speaking', Boolean(on));
     }
-    function hidePaimonToast() {
-      if (paimonToastTimer) { clearTimeout(paimonToastTimer); paimonToastTimer = null; }
-      if (!paimonToast) return;
-      paimonToast.classList.remove('is-open', 'is-speaking');
-      setTimeout(() => {
-        if (paimonToast && !paimonToast.classList.contains('is-open')) paimonToast.hidden = true;
-      }, 270);
+    function hideToast() {
+      clearTimeout(toastTimer);
+      toastTimer = null;
+      if (!toast) return;
+      toast.classList.remove('is-open', 'is-speaking');
+      setTimeout(() => { if (!toast.classList.contains('is-open')) toast.hidden = true; }, 270);
     }
-    function showPaimonToast(line, holdMs = 4800) {
-      if (paimonToastTimer) { clearTimeout(paimonToastTimer); paimonToastTimer = null; }
-      if (!paimonToast) return;
-      if (paimonToastLine) paimonToastLine.textContent = line;
-      paimonToast.hidden = false;
-      void paimonToast.offsetWidth;
-      paimonToast.classList.add('is-open');
-      paimonToastTimer = setTimeout(hidePaimonToast, holdMs);
+    function showToast(line, holdMs = 4800) {
+      if (!toast) return;
+      clearTimeout(toastTimer);
+      if (toastLine) toastLine.textContent = line;
+      toast.hidden = false;
+      void toast.offsetWidth;
+      toast.classList.add('is-open');
+      toastTimer = setTimeout(hideToast, holdMs);
     }
-    function stopPaimonAudio(alsoHideToast = false) {
-      if (activePaimonAudio) {
+    function stopAudio(alsoHideToast = false) {
+      if (activeAudio) {
         try {
-          activePaimonAudio.onended = null;
-          activePaimonAudio.onerror = null;
-          activePaimonAudio.muted = true;
-          activePaimonAudio.pause();
-          activePaimonAudio.currentTime = 0;
-          if (typeof activePaimonAudio.removeAttribute === 'function') activePaimonAudio.removeAttribute('src');
-          if (typeof activePaimonAudio.load === 'function') activePaimonAudio.load();
+          activeAudio.onended = null;
+          activeAudio.onerror = null;
+          activeAudio.pause();
+          activeAudio.currentTime = 0;
+          activeAudio.removeAttribute('src');
+          activeAudio.load();
         } catch {}
-        activePaimonAudio = null;
+        activeAudio = null;
       }
-      setPaimonSpeaking(false);
-      if (alsoHideToast) hidePaimonToast();
+      setSpeaking(false);
+      if (alsoHideToast) hideToast();
     }
-    window.__giStopPaimonAudio = stopPaimonAudio;
-    window.__giGetPaimonClips = () => PAIMON_VOICE_CLIPS.slice();
-
-    function refillPaimonDeck() {
-      const hr = new Date().getHours();
-      const isNight = hr < 6 || hr >= 19;
-      const arr = PAIMON_VOICE_CLIPS.filter((c) => !c.tag.startsWith('fish-') && (isNight ? c.tag !== 'morning' : c.tag !== 'night')).slice();
-      for (let i = arr.length - 1; i > 0; i--) {
+    function refillDeck() {
+      const hour = new Date().getHours();
+      deck = clips.filter((clip) => hour < 6 || hour >= 19 ? clip.tag !== 'morning' : clip.tag !== 'night').slice();
+      for (let i = deck.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+        [deck[i], deck[j]] = [deck[j], deck[i]];
       }
-      if (arr.length > 1 && arr[0].id === lastPaimonId) {
-        const swap = arr[0]; arr[0] = arr[arr.length - 1]; arr[arr.length - 1] = swap;
-      }
-      paimonDeck = arr;
+      if (deck.length > 1 && deck[0].id === lastId) [deck[0], deck[deck.length - 1]] = [deck[deck.length - 1], deck[0]];
     }
-    function pickPaimonClip(mode) {
-      if (mode === 'boot') {
-        lastPaimonId = PAIMON_VOICE_CLIPS[0].id;
-        return PAIMON_VOICE_CLIPS[0];
-      }
+    function pickClip(mode) {
       if (mode && mode !== 'random') {
-        const pool = PAIMON_VOICE_CLIPS.filter((c) => c.tag === mode);
-        if (pool.length) {
-          const alts = pool.length > 1 ? pool.filter((c) => c.id !== lastPaimonId) : pool;
-          const pick = alts[Math.floor(Math.random() * alts.length)] || pool[0];
-          lastPaimonId = pick.id;
-          return pick;
-        }
+        const pool = clips.filter((clip) => clip.tag === mode);
+        const options = pool.length > 1 ? pool.filter((clip) => clip.id !== lastId) : pool;
+        const pick = options[Math.floor(Math.random() * options.length)] || pool[0];
+        if (pick) { lastId = pick.id; return pick; }
       }
-      if (!paimonDeck.length) refillPaimonDeck();
-      const next = paimonDeck.shift() || PAIMON_VOICE_CLIPS[0];
-      lastPaimonId = next.id;
-      return next;
+      if (!deck.length) refillDeck();
+      const pick = deck.shift() || clips[0];
+      lastId = pick.id;
+      return pick;
     }
     function playPaimonVoice(mode = 'random', opts = {}) {
-      const clip = pickPaimonClip(mode);
-      if (loaderQuote && loaderQuoteText && opts.inLoader) {
-        loaderQuoteText.textContent = clip.line;
-        loaderQuote.classList.add('is-visible');
-      }
+      const clip = pickClip(mode);
       const sfxOn = typeof GenshinSFX !== 'undefined' && typeof GenshinSFX.isEnabled === 'function' ? GenshinSFX.isEnabled() : true;
       if (!sfxOn) {
-        if (opts.forceToast) showPaimonToast(clip.line + ' (SFX muted)', 3200);
+        if (opts.forceToast) showToast(clip.line + ' (sound muted)', 3200);
         return clip;
       }
       if (typeof window.__giStopSkirkAudio === 'function') { try { window.__giStopSkirkAudio(); } catch {} }
       if (typeof window.__giStopDonToliverAudio === 'function') { try { window.__giStopDonToliverAudio(); } catch {} }
       if (typeof window.__giStopAstaAudio === 'function') { try { window.__giStopAstaAudio(true); } catch {} }
-      stopPaimonAudio(false);
-      if (opts.showToast !== false) showPaimonToast(clip.line, 6200);
+      stopAudio(false);
+      if (opts.showToast !== false) showToast(clip.line, 6200);
       if (typeof Audio !== 'function') return clip;
-      const startStream = (targetClip, allowRetry) => {
-        try {
-          const a = new Audio();
-          try { a.referrerPolicy = 'no-referrer'; } catch {}
-          a.preload = 'auto';
-          a.volume = mode === 'boot' ? 0.68 : 0.72;
-          a.src = targetClip.url;
-          activePaimonAudio = a;
-          setPaimonSpeaking(true);
-          a.onended = () => {
-            if (activePaimonAudio === a) {
-              activePaimonAudio = null;
-              setPaimonSpeaking(false);
-              if (paimonToastTimer) clearTimeout(paimonToastTimer);
-              paimonToastTimer = setTimeout(hidePaimonToast, 1900);
-            }
-          };
-          a.onerror = () => {
-            if (activePaimonAudio === a) { activePaimonAudio = null; setPaimonSpeaking(false); }
-            if (allowRetry) {
-              const alt = PAIMON_VOICE_CLIPS.find((c) => c.id !== targetClip.id && c.url.includes('?cb='));
-              if (alt) startStream(alt, false);
-            }
-          };
-          const p = a.play();
-          if (p && typeof p.catch === 'function') {
-            p.catch(() => {
-              if (activePaimonAudio === a) { activePaimonAudio = null; setPaimonSpeaking(false); }
-            });
-          }
-        } catch { setPaimonSpeaking(false); }
-      };
-      startStream(clip, true);
+      try {
+        const audio = new Audio();
+        audio.referrerPolicy = 'no-referrer';
+        audio.preload = 'none';
+        audio.volume = 0.72;
+        audio.src = clip.url;
+        activeAudio = audio;
+        setSpeaking(true);
+        audio.onended = () => {
+          if (activeAudio !== audio) return;
+          activeAudio = null;
+          setSpeaking(false);
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(hideToast, 1900);
+        };
+        audio.onerror = () => {
+          if (activeAudio === audio) { activeAudio = null; setSpeaking(false); }
+        };
+        const result = audio.play();
+        if (result && typeof result.catch === 'function') result.catch(() => {
+          if (activeAudio === audio) { activeAudio = null; setSpeaking(false); }
+        });
+      } catch { setSpeaking(false); }
       return clip;
     }
+    window.__giStopPaimonAudio = stopAudio;
+    window.__giGetPaimonClips = () => clips.slice();
     window.__giPlayPaimonVoice = playPaimonVoice;
 
     if (paimonBtn) paimonBtn.addEventListener('click', () => playPaimonVoice('random', { showToast: true, forceToast: true }));
-    if (paimonToastNext) paimonToastNext.addEventListener('click', () => playPaimonVoice('random', { showToast: true, forceToast: true }));
-    if (paimonToastClose) paimonToastClose.addEventListener('click', () => stopPaimonAudio(true));
-
-    function dismiss(playChord = true, voiceMode = 'auto') {
-      if (state === 'done') return;
-      state = 'done';
-      if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
-      document.removeEventListener('keydown', onKey);
-      setProgress(100);
-      if (playChord) GenshinSFX.enter();
-      if (playChord && voiceMode !== 'none') {
-        const chosenMode = voiceMode === 'auto' ? (hasPlayedBootGreeting ? 'random' : 'boot') : voiceMode;
-        hasPlayedBootGreeting = true;
-        playPaimonVoice(chosenMode, { showToast: true, inLoader: true });
-      }
-      overlay.classList.remove('is-ready');
-      overlay.classList.add('is-leaving');
-      overlay.setAttribute('aria-hidden', 'true');
-      root.classList.remove('is-loading');
-      setTimeout(() => {
-        overlay.classList.remove('is-leaving');
-        if (loaderQuote) loaderQuote.classList.remove('is-visible');
-      }, 540);
-    }
-
-    function onKey(e) {
-      if (e.key === 'Escape') dismiss(false);
-      else if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        if (state === 'loading') enterReady();
-        else dismiss(true);
-      }
-    }
-
-    let paimonRunGen = 0;
-    function startLoader() {
-      const myRun = ++paimonRunGen;
-      if (overlay) {
-        overlay.hidden = false;
-        overlay.style.display = '';
-        overlay.style.opacity = '';
-        overlay.style.visibility = '';
-        overlay.style.pointerEvents = '';
-      }
-      // PR #50: generation-scoped wall-clock ceiling so throttled background reload ticks never stall #paimon-loader
-      setTimeout(() => { if (myRun === paimonRunGen && state === 'loading') enterReady(); }, 2600);
-      setTimeout(() => { if (myRun === paimonRunGen && (state === 'loading' || state === 'ready')) dismiss(false); }, 4200);
-      state = 'loading';
-      lastLit = 0;
-      const pick = LOADER_TIPS[Math.floor(Math.random() * LOADER_TIPS.length)] || LOADER_TIPS[0];
-      if (loreTitle) loreTitle.textContent = pick.t;
-      if (loreText) loreText.textContent = pick.b;
-      overlay.classList.remove('is-leaving', 'is-ready');
-      overlay.removeAttribute('aria-hidden');
-      root.classList.add('is-loading');
-      document.addEventListener('keydown', onKey);
-
-      const reduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduced) {
-        setProgress(100);
-        enterReady();
-        return;
-      }
-      setProgress(6);
-      let p = 6;
-      tickTimer = setInterval(() => {
-        p += p < 80 ? 9.5 : 7.5;
-        if (p >= 100) enterReady();
-        else setProgress(p);
-      }, 75);
-    }
-    runLoaderFn = startLoader;
-
-    if (tapBtn) tapBtn.addEventListener('click', (e) => { e.stopPropagation(); dismiss(true); });
-    if (skipBtn) skipBtn.addEventListener('click', (e) => { e.stopPropagation(); dismiss(true); });
-    overlay.addEventListener('click', () => {
-      if (state === 'ready') dismiss(true);
-      else if (state === 'loading') enterReady();
-    });
+    if (toastNext) toastNext.addEventListener('click', () => playPaimonVoice('random', { showToast: true, forceToast: true }));
+    if (toastClose) toastClose.addEventListener('click', () => stopAudio(true));
 
     const replayBtn = $('replay-loader-btn');
-    if (replayBtn) {
-      replayBtn.addEventListener('click', () => {
-        const curPg = (document.documentElement && document.documentElement.getAttribute('data-page')) || 'genshin';
-        if (curPg === 'asta' && typeof window.__giPlayAstaLoader === 'function') {
-          window.__giPlayAstaLoader(null);
-          return;
-        }
-        if (curPg === 'dontoliver' && typeof window.__giPlayDonToliverLoader === 'function') {
-          window.__giPlayDonToliverLoader(null);
-          return;
-        }
-        if (curPg === 'skirk' && typeof window.__giPlaySkirkRift === 'function') {
-          window.__giPlaySkirkRift(null);
-          return;
-        }
-        if (curPg === 'etherealmber' && typeof window.__giPlayAtlasLoader === 'function') {
-          window.__giPlayAtlasLoader('ETHEREALMBER · SWISS COMMERCE ENGINE', null);
-          return;
-        }
-        stopPaimonAudio(true);
-        GenshinSFX.enter();
-        startLoader();
-        playPaimonVoice('boot', { inLoader: true, showToast: false });
-      });
-    }
-
-    let quickTimers = [];
-    const clearQuickTimers = () => {
-      quickTimers.forEach((t) => clearTimeout(t));
-      quickTimers = [];
-    };
-    window.__giPlayPaimonTransition = function playPaimonTransition(onMidpoint) {
-      try {
-        if (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          if (typeof onMidpoint === 'function') onMidpoint();
-          return false;
-        }
-      } catch {}
-      if (state === 'loading' && !overlay.classList.contains('is-quick-switch')) {
-        if (typeof onMidpoint === 'function') onMidpoint();
-        return false;
-      }
-      clearQuickTimers();
-      if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
-      let swapped = false;
-      const doSwap = () => {
-        if (swapped) return;
-        swapped = true;
-        if (typeof onMidpoint === 'function') onMidpoint();
-      };
-      const finishQuick = () => {
-        clearQuickTimers();
-        if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
-        doSwap();
-        overlay.classList.remove('is-quick-switch');
-        dismiss(false, 'none');
-      };
-
-      state = 'loading';
-      lastLit = 0;
-      const pick = LOADER_TIPS[Math.floor(Math.random() * LOADER_TIPS.length)] || LOADER_TIPS[0];
-      if (loreTitle) loreTitle.textContent = pick.t;
-      if (loreText) loreText.textContent = pick.b;
-      if (tipEl) tipEl.textContent = 'Returning to Teyvat Hub...';
-      // PR #56: Clear inline styles set by __giForceClearLoaders (js/runtime.js) so quick-switch is visible
-      overlay.hidden = false;
-      overlay.style.display = '';
-      overlay.style.opacity = '';
-      overlay.style.visibility = '';
-      overlay.style.pointerEvents = '';
-      overlay.classList.remove('is-leaving', 'is-ready');
-      overlay.classList.add('is-quick-switch');
-      overlay.removeAttribute('aria-hidden');
-      root.classList.add('is-loading');
-      setProgress(8);
-
-      const onQuickSkip = () => { finishQuick(); };
-      overlay.addEventListener('click', onQuickSkip, { once: true });
-      if (skipBtn) skipBtn.addEventListener('click', onQuickSkip, { once: true });
-
-      const startAt = Date.now();
-      const sweepMs = 1180;
-      tickTimer = setInterval(() => {
-        const frac = Math.min(1, (Date.now() - startAt) / sweepMs);
-        const eased = 1 - Math.pow(1 - frac, 2.1);
-        setProgress(8 + eased * 92);
-        if (frac >= 1 && tickTimer) {
-          clearInterval(tickTimer);
-          tickTimer = null;
-        }
-      }, 28);
-
-      // Same iconic Celestia hop-on startup chime + fresh random official Paimon voice when entering Genshin!
-      if (typeof GenshinSFX !== 'undefined' && typeof GenshinSFX.enter === 'function') GenshinSFX.enter();
-      hasPlayedBootGreeting = true;
-      playPaimonVoice('random', { inLoader: true, showToast: true });
-      // Reveal real #genshin page live underneath before the quick-switch loader fades away
-      quickTimers.push(setTimeout(doSwap, 440));
-      quickTimers.push(setTimeout(() => {
-        overlay.removeEventListener('click', onQuickSkip);
-        if (skipBtn) skipBtn.removeEventListener('click', onQuickSkip);
-        finishQuick();
-      }, 1480));
-      return true;
-    };
-
-    if (root.classList.contains('is-loading') && (root.getAttribute('data-init-page') || 'genshin') === 'genshin') {
-      startLoader();
-    } else if (root.classList.contains('is-loading')) {
-      root.classList.remove('is-loading');
-    }
+    if (replayBtn) replayBtn.addEventListener('click', () => {
+      const page = document.documentElement.getAttribute('data-page') || 'genshin';
+      if (page === 'asta' && typeof window.__giPlayAstaLoader === 'function') return window.__giPlayAstaLoader(null);
+      if (page === 'dontoliver' && typeof window.__giPlayDonToliverLoader === 'function') return window.__giPlayDonToliverLoader(null);
+      if (page === 'skirk' && typeof window.__giPlaySkirkRift === 'function') return window.__giPlaySkirkRift(null);
+      if (page === 'etherealmber' && typeof window.__giPlayAtlasLoader === 'function') return window.__giPlayAtlasLoader('ETHEREALMBER · ATLAS COMMERCE', null);
+      if (typeof GenshinSFX !== 'undefined' && GenshinSFX.enter) GenshinSFX.enter();
+      playPaimonVoice('random', { showToast: true, forceToast: true });
+    });
   }
 
   // ── Static hydration & Controls ──
@@ -3620,31 +3318,6 @@
     }
 
     renderActive();
-  }
-
-  // ── Back-to-Top Floating Action Button (FAB) ──
-  function setupBackToTopFab() {
-    const fab = $('back-to-top-fab');
-    const ring = $('btt-fab-ring');
-    if (!fab) return;
-    const circumference = 2 * Math.PI * 23; // 144.513
-    if (ring) ring.setAttribute('stroke-dasharray', circumference.toFixed(3));
-
-    const update = () => {
-      const y = window.scrollY || document.documentElement.scrollTop || 0;
-      const max = Math.max(1, (document.documentElement.scrollHeight || 0) - (window.innerHeight || 0));
-      const ratio = Math.min(1, Math.max(0, y / max));
-      fab.classList.toggle('is-visible', y > 260);
-      if (ring) ring.setAttribute('stroke-dashoffset', String((circumference * (1 - ratio)).toFixed(2)));
-    };
-
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update, { passive: true });
-    fab.addEventListener('click', () => {
-      const reduce = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-    });
-    update();
   }
 
   // ── In-Game Genshin Impact Character Screen (ref image-15.png) ──
@@ -6475,7 +6148,7 @@
   // ── Boot ──
   setupThemeToggle();
   setupAudioDelegation();
-  setupPaimonLoader();
+  setupPaimonVoice();
   setupNav();
   hydrateStatic();
   renderGenshinPartyStrip();
@@ -9816,7 +9489,6 @@
 
   setupEnkaShowcaseCard();
   setupAkashaSystemHub();
-  setupBackToTopFab();
   setInterval(tickAll, 1000);
   hydrateFromWorker();
   hydrateCountdownsFromWorker();
@@ -9948,10 +9620,6 @@
 
       // 4 distinct desktop-only page-switch loading screens (zero cross-brand mixing!)
       if (opts.sfx && !opts.skipTransition && !opts.instant && target !== prevPage) {
-        if (target === 'genshin' && typeof window.__giPlayPaimonTransition === 'function') {
-          const started = window.__giPlayPaimonTransition(() => commitSwitch(true));
-          if (started) return;
-        }
         if (target === 'skirk' && typeof window.__giPlaySkirkRift === 'function') {
           const started = window.__giPlaySkirkRift(() => commitSwitch(true));
           if (started) return;
@@ -12768,15 +12436,12 @@
     timeZone: 'Africa/Casablanca',
     gunsUsername: 'loxdpsy',
     gunsViewsBase: (typeof window.__GUNS_VIEWS_BASE === 'number' ? window.__GUNS_VIEWS_BASE : 27),
-    gunsViewsSyncedAt: '2026-12-06',
-    abacusBase: 'https://abacus.jasoncameron.dev',
-    abacusNamespace: 'loxdpsy.github.io',
-    abacusKey: 'profile-views',
+    gunsViewsSyncedAt: '2026-12-05',
     fallback: {
       status: 'dnd',
       eyebrow: 'Discord Status · Do Not Disturb',
       title: 'currently doing nothing',
-      sub: 'No active game or music',
+      sub: 'No active activity',
       artUrl: '',
       isMusic: false
     },
@@ -13276,7 +12941,7 @@
         const hasCustom = Boolean(customText || (customAct && customAct.emoji));
         if (actTypeEl) actTypeEl.textContent = 'Discord Status · ' + stLabel;
         setTitleContent(customText || 'currently doing nothing', '', customAct ? customAct.emoji : null);
-        if (actSubEl) actSubEl.textContent = d.discord_status === 'offline' ? 'Offline on Discord' : 'No active game or music';
+        if (actSubEl) actSubEl.textContent = d.discord_status === 'offline' ? 'Offline on Discord' : 'No active activity';
         card.classList.toggle('is-idle', !hasCustom);
         activeTimestamps = null;
       }
@@ -13586,14 +13251,12 @@
       selectedActIdx
     });
 
-    // PR #34: Global Live Profile Views Counter (guns.lol/loxdpsy real 27 baseline + Abacus live counter)
+    // Live guns.lol profile-view count only; site traffic is measured separately as first-party daily aggregates.
     const viewsPill = $('gi-rpc-views-pill');
     const viewsCountEl = $('gi-rpc-views-count');
-    const VIEWS_CACHE_KEY = 'loxdpsy_views_cache_v1';
-    const VIEWS_SESS_KEY = 'loxdpsy_view_counted_v1';
+    const VIEWS_CACHE_KEY = 'loxdpsy_profile_views_cache_v1';
     const baseGunsViews = Math.max(0, Number(cfg.gunsViewsBase) || 27);
     let liveGunsViews = baseGunsViews;
-    let siteVisits = 0;
 
     function formatViewsNum(n) {
       const num = Math.max(0, Math.floor(Number(n) || 0));
@@ -13603,12 +13266,9 @@
       const gNum = Math.max(baseGunsViews, liveGunsViews);
       const formatted = formatViewsNum(gNum);
       const syncDate = cfg.gunsViewsSyncedAt ? (' · synced ' + cfg.gunsViewsSyncedAt) : '';
-      const tip = siteVisits > 0
-        ? formatted + ' Profile Views on guns.lol/loxdpsy' + syncDate + ' · ' + formatViewsNum(siteVisits) + ' site visits'
-        : formatted + ' Profile Views on guns.lol/loxdpsy' + syncDate;
       if (viewsCountEl) viewsCountEl.textContent = formatted;
       if (viewsPill) {
-        viewsPill.title = tip;
+        viewsPill.title = formatted + ' Profile Views on guns.lol/loxdpsy' + syncDate;
         viewsPill.setAttribute('aria-label', formatted + ' profile views on guns.lol');
         if (animatePop) {
           viewsPill.classList.remove('is-synced');
@@ -13630,94 +13290,44 @@
         if (!raw) return;
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed.guns === 'number' && parsed.guns > liveGunsViews) liveGunsViews = Math.floor(parsed.guns);
-        if (parsed && typeof parsed.site === 'number' && parsed.site > siteVisits) siteVisits = Math.floor(parsed.site);
       } catch {}
     }
     function writeCachedViews() {
-      try {
-        localStorage.setItem(VIEWS_CACHE_KEY, JSON.stringify({ guns: liveGunsViews, site: siteVisits, ts: Date.now() }));
-      } catch {}
+      try { localStorage.setItem(VIEWS_CACHE_KEY, JSON.stringify({ guns: liveGunsViews, ts: Date.now() })); } catch {}
     }
-    function abacusJsonp(url) {
-      return new Promise((resolve, reject) => {
-        if (typeof document === 'undefined' || !document.head) { reject(new Error('no-dom')); return; }
-        const cbName = '__giAbacusCb' + Math.floor(Math.random() * 1e9);
-        const sc = document.createElement('script');
-        let settled = false;
-        const cleanup = () => {
-          try { delete window[cbName]; } catch { window[cbName] = undefined; }
-          if (sc.parentNode) sc.parentNode.removeChild(sc);
-        };
-        const timer = setTimeout(() => { if (!settled) { settled = true; cleanup(); reject(new Error('timeout')); } }, 6500);
-        window[cbName] = (data) => { if (!settled) { settled = true; clearTimeout(timer); cleanup(); resolve(data); } };
-        sc.onerror = () => { if (!settled) { settled = true; clearTimeout(timer); cleanup(); reject(new Error('jsonp-error')); } };
-        sc.async = true;
-        sc.referrerPolicy = 'no-referrer';
-        sc.src = url + (url.includes('?') ? '&' : '?') + 'callback=' + cbName;
-        document.head.appendChild(sc);
-      });
-    }
-    function syncProfileViews(forceReadOnly) {
+    function syncProfileViews() {
       if (!viewsCountEl) return Promise.resolve(null);
-      let alreadyCounted = false;
-      try { alreadyCounted = sessionStorage.getItem(VIEWS_SESS_KEY) === '1'; } catch {}
-      const op = (forceReadOnly || alreadyCounted) ? 'get' : 'hit';
-      const endpoint = cfg.abacusBase + '/' + op + '/' + encodeURIComponent(cfg.abacusNamespace) + '/' + encodeURIComponent(cfg.abacusKey);
-
-      const applyVal = (val) => {
-        const n = Number(val);
-        if (!Number.isFinite(n) || n < 0) return;
-        siteVisits = Math.max(siteVisits, Math.floor(n));
-        if (op === 'hit') { try { sessionStorage.setItem(VIEWS_SESS_KEY, '1'); } catch {} }
-        writeCachedViews();
-        paintViews(true);
-      };
-
       const workerBase = (typeof CONFIG !== 'undefined' && CONFIG.enkaWorkerUrl) ? String(CONFIG.enkaWorkerUrl).replace(/\/+$/, '') : '';
-      if (workerBase && typeof fetch === 'function') {
-        fetch(workerBase + '/api/guns?user=' + encodeURIComponent(cfg.gunsUsername), { mode: 'cors' })
-          .then((r) => (r && r.ok ? r.json() : null))
-          .then((g) => {
-            if (!g || !g.ok) return;
-            if (typeof g.views === 'number' && Number.isFinite(g.views) && g.views >= baseGunsViews) {
-              liveGunsViews = Math.floor(g.views);
-              writeCachedViews();
-              paintViews(true);
-            }
-            if (!gotLivePayload && g.activity && g.activity.title) {
-              if (actTypeEl && g.activity.eyebrow) actTypeEl.textContent = g.activity.eyebrow;
-              if (actTitleEl) actTitleEl.textContent = g.activity.title;
-              if (actSubEl && g.activity.sub) actSubEl.textContent = g.activity.sub;
-              const isIdleAct = /doing nothing/i.test(g.activity.title);
-              if (eqEl) eqEl.hidden = isIdleAct;
-              if (artWrap && isIdleAct) artWrap.hidden = true;
-              card.classList.toggle('is-idle', isIdleAct);
-              setWsState('fallback', 'Live · guns.lol');
-            }
-          })
-          .catch(() => {});
-      }
-
-      const tryFetch = typeof fetch === 'function'
-        ? fetch(endpoint, { mode: 'cors', referrerPolicy: 'no-referrer' })
-            .then((r) => (r && r.ok ? r.json() : Promise.reject(new Error('http-' + (r && r.status)))))
-        : Promise.reject(new Error('no-fetch'));
-
-      return tryFetch
-        .then((d) => {
-          if (d && typeof d.value === 'number') { applyVal(d.value); return d.value; }
-          return abacusJsonp(endpoint).then((jd) => (jd && typeof jd.value === 'number' ? (applyVal(jd.value), jd.value) : null));
+      if (!workerBase || typeof fetch !== 'function') return Promise.resolve(null);
+      return fetch(workerBase + '/api/guns?user=' + encodeURIComponent(cfg.gunsUsername), { mode: 'cors', referrerPolicy: 'no-referrer' })
+        .then((response) => (response && response.ok ? response.json() : null))
+        .then((g) => {
+          if (!g || !g.ok) return null;
+          if (typeof g.views === 'number' && Number.isFinite(g.views) && g.views >= baseGunsViews) {
+            liveGunsViews = Math.floor(g.views);
+            writeCachedViews();
+            paintViews(true);
+          }
+          if (!gotLivePayload && g.activity && g.activity.title) {
+            if (actTypeEl && g.activity.eyebrow) actTypeEl.textContent = g.activity.eyebrow;
+            if (actTitleEl) actTitleEl.textContent = g.activity.title;
+            if (actSubEl && g.activity.sub) actSubEl.textContent = g.activity.sub;
+            const isIdleAct = /doing nothing/i.test(g.activity.title);
+            if (eqEl) eqEl.hidden = isIdleAct;
+            if (artWrap && isIdleAct) artWrap.hidden = true;
+            card.classList.toggle('is-idle', isIdleAct);
+            setWsState('fallback', 'Live · guns.lol');
+          }
+          return g;
         })
-        .catch(() => abacusJsonp(endpoint)
-          .then((jd) => (jd && typeof jd.value === 'number' ? (applyVal(jd.value), jd.value) : null))
-          .catch(() => null));
+        .catch(() => null);
     }
 
     readCachedViews();
     paintViews(false);
-    syncProfileViews(false);
-    window.__giRefreshProfileViews = () => syncProfileViews(true);
-    window.__giGetProfileViewsState = () => ({ base: baseGunsViews, liveGuns: liveGunsViews, displayed: Math.max(baseGunsViews, liveGunsViews), site: siteVisits, total: Math.max(baseGunsViews, liveGunsViews) + siteVisits, source: 'https://guns.lol/' + cfg.gunsUsername });
+    syncProfileViews();
+    window.__giRefreshProfileViews = syncProfileViews;
+    window.__giGetProfileViewsState = () => ({ base: baseGunsViews, liveGuns: liveGunsViews, displayed: Math.max(baseGunsViews, liveGunsViews), source: 'https://guns.lol/' + cfg.gunsUsername });
 
     connectWs();
     tickTimer = setInterval(updateTimeDisplay, 1000);

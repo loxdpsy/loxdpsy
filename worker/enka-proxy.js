@@ -415,7 +415,7 @@ async function handleGunsProfile(url, origin, env, cache, ctx) {
     username: rawUser,
     views,
     activity: isIdle
-      ? { eyebrow: 'Discord Status · Do Not Disturb', title: 'currently doing nothing', sub: 'No active game or music' }
+      ? { eyebrow: 'Discord Status · Do Not Disturb', title: 'currently doing nothing', sub: 'No active activity' }
       : null,
     source: `https://guns.lol/${rawUser}`,
     fetchedAt: new Date().toISOString()

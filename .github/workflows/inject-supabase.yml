@@ -6,8 +6,6 @@ on:
     branches: [main]
     paths:
       - 'js/supabase-config.js'
-      - 'supabase/schema.sql'
-      - '.github/workflows/inject-supabase.yml'
 
 permissions:
   contents: write

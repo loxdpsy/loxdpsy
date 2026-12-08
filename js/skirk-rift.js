@@ -1183,7 +1183,7 @@
     };
     window.__giSkirkVoicelines = SKIRK_VOICELINES;
 
-    // PR #58: Verified official Skirk combat voice bank for #skirk mini-game (EN + JP, zero AI/TTS!)
+    // PR #58: Verified official Skirk combat voice bank for the Skirk tribute page (EN + JP, zero AI/TTS!)
     const SKIRK_COMBAT_POOLS = {
       burst: SKIRK_VOICELINES.slice(0, 4),
       skill: [

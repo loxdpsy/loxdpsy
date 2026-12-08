@@ -2407,10 +2407,6 @@
       let nextArcAt = (performance.now ? performance.now() : Date.now()) + 1200, arcSeed = 1;
       const tick = (nowTs) => {
         if (pageEl.classList.contains('spa-hidden')) { heroRaf = 0; return; }
-        if (window.__giArcadePaused) {
-          if (typeof requestAnimationFrame === 'function') heroRaf = requestAnimationFrame(tick);
-          return;
-        }
         const now = nowTs || (performance.now ? performance.now() : Date.now());
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         for (const e of embers) {
@@ -2430,7 +2426,7 @@
     }
     window.__giOnAstaEnter = () => { warmAstaAudio(); startHeroEmbers(); if (!loaderActive) burstSplashFx('hero', 'unite'); };
 
-    // Lightweight dry JP battle clip helper (plays real Gakuto Kajiwara .wav without covering hero arch or mini-game!)
+    // Lightweight dry JP battle clip helper (plays real Gakuto Kajiwara .wav without covering the hero arch!)
     let activeDryClip = null;
     function playDryAstaClip(poolId) {
       if (!isSfxOn() || typeof Audio === 'undefined') return;
