@@ -102,7 +102,7 @@ jobs:
           name: nitrous-browser-shots
           path: .ci-shots/
           retention-days: 30
-          if-no-files-found: warn
+          if-no-files-found: error
       - name: Screenshot gallery in the job summary
         if: always()
         run: |

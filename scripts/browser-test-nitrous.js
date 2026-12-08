@@ -46,10 +46,17 @@ const SERVICE = process.env.SERVICE || 'nitrous';
 
 let failures = 0;
 const results = [];
+// Actions parses `::error::` / `::notice::` from stdout into annotations, and
+// annotations are readable through the API even when the raw job log is not
+// downloadable. That is what makes a red run diagnosable from here.
+function ann(kind, msg) {
+  const oneLine = String(msg).replace(/[\r\n]+/g, ' ').slice(0, 700);
+  console.log('::' + kind + '::' + oneLine);
+}
 function check(name, cond, detail) {
   results.push({ name, ok: !!cond, detail: detail || '' });
   console.log((cond ? '  ok  ' : '  FAIL ') + name + (detail ? ' — ' + detail : ''));
-  if (!cond) failures++;
+  if (!cond) { failures++; ann('error', name + (detail ? ' — ' + detail : '')); }
 }
 
 /* ── tiny static server so the page is served over http, not file:// ───── */
@@ -139,7 +146,9 @@ const CAPTURE_HELPER = `
       ]
     });
     const ctx = await browser.newContext({
-      viewport: { width: 1600, height: 1000 },
+      // Modest viewport on purpose: CI runners are memory-constrained and
+      // SwiftShader software WebGL is expensive at large framebuffers.
+      viewport: { width: 1280, height: 800 },
       deviceScaleFactor: 1
     });
     page = await ctx.newPage();
@@ -148,6 +157,7 @@ const CAPTURE_HELPER = `
     page.on('requestfailed', (r) => failedRequests.push(r.url() + ' :: ' + (r.failure() && r.failure().errorText)));
     await page.addInitScript(CAPTURE_HELPER);
     check('Chromium launched', true);
+    ann('notice', 'harness: chromium up');
     /* ── 1. boot ──────────────────────────────────────────────────────── */
     await page.goto(BASE + '/index.html', { waitUntil: 'domcontentloaded', timeout: 60000 });
     const shot = async (name) => {
@@ -159,6 +169,7 @@ const CAPTURE_HELPER = `
     await page.waitForTimeout(2500);
     await shot('01-landing');
     check('page loaded', true, BASE);
+    ann('notice', 'harness: page booted');
 
     /* ── 2. open the garage ───────────────────────────────────────────── */
     const opener = page.locator(`[data-mg-open="${SERVICE}"][data-mg-mode="garage"]`).first();
@@ -172,6 +183,7 @@ const CAPTURE_HELPER = `
       });
       await page.waitForTimeout(6000);
       await shot('02-garage');
+      ann('notice', 'harness: garage opened');
 
       const mounted = await page.evaluate(() => !!document.querySelector('#mg-theater-viewport, .mg-dt, [data-n="radio"]'));
       check('garage UI mounted', mounted);
@@ -363,6 +375,7 @@ const CAPTURE_HELPER = `
 
   } catch (err) {
     console.error('HARNESS ERROR:', err && err.stack || err);
+    ann('error', 'harness threw: ' + ((err && err.message) || err));
     check('harness completed without throwing', false, String((err && err.message) || err).slice(0, 300));
     try { if (page) await page.screenshot({ path: path.join(SHOTS, '99-error.png') }); } catch {}
   } finally {
