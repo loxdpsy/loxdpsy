@@ -353,7 +353,8 @@ const CAPTURE_HELPER = `
     results.push({ name: 'failed requests', ok: badReq.length < 12, detail: badReq.slice(0, 6).join(' | ') });
 
   } catch (err) {
-    check('harness completed without throwing', false, String(err && err.message || err));
+    console.error('HARNESS ERROR:', err && err.stack || err);
+    check('harness completed without throwing', false, String((err && err.message) || err));
     try { await page.screenshot({ path: path.join(SHOTS, '99-error.png') }); } catch {}
   } finally {
     fs.writeFileSync(path.join(SHOTS, 'results.json'), JSON.stringify({ failures, results }, null, 2));
@@ -361,7 +362,22 @@ const CAPTURE_HELPER = `
     srv.close();
   }
 
-  console.log('');
+  // Write the outcome into the GitHub step summary. Artifacts can be missing or
+  // blocked; the summary is always readable from the run page, which is what
+  // makes a failure diagnosable without downloading anything.
+  const summaryPath = process.env.GITHUB_STEP_SUMMARY;
+  const lines = [];
+  lines.push('## NITROUS browser harness');
+  lines.push('');
+  lines.push('```');
+  results.forEach((r) => lines.push((r.ok ? 'ok   ' : 'FAIL ') + r.name + (r.detail ? '  — ' + r.detail : '')));
+  lines.push('');
+  lines.push(failures ? 'FAILURES: ' + failures : 'all ' + results.length + ' checks passed');
+  lines.push('```');
+  const text = lines.join('\n') + '\n';
+  if (summaryPath) { try { fs.appendFileSync(summaryPath, text); } catch {} }
+  console.log(text);
+
   console.log(failures ? 'BROWSER TEST FAILED: ' + failures : 'browser test OK — ' + results.length + ' checks');
   process.exit(failures ? 1 : 0);
 })();
