@@ -239,10 +239,14 @@
     return obj;
   }
 
+  /* Returns true only when the kit was actually parented. The garage group is
+   * created by p11 during mount(), which happens after three.js resolves, so a
+   * single attempt at DOMContentLoaded can easily arrive too early: the boot
+   * loop has to be allowed to retry rather than mark itself done. */
   function mountGarage() {
-    if (state.garageLoaded) return;
+    if (state.garageLoaded) return true;
     const g = window.__nitrousGarage;
-    if (!g) return;
+    if (!g || !ok()) return false;
     state.garageLoaded = true;
 
     const host = new state.THREE.Group();
@@ -276,12 +280,13 @@
 
     // Keep them out of the way when the race starts.
     window.__nitrousStudioHost = host;
+    return true;
   }
 
   function mountRoute() {
-    if (state.routeLoaded) return;
+    if (state.routeLoaded) return true;
     const race = window.__nitrousRace;
-    if (!race) return;
+    if (!race || !ok()) return false;
     const THREE = state.THREE;
     state.routeLoaded = true;
 
@@ -304,24 +309,27 @@
     });
 
     window.__nitrousRouteHost = host;
+    return true;
   }
 
   function boot() {
-    // threeKit is published by the bundler shim; grab it once it exists.
+    /* three.js is loaded as an ES module and handed to mount() as ctx.threeKit;
+     * the bundle re-publishes it on the window for exactly this kind of late
+     * addition. Poll until *both* the kit and the scene groups exist, then stop.
+     * A garage group that appears on tick 3 but not tick 1 used to mean the
+     * studio kit never mounted at all. */
     const grab = (n) => {
-      if ((n || 0) > 200) return;
-      // mg-core loads three as ESM and passes it to mount() as ctx.threeKit,
-      // which the bundle re-publishes on the window for exactly this kind of
-      // late addition.
       const kit = window.__NITROUS_THREE_KIT || window.__nitrousThree || null;
       if (kit && kit.THREE && kit.GLTFLoader) {
         state.THREE = kit.THREE;
         state.kit = kit;
         mountGarage();
         mountRoute();
-        return;
       }
-      setTimeout(() => grab((n || 0) + 1), 50);
+      // ~12 s at 50 ms, then give up quietly; assets that are missing stay missing.
+      if (n > 240) return;
+      if (state.garageLoaded && state.routeLoaded) return;
+      setTimeout(() => grab(n + 1), 50);
     };
     grab(0);
   }
