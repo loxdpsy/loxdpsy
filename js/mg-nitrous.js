@@ -4890,6 +4890,21 @@
       if (mode === 'race') startRace(false);
       rafId = requestAnimationFrame(tick);
 
+      // Publish the handles p23..p26 need. They run AFTER p16 closes the IIFE,
+      // so the window is their only channel into the scene.
+      //
+      // This has to happen *inside* mount(). A near-identical block used to sit
+      // at the end of p22, outside the closure, where `threeKit` is not in
+      // scope at all: it published `null` on every load and silently disabled
+      // the whole new-asset layer (studio kit, route furniture, garage
+      // surfaces) in the browser, while the node harnesses kept passing because
+      // they inject those globals themselves.
+      try {
+        window.__NITROUS_THREE_KIT = (typeof threeKit !== 'undefined') ? threeKit : null;
+        window.__NITROUS_STAGE_LEN = (typeof STAGE_LEN !== 'undefined') ? STAGE_LEN : 1800;
+        window.__NITROUS_TOTAL_DIST = (typeof TOTAL_DIST !== 'undefined') ? TOTAL_DIST : 7200;
+      } catch (e) {}
+
       return {
         setMode(next) {
           if (next === 'race') {
@@ -4916,6 +4931,15 @@
         },
         destroy() {
           destroyed = true;
+          // The next mount builds a fresh scene; leaving these pointing at a
+          // dead one is how you get a studio kit parented to nothing.
+          try {
+            window.__NITROUS_THREE_KIT = null;
+            window.__nitrousGarage = null;
+            window.__nitrousRace = null;
+            window.__nitrousScene = null;
+            window.__nitrousPlayerRig = null;
+          } catch (e) {}
           cancelAnimationFrame(rafId);
           clearTimeout(lvBannerTimer);
           clearTimeout(songToastTimer);
@@ -6193,16 +6217,6 @@
         };
       }
 
-      // Publish the handles a later part needs. p23 runs AFTER this file (which
-      // closes the IIFE) and reaches the scene only through these.
-      // threeKit is destructured from ctx in p02, and it may legitimately be
-      // null when WebGL is unavailable, so guard with typeof.
-      try {
-        window.__NITROUS_THREE_KIT = (typeof threeKit !== 'undefined') ? threeKit : null;
-        window.__NITROUS_STAGE_LEN = (typeof STAGE_LEN !== 'undefined') ? STAGE_LEN : 1800;
-        window.__NITROUS_TOTAL_DIST = (typeof TOTAL_DIST !== 'undefined') ? TOTAL_DIST : 7200;
-      } catch (e) {}
-
 })();
 (function () {
   'use strict';
@@ -6431,10 +6445,14 @@
     return obj;
   }
 
+  /* Returns true only when the kit was actually parented. The garage group is
+   * created by p11 during mount(), which happens after three.js resolves, so a
+   * single attempt at DOMContentLoaded can easily arrive too early: the boot
+   * loop has to be allowed to retry rather than mark itself done. */
   function mountGarage() {
-    if (state.garageLoaded) return;
+    if (state.garageLoaded) return true;
     const g = window.__nitrousGarage;
-    if (!g) return;
+    if (!g || !ok()) return false;
     state.garageLoaded = true;
 
     const host = new state.THREE.Group();
@@ -6468,12 +6486,13 @@
 
     // Keep them out of the way when the race starts.
     window.__nitrousStudioHost = host;
+    return true;
   }
 
   function mountRoute() {
-    if (state.routeLoaded) return;
+    if (state.routeLoaded) return true;
     const race = window.__nitrousRace;
-    if (!race) return;
+    if (!race || !ok()) return false;
     const THREE = state.THREE;
     state.routeLoaded = true;
 
@@ -6496,24 +6515,27 @@
     });
 
     window.__nitrousRouteHost = host;
+    return true;
   }
 
   function boot() {
-    // threeKit is published by the bundler shim; grab it once it exists.
+    /* three.js is loaded as an ES module and handed to mount() as ctx.threeKit;
+     * the bundle re-publishes it on the window for exactly this kind of late
+     * addition. Poll until *both* the kit and the scene groups exist, then stop.
+     * A garage group that appears on tick 3 but not tick 1 used to mean the
+     * studio kit never mounted at all. */
     const grab = (n) => {
-      if ((n || 0) > 200) return;
-      // mg-core loads three as ESM and passes it to mount() as ctx.threeKit,
-      // which the bundle re-publishes on the window for exactly this kind of
-      // late addition.
       const kit = window.__NITROUS_THREE_KIT || window.__nitrousThree || null;
       if (kit && kit.THREE && kit.GLTFLoader) {
         state.THREE = kit.THREE;
         state.kit = kit;
         mountGarage();
         mountRoute();
-        return;
       }
-      setTimeout(() => grab((n || 0) + 1), 50);
+      // ~12 s at 50 ms, then give up quietly; assets that are missing stay missing.
+      if (n > 240) return;
+      if (state.garageLoaded && state.routeLoaded) return;
+      setTimeout(() => grab(n + 1), 50);
     };
     grab(0);
   }
@@ -6817,7 +6839,7 @@
       new THREE.Vector3(-W / 2 - 0.07, 0.008, 0.01),
       new THREE.Vector3(-W / 2 - 0.09, 0.006, 0.07)
     ]);
-    g.add(mesh(THREE, new THREE.TubeGeometry(cable, 24, 0.0035, 6, false), M.rubber));
+    g.add(mesh(THREE, new THREE.TubeGeometry(cable, 24, 0.0035, 6), M.rubber));
 
     return g;
   }
@@ -6852,7 +6874,7 @@
       new THREE.Vector3(0.03, 0.02, -0.08),
       new THREE.Vector3(0.12, 0.006, -0.1)
     ]);
-    g.add(mesh(THREE, new THREE.TubeGeometry(cable, 20, 0.004, 6, false), M.rubber));
+    g.add(mesh(THREE, new THREE.TubeGeometry(cable, 20, 0.004, 6), M.rubber));
 
     return g;
   }
@@ -6903,12 +6925,18 @@
       const a = i * 0.9;
       pts.push(new THREE.Vector3(0.118 + Math.cos(a) * 0.011, 0.044 - i * 0.0016, Math.sin(a) * 0.011));
     }
-    body.add(mesh(THREE, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, 0.0026, 6, false), M.rubber));
+    body.add(mesh(THREE, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, 0.0026, 6), M.rubber));
 
     return g;
   }
 
-  const BUILDERS = { djdeck: buildDeck, laptop: buildLaptop, monitor: buildMonitor, casque: buildCasque };
+  // `deck` is the asset id the garage plan and the GLB registry use, `djdeck`
+  // is the spelling the plan's alias column uses. Both must resolve, or the
+  // booth silently disappears (p23 asks for 'deck').
+  const BUILDERS = {
+    deck: buildDeck, djdeck: buildDeck,
+    laptop: buildLaptop, monitor: buildMonitor, casque: buildCasque
+  };
 
   window.__NITROUS_STUDIO_PROC = {
     has(id) { return Object.prototype.hasOwnProperty.call(BUILDERS, id); },
@@ -7199,7 +7227,7 @@
         new THREE.Vector3(s * 0.268, 0.27, 0.038),
         new THREE.Vector3(s * 0.252, 0.10, 0.05)
       ]);
-      g.add(shadowed(new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.057, 10, false), M.jacket)));
+      g.add(shadowed(new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.057, 10), M.jacket)));
       const cuff = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.054, 0.05, 0.04, 14), M.jacket));
       cuff.position.set(s * 0.252, 0.085, 0.05);
       g.add(cuff);
@@ -7441,8 +7469,6 @@
   }
 
   /* ── APPLICATION ──────────────────────────────────────────────────── */
-  let applied = false;
-
   function findFloor(garage) {
     let best = null, bestArea = 0;
     garage.traverse((o) => {
@@ -7473,10 +7499,19 @@
     mat.needsUpdate = true;
   }
 
+  /* Materials are the expensive part of this pass, so a second call must not
+   * stack another set. The flag lives on the group, not in module state: the
+   * module is re-evaluated on every mount, and a stale `true` from the previous
+   * scene would leave the new bay untextured. */
+  function isDone(garage) {
+    return garage.userData && garage.userData.surfacesTextured === true;
+  }
+
   function apply() {
     const THREE = THREEKIT();
     const garage = window.__nitrousGarage;
-    if (!THREE || !garage || applied) return false;
+    if (!THREE || !garage || typeof garage.getObjectByName !== 'function') return false;
+    if (isDone(garage)) return true;
 
     // ── slab ──────────────────────────────────────────────────────────
     const floor = findFloor(garage);
@@ -7538,7 +7573,7 @@
       }
     });
 
-    applied = true;
+    garage.userData.surfacesTextured = true;
     window.__nitrousSurfaceReport = { floor: !!floor, walls, ceilings, slats };
     console.info('[nitrous] garage surfaces textured:', window.__nitrousSurfaceReport);
     return true;
