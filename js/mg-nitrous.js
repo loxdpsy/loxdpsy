@@ -67,6 +67,18 @@
   if (typeof window !== 'undefined') window.__NITROUS_TRACK_SOURCES = TRACK_SOURCES;
 
   // PR #64: Official NITROUS-album-only YouTube track deck (excludes non-NITROUS E85/OCTANE!)
+  /* The four deck tracks, each with the YouTube video it streams.
+   *
+   * `id` is what the deck hands to the provider — nothing else. To point a
+   * track at the real song, paste its 11-character video id here (the part
+   * after `v=` in the URL) and nothing else needs changing.
+   *
+   * These four are the only ids the repo actually knows. The 16-song album
+   * queue below reuses them, which is why several titles play the same video;
+   * that is a data gap, not a bug, and `scripts/test-stream-audio.js` reports
+   * it rather than hiding it. Give each song its own id and the warning goes
+   * away by itself.
+   */
   const DEFAULT_TRACKS = [
     { key: 'centerstage', id: 'N-qwhKyLDUc', num: '01', title: 'CENTERSTAGE',         sub: 'NITROUS · OFFICIAL' },
     { key: 'party',       id: 'fPmllLdiZCQ', num: '10', title: 'PARTY WITH THE BOYS', sub: 'NITROUS · OFFICIAL' },
@@ -1665,6 +1677,16 @@
       // network, embed disabled by the rights holder) the deck switches to the
       // matching local bed instead of going quiet. `usingFallback` tracks that
       // so the UI can say which one you are hearing.
+      // How many songs in the catalogue point at the same video id. Used to tell
+      // the player when the thing streaming is a stand-in, not the real track.
+      function sharedIdCount(id) {
+        if (!id) return 0;
+        let c = 0;
+        TRACKS.forEach((t) => { if (t.id === id) c++; });
+        albumQueue.forEach((t) => { if (t.yt === id) c++; });
+        return c || 1;
+      }
+
       let usingFallback = false;
       let activeYtId = null;
       let activeFileKey = null;
@@ -1718,7 +1740,12 @@
           } else if (st.failed) {
             rSub.textContent = 'STREAM BLOCKED' + n;
           } else if (st.playing) {
-            rSub.textContent = 'STREAMING · ' + (t.num || '01') + n;
+            // Flag when this title is sharing another song's video. The catalogue
+            // only knows four ids, so several titles stream the same video; that
+            // is a library gap, and the UI should not let it look like the real
+            // track is playing.
+            const dup = sharedIdCount(activeYtId) > 1 ? ' · SHARED ID' : '';
+            rSub.textContent = 'STREAMING · ' + (t.num || '01') + n + dup;
           } else if (st.buffering) {
             rSub.textContent = 'BUFFERING' + n;
           } else {
