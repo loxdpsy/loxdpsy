@@ -153,10 +153,12 @@
     loadingLabel: 'TEARING PRIMORDIAL RIFT...',
     backdrop: ART.wallpaper,
     modes: [
-      { id: 'throw', label: 'Unlimited Throwing Sim', icon: ART.narwhal }
+      { id: 'throw', label: 'Unlimited Throwing Sim', icon: ART.narwhal },
+      { id: 'rift', label: 'Abyssal Rift Survival', icon: ART.heraldWater },
+      { id: 'expedition', label: 'Abyss Expedition', icon: ART.skirkIcon }
     ],
     mount(ctx) {
-      const { viewport, threeKit } = ctx;
+      const { viewport, threeKit, mode: initMode } = ctx;
       const initLang = typeof window.__giGetSkirkVoLang === 'function' ? window.__giGetSkirkVoLang() : 'en';
 
       viewport.innerHTML = `
@@ -530,7 +532,7 @@
 
       // ── Combat & Movement State ────────────────────────────────────────────
       let W = 1280, H = 720;
-      let mode = 'throw';
+      let mode = ['throw', 'rift', 'expedition'].includes(initMode) ? initMode : 'throw';
       let running = false, destroyed = false, rafId = 0;
       let lastTs = performance.now(), elapsed = 0;
 
@@ -1342,18 +1344,32 @@
         const best = hub.getBest(BEST_KEY(mode), 0);
         panelEl.innerHTML = '';
 
+        const modeCopy = {
+          throw: {
+            title: 'Unlimited Throwing Simulation',
+            detail: 'Official v5.7 Event Simulation in real-time 3D: Hold & drag to aim your parabolic arc & blast ring (overcharge for +35% DMG). Toss Hydro Slimes, ricochet Tartaglia between foes, and unleash the All-Devouring Narwhal wave to earn your D–S Rank result plate.'
+          },
+          rift: {
+            title: 'Abyssal Rift Survival',
+            detail: 'Fight through the 3D rift arena, slash incoming waves, absorb floating rifts, and time your phase-step to evade telegraphed Abyssal Corrosion. Build Subtlety to unleash Havoc: Ruin.'
+          },
+          expedition: {
+            title: 'Abyss Expedition',
+            detail: 'A side-scrolling journey with Skirk and Tartaglia. Slash through Riftstalkers, collect 12 Void Crystals and four reliquaries, then defeat the Abyss Herald at the Narwhal Maw.'
+          }
+        }[mode] || { title: 'Abyssal Trial', detail: 'Enter the Primordial Sea and face the Abyss.' };
         const h = document.createElement('h2');
         h.style.cssText = 'margin:0;font-size:clamp(1.38rem,2.4vw,1.95rem);color:#eef8ff;letter-spacing:.02em';
         h.textContent = endSummary
           ? `${endSummary.banner} · ${Math.round(score).toLocaleString()} PTS`
-          : 'Unlimited Throwing Simulation';
+          : modeCopy.title;
         panelEl.appendChild(h);
 
         const p = document.createElement('p');
         p.style.cssText = 'margin:0;max-width:58ch;font-size:12px;line-height:1.48;color:#cfe7fb';
         p.textContent = endSummary
           ? `${endSummary.detail} · Best: ${best.toLocaleString()} · Toggle EN/JP voice anytime in the top bar.`
-          : 'Official v5.7 Event Simulation in real-time 3D: Hold & drag to aim your parabolic arc & blast ring (overcharge for +35% DMG). Toss Hydro Slimes, ricochet Tartaglia between foes, and unleash the All-Devouring Narwhal wave to earn your D–S Rank result plate.';
+          : modeCopy.detail;
         panelEl.appendChild(p);
 
         if (endSummary && mode === 'throw') {
@@ -1427,7 +1443,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'mg-skirk-btn';
-        btn.textContent = endSummary ? 'RETRY TRIAL' : 'START ABYSSAL TRIAL';
+        btn.textContent = endSummary ? 'RETRY TRIAL' : (mode === 'expedition' ? 'START EXPEDITION' : (mode === 'rift' ? 'ENTER THE RIFT' : 'START ABYSSAL TRIAL'));
         btn.addEventListener('click', startGame);
         row.appendChild(btn);
 
@@ -2366,11 +2382,29 @@
       rafId = requestAnimationFrame(tick);
 
       return {
-        setMode() {
-          mode = 'throw';
+        setMode(modeId = 'throw') {
+          if (!['throw', 'rift', 'expedition'].includes(modeId)) return;
           running = false;
+          mode = modeId;
           clearEntities();
+          clearTimeout(waveTimer);
+          if (waveBanner) waveBanner.classList.remove('is-show');
+          exp = null;
+          expPads.left = false; expPads.right = false;
+          if (expPad) expPad.querySelectorAll('[data-epad]').forEach((btn) => btn.classList.remove('is-down'));
+          dragging = false; throwCharge = 0; activeSup = 'slime';
+          score = 0; totalDmg = 0; combo = 0; maxCombo = 0; kills = 0; wave = 1; skLevel = 1;
+          absorbedRifts = 0; perfectEvades = 0; subtlety = 0; hitsForWhale = 0; narwhalCharges = 2;
+          cdDash = 0; cdE = 0; cdC = 0;
+          timeLeft = mode === 'throw' ? 40 : (mode === 'expedition' ? 150 : 45);
+          resetSupStats();
+          if (expHeartsEl) expHeartsEl.innerHTML = '<span class="mg-sk-exp-star"></span><span class="mg-sk-exp-star"></span><span class="mg-sk-exp-star"></span><span class="mg-sk-exp-star"></span><span class="mg-sk-exp-star"></span>';
+          if (expCrysEl) expCrysEl.textContent = '0 / 12';
+          if (expChestsEl) expChestsEl.textContent = '0 / 4';
+          if (expZoneEl) expZoneEl.textContent = EXP_ZONES[0].name;
+          if (lvEl) lvEl.textContent = 'LV 1';
           configureModeChrome();
+          syncExpHud();
           syncHud();
           renderStartPanel();
         },
