@@ -159,7 +159,10 @@ const CAPTURE_HELPER = `
     check('Chromium launched', true);
     ann('notice', 'harness: chromium up');
     /* ── 1. boot ──────────────────────────────────────────────────────── */
-    await page.goto(BASE + '/index.html', { waitUntil: 'domcontentloaded', timeout: 60000 });
+    // The site is one document with per-page sections; NITROUS lives behind
+    // #nitrous and is display:none everywhere else. Loading bare index.html
+    // opens the default page and nothing in the garage exists.
+    await page.goto(BASE + '/index.html#nitrous', { waitUntil: 'domcontentloaded', timeout: 60000 });
     const shot = async (name) => {
       const p = path.join(SHOTS, name + '.png');
       await page.screenshot({ path: p, fullPage: false });
@@ -169,6 +172,8 @@ const CAPTURE_HELPER = `
     await page.waitForTimeout(2500);
     await shot('01-landing');
     check('page loaded', true, BASE);
+    const pageId = await page.evaluate(() => document.documentElement.getAttribute('data-page'));
+    check('NITROUS page is the active page', pageId === 'dontoliver', 'data-page=' + pageId);
     ann('notice', 'harness: page booted');
     // Did the split runtime actually evaluate? The loader logs a per-fragment
     // parse warning that is misleading (fragments are not valid standalone JS),
