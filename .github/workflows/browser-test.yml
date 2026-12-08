@@ -1,0 +1,113 @@
+name: NITROUS browser test
+
+# The rest of the suite runs in node against stubs. This job is the only place
+# the app is exercised in a real browser: it decodes the actual GLB, races the
+# car, and takes screenshots so the result can be looked at.
+#
+# It also runs the whole node test suite first, so a red check here always
+# means something.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'js/nitrous/**'
+      - 'js/mg-nitrous*.js'
+      - 'css/mg-nitrous*.css'
+      - 'index.html'
+      - 'scripts/**'
+      - 'assets/models/**'
+      - '.github/workflows/browser-test.yml'
+  pull_request:
+    paths:
+      - 'js/nitrous/**'
+      - 'js/mg-nitrous*.js'
+      - 'css/mg-nitrous*.css'
+      - 'index.html'
+      - 'scripts/**'
+      - 'assets/models/**'
+      - '.github/workflows/browser-test.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browser-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  node-suite:
+    name: Node test suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Split-safety check
+        run: node scripts/check-nitrous-split.js
+      - name: Unit + regression tests
+        run: |
+          set -e
+          for t in test-car-orientation test-glb-loaders test-919-wheels test-wheel-pivots \
+                   test-wheel-spin test-deck-audio test-stream-audio test-race-physics \
+                   test-studio-props test-studio-layout test-garage-surfaces; do
+            echo "::group::$t"
+            if [ -f "scripts/$t.js" ]; then node "scripts/$t.js"; else echo "skip: not present"; fi
+            echo "::endgroup::"
+          done
+      - name: DOM smoke test
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-save --no-audit --no-fund jsdom >/dev/null
+          node scripts/smoke-nitrous.js
+
+  browser:
+    name: Real browser + screenshots
+    runs-on: ubuntu-latest
+    needs: node-suite
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright Chromium
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-save --no-audit --no-fund playwright@1.49.0 >/dev/null
+          npx playwright install --with-deps chromium
+      - name: Drive the app
+        env:
+          BASE_URL: http://127.0.0.1:8099
+          SHOTS: .ci-shots
+        # The harness starts its own static server on 8099, so a page that fails
+        # to boot is a real failure rather than a wiring problem.
+        run: node scripts/browser-test-nitrous.js
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nitrous-browser-shots
+          path: .ci-shots/
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Screenshot gallery in the job summary
+        if: always()
+        run: |
+          {
+            echo "## NITROUS browser run";
+            echo "";
+            if [ -f .ci-shots/results.json ]; then
+              echo '```';
+              node -e "
+                const r = require('./.ci-shots/results.json');
+                r.results.forEach(x => console.log((x.ok ? 'ok   ' : 'FAIL ') + x.name + (x.detail ? '  — ' + x.detail : '')));
+                console.log('');
+                console.log(r.failures ? 'FAILURES: ' + r.failures : 'all checks passed');
+              ";
+              echo '```';
+              echo "";
+            fi
+            echo "Screenshots are attached as the **nitrous-browser-shots** artifact.";
+          } >> "$GITHUB_STEP_SUMMARY"
