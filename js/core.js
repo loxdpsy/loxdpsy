@@ -12438,10 +12438,10 @@
     gunsViewsBase: (typeof window.__GUNS_VIEWS_BASE === 'number' ? window.__GUNS_VIEWS_BASE : 27),
     gunsViewsSyncedAt: '2026-12-05',
     fallback: {
-      status: 'dnd',
-      eyebrow: 'Discord Status · Do Not Disturb',
-      title: 'currently doing nothing',
-      sub: 'No active activity',
+      status: 'unknown',
+      eyebrow: 'Waiting for live Discord presence',
+      title: 'Connecting to Lanyard',
+      sub: 'The public Discord status will appear here when available.',
       artUrl: '',
       isMusic: false
     },
@@ -12595,7 +12595,8 @@
       online:  { cls: 'is-online',  short: 'Online',  label: 'Online' },
       idle:    { cls: 'is-idle',    short: 'Idle',    label: 'Idle' },
       dnd:     { cls: 'is-dnd',     short: 'DND',     label: 'Do Not Disturb' },
-      offline: { cls: 'is-offline', short: 'Offline', label: 'Offline' }
+      offline: { cls: 'is-offline', short: 'Offline', label: 'Offline' },
+      unknown: { cls: 'is-unknown', short: '—',       label: 'Status unavailable' }
     };
 
     function fmtMs(ms) {
@@ -12718,6 +12719,8 @@
         noteTextEl.textContent = parts.join(' · ');
       } else if (wsMode === 'connecting') {
         noteTextEl.textContent = 'Connecting wss://api.lanyard.rest/socket…';
+      } else if (wsMode === 'rest') {
+        noteTextEl.textContent = 'Lanyard REST snapshot · waiting for live WebSocket…';
       } else if (wsMode === 'setup') {
         const inv = safeUrl(cfg.lanyardInviteUrl || 'https://discord.gg/lanyard');
         noteTextEl.innerHTML = 'Instant live WS: <a class="gi-rpc__note-link" href="' + inv + '" target="_blank" rel="noopener noreferrer">join discord.gg/lanyard &rarr;</a>';
@@ -12732,15 +12735,22 @@
         wsPill.classList.toggle('is-live', mode === 'live');
         wsPill.classList.toggle('is-connecting', mode === 'connecting');
         wsPill.classList.toggle('is-setup', mode === 'setup');
-        wsPill.classList.toggle('is-fallback', mode === 'fallback');
+        wsPill.classList.toggle('is-fallback', mode === 'fallback' || mode === 'rest');
         wsPill.title = mode === 'live'
           ? ('Real-time Lanyard WebSocket connected' + (wsPingMs != null ? (' (' + wsPingMs + 'ms)') : '') + ' — click to refresh')
-          : (mode === 'setup'
-            ? 'Join discord.gg/lanyard once so Lanyard streams your live Discord RPC — click to re-check'
-            : 'Click to reconnect live Discord WebSocket');
+          : (mode === 'rest'
+            ? 'Showing the latest Lanyard REST snapshot while the live WebSocket connects'
+            : (mode === 'setup'
+              ? 'Join discord.gg/lanyard once so Lanyard streams your live Discord RPC — click to re-check'
+              : 'Click to reconnect live Discord WebSocket'));
       }
       if (wsLabel) wsLabel.textContent = text;
       paintNoteLine();
+      if (typeof window.dispatchEvent === 'function' && typeof window.CustomEvent === 'function') {
+        window.dispatchEvent(new window.CustomEvent('loxdpsy:discord-connection', {
+          detail: { mode: wsMode, pingMs: wsPingMs, lastLiveAt }
+        }));
+      }
     }
 
     function setArtBackdrop(url) {
@@ -12851,6 +12861,7 @@
       activeTimestamps = null;
       setLoading(mode === 'connecting');
       setWsState(mode || 'fallback', reasonLabel || 'guns.lol sync');
+      publishDiscordPresenceSnapshot(null);
       updateTimeDisplay();
     }
 
@@ -12876,6 +12887,8 @@
           largeText: sp.album || sp.song || 'Spotify',
           smallImg: '',
           smallText: '',
+          party: null,
+          joinable: false,
           timestamps: sp.timestamps && sp.timestamps.start
             ? { start: Number(sp.timestamps.start), end: Number(sp.timestamps.end || 0), mode: 'progress' }
             : null
@@ -12910,12 +12923,71 @@
           largeText: (a.assets && a.assets.large_text) || a.name || '',
           smallImg: (lImg && sImg && sImg !== lImg) ? sImg : '',
           smallText: (a.assets && a.assets.small_text) || '',
+          party: a.party && Array.isArray(a.party.size) ? { size: a.party.size.slice(0, 2) } : null,
+          joinable: Boolean(a.secrets && a.secrets.join),
           timestamps: a.timestamps && a.timestamps.start
             ? { start: Number(a.timestamps.start), end: Number(a.timestamps.end || 0), mode: (isMusic && a.timestamps.end) ? 'progress' : 'elapsed' }
             : null
         });
       });
       return list;
+    }
+
+    function publishDiscordPresenceSnapshot(data) {
+      if (typeof window.dispatchEvent !== 'function' || typeof window.CustomEvent !== 'function') return;
+      const user = data && data.discord_user && typeof data.discord_user === 'object' ? data.discord_user : {};
+      const status = data && STATUS_MAP[data.discord_status] ? data.discord_status : (data ? 'offline' : 'unknown');
+      const avatar = user.id && user.avatar
+        ? safeUrl('https://cdn.discordapp.com/avatars/' + encodeURIComponent(user.id) + '/' + encodeURIComponent(user.avatar) + '.' + (String(user.avatar).startsWith('a_') ? 'gif' : 'webp') + '?size=256')
+        : safeUrl(cfg.discordAvatar);
+      const custom = data && Array.isArray(data.activities)
+        ? data.activities.find((activity) => activity && activity.type === 4 && (activity.state || activity.emoji))
+        : null;
+      const emoji = custom && custom.emoji ? custom.emoji : null;
+      const emojiImage = emoji && emoji.id
+        ? safeUrl('https://cdn.discordapp.com/emojis/' + encodeURIComponent(String(emoji.id)) + '.' + (emoji.animated ? 'gif' : 'webp') + '?size=48')
+        : '';
+      const activities = currentActivities.map((item) => ({
+        kind: String(item.kind || 'activity'),
+        name: String(item.activityName || ''),
+        eyebrow: String(item.eyebrow || 'Discord activity'),
+        title: String(item.title || item.activityName || 'Activity'),
+        subtitle: String(item.sub || ''),
+        art: item.largeImg ? safeUrl(item.largeImg) : '',
+        secondaryArt: item.smallImg ? safeUrl(item.smallImg) : '',
+        secondaryText: String(item.smallText || ''),
+        link: item.link ? safeUrl(item.link) : '',
+        startedAt: Number(item.timestamps && item.timestamps.start) || 0,
+        endsAt: Number(item.timestamps && item.timestamps.end) || 0,
+        timestampMode: String(item.timestamps && item.timestamps.mode || ''),
+        party: item.party && typeof item.party === 'object' ? item.party : null,
+        joinable: Boolean(item.joinable),
+        isMusic: Boolean(item.isMusic)
+      }));
+      const devices = [];
+      if (data && data.active_on_discord_desktop) devices.push('Desktop');
+      if (data && data.active_on_discord_mobile) devices.push('Mobile');
+      if (data && data.active_on_discord_web) devices.push('Web');
+
+      window.dispatchEvent(new window.CustomEvent('loxdpsy:discord-presence', {
+        detail: {
+          displayName: String(user.global_name || user.display_name || user.username || cfg.displayName),
+          username: String(user.username || cfg.username),
+          avatar: avatar || safeUrl(cfg.discordAvatar),
+          status,
+          connectionMode: wsMode,
+          pingMs: wsPingMs,
+          lastUpdated: lastLiveAt || Date.now(),
+          devices,
+          activities,
+          selectedIndex: Math.max(0, Math.min(selectedActIdx, Math.max(0, activities.length - 1))),
+          customStatus: custom ? {
+            text: String(custom.state || ''),
+            emojiText: String(emoji && emoji.name || ''),
+            emojiImage
+          } : null
+        }
+      }));
     }
 
     function paintSelectedActivity(d) {
@@ -12980,6 +13052,7 @@
         if (!lastLivePayload || currentActivities.length <= 1) return;
         selectedActIdx = (selectedActIdx - 1 + currentActivities.length) % currentActivities.length;
         paintSelectedActivity(lastLivePayload);
+        publishDiscordPresenceSnapshot(lastLivePayload);
       });
     }
     if (actNextBtn) {
@@ -12987,6 +13060,7 @@
         if (!lastLivePayload || currentActivities.length <= 1) return;
         selectedActIdx = (selectedActIdx + 1) % currentActivities.length;
         paintSelectedActivity(lastLivePayload);
+        publishDiscordPresenceSnapshot(lastLivePayload);
       });
     }
 
@@ -13001,7 +13075,7 @@
       }
     }
 
-    function renderLanyardPresence(d) {
+    function renderLanyardPresence(d, source) {
       if (!d || typeof d !== 'object') return;
       lastLivePayload = d;
       lastLiveAt = Date.now();
@@ -13056,9 +13130,12 @@
       }
 
       currentActivities = buildActivityList(d);
-      setWsState('live', 'Live WS');
+      if (!(source === 'rest' && wsMode === 'live')) {
+        setWsState(source === 'rest' ? 'rest' : 'live', source === 'rest' ? 'Lanyard REST' : 'Live WS');
+      }
       paintSelectedActivity(d);
-      if (activityHistoryClient) activityHistoryClient.sync(currentActivities);
+      if (activityHistoryClient && wsMode === 'live') activityHistoryClient.sync(currentActivities);
+      publishDiscordPresenceSnapshot(d);
     }
 
     // Zero-auth live Discord profile hydration via dcdn.dstn.to (open CORS, cached 5m in sessionStorage)
@@ -13254,7 +13331,7 @@
         .then((j) => {
           if (j && j.success && j.data && j.data.discord_user) {
             gotLivePayload = true;
-            renderLanyardPresence(j.data);
+            renderLanyardPresence(j.data, 'rest');
           } else if (!gotLivePayload) {
             const unmonitored = Boolean(j && j.error && j.error.code === 'user_not_monitored');
             if (unmonitored) {

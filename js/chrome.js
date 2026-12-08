@@ -147,6 +147,79 @@
        (/^#(ethereal|atlas)/i.test(location.hash) && 'etherealmber') || 'genshin');
     window.__applyPageChrome(initKey);
 
+    // Keep the live Discord launcher first in the wide Genshin floating quick-nav.
+    // On other pages (and on narrow screens), restore it to the header and leave the
+    // shared Theme / SFX / Intro controls in their standalone floating pill.
+    (function setupFloatingControlPlacement() {
+      const root = document.documentElement;
+      const header = document.getElementById('site-nav');
+      const navInner = header && header.querySelector('.nav__inner');
+      const pageTabs = document.getElementById('site-page-tabs');
+      const trigger = document.getElementById('discord-activity-trigger');
+      const dockTrigger = document.getElementById('discord-dock-trigger');
+      const quickTools = document.getElementById('site-quick-tools');
+      const dockbar = document.getElementById('gi-subnav-dockbar');
+      const menuButton = document.getElementById('gi-subnav-dock-btn');
+      const dialog = document.getElementById('discord-activity-dialog');
+      if (!root || !navInner || !trigger || !quickTools || !dockbar) return;
+
+      let resizeFrame = 0;
+      const place = () => {
+        resizeFrame = 0;
+        const wideGenshin = root.getAttribute('data-page') === 'genshin' && window.innerWidth >= 1024;
+        if (wideGenshin) {
+          if (dockTrigger) {
+            if (dockTrigger.parentNode !== dockbar) dockbar.insertBefore(dockTrigger, menuButton || dockbar.firstChild);
+            dockTrigger.hidden = false;
+          }
+          if (trigger.parentNode !== navInner) navInner.insertBefore(trigger, pageTabs || navInner.lastElementChild);
+          if (quickTools.parentNode !== dockbar) {
+            const separators = Array.from(dockbar.querySelectorAll(':scope > .gi-subnav__docksep'));
+            const separator = separators[separators.length - 1] || null;
+            dockbar.insertBefore(quickTools, separator ? separator.nextSibling : null);
+          }
+          return;
+        }
+
+        if (dockTrigger) dockTrigger.hidden = true;
+        if (trigger.parentNode !== navInner) navInner.insertBefore(trigger, pageTabs || navInner.lastElementChild);
+        if (quickTools.parentNode !== document.body) {
+          document.body.insertBefore(quickTools, dialog || null);
+        }
+      };
+      const schedulePlace = () => {
+        if (resizeFrame) return;
+        resizeFrame = typeof window.requestAnimationFrame === 'function'
+          ? window.requestAnimationFrame(place)
+          : window.setTimeout(place, 0);
+      };
+
+      place();
+      window.addEventListener('resize', schedulePlace, { passive: true });
+      if (typeof MutationObserver === 'function') {
+        const observer = new MutationObserver(schedulePlace);
+        observer.observe(root, { attributes: true, attributeFilter: ['data-page'] });
+      }
+      window.__syncFloatingControlPlacement = place;
+    })();
+
+    // Keep shared quick controls icon-only by default; briefly reveal labels after activation.
+    (function wireQuickToolLabelReveal() {
+      const quickTools = document.getElementById('site-quick-tools');
+      if (!quickTools) return;
+      quickTools.querySelectorAll('.nav__icon-btn').forEach((button) => {
+        let hideTimer = 0;
+        button.addEventListener('click', () => {
+          button.classList.add('is-quick-label-visible');
+          if (hideTimer) window.clearTimeout(hideTimer);
+          hideTimer = window.setTimeout(() => {
+            button.classList.remove('is-quick-label-visible');
+            hideTimer = 0;
+          }, 1700);
+        });
+      });
+    })();
+
     // Custom In-Page Dialog API (zero native alert / confirm / prompt)
     const dlg = document.getElementById('site-app-dialog');
     const dlgTitle = document.getElementById('app-dlg-title');
@@ -324,6 +397,7 @@
       const was = nav.classList.contains('is-dock-open');
       nav.classList.toggle('is-dock-open', next);
       btn.setAttribute('aria-expanded', String(next));
+      btn.setAttribute('aria-label', next ? 'Close quick section menu' : 'Open quick section menu');
       if (playSfx && next !== was && window.GenshinSFX) {
         try {
           if (next && window.GenshinSFX.openModal) window.GenshinSFX.openModal();
@@ -333,6 +407,7 @@
     };
 
     btn.addEventListener('click', (e) => {
+      e.preventDefault();
       e.stopPropagation();
       setOpen(!nav.classList.contains('is-dock-open'), true);
     });
@@ -365,11 +440,6 @@
       popLinks.forEach((a) => mo.observe(a, { attributes: true, attributeFilter: ['class'] }));
     } catch {}
     syncActiveLabel();
-
-    // PR #62: Keep floating dock always minimal (icon-only w/ tooltips & hover magnification)
-    nav.classList.add('is-dock-mini');
-    const miniBtn = document.getElementById('gi-subnav-mini-btn');
-    if (miniBtn) miniBtn.hidden = true;
   })();
 
   /* ==========================================================================
