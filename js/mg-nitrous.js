@@ -3278,6 +3278,10 @@
               playerRig.clear();
               playerRig.add(holder);
               playerRig.add(fl);
+              // The rig also carries the flame billboards and their ground glow,
+              // so its bounds are not the car's. Expose the car group itself for
+              // measurement and debugging.
+              window.__nitrousCarHolder = holder;
               playerFlames = fl;
               glbReady();
             }, undefined, (err) => {
