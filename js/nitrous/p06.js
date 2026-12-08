@@ -37,7 +37,7 @@
               mountTrackIframe();
             } else {
               const al = albumQueue[idx];
-              if (al) mountTrackIframe(al.audioKey || al.yt, al.title, `TRACK ${al.n} · ${al.feat}`);
+              if (al) mountTrackIframe(al.yt, al.title, `TRACK ${al.n} · ${al.feat}`, al.audioKey);
             }
           });
         });

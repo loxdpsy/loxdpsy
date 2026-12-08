@@ -38,8 +38,13 @@
       n.style.setProperty('height', '1px', 'important');
       n.style.setProperty('left', '-9999px', 'important');
       n.style.setProperty('top', '-9999px', 'important');
-      n.style.setProperty('opacity', '0', 'important');
+      // opacity 0.001, not 0, and never visibility/display: a media element
+      // that the browser decides is not rendered is not allowed to play, so
+      // "hiding" the streaming host this way silently kills the audio.
+      n.style.setProperty('opacity', '0.001', 'important');
       n.style.setProperty('pointer-events', 'none', 'important');
+      n.style.removeProperty('visibility');
+      n.style.removeProperty('display');
       n.setAttribute('aria-hidden', 'true');
     });
   }
