@@ -67,6 +67,18 @@
   if (typeof window !== 'undefined') window.__NITROUS_TRACK_SOURCES = TRACK_SOURCES;
 
   // PR #64: Official NITROUS-album-only YouTube track deck (excludes non-NITROUS E85/OCTANE!)
+  /* The four deck tracks, each with the YouTube video it streams.
+   *
+   * `id` is what the deck hands to the provider — nothing else. To point a
+   * track at the real song, paste its 11-character video id here (the part
+   * after `v=` in the URL) and nothing else needs changing.
+   *
+   * These four are the only ids the repo actually knows. The 16-song album
+   * queue below reuses them, which is why several titles play the same video;
+   * that is a data gap, not a bug, and `scripts/test-stream-audio.js` reports
+   * it rather than hiding it. Give each song its own id and the warning goes
+   * away by itself.
+   */
   const DEFAULT_TRACKS = [
     { key: 'centerstage', id: 'N-qwhKyLDUc', num: '01', title: 'CENTERSTAGE',         sub: 'NITROUS · OFFICIAL' },
     { key: 'party',       id: 'fPmllLdiZCQ', num: '10', title: 'PARTY WITH THE BOYS', sub: 'NITROUS · OFFICIAL' },
@@ -1665,6 +1677,16 @@
       // network, embed disabled by the rights holder) the deck switches to the
       // matching local bed instead of going quiet. `usingFallback` tracks that
       // so the UI can say which one you are hearing.
+      // How many songs in the catalogue point at the same video id. Used to tell
+      // the player when the thing streaming is a stand-in, not the real track.
+      function sharedIdCount(id) {
+        if (!id) return 0;
+        let c = 0;
+        TRACKS.forEach((t) => { if (t.id === id) c++; });
+        albumQueue.forEach((t) => { if (t.yt === id) c++; });
+        return c || 1;
+      }
+
       let usingFallback = false;
       let activeYtId = null;
       let activeFileKey = null;
@@ -1718,7 +1740,12 @@
           } else if (st.failed) {
             rSub.textContent = 'STREAM BLOCKED' + n;
           } else if (st.playing) {
-            rSub.textContent = 'STREAMING · ' + (t.num || '01') + n;
+            // Flag when this title is sharing another song's video. The catalogue
+            // only knows four ids, so several titles stream the same video; that
+            // is a library gap, and the UI should not let it look like the real
+            // track is playing.
+            const dup = sharedIdCount(activeYtId) > 1 ? ' · SHARED ID' : '';
+            rSub.textContent = 'STREAMING · ' + (t.num || '01') + n + dup;
           } else if (st.buffering) {
             rSub.textContent = 'BUFFERING' + n;
           } else {
@@ -3168,6 +3195,22 @@
                 }
               });
               playerWheels = applyWhiteNo19Materials(THREE, m);
+              /* Re-seat AFTER the material pass, because that pass is also what
+               * splits the baked wheels into corner pivots and rewrites their
+               * triangles. Doing it before meant the car was positioned using
+               * bounds that no longer described the geometry that ships, and it
+               * ended up sunk ~0.2 m into the road. Seat against final geometry.
+               */
+              m.updateMatrixWorld(true);
+              const seatBox = new THREE.Box3().setFromObject(m);
+              if (isFinite(seatBox.min.y) && Math.abs(seatBox.min.y) > 0.005) {
+                m.position.y -= seatBox.min.y;
+                m.updateMatrixWorld(true);
+              }
+              window.__NITROUS_SEAT = {
+                settledMinY: +new THREE.Box3().setFromObject(m).min.y.toFixed(4),
+                modelY: +m.position.y.toFixed(4)
+              };
               // Clean normalized template for the five highway rivals.
               cachedGlbTemplate = m.clone(true);
               attachNo19Livery(holder, m);
@@ -3251,6 +3294,10 @@
               playerRig.clear();
               playerRig.add(holder);
               playerRig.add(fl);
+              // The rig also carries the flame billboards and their ground glow,
+              // so its bounds are not the car's. Expose the car group itself for
+              // measurement and debugging.
+              window.__nitrousCarHolder = holder;
               playerFlames = fl;
               glbReady();
             }, undefined, (err) => {
@@ -5159,6 +5206,35 @@
       applySavedRadioPos();
       updateBestLabel();
       applyModeVisibility();
+      /* Read-only window onto the live race/deck state, for the CI browser
+       * harness and for diagnosing a bug report. These variables are locals of
+       * mount(), so nothing outside the closure can see them — which is exactly
+       * why a test had to guess with sleeps ("are the wheels broken, or has the
+       * countdown not finished?"). Nothing here mutates anything. */
+      window.__NITROUS_DEBUG = function () {
+        let deck = null;
+        try {
+          deck = {
+            usingFallback: !!usingFallback,
+            ytId: activeYtId || null,
+            fileKey: activeFileKey || null,
+            yt: deckPlayer && deckPlayer.state ? deckPlayer.state : null,
+            file: filePlayer && filePlayer.state ? filePlayer.state : null
+          };
+        } catch (e) { deck = { error: e.message }; }
+        return {
+          mode,
+          raceState,
+          wheels: (playerWheels || []).map((w) => ({
+            name: w.name,
+            spun: !!(w.userData && w.userData.spinAxis)
+          })),
+          rigPos: playerRig ? playerRig.position.toArray() : null,
+          carReady: !!(playerRig && playerRig.visible),
+          deck
+        };
+      };
+
       if (mode === 'race') startRace(false);
       rafId = requestAnimationFrame(tick);
 

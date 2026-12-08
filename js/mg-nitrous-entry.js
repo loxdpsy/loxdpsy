@@ -12,7 +12,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '90';
+  var VERSION = '91';
   var COUNT = 26;
   var parts = [];
   for (var i = 1; i <= COUNT; i++) parts.push('p' + (i < 10 ? '0' : '') + i);
@@ -53,18 +53,33 @@
     return grab(base + name + '.js?v=' + VERSION);
   }))
     .then(function (texts) {
-      /* If one part is broken, find out which one before falling back: the
-         monolith is stale by construction, so a silent fallback hides the
-         bug that actually needs fixing. */
-      var bad = [];
-      texts.forEach(function (t, i) {
-        try { new Function(t); } catch (e) { bad.push(parts[i] + ': ' + e.message); }
-      });
-      if (bad.length) {
-        console.error('[nitrous] parts failed to parse ->', bad.join(' | '));
+      /* Validate the CONCATENATION, never the fragments one at a time.
+       *
+       * The parts are slices of a single IIFE body: p01 opens it, p26 closes
+       * it, and everything between is a fragment of the same function. A
+       * fragment is therefore not valid JavaScript on its own — checking each
+       * one with new Function() fails for essentially all of them, and the old
+       * code took that as "a part is broken" and silently fell back to the
+       * stale monolith. The app then ran months-old code, which is exactly the
+       * kind of bug that hides for a long time.
+       *
+       * The only meaningful syntax check is on the joined text, which is what
+       * actually gets evaluated. On failure, bisect to name the culprit.
+       */
+      var joined = texts.join('\n');
+      try {
+        new Function(joined);
+      } catch (e) {
+        // Name the fragments we can, without rejecting valid ones.
+        var suspects = [];
+        texts.forEach(function (t, i) {
+          try { new Function(t); } catch (err) { suspects.push(parts[i] + ': ' + err.message); }
+        });
+        console.error('[nitrous] split runtime failed to parse:', e.message,
+          suspects.length ? '| fragments that cannot stand alone (expected): ' + suspects.length : '');
         return loadMonolith();
       }
-      var ok = run(texts.join('\n'), 'mg-nitrous-split-' + VERSION);
+      var ok = run(joined, 'mg-nitrous-split-' + VERSION);
       if (!ok) return loadMonolith();
       window.__NITROUS_SPLIT = { version: VERSION, parts: parts.length, ok: true };
       try {

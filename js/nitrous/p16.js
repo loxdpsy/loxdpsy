@@ -583,6 +583,35 @@
       applySavedRadioPos();
       updateBestLabel();
       applyModeVisibility();
+      /* Read-only window onto the live race/deck state, for the CI browser
+       * harness and for diagnosing a bug report. These variables are locals of
+       * mount(), so nothing outside the closure can see them — which is exactly
+       * why a test had to guess with sleeps ("are the wheels broken, or has the
+       * countdown not finished?"). Nothing here mutates anything. */
+      window.__NITROUS_DEBUG = function () {
+        let deck = null;
+        try {
+          deck = {
+            usingFallback: !!usingFallback,
+            ytId: activeYtId || null,
+            fileKey: activeFileKey || null,
+            yt: deckPlayer && deckPlayer.state ? deckPlayer.state : null,
+            file: filePlayer && filePlayer.state ? filePlayer.state : null
+          };
+        } catch (e) { deck = { error: e.message }; }
+        return {
+          mode,
+          raceState,
+          wheels: (playerWheels || []).map((w) => ({
+            name: w.name,
+            spun: !!(w.userData && w.userData.spinAxis)
+          })),
+          rigPos: playerRig ? playerRig.position.toArray() : null,
+          carReady: !!(playerRig && playerRig.visible),
+          deck
+        };
+      };
+
       if (mode === 'race') startRace(false);
       rafId = requestAnimationFrame(tick);
 

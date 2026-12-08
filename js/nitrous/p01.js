@@ -66,6 +66,18 @@
   if (typeof window !== 'undefined') window.__NITROUS_TRACK_SOURCES = TRACK_SOURCES;
 
   // PR #64: Official NITROUS-album-only YouTube track deck (excludes non-NITROUS E85/OCTANE!)
+  /* The four deck tracks, each with the YouTube video it streams.
+   *
+   * `id` is what the deck hands to the provider — nothing else. To point a
+   * track at the real song, paste its 11-character video id here (the part
+   * after `v=` in the URL) and nothing else needs changing.
+   *
+   * These four are the only ids the repo actually knows. The 16-song album
+   * queue below reuses them, which is why several titles play the same video;
+   * that is a data gap, not a bug, and `scripts/test-stream-audio.js` reports
+   * it rather than hiding it. Give each song its own id and the warning goes
+   * away by itself.
+   */
   const DEFAULT_TRACKS = [
     { key: 'centerstage', id: 'N-qwhKyLDUc', num: '01', title: 'CENTERSTAGE',         sub: 'NITROUS · OFFICIAL' },
     { key: 'party',       id: 'fPmllLdiZCQ', num: '10', title: 'PARTY WITH THE BOYS', sub: 'NITROUS · OFFICIAL' },
