@@ -1,16 +1,46 @@
 /* Shared compact header, persistent mini controls, and themed Discord activity dialog. */
+/* Shared quick controls and page-aware Discord dialog palette. The base palette is Genshin Night. */
 :root {
   --quick-bg: rgba(11, 15, 26, .96);
   --quick-ink: #e8ecf5;
   --quick-line: rgba(235, 206, 142, .34);
   --quick-accent: #ebce8e;
   --quick-hover: rgba(235, 206, 142, .15);
-  --activity-surface: #151c2b;
-  --activity-ink: #f4f5f7;
-  --activity-muted: #aeb8ca;
-  --activity-line: rgba(235, 206, 142, .28);
-  --activity-accent: #e5c985;
-  --activity-backdrop: rgba(3, 7, 16, .70);
+
+  --activity-surface: #101a2a;
+  --activity-raised: #17243a;
+  --activity-soft: #202f47;
+  --activity-ink: #f6f1e6;
+  --activity-muted: #c1ccdc;
+  --activity-line: rgba(212, 174, 98, .34);
+  --activity-line-strong: rgba(212, 174, 98, .62);
+  --activity-accent: #d4ae62;
+  --activity-accent-2: #9cc6f8;
+  --activity-accent-ink: #231a0a;
+  --activity-backdrop: rgba(3, 7, 16, .76);
+  --activity-panel-bg:
+    radial-gradient(ellipse 72% 82% at 12% 0%, rgba(126, 184, 247, .13), transparent 62%),
+    radial-gradient(ellipse 58% 62% at 96% 100%, rgba(212, 174, 98, .10), transparent 60%),
+    linear-gradient(135deg, #101a2a 0%, #17243a 56%, #111a2b 100%);
+  --activity-presence-bg: linear-gradient(145deg, #1a2941 0%, #121d30 100%);
+  --activity-avatar-ring: linear-gradient(145deg, #f3e2b7 0%, #9b7d42 48%, #7eb8f7 100%);
+  --activity-panel-shadow: 0 28px 80px rgba(3, 7, 16, .54), 0 0 0 1px rgba(212, 174, 98, .10), inset 0 1px rgba(255, 255, 255, .07);
+  --activity-radius: 18px;
+  --activity-radius-inner: 10px;
+  --activity-edge-width: 1px;
+  --activity-edge-color: #d4ae62;
+  --activity-online-ink: #8be8af;
+  --activity-online-bg: rgba(35, 165, 90, .17);
+  --activity-online-line: rgba(35, 165, 90, .50);
+  --activity-idle-ink: #ffe0a0;
+  --activity-idle-bg: rgba(240, 178, 50, .16);
+  --activity-idle-line: rgba(240, 178, 50, .48);
+  --activity-dnd-ink: #ffb0b4;
+  --activity-dnd-bg: rgba(242, 63, 67, .15);
+  --activity-dnd-line: rgba(242, 63, 67, .46);
+  --activity-offline-ink: #c4c9d1;
+  --activity-offline-bg: rgba(128, 132, 142, .18);
+  --activity-offline-line: rgba(128, 132, 142, .42);
 }
 html[data-theme="dawn"] {
   --quick-bg: rgba(250, 245, 234, .98);
@@ -18,116 +48,214 @@ html[data-theme="dawn"] {
   --quick-line: rgba(164, 126, 62, .42);
   --quick-accent: #89611c;
   --quick-hover: rgba(164, 126, 62, .13);
-  --activity-surface: #fffdf8;
-  --activity-ink: #25221c;
-  --activity-muted: #665f53;
-  --activity-line: rgba(164, 126, 62, .30);
-  --activity-accent: #8c651f;
-  --activity-backdrop: rgba(25, 28, 34, .52);
+
+  --activity-surface: #fffaf0;
+  --activity-raised: #f5ebd4;
+  --activity-soft: #ede2c7;
+  --activity-ink: #282012;
+  --activity-muted: #594a31;
+  --activity-line: rgba(130, 93, 31, .28);
+  --activity-line-strong: rgba(130, 93, 31, .54);
+  --activity-accent: #785617;
+  --activity-accent-2: #315d88;
+  --activity-accent-ink: #ffffff;
+  --activity-backdrop: rgba(25, 22, 18, .56);
+  --activity-panel-bg:
+    radial-gradient(ellipse 72% 82% at 12% 0%, rgba(164, 126, 56, .12), transparent 62%),
+    radial-gradient(ellipse 58% 62% at 96% 100%, rgba(49, 93, 136, .08), transparent 60%),
+    linear-gradient(135deg, #fffaf0 0%, #f8f0df 58%, #f0e7d5 100%);
+  --activity-presence-bg: linear-gradient(145deg, #fffdf8 0%, #f5ecd9 100%);
+  --activity-avatar-ring: linear-gradient(145deg, #f1dfb3 0%, #a7833f 54%, #6b9fc8 100%);
+  --activity-panel-shadow: 0 24px 68px rgba(54, 40, 19, .20), 0 0 0 1px rgba(130, 93, 31, .08), inset 0 1px #ffffff;
+  --activity-edge-color: #9b762f;
+  --activity-online-ink: #126b45;
+  --activity-online-bg: #e4f6eb;
+  --activity-online-line: #8bc59e;
+  --activity-idle-ink: #785200;
+  --activity-idle-bg: #fff2d4;
+  --activity-idle-line: #d8b15d;
+  --activity-dnd-ink: #9d2932;
+  --activity-dnd-bg: #fde8e8;
+  --activity-dnd-line: #e3a2a4;
+  --activity-offline-ink: #4c5563;
+  --activity-offline-bg: #eceef1;
+  --activity-offline-line: #c2c8d2;
 }
+
+/* Genshin: Celestia navy and Paimon ivory/gold. */
+html[data-page="genshin"] {
+  --activity-surface: #101a2a;
+  --activity-raised: #17243a;
+  --activity-soft: #202f47;
+  --activity-ink: #f6f1e6;
+  --activity-muted: #c1ccdc;
+  --activity-line: rgba(212, 174, 98, .34);
+  --activity-line-strong: rgba(212, 174, 98, .62);
+  --activity-accent: #d4ae62;
+  --activity-accent-2: #9cc6f8;
+  --activity-accent-ink: #231a0a;
+  --activity-backdrop: rgba(3, 7, 16, .76);
+  --activity-panel-bg: radial-gradient(ellipse 72% 82% at 12% 0%, rgba(126,184,247,.13), transparent 62%), radial-gradient(ellipse 58% 62% at 96% 100%, rgba(212,174,98,.10), transparent 60%), linear-gradient(135deg, #101a2a 0%, #17243a 56%, #111a2b 100%);
+  --activity-presence-bg: linear-gradient(145deg, #1a2941 0%, #121d30 100%);
+  --activity-avatar-ring: linear-gradient(145deg, #f3e2b7 0%, #9b7d42 48%, #7eb8f7 100%);
+  --activity-panel-shadow: 0 28px 80px rgba(3,7,16,.54), 0 0 0 1px rgba(212,174,98,.10), inset 0 1px rgba(255,255,255,.07);
+  --activity-radius: 18px;
+  --activity-edge-width: 1px;
+  --activity-edge-color: #d4ae62;
+  --activity-online-ink: #8be8af; --activity-online-bg: rgba(35,165,90,.17); --activity-online-line: rgba(35,165,90,.50);
+  --activity-idle-ink: #ffe0a0; --activity-idle-bg: rgba(240,178,50,.16); --activity-idle-line: rgba(240,178,50,.48);
+  --activity-dnd-ink: #ffb0b4; --activity-dnd-bg: rgba(242,63,67,.15); --activity-dnd-line: rgba(242,63,67,.46);
+  --activity-offline-ink: #c4c9d1; --activity-offline-bg: rgba(128,132,142,.18); --activity-offline-line: rgba(128,132,142,.42);
+}
+html[data-page="genshin"][data-theme="dawn"] {
+  --activity-surface: #fffaf0;
+  --activity-raised: #f5ebd4;
+  --activity-soft: #ede2c7;
+  --activity-ink: #282012;
+  --activity-muted: #594a31;
+  --activity-line: rgba(130,93,31,.28);
+  --activity-line-strong: rgba(130,93,31,.54);
+  --activity-accent: #785617;
+  --activity-accent-2: #315d88;
+  --activity-accent-ink: #ffffff;
+  --activity-backdrop: rgba(25,22,18,.56);
+  --activity-panel-bg: radial-gradient(ellipse 72% 82% at 12% 0%, rgba(164,126,56,.12), transparent 62%), radial-gradient(ellipse 58% 62% at 96% 100%, rgba(49,93,136,.08), transparent 60%), linear-gradient(135deg, #fffaf0 0%, #f8f0df 58%, #f0e7d5 100%);
+  --activity-presence-bg: linear-gradient(145deg, #fffdf8 0%, #f5ecd9 100%);
+  --activity-avatar-ring: linear-gradient(145deg, #f1dfb3 0%, #a7833f 54%, #6b9fc8 100%);
+  --activity-panel-shadow: 0 24px 68px rgba(54,40,19,.20), 0 0 0 1px rgba(130,93,31,.08), inset 0 1px #ffffff;
+  --activity-edge-color: #9b762f;
+  --activity-online-ink: #126b45; --activity-online-bg: #e4f6eb; --activity-online-line: #8bc59e;
+  --activity-idle-ink: #785200; --activity-idle-bg: #fff2d4; --activity-idle-line: #d8b15d;
+  --activity-dnd-ink: #9d2932; --activity-dnd-bg: #fde8e8; --activity-dnd-line: #e3a2a4;
+  --activity-offline-ink: #4c5563; --activity-offline-bg: #eceef1; --activity-offline-line: #c2c8d2;
+}
+
+/* Skirk: cold void-indigo in Night; bright glacial blue/violet in Frost. */
 html[data-page="skirk"] {
-  --quick-bg: rgba(8, 15, 29, .97);
-  --quick-ink: #e9f3ff;
-  --quick-line: rgba(126, 228, 255, .32);
-  --quick-accent: #83e4ff;
-  --quick-hover: rgba(83, 190, 255, .15);
-  --activity-surface: #0d1525;
-  --activity-ink: #eff7ff;
-  --activity-muted: #a7b8d0;
-  --activity-line: rgba(126, 228, 255, .28);
-  --activity-accent: #83e4ff;
-  --activity-backdrop: rgba(2, 6, 16, .76);
+  --quick-bg: rgba(8, 15, 29, .97); --quick-ink: #e9f3ff; --quick-line: rgba(126,228,255,.32); --quick-accent: #83e4ff; --quick-hover: rgba(83,190,255,.15);
+  --activity-surface: #081224; --activity-raised: #0e1b32; --activity-soft: #142746; --activity-ink: #eff8ff; --activity-muted: #bed0e4;
+  --activity-line: rgba(103,223,245,.34); --activity-line-strong: rgba(103,223,245,.64); --activity-accent: #67dff5; --activity-accent-2: #b39dff; --activity-accent-ink: #061420;
+  --activity-backdrop: rgba(2,6,18,.80);
+  --activity-panel-bg: radial-gradient(ellipse 72% 80% at 100% 0%, rgba(103,223,245,.16), transparent 52%), radial-gradient(ellipse 54% 58% at 0% 100%, rgba(179,157,255,.12), transparent 60%), linear-gradient(135deg,#081224 0%,#101d34 58%,#0b1428 100%);
+  --activity-presence-bg: linear-gradient(145deg,#10213a 0%,#0b172a 100%);
+  --activity-avatar-ring: linear-gradient(145deg,#7ee4ff 0%,#5aa9dc 50%,#b39dff 100%);
+  --activity-panel-shadow: 0 28px 84px rgba(2,6,18,.62), 0 0 34px rgba(103,223,245,.12), inset 0 1px rgba(231,250,255,.08);
+  --activity-radius: 17px; --activity-edge-width: 1px; --activity-edge-color: #67dff5;
+  --activity-online-ink: #8be8af; --activity-online-bg: rgba(35,165,90,.17); --activity-online-line: rgba(35,165,90,.50);
+  --activity-idle-ink: #ffe0a0; --activity-idle-bg: rgba(240,178,50,.16); --activity-idle-line: rgba(240,178,50,.48);
+  --activity-dnd-ink: #ffb0b4; --activity-dnd-bg: rgba(242,63,67,.15); --activity-dnd-line: rgba(242,63,67,.46);
+  --activity-offline-ink: #c4c9d1; --activity-offline-bg: rgba(128,132,142,.18); --activity-offline-line: rgba(128,132,142,.42);
 }
 html[data-page="skirk"][data-theme="dawn"] {
-  --quick-bg: rgba(238, 247, 255, .98);
-  --quick-ink: #183657;
-  --quick-line: rgba(59, 130, 190, .30);
-  --quick-accent: #176796;
-  --quick-hover: rgba(56, 164, 220, .12);
-  --activity-surface: #f7fbff;
-  --activity-ink: #18304b;
-  --activity-muted: #526b87;
-  --activity-line: rgba(59, 130, 190, .28);
-  --activity-accent: #176796;
-  --activity-backdrop: rgba(12, 30, 52, .48);
+  --quick-bg: rgba(238,247,255,.98); --quick-ink: #183657; --quick-line: rgba(59,130,190,.30); --quick-accent: #176796; --quick-hover: rgba(56,164,220,.12);
+  --activity-surface: #f7fbff; --activity-raised: #eaf3fc; --activity-soft: #e7eeff; --activity-ink: #10243e; --activity-muted: #425b78;
+  --activity-line: rgba(7,89,133,.25); --activity-line-strong: rgba(7,89,133,.52); --activity-accent: #075985; --activity-accent-2: #5b21b6; --activity-accent-ink: #ffffff;
+  --activity-backdrop: rgba(12,30,52,.52);
+  --activity-panel-bg: radial-gradient(ellipse 72% 82% at 100% 0%,rgba(14,165,233,.10),transparent 54%), radial-gradient(ellipse 54% 58% at 0% 100%,rgba(109,40,217,.08),transparent 60%), linear-gradient(135deg,#f7fbff 0%,#edf5fc 58%,#f0effc 100%);
+  --activity-presence-bg: linear-gradient(145deg,#ffffff 0%,#edf4fb 100%);
+  --activity-avatar-ring: linear-gradient(145deg,#0284c7 0%,#38bdf8 48%,#7c3aed 100%);
+  --activity-panel-shadow: 0 24px 68px rgba(14,42,88,.18), 0 0 0 1px rgba(7,89,133,.08), inset 0 1px #ffffff;
+  --activity-edge-color: #075985;
+  --activity-online-ink: #126b45; --activity-online-bg: #e4f6eb; --activity-online-line: #8bc59e;
+  --activity-idle-ink: #785200; --activity-idle-bg: #fff2d4; --activity-idle-line: #d8b15d;
+  --activity-dnd-ink: #9d2932; --activity-dnd-bg: #fde8e8; --activity-dnd-line: #e3a2a4;
+  --activity-offline-ink: #4c5563; --activity-offline-bg: #eceef1; --activity-offline-line: #c2c8d2;
 }
+
+/* Asta: obsidian/crimson/gold in Grimoire; warm manga paper in Manga. */
 html[data-page="asta"] {
-  --quick-bg: rgba(20, 12, 16, .97);
-  --quick-ink: #fff1e6;
-  --quick-line: rgba(235, 72, 72, .34);
-  --quick-accent: #ff5a50;
-  --quick-hover: rgba(220, 35, 48, .15);
-  --activity-surface: #171015;
-  --activity-ink: #fff5ed;
-  --activity-muted: #d2b8b3;
-  --activity-line: rgba(235, 72, 72, .30);
-  --activity-accent: #ff5a50;
-  --activity-backdrop: rgba(10, 4, 7, .76);
+  --quick-bg: rgba(20,12,16,.97); --quick-ink: #fff1e6; --quick-line: rgba(235,72,72,.34); --quick-accent: #ff5a50; --quick-hover: rgba(220,35,48,.15);
+  --activity-surface: #120a0d; --activity-raised: #1e1116; --activity-soft: #29151a; --activity-ink: #fff5ed; --activity-muted: #d8c3bb;
+  --activity-line: rgba(255,107,114,.34); --activity-line-strong: rgba(255,107,114,.64); --activity-accent: #ff6b72; --activity-accent-2: #e2bd5b; --activity-accent-ink: #250b0d;
+  --activity-backdrop: rgba(10,4,7,.82);
+  --activity-panel-bg: radial-gradient(ellipse 72% 82% at 100% 0%,rgba(196,0,2,.18),transparent 58%), radial-gradient(ellipse 56% 62% at 0% 100%,rgba(216,179,76,.12),transparent 62%), linear-gradient(135deg,#120a0d 0%,#211014 55%,#10090c 100%);
+  --activity-presence-bg: linear-gradient(145deg,#271418 0%,#170d11 100%);
+  --activity-avatar-ring: linear-gradient(145deg,#ff5a50 0%,#c40002 48%,#e2bd5b 100%);
+  --activity-panel-shadow: 6px 6px 0 rgba(196,0,2,.22), 0 28px 80px rgba(0,0,0,.58), inset 0 1px rgba(255,239,212,.08);
+  --activity-radius: 3px; --activity-radius-inner: 2px; --activity-edge-width: 4px; --activity-edge-color: #c40002;
+  --activity-online-ink: #8be8af; --activity-online-bg: rgba(35,165,90,.17); --activity-online-line: rgba(35,165,90,.50);
+  --activity-idle-ink: #ffe0a0; --activity-idle-bg: rgba(240,178,50,.16); --activity-idle-line: rgba(240,178,50,.48);
+  --activity-dnd-ink: #ffb0b4; --activity-dnd-bg: rgba(242,63,67,.15); --activity-dnd-line: rgba(242,63,67,.46);
+  --activity-offline-ink: #c4c9d1; --activity-offline-bg: rgba(128,132,142,.18); --activity-offline-line: rgba(128,132,142,.42);
 }
 html[data-page="asta"][data-theme="dawn"] {
-  --quick-bg: rgba(255, 250, 245, .98);
-  --quick-ink: #241418;
-  --quick-line: rgba(156, 0, 2, .24);
-  --quick-accent: #a00008;
-  --quick-hover: rgba(200, 35, 45, .10);
-  --activity-surface: #fffaf5;
-  --activity-ink: #241418;
-  --activity-muted: #6c5558;
-  --activity-line: rgba(156, 0, 2, .24);
-  --activity-accent: #a00008;
-  --activity-backdrop: rgba(31, 12, 17, .48);
+  --quick-bg: rgba(255,250,245,.98); --quick-ink: #241418; --quick-line: rgba(156,0,2,.24); --quick-accent: #a00008; --quick-hover: rgba(200,35,45,.10);
+  --activity-surface: #fffaf1; --activity-raised: #f5eddf; --activity-soft: #f4e7dc; --activity-ink: #201416; --activity-muted: #594448;
+  --activity-line: rgba(155,16,25,.25); --activity-line-strong: rgba(155,16,25,.52); --activity-accent: #97101a; --activity-accent-2: #785a16; --activity-accent-ink: #ffffff;
+  --activity-backdrop: rgba(31,12,17,.54);
+  --activity-panel-bg: radial-gradient(ellipse 72% 82% at 100% 0%,rgba(196,0,2,.08),transparent 58%), radial-gradient(ellipse 56% 62% at 0% 100%,rgba(180,132,45,.10),transparent 62%), linear-gradient(135deg,#fffaf1 0%,#f8f0e2 56%,#f1e7d8 100%);
+  --activity-presence-bg: linear-gradient(145deg,#fffdf8 0%,#f4eade 100%);
+  --activity-avatar-ring: linear-gradient(145deg,#c40002 0%,#e95752 48%,#c4a04a 100%);
+  --activity-panel-shadow: 5px 5px 0 rgba(115,20,25,.16), 0 24px 68px rgba(47,29,27,.18), inset 0 1px #ffffff;
+  --activity-edge-color: #c40002;
+  --activity-online-ink: #126b45; --activity-online-bg: #e4f6eb; --activity-online-line: #8bc59e;
+  --activity-idle-ink: #785200; --activity-idle-bg: #fff2d4; --activity-idle-line: #d8b15d;
+  --activity-dnd-ink: #9d2932; --activity-dnd-bg: #fde8e8; --activity-dnd-line: #e3a2a4;
+  --activity-offline-ink: #4c5563; --activity-offline-bg: #eceef1; --activity-offline-line: #c2c8d2;
 }
+
+/* Don Toliver/NITROUS: bright concrete Garage by default; dawn toggles the dark Studio. */
 html[data-page="dontoliver"] {
-  --quick-bg: rgba(238, 239, 236, .98);
-  --quick-ink: #202226;
-  --quick-line: rgba(17, 18, 20, .20);
-  --quick-accent: #9a7d00;
-  --quick-hover: rgba(243, 223, 109, .36);
-  --activity-surface: #f0f1ee;
-  --activity-ink: #202226;
-  --activity-muted: #545961;
-  --activity-line: rgba(17, 18, 20, .16);
-  --activity-accent: #b09512;
-  --activity-backdrop: rgba(12, 14, 18, .62);
+  --quick-bg: rgba(238,239,236,.98); --quick-ink: #202226; --quick-line: rgba(17,18,20,.20); --quick-accent: #9a7d00; --quick-hover: rgba(243,223,109,.36);
+  --activity-surface: #f6f7f4; --activity-raised: #eaebe7; --activity-soft: #e3e5e1; --activity-ink: #17191d; --activity-muted: #41464f;
+  --activity-line: rgba(12,31,143,.22); --activity-line-strong: rgba(12,31,143,.50); --activity-accent: #0c1f8f; --activity-accent-2: #725700; --activity-accent-ink: #ffffff;
+  --activity-backdrop: rgba(15,17,21,.62);
+  --activity-panel-bg: radial-gradient(ellipse 80% 55% at 50% 0%,rgba(255,255,255,.96),transparent 66%), linear-gradient(180deg,#f6f7f4 0%,#e9ebe7 100%);
+  --activity-presence-bg: linear-gradient(145deg,#ffffff 0%,#eceeeb 100%);
+  --activity-avatar-ring: linear-gradient(145deg,#ffffff 0%,#9ea29f 54%,#0c1f8f 100%);
+  --activity-panel-shadow: 0 26px 72px rgba(17,18,20,.18), 0 0 0 1px rgba(12,31,143,.08), inset 0 1px #ffffff;
+  --activity-radius: 10px; --activity-radius-inner: 6px; --activity-edge-width: 3px; --activity-edge-color: #f3df6d;
+  --activity-online-ink: #126b45; --activity-online-bg: #e4f6eb; --activity-online-line: #8bc59e;
+  --activity-idle-ink: #785200; --activity-idle-bg: #fff2d4; --activity-idle-line: #d8b15d;
+  --activity-dnd-ink: #9d2932; --activity-dnd-bg: #fde8e8; --activity-dnd-line: #e3a2a4;
+  --activity-offline-ink: #4c5563; --activity-offline-bg: #eceef1; --activity-offline-line: #c2c8d2;
 }
 html[data-page="dontoliver"][data-theme="dawn"] {
-  --quick-bg: rgba(15, 17, 21, .97);
-  --quick-ink: #f4f5f2;
-  --quick-line: rgba(255, 255, 255, .22);
-  --quick-accent: #f3df6d;
-  --quick-hover: rgba(243, 223, 109, .16);
-  --activity-surface: #15181d;
-  --activity-ink: #f4f5f2;
-  --activity-muted: #c0c4cc;
-  --activity-line: rgba(255, 255, 255, .17);
-  --activity-accent: #f3df6d;
-  --activity-backdrop: rgba(4, 6, 10, .78);
+  --quick-bg: rgba(15,17,21,.97); --quick-ink: #f4f5f2; --quick-line: rgba(255,255,255,.22); --quick-accent: #f3df6d; --quick-hover: rgba(243,223,109,.16);
+  --activity-surface: #11141a; --activity-raised: #191d25; --activity-soft: #232833; --activity-ink: #f5f6f7; --activity-muted: #c2c7d1;
+  --activity-line: rgba(243,223,109,.30); --activity-line-strong: rgba(243,223,109,.60); --activity-accent: #f3df6d; --activity-accent-2: #9ab2ff; --activity-accent-ink: #17130a;
+  --activity-backdrop: rgba(4,6,10,.82);
+  --activity-panel-bg: radial-gradient(ellipse 82% 70% at 50% 0%,rgba(243,223,109,.10),transparent 60%), radial-gradient(ellipse 55% 55% at 100% 100%,rgba(37,99,235,.12),transparent 58%), linear-gradient(135deg,#11141a 0%,#1d222c 58%,#101319 100%);
+  --activity-presence-bg: linear-gradient(145deg,#20252e 0%,#151920 100%);
+  --activity-avatar-ring: linear-gradient(145deg,#f3df6d 0%,#c6a94f 48%,#3458c7 100%);
+  --activity-panel-shadow: 0 28px 80px rgba(0,0,0,.58), 0 0 0 1px rgba(243,223,109,.10), inset 0 1px rgba(255,255,255,.08);
+  --activity-edge-color: #f3df6d;
+  --activity-online-ink: #8be8af; --activity-online-bg: rgba(35,165,90,.17); --activity-online-line: rgba(35,165,90,.50);
+  --activity-idle-ink: #ffe0a0; --activity-idle-bg: rgba(240,178,50,.16); --activity-idle-line: rgba(240,178,50,.48);
+  --activity-dnd-ink: #ffb0b4; --activity-dnd-bg: rgba(242,63,67,.15); --activity-dnd-line: rgba(242,63,67,.46);
+  --activity-offline-ink: #c4c9d1; --activity-offline-bg: rgba(128,132,142,.18); --activity-offline-line: rgba(128,132,142,.42);
 }
+
+/* Etherealmber: exact monochrome, square-edged Swiss gallery in Noir and Light. */
 html[data-page="etherealmber"] {
-  --quick-bg: rgba(24, 24, 27, .98);
-  --quick-ink: #f4f4f5;
-  --quick-line: rgba(255, 255, 255, .16);
-  --quick-accent: #e4e4e7;
-  --quick-hover: rgba(255, 255, 255, .09);
-  --activity-surface: #18181b;
-  --activity-ink: #f4f4f5;
-  --activity-muted: #a1a1aa;
-  --activity-line: rgba(255, 255, 255, .12);
-  --activity-accent: #e4e4e7;
-  --activity-backdrop: rgba(0, 0, 0, .72);
+  --quick-bg: rgba(24,24,27,.98); --quick-ink: #f4f4f5; --quick-line: rgba(255,255,255,.16); --quick-accent: #e4e4e7; --quick-hover: rgba(255,255,255,.09);
+  --activity-surface: #101013; --activity-raised: #19191e; --activity-soft: #25252b; --activity-ink: #f4f4f5; --activity-muted: #c3c3ca;
+  --activity-line: rgba(255,255,255,.22); --activity-line-strong: rgba(255,255,255,.50); --activity-accent: #ffffff; --activity-accent-2: #b8b8c1; --activity-accent-ink: #111114;
+  --activity-backdrop: rgba(0,0,0,.78);
+  --activity-panel-bg: linear-gradient(135deg,#101013 0%,#19191e 54%,#101013 100%);
+  --activity-presence-bg: linear-gradient(145deg,#222228 0%,#16161a 100%);
+  --activity-avatar-ring: linear-gradient(145deg,#ffffff 0%,#8d8d96 52%,#ffffff 100%);
+  --activity-panel-shadow: 0 28px 80px rgba(0,0,0,.72), 0 0 0 1px rgba(255,255,255,.10);
+  --activity-radius: 2px; --activity-radius-inner: 2px; --activity-edge-width: 1px; --activity-edge-color: #ffffff;
+  --activity-online-ink: #8be8af; --activity-online-bg: rgba(35,165,90,.17); --activity-online-line: rgba(35,165,90,.50);
+  --activity-idle-ink: #ffe0a0; --activity-idle-bg: rgba(240,178,50,.16); --activity-idle-line: rgba(240,178,50,.48);
+  --activity-dnd-ink: #ffb0b4; --activity-dnd-bg: rgba(242,63,67,.15); --activity-dnd-line: rgba(242,63,67,.46);
+  --activity-offline-ink: #c4c9d1; --activity-offline-bg: rgba(128,132,142,.18); --activity-offline-line: rgba(128,132,142,.42);
 }
 html[data-page="etherealmber"][data-theme="dawn"] {
-  --quick-bg: rgba(255, 255, 255, .98);
-  --quick-ink: #111827;
-  --quick-line: #e3e6eb;
-  --quick-accent: #111827;
-  --quick-hover: #f1f3f6;
-  --activity-surface: #ffffff;
-  --activity-ink: #111827;
-  --activity-muted: #64748b;
-  --activity-line: #e3e6eb;
-  --activity-accent: #111827;
-  --activity-backdrop: rgba(15, 23, 42, .48);
+  --quick-bg: rgba(255,255,255,.98); --quick-ink: #111827; --quick-line: #e3e6eb; --quick-accent: #111827; --quick-hover: #f1f3f6;
+  --activity-surface: #ffffff; --activity-raised: #f5f5f7; --activity-soft: #ededf0; --activity-ink: #111827; --activity-muted: #475569;
+  --activity-line: #d1d5db; --activity-line-strong: #6b7280; --activity-accent: #111827; --activity-accent-2: #52525b; --activity-accent-ink: #ffffff;
+  --activity-backdrop: rgba(15,23,42,.50);
+  --activity-panel-bg: linear-gradient(135deg,#ffffff 0%,#f8f8f9 54%,#f0f0f2 100%);
+  --activity-presence-bg: linear-gradient(145deg,#ffffff 0%,#f2f2f4 100%);
+  --activity-avatar-ring: linear-gradient(145deg,#111827 0%,#52525b 54%,#111827 100%);
+  --activity-panel-shadow: 0 24px 64px rgba(15,23,42,.20), 0 0 0 1px rgba(17,24,39,.08);
+  --activity-edge-color: #111827;
+  --activity-online-ink: #126b45; --activity-online-bg: #e4f6eb; --activity-online-line: #8bc59e;
+  --activity-idle-ink: #785200; --activity-idle-bg: #fff2d4; --activity-idle-line: #d8b15d;
+  --activity-dnd-ink: #9d2932; --activity-dnd-bg: #fde8e8; --activity-dnd-line: #e3a2a4;
+  --activity-offline-ink: #4c5563; --activity-offline-bg: #eceef1; --activity-offline-line: #c2c8d2;
 }
 
 /* Keep the primary capsule genuinely compact; the Discord launcher is its only
@@ -2469,4 +2597,433 @@ html[data-page="dontoliver"] #dt-corner-hazmat.is-aside:not([hidden]) {
 }
 .discord-activity-dialog .discord-dialog__layout .gi-rpc__history {
   border-top-color: var(--activity-line) !important;
+}
+
+/*
+   Final Discord theme/readability layer. The panel intentionally uses the active
+   page's palette, shape and edge treatment instead of inheriting the Genshin card.
+*/
+.discord-activity-dialog {
+  width: min(1080px, calc(100vw - 24px)) !important;
+  max-height: min(92dvh, 840px) !important;
+  color: var(--activity-ink) !important;
+  scrollbar-color: var(--activity-line-strong) transparent;
+}
+.discord-activity-dialog::backdrop {
+  background: var(--activity-backdrop) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(.9);
+  backdrop-filter: blur(8px) saturate(.9);
+}
+.discord-activity-dialog[open] { z-index: 2147483646 !important; }
+.discord-activity-dialog[open] > #gi-page-cursor {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483647 !important;
+  display: block !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc {
+  max-height: min(92dvh, 840px) !important;
+  border: 1px solid var(--activity-line-strong) !important;
+  border-top: var(--activity-edge-width) solid var(--activity-edge-color) !important;
+  border-radius: var(--activity-radius) !important;
+  background: var(--activity-panel-bg) !important;
+  color: var(--activity-ink) !important;
+  box-shadow: var(--activity-panel-shadow) !important;
+  scrollbar-color: var(--activity-line-strong) transparent !important;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc::before {
+  height: 2px !important;
+  background: linear-gradient(90deg, transparent 4%, var(--activity-accent-2) 32%, var(--activity-accent) 68%, transparent 96%) !important;
+  opacity: .9;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__corner {
+  border-color: var(--activity-line-strong) !important;
+}
+.discord-activity-dialog .discord-dialog__topbar {
+  min-height: 42px;
+  border-bottom: 1px solid var(--activity-line);
+  background: color-mix(in srgb, var(--activity-raised) 68%, transparent);
+}
+.discord-activity-dialog .discord-dialog__topbar .discord-dialog__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--activity-muted) !important;
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+.discord-activity-dialog .discord-dialog__topbar .discord-dialog__eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: var(--activity-accent);
+  box-shadow: 0 0 9px color-mix(in srgb, var(--activity-accent) 48%, transparent);
+}
+.discord-activity-dialog .discord-dialog__topbar .discord-dialog__close {
+  border: 1px solid var(--activity-line-strong) !important;
+  background: var(--activity-soft) !important;
+  color: var(--activity-ink) !important;
+  font-size: 21px;
+}
+.discord-activity-dialog .discord-dialog__topbar .discord-dialog__close:hover,
+.discord-activity-dialog .discord-dialog__topbar .discord-dialog__close:focus-visible {
+  border-color: var(--activity-accent) !important;
+  background: var(--activity-accent) !important;
+  color: var(--activity-accent-ink) !important;
+}
+.discord-activity-dialog .discord-dialog__layout .gi-rpc__profile-head .gi-rpc__crest {
+  background: var(--activity-avatar-ring) !important;
+  box-shadow: 0 8px 22px rgba(0,0,0,.24), 0 0 18px color-mix(in srgb, var(--activity-accent) 18%, transparent) !important;
+}
+.discord-activity-dialog .discord-dialog__layout .gi-rpc__crest img {
+  border-color: var(--activity-surface) !important;
+  background: var(--activity-raised) !important;
+}
+.discord-activity-dialog .discord-dialog__layout .gi-rpc__crest-ring {
+  border-color: var(--activity-line-strong) !important;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__name,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__dc-user,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__act-title,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__local-time,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__history-title {
+  color: var(--activity-ink) !important;
+  text-shadow: none !important;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__bio,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__meta-row,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__loc,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__devices,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__p-foot,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__rpc-note,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__history-count,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__history-note,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__history-status,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__history-name,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__history-subtitle,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .discord-dialog__foot-note {
+  color: var(--activity-muted) !important;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__loc svg,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__act-eyebrow,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__history > summary::after,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__history-time {
+  color: var(--activity-accent) !important;
+}
+.discord-activity-dialog .discord-dialog__layout .gi-rpc__status-dot {
+  border-color: var(--activity-surface) !important;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__guns-link,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__history > summary {
+  color: var(--activity-accent) !important;
+  text-decoration-color: var(--activity-accent-2);
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__guns-link:hover,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__history > summary:hover {
+  color: var(--activity-accent) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__ws-pill,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__views-pill,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__soc,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__hub-pill,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__clan,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__custom-status,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .discord-dialog__device {
+  border-color: var(--activity-line-strong) !important;
+  background: var(--activity-raised) !important;
+  color: var(--activity-ink) !important;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__ws-pill:hover,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__views-pill:hover,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__soc:hover,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__hub-pill:hover,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__copy:hover {
+  border-color: var(--activity-accent) !important;
+  background: var(--activity-soft) !important;
+  color: var(--activity-ink) !important;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__soc {
+  box-shadow: inset 0 1px rgba(255,255,255,.10) !important;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__divider {
+  color: var(--activity-accent-2) !important;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__divider::before,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__divider::after {
+  background: linear-gradient(180deg, transparent, var(--activity-line-strong), transparent) !important;
+}
+.discord-activity-dialog .discord-dialog__layout .gi-rpc__presence {
+  border: 1px solid var(--activity-line-strong) !important;
+  border-radius: var(--activity-radius-inner) !important;
+  background: var(--activity-presence-bg) !important;
+  color: var(--activity-ink) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.08) !important;
+}
+.discord-activity-dialog .discord-dialog__layout .gi-rpc__dc-ava .discord-dialog__avatar {
+  border-color: var(--activity-line-strong) !important;
+  background: var(--activity-raised) !important;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__act-eyebrow {
+  color: var(--activity-accent) !important;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__eq i {
+  background-color: var(--activity-accent) !important;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__act-title,
+.discord-activity-dialog .discord-dialog__layout .discord-dialog__activity-title {
+  color: var(--activity-ink) !important;
+  font-size: 15px;
+  line-height: 1.45;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+}
+.discord-activity-dialog .discord-dialog__layout .discord-dialog__activity-type {
+  margin-bottom: 4px;
+  color: var(--activity-accent) !important;
+  font-size: 9px;
+  line-height: 1.4;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__act-sub,
+.discord-activity-dialog .discord-dialog__layout .discord-dialog__activity-sub {
+  color: var(--activity-muted) !important;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__art-wrap.discord-dialog__art {
+  border-color: var(--activity-line-strong) !important;
+  background: var(--activity-raised) !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,.18) !important;
+}
+.discord-activity-dialog .discord-dialog__layout .gi-rpc__art-wrap .gi-rpc__art-sm {
+  border-color: var(--activity-surface) !important;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .discord-dialog__custom-status {
+  border-color: var(--activity-line) !important;
+  background: var(--activity-raised) !important;
+  color: var(--activity-ink) !important;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .discord-dialog__primary-progress {
+  color: var(--activity-muted) !important;
+  font-size: 10px;
+  line-height: 1.3;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .discord-dialog__progress-track {
+  height: 5px;
+  background: var(--activity-soft) !important;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .discord-dialog__progress-track i {
+  background: linear-gradient(90deg, var(--activity-accent), var(--activity-accent-2)) !important;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .discord-dialog__primary-time {
+  color: var(--activity-muted) !important;
+  font-size: 10px;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__p-foot {
+  border-top-color: var(--activity-line) !important;
+  color: var(--activity-muted) !important;
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__rpc-note svg {
+  color: var(--activity-accent-2) !important;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__copy {
+  min-height: 32px;
+  padding: 5px 10px;
+  border: 1px solid var(--activity-line-strong) !important;
+  border-radius: 7px;
+  background: var(--activity-raised) !important;
+  color: var(--activity-ink) !important;
+  font-size: 10px;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .discord-dialog__extras {
+  border-top-color: var(--activity-line) !important;
+  background: color-mix(in srgb, var(--activity-raised) 48%, transparent);
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .discord-dialog__extras-head h3 {
+  color: var(--activity-muted) !important;
+  font-size: 10px;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .discord-dialog__extras-head > span {
+  color: var(--activity-accent) !important;
+  font-size: 10px;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .discord-dialog__activity-card {
+  border-color: var(--activity-line) !important;
+  border-radius: var(--activity-radius-inner) !important;
+  background: var(--activity-raised) !important;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .discord-dialog__activity-eyebrow {
+  color: var(--activity-accent) !important;
+  font-size: 9px;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .discord-dialog__activity-card-title {
+  color: var(--activity-ink) !important;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .discord-dialog__activity-card-sub,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .discord-dialog__activity-time {
+  color: var(--activity-muted) !important;
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .discord-dialog__activity-card-art,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .discord-dialog__activity-card-art-secondary {
+  border-color: var(--activity-line-strong) !important;
+  background: var(--activity-raised) !important;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .discord-dialog__history {
+  border-top-color: var(--activity-line) !important;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .discord-dialog__history > summary {
+  color: var(--activity-ink) !important;
+  font-size: 11px !important;
+  line-height: 1.45 !important;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__history-count,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__history-note,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__history-status,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__history-name,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__history-subtitle {
+  color: var(--activity-muted) !important;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__history-status[data-state="unavailable"] {
+  color: var(--activity-dnd-ink) !important;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__history-item {
+  border-color: var(--activity-line) !important;
+  border-radius: var(--activity-radius-inner) !important;
+  background: var(--activity-raised) !important;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__history-kind {
+  border-color: var(--activity-line-strong) !important;
+  color: var(--activity-accent) !important;
+  font-size: 9px;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__history-title {
+  color: var(--activity-ink) !important;
+  font-size: 12px;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__history-time {
+  color: var(--activity-accent) !important;
+  font-size: 10px;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc .gi-rpc__status-txt,
+.discord-activity-dialog .discord-dialog__panel.gi-rpc[data-status="dnd"] .gi-rpc__status-txt {
+  border-color: var(--activity-dnd-line) !important;
+  background: var(--activity-dnd-bg) !important;
+  color: var(--activity-dnd-ink) !important;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc[data-status="online"] .gi-rpc__status-txt {
+  border-color: var(--activity-online-line) !important;
+  background: var(--activity-online-bg) !important;
+  color: var(--activity-online-ink) !important;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc[data-status="idle"] .gi-rpc__status-txt {
+  border-color: var(--activity-idle-line) !important;
+  background: var(--activity-idle-bg) !important;
+  color: var(--activity-idle-ink) !important;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc[data-status="offline"] .gi-rpc__status-txt {
+  border-color: var(--activity-offline-line) !important;
+  background: var(--activity-offline-bg) !important;
+  color: var(--activity-offline-ink) !important;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--activity-accent) !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--activity-accent) 18%, transparent) !important;
+}
+.discord-activity-dialog .discord-dialog__panel.gi-rpc :is(a, button, summary):hover {
+  text-decoration-color: var(--activity-accent);
+}
+@media (max-width: 820px) {
+  .discord-activity-dialog {
+    width: min(700px, calc(100vw - 20px)) !important;
+    max-height: min(94dvh, 900px) !important;
+  }
+  .discord-activity-dialog .discord-dialog__panel.gi-rpc {
+    max-height: min(94dvh, 900px) !important;
+  }
+  .discord-activity-dialog .discord-dialog__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 9px 20px 18px;
+  }
+  .discord-activity-dialog .discord-dialog__layout .gi-rpc__divider {
+    width: auto;
+    min-height: 14px;
+    height: 14px;
+  }
+  .discord-activity-dialog .discord-dialog__layout .gi-rpc__divider::before,
+  .discord-activity-dialog .discord-dialog__layout .gi-rpc__divider::after {
+    top: 50%;
+    bottom: auto;
+    left: auto;
+    width: calc(50% - 14px);
+    height: 1px;
+    transform: translateY(-50%);
+    background: linear-gradient(90deg, transparent, var(--activity-line-strong), transparent) !important;
+  }
+  .discord-activity-dialog .discord-dialog__layout .gi-rpc__divider::before { left: 0; }
+  .discord-activity-dialog .discord-dialog__layout .gi-rpc__divider::after { right: 0; }
+}
+@media (max-width: 480px) {
+  .discord-activity-dialog {
+    width: calc(100vw - 12px) !important;
+    max-height: min(96dvh, 980px) !important;
+  }
+  .discord-activity-dialog .discord-dialog__panel.gi-rpc {
+    max-height: min(96dvh, 980px) !important;
+    border-radius: var(--activity-radius) !important;
+  }
+  .discord-activity-dialog .discord-dialog__topbar { padding-inline: 12px; }
+  .discord-activity-dialog .discord-dialog__layout { gap: 7px; padding: 8px 13px 14px; }
+  .discord-activity-dialog .discord-dialog__profile-head { gap: 10px; }
+  .discord-activity-dialog .discord-dialog__profile-head .gi-rpc__crest {
+    flex-basis: 62px;
+    width: 62px;
+    height: 62px;
+    padding: 2px;
+  }
+  .discord-activity-dialog .discord-dialog__layout .gi-rpc__meta-row { font-size: 11px; }
+  .discord-activity-dialog .discord-dialog__layout .gi-rpc__socials { gap: 6px; }
+  .discord-activity-dialog .discord-dialog__layout .gi-rpc__soc { width: 32px; height: 32px; flex-basis: 32px; }
+  .discord-activity-dialog .discord-dialog__panel.gi-rpc .discord-dialog__extras { padding-inline: 13px; }
+  .discord-activity-dialog .discord-dialog__panel.gi-rpc .discord-dialog__history { margin-inline: 13px !important; }
+  .discord-activity-dialog .discord-dialog__panel.gi-rpc .discord-dialog__foot { padding-inline: 13px; }
+}
+
+/* The five page patches keep their own text contrast and native control color-scheme. */
+html[data-page="genshin"]:not([data-theme="dawn"]) .discord-activity-dialog,
+html[data-page="skirk"]:not([data-theme="dawn"]) .discord-activity-dialog,
+html[data-page="asta"]:not([data-theme="dawn"]) .discord-activity-dialog,
+html[data-page="etherealmber"]:not([data-theme="dawn"]) .discord-activity-dialog,
+html[data-page="dontoliver"][data-theme="dawn"] .discord-activity-dialog {
+  color-scheme: dark;
+}
+html[data-page="genshin"][data-theme="dawn"] .discord-activity-dialog,
+html[data-page="skirk"][data-theme="dawn"] .discord-activity-dialog,
+html[data-page="asta"][data-theme="dawn"] .discord-activity-dialog,
+html[data-page="etherealmber"][data-theme="dawn"] .discord-activity-dialog,
+html[data-page="dontoliver"]:not([data-theme="dawn"]) .discord-activity-dialog {
+  color-scheme: light;
 }

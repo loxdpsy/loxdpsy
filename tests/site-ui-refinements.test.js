@@ -13,6 +13,34 @@ const popover = fs.readFileSync(path.join(root, 'js', 'discord-activity-popover.
 const paimonLoader = fs.readFileSync(path.join(root, 'js', 'paimon-loader.js'), 'utf8');
 const core = fs.readFileSync(path.join(root, 'js', 'core.js'), 'utf8');
 
+function cssBlock(selector) {
+  const start = refinements.indexOf(selector + ' {');
+  assert.notEqual(start, -1, `Missing CSS theme rule: ${selector}`);
+  const open = refinements.indexOf('{', start);
+  let depth = 0;
+  for (let i = open; i < refinements.length; i += 1) {
+    if (refinements[i] === '{') depth += 1;
+    if (refinements[i] === '}' && --depth === 0) return refinements.slice(open + 1, i);
+  }
+  assert.fail(`Unclosed CSS theme rule: ${selector}`);
+}
+
+function cssToken(block, name) {
+  const match = block.match(new RegExp(`--${name}:\\s*(#[0-9a-f]{6})\\s*;`, 'i'));
+  assert.ok(match, `Expected hex theme token --${name}`);
+  return match[1];
+}
+
+function contrastRatio(foreground, background) {
+  const luminance = (hex) => {
+    const channels = [1, 3, 5].map((offset) => parseInt(hex.slice(offset, offset + 2), 16) / 255);
+    const [r, g, b] = channels.map((value) => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const values = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
+  return (values[0] + 0.05) / (values[1] + 0.05);
+}
+
 test('Genshin hero copy stays local while all shared page tabs remain intact', () => {
   const heroStart = html.indexOf('<section class="hero" id="top"');
   const heroEnd = html.indexOf('<!-- Primary Organization: Etherealmber -->', heroStart);
@@ -128,12 +156,46 @@ test('Discord dialog is click/tap-only and has no legacy hover, pinned, or full-
   assert.match(popover, /event\.target === dialog/);
 });
 
-test('Discord dialog follows each page theme and keeps the active themed cursor in the top layer', () => {
-  for (const page of ['skirk', 'asta', 'dontoliver', 'etherealmber']) {
+test('Discord dialog follows each page theme, keeps readable contrast, and preserves the top-layer cursor', () => {
+  const pages = ['genshin', 'skirk', 'asta', 'dontoliver', 'etherealmber'];
+  for (const page of pages) {
     assert.match(refinements, new RegExp(`html\\[data-page="${page}"\\]`), `${page} has its own activity palette`);
+    assert.match(refinements, new RegExp(`html\\[data-page="${page}"\\]\\[data-theme="dawn"\\]`), `${page} has a dedicated Dawn palette`);
   }
+
+  const palettes = {
+    'Genshin Night': cssBlock('html[data-page="genshin"]'),
+    'Genshin Dawn': cssBlock('html[data-page="genshin"][data-theme="dawn"]'),
+    'Skirk Void': cssBlock('html[data-page="skirk"]'),
+    'Skirk Frost': cssBlock('html[data-page="skirk"][data-theme="dawn"]'),
+    'Asta Grimoire': cssBlock('html[data-page="asta"]'),
+    'Asta Manga': cssBlock('html[data-page="asta"][data-theme="dawn"]'),
+    'Don Garage': cssBlock('html[data-page="dontoliver"]'),
+    'Don Studio': cssBlock('html[data-page="dontoliver"][data-theme="dawn"]'),
+    'Etherealmber Noir': cssBlock('html[data-page="etherealmber"]'),
+    'Etherealmber Light': cssBlock('html[data-page="etherealmber"][data-theme="dawn"]'),
+  };
+  for (const [name, palette] of Object.entries(palettes)) {
+    const primary = contrastRatio(cssToken(palette, 'activity-ink'), cssToken(palette, 'activity-surface'));
+    const secondary = contrastRatio(cssToken(palette, 'activity-muted'), cssToken(palette, 'activity-raised'));
+    const accent = contrastRatio(cssToken(palette, 'activity-accent'), cssToken(palette, 'activity-raised'));
+    const secondaryAccent = contrastRatio(cssToken(palette, 'activity-accent-2'), cssToken(palette, 'activity-raised'));
+    assert.ok(primary >= 7, `${name} primary contrast ${primary.toFixed(2)}:1 should exceed WCAG AAA for normal text`);
+    assert.ok(secondary >= 4.5, `${name} secondary contrast ${secondary.toFixed(2)}:1 should exceed WCAG AA for normal text`);
+    assert.ok(accent >= 4.5, `${name} accent contrast ${accent.toFixed(2)}:1 should exceed WCAG AA for normal text`);
+    assert.ok(secondaryAccent >= 4.5, `${name} secondary accent contrast ${secondaryAccent.toFixed(2)}:1 should exceed WCAG AA for normal text`);
+  }
+
   assert.match(refinements, /\.discord-dialog__panel\.gi-rpc\s*\{[\s\S]*?background: var\(--activity-surface\) !important/);
   assert.match(refinements, /\.discord-dialog__layout \.gi-rpc__presence\s*\{[\s\S]*?color-mix\(in srgb, var\(--activity-surface\)/);
+  assert.match(refinements, /\.discord-activity-dialog \.discord-dialog__panel\.gi-rpc\s*\{[^}]*background:\s*var\(--activity-panel-bg\) !important/s);
+  assert.match(refinements, /\.discord-activity-dialog \.discord-dialog__panel\.gi-rpc\s*\{[^}]*color:\s*var\(--activity-ink\) !important/s);
+  assert.match(refinements, /\.discord-activity-dialog \.discord-dialog__layout \.gi-rpc__presence\s*\{[^}]*background:\s*var\(--activity-presence-bg\) !important/s);
+  assert.match(refinements, /\.discord-activity-dialog \.discord-dialog__panel\.gi-rpc \.gi-rpc__history-item\s*\{[^}]*background:\s*var\(--activity-raised\) !important/s);
+  assert.match(refinements, /\.discord-activity-dialog \.discord-dialog__panel\.gi-rpc \.gi-rpc__act-eyebrow\s*\{[^}]*color:\s*var\(--activity-accent\) !important/s);
+  assert.doesNotMatch(refinements, /\.discord-activity-dialog \.discord-dialog__panel\.gi-rpc \.gi-rpc__act-eyebrow\s*\{[^}]*background-color:/s);
+  assert.match(refinements, /\.discord-activity-dialog \.discord-dialog__layout \.gi-rpc__status-dot\s*\{[^}]*border-color:\s*var\(--activity-surface\) !important/s);
+  assert.match(refinements, /\.discord-activity-dialog \.discord-dialog__panel\.gi-rpc \.gi-rpc__history-status\[data-state="unavailable"\]\s*\{[^}]*var\(--activity-dnd-ink\)/s);
   assert.match(refinements, /\.discord-activity-dialog\[open\] > #gi-page-cursor/);
   assert.match(popover, /dialog\.appendChild\(cursor\)/);
   assert.match(popover, /document\.body\.appendChild\(cursor\)/);
