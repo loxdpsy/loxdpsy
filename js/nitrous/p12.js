@@ -397,8 +397,9 @@
         // Music drops out for the impact, then the deck is left paused: you are
         // out of the run until you choose to recover, so it should not play on.
         try {
-          if (deckPlayer && deckPlayer.state.playing) {
+          if (deckPlayer && (deckPlayer.state.playing || (typeof filePlayer !== 'undefined' && filePlayer.state.playing))) {
             deckPlayer.pause();
+            if (typeof filePlayer !== 'undefined') filePlayer.pause();
             radioPlaying = false;
             deckPausedByCrash = true;
             if (rPlayBtn) rPlayBtn.textContent = 'PLAY';

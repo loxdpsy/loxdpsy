@@ -273,13 +273,13 @@
           if (sn) sn.addEventListener('click', () => { browseIdx = (browseIdx + 1) % albumQueue.length; renderResultHtml(); });
           if (spl) spl.addEventListener('click', () => {
             const al = albumQueue[browseIdx];
-            if (al) { radioPlaying = true; mountTrackIframe(al.audioKey || al.yt, al.title, `TRACK ${al.n} · ${al.feat}`); }
+            if (al) { radioPlaying = true; mountTrackIframe(al.yt, al.title, `TRACK ${al.n} · ${al.feat}`, al.audioKey); }
           });
           finishPanel.querySelectorAll('[data-rsplay]').forEach((b) => {
             b.addEventListener('click', () => {
               browseIdx = Number(b.getAttribute('data-rsplay'));
               const al = albumQueue[browseIdx];
-              if (al) { radioPlaying = true; mountTrackIframe(al.audioKey || al.yt, al.title, `TRACK ${al.n} · ${al.feat}`); }
+              if (al) { radioPlaying = true; mountTrackIframe(al.yt, al.title, `TRACK ${al.n} · ${al.feat}`, al.audioKey); }
               renderResultHtml();
             });
           });
@@ -431,7 +431,9 @@
               deckPausedByCrash = false;
               try {
                 radioPlaying = true;
-                deckPlayer.play();
+                // Resume whichever source was live when the crash cut it.
+                if (typeof usingFallback !== 'undefined' && usingFallback) filePlayer.play();
+                else deckPlayer.play();
                 if (rPlayBtn) rPlayBtn.textContent = 'PAUSE';
                 if (radioEl) radioEl.classList.add('is-playing');
               } catch {}
