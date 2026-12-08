@@ -3046,7 +3046,13 @@
 
               const box = new THREE.Box3().setFromObject(m);
               const sz = box.getSize(new THREE.Vector3());
-              const scale = 4.45 / Math.max(0.01, sz.z);
+              // Scale from the car's LONGEST horizontal axis, not from Z.
+              // The 919 is authored with its length along Z, but a model whose
+              // length runs along X would be sized wrong by a Z-only divisor:
+              // a 2 m-wide car would be blown up to a 4.45 m "length", i.e. the
+              // car arrives roughly twice real size and looks like a pod.
+              const footprint = Math.max(sz.x, sz.z);
+              const scale = 4.45 / Math.max(0.01, footprint);
               m.scale.setScalar(scale);
               box.setFromObject(m);
               const ctr = box.getCenter(new THREE.Vector3());
