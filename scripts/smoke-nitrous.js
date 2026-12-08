@@ -55,6 +55,14 @@ class Obj3D {
   remove(o) { const i = this.children.indexOf(o); if (i >= 0) this.children.splice(i, 1); return this; }
   clear() { this.children.length = 0; return this; }
   traverse(fn) { fn(this); this.children.forEach((c) => c && c.traverse && c.traverse(fn)); }
+  getObjectByName(n) {
+    if (this.name === n) return this;
+    for (const c of this.children) {
+      const hit = c && c.getObjectByName && c.getObjectByName(n);
+      if (hit) return hit;
+    }
+    return undefined;
+  }
   clone() { const c = new Obj3D(); c.name = this.name; return c; }
   lookAt() {}
   updateMatrixWorld() {}
@@ -73,7 +81,17 @@ class Obj3D {
   getWorldPosition() { return vec3(); }
   setRotationFromEuler() {}
 }
-function vec3() { return { x: 0, y: 0, z: 0, set(x, y, z) { this.x = x; this.y = y; this.z = z; return this; }, copy(v) { return this.set(v.x, v.y, v.z); }, setScalar(v) { return this.set(v, v, v); } }; }
+function vec3() {
+  return {
+    x: 0, y: 0, z: 0,
+    set(x, y, z) { this.x = x; this.y = y; this.z = z; return this; },
+    copy(v) { return this.set(v.x, v.y, v.z); },
+    setScalar(v) { return this.set(v, v, v); },
+    multiplyScalar(k) { return this.set(this.x * k, this.y * k, this.z * k); },
+    add(v) { return this.set(this.x + v.x, this.y + v.y, this.z + v.z); },
+    clone() { return vec3().set(this.x, this.y, this.z); }
+  };
+}
 class Mesh extends Obj3D {
   constructor(geo, mat) {
     super(); this.isMesh = true;
@@ -115,7 +133,15 @@ const THREE = {
     applyMatrix4() { return this; }
     length() { return Math.hypot(this.x, this.y, this.z); }
   },
-  Box3: class { setFromObject() { return this; } getSize(v) { return v.set(1, 1, 1); } getCenter(v) { return v.set(0, 0, 0); } },
+  Box3: class {
+    setFromObject() {
+      this.min = { x: -0.5, y: 0, z: -0.5 };
+      this.max = { x: 0.5, y: 1, z: 0.5 };
+      return this;
+    }
+    getSize(v) { return v.set(this.max.x - this.min.x, this.max.y - this.min.y, this.max.z - this.min.z); }
+    getCenter(v) { return v.set((this.min.x + this.max.x) / 2, (this.min.y + this.max.y) / 2, (this.min.z + this.max.z) / 2); }
+  },
   Matrix4: class {}, Euler: class {},
   Quaternion: class {
     constructor() { this.x = 0; this.y = 0; this.z = 0; this.w = 1; }
@@ -138,6 +164,12 @@ const THREE = {
   Shape: class { moveTo() {} lineTo() {} },
   InstancedMesh: class extends Mesh { constructor(g, m, n) { super(g, m); this.count = n; this.instanceMatrix = { needsUpdate: false }; } setMatrixAt() {} setColorAt() {} },
   BufferGeometry: class extends Geo { constructor() { super('BufferGeometry'); } },
+  // The procedural studio kit (p24/p25) lofts sleeves, cables and the jacket
+  // shell with these; without them those items fail and the check below would
+  // pass for the wrong reason.
+  CatmullRomCurve3: class { constructor(pts) { this.points = pts || []; } },
+  Float32BufferAttribute: class { constructor(arr, size) { this.array = arr; this.itemSize = size; this.count = arr.length / size; } },
+  TubeGeometry: class extends Geo { constructor() { super('TubeGeometry'); } },
   BufferAttribute: class { constructor(arr, itemSize) { this.array = arr || new Float32Array(0); this.itemSize = itemSize || 3; this.count = this.array.length / this.itemSize; this.needsUpdate = false; } },
   CanvasTexture: class {
     constructor() {
@@ -148,8 +180,19 @@ const THREE = {
       this.repeat = { set() {} };
       this.center = { set() {} };
       this.rotation = 0;
+      this.image = { width: 1, height: 1 };
       this.anisotropy = 1;
       this.needsUpdate = false;
+    }
+    // Real textures can be cloned; p26 clones one per wall panel so each gets
+    // its own repeat.
+    clone() {
+      const c = new this.constructor();
+      c.colorSpace = this.colorSpace;
+      c.wrapS = this.wrapS;
+      c.wrapT = this.wrapT;
+      c.image = this.image;
+      return c;
     }
   },
   TextureLoader: class {
@@ -239,7 +282,17 @@ if (!reg || reg.key !== 'nitrous') {
   const vp = win.document.getElementById('mg-theater-viewport');
   try {
     mounted = await reg.def.mount({
-      viewport: vp, threeKit: { THREE }, mode: 'garage',
+      // A real mount always has a GLTFLoader on threeKit; p23 refuses to mount
+      // the studio kit without one, and the stub loader fails every request so
+      // the procedural builders in p24/p25 are the ones under test.
+      viewport: vp,
+      threeKit: {
+        THREE,
+        GLTFLoader: function () {
+          this.load = function (url, ok, prog, err) { setTimeout(function () { err(new Error('stub: ' + url)); }, 0); };
+        }
+      },
+      mode: 'garage',
       setLoaderText() {}, hideLoader() {}, close() {}, setActiveTab() {}, setBackdrop() {}
     });
   } catch (err) {
@@ -247,6 +300,8 @@ if (!reg || reg.key !== 'nitrous') {
     process.exit(1);
   }
   await new Promise((r) => setTimeout(r, 120));
+  if (process.env.NITROUS_DEBUG && false) {
+  }
   const scene = sandbox.window.__nitrousScene;
   const rig = sandbox.window.__nitrousPlayerRig;
   const checks = [
@@ -257,6 +312,24 @@ if (!reg || reg.key !== 'nitrous') {
     // The enclosed bay (p17) and its dressing (p18) must actually be parented.
     ['garage shell built', !!(sandbox.window.__nitrousGarage && sandbox.window.__nitrousGarage.userData.shell)],
     ['garage dressing built', !!(sandbox.window.__nitrousGarage && sandbox.window.__nitrousGarage.userData.dressing)],
+    // p23 mounts the studio kit once both three.js and the bay exist. This used
+    // to be a one-shot attempt that silently lost the race.
+    ['studio kit parented', !!(sandbox.window.__nitrousStudioHost &&
+      sandbox.window.__nitrousStudioHost.parent === sandbox.window.__nitrousGarage)],
+    ['studio kit dressed the booth', !!(sandbox.window.__nitrousStudioHost &&
+      sandbox.window.__nitrousStudioHost.children.length >= 9),
+      sandbox.window.__nitrousStudioHost && (sandbox.window.__nitrousStudioHost.children.length + ' placements')],
+    // One placement per STUDIO_PLAN row, matched by name. This is what caught
+    // the plan asking for asset 'deck' while the builder was registered as
+    // 'djdeck' — the deck vanished without a single error.
+    ['every studio item mounted', (() => {
+      const host = sandbox.window.__nitrousStudioHost;
+      if (!host) return false;
+      const names = host.children.map((c) => c && c.name);
+      return ['proc-desk', 'proc-djdeck', 'proc-monitor', 'proc-casque', 'proc-laptop',
+        'proc-drawer', 'proc-crate', 'proc-jacket'].every((n) => names.indexOf(n) >= 0);
+    })(), sandbox.window.__nitrousStudioHost &&
+      sandbox.window.__nitrousStudioHost.children.map((c) => c && c.name).join(' ')],
     // One bore per stage (p19) and a skyline set per city (p20).
     ['stage tunnels built', ((sandbox.window.__nitrousRace && sandbox.window.__nitrousRace.userData.stageTunnels) || []).length === 4],
     ['city skylines built', !!sandbox.window.__nitrousRace && !!sandbox.window.__nitrousRace.userData.stageSkylines],
