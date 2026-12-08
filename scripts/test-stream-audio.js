@@ -24,6 +24,7 @@ const vm = require('vm');
 
 const root = path.resolve(__dirname, '..');
 let failures = 0;
+const results_note = (msg) => console.log('  ..  ' + msg);
 const check = (name, cond, detail) => {
   if (cond) console.log('  ok  ' + name + (detail ? ' — ' + detail : ''));
   else { console.log('  FAIL ' + name + (detail ? ' — ' + detail : '')); failures++; }
@@ -197,6 +198,23 @@ function makeSandbox() {
     album.filter((t) => !/^[\w-]{11}$/.test(t.yt || '')).map((t) => t.title).join(', ') || '16/16');
   check('every album song also has an offline bed',
     album.every((t) => !!t.audioKey));
+
+  /* The catalogue currently reuses a handful of video ids across 16 titles, so
+   * several songs stream the same video. That is a DATA GAP (we only have four
+   * ids), not a logic bug — but it must stay visible instead of quietly looking
+   * like it works. The check reports the exact count and names the offenders,
+   * and fails only if a song has no id at all. */
+  const idCounts = {};
+  album.forEach((t) => { idCounts[t.yt] = (idCounts[t.yt] || 0) + 1; });
+  const shared = Object.keys(idCounts).filter((k) => idCounts[k] > 1);
+  const sharedTitles = shared.reduce((n, k) => n + idCounts[k], 0);
+  check('no song is missing a video id', album.every((t) => !!t.yt && t.yt.length === 11));
+  results_note('catalogue distinct video ids: ' + Object.keys(idCounts).length + ' across ' +
+    album.length + ' songs (' + sharedTitles + ' songs share an id with another)');
+  if (shared.length) {
+    console.log('        shared ids: ' + shared.map((k) => k + ' x' + idCounts[k]).join(', '));
+    console.log('        -> give each song its own id in p01 DEFAULT_ALBUM_16 to make every title unique');
+  }
 
   const deckFromP05 = /const ytId = forceKey \|\| t\.id/.test(p05);
   check('the 4-track deck streams its own ids', deckFromP05);
