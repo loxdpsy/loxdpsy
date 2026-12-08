@@ -407,9 +407,44 @@ const CAPTURE_HELPER = `
       check('car is upright, not stood on its nose',
         sy > 0.7 && sy < 2.0 && sy < len, 'height ' + sy.toFixed(2) + ' vs length ' + len.toFixed(2));
       check('car is visible (not stuck behind the loading veil)', carInfo.visible);
+      // An inverted car still has sane bounds, so bounds alone cannot catch it.
+      // The roof is narrower than the sills: measure the horizontal spread in
+      // the top and bottom thirds of the model in Y.
+      const flipped = await page.evaluate(() => {
+        const holder = window.__nitrousCarHolder;
+        if (!holder) return null;
+        holder.updateMatrixWorld(true);
+        let lo = Infinity, hi = -Infinity;
+        const pts = [];
+        holder.traverse((o) => {
+          if (!o.isMesh || !o.geometry || !o.geometry.attributes.position) return;
+          const p = o.geometry.attributes.position, e = o.matrixWorld.elements;
+          const step = Math.max(1, Math.floor(p.count / 1500));
+          for (let i = 0; i < p.count; i += step) {
+            const wx = e[0] * p.getX(i) + e[4] * p.getY(i) + e[8] * p.getZ(i) + e[12];
+            const wy = e[1] * p.getX(i) + e[5] * p.getY(i) + e[9] * p.getZ(i) + e[13];
+            pts.push([wx, wy]);
+            if (wy < lo) lo = wy; if (wy > hi) hi = wy;
+          }
+        });
+        const h = hi - lo;
+        const band = (a, b) => {
+          const sub = pts.filter((q) => q[1] >= lo + h * a && q[1] <= lo + h * b);
+          if (!sub.length) return 0;
+          const xs = sub.map((q) => q[0]);
+          return Math.max(...xs) - Math.min(...xs);
+        };
+        return { height: +h.toFixed(3), bottomW: +band(0.0, 0.34).toFixed(2), topW: +band(0.66, 1.0).toFixed(2) };
+      });
+      ann('notice', 'silhouette: ' + JSON.stringify(flipped));
+      check('car is not upside down (bodywork wider at the bottom than the roof)',
+        !flipped || flipped.topW <= flipped.bottomW * 1.05,
+        flipped ? 'bottom ' + flipped.bottomW + ' m vs top ' + flipped.topW + ' m' : 'no data');
       check('wheels are separated into spin pivots', carInfo.pivots.length >= 2,
         carInfo.pivots.length + ' pivot(s): ' + carInfo.pivots.map((p) => p.name).join(', '));
     }
+    const settle = await page.evaluate(() => window.__NITROUS_SEAT || null);
+    ann('notice', 'seat settle: ' + JSON.stringify(settle));
     await shot('03-car');
 
     /* ── 4. wheels actually rotate while racing ───────────────────────── */

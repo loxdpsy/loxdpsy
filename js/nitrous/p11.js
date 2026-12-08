@@ -574,6 +574,22 @@
                 }
               });
               playerWheels = applyWhiteNo19Materials(THREE, m);
+              /* Re-seat AFTER the material pass, because that pass is also what
+               * splits the baked wheels into corner pivots and rewrites their
+               * triangles. Doing it before meant the car was positioned using
+               * bounds that no longer described the geometry that ships, and it
+               * ended up sunk ~0.2 m into the road. Seat against final geometry.
+               */
+              m.updateMatrixWorld(true);
+              const seatBox = new THREE.Box3().setFromObject(m);
+              if (isFinite(seatBox.min.y) && Math.abs(seatBox.min.y) > 0.005) {
+                m.position.y -= seatBox.min.y;
+                m.updateMatrixWorld(true);
+              }
+              window.__NITROUS_SEAT = {
+                settledMinY: +new THREE.Box3().setFromObject(m).min.y.toFixed(4),
+                modelY: +m.position.y.toFixed(4)
+              };
               // Clean normalized template for the five highway rivals.
               cachedGlbTemplate = m.clone(true);
               attachNo19Livery(holder, m);
