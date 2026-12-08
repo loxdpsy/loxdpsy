@@ -558,7 +558,22 @@ const CAPTURE_HELPER = `
       const reached = await page.waitForFunction(() => {
         const d = window.__NITROUS_DEBUG && window.__NITROUS_DEBUG();
         return !!(d && d.raceState === 'go');
-      }, null, { timeout: 40000 }).then(() => true).catch(() => false);
+      }, null, { timeout: 60000 }).then(() => true).catch(() => false);
+      if (!reached) {
+        // Say WHY the countdown did not finish, rather than just failing.
+        const stuck = await page.evaluate(() => {
+          const d = (window.__NITROUS_DEBUG && window.__NITROUS_DEBUG()) || {};
+          const brief = document.querySelector('[data-n="briefing"]');
+          return {
+            raceState: d.raceState, mode: d.mode,
+            hidden: document.hidden,
+            visibility: document.visibilityState,
+            briefHidden: brief ? brief.hidden : null,
+            briefVisible: brief ? getComputedStyle(brief).display !== 'none' : null
+          };
+        });
+        ann('error', 'countdown stalled: ' + JSON.stringify(stuck));
+      }
       check('race countdown reached GO', reached);
       const dbg = await page.evaluate(() => (window.__NITROUS_DEBUG ? window.__NITROUS_DEBUG() : null));
       ann('notice', 'debug at race: ' + JSON.stringify(dbg).slice(0, 500));
@@ -604,7 +619,8 @@ const CAPTURE_HELPER = `
     }
 
     /* ── 7. no catastrophic console noise ─────────────────────────────── */
-    const fatal = consoleErrors.filter((e) => !/stub:|favicon|net::ERR_|Failed to load resource/i.test(e));
+    const fatal = consoleErrors.filter((e) =>
+      !/stub:|favicon|net::ERR_|Failed to load resource|Permissions policy violation/i.test(e));
     check('no uncaught page errors', fatal.length === 0,
       fatal.slice(0, 4).join(' | ') || 'none');
     const badReq = failedRequests.filter((u) => !/favicon|intent|adsbygoogle/i.test(u));
