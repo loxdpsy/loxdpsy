@@ -304,9 +304,14 @@
         clearRivals();
         const lanes = [-4.2, -1.8, 1.8, 4.2, 0];
         for (let i = 0; i < 5; i++) {
+          // GLB ONLY. There used to be a procedural stand-in here that painted a
+          // box-Porsche on the road when the real model had not streamed yet —
+          // so for the first seconds of every race the rivals were a different
+          // car from the one that eventually appeared. If the template is not
+          // ready the rival gets no mesh for now; p11 re-dresses the field the
+          // moment the GLB lands.
           const glbRival = cachedGlbTemplate ? buildRivalCarFromGlb(i) : null;
-          const built = !glbRival && THREE && raceGroup ? buildFallbackPorsche(THREE, true) : null;
-          const mesh = glbRival || (built ? built.group : null);
+          const mesh = glbRival;
           if (mesh && raceGroup) raceGroup.add(mesh);
           rivals.push({
             z: 28 + i * 24,
@@ -315,7 +320,7 @@
             spdKmh: 248 + i * 16 + (i % 2) * 8,
             ph: i * 1.4,
             mesh,
-            wheels: built ? built.wheels : []
+            wheels: []
           });
         }
       }
@@ -405,10 +410,10 @@
         const got = songDiscs.filter((d) => d.collected).length;
         if (crashTitleEl) crashTitleEl.textContent = '/// YOU CRASHED';
         if (crashDesc) {
-          crashDesc.textContent = `You hit a rival car in ${sec.name} at ${impactKmh} km/h with ${shields} shield${shields === 1 ? '' : 's'} left (${pad2(got)} / 16 tracks collected). Recover at the last tunnel checkpoint or end the run.`;
+          crashDesc.textContent = `You hit a rival car in ${sec.name} at ${impactKmh} km/h with ${shields} shield${shields === 1 ? '' : 's'} left (${pad2(got)} / 16 tracks collected). Restarting sends you back to the start line — or end the run.`;
         }
         if (crashSpeedEl) crashSpeedEl.textContent = impactKmh + ' KM/H';
-        if (crashCpEl) crashCpEl.textContent = Math.round(checkpointZ) + ' M';
+        if (crashCpEl) crashCpEl.textContent = 'START';
         if (crashShieldsEl) crashShieldsEl.textContent = String(shields);
         crashModal.hidden = false;
         const shell = viewport.querySelector('[data-n="crash-modal"] .mg-dt-crash');
