@@ -474,7 +474,16 @@ const CAPTURE_HELPER = `
         await inp.press('Enter').catch(() => {});
       }
       ann('notice', 'harness: submitted the name gate');
-      await page.waitForTimeout(9000);
+      // Wait for the countdown to actually finish. The wheels only spin in
+      // raceState 'go', so sampling earlier reports 0 for a healthy car.
+      const reached = await page.waitForFunction(() => {
+        const d = window.__NITROUS_DEBUG && window.__NITROUS_DEBUG();
+        return !!(d && d.raceState === 'go');
+      }, null, { timeout: 40000 }).then(() => true).catch(() => false);
+      check('race countdown reached GO', reached);
+      const dbg = await page.evaluate(() => (window.__NITROUS_DEBUG ? window.__NITROUS_DEBUG() : null));
+      ann('notice', 'debug at race: ' + JSON.stringify(dbg).slice(0, 500));
+      await page.waitForTimeout(2500);
       await shot('05-race');
 
       const raceState = await page.evaluate(() => ({
@@ -503,8 +512,12 @@ const CAPTURE_HELPER = `
         }
         return { pivots: pivots.length, moved };
       });
+      const inGo = await page.evaluate(() => {
+        const d = window.__NITROUS_DEBUG && window.__NITROUS_DEBUG();
+        return d ? d.raceState : null;
+      });
       check('wheels rotate while racing', racingSpin.moved >= 2,
-        JSON.stringify(racingSpin));
+        JSON.stringify(racingSpin) + ' raceState=' + inGo);
       await shot('06-race-moved');
     } else {
       results.push({ name: 'start-race button present', ok: false, detail: 'not found' });

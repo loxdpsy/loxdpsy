@@ -447,5 +447,40 @@
         window.__NITROUS_PROVIDER_FOR = providerFor;
         window.__NITROUS_CREATE_TRACK_PLAYER = createTrackPlayer;
       }
+      /* A read-only window onto the live state, for the CI browser harness and
+       * for diagnosing a bug report. Reading `raceState` is the difference
+       * between "the wheels are broken" and "the countdown had not finished
+       * yet", and without it a test has to guess with sleeps. Nothing here
+       * mutates anything. */
+      if (typeof window !== 'undefined') {
+        window.__NITROUS_DEBUG = function () {
+          let wheels = [];
+          try {
+            wheels = (playerWheels || []).map((w) => ({
+              name: w.name,
+              spun: w.userData && w.userData.spinAxis ? 1 : 0
+            }));
+          } catch (e) { wheels = [{ name: 'error: ' + e.message, spun: 0 }]; }
+          let deck = null;
+          try {
+            deck = {
+              usingFallback: !!usingFallback,
+              ytId: activeYtId || null,
+              fileKey: activeFileKey || null,
+              track: trackIdx,
+              yt: deckPlayer && deckPlayer.state ? deckPlayer.state : null,
+              file: filePlayer && filePlayer.state ? filePlayer.state : null
+            };
+          } catch (e) { deck = { error: e.message }; }
+          return {
+            raceState: (typeof raceState !== 'undefined' ? raceState : 'n/a'),
+            mode: (typeof mode !== 'undefined' ? mode : 'n/a'),
+            wheels,
+            deck,
+            rigPos: (typeof playerRig !== 'undefined' && playerRig) ? playerRig.position.toArray() : null,
+            carReady: !!(typeof playerRig !== 'undefined' && playerRig && playerRig.visible)
+          };
+        };
+      }
 
 })();
