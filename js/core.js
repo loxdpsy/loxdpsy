@@ -9549,7 +9549,6 @@
       dontoliver: '#dontoliver',
       etherealmber: '#etherealember'
     };
-    const subnav = $('gi-subnav');
     const tabs = Array.from(document.querySelectorAll('[data-page-tab]'));
     let activePage = 'genshin';
 
@@ -9581,7 +9580,6 @@
             el.classList.add('spa-entering');
           }
         });
-        if (subnav) subnav.classList.toggle('spa-hidden', target !== 'genshin');
         if (target !== 'genshin' && typeof window.__giStopPaimonAudio === 'function') {
           try { window.__giStopPaimonAudio(true); } catch {}
         }
@@ -9600,8 +9598,6 @@
         if (target === 'dontoliver' && typeof window.__giOnDonToliverEnter === 'function') {
           try { window.__giOnDonToliverEnter(); } catch {}
         }
-        const subZoneEl = $('subnav-hover-zone');
-        if (subZoneEl) subZoneEl.classList.toggle('spa-hidden', target !== 'genshin');
         tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pageTab === target)));
         if (opts.updateHash !== false && typeof history !== 'undefined' && history.replaceState) {
           try {
@@ -9670,16 +9666,6 @@
       });
     });
 
-    document.querySelectorAll('#gi-subnav .gi-subnav__link').forEach((link) => {
-      link.addEventListener('click', () => {
-        document.querySelectorAll('#gi-subnav .gi-subnav__link').forEach((x) => x.classList.remove('is-active'));
-        link.classList.add('is-active');
-        const bk = link.getAttribute('data-open-book');
-        if (bk !== null && typeof window.__setAdvBookPage === 'function') {
-          window.__setAdvBookPage(Number(bk), { sound: true });
-        }
-      });
-    });
 
     function handleHash(instant) {
       const h = (typeof location !== 'undefined' ? location.hash : '') || '';
@@ -12458,7 +12444,6 @@
 
   function setupDiscordRpc() {
     const card = $('gi-rpc-card');
-    if (!card) return;
     const cfg = DISCORD_RPC_CONFIG;
     const activityHistoryApi = window.LoxdpsyDiscordActivityHistory;
     const activityHistoryClient = activityHistoryApi && typeof activityHistoryApi.create === 'function'
@@ -12767,7 +12752,7 @@
     function applyStatus(rawStatus) {
       const key = STATUS_MAP[rawStatus] ? rawStatus : 'offline';
       const meta = STATUS_MAP[key];
-      card.setAttribute('data-status', key);
+      if (card) card.setAttribute('data-status', key);
       if (statusDot) {
         statusDot.className = 'gi-rpc__status-dot ' + meta.cls;
         statusDot.title = meta.label;
@@ -12839,7 +12824,7 @@
       currentActivities = [];
       selectedActIdx = 0;
       if (actNavEl) actNavEl.hidden = true;
-      card.classList.remove('is-spotify');
+      if (card) card.classList.remove('is-spotify');
       applyStatus(fb.status);
       if (userEl) userEl.textContent = cfg.username;
       if (eqEl) eqEl.hidden = !fb.isMusic;
@@ -12857,7 +12842,7 @@
         if (artWrap) artWrap.hidden = true;
         setArtBackdrop('');
       }
-      card.classList.toggle('is-idle', !fb.isMusic && fb.title === 'currently doing nothing');
+      if (card) card.classList.toggle('is-idle', !fb.isMusic && fb.title === 'currently doing nothing');
       activeTimestamps = null;
       setLoading(mode === 'connecting');
       setWsState(mode || 'fallback', reasonLabel || 'guns.lol sync');
@@ -12997,8 +12982,8 @@
         if (selectedActIdx >= currentActivities.length) selectedActIdx = 0;
         if (selectedActIdx < 0) selectedActIdx = currentActivities.length - 1;
         const item = currentActivities[selectedActIdx];
-        card.classList.toggle('is-spotify', item.kind === 'spotify');
-        card.classList.remove('is-idle');
+        if (card) card.classList.toggle('is-spotify', item.kind === 'spotify');
+        if (card) card.classList.remove('is-idle');
         if (eqEl) eqEl.hidden = !item.isMusic;
         if (actTypeEl) actTypeEl.textContent = item.eyebrow;
         setTitleContent(item.title, item.link, null);
@@ -13029,7 +13014,7 @@
           if (actIdxEl) actIdxEl.textContent = (selectedActIdx + 1) + '/' + currentActivities.length;
         }
       } else {
-        card.classList.remove('is-spotify');
+        if (card) card.classList.remove('is-spotify');
         if (actNavEl) actNavEl.hidden = true;
         if (eqEl) eqEl.hidden = true;
         if (artWrap) artWrap.hidden = true;
@@ -13041,7 +13026,7 @@
         if (actTypeEl) actTypeEl.textContent = 'Discord Status · ' + stLabel;
         setTitleContent(customText || 'currently doing nothing', '', customAct ? customAct.emoji : null);
         if (actSubEl) actSubEl.textContent = d.discord_status === 'offline' ? 'Offline on Discord' : 'No active activity';
-        card.classList.toggle('is-idle', !hasCustom);
+        if (card) card.classList.toggle('is-idle', !hasCustom);
         activeTimestamps = null;
       }
       updateTimeDisplay();
@@ -13420,7 +13405,7 @@
             const isIdleAct = /doing nothing/i.test(g.activity.title);
             if (eqEl) eqEl.hidden = isIdleAct;
             if (artWrap && isIdleAct) artWrap.hidden = true;
-            card.classList.toggle('is-idle', isIdleAct);
+            if (card) card.classList.toggle('is-idle', isIdleAct);
             setWsState('fallback', 'Live · guns.lol');
           }
           return g;
@@ -13462,48 +13447,6 @@
         if (ws) { try { ws.close(); } catch {} }
       });
     }
-  }
-
-  function setupMobileSubnavDrawer() {
-    const burger = $('gi-subnav-burger');
-    const drawer = $('gi-subnav-drawer');
-    const curLbl = $('gi-subnav-current');
-    if (!burger || !drawer) return;
-    const links = Array.from(drawer.querySelectorAll('.gi-subnav__dlink'));
-
-    const closeDrawer = () => {
-      drawer.hidden = true;
-      burger.setAttribute('aria-expanded', 'false');
-    };
-    const toggleDrawer = (e) => {
-      if (e && e.stopPropagation) e.stopPropagation();
-      const willOpen = drawer.hidden;
-      drawer.hidden = !willOpen;
-      burger.setAttribute('aria-expanded', String(willOpen));
-      if (typeof GenshinSFX !== 'undefined' && GenshinSFX.click) GenshinSFX.click();
-    };
-
-    burger.addEventListener('click', toggleDrawer);
-    links.forEach((lnk) => {
-      lnk.addEventListener('click', () => {
-        links.forEach((x) => x.classList.toggle('is-active', x === lnk));
-        if (curLbl) {
-          const cloneTxt = (lnk.childNodes && lnk.childNodes[0] && lnk.childNodes[0].textContent)
-            ? lnk.childNodes[0].textContent.trim()
-            : lnk.textContent.trim();
-          if (cloneTxt) curLbl.textContent = cloneTxt;
-        }
-        closeDrawer();
-      });
-    });
-    document.addEventListener('click', (e) => {
-      if (drawer.hidden) return;
-      if (e && e.target && (burger.contains(e.target) || drawer.contains(e.target))) return;
-      closeDrawer();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e && e.key === 'Escape' && !drawer.hidden) closeDrawer();
-    });
   }
 
   function setupProfileBookMaxLock() {
@@ -13551,7 +13494,7 @@
   function setupSmartAnchorScroll() {
     const getHeaderOffset = () => {
       const isDesk = typeof window.matchMedia === 'function' ? window.matchMedia('(min-width: 769px)').matches : true;
-      // Floating Dynamic-Island topbar floats at top:12px with height:50px (~66px safe clearance); #gi-subnav is a left floating sidebar!
+      // Leave room for the floating topbar and its safe-area inset.
       if (isDesk) return 72;
       const nav = document.querySelector && document.querySelector('header.nav, .nav');
       return (nav && nav.offsetHeight) ? (nav.offsetHeight + 8) : 68;
@@ -13584,7 +13527,7 @@
 
     document.addEventListener('click', (e) => {
       const link = e && e.target && typeof e.target.closest === 'function'
-        ? e.target.closest('.hero__cta a[href^="#"], .gi-subnav__link[href^="#"], #mobile-menu a[href^="#"]')
+        ? e.target.closest('.hero__cta a[href^="#"], #mobile-menu a[href^="#"]')
         : null;
       if (!link) return;
       const href = link.getAttribute('href') || '';
@@ -13638,14 +13581,10 @@
   function setupFloatingTopbar() {
     const nav = $('site-nav');
     const zone = $('nav-hover-zone');
-    const sub = $('gi-subnav');
-    const subZone = $('subnav-hover-zone');
     if (!nav) return;
 
     let navPeekTimer = null;
-    let subPeekTimer = null;
     let pointerInsideNav = false;
-    let pointerInsideSub = false;
     let lastScrollY = window.scrollY || window.pageYOffset || 0;
     let accumDelta = 0;
     let lastDir = 0; // 1 = down, -1 = up
@@ -13670,36 +13609,14 @@
       }
     };
 
-    const setSubPeek = (on, immediate) => {
-      if (!sub) return;
-      if (subPeekTimer) { clearTimeout(subPeekTimer); subPeekTimer = null; }
-      if (on) {
-        sub.classList.add('is-peek');
-      } else if (immediate) {
-        sub.classList.remove('is-peek');
-      } else {
-        subPeekTimer = setTimeout(() => {
-          if (!pointerInsideSub) sub.classList.remove('is-peek');
-          subPeekTimer = null;
-        }, 260);
-      }
-    };
-
     const applyChromeState = (minimized, scrolledUp) => {
       nav.classList.toggle('is-compact', minimized);
       nav.classList.toggle('is-scroll-up', Boolean(scrolledUp && !minimized));
-      if (sub) {
-        sub.classList.toggle('is-compact', minimized);
-        sub.classList.toggle('is-scroll-up', Boolean(scrolledUp && !minimized));
-        if (subZone) subZone.classList.toggle('spa-hidden', sub.classList.contains('spa-hidden'));
-      }
     };
 
     const updateCompact = () => {
       if (!canCompact()) {
         nav.classList.remove('is-compact', 'is-peek', 'is-scroll-up');
-        if (sub) sub.classList.remove('is-compact', 'is-peek', 'is-scroll-up');
-        if (subZone) subZone.classList.add('spa-hidden');
         lastScrollY = window.scrollY || window.pageYOffset || 0;
         return;
       }
@@ -13724,23 +13641,21 @@
           lastDir = dir;
           accumDelta = Math.abs(dy);
         }
-        // Scrolling DOWN past 42px with >=8px movement -> smoothly shrink floating bar into minimal capsule
+        // Scrolling down past 42px with >=8px movement smoothly minimizes the floating bar.
         if (dir === 1 && y > 42 && accumDelta >= 8) {
           applyChromeState(true, false);
           if (!pointerInsideNav) setNavPeek(false, true);
         }
-        // Scrolling UP with >=24px intentional movement -> smoothly expand back
+        // Scrolling up with >=24px intentional movement expands it again.
         else if (dir === -1 && accumDelta >= 24) {
           applyChromeState(false, true);
         }
       } else {
-        // Initial load / restored scroll position / resize sync: start compact
-        // whenever the page is already beyond the expanded hero threshold.
+        // On restored scroll positions and resize, compact the bar below the hero threshold.
         applyChromeState(y > 56, false);
       }
     };
 
-    // Topbar hover + focus listeners
     nav.addEventListener('pointerenter', () => { pointerInsideNav = true; setNavPeek(true, true); });
     nav.addEventListener('pointerleave', () => { pointerInsideNav = false; setNavPeek(false, false); });
     nav.addEventListener('focusin', () => setNavPeek(true, true));
@@ -13750,40 +13665,15 @@
       zone.addEventListener('pointerleave', () => { if (!pointerInsideNav) setNavPeek(false, false); });
     }
 
-    // Sidebar matching hover + focus listeners
-    if (sub) {
-      sub.addEventListener('pointerenter', () => { pointerInsideSub = true; setSubPeek(true, true); });
-      sub.addEventListener('pointerleave', () => { pointerInsideSub = false; setSubPeek(false, false); });
-      sub.addEventListener('focusin', () => setSubPeek(true, true));
-      sub.addEventListener('focusout', () => setSubPeek(false, false));
-    }
-    if (subZone) {
-      subZone.addEventListener('pointerenter', () => setSubPeek(true, true));
-      subZone.addEventListener('pointerleave', () => { if (!pointerInsideSub) setSubPeek(false, false); });
-    }
-
     if (typeof window.addEventListener === 'function') {
-      window.addEventListener('mousemove', (e) => {
+      window.addEventListener('mousemove', (event) => {
         if (!canCompact()) return;
-        const cx = e && typeof e.clientX === 'number' ? e.clientX : 9999;
-        const cy = e && typeof e.clientY === 'number' ? e.clientY : 9999;
-        // Top edge cursor detection (with smooth hysteresis gap 68px -> 104px)
-        if (nav.classList.contains('is-compact')) {
-          if (cy <= 68) {
-            setNavPeek(true, true);
-          } else if (!pointerInsideNav && cy > 104 && nav.classList.contains('is-peek')) {
-            setNavPeek(false, false);
-          }
-        }
-        // Left edge cursor detection for floating sidebar (hysteresis gap 48px -> 218px)
-        if (sub && !sub.classList.contains('spa-hidden')) {
-          const vh = window.innerHeight || 800;
-          const inVerticalBand = cy >= vh * 0.1 && cy <= vh * 0.9;
-          if (cx <= 48 && inVerticalBand) {
-            setSubPeek(true, true);
-          } else if (!pointerInsideSub && (cx > 218 || !inVerticalBand) && sub.classList.contains('is-peek')) {
-            setSubPeek(false, false);
-          }
+        const clientY = event && typeof event.clientY === 'number' ? event.clientY : 9999;
+        if (!nav.classList.contains('is-compact')) return;
+        if (clientY <= 68) {
+          setNavPeek(true, true);
+        } else if (!pointerInsideNav && clientY > 104 && nav.classList.contains('is-peek')) {
+          setNavPeek(false, false);
         }
       }, { passive: true });
       window.addEventListener('scroll', updateCompact, { passive: true });
@@ -13791,73 +13681,6 @@
     }
     updateCompact();
     window.__giUpdateFloatingTopbar = updateCompact;
-  }
-
-  function setupSidebarScrollSpy() {
-    const sub = $('gi-subnav');
-    if (!sub || !sub.querySelectorAll) return;
-    const links = Array.from(sub.querySelectorAll('.gi-subnav__link'));
-    if (!links.length) return;
-    let currentBookPage = 0;
-
-    const setActiveLink = (matchEl) => {
-      if (!matchEl) return;
-      links.forEach((l) => l.classList.toggle('is-active', l === matchEl));
-    };
-
-    const syncBookHighlight = (pg) => {
-      currentBookPage = Number(pg) || 0;
-      const found = links.find((l) => {
-        const s = l.getAttribute('data-spy-book');
-        if (!s) return false;
-        return s.split(',').map(Number).includes(currentBookPage);
-      });
-      if (found) setActiveLink(found);
-    };
-
-    // Wrap window.__giSetAdvPage if available so flipping the handbook updates the active sidebar icon!
-    const origSetAdv = window.__giSetAdvPage;
-    if (typeof origSetAdv === 'function' && !origSetAdv.__spyWrapped) {
-      const wrapped = function (pg, opts) {
-        const r = origSetAdv.apply(this, arguments);
-        syncBookHighlight(pg);
-        return r;
-      };
-      wrapped.__spyWrapped = true;
-      window.__giSetAdvPage = wrapped;
-    }
-
-    const targets = ['top', 'gi-profile-book', 'enka-showcase-wrap', 'calendar', 'showcase', 'dps'];
-    let rafId = null;
-    const onScroll = () => {
-      if (rafId || sub.classList.contains('spa-hidden')) return;
-      const run = () => {
-        rafId = null;
-        const vh = window.innerHeight || 800;
-        const anchorY = vh * 0.36;
-        let bestId = 'top';
-        let bestDist = Infinity;
-        for (const id of targets) {
-          const el = $(id);
-          if (!el || typeof el.getBoundingClientRect !== 'function') continue;
-          const r = el.getBoundingClientRect();
-          if (!r.height) continue;
-          if (r.top <= anchorY && r.bottom >= anchorY) { bestId = id; bestDist = 0; break; }
-          const dist = Math.min(Math.abs(r.top - anchorY), Math.abs(r.bottom - anchorY));
-          if (dist < bestDist) { bestDist = dist; bestId = id; }
-        }
-        if (bestId === 'calendar') {
-          syncBookHighlight(currentBookPage);
-        } else {
-          const match = links.find((l) => l.getAttribute('data-spy') === bestId);
-          if (match) setActiveLink(match);
-        }
-      };
-      if (typeof requestAnimationFrame === 'function') rafId = requestAnimationFrame(run);
-      else run();
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
   }
 
   function setupGenshinSelects() {
@@ -14044,14 +13867,12 @@
 
   function bootPr14() {
     setupPageRouter();
-    setupMobileSubnavDrawer();
     setupDiscordRpc();
     setupUnifiedHandbook();
     setupProfileBook();
     setupProfileBookMaxLock();
     setupSmartAnchorScroll();
     setupFloatingTopbar();
-    setupSidebarScrollSpy();
     setupGenshinSelects();
     setupSkirkCursorFX();
     setupShowcaseArchive();

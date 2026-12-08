@@ -86,19 +86,15 @@ function buildHarness() {
     return node;
   };
   const headerTrigger = add('discord-activity-trigger', 'button');
-  const dockTrigger = add('discord-dock-trigger', 'button', { hidden: '' });
-  for (const trigger of [headerTrigger, dockTrigger]) {
-    trigger.appendChild(new MockNode('svg'));
-    trigger.appendChild(new MockNode('span', { class: 'nav__discord-label' }));
-    trigger.appendChild(new MockNode('span', { class: 'nav__discord-activity', hidden: '' }));
-    trigger.appendChild(new MockNode('i', { class: 'nav__discord-dot' }));
-  }
+  headerTrigger.appendChild(new MockNode('svg'));
+  headerTrigger.appendChild(new MockNode('span', { class: 'nav__discord-label' }));
+  headerTrigger.appendChild(new MockNode('span', { class: 'nav__discord-activity', hidden: '' }));
+  headerTrigger.appendChild(new MockNode('i', { class: 'nav__discord-dot' }));
 
   const dialog = add('discord-activity-dialog', 'dialog');
   dialog.panel = new MockNode('section', { class: 'discord-dialog__panel' });
   dialog.appendChild(dialog.panel);
   add('discord-dialog-close', 'button');
-  add('discord-dialog-full-card', 'a');
   add('discord-dialog-title', 'h2');
   add('discord-dialog-handle', 'span');
   add('discord-dialog-avatar', 'img', { src: 'https://cdn.example.test/fallback.webp' });
@@ -123,18 +119,6 @@ function buildHarness() {
   add('discord-dialog-activities', 'div');
   add('discord-dialog-foot-note', 'span');
 
-  const liveCard = add('gi-rpc-card', 'section', { 'data-status': 'online' });
-  add('gi-rpc-display', 'span').textContent = 'loxdpsy';
-  add('gi-rpc-username', 'strong').textContent = 'loxd_psy';
-  const liveAvatar = add('gi-rpc-dc-avatar', 'img', { src: 'https://cdn.example.test/account.webp' });
-  liveAvatar.currentSrc = liveAvatar.src;
-  add('gi-rpc-ws-label', 'span').textContent = 'Live WS';
-  add('gi-rpc-act-type', 'span').textContent = 'Listening to Spotify';
-  add('gi-rpc-act-title', 'strong').textContent = 'Midnight City';
-  add('gi-rpc-act-sub', 'span').textContent = 'M83 · Hurry Up, We\'re Dreaming';
-  add('gi-rpc-art-wrap', 'div');
-  add('gi-rpc-art', 'img', { src: 'https://cdn.example.test/cover.webp' });
-
   const document = new EventTarget();
   document.hidden = false;
   document.documentElement = new MockNode('html');
@@ -152,11 +136,6 @@ function buildHarness() {
   window.location = { hash: '' };
   window.history = { replaceState(_state, _title, hash) { window.location.hash = hash; } };
   window.setTimeout = (callback) => { callback(); return 1; };
-  window.__switchSitePage = (page, options) => {
-    window.lastPageSwitch = { page, options };
-    document.documentElement.setAttribute('data-page', page);
-  };
-
   const context = vm.createContext({
     window,
     document,
@@ -168,39 +147,12 @@ function buildHarness() {
     console
   });
   vm.runInContext(source, context, { filename: 'discord-activity-popover.js' });
-  return { window, ids, headerTrigger, dockTrigger, liveCard, document };
+  return { window, ids, headerTrigger, document };
 }
-
-test('the dialog full-card action closes, routes to Genshin, and scrolls the card below the fixed header', () => {
-  const { window, ids, headerTrigger, document } = buildHarness();
-  headerTrigger.dispatchEvent(new Event('click'));
-  document.documentElement.setAttribute('data-page', 'skirk');
-  const click = new Event('click', { cancelable: true });
-  ids.get('discord-dialog-full-card').dispatchEvent(click);
-
-  assert.equal(click.defaultPrevented, true);
-  assert.equal(ids.get('discord-activity-dialog').open, false);
-  assert.equal(window.lastPageSwitch.page, 'genshin');
-  assert.equal(window.lastPageSwitch.options.anchor, '#gi-rpc-card');
-  assert.equal(window.location.hash, '#gi-rpc-card');
-  assert.equal(ids.get('gi-rpc-card').scrolledIntoView, true);
-  assert.equal(ids.get('gi-rpc-card').scrollOptions.block, 'start');
-});
-
-test('clicking a launcher promotes an already pinned hover preview to the true modal dialog', () => {
-  const { ids, headerTrigger } = buildHarness();
-  const dialog = ids.get('discord-activity-dialog');
-  dialog.show();
-  dialog.setAttribute('data-open-mode', 'pinned');
-  headerTrigger.dispatchEvent(new Event('click'));
-
-  assert.equal(dialog.open, true);
-  assert.equal(dialog.getAttribute('data-open-mode'), 'modal');
-  assert.equal(dialog.getAttribute('aria-modal'), 'true');
-});
 
 test('the dialog follows the selected live activity and renders presence details safely', () => {
   const { window, ids } = buildHarness();
+  assert.equal(ids.has('gi-rpc-card'), false, 'the popup must not depend on the removed Genshin card');
   const presence = {
     displayName: 'Loxdpsy',
     username: 'loxd_psy',
@@ -265,11 +217,12 @@ test('the dialog follows the selected live activity and renders presence details
   assert.equal(ids.get('discord-dialog-activities').textContent.includes('Genshin Impact'), true);
 });
 
-test('a touch-style pointerenter followed by a tap opens the modal rather than a hover-only preview', () => {
+test('hover-like pointer events do not open the dialog; a click opens the modal', () => {
   const { ids, headerTrigger } = buildHarness();
   const pointerEnter = new Event('pointerenter');
   Object.defineProperty(pointerEnter, 'pointerType', { value: 'touch' });
   headerTrigger.dispatchEvent(pointerEnter);
+  assert.equal(ids.get('discord-activity-dialog').open, false);
 
   const tap = new Event('click', { cancelable: true });
   headerTrigger.dispatchEvent(tap);
@@ -278,33 +231,25 @@ test('a touch-style pointerenter followed by a tap opens the modal rather than a
   assert.equal(ids.get('discord-activity-dialog').getAttribute('data-open-mode'), 'modal');
 });
 
-test('both launchers open the same modal and return focus to the launcher that opened it', () => {
-  const { ids, headerTrigger, dockTrigger } = buildHarness();
-  dockTrigger.hidden = false;
+test('the top-bar launcher opens the modal, reveals the native cursor, and restores focus on close', () => {
+  const { ids, headerTrigger, document } = buildHarness();
+  const root = document.documentElement;
 
   headerTrigger.dispatchEvent(new Event('click'));
   assert.equal(ids.get('discord-activity-dialog').open, true);
   assert.equal(ids.get('discord-activity-dialog').getAttribute('data-open-mode'), 'modal');
   assert.equal(ids.get('discord-activity-dialog').getAttribute('aria-modal'), 'true');
   assert.equal(headerTrigger.getAttribute('aria-expanded'), 'true');
-  assert.equal(dockTrigger.getAttribute('aria-expanded'), 'true');
+  assert.equal(root.classList.contains('discord-activity-open'), true);
   ids.get('discord-dialog-close').dispatchEvent(new Event('click'));
   assert.equal(ids.get('discord-activity-dialog').open, false);
   assert.equal(headerTrigger.getAttribute('aria-expanded'), 'false');
-  assert.equal(dockTrigger.getAttribute('aria-expanded'), 'false');
+  assert.equal(root.classList.contains('discord-activity-open'), false);
   assert.equal(headerTrigger.focused, true);
-
-  headerTrigger.focused = false;
-  dockTrigger.dispatchEvent(new Event('click'));
-  assert.equal(ids.get('discord-activity-dialog').open, true);
-  assert.equal(ids.get('discord-activity-dialog').getAttribute('data-open-mode'), 'modal');
-  ids.get('discord-dialog-close').dispatchEvent(new Event('click'));
-  assert.equal(dockTrigger.focused, true);
-  assert.equal(headerTrigger.focused, false);
 });
 
-test('Lanyard snapshots update both launchers and render Spotify progress plus secondary activity details', () => {
-  const { window, ids, headerTrigger, dockTrigger } = buildHarness();
+test('Lanyard snapshots render the top-bar music/game label plus complete activity details', () => {
+  const { window, ids, headerTrigger } = buildHarness();
   const now = Date.now();
   window.dispatchEvent(new CustomEvent('loxdpsy:discord-presence', {
     detail: {
@@ -348,14 +293,13 @@ test('Lanyard snapshots update both launchers and render Spotify progress plus s
   assert.match(ids.get('discord-dialog-activities').children[0].textContent, /Joinable/);
   assert.match(ids.get('discord-dialog-activities').children[0].textContent, /2 \/ 4 in party/);
   assert.equal(headerTrigger.getAttribute('data-presence'), 'dnd');
-  assert.equal(dockTrigger.getAttribute('data-presence'), 'dnd');
   assert.match(headerTrigger.querySelector('.nav__discord-activity').textContent, /Midnight City/);
-  assert.match(dockTrigger.querySelector('.nav__discord-activity').textContent, /M83/);
+  assert.match(headerTrigger.getAttribute('aria-label'), /Midnight City/);
   assert.equal(headerTrigger.querySelector('.nav__discord-dot').getAttribute('data-presence'), 'dnd');
 });
 
 test('connection updates preserve the profile while changing the live indicator, then offline clears activity', () => {
-  const { window, ids, headerTrigger, dockTrigger } = buildHarness();
+  const { window, ids, headerTrigger } = buildHarness();
   window.dispatchEvent(new CustomEvent('loxdpsy:discord-presence', {
     detail: {
       displayName: 'loxdpsy', username: 'loxd_psy', avatar: 'https://cdn.example.test/avatar.webp',
@@ -368,7 +312,6 @@ test('connection updates preserve the profile while changing the live indicator,
   assert.equal(ids.get('discord-dialog-title').textContent, 'loxdpsy');
   assert.equal(ids.get('discord-dialog-connection-label').textContent, 'Reconnecting to Lanyard');
   assert.equal(headerTrigger.getAttribute('data-presence'), 'online');
-  assert.equal(dockTrigger.getAttribute('data-presence'), 'online');
 
   window.dispatchEvent(new CustomEvent('loxdpsy:discord-presence', {
     detail: {
@@ -382,5 +325,4 @@ test('connection updates preserve the profile while changing the live indicator,
   assert.equal(ids.get('discord-dialog-extras').hidden, true);
   assert.equal(ids.get('discord-dialog-primary-progress').hidden, true);
   assert.equal(headerTrigger.querySelector('.nav__discord-activity').hidden, true);
-  assert.equal(dockTrigger.querySelector('.nav__discord-activity').hidden, true);
 });

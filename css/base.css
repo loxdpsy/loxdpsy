@@ -5180,40 +5180,6 @@ html[data-theme="dawn"] .page-tab[aria-selected="true"]::after{background:#8c652
 .spa-hidden{display:none !important}
 .spa-entering{animation:giPageEnter .38s cubic-bezier(.22,1,.36,1) both}
 
-/* Sticky Compact Sub-Navigation on Genshin Page */
-.gi-subnav{
-  position:sticky;top:62px;z-index:38;
-  background:rgba(21,25,36,.88);backdrop-filter:blur(10px);
-  border-bottom:1px solid rgba(211,188,142,.18);
-  padding:8px 0;
-}
-html[data-theme="dawn"] .gi-subnav{
-  background:rgba(241,234,220,.93);
-  border-bottom-color:rgba(154,119,54,.24);
-}
-.gi-subnav__inner{
-  display:flex;align-items:center;justify-content:center;gap:6px;
-  overflow-x:auto;scrollbar-width:none;padding:0 16px;
-}
-.gi-subnav__inner::-webkit-scrollbar{display:none}
-.gi-subnav__link{
-  display:inline-flex;align-items:center;gap:6px;flex:none;
-  padding:6px 13px;border-radius:999px;font-size:11.2px;font-weight:600;
-  letter-spacing:.05em;color:#c8c1b2;text-decoration:none;
-  border:1px solid rgba(211,188,142,.16);background:rgba(255,255,255,.025);
-  transition:border-color .18s ease, background .18s ease, color .18s ease;
-}
-.gi-subnav__link:hover,.gi-subnav__link.is-active{
-  color:#f5ebd4;border-color:rgba(211,188,142,.55);background:rgba(211,188,142,.13);
-}
-html[data-theme="dawn"] .gi-subnav__link{
-  color:#484d5c;border-color:rgba(154,119,54,.24);background:#faf6ed;
-}
-html[data-theme="dawn"] .gi-subnav__link:hover,
-html[data-theme="dawn"] .gi-subnav__link.is-active{
-  color:#2b2316;border-color:#9a7736;background:#eadec4;
-}
-
 /* Editorial Standalone Page Banners (Don Toliver Archive & Etherealmber — ayoub-yone pacing) */
 .ed-hero{
   margin-bottom:28px;padding:clamp(28px,4.5vw,48px);border-radius:16px;
@@ -6466,9 +6432,6 @@ html,body{overflow-x:clip}
   .nav__inner{padding-inline:12px !important;gap:8px !important}
   .nav__icon-btn span{display:none}
   .nav__icon-btn{padding:7px !important;min-width:34px;justify-content:center}
-  .gi-subnav{top:56px;padding:6px 0}
-  .gi-subnav__inner{justify-content:flex-start;padding:0 10px}
-  .gi-subnav__link{padding:6px 11px;font-size:10.8px}
   .hero__inner{padding:26px 14px 30px !important}
   .gi-pbook-wrap{padding:6px;border-radius:12px}
   .gi-pbook__bars,.gi-pbook__sig,.gi-pbook__rows{padding-inline:12px;margin-inline:0}
@@ -8568,7 +8531,7 @@ html[data-theme="dawn"] .nations-ribbon__lore{
 html[data-theme="dawn"] .nations-ribbon__lore strong{color:#1a1208}
 html[data-theme="dawn"] .nations-ribbon__lore small{color:#5e4a2b}
 
-/* 5. HEADER & SUBNAV SKIRK ACCENT */
+/* 5. HEADER SKIRK ACCENT */
 .page-tab--skirk .page-tab__ico{color:#8be4ff;flex:none}
 .page-tab--skirk[aria-selected="true"]{
   color:#d9f5ff !important;
@@ -8580,8 +8543,6 @@ html[data-theme="dawn"] .page-tab--skirk[aria-selected="true"]{
   color:#113954 !important;border-color:#4e8db8 !important;
   background:linear-gradient(135deg, rgba(78,141,184,.18), rgba(114,98,178,.14)) !important;
 }
-.gi-subnav__link--skirk{color:#9ce9ff !important;font-weight:700 !important}
-html[data-theme="dawn"] .gi-subnav__link--skirk{color:#1e5d84 !important}
 
 /* 6. DEDICATED SKIRK PAGE (#skirk) — Abyssal Void-Starlight & Glacial Cryo */
 .skirk-page{
@@ -8950,7 +8911,7 @@ html[data-theme="dawn"] .skirk-note-editor textarea{background:#ffffff;color:#1c
 .nat-chip__crest--webp .nat-chip__fb{ width:40px !important;height:40px !important; }
 .nat-chip__crest--webp .nat-chip__fb[hidden]{ display:none !important; }
 
-/* 2. Profile Book alignment, level tabs & sticky subnav offset (image-109.png) */
+/* 2. Profile Book alignment, level tabs & sticky header offset (image-109.png) */
 #gi-profile-book, #overview, #enka, #calendar, #showcase, #dps{
   scroll-margin-top:96px;
 }

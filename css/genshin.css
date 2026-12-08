@@ -5160,7 +5160,6 @@ html[data-theme="dawn"] .tclock__tri{ color:#9c752b; }
 
 /* Shared intro overlays isolate the page beneath them while they are active. */
 html.js.is-loading main,
-html.js.is-loading .gi-subnav,
 html.js.is-loading footer{
   visibility:hidden !important;
 }
@@ -5224,7 +5223,6 @@ html.js.is-loading .skirk-art-rings{
 @media (max-width: 900px), (hover: none) and (pointer: coarse){
   /* Replace expensive stacked backdrop-filter blurs with crisp solid matte Genshin surfaces */
   .nav,
-  .gi-subnav,
   .mobile-menu,
   .gi-rpc,
   .gi-cs__panel,
@@ -5240,7 +5238,6 @@ html.js.is-loading .skirk-art-rings{
     backdrop-filter:none !important;
   }
   .nav{ background:rgba(16,23,38,.97) !important; }
-  .gi-subnav{ background:rgba(21,25,36,.97) !important; }
   .mobile-menu{ background:rgba(14,20,34,.98) !important; }
   .gi-rpc{ background:rgba(18,26,44,.95) !important; }
   .gi-bmodal__backdrop,
@@ -5319,7 +5316,7 @@ html.js.is-loading .skirk-art-rings{
 /* ==========================================================================
    PR #28 — Light Mode Icon & Showcase Contrast (image-168/169/170/171),
    Live Teyvat Hour Sky Shift & Celestial Theme-Switch Animation,
-   Mobile Hamburger Sub-Nav (image-172), Ultra-Minimal Phone Mode,
+   Shared Mobile Menu, Ultra-Minimal Phone Mode,
    Phone Loading Notice & Safe-Area Spacing (Desktop + Phone)
    ========================================================================== */
 
@@ -5545,7 +5542,6 @@ html[data-theme="dawn"] .hero[data-tod="night"] .hero__sky-layer{
 }
 html.is-theme-anim body,
 html.is-theme-anim .nav,
-html.is-theme-anim .gi-subnav,
 html.is-theme-anim .hero,
 html.is-theme-anim .section,
 html.is-theme-anim .card,
@@ -5577,11 +5573,6 @@ html.is-theme-anim .nat-chip{
   html.is-theme-anim *{ transition:none !important; }
 }
 
-/* 5. SUB-NAV MOBILE HAMBURGER BAR & DRAWER (image-172.png) */
-.gi-subnav__mobbar,
-.gi-subnav__drawer{
-  display:none;
-}
 .mob-desktop-card{
   display:none;
 }
@@ -5631,7 +5622,7 @@ html.is-theme-anim .nat-chip{
   }
 }
 
-/* 7. ULTRA-MINIMAL PHONE MODE + HAMBURGER SUB-NAV + LOADING NOTICE + SAFE SPACE (<= 768px) */
+/* 7. ULTRA-MINIMAL PHONE MODE + MOBILE MENU + LOADING NOTICE + SAFE SPACE (<= 768px) */
 @media (max-width: 768px){
   /* Safe-area notch / Dynamic Island / Home Indicator padding */
   .nav{
@@ -5655,147 +5646,6 @@ html.is-theme-anim .nat-chip{
   .gi-desktop-only-link{
     display:none !important;
   }
-
-  /* Hide crowded 13-pill horizontal subnav on phone -> clean Hamburger Quick Menu! (image-172.png) */
-  .gi-subnav{
-    top:calc(var(--nav-h) + var(--safe-t)) !important;
-    padding:0 !important;
-  }
-  .gi-subnav__inner{
-    display:none !important;
-  }
-  .gi-subnav__mobbar{
-    display:flex !important;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
-    padding:9px max(18px, var(--safe-r)) 9px max(18px, var(--safe-l));
-    min-height:46px;
-  }
-  .gi-subnav__moblabel{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    font-family:var(--serif);
-    font-size:13px;
-    font-weight:700;
-    color:#f3ebdc;
-    letter-spacing:.03em;
-  }
-  .gi-subnav__mobdot{
-    width:7px;
-    height:7px;
-    transform:rotate(45deg);
-    background:#d8c394;
-    display:inline-block;
-    flex-shrink:0;
-  }
-  .gi-subnav__burger{
-    display:inline-flex;
-    align-items:center;
-    gap:7px;
-    min-height:36px;
-    padding:0 13px;
-    border-radius:999px;
-    border:1px solid rgba(216,195,148,.42);
-    background:rgba(255,255,255,.06);
-    color:#f5ede0;
-    font-size:12px;
-    font-weight:700;
-    letter-spacing:.04em;
-    cursor:pointer;
-  }
-  .gi-subnav__burger[aria-expanded="true"]{
-    background:#d8c394;
-    color:#161e2e;
-    border-color:#d8c394;
-  }
-  .gi-subnav__drawer:not([hidden]){
-    display:flex !important;
-    flex-direction:column;
-    gap:6px;
-    padding:10px max(18px, var(--safe-r)) 14px max(18px, var(--safe-l));
-    background:#131b2c;
-    border-top:1px solid rgba(216,195,148,.22);
-    border-bottom:1.5px solid rgba(216,195,148,.32);
-    box-shadow:0 12px 28px rgba(0,0,0,.42);
-  }
-  .gi-subnav__dlink{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:10px 14px;
-    border-radius:10px;
-    background:rgba(255,255,255,.04);
-    border:1px solid rgba(216,195,148,.14);
-    color:#f2ece0;
-    text-decoration:none;
-    font-size:13.5px;
-    font-weight:600;
-    min-height:42px;
-    box-sizing:border-box;
-  }
-  .gi-subnav__dlink small{
-    font-family:var(--mono);
-    font-size:10px;
-    color:#9fb2cf;
-    letter-spacing:.08em;
-  }
-  .gi-subnav__dlink.is-active{
-    background:rgba(216,195,148,.16);
-    border-color:rgba(216,195,148,.52);
-    color:#fff4d4;
-  }
-  .gi-subnav__dlink--skirk{
-    color:#96dcff;
-    border-color:rgba(126,208,255,.28);
-  }
-  .gi-subnav__dnote{
-    margin-top:4px;
-    padding:6px 4px 2px;
-    font-size:11px;
-    line-height:1.4;
-    color:#9fb0c9;
-    text-align:center;
-  }
-  /* Dawn light mode for mobile subnav bar & drawer */
-  html[data-theme="dawn"] .gi-subnav{
-    background:rgba(247,242,232,.98) !important;
-    border-bottom:1px solid #cbb78e !important;
-  }
-  html[data-theme="dawn"] .gi-subnav__moblabel{ color:#261d10 !important; }
-  html[data-theme="dawn"] .gi-subnav__mobdot{ background:#8f6920 !important; }
-  html[data-theme="dawn"] .gi-subnav__burger{
-    background:#efe7d6 !important;
-    border-color:#c4ae81 !important;
-    color:#281e10 !important;
-  }
-  html[data-theme="dawn"] .gi-subnav__burger[aria-expanded="true"]{
-    background:#263754 !important;
-    color:#faf5ea !important;
-    border-color:#263754 !important;
-  }
-  html[data-theme="dawn"] .gi-subnav__drawer:not([hidden]){
-    background:#f6f0e4 !important;
-    border-color:#cbb68a !important;
-    box-shadow:0 10px 24px rgba(62,46,18,.14) !important;
-  }
-  html[data-theme="dawn"] .gi-subnav__dlink{
-    background:#ffffff !important;
-    border-color:#d8c8a9 !important;
-    color:#261d10 !important;
-  }
-  html[data-theme="dawn"] .gi-subnav__dlink small{ color:#7a6950 !important; }
-  html[data-theme="dawn"] .gi-subnav__dlink.is-active{
-    background:#efe3c6 !important;
-    border-color:#9b7428 !important;
-    color:#1c1306 !important;
-  }
-  html[data-theme="dawn"] .gi-subnav__dlink--skirk{
-    color:#155387 !important;
-    border-color:#9dc4e4 !important;
-  }
-  html[data-theme="dawn"] .gi-subnav__dnote{ color:#6a5a42 !important; }
 
   /* HIDE HEAVY DESKTOP-ONLY SECTIONS ON PHONE (NO BOOK, NO DPS, NO FULL SHOWCASE, NO AKASHA TABLE, NO NATIONS SPRAWL!) */
   #calendar,
@@ -6239,11 +6089,6 @@ html[data-theme="dawn"] .mobile-menu__desk-note{
   color:#544530 !important;
 }
 @media (max-width: 768px){
-  /* Completely remove second subnav bar so phone has ONLY ONE hamburger menu! */
-  .gi-subnav,
-  #gi-subnav{
-    display:none !important;
-  }
   /* Also hide desktop-only handbook CTA on phone */
   #hero-cta-countdowns,
   .hero a[href="#calendar"]{
@@ -6832,227 +6677,6 @@ html[data-theme="dawn"] .tclock__day-tag{
   #atlas,
   #etherealmber{
     padding-top:92px !important;
-  }
-}
-
-/* 4. FLOATING VERTICALLY-CENTERED LEFT SIDEBAR WITH ICONS (image-180.png + atlas-commerce FocusSidebar!) */
-@media (min-width: 769px){
-  nav.gi-subnav#gi-subnav:not(.spa-hidden):not([hidden]){
-    position:fixed !important;
-    left:14px !important;
-    top:50% !important;
-    bottom:auto !important;
-    right:auto !important;
-    transform:translateY(-50%) !important;
-    z-index:54 !important;
-    width:52px !important;
-    max-height:calc(100dvh - 104px) !important;
-    padding:7px 6px !important;
-    margin:0 !important;
-    display:flex !important;
-    flex-direction:column !important;
-    border-radius:18px !important;
-    background:rgba(13, 19, 32, .84) !important;
-    border:1px solid rgba(216, 195, 148, .28) !important;
-    box-shadow:
-      0 14px 36px rgba(3, 7, 18, .44),
-      0 2px 8px rgba(3, 7, 18, .26),
-      inset 0 1px 0 rgba(255, 248, 224, .10) !important;
-    backdrop-filter:blur(16px) saturate(140%) !important;
-    -webkit-backdrop-filter:blur(16px) saturate(140%) !important;
-    overflow:hidden !important;
-    transition:
-      width .26s cubic-bezier(.22, 1, .36, 1),
-      box-shadow .26s ease,
-      border-color .24s ease,
-      background .24s ease !important;
-    box-sizing:border-box !important;
-  }
-  nav.gi-subnav#gi-subnav.spa-hidden,
-  nav.gi-subnav#gi-subnav[hidden]{
-    display:none !important;
-  }
-  nav.gi-subnav#gi-subnav:not(.spa-hidden):hover,
-  nav.gi-subnav#gi-subnav:not(.spa-hidden):focus-within{
-    width:186px !important;
-    border-color:rgba(226, 202, 148, .50) !important;
-    background:rgba(12, 18, 31, .94) !important;
-    box-shadow:
-      0 20px 48px rgba(2, 6, 18, .58),
-      0 0 0 1px rgba(226, 202, 148, .12),
-      inset 0 1px 0 rgba(255, 248, 224, .14) !important;
-  }
-  nav.gi-subnav#gi-subnav .gi-subnav__mobbar,
-  nav.gi-subnav#gi-subnav .gi-subnav__drawer{
-    display:none !important;
-  }
-  nav.gi-subnav#gi-subnav .gi-subnav__inner{
-    display:flex !important;
-    flex-direction:column !important;
-    align-items:stretch !important;
-    justify-content:flex-start !important;
-    gap:2px !important;
-    padding:0 !important;
-    margin:0 !important;
-    width:100% !important;
-    overflow-y:auto !important;
-    overflow-x:hidden !important;
-    scrollbar-width:none !important;
-  }
-  nav.gi-subnav#gi-subnav .gi-subnav__inner::-webkit-scrollbar{
-    display:none !important;
-  }
-  nav.gi-subnav#gi-subnav .gi-subnav__sep{
-    display:block;
-    height:1px;
-    margin:4px 8px;
-    background:linear-gradient(90deg, transparent, rgba(216,195,148,.28), transparent);
-    flex:none;
-  }
-  nav.gi-subnav#gi-subnav .gi-subnav__link{
-    position:relative !important;
-    display:flex !important;
-    align-items:center !important;
-    justify-content:flex-start !important;
-    gap:11px !important;
-    width:100% !important;
-    height:34px !important;
-    min-height:34px !important;
-    padding:0 11px !important;
-    border-radius:11px !important;
-    border:1px solid transparent !important;
-    background:transparent !important;
-    color:#a9b3c6 !important;
-    font-size:11.8px !important;
-    font-weight:600 !important;
-    letter-spacing:.025em !important;
-    white-space:nowrap !important;
-    overflow:hidden !important;
-    text-decoration:none !important;
-    box-sizing:border-box !important;
-    transition:
-      background .18s ease,
-      color .18s ease,
-      border-color .18s ease !important;
-  }
-  nav.gi-subnav#gi-subnav .gi-subnav__link::before{
-    content:"";
-    position:absolute;
-    left:1px;
-    top:50%;
-    width:2.5px;
-    height:0;
-    border-radius:99px;
-    background:linear-gradient(180deg, #f7e4ad, #8deeff);
-    transform:translateY(-50%);
-    transition:height .22s cubic-bezier(.22,1,.36,1), opacity .2s ease;
-    opacity:0;
-  }
-  nav.gi-subnav#gi-subnav .gi-subnav__ico{
-    width:16px !important;
-    height:16px !important;
-    min-width:16px !important;
-    flex:0 0 16px !important;
-    display:block !important;
-    opacity:.88;
-    transition:transform .2s cubic-bezier(.22,1,.36,1), opacity .18s ease, color .18s ease;
-  }
-  nav.gi-subnav#gi-subnav .gi-subnav__lbl{
-    opacity:0;
-    transform:translateX(-6px);
-    transition:opacity .18s ease, transform .24s cubic-bezier(.22,1,.36,1);
-    overflow:hidden;
-    text-overflow:ellipsis;
-    white-space:nowrap;
-  }
-  nav.gi-subnav#gi-subnav:hover .gi-subnav__lbl,
-  nav.gi-subnav#gi-subnav:focus-within .gi-subnav__lbl{
-    opacity:1;
-    transform:translateX(0);
-  }
-  nav.gi-subnav#gi-subnav .gi-subnav__link:hover{
-    background:rgba(216, 195, 148, .10) !important;
-    color:#f6eddc !important;
-    border-color:rgba(216, 195, 148, .22) !important;
-  }
-  nav.gi-subnav#gi-subnav .gi-subnav__link:hover .gi-subnav__ico{
-    opacity:1;
-    transform:scale(1.08);
-  }
-  nav.gi-subnav#gi-subnav .gi-subnav__link.is-active{
-    background:linear-gradient(135deg, rgba(226, 200, 142, .18), rgba(138, 224, 255, .09)) !important;
-    border-color:rgba(226, 200, 142, .48) !important;
-    color:#fbf2dc !important;
-    box-shadow:inset 0 1px 0 rgba(255,248,224,.14) !important;
-  }
-  nav.gi-subnav#gi-subnav .gi-subnav__link.is-active::before{
-    height:16px;
-    opacity:1;
-  }
-  nav.gi-subnav#gi-subnav .gi-subnav__link.is-active .gi-subnav__ico{
-    color:#f6df9e !important;
-    opacity:1;
-  }
-
-  /* Compact height fit on shorter laptop screens (<720px tall) */
-  @media (max-height: 740px){
-    nav.gi-subnav#gi-subnav .gi-subnav__link{
-      height:28px !important;
-      min-height:28px !important;
-      font-size:11.2px !important;
-    }
-    nav.gi-subnav#gi-subnav .gi-subnav__sep{
-      margin:2px 8px;
-    }
-  }
-
-  /* Dawn mode floating sidebar */
-  html[data-theme="dawn"] nav.gi-subnav#gi-subnav:not(.spa-hidden):not([hidden]){
-    background:rgba(250, 246, 236, .88) !important;
-    border-color:rgba(164, 130, 68, .36) !important;
-    box-shadow:
-      0 14px 34px rgba(68, 52, 24, .14),
-      0 2px 8px rgba(68, 52, 24, .07),
-      inset 0 1px 0 rgba(255, 255, 255, .92) !important;
-  }
-  html[data-theme="dawn"] nav.gi-subnav#gi-subnav:not(.spa-hidden):hover,
-  html[data-theme="dawn"] nav.gi-subnav#gi-subnav:not(.spa-hidden):focus-within{
-    background:rgba(253, 250, 243, .96) !important;
-    border-color:rgba(154, 114, 42, .52) !important;
-  }
-  html[data-theme="dawn"] nav.gi-subnav#gi-subnav .gi-subnav__link{
-    color:#5e4e36 !important;
-  }
-  html[data-theme="dawn"] nav.gi-subnav#gi-subnav .gi-subnav__link:hover{
-    background:rgba(184, 146, 72, .13) !important;
-    color:#2b200e !important;
-    border-color:rgba(164, 122, 48, .26) !important;
-  }
-  html[data-theme="dawn"] nav.gi-subnav#gi-subnav .gi-subnav__link.is-active{
-    background:linear-gradient(135deg, rgba(206, 166, 86, .24), rgba(114, 166, 214, .10)) !important;
-    border-color:rgba(160, 118, 42, .56) !important;
-    color:#2c1f0c !important;
-  }
-  html[data-theme="dawn"] nav.gi-subnav#gi-subnav .gi-subnav__link.is-active .gi-subnav__ico{
-    color:#9a6b14 !important;
-  }
-  html[data-theme="dawn"] nav.gi-subnav#gi-subnav .gi-subnav__link::before{
-    background:linear-gradient(180deg, #b88522, #4d86c2);
-  }
-  html[data-theme="dawn"] nav.gi-subnav#gi-subnav .gi-subnav__sep{
-    background:linear-gradient(90deg, transparent, rgba(154,119,54,.30), transparent);
-  }
-
-  /* Safe horizontal spacing so floating 52px left sidebar NEVER touches Genshin page content */
-  @media (min-width: 769px) and (max-width: 1360px){
-    #top,
-    #genshin,
-    #showcase,
-    #dps,
-    #calendar{
-      padding-left:68px !important;
-      box-sizing:border-box;
-    }
   }
 }
 
@@ -8699,9 +8323,6 @@ html[data-theme="dawn"] .sc-smart-pager__info {
 }
 
 /* 2. Unified Floating Topbar + Floating Sidebar Scroll-Direction & Edge-Hover Behavior (Desktop) */
-.subnav-hover-zone {
-  display: none;
-}
 @media (min-width: 769px) and (hover: hover) {
   .nav-hover-zone {
     position: fixed !important;
@@ -8711,16 +8332,6 @@ html[data-theme="dawn"] .sc-smart-pager__info {
     height: 46px !important;
     z-index: 57 !important;
     pointer-events: auto !important;
-  }
-  .subnav-hover-zone:not(.spa-hidden) {
-    display: block;
-    position: fixed;
-    left: 0;
-    top: 12vh;
-    bottom: 12vh;
-    width: 34px;
-    z-index: 53;
-    pointer-events: auto;
   }
   header.nav#site-nav {
     transition:
@@ -8746,111 +8357,6 @@ html[data-theme="dawn"] .sc-smart-pager__info {
     transform: translateX(-50%) translateY(0) scale(1) !important;
   }
 
-  /* PR #33: Keep already-minimized 52px icon rail geometry crisp & centered (never double-shrink/clip) */
-  nav.gi-subnav#gi-subnav:not(.spa-hidden):not([hidden]) {
-    left: 14px !important;
-    width: 52px !important;
-    padding: 7px 6px !important;
-    border-radius: 18px !important;
-    overflow: hidden !important;
-    box-sizing: border-box !important;
-    opacity: 1 !important;
-    transform: translateY(-50%) !important;
-    transition:
-      width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-      left 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.24s ease,
-      box-shadow 0.24s ease,
-      border-color 0.22s ease,
-      background 0.24s ease !important;
-  }
-  nav.gi-subnav#gi-subnav:not(.spa-hidden):not([hidden]) .gi-subnav__inner {
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    overflow-x: hidden !important;
-    box-sizing: border-box !important;
-  }
-  /* Collapsed 52px rail: 52 - 2(border) - 12(pad) = 38px link; 38 - 2(border) = 36px content; 10px + 16px + 10px = dead center */
-  nav.gi-subnav#gi-subnav:not(.spa-hidden):not([hidden]) .gi-subnav__link {
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    padding: 0 10px !important;
-    gap: 0 !important;
-    justify-content: flex-start !important;
-    box-sizing: border-box !important;
-    overflow: hidden !important;
-  }
-  nav.gi-subnav#gi-subnav:not(.spa-hidden):not([hidden]) .gi-subnav__link::before {
-    left: 2px !important;
-    width: 2px !important;
-  }
-  nav.gi-subnav#gi-subnav:not(.spa-hidden):not([hidden]) .gi-subnav__link.is-active::before {
-    height: 14px !important;
-    opacity: 1 !important;
-  }
-  nav.gi-subnav#gi-subnav:not(.spa-hidden):not([hidden]) .gi-subnav__lbl {
-    opacity: 0 !important;
-    width: 0 !important;
-    max-width: 0 !important;
-    flex: 0 0 0 !important;
-    margin: 0 !important;
-    pointer-events: none !important;
-    transform: translateX(-4px) !important;
-  }
-  /* Scroll-down quiet state: NEVER squeeze below 52px — just dim softly & tuck 4px toward the edge */
-  nav.gi-subnav#gi-subnav.is-compact:not(.is-peek):not(:hover):not(:focus-within):not(.spa-hidden) {
-    left: 10px !important;
-    width: 52px !important;
-    padding: 7px 6px !important;
-    border-radius: 18px !important;
-    opacity: 0.62 !important;
-    border-color: rgba(216, 195, 148, 0.22) !important;
-    transform: translateY(-50%) !important;
-    box-shadow: 0 10px 26px rgba(2, 6, 16, 0.34) !important;
-  }
-  /* Hover / focus / left-edge cursor: smoothly glide open to labeled 192px rail with ZERO horizontal icon jump */
-  nav.gi-subnav#gi-subnav.is-peek:not(.spa-hidden),
-  nav.gi-subnav#gi-subnav:hover:not(.spa-hidden),
-  nav.gi-subnav#gi-subnav:focus-within:not(.spa-hidden) {
-    left: 14px !important;
-    width: 192px !important;
-    opacity: 1 !important;
-    transform: translateY(-50%) !important;
-    border-color: rgba(226, 202, 148, 0.54) !important;
-    background: rgba(12, 18, 31, 0.95) !important;
-    box-shadow:
-      0 22px 52px rgba(2, 6, 18, 0.62),
-      0 0 0 1px rgba(226, 202, 148, 0.14),
-      inset 0 1px 0 rgba(255, 248, 224, 0.16) !important;
-  }
-  nav.gi-subnav#gi-subnav.is-peek:not(.spa-hidden) .gi-subnav__link,
-  nav.gi-subnav#gi-subnav:hover:not(.spa-hidden) .gi-subnav__link,
-  nav.gi-subnav#gi-subnav:focus-within:not(.spa-hidden) .gi-subnav__link {
-    padding: 0 10px !important;
-    gap: 11px !important;
-  }
-  nav.gi-subnav#gi-subnav.is-peek:not(.spa-hidden) .gi-subnav__lbl,
-  nav.gi-subnav#gi-subnav:hover:not(.spa-hidden) .gi-subnav__lbl,
-  nav.gi-subnav#gi-subnav:focus-within:not(.spa-hidden) .gi-subnav__lbl {
-    opacity: 1 !important;
-    width: auto !important;
-    max-width: 136px !important;
-    flex: 1 1 auto !important;
-    pointer-events: auto !important;
-    transform: translateX(0) !important;
-  }
-  html[data-theme="dawn"] nav.gi-subnav#gi-subnav.is-peek:not(.spa-hidden),
-  html[data-theme="dawn"] nav.gi-subnav#gi-subnav:hover:not(.spa-hidden),
-  html[data-theme="dawn"] nav.gi-subnav#gi-subnav:focus-within:not(.spa-hidden) {
-    background: rgba(252, 248, 239, 0.96) !important;
-    border-color: rgba(154, 118, 52, 0.50) !important;
-    box-shadow: 0 18px 42px rgba(62, 46, 20, 0.18) !important;
-  }
-  html[data-theme="dawn"] nav.gi-subnav#gi-subnav.is-compact:not(.is-peek):not(:hover):not(:focus-within):not(.spa-hidden) {
-    opacity: 0.68 !important;
-  }
   .skirk-vo-btn {
     min-width: 72px;
     padding-left: 12px !important;
@@ -9179,8 +8685,7 @@ html[data-theme="dawn"] .at-loader-veil__sub { color: #205cb8; }
   color: rgba(190, 232, 255, 0.78);
 }
 @media (max-width: 768px), (hover: none), (pointer: coarse) {
-  .at-loader-veil,
-  .subnav-hover-zone {
+  .at-loader-veil {
     display: none !important;
   }
 }
@@ -9432,7 +8937,7 @@ html[data-theme="dawn"] .btn--paimon:hover {
 .paimon-vo-toast.is-speaking .paimon-vo-eq i:nth-child(3) { animation-delay: 0.31s; }
 @keyframes paimonEqBounce { 0% { height: 2.5px; } 100% { height: 11px; } }
 
-/* Floating Unobtrusive Paimon Voice Speech Pill (docked cleanly ABOVE #gi-subnav — never overlaps!) */
+/* Floating unobtrusive Paimon voice speech pill */
 .paimon-vo-toast {
   position: fixed; left: 20px; bottom: 82px; z-index: 9980;
   max-width: min(390px, calc(100vw - 40px));

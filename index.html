@@ -41,8 +41,6 @@
 </script>
 <style id="spa-boot-guard">
   /* Prevent cross-page flashes before the single-page router hydrates. */
-  html:not([data-page="genshin"]) #gi-subnav,
-  html:not([data-page="genshin"]) #subnav-hover-zone,
   html:not([data-page="genshin"]) #top,
   html:not([data-page="genshin"]) #genshin,
   html:not([data-page="genshin"]) #showcase,
@@ -60,12 +58,12 @@
   html:not([data-page="dontoliver"]) #dt-dock,
   html:not([data-page="dontoliver"]) #dt-menu-pop { display: none !important; }
 </style>
-<link rel="stylesheet" href="css/base.css?v=96">
-<link rel="stylesheet" href="css/genshin.css?v=97">
+<link rel="stylesheet" href="css/base.css?v=97">
+<link rel="stylesheet" href="css/genshin.css?v=99">
 <link rel="stylesheet" href="css/pages.css?v=96">
-<link rel="stylesheet" href="css/fx.css?v=97">
+<link rel="stylesheet" href="css/fx.css?v=98">
 <link rel="stylesheet" href="css/atlas-bento.css?v=96">
-<link rel="stylesheet" href="css/ui-refinements.css?v=104">
+<link rel="stylesheet" href="css/ui-refinements.css?v=109">
 </head>
 <body>
 <div class="gi-theme-veil" id="gi-theme-veil" aria-hidden="true"></div>
@@ -568,7 +566,6 @@
 </div>
 
 <div class="nav-hover-zone" id="nav-hover-zone" aria-hidden="true"></div>
-<div class="subnav-hover-zone" id="subnav-hover-zone" aria-hidden="true"></div>
 <header class="nav" id="site-nav">
   <div class="nav__inner">
     <a class="brand brand--teyvat" href="#genshin" data-go-page="genshin" aria-label="Хайтэм? Home" title="Хайтэм? · Teyvat Inverted Script">
@@ -578,13 +575,6 @@
         <span class="brand__inv" aria-hidden="true">Хайтэм?</span>
       </span>
     </a>
-
-    <button class="nav__discord-btn" id="discord-activity-trigger" type="button" aria-haspopup="dialog" aria-controls="discord-activity-dialog" aria-expanded="false" aria-label="Open live Discord activity">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.791 19.791 0 0 0-4.885-1.5.07.07 0 0 0-.074.037c-.211.375-.445.866-.608 1.256a18.274 18.274 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.256.077.077 0 0 0-.073-.037 19.736 19.736 0 0 0-4.885 1.5.069.069 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.015.077.077 0 0 0 .084-.027c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.193.372-.291a.074.074 0 0 1 .077-.01c3.928 1.795 8.176 1.795 12.058 0a.074.074 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.298 12.298 0 0 1-1.873.892.076.076 0 0 0-.04.107c.36.699.772 1.363 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.015.077.077 0 0 0 .031-.055c.5-5.177-.838-9.673-3.548-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.211 0 2.176 1.095 2.157 2.419 0 1.334-.955 2.419-2.157 2.419Zm7.974 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.211 0 2.176 1.095 2.157 2.419 0 1.334-.946 2.419-2.157 2.419Z"/></svg>
-      <span class="nav__discord-label" id="nav-discord-label">Discord</span>
-      <span class="nav__discord-activity" id="nav-discord-activity" hidden></span>
-      <i class="nav__discord-dot" id="nav-discord-live-dot" aria-hidden="true"></i>
-    </button>
 
     <nav class="nav__page-tabs" id="site-page-tabs" role="tablist" aria-label="Primary pages">
       <button class="page-tab" id="ptab-genshin" type="button" role="tab" data-page-tab="genshin" aria-selected="true">
@@ -608,10 +598,16 @@
       <span></span>
       <span></span>
     </button>
+    <button class="nav__discord-btn" id="discord-activity-trigger" type="button" aria-haspopup="dialog" aria-controls="discord-activity-dialog" aria-expanded="false" aria-label="Open live Discord activity">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.791 19.791 0 0 0-4.885-1.5.07.07 0 0 0-.074.037c-.211.375-.445.866-.608 1.256a18.274 18.274 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.256.077.077 0 0 0-.073-.037 19.736 19.736 0 0 0-4.885 1.5.069.069 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.015.077.077 0 0 0 .084-.027c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.193.372-.291a.074.074 0 0 1 .077-.01c3.928 1.795 8.176 1.795 12.058 0a.074.074 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.298 12.298 0 0 1-1.873.892.076.076 0 0 0-.04.107c.36.699.772 1.363 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.015.077.077 0 0 0 .031-.055c.5-5.177-.838-9.673-3.548-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.211 0 2.176 1.095 2.157 2.419 0 1.334-.955 2.419-2.157 2.419Zm7.974 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.211 0 2.176 1.095 2.157 2.419 0 1.334-.946 2.419-2.157 2.419Z"/></svg>
+      <span class="nav__discord-label" id="nav-discord-label">Discord</span>
+      <span class="nav__discord-activity" id="nav-discord-activity" hidden></span>
+      <i class="nav__discord-dot" id="nav-discord-live-dot" aria-hidden="true"></i>
+    </button>
   </div>
 </header>
 
-<div class="site-quick-tools" id="site-quick-tools" role="group" aria-label="Global page controls">
+<div class="site-quick-tools" id="site-quick-tools" role="group" aria-label="Theme, sound, and intro controls">
   <button class="nav__icon-btn" id="theme-toggle-btn" type="button" aria-pressed="false" title="Switch light / dark theme for this page" aria-label="Toggle Dawn or Night theme">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41 1.41M17.66 6.34l1.41-1.41"/></svg>
     <span id="theme-toggle-lbl">Dawn</span>
@@ -671,9 +667,19 @@
       </div>
       <div class="discord-dialog__activity-list" id="discord-dialog-activities" role="list"></div>
     </section>
+    <details class="discord-dialog__history gi-rpc__history" id="gi-rpc-history">
+      <summary>
+        <span class="gi-rpc__history-label">Recent activity history</span>
+        <span class="gi-rpc__history-count" id="gi-rpc-history-count">0 sessions</span>
+      </summary>
+      <div class="gi-rpc__history-body">
+        <p class="gi-rpc__history-note">Public Discord activity is archived while live presence is connected, for up to one year.</p>
+        <p class="gi-rpc__history-status" id="gi-rpc-history-status" role="status" aria-live="polite">New activity sessions appear after the live Discord connection is available.</p>
+        <ol class="gi-rpc__history-list" id="gi-rpc-history-list" aria-label="Recent Discord activity sessions"></ol>
+      </div>
+    </details>
     <footer class="discord-dialog__foot">
       <span class="discord-dialog__foot-note" id="discord-dialog-foot-note">Public Discord presence · powered by Lanyard</span>
-      <a href="#gi-rpc-card" id="discord-dialog-full-card">Open full activity card &amp; history <span aria-hidden="true">↗</span></a>
     </footer>
   </section>
 </dialog>
@@ -686,7 +692,6 @@
   <a href="#dontoliver" data-go-page="dontoliver">Don Toliver &middot; NITROUS <small>PAGE 04</small></a>
   <a href="#etherealember" data-go-page="etherealmber">Etherealmber <small>PAGE 05</small></a>
   <span class="mobile-menu__grp">Quick Jump</span>
-  <a href="#gi-rpc-card" data-go-page="genshin">Discord Live RPC <small>STATUS</small></a>
   <a href="#gi-profile-book" data-go-page="genshin">Profile Card &amp; Stats <small>UID</small></a>
   <a href="#enka-showcase-wrap" data-go-page="genshin">Enka Live Party <small>4 UNITS</small></a>
   <a class="gi-desktop-only-link" href="#calendar" data-go-page="genshin">Adventurer Handbook <small>BOOK</small></a>
@@ -698,73 +703,8 @@
 </div>
 
 <main id="main">
-  <nav class="gi-subnav" id="gi-subnav" aria-label="Genshin page sections">
-    <div class="gi-subnav__dockbar" id="gi-subnav-dockbar" role="toolbar" aria-label="Discord status, quick navigation, and page controls">
-      <button class="nav__discord-btn nav__discord-btn--dock" id="discord-dock-trigger" type="button" aria-haspopup="dialog" aria-controls="discord-activity-dialog" aria-expanded="false" aria-label="Open live Discord activity" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.791 19.791 0 0 0-4.885-1.5.07.07 0 0 0-.074.037c-.211.375-.445.866-.608 1.256a18.274 18.274 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.256.077.077 0 0 0-.073-.037 19.736 19.736 0 0 0-4.885 1.5.069.069 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.015.077.077 0 0 0 .084-.027c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.193.372-.291a.074.074 0 0 1 .077-.01c3.928 1.795 8.176 1.795 12.058 0a.074.074 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.298 12.298 0 0 1-1.873.892.076.076 0 0 0-.04.107c.36.699.772 1.363 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.015.077.077 0 0 0 .031-.055c.5-5.177-.838-9.673-3.548-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.211 0 2.176 1.095 2.157 2.419 0 1.334-.955 2.419-2.157 2.419Zm7.974 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.211 0 2.176 1.095 2.157 2.419 0 1.334-.946 2.419-2.157 2.419Z"/></svg>
-        <span class="nav__discord-label">Discord</span>
-        <span class="nav__discord-activity" hidden></span>
-        <i class="nav__discord-dot" aria-hidden="true"></i>
-      </button>
-      <button class="gi-subnav__dockmenu" id="gi-subnav-dock-btn" type="button" aria-expanded="false" aria-controls="gi-subnav-pop" aria-label="Open quick section menu" data-tooltip="All Sections">
-        <svg class="gi-subnav__dico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        <span class="gi-subnav__dockmenu-label">MENU</span>
-        <span class="gi-subnav__dockcur" id="gi-subnav-dock-cur" aria-hidden="true">Overview</span>
-      </button>
-      <a class="gi-subnav__docklink is-active" href="#top" data-gi-dock="top" data-tooltip="Overview" aria-label="Overview">
-        <svg class="gi-subnav__dico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-        <span class="gi-subnav__dlbl">Overview</span>
-      </a>
-      <a class="gi-subnav__docklink" href="#showcase" data-gi-dock="showcase" data-tooltip="Showcase" aria-label="Showcase">
-        <svg class="gi-subnav__dico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg>
-        <span class="gi-subnav__dlbl">Showcase</span>
-      </a>
-      <a class="gi-subnav__docklink" href="#dps" data-gi-dock="dps" data-tooltip="Team DPS" aria-label="Team DPS">
-        <svg class="gi-subnav__dico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        <span class="gi-subnav__dlbl">Team DPS</span>
-      </a>
-      <span class="gi-subnav__docksep" aria-hidden="true"></span>
-      <!-- chrome.js places the live Discord launcher first and the global utility group here on wide Genshin viewports. -->
-    </div>
-    <div class="gi-subnav__mobbar">
-      <span class="gi-subnav__moblabel">
-        <i class="gi-subnav__mobdot" aria-hidden="true"></i>
-        <span id="gi-subnav-current">Overview</span>
-      </span>
-      <button class="gi-subnav__burger" id="gi-subnav-burger" type="button" aria-expanded="false" aria-controls="gi-subnav-drawer" aria-label="Toggle quick section menu">
-        <span>Menu</span>
-        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>
-      </button>
-    </div>
-    <div class="gi-subnav__drawer" id="gi-subnav-drawer" hidden>
-      <a class="gi-subnav__dlink is-active" href="#top" data-go-page="genshin">Overview <small>HERO</small></a>
-      <a class="gi-subnav__dlink" href="#gi-rpc-card" data-go-page="genshin">Discord Live RPC <small>STATUS</small></a>
-      <a class="gi-subnav__dlink gi-subnav__dlink--skirk" href="#skirk" data-go-page="skirk">Why Skirk <small>MAIN</small></a>
-      <a class="gi-subnav__dlink" href="#gi-profile-book" data-go-page="genshin">Profile Card <small>UID</small></a>
-      <a class="gi-subnav__dlink" href="#enka-showcase-wrap" data-go-page="genshin">Enka Live Party <small>4 UNITS</small></a>
-      <a class="gi-subnav__dlink" href="#etherealmber" data-go-page="etherealmber">Etherealmber <small>BRAND</small></a>
-      <a class="gi-subnav__dlink" href="#dontoliver" data-go-page="dontoliver">Don Toliver <small>NITROUS</small></a>
-      <span class="gi-subnav__dnote">3D Handbook, Wishes, Showcase &amp; DPS Calculator are available on Desktop.</span>
-    </div>
-    <div class="gi-subnav__inner" id="gi-subnav-pop">
-      <a class="gi-subnav__link is-active" href="#top" data-spy="top" title="Overview" aria-label="Overview"><svg class="gi-subnav__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span class="gi-subnav__lbl">Overview</span></a>
-      <a class="gi-subnav__link" href="#gi-profile-book" data-spy="gi-profile-book" title="Profile Book" aria-label="Profile Book"><svg class="gi-subnav__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><circle cx="12" cy="9" r="2.2"/><path d="M9 14c.6-1.4 1.7-2 3-2s2.4.6 3 2"/></svg><span class="gi-subnav__lbl">Profile Book</span></a>
-      <a class="gi-subnav__link" href="#enka-showcase-wrap" data-spy="enka-showcase-wrap" title="Enka &amp; Akasha" aria-label="Enka and Akasha"><svg class="gi-subnav__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg><span class="gi-subnav__lbl">Enka &amp; Akasha</span></a>
-      <span class="gi-subnav__sep" aria-hidden="true"></span>
-      <a class="gi-subnav__link" href="#calendar" data-open-book="0" data-spy-book="0,1,2" title="Events" aria-label="Events"><svg class="gi-subnav__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M12 14l1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2z"/></svg><span class="gi-subnav__lbl">Events</span></a>
-      <a class="gi-subnav__link" href="#calendar" data-open-book="3" data-spy-book="3,4" title="Banners" aria-label="Banners"><svg class="gi-subnav__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg><span class="gi-subnav__lbl">Banners</span></a>
-      <a class="gi-subnav__link" href="#calendar" data-open-book="5" data-spy-book="5" title="Maintenance" aria-label="Maintenance"><svg class="gi-subnav__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span class="gi-subnav__lbl">Maint</span></a>
-      <a class="gi-subnav__link" href="#calendar" data-open-book="6" data-spy-book="6" title="Livestream" aria-label="Livestream"><svg class="gi-subnav__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14"/></svg><span class="gi-subnav__lbl">Stream</span></a>
-      <a class="gi-subnav__link" href="#calendar" data-open-book="7" data-spy-book="7" title="Redeem Codes" aria-label="Redeem Codes"><svg class="gi-subnav__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg><span class="gi-subnav__lbl">Codes</span></a>
-      <a class="gi-subnav__link" href="#calendar" data-open-book="8" data-spy-book="8,9,10" title="Wishes" aria-label="Wishes"><svg class="gi-subnav__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.4L19.6 10.6l-5.4 2.2L12 18.2l-2.2-5.4L4.4 10.6l5.4-2.2L12 3z"/><path d="M18.5 16l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"/></svg><span class="gi-subnav__lbl">Wishes</span></a>
-      <a class="gi-subnav__link" href="#calendar" data-open-book="11" data-spy-book="11,12,13" title="Domains &amp; Trackers" aria-label="Domains and Trackers"><svg class="gi-subnav__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6a3 3 0 0 1 6 0v6"/></svg><span class="gi-subnav__lbl">Domains</span></a>
-      <a class="gi-subnav__link" href="#calendar" data-open-book="14" data-spy-book="14" title="Notes" aria-label="Notes"><svg class="gi-subnav__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span class="gi-subnav__lbl">Notes</span></a>
-      <span class="gi-subnav__sep" aria-hidden="true"></span>
-      <a class="gi-subnav__link" href="#showcase" data-spy="showcase" title="Showcase" aria-label="Showcase"><svg class="gi-subnav__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg><span class="gi-subnav__lbl">Showcase</span></a>
-      <a class="gi-subnav__link" href="#dps" data-spy="dps" title="Team DPS" aria-label="Team DPS"><svg class="gi-subnav__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span class="gi-subnav__lbl">Team DPS</span></a>
-      <span class="gi-subnav__docksep" aria-hidden="true"></span>
-    </div>
-  </nav>
+
+
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="hero__sky-layer" id="hero-sky-layer" aria-hidden="true"></div>
     <svg class="hero__facet" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -775,223 +715,15 @@
     </svg>
 
     <div class="hero__inner">
-      <!-- Genshin-Styled Live Discord Rich Presence Card (WebSocket via Lanyard + guns.lol/loxdpsy profile) -->
-      <section class="gi-rpc" id="gi-rpc-card" data-status="unknown" aria-label="Live Discord presence for loxdpsy">
-        <span class="gi-rpc__corner gi-rpc__corner--tl" aria-hidden="true"></span>
-        <span class="gi-rpc__corner gi-rpc__corner--tr" aria-hidden="true"></span>
-        <span class="gi-rpc__corner gi-rpc__corner--bl" aria-hidden="true"></span>
-        <span class="gi-rpc__corner gi-rpc__corner--br" aria-hidden="true"></span>
-        <svg class="gi-rpc__watermark" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-          <circle cx="60" cy="60" r="46" stroke="currentColor" stroke-width="1"/>
-          <circle cx="60" cy="60" r="32" stroke="currentColor" stroke-width=".8" stroke-dasharray="3 4"/>
-          <path d="M60 4 L68 52 L116 60 L68 68 L60 116 L52 68 L4 60 L52 52 Z" stroke="currentColor" stroke-width="1"/>
-          <polygon points="60,26 70,50 94,60 70,70 60,94 50,70 26,60 50,50" fill="currentColor" fill-opacity=".14"/>
-        </svg>
 
-        <div class="gi-rpc__profile">
-          <a class="gi-rpc__crest" href="https://guns.lol/loxdpsy" target="_blank" rel="noopener noreferrer" aria-label="Open loxdpsy profile on guns.lol">
-            <img
-              id="gi-rpc-main-avatar"
-              src="https://r2.guns.lol/ffc1679b-5f62-4c21-8c86-2a4a58b756b7.webp"
-              alt="loxdpsy avatar"
-              width="76"
-              height="76"
-              loading="eager"
-              decoding="async"
-              referrerpolicy="no-referrer"
-            >
-            <span class="gi-rpc__crest-ring" aria-hidden="true"></span>
-          </a>
-
-          <div class="gi-rpc__id">
-            <div class="gi-rpc__name-row">
-              <h2 class="gi-rpc__name" id="gi-rpc-display">loxdpsy</h2>
-              <button class="gi-rpc__ws-pill" id="gi-rpc-ws-pill" type="button" title="WebSocket presence status — click to reconnect">
-                <span class="gi-rpc__ws-dot" aria-hidden="true"></span>
-                <span id="gi-rpc-ws-label">Connecting WS</span>
-              </button>
-            </div>
-            <p class="gi-rpc__bio" id="gi-rpc-bio">Born to die</p>
-            <div class="gi-rpc__meta-row">
-              <span class="gi-rpc__loc">
-                <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 1.2A4.6 4.6 0 0 0 3.4 5.8c0 3.45 4.12 8.27 4.3 8.47a.4.4 0 0 0 .6 0c.18-.2 4.3-5.02 4.3-8.47A4.6 4.6 0 0 0 8 1.2Zm0 6.2a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2Z"/></svg>
-                <span id="gi-rpc-location">El Jadida</span>
-              </span>
-              <span class="gi-rpc__sep" aria-hidden="true">&middot;</span>
-              <span class="gi-rpc__local-time" id="gi-rpc-local-time" title="Live local time in El Jadida, Morocco (Africa/Casablanca)">--:--</span>
-              <span class="gi-rpc__sep" aria-hidden="true">&middot;</span>
-              <a class="gi-rpc__views-pill" id="gi-rpc-views-pill" href="https://guns.lol/loxdpsy" target="_blank" rel="noopener noreferrer" title="27 Profile Views · from guns.lol/loxdpsy" aria-label="27 profile views on guns.lol">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 4.5C6.8 4.5 2.4 7.6.75 12 2.4 16.4 6.8 19.5 12 19.5S21.6 16.4 23.25 12C21.6 7.6 17.2 4.5 12 4.5Zm0 11.75a4.25 4.25 0 1 1 0-8.5 4.25 4.25 0 0 1 0 8.5Zm0-6.65a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8Z"/></svg>
-                <span id="gi-rpc-views-count" data-guns-views="1"><!--GUNS_VIEWS_TEXT_START-->27<!--GUNS_VIEWS_TEXT_END--></span>
-              </a>
-              <span class="gi-rpc__sep" aria-hidden="true">&middot;</span>
-              <a class="gi-rpc__guns-link" href="https://guns.lol/loxdpsy" target="_blank" rel="noopener noreferrer">guns.lol/loxdpsy &rarr;</a>
-            </div>
-            <div class="gi-rpc__socials" id="gi-rpc-socials" role="list" aria-label="Verified profile links">
-              <a class="gi-rpc__soc" role="listitem" href="https://discord.com/users/760881589944057866" target="_blank" rel="noopener noreferrer" aria-label="Open loxd_psy Discord profile" title="Discord · @loxd_psy">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.791 19.791 0 0 0-4.885-1.5.07.07 0 0 0-.074.037c-.211.375-.445.866-.608 1.256a18.274 18.274 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.256.077.077 0 0 0-.073-.037 19.736 19.736 0 0 0-4.885 1.5.069.069 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.015.077.077 0 0 0 .084-.027c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.193.372-.291a.074.074 0 0 1 .077-.01c3.928 1.795 8.176 1.795 12.058 0a.074.074 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.298 12.298 0 0 1-1.873.892.076.076 0 0 0-.04.107c.36.699.772 1.363 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.015.077.077 0 0 0 .031-.055c.5-5.177-.838-9.673-3.548-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.211 0 2.176 1.095 2.157 2.419 0 1.334-.955 2.419-2.157 2.419Zm7.974 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.211 0 2.176 1.095 2.157 2.419 0 1.334-.946 2.419-2.157 2.419Z"/></svg>
-              </a>
-              <a class="gi-rpc__soc" role="listitem" href="https://github.com/loxdpsy" target="_blank" rel="noopener noreferrer" aria-label="Open loxdpsy on GitHub" title="GitHub · loxdpsy">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.56 2.35 1.11 2.92.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.35 9.35 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg>
-              </a>
-              <a class="gi-rpc__soc" role="listitem" href="https://enka.network/u/675891424/" target="_blank" rel="noopener noreferrer" aria-label="Open Enka.Network showcase" title="Enka.Network · UID 675891424">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2z"/></svg>
-              </a>
-              <a class="gi-rpc__soc" role="listitem" href="https://akasha.cv/profile/675891424" target="_blank" rel="noopener noreferrer" aria-label="Open Akasha.cv leaderboard profile" title="Akasha.cv · 675891424">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 3L2 19h4.2l1.6-2.8h8.4L17.8 19H22L12 3zm-2.3 10L12 8.9 14.3 13H9.7z"/></svg>
-              </a>
-              <a class="gi-rpc__hub-pill" role="listitem" id="gi-rpc-hub-pill" href="https://guns.lol/loxdpsy" target="_blank" rel="noopener noreferrer" aria-label="Open all social links (Spotify, Instagram, Steam, Snapchat, Kick) on guns.lol/loxdpsy" title="Open Spotify, Instagram, Steam, Snapchat &amp; Kick on guns.lol/loxdpsy">
-                <span class="gi-rpc__hub-icos" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.59 14.42c-.18.3-.56.39-.86.21-2.35-1.44-5.31-1.76-8.8-.96-.33.08-.67-.13-.74-.46-.08-.33.13-.67.46-.74 3.82-.87 7.1-.5 9.73 1.1.3.18.39.56.21.85zm1.22-2.72c-.23.37-.71.48-1.08.26-2.69-1.65-6.79-2.13-9.97-1.16-.41.12-.85-.11-.97-.52-.12-.41.11-.85.52-.97 3.64-1.1 8.16-.57 11.24 1.32.37.22.48.7.26 1.07zm.11-2.83C14.7 8.95 9.37 8.78 6.29 9.71c-.49.15-1.02-.13-1.17-.62-.15-.49.13-1.02.62-1.17 3.53-1.07 9.41-.86 13.12 1.34.44.26.59.84.33 1.28-.26.44-.83.59-1.27.33z"/></svg>
-                  <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
-                  <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 2a10 10 0 0 0-9.95 9.04l5.35 2.21a2.84 2.84 0 0 1 1.6-.49l.25.01 2.38-3.45v-.05a3.78 3.78 0 1 1 3.78 3.78h-.09l-3.39 2.42v.14a2.84 2.84 0 0 1-5.62.58L2.5 14.6A10 10 0 1 0 12 2z"/></svg>
-                  <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12.2 2.5c2.95 0 5.36 2.12 5.42 5.18.02.87-.06 1.8-.13 2.52.27.14.62.21.93.12.28-.08.56-.16.82-.16.57 0 1.01.36 1.01.84 0 .54-.52.91-1.28 1.2-.22.09-.48.18-.68.27-.14.07-.2.17-.16.33.42 1.65 1.85 3.16 3.45 3.43.29.05.48.24.48.49 0 .37-.48.72-1.45.9-.24.04-.46.15-.54.37-.09.26-.15.54-.27.78-.12.25-.35.34-.64.34-.22 0-.47-.04-.74-.08-.34-.05-.72-.09-1.15-.09-.33 0-.65.06-.99.21-.62.27-1.26.78-2.08 1.15-.55.25-1.14.37-1.8.37h-.4c-.66 0-1.25-.12-1.8-.37-.82-.37-1.46-.88-2.08-1.15-.34-.15-.66-.21-.99-.21-.43 0-.81.04-1.15.09-.27.04-.52.08-.74.08-.29 0-.52-.09-.64-.34-.12-.24-.18-.52-.27-.78-.08-.22-.3-.33-.54-.37-.97-.18-1.45-.53-1.45-.9 0-.25.19-.44.48-.49 1.6-.27 3.03-1.78 3.45-3.43.04-.16-.02-.26-.16-.33-.2-.09-.46-.18-.68-.27-.76-.29-1.28-.66-1.28-1.2 0-.48.44-.84 1.01-.84.26 0 .54.08.82.16.31.09.66.02.93-.12-.07-.72-.15-1.65-.13-2.52.06-3.06 2.47-5.18 5.42-5.18h.4z"/></svg>
-                  <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M3.5 3h5.6v5.4h2.6V5.7h2.7V3H20v5.7h-2.8v2.6h-2.5v1.4h2.5v2.6H20V21h-5.6v-2.7h-2.7v-2.7H9.1V21H3.5V3z"/></svg>
-                </span>
-                <span>All Socials &rarr;</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="gi-rpc__divider" aria-hidden="true">
-          <svg viewBox="0 0 12 12" width="10" height="10" fill="currentColor"><path d="M6 0 7.6 4.4 12 6 7.6 7.6 6 12 4.4 7.6 0 6 4.4 4.4Z"/></svg>
-        </div>
-
-        <div class="gi-rpc__presence" id="gi-rpc-presence">
-          <div class="gi-rpc__art-bg" id="gi-rpc-art-bg" aria-hidden="true"></div>
-          <div class="gi-rpc__p-top">
-            <a class="gi-rpc__dc-ava" href="https://discord.com/users/760881589944057866" target="_blank" rel="noopener noreferrer" title="Open loxd_psy on Discord" aria-label="Open loxd_psy Discord profile">
-              <img
-                id="gi-rpc-dc-avatar"
-                src="https://cdn.discordapp.com/avatars/760881589944057866/746772181c356dcfda0c17bd7479edda.webp?size=512"
-                alt="Discord avatar for loxd_psy"
-                width="48"
-                height="48"
-                loading="eager"
-                decoding="async"
-                referrerpolicy="no-referrer"
-              >
-              <img class="gi-rpc__dc-deco" id="gi-rpc-dc-deco" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" aria-hidden="true" hidden referrerpolicy="no-referrer">
-              <span class="gi-rpc__status-dot is-unknown" id="gi-rpc-status-dot" title="Waiting for live Discord status" aria-label="Discord status not yet available"></span>
-            </a>
-
-            <div class="gi-rpc__dc-info">
-              <div class="gi-rpc__dc-row">
-                <strong class="gi-rpc__dc-user" id="gi-rpc-username">loxd_psy</strong>
-                <span class="gi-rpc__clan" id="gi-rpc-clan" title="Cider Collective (CIDR)">
-                  <img
-                    id="gi-rpc-clan-img"
-                    src="https://cdn.discordapp.com/clan-badges/843954443845238864/ec60c5e6d1f14d3bbff586e2e0b9e54e.png"
-                    alt="CIDR"
-                    width="15"
-                    height="15"
-                    loading="eager"
-                    decoding="async"
-                    referrerpolicy="no-referrer"
-                  >
-                  <svg class="gi-rpc__clan-svg" id="gi-rpc-clan-svg" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" hidden>
-                    <defs>
-                      <linearGradient id="cidr-pink" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#ff8fb8"/>
-                        <stop offset="100%" stop-color="#f2497c"/>
-                      </linearGradient>
-                    </defs>
-                    <path d="M8 14.1s-5.7-3.4-6.4-7C1.1 4.4 2.9 2.4 5.1 2.4c1.3 0 2.3.7 2.9 1.6.6-.9 1.6-1.6 2.9-1.6 2.2 0 4 2 3.5 4.7-.7 3.6-6.4 7-6.4 7Z" fill="url(#cidr-pink)"/>
-                    <path d="M5.2 5.4c.5-.8 1.5-.8 1.8-.3" stroke="#ffe5ee" stroke-width="1.2" stroke-linecap="round" fill="none"/>
-                  </svg>
-                  <span id="gi-rpc-clan-tag">CIDR</span>
-                </span>
-                <span class="gi-rpc__badges" id="gi-rpc-badges">
-                  <img
-                    class="gi-rpc__badge-ico"
-                    src="https://cdn.discordapp.com/badge-icons/8a88d63823d8a71cd5e390baa45efa02.png"
-                    alt="HypeSquad Bravery"
-                    title="HypeSquad Bravery"
-                    width="16"
-                    height="16"
-                    loading="lazy"
-                    decoding="async"
-                    referrerpolicy="no-referrer"
-                  >
-                </span>
-                <span class="gi-rpc__status-txt" id="gi-rpc-status-txt">—</span>
-                <span class="gi-rpc__devices" id="gi-rpc-devices" hidden></span>
-                <span class="gi-rpc__act-nav" id="gi-rpc-act-nav" hidden>
-                  <button type="button" id="gi-rpc-act-prev" aria-label="Previous activity">&lsaquo;</button>
-                  <span id="gi-rpc-act-idx">1/1</span>
-                  <button type="button" id="gi-rpc-act-next" aria-label="Next activity">&rsaquo;</button>
-                </span>
-              </div>
-
-              <div class="gi-rpc__live-label" aria-hidden="true"><span>LIVE NOW</span><span>WHAT I’M DOING</span></div>
-              <div class="gi-rpc__act-eyebrow">
-                <span class="gi-rpc__eq" id="gi-rpc-eq" aria-hidden="true" hidden><i></i><i></i><i></i><i></i></span>
-                <span id="gi-rpc-act-type">Waiting for live Discord presence</span>
-              </div>
-              <div class="gi-rpc__act-title" id="gi-rpc-act-title">Connecting to Lanyard</div>
-              <div class="gi-rpc__act-sub" id="gi-rpc-act-sub">The public Discord status will appear here when available.</div>
-            </div>
-
-            <div class="gi-rpc__art-wrap" id="gi-rpc-art-wrap" hidden>
-              <img
-                id="gi-rpc-art"
-                src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                alt="Discord activity artwork"
-                width="62"
-                height="62"
-                loading="lazy"
-                decoding="async"
-                referrerpolicy="no-referrer"
-              >
-              <img
-                class="gi-rpc__art-sm"
-                id="gi-rpc-art-sm"
-                src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                alt=""
-                width="21"
-                height="21"
-                hidden
-                referrerpolicy="no-referrer"
-              >
-            </div>
-          </div>
-
-          <div class="gi-rpc__p-foot">
-            <div class="gi-rpc__progress" id="gi-rpc-progress" hidden>
-              <span class="gi-rpc__time" id="gi-rpc-t-cur">0:00</span>
-              <span class="gi-rpc__bar"><i id="gi-rpc-bar-fill"></i></span>
-              <span class="gi-rpc__time" id="gi-rpc-t-end">0:00</span>
-            </div>
-            <span class="gi-rpc__elapsed" id="gi-rpc-elapsed" hidden></span>
-            <span class="gi-rpc__rpc-note" id="gi-rpc-note">
-              <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.791 19.791 0 0 0-4.885-1.5.07.07 0 0 0-.074.037c-.211.375-.445.866-.608 1.256a18.274 18.274 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.256.077.077 0 0 0-.073-.037 19.736 19.736 0 0 0-4.885 1.5.069.069 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.015.077.077 0 0 0 .084-.027c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.193.372-.291a.074.074 0 0 1 .077-.01c3.928 1.795 8.176 1.795 12.058 0a.074.074 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.298 12.298 0 0 1-1.873.892.076.076 0 0 0-.04.107c.36.699.772 1.363 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.015.077.077 0 0 0 .031-.055c.5-5.177-.838-9.673-3.548-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.211 0 2.176 1.095 2.157 2.419 0 1.334-.955 2.419-2.157 2.419Zm7.974 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.211 0 2.176 1.095 2.157 2.419 0 1.334-.946 2.419-2.157 2.419Z"/></svg>
-              <span id="gi-rpc-note-text">Connecting live WebSocket&hellip;</span>
-            </span>
-            <button class="gi-rpc__copy" id="gi-rpc-copy-user" type="button" title="Copy Discord handle loxd_psy">Copy @loxd_psy</button>
-          </div>
-
-          <details class="gi-rpc__history" id="gi-rpc-history">
-            <summary>
-              <span class="gi-rpc__history-label">Recent activity history</span>
-              <span class="gi-rpc__history-count" id="gi-rpc-history-count">0 sessions</span>
-            </summary>
-            <div class="gi-rpc__history-body">
-              <p class="gi-rpc__history-note">Public Discord activity is archived while this live profile is connected, for up to one year.</p>
-              <p class="gi-rpc__history-status" id="gi-rpc-history-status" role="status" aria-live="polite">New sessions appear after the live Discord profile connects.</p>
-              <ol class="gi-rpc__history-list" id="gi-rpc-history-list" aria-label="Recent Discord activity sessions"></ol>
-            </div>
-          </details>
-        </div>
-      </section>
 
       <div class="hero__grid">
         <div>
-          <span class="ribbon-tag">Founder's Station &middot; @loxdpsy</span>
+          <span class="ribbon-tag">Genshin Impact &middot; UID 675891424</span>
 
           <h1 class="hero__title" id="hero-title">
-            The Archive of <span class="hero__title-accent">Etherealmber</span>
-            <span class="hero__title-amp">&amp;</span> the worlds beyond
+            Genshin Impact <span class="hero__title-accent">Live Station</span>
+            <span class="hero__title-amp">&middot;</span> Teyvat in real time
           </h1>
 
           <div class="diamond-rule" aria-hidden="true">
@@ -1002,14 +734,12 @@
           </div>
 
           <p class="hero__sub">
-            Personal site of Haytam, founder of <strong>Etherealmber</strong> (edge-first commerce
-            software built in Morocco). Also hosts dedicated tribute pages for <strong>Don Toliver (NITROUS)</strong> and
-            <strong>Black Clover</strong>, plus a live-synced <strong>Genshin Impact</strong> profile, Character &amp; Weapon
-            viewer, Version 7.3 event calendar, and update timers.
+            Your live station for Teyvat: explore the current patch and its nations, check the interactive 24-hour clock,
+            and follow account builds, characters, weapons, events, wishes, and update countdowns.
           </p>
 
           <div class="hero__cta">
-            <a class="btn btn--gold btn--lg" href="#etherealmber">Explore Etherealmber</a>
+            <a class="btn btn--gold btn--lg" href="#nations-ribbon">Current Patch &amp; Nations</a>
             <a class="btn btn--teal btn--lg" href="#showcase">Character &middot; Weapon</a>
             <a class="btn btn--lg" href="#calendar" data-open-book="4" id="hero-cta-countdowns">Live Countdowns</a>
             <button class="btn btn--paimon btn--lg" type="button" id="paimon-voice-btn" title="Play a random official Paimon voice line" aria-label="Talk to Paimon — play a random official Paimon voice line">
@@ -1442,6 +1172,7 @@
           <small>Featured: Anastasya, Danica &middot; Account: Vodyanitsa C0</small>
         </div>
       </div>
+
     </div>
   </section>
 
@@ -1936,7 +1667,7 @@
   </section>
 
   <!-- Signature dontoliver.com Bottom-Left Floating Frosted Utility Bar -->
-  <button id="dt-corner-hazmat" type="button" title="Click and hold anywhere to spray N₂O" aria-label="Hazmat spray technician — click and hold anywhere to spray nitrous" hidden>
+  <button id="dt-corner-hazmat" type="button" title="Click and hold anywhere to spray N₂O" aria-label="Hazmat spray technician — click and hold anywhere to spray nitrous">
     <span class="dt-man-rig" id="dt-man-rig" aria-hidden="true">
       <img
         id="dt-man-body"
@@ -1969,8 +1700,8 @@
     <span class="dt-corner-hazmat__tip" id="dt-spray-hint" aria-hidden="true">CLICK AND HOLD TO SPRAY</span>
   </button>
 
-  <div id="dt-dock" role="toolbar" aria-label="NITROUS quick menu">
-    <button class="dt-dock__btn" id="dt-dock-menu" type="button" aria-expanded="false" aria-controls="dt-menu-pop">
+  <div id="dt-dock" role="toolbar" aria-label="NITROUS quick menu and page controls">
+    <button class="dt-dock__btn" id="dt-dock-menu" type="button" aria-expanded="false" aria-controls="dt-menu-pop" aria-label="Open NITROUS quick menu">
       <svg class="dt-dock__ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       <span>MENU</span>
     </button>
@@ -5890,6 +5621,15 @@
   </div>
 </footer>
 
+<button class="btt-fab" id="back-to-top-fab" type="button" aria-label="Back to top" title="Back to top" aria-hidden="true" tabindex="-1">
+  <span class="btt-fab__diamond" aria-hidden="true"></span>
+  <svg class="btt-fab__ring" viewBox="0 0 48 48" aria-hidden="true">
+    <circle class="btt-fab__ring-bg" cx="24" cy="24" r="21"></circle>
+    <circle class="btt-fab__ring-fg" id="back-to-top-progress" cx="24" cy="24" r="21" stroke-dasharray="131.95" stroke-dashoffset="131.95"></circle>
+  </svg>
+  <svg class="btt-fab__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
 <!-- Legal Popup Modal (Legal Notice · Privacy & Cookies · Disclaimer & Credits) -->
 <div class="legal-modal" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" hidden>
   <div class="legal-modal__panel">
@@ -8090,12 +7830,12 @@ window.__GUNS_VIEWS_BASE = /*GUNS_VIEWS_START*/27/*GUNS_VIEWS_END*/;
 </script>
 <script src="js/sakuga-fx.js?v=96" defer></script>
 <script src="js/discord-activity-history.js?v=97" defer></script>
-<script src="js/core.js?v=98" defer></script>
-<script src="js/discord-activity-popover.js?v=103" defer></script>
+<script src="js/core.js?v=102" defer></script>
+<script src="js/discord-activity-popover.js?v=106" defer></script>
 <script src="js/skirk-rift.js?v=96" defer></script>
 <script src="js/asta.js?v=96" defer></script>
-<script src="js/chrome.js?v=100" defer></script>
-<script src="js/nitrous.js?v=96" defer></script>
+<script src="js/chrome.js?v=105" defer></script>
+<script src="js/nitrous.js?v=98" defer></script>
 <script>/* Enable only after the website's Supabase project ref is verified against the migration target. */ window.__LOXDPSY_SITE_METRICS_ENABLED__ = false;</script>
 <script src="js/supabase-config.js?v=97" defer></script>
 <script src="js/site-metrics.js?v=96" defer></script>

@@ -1,15 +1,13 @@
-/* Hover preview and accessible click/tap dialog for the live Discord presence card. */
+/* Click/tap-only global Discord activity dialog, fed directly by the shared presence stream. */
 (function initDiscordActivityDialog() {
   'use strict';
 
   if (typeof document === 'undefined' || typeof window === 'undefined') return;
 
   const trigger = document.getElementById('discord-activity-trigger');
-  const triggers = [trigger, document.getElementById('discord-dock-trigger')].filter(Boolean);
+  const triggers = trigger ? [trigger] : [];
   const dialog = document.getElementById('discord-activity-dialog');
   const closeButton = document.getElementById('discord-dialog-close');
-  const fullCardLink = document.getElementById('discord-dialog-full-card');
-  const panel = dialog && dialog.querySelector('.discord-dialog__panel');
   if (!trigger || !dialog) return;
 
   const $ = (id) => document.getElementById(id);
@@ -48,12 +46,6 @@
   };
   let liveSnapshot = null;
   let connectionState = { mode: 'connecting', pingMs: null, lastLiveAt: 0 };
-  let activeTrigger = trigger;
-  let hoverOpenTimer = null;
-  let hoverCloseTimer = null;
-  let syncFrame = 0;
-  let pointerOnTrigger = false;
-  let pointerOnPanel = false;
   let renderedActivityKey = '';
 
   function text(node, value, fallback) {
@@ -62,6 +54,11 @@
 
   function setExpanded(expanded) {
     triggers.forEach((node) => node.setAttribute('aria-expanded', String(Boolean(expanded))));
+  }
+
+  function setDialogCursorMode(active) {
+    const root = document.documentElement;
+    if (root && root.classList) root.classList.toggle('discord-activity-open', Boolean(active));
   }
 
   function cleanHttpsUrl(value) {
@@ -400,55 +397,27 @@
     }
   }
 
-  function syncFromLiveCard() {
-    const card = $('gi-rpc-card');
-    if (!card) return;
-
-    const name = $('gi-rpc-display');
-    const username = $('gi-rpc-username');
-    const avatar = $('gi-rpc-dc-avatar') || $('gi-rpc-main-avatar');
-    const wsLabel = $('gi-rpc-ws-label');
-    const actType = $('gi-rpc-act-type');
-    const actTitle = $('gi-rpc-act-title');
-    const actSub = $('gi-rpc-act-sub');
-    const artWrap = $('gi-rpc-art-wrap');
-    const art = $('gi-rpc-art');
-    const rawStatus = String(card.getAttribute('data-status') || 'unknown').toLowerCase();
-    const title = actTitle && actTitle.textContent.trim() ? actTitle.textContent.trim() : '';
-    const type = actType && actType.textContent.trim() ? actType.textContent.trim() : '';
-    const artSrc = art && (art.currentSrc || art.getAttribute('src'));
-    const hasArt = Boolean(artSrc && artWrap && !artWrap.hidden && !isPlaceholderImage(artSrc));
-    const fallbackActivity = title && !/^(connecting to lanyard|waiting for live discord presence)$/i.test(title)
-      ? [{
-          kind: /spotify|listening/i.test(type) ? 'spotify' : 'activity',
-          name: type || 'Discord activity',
-          eyebrow: type || 'Discord activity',
-          title,
-          subtitle: actSub && actSub.textContent.trim() || '',
-          art: hasArt ? artSrc : '',
-          link: '',
-          startedAt: 0
-        }]
-      : [];
-    const label = wsLabel && wsLabel.textContent.trim() ? wsLabel.textContent.trim() : 'Connecting';
-    const modeFromCard = /live|connected/i.test(label) ? 'live' : /snapshot/i.test(label) ? 'rest' : connectionState.mode;
-    const snapshot = liveSnapshot ? {
-      ...liveSnapshot,
-      connectionMode: connectionState.mode || liveSnapshot.connectionMode || modeFromCard,
-      pingMs: connectionState.pingMs != null ? connectionState.pingMs : liveSnapshot.pingMs
-    } : {
-      displayName: name && name.textContent.trim() || 'loxdpsy',
-      username: username && username.textContent.trim() || 'loxd_psy',
-      avatar: avatar && (avatar.currentSrc || avatar.getAttribute('src')) || fallbackAvatar,
-      status: rawStatus,
-      connectionMode: modeFromCard,
-      pingMs: connectionState.pingMs,
-      lastUpdated: connectionState.lastLiveAt || 0,
-      devices: [],
-      activities: fallbackActivity,
-      selectedIndex: 0,
-      customStatus: null
-    };
+  function syncFromPresence() {
+    const snapshot = liveSnapshot
+      ? {
+          ...liveSnapshot,
+          connectionMode: connectionState.mode || liveSnapshot.connectionMode || 'connecting',
+          pingMs: connectionState.pingMs != null ? connectionState.pingMs : liveSnapshot.pingMs,
+          lastUpdated: liveSnapshot.lastUpdated || connectionState.lastLiveAt || 0
+        }
+      : {
+          displayName: 'loxdpsy',
+          username: 'loxd_psy',
+          avatar: fallbackAvatar,
+          status: 'unknown',
+          connectionMode: connectionState.mode,
+          pingMs: connectionState.pingMs,
+          lastUpdated: connectionState.lastLiveAt,
+          devices: [],
+          activities: [],
+          selectedIndex: 0,
+          customStatus: null
+        };
     renderPresence(snapshot);
   }
 
@@ -461,7 +430,7 @@
       pingMs: detail.pingMs != null ? detail.pingMs : connectionState.pingMs,
       lastLiveAt: detail.lastUpdated || connectionState.lastLiveAt
     };
-    syncFromLiveCard();
+    syncFromPresence();
   }
 
   function acceptConnection(event) {
@@ -472,255 +441,64 @@
       pingMs: detail.pingMs != null ? detail.pingMs : connectionState.pingMs,
       lastLiveAt: detail.lastLiveAt || connectionState.lastLiveAt
     };
-    syncFromLiveCard();
+    syncFromPresence();
   }
 
-  function scheduleSync() {
-    if (syncFrame) return;
-    const run = () => {
-      syncFrame = 0;
-      syncFromLiveCard();
-    };
-    syncFrame = typeof window.requestAnimationFrame === 'function' ? window.requestAnimationFrame(run) : window.setTimeout(run, 0);
-  }
-
-  function clearHoverTimers() {
-    if (hoverOpenTimer) {
-      clearTimeout(hoverOpenTimer);
-      hoverOpenTimer = null;
-    }
-    if (hoverCloseTimer) {
-      clearTimeout(hoverCloseTimer);
-      hoverCloseTimer = null;
-    }
-  }
-
-  function openDialog(options, sourceTrigger) {
-    if (sourceTrigger) activeTrigger = sourceTrigger;
-    const fromHover = Boolean(options && options.hover);
-    syncFromLiveCard();
-
-    if (fromHover) {
-      if (dialog.open) return;
-      try {
-        if (typeof dialog.show === 'function') dialog.show();
-        else dialog.setAttribute('open', '');
-      } catch {
-        dialog.setAttribute('open', '');
-      }
-      dialog.setAttribute('data-open-mode', 'hover');
-      dialog.removeAttribute('aria-modal');
-      setExpanded(true);
-      return;
-    }
-
-    if (dialog.open && dialog.getAttribute('data-open-mode') === 'modal') return;
-    if (dialog.open) {
-      if (typeof dialog.close === 'function') dialog.close();
-      else dialog.removeAttribute('open');
-    }
-    if (!dialog.open) {
-      try {
-        if (typeof dialog.showModal === 'function') dialog.showModal();
-        else dialog.setAttribute('open', '');
-      } catch {
-        dialog.setAttribute('open', '');
-      }
+  function openDialog(sourceTrigger) {
+    if (dialog.open) return;
+    syncFromPresence();
+    setDialogCursorMode(true);
+    try {
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
+    } catch {
+      dialog.setAttribute('open', '');
     }
     dialog.setAttribute('data-open-mode', 'modal');
     dialog.setAttribute('aria-modal', 'true');
     setExpanded(true);
-    if (closeButton) {
-      try { closeButton.focus({ preventScroll: true }); }
-      catch { closeButton.focus(); }
-    }
-  }
-
-  function closeDialog(restoreFocus) {
-    clearHoverTimers();
-    pointerOnPanel = false;
-    if (typeof dialog.close === 'function' && dialog.open) dialog.close();
-    else dialog.removeAttribute('open');
-    dialog.removeAttribute('data-open-mode');
-    dialog.removeAttribute('aria-modal');
-    setExpanded(false);
-    const focusTarget = activeTrigger && activeTrigger.isConnected && !activeTrigger.hidden ? activeTrigger : trigger;
-    if (restoreFocus && focusTarget.isConnected) {
+    const focusTarget = closeButton || sourceTrigger || trigger;
+    if (focusTarget && typeof focusTarget.focus === 'function') {
       try { focusTarget.focus({ preventScroll: true }); }
       catch { focusTarget.focus(); }
     }
   }
 
-  function openFullActivityCard(event) {
-    if (event) event.preventDefault();
-    clearHoverTimers();
-    closeDialog(false);
-
-    const page = document.documentElement && document.documentElement.getAttribute('data-page');
-    if (page !== 'genshin') {
-      if (typeof window.__switchSitePage === 'function') {
-        window.__switchSitePage('genshin', {
-          sfx: false,
-          anchor: '#gi-rpc-card',
-          scrollToTop: false,
-          instant: true,
-          skipTransition: true
-        });
-      } else {
-        const genshinTab = $('ptab-genshin');
-        if (genshinTab && typeof genshinTab.click === 'function') genshinTab.click();
-      }
+  function closeDialog(restoreFocus) {
+    if (typeof dialog.close === 'function' && dialog.open) dialog.close();
+    else dialog.removeAttribute('open');
+    dialog.removeAttribute('data-open-mode');
+    dialog.removeAttribute('aria-modal');
+    setExpanded(false);
+    setDialogCursorMode(false);
+    if (restoreFocus && trigger && trigger.isConnected) {
+      try { trigger.focus({ preventScroll: true }); }
+      catch { trigger.focus(); }
     }
-
-    try {
-      if (window.history && typeof window.history.replaceState === 'function') {
-        window.history.replaceState(null, '', '#gi-rpc-card');
-      } else if (window.location) {
-        window.location.hash = '#gi-rpc-card';
-      }
-    } catch {}
-
-    const scrollToCard = () => {
-      const card = $('gi-rpc-card');
-      if (!card || typeof card.scrollIntoView !== 'function') return;
-      let reduceMotion = false;
-      try { reduceMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
-      catch {}
-      try { card.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); }
-      catch { card.scrollIntoView(); }
-    };
-    if (typeof window.requestAnimationFrame === 'function') window.requestAnimationFrame(scrollToCard);
-    else window.setTimeout(scrollToCard, 50);
-  }
-
-  function scheduleHoverClose() {
-    if (!dialog.open || dialog.getAttribute('data-open-mode') !== 'hover') return;
-    if (hoverCloseTimer) clearTimeout(hoverCloseTimer);
-    hoverCloseTimer = setTimeout(() => {
-      hoverCloseTimer = null;
-      if (pointerOnTrigger || pointerOnPanel || dialog.getAttribute('data-open-mode') !== 'hover') return;
-      closeDialog(false);
-    }, 700);
-  }
-
-  function supportsHover(event) {
-    if (event && event.pointerType === 'touch') return false;
-    if (typeof window.matchMedia === 'function') {
-      return window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    }
-    return Boolean(event && (event.pointerType === 'mouse' || event.pointerType === 'pen'));
   }
 
   window.addEventListener('loxdpsy:discord-presence', acceptPresence);
   window.addEventListener('loxdpsy:discord-connection', acceptConnection);
 
-  triggers.forEach((node) => {
-    node.addEventListener('pointerenter', (event) => {
-      pointerOnTrigger = true;
-      if (!supportsHover(event)) return;
-      clearHoverTimers();
-      hoverOpenTimer = setTimeout(() => {
-        hoverOpenTimer = null;
-        if (pointerOnTrigger && !dialog.open) openDialog({ hover: true }, node);
-      }, 420);
-    });
-    node.addEventListener('pointerleave', () => {
-      pointerOnTrigger = false;
-      if (hoverOpenTimer) {
-        clearTimeout(hoverOpenTimer);
-        hoverOpenTimer = null;
-      }
-      scheduleHoverClose();
-    });
-  });
-  if (panel) {
-    panel.addEventListener('pointerenter', () => {
-      pointerOnPanel = true;
-      if (hoverCloseTimer) {
-        clearTimeout(hoverCloseTimer);
-        hoverCloseTimer = null;
-      }
-    });
-    panel.addEventListener('pointerleave', () => {
-      pointerOnPanel = false;
-      scheduleHoverClose();
-    });
-    panel.addEventListener('pointerdown', () => {
-      if (dialog.getAttribute('data-open-mode') === 'hover') {
-        dialog.setAttribute('data-open-mode', 'pinned');
-        clearHoverTimers();
-      }
-    });
-    panel.addEventListener('focusin', () => {
-      if (dialog.getAttribute('data-open-mode') === 'hover') {
-        dialog.setAttribute('data-open-mode', 'pinned');
-        clearHoverTimers();
-      }
-    });
-  }
-
   triggers.forEach((node) => node.addEventListener('click', (event) => {
     event.preventDefault();
     event.stopPropagation();
-    clearHoverTimers();
-    openDialog(null, node);
+    openDialog(node);
   }));
   if (closeButton) closeButton.addEventListener('click', () => closeDialog(true));
-  if (fullCardLink) fullCardLink.addEventListener('click', openFullActivityCard);
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog && dialog.getAttribute('data-open-mode') === 'modal') closeDialog(true);
   });
-  dialog.addEventListener('cancel', (event) => {
-    if (dialog.getAttribute('data-open-mode') !== 'modal') {
-      event.preventDefault();
-      closeDialog(false);
-    } else {
-      dialog.removeAttribute('data-open-mode');
-      dialog.removeAttribute('aria-modal');
-      setExpanded(false);
-      clearHoverTimers();
-    }
-  });
+  dialog.addEventListener('cancel', () => closeDialog(true));
   dialog.addEventListener('close', () => {
     if (dialog.open) return;
     dialog.removeAttribute('data-open-mode');
     dialog.removeAttribute('aria-modal');
     setExpanded(false);
-    clearHoverTimers();
+    setDialogCursorMode(false);
   });
-  document.addEventListener('pointerdown', (event) => {
-    const mode = dialog.getAttribute('data-open-mode');
-    if (mode !== 'hover' && mode !== 'pinned') return;
-    if (dialog.contains(event.target) || triggers.some((node) => node.contains(event.target))) return;
-    closeDialog(false);
-  });
-
-  const liveCard = $('gi-rpc-card');
-  if (liveCard && typeof MutationObserver === 'function') {
-    const observer = new MutationObserver(scheduleSync);
-    [
-      liveCard,
-      $('gi-rpc-display'),
-      $('gi-rpc-username'),
-      $('gi-rpc-dc-avatar'),
-      $('gi-rpc-ws-label'),
-      $('gi-rpc-act-type'),
-      $('gi-rpc-act-title'),
-      $('gi-rpc-act-sub'),
-      $('gi-rpc-art-wrap'),
-      $('gi-rpc-art')
-    ].filter(Boolean).forEach((node) => {
-      observer.observe(node, {
-        attributes: true,
-        childList: true,
-        characterData: true,
-        subtree: true,
-        attributeFilter: ['data-status', 'src', 'hidden']
-      });
-    });
-  }
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) syncFromLiveCard();
+    if (!document.hidden) syncFromPresence();
   });
   window.addEventListener('hashchange', () => {
     if (dialog.open) closeDialog(false);
@@ -731,5 +509,5 @@
     if (selected) renderPrimaryTiming(selected.item);
   }, 1000);
 
-  syncFromLiveCard();
+  syncFromPresence();
 })();

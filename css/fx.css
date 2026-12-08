@@ -625,7 +625,7 @@ html[data-page="dontoliver"] #dt-dock {
     a, button, [role="button"], [role="tab"], [role="option"], [role="menuitem"],
     label, select, option, summary,
     input[type="checkbox"], input[type="radio"], input[type="range"], input[type="submit"], input[type="button"], input[type="file"],
-    .nav-hover-zone, .subnav-hover-zone, .dt-ed-card, .dt-ed-media, .dt-swatch, .dt-track, .dt-vid-card, .dt-era-tab,
+    .nav-hover-zone, .dt-ed-card, .dt-ed-media, .dt-swatch, .dt-track, .dt-vid-card, .dt-era-tab,
     .bc-vo-item, .bc-vault__item, .gi-pcard, .enka-slot, .ak-card, .nat-chip, .sc-thumb,
     #ptab-genshin, #ptab-skirk, #ptab-asta, #ptab-dontoliver, #ptab-etherealmber,
     #dt-corner-hazmat, #dt-dock, [tabindex]
@@ -1745,14 +1745,6 @@ html.gi-shock-shake-xl main#main {
   cursor: pointer;
 }
 
-/* Strict Genshin sidebar lock on non-Genshin pages */
-html:not([data-page="genshin"]) #gi-subnav,
-html:not([data-page="genshin"]) #subnav-hover-zone {
-  display: none !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-}
-
 /* Skirk in-page Full Build Sheet popup modal polish (stays 100% inside #skirk!) */
 html[data-page="skirk"] #gi-char-screen:not([hidden]) {
   z-index: 99960 !important;
@@ -1803,18 +1795,11 @@ html[data-page="etherealmber"] #site-custom-tip {
   border-radius: 6px !important;
 }
 
-/* ============================================================================
-   PR #53: PER-PAGE BACK-TO-TOP FAB POSITIONING & NATIVE THEMING
-   - Moves .btt-fab to bottom-left above #dt-dock on #dontoliver (clear of Spray-Man)
-   - Removes Genshin gold/navy ring leak from non-Genshin pages
-   ============================================================================ */
+/* Back-to-Top theme accents stay page-specific; corner placement is shared in ui-refinements.css. */
 html[data-page]:not([data-page="genshin"]) .btt-fab__diamond {
   display: none !important;
 }
 html[data-page="dontoliver"] .btt-fab {
-  left: clamp(14px, 2vw, 26px) !important;
-  right: auto !important;
-  bottom: clamp(72px, calc(2vw + 58px), 84px) !important;
   width: 44px !important;
   height: 44px !important;
   background: #111214 !important;
@@ -2287,8 +2272,6 @@ html[data-page="dontoliver"][data-theme="night"] .dt-vinyl-hole {
     --sleeve: clamp(134px, 46vw, 172px);
   }
   html[data-page="dontoliver"] .btt-fab {
-    left: 10px !important;
-    bottom: 68px !important;
     width: 40px !important;
     height: 40px !important;
   }
@@ -2487,15 +2470,6 @@ html:not([data-page="dontoliver"]) .dt-nitro-word-fx {
   display: none !important;
 }
 
-/* ============================================================================
-   PR #58: Minimal Floating Bottom Pill Docks (#gi-subnav & #dt-dock)
-           Replaces tall vertical Genshin sidebar with sleek bottom-left pill
-           + upward 2-column menu popover; keeps Don Toliver dock minimal MENU
-   ============================================================================ */
-.gi-subnav__dockbar {
-  display: none;
-}
-
 /* Keep Don Toliver bottom dock ultra-minimal single MENU pill (no EFFECTS/SOUND clutter) */
 html[data-page="dontoliver"] #dt-dock {
   width: fit-content !important;
@@ -2510,338 +2484,10 @@ html[data-page="dontoliver"] #dt-dock .dt-dock__btn {
 }
 
 @media (min-width: 1024px) {
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav:not(.spa-hidden):not([hidden]),
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav.is-compact:not(.spa-hidden):not([hidden]),
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav.is-compact:not(.is-peek):not(:hover):not(:focus-within):not(.spa-hidden),
-  html[data-page="genshin"][data-theme="dawn"] nav.gi-subnav#gi-subnav.is-compact:not(.is-peek):not(:hover):not(:focus-within):not(.spa-hidden) {
-    position: fixed !important;
-    top: auto !important;
-    bottom: 20px !important;
-    left: 20px !important;
-    right: auto !important;
-    transform: none !important;
-    width: auto !important;
-    min-width: 0 !important;
-    max-width: calc(100vw - 40px) !important;
-    max-height: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    opacity: 1 !important;
-    background: transparent !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    overflow: visible !important;
-    z-index: 960 !important;
-  }
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav::before,
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav::after {
-    display: none !important;
-  }
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav:not(.spa-hidden):not([hidden]) .gi-subnav__dockbar {
-    display: inline-flex !important;
-    align-items: center;
-    gap: 4px;
-    padding: 5px 7px;
-    border-radius: 999px;
-    background: rgba(11, 15, 26, .96);
-    border: 1px solid rgba(235, 206, 142, .34);
-    box-shadow: 0 16px 42px rgba(0, 0, 0, .58), inset 0 1px 0 rgba(255, 255, 255, .08);
-    backdrop-filter: blur(14px) saturate(1.15);
-    -webkit-backdrop-filter: blur(14px) saturate(1.15);
-    color: #e8ecf5;
-    font-family: var(--mono, ui-monospace, monospace);
-    transition: padding 220ms cubic-bezier(0.22, 1, 0.36, 1), gap 220ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  html[data-page="genshin"][data-theme="dawn"] nav.gi-subnav#gi-subnav:not(.spa-hidden):not([hidden]) .gi-subnav__dockbar {
-    background: rgba(250, 245, 234, .97);
-    border-color: rgba(164, 126, 62, .42);
-    box-shadow: 0 14px 36px rgba(56, 42, 20, .20), inset 0 1px 0 rgba(255, 255, 255, .92);
-    color: #2b2418;
-  }
-  /* Keep Paimon VO toast safely clear above the floating dock */
   html[data-page="genshin"] #paimon-vo-toast.paimon-vo-toast {
     left: 20px !important;
     bottom: 84px !important;
     z-index: 980 !important;
-  }
-  .gi-subnav__dico {
-    width: 16px;
-    height: 16px;
-    flex: none;
-    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), width 220ms cubic-bezier(0.22, 1, 0.36, 1), height 220ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  /* ── PR #62: ALWAYS-MINIMAL ICON-ONLY DOCK + MAGNETIC HOVER MAGNIFICATION ──
-     Locked to the clean icon-only pill at all scroll positions so it never covers
-     page content (e.g. Original Resin Calculator). Hovering smoothly magnifies
-     the hovered icon & neighbours and shows a floating tooltip pill above. */
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav .gi-subnav__dockbar {
-    gap: 6px !important;
-    padding: 6px 8px !important;
-  }
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav .gi-subnav__dlbl {
-    display: none !important;
-  }
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav .gi-subnav__dockbar .gi-subnav__docksep:last-of-type {
-    display: none !important;
-  }
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav .gi-subnav__dockmenu,
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav .gi-subnav__docklink {
-    position: relative;
-    width: 38px !important;
-    height: 38px !important;
-    padding: 0 !important;
-    justify-content: center !important;
-    transform-origin: center bottom;
-    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background 160ms ease, color 160ms ease, box-shadow 180ms ease;
-    will-change: transform;
-  }
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav .gi-subnav__dico {
-    width: 20px;
-    height: 20px;
-  }
-  /* Magnetic magnification: hovered element scales up smoothly; neighbours lift gently */
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav .gi-subnav__dockbar > :is(a, button):hover,
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav .gi-subnav__dockbar > :is(a, button):focus-visible {
-    transform: translateY(-6px) scale(1.28);
-    z-index: 4;
-    background: rgba(235, 206, 142, .22);
-    color: #fae2a5;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, .42), inset 0 0 0 1px rgba(235, 206, 142, .52);
-  }
-  html[data-page="genshin"][data-theme="dawn"] nav.gi-subnav#gi-subnav .gi-subnav__dockbar > :is(a, button):hover {
-    background: rgba(164, 126, 62, .22);
-    color: #4a310a;
-    box-shadow: 0 8px 18px rgba(56, 42, 20, .18), inset 0 0 0 1px rgba(164, 126, 62, .55);
-  }
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav .gi-subnav__dockbar > :is(a, button):has(+ :is(a, button):hover),
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav .gi-subnav__dockbar > :is(a, button):hover + :is(a, button) {
-    transform: translateY(-2px) scale(1.11);
-    z-index: 2;
-  }
-  /* Clean floating tooltip above hovered minimized icon */
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav [data-tooltip]::after {
-    content: attr(data-tooltip);
-    position: absolute;
-    left: 50%;
-    bottom: calc(100% + 9px);
-    transform: translateX(-50%) translateY(4px) scale(0.78);
-    white-space: nowrap;
-    padding: 5px 10px;
-    border-radius: 8px;
-    background: #141824;
-    border: 1px solid rgba(235, 206, 142, .36);
-    color: #f4ebd6;
-    font-family: var(--sans, system-ui, sans-serif);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .02em;
-    opacity: 0;
-    pointer-events: none;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, .42);
-    transition: opacity 140ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  html[data-page="genshin"][data-theme="dawn"] nav.gi-subnav#gi-subnav [data-tooltip]::after {
-    background: #2b2418;
-    color: #fbf7ee;
-  }
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav [data-tooltip]:hover::after,
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav [data-tooltip]:focus-visible::after {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0) scale(0.78);
-  }
-  .gi-subnav__dockmenu {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    height: 34px;
-    padding: 0 13px;
-    border: 0;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, .07);
-    color: inherit;
-    font-family: inherit;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: .1em;
-    cursor: pointer;
-    transition: background .16s ease, color .16s ease;
-    white-space: nowrap;
-  }
-  .gi-subnav__dockmenu:hover,
-  .gi-subnav__dockmenu[aria-expanded="true"] {
-    background: rgba(235, 206, 142, .20);
-    color: #fae2a5;
-  }
-  html[data-theme="dawn"] .gi-subnav__dockmenu {
-    background: rgba(164, 126, 62, .12);
-  }
-  html[data-theme="dawn"] .gi-subnav__dockmenu:hover,
-  html[data-theme="dawn"] .gi-subnav__dockmenu[aria-expanded="true"] {
-    background: rgba(164, 126, 62, .24);
-    color: #5a3e10;
-  }
-  .gi-subnav__dockcur {
-    font-weight: 600;
-    letter-spacing: .04em;
-    font-size: 10.5px;
-    opacity: .68;
-    padding-left: 7px;
-    border-left: 1px solid currentColor;
-    max-width: 112px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .gi-subnav__docksep {
-    width: 1px;
-    height: 18px;
-    margin: 0 3px;
-    background: rgba(255, 255, 255, .16);
-    flex: none;
-  }
-  html[data-theme="dawn"] .gi-subnav__docksep {
-    background: rgba(74, 58, 32, .18);
-  }
-  .gi-subnav__docklink {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    height: 32px;
-    padding: 0 11px;
-    border-radius: 999px;
-    color: rgba(232, 236, 245, .78);
-    text-decoration: none;
-    font-family: var(--sans, system-ui, sans-serif);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: .01em;
-    transition: background .15s ease, color .15s ease;
-    white-space: nowrap;
-  }
-  .gi-subnav__docklink:hover,
-  .gi-subnav__docklink.is-active {
-    background: rgba(255, 255, 255, .10);
-    color: #ffffff;
-  }
-  .gi-subnav__docklink.is-active {
-    box-shadow: inset 0 0 0 1px rgba(235, 206, 142, .42);
-    color: #f9e0a2;
-  }
-  html[data-theme="dawn"] .gi-subnav__docklink {
-    color: rgba(43, 36, 24, .76);
-  }
-  html[data-theme="dawn"] .gi-subnav__docklink:hover,
-  html[data-theme="dawn"] .gi-subnav__docklink.is-active {
-    background: rgba(164, 126, 62, .16);
-    color: #20190e;
-  }
-  .gi-subnav__badge-inline {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 16px;
-    padding: 0 5px;
-    border-radius: 4px;
-    font-family: var(--mono, monospace);
-    font-size: 8.5px;
-    font-style: normal;
-    font-weight: 800;
-    letter-spacing: .06em;
-    line-height: 1;
-    background: rgba(235, 206, 142, .18);
-    border: 1px solid rgba(235, 206, 142, .45);
-    color: inherit;
-  }
-
-  /* Upward floating 2-column popover drawer showing all 14 Genshin sections cleanly */
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav:not(.spa-hidden):not([hidden]) .gi-subnav__inner {
-    position: absolute !important;
-    left: 0 !important;
-    bottom: calc(100% + 10px) !important;
-    width: 344px !important;
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 4px !important;
-    padding: 10px !important;
-    border-radius: 18px !important;
-    background: rgba(12, 16, 28, .96) !important;
-    border: 1px solid rgba(235, 206, 142, .32) !important;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, .66) !important;
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-    transform: translateY(10px) scale(.97) !important;
-    transform-origin: bottom left !important;
-    transition: opacity .18s ease, transform .2s cubic-bezier(.16, 1, .3, 1), visibility .18s ease !important;
-    overflow: visible !important;
-    max-height: none !important;
-  }
-  html[data-page="genshin"][data-theme="dawn"] nav.gi-subnav#gi-subnav:not(.spa-hidden):not([hidden]) .gi-subnav__inner {
-    background: rgba(250, 245, 234, .98) !important;
-    border-color: rgba(164, 126, 62, .36) !important;
-    box-shadow: 0 22px 54px rgba(56, 42, 20, .24) !important;
-  }
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav.is-dock-open:not(.spa-hidden):not([hidden]) .gi-subnav__inner {
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-    transform: translateY(0) scale(1) !important;
-  }
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav .gi-subnav__sep {
-    grid-column: 1 / -1 !important;
-    width: auto !important;
-    height: 1px !important;
-    margin: 3px 6px !important;
-    opacity: .35 !important;
-  }
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav:not(.spa-hidden):not([hidden]) .gi-subnav__link {
-    width: 100% !important;
-    min-height: 33px !important;
-    height: 33px !important;
-    padding: 0 10px !important;
-    gap: 8px !important;
-    justify-content: flex-start !important;
-    border-radius: 10px !important;
-    border: 1px solid transparent !important;
-    font-size: 12px !important;
-    line-height: 1 !important;
-    box-sizing: border-box !important;
-  }
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav .gi-subnav__lbl {
-    opacity: 1 !important;
-    width: auto !important;
-    max-width: none !important;
-    transform: none !important;
-    pointer-events: auto !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-  }
-  html[data-page="genshin"] nav.gi-subnav#gi-subnav .gi-subnav__badge {
-    margin-left: auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 17px;
-    padding: 0 6px;
-    border-radius: 5px;
-    font-family: var(--mono, monospace);
-    font-size: 9px;
-    font-style: normal;
-    font-weight: 800;
-    letter-spacing: .06em;
-    line-height: 1;
-    background: rgba(235, 206, 142, .18);
-    border: 1px solid rgba(235, 206, 142, .48);
-    color: inherit;
-    opacity: 1 !important;
-    flex: none;
-  }
-  /* Remove leftover side-rail left padding so content centers cleanly */
-  html[data-page="genshin"] main#main {
-    padding-left: 0 !important;
   }
 }
 

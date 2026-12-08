@@ -147,42 +147,31 @@
        (/^#(ethereal|atlas)/i.test(location.hash) && 'etherealmber') || 'genshin');
     window.__applyPageChrome(initKey);
 
-    // Keep the live Discord launcher first in the wide Genshin floating quick-nav.
-    // On other pages (and on narrow screens), restore it to the header and leave the
-    // shared Theme / SFX / Intro controls in their standalone floating pill.
+    // Keep Discord at the far right of the header. Join the shared utilities to
+    // the lower-left page dock where one exists; otherwise use the same corner pill.
     (function setupFloatingControlPlacement() {
       const root = document.documentElement;
       const header = document.getElementById('site-nav');
       const navInner = header && header.querySelector('.nav__inner');
-      const pageTabs = document.getElementById('site-page-tabs');
       const trigger = document.getElementById('discord-activity-trigger');
-      const dockTrigger = document.getElementById('discord-dock-trigger');
       const quickTools = document.getElementById('site-quick-tools');
-      const dockbar = document.getElementById('gi-subnav-dockbar');
-      const menuButton = document.getElementById('gi-subnav-dock-btn');
+      const dtDock = document.getElementById('dt-dock');
       const dialog = document.getElementById('discord-activity-dialog');
-      if (!root || !navInner || !trigger || !quickTools || !dockbar) return;
+      if (!root || !navInner || !trigger || !quickTools) return;
 
       let resizeFrame = 0;
       const place = () => {
         resizeFrame = 0;
-        const wideGenshin = root.getAttribute('data-page') === 'genshin' && window.innerWidth >= 1024;
-        if (wideGenshin) {
-          if (dockTrigger) {
-            if (dockTrigger.parentNode !== dockbar) dockbar.insertBefore(dockTrigger, menuButton || dockbar.firstChild);
-            dockTrigger.hidden = false;
-          }
-          if (trigger.parentNode !== navInner) navInner.insertBefore(trigger, pageTabs || navInner.lastElementChild);
-          if (quickTools.parentNode !== dockbar) {
-            const separators = Array.from(dockbar.querySelectorAll(':scope > .gi-subnav__docksep'));
-            const separator = separators[separators.length - 1] || null;
-            dockbar.insertBefore(quickTools, separator ? separator.nextSibling : null);
-          }
+        const page = root.getAttribute('data-page');
+        if (trigger.parentNode !== navInner || trigger !== navInner.lastElementChild) navInner.appendChild(trigger);
+
+        if (page === 'dontoliver' && dtDock) {
+          if (quickTools.parentNode !== dtDock) dtDock.appendChild(quickTools);
+          quickTools.classList.add('site-quick-tools--docked');
           return;
         }
 
-        if (dockTrigger) dockTrigger.hidden = true;
-        if (trigger.parentNode !== navInner) navInner.insertBefore(trigger, pageTabs || navInner.lastElementChild);
+        quickTools.classList.remove('site-quick-tools--docked');
         if (quickTools.parentNode !== document.body) {
           document.body.insertBefore(quickTools, dialog || null);
         }
@@ -341,15 +330,6 @@
     };
     const showTipFor = (el, x, y) => {
       if (!tipEl || !el) return;
-      // PR #57: Suppress redundant floating tooltip on expanded #gi-subnav sidebar links (labels are already visible!)
-      const subnavLink = el.closest ? el.closest('#gi-subnav .gi-subnav__link') : null;
-      if (subnavLink) {
-        const navEl = document.getElementById('gi-subnav');
-        if (navEl && navEl.getBoundingClientRect && navEl.getBoundingClientRect().width > 84) {
-          hideTip();
-          return;
-        }
-      }
       const txt = stripNativeTitle(el).trim();
       if (!txt) { hideTip(); return; }
       tipTarget = el;
@@ -379,67 +359,6 @@
       showTipFor(t, br.left + br.width / 2, br.bottom);
     });
     document.addEventListener('focusout', hideTip);
-  })();
-
-  // PR #58: Wire minimal floating bottom pill dock for Genshin (#gi-subnav)
-  (function wireGenshinBottomDock() {
-    const nav = document.getElementById('gi-subnav');
-    const btn = document.getElementById('gi-subnav-dock-btn');
-    const cur = document.getElementById('gi-subnav-dock-cur');
-    const pop = document.getElementById('gi-subnav-pop');
-    if (!nav || !btn || !pop) return;
-
-    const dockLinks = Array.from(nav.querySelectorAll('.gi-subnav__docklink'));
-    const popLinks = Array.from(pop.querySelectorAll('.gi-subnav__link'));
-
-    const setOpen = (open, playSfx = false) => {
-      const next = Boolean(open);
-      const was = nav.classList.contains('is-dock-open');
-      nav.classList.toggle('is-dock-open', next);
-      btn.setAttribute('aria-expanded', String(next));
-      btn.setAttribute('aria-label', next ? 'Close quick section menu' : 'Open quick section menu');
-      if (playSfx && next !== was && window.GenshinSFX) {
-        try {
-          if (next && window.GenshinSFX.openModal) window.GenshinSFX.openModal();
-          else if (!next && window.GenshinSFX.closeModal) window.GenshinSFX.closeModal();
-        } catch {}
-      }
-    };
-
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      setOpen(!nav.classList.contains('is-dock-open'), true);
-    });
-    popLinks.forEach((a) => {
-      a.addEventListener('click', () => setOpen(false, false));
-    });
-    dockLinks.forEach((a) => {
-      a.addEventListener('click', () => setOpen(false, false));
-    });
-    document.addEventListener('pointerdown', (e) => {
-      if (nav.classList.contains('is-dock-open') && !nav.contains(e.target)) setOpen(false, false);
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && nav.classList.contains('is-dock-open')) setOpen(false, true);
-    });
-
-    const syncActiveLabel = () => {
-      const active = pop.querySelector('.gi-subnav__link.is-active');
-      if (!active) return;
-      const lbl = active.querySelector('.gi-subnav__lbl');
-      if (cur && lbl) cur.textContent = lbl.textContent.trim();
-      const spy = active.getAttribute('data-spy') || '';
-      dockLinks.forEach((dl) => {
-        dl.classList.toggle('is-active', Boolean(spy) && dl.getAttribute('data-gi-dock') === spy);
-      });
-    };
-
-    try {
-      const mo = new MutationObserver(syncActiveLabel);
-      popLinks.forEach((a) => mo.observe(a, { attributes: true, attributeFilter: ['class'] }));
-    } catch {}
-    syncActiveLabel();
   })();
 
   /* ==========================================================================
@@ -635,3 +554,50 @@
      PR #44: Don Toliver — NITROUS (#dontoliver) Interactive Engine
      100% Real Official Shopify CDN Art (dontoliver.com) & CC0 Freesound Hiss
      ========================================================================== */
+
+  /* Shared back-to-top control with page-scroll progress ring. */
+  (function initBackToTopControl() {
+    const button = document.getElementById('back-to-top-fab');
+    const progress = document.getElementById('back-to-top-progress');
+    const root = document.documentElement;
+    const sprayer = document.getElementById('dt-corner-hazmat');
+    if (!button) return;
+
+    const circumference = 2 * Math.PI * 21;
+    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+    const update = () => {
+      const doc = document.documentElement;
+      const body = document.body;
+      const viewport = Math.max(1, window.innerHeight || doc.clientHeight || 1);
+      const scrollTop = Math.max(0, window.scrollY || doc.scrollTop || (body && body.scrollTop) || 0);
+      const scrollHeight = Math.max(doc.scrollHeight || 0, body && body.scrollHeight || 0);
+      const maxScroll = Math.max(1, scrollHeight - viewport);
+      const fraction = clamp(scrollTop / maxScroll, 0, 1);
+      const visible = scrollTop > Math.max(180, viewport * 0.3);
+
+      button.classList.toggle('is-visible', visible);
+      button.setAttribute('aria-hidden', String(!visible));
+      button.tabIndex = visible ? 0 : -1;
+      if (sprayer && sprayer.classList && root) {
+        const isNitrousPage = root.getAttribute('data-page') === 'dontoliver';
+        sprayer.classList.toggle('is-aside', isNitrousPage && visible);
+      }
+      if (progress) progress.style.strokeDashoffset = String(circumference * (1 - fraction));
+    };
+
+    button.addEventListener('click', () => {
+      let reduceMotion = false;
+      try { reduceMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+      catch {}
+      try { window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); }
+      catch { window.scrollTo(0, 0); }
+    });
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    window.addEventListener('pageshow', update, { passive: true });
+    if (root && typeof MutationObserver === 'function') {
+      const pageObserver = new MutationObserver(update);
+      pageObserver.observe(root, { attributes: true, attributeFilter: ['data-page'] });
+    }
+    update();
+  })();
