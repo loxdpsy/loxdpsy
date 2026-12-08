@@ -198,8 +198,6 @@
   }
 
   /* ── APPLICATION ──────────────────────────────────────────────────── */
-  let applied = false;
-
   function findFloor(garage) {
     let best = null, bestArea = 0;
     garage.traverse((o) => {
@@ -230,10 +228,19 @@
     mat.needsUpdate = true;
   }
 
+  /* Materials are the expensive part of this pass, so a second call must not
+   * stack another set. The flag lives on the group, not in module state: the
+   * module is re-evaluated on every mount, and a stale `true` from the previous
+   * scene would leave the new bay untextured. */
+  function isDone(garage) {
+    return garage.userData && garage.userData.surfacesTextured === true;
+  }
+
   function apply() {
     const THREE = THREEKIT();
     const garage = window.__nitrousGarage;
-    if (!THREE || !garage || applied) return false;
+    if (!THREE || !garage || typeof garage.getObjectByName !== 'function') return false;
+    if (isDone(garage)) return true;
 
     // ── slab ──────────────────────────────────────────────────────────
     const floor = findFloor(garage);
@@ -295,7 +302,7 @@
       }
     });
 
-    applied = true;
+    garage.userData.surfacesTextured = true;
     window.__nitrousSurfaceReport = { floor: !!floor, walls, ceilings, slats };
     console.info('[nitrous] garage surfaces textured:', window.__nitrousSurfaceReport);
     return true;

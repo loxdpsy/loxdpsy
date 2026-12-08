@@ -188,14 +188,4 @@
         };
       }
 
-      // Publish the handles a later part needs. p23 runs AFTER this file (which
-      // closes the IIFE) and reaches the scene only through these.
-      // threeKit is destructured from ctx in p02, and it may legitimately be
-      // null when WebGL is unavailable, so guard with typeof.
-      try {
-        window.__NITROUS_THREE_KIT = (typeof threeKit !== 'undefined') ? threeKit : null;
-        window.__NITROUS_STAGE_LEN = (typeof STAGE_LEN !== 'undefined') ? STAGE_LEN : 1800;
-        window.__NITROUS_TOTAL_DIST = (typeof TOTAL_DIST !== 'undefined') ? TOTAL_DIST : 7200;
-      } catch (e) {}
-
 })();

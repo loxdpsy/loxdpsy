@@ -283,7 +283,7 @@
         new THREE.Vector3(s * 0.268, 0.27, 0.038),
         new THREE.Vector3(s * 0.252, 0.10, 0.05)
       ]);
-      g.add(shadowed(new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.057, 10, false), M.jacket)));
+      g.add(shadowed(new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.057, 10), M.jacket)));
       const cuff = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.054, 0.05, 0.04, 14), M.jacket));
       cuff.position.set(s * 0.252, 0.085, 0.05);
       g.add(cuff);
