@@ -63,11 +63,11 @@
 </style>
 <noscript><style>#paimon-loader{display:none!important}</style></noscript>
 <link rel="stylesheet" href="css/base.css?v=98">
-<link rel="stylesheet" href="css/genshin.css?v=100">
-<link rel="stylesheet" href="css/pages.css?v=96">
-<link rel="stylesheet" href="css/fx.css?v=98">
-<link rel="stylesheet" href="css/atlas-bento.css?v=96">
-<link rel="stylesheet" href="css/ui-refinements.css?v=113">
+<link rel="stylesheet" href="css/genshin.css?v=103">
+<link rel="stylesheet" href="css/pages.css?v=97">
+<link rel="stylesheet" href="css/fx.css?v=99">
+<link rel="stylesheet" href="css/atlas-bento.css?v=97">
+<link rel="stylesheet" href="css/ui-refinements.css?v=125">
 </head>
 <body>
 <div class="gi-theme-veil" id="gi-theme-veil" aria-hidden="true"></div>
@@ -688,10 +688,25 @@
       <span></span>
       <span></span>
     </button>
-    <button class="nav__discord-btn" id="discord-activity-trigger" type="button" aria-haspopup="dialog" aria-controls="discord-activity-dialog" aria-expanded="false" aria-label="Open live Discord activity">
+    <button class="nav__discord-btn" id="discord-activity-trigger" type="button" aria-haspopup="dialog" aria-controls="discord-activity-dialog" aria-expanded="false" aria-label="Open live Discord activity" data-tip="Open Discord activity">
+      <img class="nav__discord-thumb" id="nav-discord-art" alt="" aria-hidden="true" decoding="async" referrerpolicy="no-referrer" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.791 19.791 0 0 0-4.885-1.5.07.07 0 0 0-.074.037c-.211.375-.445.866-.608 1.256a18.274 18.274 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.256.077.077 0 0 0-.073-.037 19.736 19.736 0 0 0-4.885 1.5.069.069 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.015.077.077 0 0 0 .084-.027c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.193.372-.291a.074.074 0 0 1 .077-.01c3.928 1.795 8.176 1.795 12.058 0a.074.074 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.298 12.298 0 0 1-1.873.892.076.076 0 0 0-.04.107c.36.699.772 1.363 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.015.077.077 0 0 0 .031-.055c.5-5.177-.838-9.673-3.548-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.211 0 2.176 1.095 2.157 2.419 0 1.334-.955 2.419-2.157 2.419Zm7.974 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.211 0 2.176 1.095 2.157 2.419 0 1.334-.946 2.419-2.157 2.419Z"/></svg>
       <span class="nav__discord-label" id="nav-discord-label">Discord</span>
-      <span class="nav__discord-activity" id="nav-discord-activity" hidden></span>
+      <span class="nav__discord-details">
+        <span class="nav__discord-activity" id="nav-discord-activity" hidden>
+          <span class="nav__discord-activity-track">
+            <span class="nav__discord-activity-copy"></span>
+            <span class="nav__discord-activity-copy" aria-hidden="true"></span>
+          </span>
+        </span>
+        <span class="nav__discord-player" id="nav-discord-player" aria-hidden="true" hidden>
+          <span id="nav-discord-player-current">0:00</span>
+          <span class="nav__discord-player-track" id="nav-discord-player-track">
+            <span id="nav-discord-player-fill"></span>
+          </span>
+          <span id="nav-discord-player-total">0:00</span>
+        </span>
+      </span>
       <i class="nav__discord-dot" id="nav-discord-live-dot" aria-hidden="true"></i>
     </button>
   </div>
@@ -4573,7 +4588,7 @@
     </div>
   </section>
 
-  <!-- Dedicated Character Page: Skirk — Why I Chose Skirk -->
+  <!-- Dedicated Character Page: Skirk -->
   <section class="section skirk-page spa-hidden" id="skirk" aria-labelledby="skirk-hero-title">
     <div class="skirk-cosmos" aria-hidden="true"></div>
     <div class="wrap skirk-wrap">
@@ -4649,7 +4664,7 @@
           </div>
           <div class="skirk-ribbon-item is-gold">
             <span>Talents &middot; Crowned</span>
-            <strong id="skirk-rib-tal">2 / 10 / 9 &middot; 1 Crown</strong>
+            <strong id="skirk-rib-tal">2 / 11 / 10 &middot; 2 Crowns</strong>
           </div>
         </div>
       </article>
@@ -4663,7 +4678,7 @@
           <div class="skirk-kit-card__line" aria-hidden="true"></div>
         </div>
         <div class="skirk-kit-card is-burst">
-          <span class="skirk-kit-card__tag">BURST &middot; LV. 9</span>
+          <span class="skirk-kit-card__tag">BURST &middot; CROWNED LV. 10</span>
           <h3>Havoc: Ruin</h3>
           <p>Tears a diagonal spatial rift straight through Teyvat&rsquo;s false sky, unleashing multi-angle Abyssal cuts before shattering reality&rsquo;s glass shell into a collapsing void star.</p>
           <div class="skirk-kit-card__line" aria-hidden="true"></div>
@@ -4673,71 +4688,6 @@
           <h3>Reason Beyond Reason</h3>
           <p>Cryo reactions crystallize nearby <strong>Void Rifts</strong>; absorbing them fuels Serpent&rsquo;s Subtlety and amplifies <em>Seven-Phase Flash</em> or turns her Burst into <em>Havoc: Extinction</em>.</p>
           <div class="skirk-kit-card__line" aria-hidden="true"></div>
-        </div>
-      </section>
-
-      <!-- Personal Essay: Why I Chose Skirk -->
-      <section class="skirk-essay" aria-labelledby="skirk-why-title">
-        <div class="skirk-sec-head">
-          <div>
-            <span class="skirk-sec-eyebrow">PERSONAL STORY</span>
-            <h2 class="skirk-sec-title" id="skirk-why-title">Why I Chose Skirk</h2>
-          </div>
-
-        </div>
-
-        <div class="skirk-manifesto">
-          <div class="skirk-manifesto__text" id="skirk-personal-copy">
-            <p>
-              I didn&rsquo;t pick Skirk just because she hits hard or looks sharp in a Cryo team. From the very first moment she stepped into Fontaine&rsquo;s story without fanfare, closed an all-devouring threat like it was an ordinary errand, and disappeared back into silence, she stood completely apart from everyone else in the game.
-            </p>
-            <p>
-              Most characters are defined by a nation, an Archon&rsquo;s blessing, or an institution. Skirk is defined purely by <strong>discipline, composure, and self-mastery</strong>. She doesn&rsquo;t ask for approval, doesn&rsquo;t waste words, and never confuses loudness with strength. As someone building my own projects from scratch (<em>Etherealmber</em>), that quiet focus &mdash; staying calm below the surface while refining your craft until it speaks for itself &mdash; resonated immediately.
-            </p>
-            <p id="skirk-custom-note-p" class="skirk-custom-note">
-              Every detail on my account points back to her: my <strong>&ldquo;Observing the surface.&rdquo;</strong> signature, her equipped namecard, <strong>Friendship Lv. 10</strong>, a <strong>crowned Elemental Skill (Lv. 10)</strong>, and months spent chasing cleaner rolls inside <em>Finale of the Deep Galleries</em>.
-            </p>
-          </div>
-
-
-        </div>
-
-        <div class="skirk-pillars">
-          <article class="skirk-pillar">
-            <div class="skirk-pillar__num">01</div>
-            <div class="skirk-pillar__ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6L12 3z"/></svg>
-            </div>
-            <h3>Quiet Mastery Over Noise</h3>
-            <p>Zero arrogance, zero wasted motion. She speaks plainly, acts decisively, and commands every room through sheer composure rather than spectacle.</p>
-          </article>
-
-          <article class="skirk-pillar">
-            <div class="skirk-pillar__num">02</div>
-            <div class="skirk-pillar__ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5L4.9 17.5M12 6l2.5-2M12 6L9.5 4M12 18l2.5 2M12 18l-2.5 2"/></svg>
-            </div>
-            <h3>Abyssal Cryo Art Direction</h3>
-            <p>Deep void-indigo rifts fractured with glacial starlight. Every sword arc feels cold, weightless, and surgical &mdash; unmatched visual identity in Teyvat.</p>
-          </article>
-
-          <article class="skirk-pillar">
-            <div class="skirk-pillar__num">03</div>
-            <div class="skirk-pillar__ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M2 12h4m12 0h4M12 2v4m0 12v4"/></svg>
-            </div>
-            <h3>Independent Beyond the Seven</h3>
-            <p>She trained Tartaglia in the dark beyond Teyvat&rsquo;s laws, yet answers to no Archon, court, or banner. Pure independence built on her own standards.</p>
-          </article>
-
-          <article class="skirk-pillar">
-            <div class="skirk-pillar__num">04</div>
-            <div class="skirk-pillar__ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.5 4.5l5 5L8 21H3v-5L14.5 4.5z"/><path d="M12 7l5 5"/></svg>
-            </div>
-            <h3>Real Account Commitment</h3>
-            <p>Not a bench trophy. Maxed Friendship 10, crowned Skill Lv. 10, dedicated 4pc Finale of the Deep Galleries, and paired with my built Furina C1 &amp; Escoffier C1.</p>
-          </article>
         </div>
       </section>
 
@@ -4810,7 +4760,7 @@
           <div class="skirk-card skirk-stats-card">
             <div class="skirk-card__head">
               <h3>Combat Attributes</h3>
-              <span class="skirk-tag" id="skirk-talents-tag">Talents 2 / 10 / 9</span>
+              <span class="skirk-tag" id="skirk-talents-tag">Talents 2 / 11 / 10</span>
             </div>
             <dl class="skirk-stat-grid" id="skirk-stat-grid"></dl>
             <div class="skirk-crit-meter" id="skirk-crit-meter" aria-label="CRIT balance visualizer">
@@ -4837,7 +4787,7 @@
             <div class="skirk-tal-strip" id="skirk-tal-strip" aria-label="Talent levels">
               <div class="skirk-tal-chip"><span>Normal</span><strong>Lv. 2</strong></div>
               <div class="skirk-tal-chip is-crown"><span>Elemental Skill</span><strong>Lv. 10 &middot; Crown</strong></div>
-              <div class="skirk-tal-chip"><span>Elemental Burst</span><strong>Lv. 9</strong></div>
+              <div class="skirk-tal-chip is-crown"><span>Elemental Burst</span><strong>Lv. 10 &middot; Crown</strong></div>
             </div>
           </div>
 
@@ -4870,7 +4820,7 @@
           </div>
           <div class="skirk-stance-pane" id="skirk-stance-na" role="tabpanel">
             <h4>Relentless Cryo Sword Flow (Tap Skill &rarr; Normal Attacks)</h4>
-            <p>Zero Energy Recharge tax means every single artifact roll goes straight into <strong>CRIT &amp; ATK%</strong>. Tapping her crowned Elemental Skill shifts into sleek, rapid Cryo-infused slashes that weave seamlessly with Void Rifts &mdash; rewarding crisp positioning and timing.</p>
+            <p>Zero Energy Recharge tax means every single artifact roll goes straight into <strong>CRIT &amp; ATK%</strong>. Her crowned Skill and Burst weave sleek, rapid Cryo-infused slashes with devastating spatial rifts &mdash; rewarding crisp positioning and timing.</p>
             <ul>
               <li><strong>Zero ER bottleneck:</strong> Runs cleanly at <code>100% ER</code> using Serpent&rsquo;s Subtlety.</li>
               <li><strong>Snappy feedback:</strong> Tight hit-lag, wide crescent cleaves, effortless multi-target chase.</li>
@@ -4904,12 +4854,12 @@
           <span class="skirk-sec-eyebrow">INVESTMENT ROADMAP &middot; UID 675891424</span>
           <h3 class="skirk-goals-title">Long-Term Skirk Milestones</h3>
         </div>
-        <div class="skirk-goals-prog" aria-label="2 of 4 milestones complete">
-          <span>2 / 4 Complete</span>
-          <div class="skirk-goals-track"><i style="width:50%"></i></div>
+        <div class="skirk-goals-prog" aria-label="3 of 4 milestones complete">
+          <span>3 / 4 Complete</span>
+          <div class="skirk-goals-track" role="progressbar" aria-label="Skirk milestones complete" aria-valuemin="0" aria-valuemax="4" aria-valuenow="3" aria-valuetext="3 of 4 complete"><i style="width:75%"></i></div>
         </div>
       </div>
-      <section class="skirk-goals" aria-label="Ongoing Skirk investment milestones">
+      <section class="skirk-goals" aria-label="Skirk investment milestones">
         <div class="skirk-goal">
           <span class="skirk-goal__status is-done">Done</span>
           <strong>Friendship Lv. 10</strong>
@@ -4918,17 +4868,46 @@
         <div class="skirk-goal">
           <span class="skirk-goal__status is-done">Done</span>
           <strong>Crown Elemental Skill</strong>
-          <small>Currently Lv. 10 (2 / 10 / 9)</small>
+          <small>Base Lv. 10; Lv. 11 with the full Hydro/Cryo team (+1 Skill passive)</small>
+        </div>
+        <div class="skirk-goal">
+          <span class="skirk-goal__status is-done">Done</span>
+          <strong>Crown Elemental Burst</strong>
+          <small>Lv. 10 crowned · second crown earned (2 / 10 / 10 base)</small>
         </div>
         <div class="skirk-goal">
           <span class="skirk-goal__status is-active">In Progress</span>
           <strong>Push CRIT Rate Closer to 65&ndash;75%</strong>
           <small>Currently 50.5% CR / 263.9% CD (+15% Cryo Res)</small>
         </div>
-        <div class="skirk-goal">
-          <span class="skirk-goal__status is-active">Next</span>
-          <strong>Crown Burst (9 &rarr; 10)</strong>
-          <small>Final double-crown touch on talents</small>
+      </section>
+      <section class="skirk-team-upgrades" aria-labelledby="skirk-team-upgrades-title">
+        <div class="skirk-team-upgrades__head">
+          <div>
+            <span class="skirk-sec-eyebrow">SQUAD ROADMAP &middot; HYDRO / CRYO</span>
+            <h3 class="skirk-team-upgrades__title" id="skirk-team-upgrades-title">Next investments for Skirk&rsquo;s team</h3>
+            <p class="skirk-team-upgrades__intro">Skirk&rsquo;s double crown is done; these account-based support upgrades keep the whole Freeze squad moving forward.</p>
+          </div>
+        </div>
+        <div class="skirk-team-upgrades__grid">
+          <article class="skirk-team-upgrade">
+            <span class="skirk-team-upgrade__tag">HYDRO &middot; C1</span>
+            <h4>Furina &middot; refine artifacts</h4>
+            <p>Keep her Burst Lv. 10 and ~210% ER for Fanfare uptime; look for stronger CRIT rolls without losing that energy comfort.</p>
+            <small>Current: 54.5% CR &middot; 154.2% CD &middot; 209.8% ER</small>
+          </article>
+          <article class="skirk-team-upgrade">
+            <span class="skirk-team-upgrade__tag">CRYO &middot; C1</span>
+            <h4>Escoffier &middot; crown the Burst</h4>
+            <p>Raise Elemental Burst from Lv. 8 to Lv. 10; the Skill is already crowned and her four-unit Hydro/Cryo RES shred is online.</p>
+            <small>Current: Skill Lv. 10 base &middot; Burst Lv. 8 &middot; 133.7% ER</small>
+          </article>
+          <article class="skirk-team-upgrade">
+            <span class="skirk-team-upgrade__tag">HYDRO &middot; C0</span>
+            <h4>Vodyanitsa &middot; strengthen the Burst</h4>
+            <p>Take Burst Lv. 7 toward Lv. 9, then test whether her current ER is enough for the team&rsquo;s real rotation.</p>
+            <small>Current: 62,437 HP &middot; 122% ER</small>
+          </article>
         </div>
       </section>
 
@@ -7993,12 +7972,12 @@ window.__GUNS_VIEWS_BASE = /*GUNS_VIEWS_START*/27/*GUNS_VIEWS_END*/;
 </script>
 <script src="js/sakuga-fx.js?v=96" defer></script>
 <script src="js/discord-activity-history.js?v=97" defer></script>
-<script src="js/core.js?v=106" defer></script>
+<script src="js/core.js?v=110" defer></script>
 <script src="js/paimon-loader.js?v=1" defer></script>
-<script src="js/discord-activity-popover.js?v=108" defer></script>
+<script src="js/discord-activity-popover.js?v=113" defer></script>
 <script src="js/skirk-rift.js?v=96" defer></script>
 <script src="js/asta.js?v=97" defer></script>
-<script src="js/chrome.js?v=105" defer></script>
+<script src="js/chrome.js?v=106" defer></script>
 <script src="js/nitrous.js?v=98" defer></script>
 <script>/* Enable only after the website's Supabase project ref is verified against the migration target. */ window.__LOXDPSY_SITE_METRICS_ENABLED__ = false;</script>
 <script src="js/supabase-config.js?v=97" defer></script>
@@ -8028,6 +8007,6 @@ window.__GUNS_VIEWS_BASE = /*GUNS_VIEWS_START*/27/*GUNS_VIEWS_END*/;
   <div class="gi-ptr__burst" id="gi-ptr-burst"></div>
 </div>
 <script src="js/runtime.js?v=97" defer></script>
-<script src="js/cursor.js?v=97" defer></script>
+<script src="js/cursor.js?v=98" defer></script>
 </body>
 </html>

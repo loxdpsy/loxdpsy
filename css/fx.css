@@ -519,19 +519,19 @@ html[data-page="dontoliver"] #dt-dock {
 
 /* 3. Crystal-clear readable collapsed floating top bar (.is-compact) across ALL 5 pages! */
 @media (min-width: 769px) {
-  html header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) {
+  html header.nav#site-nav.is-compact:not(.is-peek) {
     height: 36px !important;
     min-height: 36px !important;
     padding: 0 16px !important;
     backdrop-filter: blur(18px) saturate(1.25) !important;
     -webkit-backdrop-filter: blur(18px) saturate(1.25) !important;
   }
-  html header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .brand--teyvat .brand__word {
+  html header.nav#site-nav.is-compact:not(.is-peek) .brand--teyvat .brand__word {
     font-size: 13.6px !important;
     font-weight: 800 !important;
     letter-spacing: .04em !important;
   }
-  html header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .brand--teyvat::after {
+  html header.nav#site-nav.is-compact:not(.is-peek) .brand--teyvat::after {
     font-size: 9.8px !important;
     font-weight: 800 !important;
     letter-spacing: .16em !important;
@@ -541,74 +541,74 @@ html[data-page="dontoliver"] #dt-dock {
   }
 
   /* #dontoliver Studio (default light concrete): crisp white frosted pill + jet-black text + cobalt NITROUS */
-  html[data-page="dontoliver"]:not([data-theme="dawn"]) header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) {
+  html[data-page="dontoliver"]:not([data-theme="dawn"]) header.nav#site-nav.is-compact:not(.is-peek) {
     background: rgba(255, 255, 255, .95) !important;
     border: 1px solid rgba(17, 18, 20, .20) !important;
     border-radius: 9px !important;
     box-shadow: 0 10px 28px rgba(17, 18, 20, .18), inset 0 1px 0 #ffffff !important;
   }
-  html[data-page="dontoliver"]:not([data-theme="dawn"]) header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .brand--teyvat,
-  html[data-page="dontoliver"]:not([data-theme="dawn"]) header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .brand--teyvat .brand__word {
+  html[data-page="dontoliver"]:not([data-theme="dawn"]) header.nav#site-nav.is-compact:not(.is-peek) .brand--teyvat,
+  html[data-page="dontoliver"]:not([data-theme="dawn"]) header.nav#site-nav.is-compact:not(.is-peek) .brand--teyvat .brand__word {
     background: none !important;
     color: #111214 !important;
     -webkit-text-fill-color: #111214 !important;
     text-shadow: none !important;
   }
-  html[data-page="dontoliver"]:not([data-theme="dawn"]) header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .brand--teyvat::after {
+  html[data-page="dontoliver"]:not([data-theme="dawn"]) header.nav#site-nav.is-compact:not(.is-peek) .brand--teyvat::after {
     color: #0c1f8f !important;
     -webkit-text-fill-color: #0c1f8f !important;
     border-left-color: rgba(17, 18, 20, .28) !important;
   }
-  html[data-page="dontoliver"]:not([data-theme="dawn"]) header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .brand__pill-dot {
+  html[data-page="dontoliver"]:not([data-theme="dawn"]) header.nav#site-nav.is-compact:not(.is-peek) .brand__pill-dot {
     background: #0c1f8f !important;
     box-shadow: 0 0 8px rgba(12, 31, 143, .45) !important;
   }
 
   /* #dontoliver Garage (dark theme): obsidian pill + pure white text + gold NITROUS */
-  html[data-page="dontoliver"][data-theme="dawn"] header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) {
+  html[data-page="dontoliver"][data-theme="dawn"] header.nav#site-nav.is-compact:not(.is-peek) {
     background: rgba(12, 14, 20, .95) !important;
     border: 1px solid rgba(243, 223, 109, .45) !important;
     border-radius: 9px !important;
     box-shadow: 0 12px 30px rgba(0, 0, 0, .58) !important;
   }
-  html[data-page="dontoliver"][data-theme="dawn"] header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .brand--teyvat,
-  html[data-page="dontoliver"][data-theme="dawn"] header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .brand--teyvat .brand__word {
+  html[data-page="dontoliver"][data-theme="dawn"] header.nav#site-nav.is-compact:not(.is-peek) .brand--teyvat,
+  html[data-page="dontoliver"][data-theme="dawn"] header.nav#site-nav.is-compact:not(.is-peek) .brand--teyvat .brand__word {
     background: none !important;
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
   }
-  html[data-page="dontoliver"][data-theme="dawn"] header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .brand--teyvat::after {
+  html[data-page="dontoliver"][data-theme="dawn"] header.nav#site-nav.is-compact:not(.is-peek) .brand--teyvat::after {
     color: #f3df6d !important;
     -webkit-text-fill-color: #f3df6d !important;
     border-left-color: rgba(243, 223, 109, .45) !important;
   }
 
   /* Ensure crisp contrast on Genshin / Skirk / Asta / Etherealmber compact pills too */
-  html[data-page="genshin"]:not([data-theme="dawn"]) header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within),
-  html[data-page="skirk"]:not([data-theme="dawn"]) header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within),
-  html[data-page="asta"]:not([data-theme="dawn"]) header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within),
-  html[data-page="etherealmber"]:not([data-theme="dawn"]) header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) {
+  html[data-page="genshin"]:not([data-theme="dawn"]) header.nav#site-nav.is-compact:not(.is-peek),
+  html[data-page="skirk"]:not([data-theme="dawn"]) header.nav#site-nav.is-compact:not(.is-peek),
+  html[data-page="asta"]:not([data-theme="dawn"]) header.nav#site-nav.is-compact:not(.is-peek),
+  html[data-page="etherealmber"]:not([data-theme="dawn"]) header.nav#site-nav.is-compact:not(.is-peek) {
     background: rgba(11, 15, 26, .95) !important;
     box-shadow: 0 12px 30px rgba(0, 0, 0, .55) !important;
   }
-  html[data-page="genshin"]:not([data-theme="dawn"]) header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .brand--teyvat::after { color: #f5d276 !important; border-left-color: rgba(245,210,118,.45) !important; }
-  html[data-page="skirk"]:not([data-theme="dawn"]) header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .brand--teyvat::after { color: #7dd3fc !important; border-left-color: rgba(125,211,252,.45) !important; }
-  html[data-page="asta"]:not([data-theme="dawn"]) header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) { background: rgba(16, 6, 8, .95) !important; border-color: rgba(239, 68, 68, .52) !important; }
-  html[data-page="asta"]:not([data-theme="dawn"]) header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .brand--teyvat::after { color: #fca5a5 !important; border-left-color: rgba(239,68,68,.52) !important; }
-  html[data-page="etherealmber"]:not([data-theme="dawn"]) header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .brand--teyvat::after { color: #fbbf24 !important; border-left-color: rgba(251,191,36,.45) !important; }
+  html[data-page="genshin"]:not([data-theme="dawn"]) header.nav#site-nav.is-compact:not(.is-peek) .brand--teyvat::after { color: #f5d276 !important; border-left-color: rgba(245,210,118,.45) !important; }
+  html[data-page="skirk"]:not([data-theme="dawn"]) header.nav#site-nav.is-compact:not(.is-peek) .brand--teyvat::after { color: #7dd3fc !important; border-left-color: rgba(125,211,252,.45) !important; }
+  html[data-page="asta"]:not([data-theme="dawn"]) header.nav#site-nav.is-compact:not(.is-peek) { background: rgba(16, 6, 8, .95) !important; border-color: rgba(239, 68, 68, .52) !important; }
+  html[data-page="asta"]:not([data-theme="dawn"]) header.nav#site-nav.is-compact:not(.is-peek) .brand--teyvat::after { color: #fca5a5 !important; border-left-color: rgba(239,68,68,.52) !important; }
+  html[data-page="etherealmber"]:not([data-theme="dawn"]) header.nav#site-nav.is-compact:not(.is-peek) .brand--teyvat::after { color: #fbbf24 !important; border-left-color: rgba(251,191,36,.45) !important; }
 
-  html:not([data-page="dontoliver"])[data-theme="dawn"] header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) {
+  html:not([data-page="dontoliver"])[data-theme="dawn"] header.nav#site-nav.is-compact:not(.is-peek) {
     background: rgba(255, 253, 248, .96) !important;
     border-color: rgba(24, 24, 27, .20) !important;
     box-shadow: 0 10px 26px rgba(20, 18, 14, .18) !important;
   }
-  html:not([data-page="dontoliver"])[data-theme="dawn"] header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .brand--teyvat,
-  html:not([data-page="dontoliver"])[data-theme="dawn"] header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .brand--teyvat .brand__word {
+  html:not([data-page="dontoliver"])[data-theme="dawn"] header.nav#site-nav.is-compact:not(.is-peek) .brand--teyvat,
+  html:not([data-page="dontoliver"])[data-theme="dawn"] header.nav#site-nav.is-compact:not(.is-peek) .brand--teyvat .brand__word {
     color: #14161a !important;
     -webkit-text-fill-color: #14161a !important;
     background: none !important;
   }
-  html:not([data-page="dontoliver"])[data-theme="dawn"] header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .brand--teyvat::after {
+  html:not([data-page="dontoliver"])[data-theme="dawn"] header.nav#site-nav.is-compact:not(.is-peek) .brand--teyvat::after {
     color: #14161a !important;
     border-left-color: rgba(20, 22, 26, .30) !important;
   }

@@ -8,10 +8,14 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const refinements = fs.readFileSync(path.join(root, 'css', 'ui-refinements.css'), 'utf8');
 const baseCss = fs.readFileSync(path.join(root, 'css', 'base.css'), 'utf8');
 const genshinCss = fs.readFileSync(path.join(root, 'css', 'genshin.css'), 'utf8');
+const pagesCss = fs.readFileSync(path.join(root, 'css', 'pages.css'), 'utf8');
+const atlasCss = fs.readFileSync(path.join(root, 'css', 'atlas-bento.css'), 'utf8');
 const fxCss = fs.readFileSync(path.join(root, 'css', 'fx.css'), 'utf8');
 const popover = fs.readFileSync(path.join(root, 'js', 'discord-activity-popover.js'), 'utf8');
 const paimonLoader = fs.readFileSync(path.join(root, 'js', 'paimon-loader.js'), 'utf8');
 const core = fs.readFileSync(path.join(root, 'js', 'core.js'), 'utf8');
+const cursorJs = fs.readFileSync(path.join(root, 'js', 'cursor.js'), 'utf8');
+const chromeJs = fs.readFileSync(path.join(root, 'js', 'chrome.js'), 'utf8');
 
 function cssBlock(selector) {
   const start = refinements.indexOf(selector + ' {');
@@ -23,6 +27,18 @@ function cssBlock(selector) {
     if (refinements[i] === '}' && --depth === 0) return refinements.slice(open + 1, i);
   }
   assert.fail(`Unclosed CSS theme rule: ${selector}`);
+}
+
+function cssLastBlock(selector) {
+  const start = refinements.lastIndexOf(selector + ' {');
+  assert.notEqual(start, -1, `Missing final CSS rule: ${selector}`);
+  const open = refinements.indexOf('{', start);
+  let depth = 0;
+  for (let i = open; i < refinements.length; i += 1) {
+    if (refinements[i] === '{') depth += 1;
+    if (refinements[i] === '}' && --depth === 0) return refinements.slice(open + 1, i);
+  }
+  assert.fail(`Unclosed final CSS rule: ${selector}`);
 }
 
 function cssToken(block, name) {
@@ -53,6 +69,31 @@ test('Genshin hero copy stays local while all shared page tabs remain intact', (
   assert.match(hero, /Current Patch &amp; Nations/);
   assert.doesNotMatch(hero, /Archive of Etherealmber|worlds beyond|founder of <strong>Etherealmber|Explore Etherealmber|Don Toliver|Black Clover/);
   for (const page of ['GENSHIN', 'SKIRK', 'ASTA', 'DON TOLIVER', 'ETHEREALMBER']) assert.match(tabs, new RegExp(page));
+});
+
+test('the shared Cyrillic header wordmark stays constant while its active page label changes', () => {
+  const pageChrome = chromeJs.slice(chromeJs.indexOf('const PAGE_CHROME'), chromeJs.indexOf('window.__syncThemeLabels'));
+  for (const page of ['skirk', 'asta', 'dontoliver', 'etherealmber']) {
+    const start = pageChrome.indexOf(`${page}: {`);
+    const end = pageChrome.indexOf('\n      }', start);
+    const entry = pageChrome.slice(start, end);
+    assert.match(entry, /brandWord: 'Хайтэм'/, `${page} uses the shared Cyrillic wordmark`);
+    assert.match(entry, /brandSuffix: '\?'/, `${page} keeps the question-mark styling`);
+    assert.match(entry, /brandSub: 'Хайтэм\?'/, `${page} keeps the matching reflection`);
+  }
+  assert.match(chromeJs, /const activeBrandLabel = shortNames\[key\] \|\| key\.toUpperCase\(\)/);
+  assert.match(chromeJs, /aria-label', meta\.brandWord \+ meta\.brandSuffix \+ ' · ' \+ activeBrandLabel \+ ' Top'/);
+});
+
+test('the Skirk choice section is removed without changing unrelated Asta or team copy', () => {
+  assert.doesNotMatch(html, /Why I Chose Skirk|skirk-why-title|skirk-personal-copy|class="skirk-essay"|class="skirk-pillars"/);
+  assert.match(html, /When I build my own projects from scratch \(<em>Etherealmber<\/em>\)/);
+  assert.match(core, /thanks to Fischl/);
+});
+
+test('the Genshin intro hides the persistent bottom controls until the loader exits', () => {
+  const introIsolation = genshinCss.slice(genshinCss.indexOf('/* Shared intro overlays isolate the page beneath them while they are active. */'));
+  assert.match(introIsolation, /html\.js\.is-loading #site-quick-tools,[\s\S]*?html\.js\.is-loading \.btt-fab\s*\{[\s\S]*?visibility:hidden !important;[\s\S]*?pointer-events:none !important;/);
 });
 
 test('global Discord dialog restores the former profile details beside the live activity and keeps history collapsed', () => {
@@ -203,6 +244,61 @@ test('Discord dialog follows each page theme, keeps readable contrast, and prese
   assert.doesNotMatch(refinements, /discord-activity-open body \*[^\{]*\{\s*cursor: auto !important/);
 });
 
+test('shared reading colors, footer controls, and Etherealmber labels stay accessible across both themes', () => {
+  const palettes = {
+    'Genshin Night': cssLastBlock('html[data-page="genshin"]'),
+    'Genshin Dawn': cssLastBlock('html[data-page="genshin"][data-theme="dawn"]'),
+    'Skirk Void': cssLastBlock('html[data-page="skirk"]'),
+    'Skirk Frost': cssLastBlock('html[data-page="skirk"][data-theme="dawn"]'),
+    'Asta Grimoire': cssLastBlock('html[data-page="asta"]'),
+    'Asta Manga': cssLastBlock('html[data-page="asta"][data-theme="dawn"]'),
+    'Don Garage': cssLastBlock('html[data-page="dontoliver"]:not([data-theme="dawn"])'),
+    'Don Studio': cssLastBlock('html[data-page="dontoliver"][data-theme="dawn"]'),
+    'Etherealmber Noir': cssLastBlock('html[data-page="etherealmber"]'),
+    'Etherealmber Light': cssLastBlock('html[data-page="etherealmber"][data-theme="dawn"]'),
+  };
+
+  for (const [name, palette] of Object.entries(palettes)) {
+    const surface = cssToken(palette, 'footer-contrast-surface');
+    for (const token of ['footer-ink', 'footer-muted', 'footer-link', 'footer-accent', 'footer-link-hover', 'text', 'dim', 'mute', 'ink-muted', 'gold', 'gold-bright', 'sky', 'sky-hi']) {
+      const ratio = contrastRatio(cssToken(palette, token), surface);
+      assert.ok(ratio >= 4.5, `${name} ${token} contrast ${ratio.toFixed(2)}:1 must meet WCAG AA`);
+    }
+    const hoverRatio = contrastRatio(cssToken(palette, 'footer-hover-ink'), cssToken(palette, 'footer-hover-bg'));
+    const focusRatio = contrastRatio(cssToken(palette, 'ui-focus-ring'), surface);
+    const separatorRatio = contrastRatio(cssToken(palette, 'footer-separator'), surface);
+    assert.ok(hoverRatio >= 4.5, `${name} footer hover text contrast ${hoverRatio.toFixed(2)}:1 must meet WCAG AA`);
+    assert.ok(focusRatio >= 3, `${name} focus ring contrast ${focusRatio.toFixed(2)}:1 must meet WCAG 2.2 non-text contrast`);
+    assert.ok(separatorRatio >= 3, `${name} footer divider contrast ${separatorRatio.toFixed(2)}:1 must meet non-text contrast`);
+  }
+
+  const footerPaints = [
+    'background: linear-gradient(180deg, #101726 0%, #0b101c 100%) !important;',
+    'background: linear-gradient(180deg, #efe6d2 0%, #e5d8bc 100%) !important;',
+    'radial-gradient(ellipse 60% 80% at 20% 0%, rgba(126,228,255,.10), transparent 60%)',
+    'radial-gradient(ellipse 50% 70% at 85% 0%, rgba(169,154,255,.12), transparent 60%)',
+    'repeating-linear-gradient(-45deg, rgba(196,0,2,.045) 0 10px, transparent 10px 22px)',
+    'background: linear-gradient(180deg, #dfeefb 0%, #dcd9f5 100%) !important;',
+    'background: #efe7d6 !important;',
+    'background: #060607 !important;',
+    'background: #f4f4f5 !important;',
+    'background: rgba(235, 236, 232, .56) !important;',
+    'background: rgba(10, 12, 16, .92) !important;',
+  ];
+  for (const paint of footerPaints) assert.ok(pagesCss.includes(paint), `Expected actual footer paint ${paint}`);
+  assert.ok(refinements.includes('footer.footer .footer__top {\n  border-bottom-color: var(--footer-separator) !important;'));
+  assert.ok(refinements.includes('footer.footer .footer__nav a {'));
+  assert.ok(refinements.includes('footer.footer .footer__legal-btn {'));
+  assert.ok(refinements.includes('footer.footer .footer__service-pill {\n  min-height: 32px;'));
+  assert.match(html, /atlas-bento\.css\?v=97["']/);
+  assert.match(html, /ui-refinements\.css\?v=125["']/);
+  assert.ok(refinements.includes('min-height: 44px;\n    text-align: center;'));
+  assert.match(palettes['Don Garage'], /color-scheme:\s*light;/);
+  assert.match(palettes['Don Studio'], /color-scheme:\s*dark;/);
+  assert.ok(atlasCss.includes('#etherealmber .eth-stat span { margin-top: 7px; color: var(--atlas-muted); font: 700 9px/1.35'));
+  assert.ok(atlasCss.includes('#etherealmber .eth-stat span { font-size: 9px; letter-spacing: .025em; }'));
+});
+
 test('Discord presence and activity history run without the removed live card', () => {
   const history = fs.readFileSync(path.join(root, 'js', 'discord-activity-history.js'), 'utf8');
   assert.match(core, /function setupDiscordRpc\(\) \{[\s\S]*?const card = \$\('gi-rpc-card'\) \|\| \$\('discord-dialog-profile-card'\);[\s\S]*?const activityHistoryClient/);
@@ -246,9 +342,27 @@ test('intro replay keeps each page loader and mobile shortcut on the shared acti
   assert.match(runtime, /deskIntro && deskIntro\.click\) deskIntro\.click\(\)/);
 });
 
-test('tablet handbook controls wrap below chapter titles instead of colliding with them', () => {
-  assert.match(refinements, /@media \(min-width: 761px\) and \(max-width: 1180px\)[\s\S]*?\.gi-advbook__topbar\s*\{[\s\S]*?grid-template-columns: minmax\(0, 1fr\)/);
-  assert.match(refinements, /\.gi-advbook__toptools\s*\{[\s\S]*?flex-wrap: wrap !important/);
+test('tablet handbook chapter title and controls share one line while the book stays full-width through 960px', () => {
+  const chapterRow = refinements.slice(refinements.lastIndexOf('/* Keep the chapter heading and its controls on one shared line'));
+  assert.match(chapterRow, /@media \(min-width: 761px\) and \(max-width: 1180px\)[\s\S]*?\.gi-advbook__topbar\s*\{[\s\S]*?grid-template-columns: minmax\(0, 1fr\) auto !important/);
+  assert.match(chapterRow, /\.gi-advbook__toptools\s*\{[\s\S]*?grid-column: 2 !important;[\s\S]*?flex-wrap: nowrap !important/);
+  assert.match(chapterRow, /\.gi-subpills,[\s\S]*?#adv-subpills:not\(\[hidden\]\)\s*\{[\s\S]*?flex-wrap: nowrap !important/);
+
+  const tabletBookStart = genshinCss.indexOf('@media (max-width:960px){');
+  const tabletBookEnd = genshinCss.indexOf('@media (max-width:640px){', tabletBookStart);
+  const tabletBook = genshinCss.slice(tabletBookStart, tabletBookEnd);
+  assert.match(tabletBook, /\.gi-advbook-outer\s*\{[^}]*flex-direction:column !important;[^}]*align-items:stretch !important/);
+  assert.match(tabletBook, /\.gi-advbook__tabs\s*\{[^}]*width:100% !important;[^}]*max-width:100% !important/);
+  assert.match(tabletBook, /\.gi-advbook__cover\s*\{[^}]*width:100% !important;[^}]*box-sizing:border-box !important/);
+});
+
+test('all five page canvases use the same desktop content rail and mobile gutters', () => {
+  const sharedRail = refinements.slice(refinements.lastIndexOf('/* One shared content rail keeps the Genshin'));
+  for (const selector of [
+    '#top > .hero__inner', '#etherealmber > .wrap', 'html[data-page="dontoliver"] #dontoliver > .dt-wrap', '#skirk > .wrap', '#asta > .wrap'
+  ]) assert.ok(sharedRail.includes(selector), `${selector} uses the shared page rail`);
+  assert.match(sharedRail, /width:min\(100% - clamp\(48px, 6vw, 96px\), var\(--maxw\)\) !important/);
+  assert.match(sharedRail, /padding-inline:max\(16px, env\(safe-area-inset-left, 0px\)\) max\(16px, env\(safe-area-inset-right, 0px\)\) !important/);
 });
 
 test('Discord dialog publishes live Lanyard details and renders multiple activity records', () => {
@@ -268,6 +382,8 @@ test('Genshin clock readouts stay separated and shared labels have room to wrap'
   assert.match(html, /tclock__readout--current/);
   assert.match(html, /tclock__readout--target/);
   assert.match(refinements, /\.hero__crest \.tclock\s*\{[\s\S]*?grid-template-columns:\s*minmax\(0, 1fr\)/);
+  assert.match(refinements, /\.hero__crest \.tclock__wheel\s*\{[\s\S]*?width: min\(330px, 82vw, 100%\) !important;[\s\S]*?max-width: 100% !important/);
+  assert.match(refinements, /@media \(min-width: 861px\) and \(max-width: 1020px\)[\s\S]*?\.hero__grid\s*\{[\s\S]*?grid-template-columns: minmax\(0, 1fr\) minmax\(350px, \.72fr\) !important/);
   assert.match(refinements, /@media \(min-width:\s*1200px\)[\s\S]*?\.hero__crest \.tclock__wheel/);
 });
 
@@ -279,21 +395,147 @@ test('custom cursor stays visible and is reparented into the Discord modal top l
   assert.match(popover, /dialog\.appendChild\(cursor\)/);
   assert.match(popover, /document\.body\.appendChild\(cursor\)/);
   assert.match(refinements, /\.discord-activity-dialog\[open\] > #gi-page-cursor/);
-  assert.match(fs.readFileSync(path.join(root, 'js', 'cursor.js'), 'utf8'), /dialog\.appendChild\(wrap\)/);
+  assert.match(cursorJs, /dialog\.appendChild\(wrap\)/);
+  assert.match(cursorJs, /const HOVER_SEL = '[^'\n]*\[tabindex\]:not\(#gi-advbook-outer\)'/);
   assert.doesNotMatch(refinements, /html\.discord-activity-open #gi-page-cursor\s*\{[\s\S]*?display: none !important/);
   assert.doesNotMatch(refinements, /html\.discord-activity-open body \*,[\s\S]*?cursor: auto !important/);
   assert.match(refinements, /\.discord-dialog__activity-list\s*\{[\s\S]*?max-height: none !important;[\s\S]*?overflow: visible !important/);
   assert.match(fs.readFileSync(path.join(root, 'js', 'cursor.js'), 'utf8'), /root\.classList\.add\('gi-ptr-live'\)/);
 });
 
-test('compact desktop header retains a compact Discord launcher without clipping live activity text', () => {
-  const compact = refinements.slice(refinements.lastIndexOf('/* Compact desktop topbar:'));
+test('compact desktop header preserves the wordmark and exposes a single-line Discord activity chip', () => {
+  const desktopLayout = refinements.slice(refinements.lastIndexOf('/* Desktop floating header:'));
+  const compact = refinements.slice(refinements.lastIndexOf('/* Minimized means the page tabs fold away'));
+  assert.match(desktopLayout, /\.nav__inner\s*\{[\s\S]*?width: 100% !important;[\s\S]*?max-width: 100% !important;[\s\S]*?justify-content: space-between !important/);
+  assert.match(desktopLayout, /\.brand\s*\{[\s\S]*?flex: 0 0 auto !important;[\s\S]*?min-width: max-content !important/);
+  assert.match(desktopLayout, /\.nav__page-tabs\s*\{[\s\S]*?flex: 1 1 auto !important;[\s\S]*?min-width: 0 !important/);
   assert.match(compact, /\.nav__page-tabs\s*\{[\s\S]*?width: 0 !important;[\s\S]*?max-width: 0 !important/);
+  assert.match(compact, /\.nav__inner\s*\{[\s\S]*?width: 100% !important;[\s\S]*?justify-content: space-between !important/);
+  assert.match(compact, /transform: translateX\(-50%\) !important;/);
   assert.match(compact, /\.burger\s*\{\s*display: none !important/);
-  assert.match(compact, /\.nav__discord-btn\.has-activity\s*\{[\s\S]*?width: 34px !important;[\s\S]*?max-width: 34px !important;[\s\S]*?flex: 0 0 34px !important/);
-  assert.match(compact, /\.nav__discord-btn\.has-activity \.nav__discord-activity\s*\{\s*display: none !important/);
-  assert.match(compact, /\.nav__discord-dot\s*\{[\s\S]*?position: absolute !important/);
+  assert.match(compact, /\.brand__stack,[\s\S]*?\.brand__word\s*\{[\s\S]*?min-width: max-content !important;[\s\S]*?white-space: nowrap !important/);
+  assert.match(compact, /\.nav__discord-btn\.has-activity\s*\{[\s\S]*?width: clamp\(156px, 26vw, 244px\) !important;[\s\S]*?flex: 0 1 auto !important/);
+  assert.match(compact, /\.nav__discord-btn\.has-activity \.nav__discord-activity\s*\{[\s\S]*?display: block !important;[\s\S]*?flex: 1 1 auto !important/);
+  assert.match(compact, /\.nav__discord-player,[\s\S]*?\.nav__discord-dot\s*\{\s*display: none !important/);
   assert.match(popover, /node\.classList\.toggle\('has-activity', Boolean\(statusAndActivity\)\)/);
+});
+
+test('the compact icon-only Discord launcher has no persistent circular outline', () => {
+  assert.match(refinements, /html header\.nav#site-nav\.is-compact:not\(\.is-peek\) \.nav__discord-btn:not\(\.has-activity\),[\s\S]*?\.nav__discord-btn:not\(\.has-activity\):focus-visible\s*\{[^}]*border:0 !important;[^}]*background:transparent !important;[^}]*box-shadow:none !important/);
+  assert.match(refinements, /nav__discord-btn:not\(\.has-activity\)/);
+});
+
+test('hovering or focusing Discord preserves the minimized header and stable activity hit area', () => {
+  const targetStyles = refinements.slice(refinements.lastIndexOf('/* Minimized means the page tabs fold away'));
+  assert.match(core, /nav\.addEventListener\('pointerover',[\s\S]*?pointerOnDiscord = isDiscordTarget/);
+  assert.match(core, /nav\.addEventListener\('pointerdown',[\s\S]*?syncDiscordTarget\(false\)/);
+  assert.match(core, /nav\.addEventListener\('focusin',[\s\S]*?focusOnDiscord = isDiscordTarget/);
+  assert.match(core, /nav\.classList\.toggle\('is-discord-target', targeted\)/);
+  assert.match(core, /pointerOnDiscord \|\| focusOnDiscord \|\| isDiscordApproach\(event\)/);
+  assert.match(core, /approachBottom = Math\.max\(68, rect\.bottom \+ 24\)/);
+  assert.match(targetStyles, /is-compact:not\(\.is-peek\)[^{}]*\.nav__page-tabs\s*\{[\s\S]*?width: 0 !important;[\s\S]*?pointer-events: none !important/);
+  assert.match(targetStyles, /is-compact:not\(\.is-peek\)[^{}]*\.nav__discord-btn\.has-activity\s*\{[\s\S]*?width: clamp\(156px, 26vw, 244px\) !important;[\s\S]*?height: 34px !important/);
+  assert.match(targetStyles, /is-compact:not\(\.is-peek\)[^{}]*\.nav__discord-player,[\s\S]*?display: none !important/);
+  assert.match(targetStyles, /is-compact\.is-discord-target[^{}]*\.nav__discord-activity\.is-marquee[^{}]*\{[^}]*animation: discordTopbarActivityMarquee 12s linear infinite !important/);
+  assert.doesNotMatch(targetStyles, /is-discord-target[^{}]*\.nav__discord-btn\.has-player\s*\{[^}]*grid-template-columns/);
+  assert.doesNotMatch([baseCss, genshinCss, pagesCss, atlasCss, fxCss, refinements].join(''), /header\.nav#site-nav\.is-compact:hover \.nav__discord-btn\.has-player/);
+  assert.match(refinements, /is-compact:not\(\.is-peek\)/);
+  assert.doesNotMatch(core, /is-discord-preview/);
+  assert.match(popover, /const TRIGGER_TOOLTIP = 'Open Discord activity';/);
+  assert.match(popover, /node\.setAttribute\('data-tip', TRIGGER_TOOLTIP\)/);
+  assert.match(html, /id="discord-activity-trigger"[^>]*data-tip="Open Discord activity"/);
+});
+
+test('activity changes and ends animate in the active page palette with reduced-motion support', () => {
+  assert.match(popover, /function triggerActivitySignature\(snapshot, selected\)/);
+  assert.match(popover, /animateTriggerActivity\(nextTriggerActivityKey \? 'changed' : 'ended'\)/);
+  assert.match(popover, /node\.classList\.add\(motionClass\)/);
+  assert.match(refinements, /\.nav__discord-btn\.is-activity-changing::after/);
+  assert.match(refinements, /\.nav__discord-btn\.is-activity-ended::after/);
+  assert.match(refinements, /--discord-activity-halo: color-mix\(in srgb, var\(--activity-accent\) 42%, transparent\)/);
+  assert.match(refinements, /--discord-activity-halo: color-mix\(in srgb, var\(--activity-accent-2\) 34%, transparent\)/);
+  assert.match(refinements, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.nav__discord-btn\.is-activity-changing::after[\s\S]*?animation: none !important/);
+  for (const page of ['genshin', 'skirk', 'asta', 'dontoliver', 'etherealmber']) {
+    assert.match(cssBlock(`html[data-page="${page}"]`), /--activity-accent:/, `${page} Night palette drives the activity transition`);
+    assert.match(cssBlock(`html[data-page="${page}"][data-theme="dawn"]`), /--activity-accent:/, `${page} Dawn palette drives the activity transition`);
+  }
+});
+
+test('Discord activity art appears in the compact header and long labels marquee in the expanded header', () => {
+  const compactStyles = refinements.slice(refinements.lastIndexOf('/* Compact desktop topbar:'));
+  const previewStyles = refinements.slice(refinements.lastIndexOf('/* Recent Discord artwork'));
+  assert.ok(html.includes('<img class="nav__discord-thumb" id="nav-discord-art"'));
+  assert.ok(html.includes('<span class="nav__discord-activity-track">'));
+  assert.ok(html.includes('<span class="nav__discord-activity-copy" aria-hidden="true"></span>'));
+  assert.ok(html.includes('discord-activity-popover.js?v=113'));
+  assert.match(popover, /updateTriggerArt\(artSrc \|\| cleanHttpsUrl\(primary\.secondaryArt\)\)/);
+  assert.match(popover, /renderTriggerActivity\(activity, statusAndActivity\)/);
+  assert.match(popover, /node\.classList\.toggle\('is-marquee', label\.length >= 18\)/);
+  assert.match(previewStyles, /nav__discord-btn\.has-art \.nav__discord-thumb:not\(\[hidden\]\)\s*\{\s*display: block !important/);
+  assert.match(previewStyles, /nav__discord-activity\.is-marquee \.nav__discord-activity-track\s*\{[\s\S]*?animation: discordTopbarActivityMarquee 12s linear infinite/);
+  assert.ok(compactStyles.includes('.nav__discord-activity,'));
+  assert.ok(compactStyles.includes('display: none !important;'));
+  assert.match(previewStyles, /prefers-reduced-motion: reduce\)[\s\S]*?nav__discord-activity\.is-marquee \.nav__discord-activity-track\s*\{[\s\S]*?animation: none !important/);
+});
+
+test('expanded Discord music timing stays directly beneath its activity title and the narrow desktop header protects the brand', () => {
+  const triggerStart = html.indexOf('<button class="nav__discord-btn" id="discord-activity-trigger"');
+  const triggerEnd = html.indexOf('</button>', triggerStart);
+  const trigger = html.slice(triggerStart, triggerEnd);
+  const detailsStart = trigger.indexOf('<span class="nav__discord-details">');
+  const activityStart = trigger.indexOf('id="nav-discord-activity"');
+  const playerStart = trigger.indexOf('id="nav-discord-player"');
+  assert.ok(detailsStart >= 0 && activityStart > detailsStart && playerStart > activityStart, 'activity copy precedes progress inside a shared details lane');
+  assert.match(refinements, /\.nav__discord-btn\.has-player \.nav__discord-details\s*\{[^}]*grid-column:2 !important;[^}]*grid-row:1 !important;[^}]*flex-direction:column !important;[^}]*justify-content:center !important/);
+  assert.match(refinements, /\.nav__discord-btn\.has-player \.nav__discord-activity\s*\{[^}]*order:0 !important/);
+  assert.match(refinements, /\.nav__discord-btn\.has-player \.nav__discord-player\s*\{[^}]*order:1 !important/);
+  assert.match(refinements, /grid-template-columns:auto minmax\(8px,1fr\) auto/);
+  assert.match(refinements, /\.nav__discord-player-track\s*\{[^}]*min-width:8px/);
+
+  const narrowDesktop = refinements.slice(refinements.lastIndexOf('/* Narrow desktop widths'));
+  assert.match(narrowDesktop, /@media \(min-width:769px\) and \(max-width:900px\)/);
+  assert.match(narrowDesktop, /@media \(min-width:769px\) and \(max-width:1040px\)/);
+  assert.match(narrowDesktop, /header\.nav#site-nav\s*\{[^}]*width:min\(980px, calc\(100vw - 24px\)\) !important/);
+  assert.match(narrowDesktop, /\.nav__inner\s*\{[^}]*justify-content:space-between !important/);
+  assert.match(narrowDesktop, /\.nav__page-tabs\s*\{[^}]*flex:0 0 auto !important;[^}]*width:max-content !important;[^}]*min-width:max-content !important;[^}]*margin:0 !important;[^}]*justify-content:flex-start !important/);
+  assert.match(narrowDesktop, /nav__page-tabs \.page-tab\s*\{[^}]*font-size:9\.4px !important/);
+  assert.match(narrowDesktop, /nav__discord-btn\.has-player\s*\{[^}]*min-width:min\(180px,24vw\) !important;[^}]*max-width:min\(230px,29vw\) !important/);
+  assert.match(narrowDesktop, /nav__discord-btn\.has-activity \.nav__discord-activity\s*\{[^}]*max-width:min\(150px,19vw\) !important/);
+  assert.match(refinements, /\.brand__stack,[\s\S]*?\.brand__word\s*\{[\s\S]*?white-space: nowrap !important/);
+});
+
+test('expanded Discord launcher presents accessible music timing in each active page palette', () => {
+  assert.match(html, /id="nav-discord-player"[^>]*aria-hidden="true" hidden/);
+  assert.match(html, /id="nav-discord-player-track"/);
+  assert.match(popover, /function renderTriggerPlayer\(activity\)/);
+  assert.match(popover, /isMusicActivity\(activity\)/);
+  assert.match(popover, /renderTriggerPlayer\(primary\)/);
+  assert.match(popover, /music playback ' \+ timing\.elapsedText \+ ' of ' \+ timing\.totalText/);
+  assert.match(popover, /window\.setInterval\(\(\) => \{[\s\S]*?renderTriggerPlayer\(activity\)/);
+  assert.match(refinements, /\.nav__discord-player-track > span\s*\{[\s\S]*?background:var\(--activity-accent\)/);
+  assert.match(refinements, /\.nav__discord-player\s*\{[\s\S]*?color:var\(--activity-muted\)/);
+  assert.match(refinements, /@media \(max-width:768px\)[\s\S]*?\.nav__discord-btn\.has-player\s*\{[\s\S]*?grid-template-rows/);
+  assert.match(refinements, /is-compact:not\(\.is-peek\) \.nav__discord-player,\s*header\.nav#site-nav\.is-compact:not\(\.is-peek\) \.nav__discord-dot\s*\{\s*display:none !important/);
+  assert.match(refinements, /prefers-reduced-motion:reduce\)[\s\S]*?\.nav__discord-player-track > span\s*\{\s*transition:none !important/);
+});
+
+test('Skirk roadmap reflects the crowned Burst and adds account-based squad upgrades', () => {
+  assert.match(html, /aria-label="3 of 4 milestones complete"/);
+  assert.match(html, /aria-valuemax="4" aria-valuenow="3" aria-valuetext="3 of 4 complete"/);
+  assert.match(html, /3 \/ 4 Complete/);
+  assert.match(html, /width:75%/);
+  assert.match(html, /<strong>Crown Elemental Burst<\/strong>[\s\S]*?Lv\. 10 crowned/);
+  assert.match(html, /BURST &middot; CROWNED LV\. 10/);
+  assert.match(html, /2 \/ 11 \/ 10 &middot; 2 Crowns/);
+  assert.doesNotMatch(html, /Crown Burst \(9|BURST &middot; LV\. 9|Talents 2 \/ 10 \/ 9/);
+  const squadPlan = html.slice(html.indexOf('<section class="skirk-team-upgrades"'), html.indexOf('</section>', html.indexOf('<section class="skirk-team-upgrades"')));
+  assert.match(squadPlan, /Furina[\s\S]*?54\.5% CR[\s\S]*?209\.8% ER/);
+  assert.match(squadPlan, /Escoffier[\s\S]*?Raise Elemental Burst from Lv\. 8 to Lv\. 10/);
+  assert.match(squadPlan, /Vodyanitsa[\s\S]*?Burst Lv\. 7 toward Lv\. 9/);
+  assert.match(genshinCss, /html\[data-theme="dawn"\] \.skirk-team-upgrades/);
+  assert.match(genshinCss, /@media \(max-width: 520px\)[\s\S]*?\.skirk-team-upgrades__grid\{ grid-template-columns:minmax\(0,1fr\); \}/);
+  assert.match(core, /const skirk = byName\('Skirk',[\s\S]*?tQ: 10/);
+  assert.match(core, /skirk-talents-tag'\)\.textContent = 'Talents ' \+ \(sk\.talents \|\| '2 \/ 11 \/ 10'\)/);
 });
 
 test('compact topbar initializes at restored scroll and Don Toliver footer/legal contrast is improved', () => {

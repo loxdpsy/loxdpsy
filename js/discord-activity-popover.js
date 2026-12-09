@@ -34,8 +34,14 @@
     extras: $('discord-dialog-extras'),
     extraCount: $('discord-dialog-activity-count'),
     activities: $('discord-dialog-activities'),
-    footNote: $('discord-dialog-foot-note')
+    footNote: $('discord-dialog-foot-note'),
+    triggerPlayer: $('nav-discord-player'),
+    triggerPlayerCurrent: $('nav-discord-player-current'),
+    triggerPlayerTotal: $('nav-discord-player-total'),
+    triggerPlayerTrack: $('nav-discord-player-track'),
+    triggerPlayerFill: $('nav-discord-player-fill')
   };
+  const triggerArt = $('nav-discord-art');
   const fallbackAvatar = fields.avatar ? fields.avatar.getAttribute('src') : '';
   const PRESENCE_LABELS = {
     online: 'Online',
@@ -44,9 +50,14 @@
     offline: 'Offline',
     unknown: 'Status unavailable'
   };
+  const TRIGGER_TOOLTIP = 'Open Discord activity';
   let liveSnapshot = null;
   let connectionState = { mode: 'connecting', pingMs: null, lastLiveAt: 0 };
   let renderedActivityKey = '';
+  let renderedTriggerActivityKey = null;
+  let triggerMotionResetTimer = null;
+  let currentTriggerArt = '';
+  let failedTriggerArt = '';
 
   function text(node, value, fallback) {
     if (node) node.textContent = value == null || value === '' ? (fallback || '') : String(value);
@@ -79,6 +90,34 @@
     } catch {
       return '';
     }
+  }
+
+  function updateTriggerArt(value) {
+    if (!triggerArt) return;
+    const safe = cleanHttpsUrl(value);
+    if (safe !== currentTriggerArt) {
+      currentTriggerArt = safe;
+      failedTriggerArt = '';
+    }
+    const visible = Boolean(safe && safe !== failedTriggerArt);
+    triggerArt.hidden = !visible;
+    if (visible) {
+      const existing = cleanHttpsUrl(triggerArt.getAttribute('src')) || cleanHttpsUrl(triggerArt.src);
+      if (existing !== safe) triggerArt.src = safe;
+    } else if (!safe) {
+      triggerArt.removeAttribute('src');
+    }
+    triggers.forEach((node) => node.classList.toggle('has-art', visible));
+  }
+
+  if (triggerArt) {
+    triggerArt.addEventListener('error', () => {
+      const failed = cleanHttpsUrl(triggerArt.currentSrc) || cleanHttpsUrl(triggerArt.src) || currentTriggerArt;
+      if (failed && currentTriggerArt && failed !== currentTriggerArt) return;
+      failedTriggerArt = currentTriggerArt || failed;
+      triggerArt.hidden = true;
+      triggers.forEach((node) => node.classList.remove('has-art'));
+    });
   }
 
   function formatStatus(raw) {
@@ -203,7 +242,50 @@
     return hours ? hours + ':' + String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0') : minutes + ':' + String(seconds).padStart(2, '0');
   }
 
-  function renderPrimaryTiming(activity) {
+  function isMusicActivity(activity) {
+    const kind = String(activity && activity.kind || '').toLowerCase();
+    return Boolean(activity && (activity.isMusic || kind === 'spotify' || kind === 'music'));
+  }
+
+  function renderTriggerPlayer(activity) {
+    const start = Number(activity && activity.startedAt);
+    const end = Number(activity && activity.endsAt);
+    const mode = String(activity && activity.timestampMode || '');
+    const duration = end - start;
+    const supportsProgress = Boolean(
+      fields.triggerPlayer && isMusicActivity(activity) &&
+      (mode === 'range' || mode === 'progress') &&
+      Number.isFinite(start) && start > 0 && Number.isFinite(end) && duration > 0
+    );
+    if (fields.triggerPlayer) fields.triggerPlayer.hidden = !supportsProgress;
+    triggers.forEach((node) => node.classList.toggle('has-player', supportsProgress));
+    if (!supportsProgress) return null;
+
+    const elapsed = Math.min(duration, Math.max(0, Date.now() - start));
+    const percent = Math.max(0, Math.min(100, Math.round(elapsed / duration * 100)));
+    const elapsedText = formatClock(elapsed);
+    const totalText = formatClock(duration);
+    text(fields.triggerPlayerCurrent, elapsedText, '0:00');
+    text(fields.triggerPlayerTotal, totalText, '0:00');
+    if (fields.triggerPlayerFill) fields.triggerPlayerFill.style.width = percent + '%';
+    if (fields.triggerPlayerTrack) {
+      fields.triggerPlayerTrack.setAttribute('aria-valuenow', String(percent));
+      fields.triggerPlayerTrack.setAttribute('aria-valuetext', elapsedText + ' of ' + totalText);
+    }
+    return { elapsedText, totalText, percent };
+  }
+
+  function triggerAccessibleLabel(snapshot, statusAndActivity, timing) {
+    const status = formatStatus(snapshot && snapshot.status);
+    const statusLabel = PRESENCE_LABELS[status] || 'Status unavailable';
+    const accountName = String(snapshot && (snapshot.displayName || snapshot.username) || 'loxdpsy');
+    const handle = String(snapshot && snapshot.username || 'loxd_psy');
+    const activityPart = statusAndActivity ? ', ' + statusAndActivity : '';
+    const timingPart = timing ? ', music playback ' + timing.elapsedText + ' of ' + timing.totalText : '';
+    return 'Open Discord activity for ' + accountName + ' (@' + handle.replace(/^@/, '') + '): ' + statusLabel + activityPart + timingPart;
+  }
+
+  function renderPrimaryTiming(activity, now = Date.now()) {
     const start = Number(activity && activity.startedAt);
     const end = Number(activity && activity.endsAt);
     const mode = String(activity && activity.timestampMode || '');
@@ -211,7 +293,7 @@
     if (fields.progress) {
       fields.progress.hidden = !supportsProgress;
       if (supportsProgress) {
-        const elapsed = Math.min(end - start, Math.max(0, Date.now() - start));
+        const elapsed = Math.min(end - start, Math.max(0, now - start));
         const percent = Math.max(0, Math.min(100, Math.round(elapsed / (end - start) * 100)));
         text(fields.progressCurrent, formatClock(elapsed), '0:00');
         text(fields.progressTotal, formatClock(end - start), '0:00');
@@ -224,22 +306,37 @@
     if (mode === 'since' && Number.isFinite(end) && end > 0) {
       label = 'Ends at ' + new Date(end).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
     } else if (Number.isFinite(start) && start > 0 && !supportsProgress) {
-      label = timeAgo(start);
+      label = mode === 'elapsed' ? elapsedTime(start, now) : timeAgo(start, now);
     }
     text(fields.primaryTime, label);
+    if (label && mode === 'elapsed') fields.primaryTime.title = 'Started ' + timeAgo(start, now).replace(/^Started /, '');
+    else fields.primaryTime.removeAttribute('title');
     fields.primaryTime.hidden = !label || Boolean(fields.progress && !fields.progress.hidden);
   }
 
-  function timeAgo(startedAt) {
+  function elapsedTime(startedAt, now = Date.now()) {
     const start = Number(startedAt);
     if (!Number.isFinite(start) || start <= 0) return '';
-    const seconds = Math.max(0, Math.floor((Date.now() - start) / 1000));
+    return formatClock(Math.max(0, now - start)) + ' elapsed';
+  }
+
+  function startedLabel(startedAt, timestampMode, now = Date.now()) {
+    return String(timestampMode || '') === 'elapsed'
+      ? elapsedTime(startedAt, now)
+      : timeAgo(startedAt, now);
+  }
+
+  function timeAgo(startedAt, now = Date.now()) {
+    const start = Number(startedAt);
+    if (!Number.isFinite(start) || start <= 0) return '';
+    const seconds = Math.max(0, Math.floor((now - start) / 1000));
     if (seconds < 60) return 'Started just now';
     const minutes = Math.floor(seconds / 60);
     if (minutes < 60) return 'Started ' + minutes + ' min ago';
     const hours = Math.floor(minutes / 60);
     if (hours < 24) return 'Started ' + hours + ' hr ago';
-    return 'Started ' + Math.floor(hours / 24) + ' days ago';
+    const days = Math.floor(hours / 24);
+    return 'Started ' + days + (days === 1 ? ' day' : ' days') + ' ago';
   }
 
   function createActivityCard(activity) {
@@ -279,14 +376,16 @@
       copy.appendChild(subtitle);
     }
     const details = [];
-    const started = timeAgo(activity && activity.startedAt);
     const timestampMode = String(activity && activity.timestampMode || '');
+    const startedAt = Number(activity && activity.startedAt);
     const endsAt = Number(activity && activity.endsAt);
+    let started = '';
     if (timestampMode === 'since' && endsAt > Date.now()) {
       const until = new Date(endsAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
       details.push('Ends at ' + until);
-    } else if (started) {
-      details.push(started);
+    } else {
+      started = startedLabel(startedAt, timestampMode);
+      if (started) details.push(started);
     }
     const party = activity && activity.party;
     if (party && party.size && party.size[0] != null) {
@@ -296,7 +395,19 @@
     if (details.length) {
       const stamp = document.createElement('span');
       stamp.className = 'discord-dialog__activity-time';
-      stamp.textContent = details.join(' · ');
+      if (started) {
+        const startedTime = document.createElement('time');
+        startedTime.className = 'discord-dialog__activity-started';
+        startedTime.setAttribute('data-started-at', String(startedAt));
+        startedTime.setAttribute('data-timestamp-mode', timestampMode === 'elapsed' ? 'elapsed' : 'relative');
+        startedTime.setAttribute('datetime', new Date(startedAt).toISOString());
+        startedTime.title = 'Activity started ' + new Date(startedAt).toLocaleString();
+        startedTime.textContent = started;
+        stamp.appendChild(startedTime);
+        if (details.length > 1) stamp.appendChild(document.createTextNode(' · ' + details.slice(1).join(' · ')));
+      } else {
+        stamp.textContent = details.join(' · ');
+      }
       copy.appendChild(stamp);
     }
     card.appendChild(copy);
@@ -343,6 +454,16 @@
     text(fields.extraCount, extras.length + (extras.length === 1 ? ' more activity' : ' more activities'));
   }
 
+  function renderExtraActivityTimes(now = Date.now()) {
+    if (!fields.activities || typeof fields.activities.querySelectorAll !== 'function') return;
+    Array.from(fields.activities.querySelectorAll('.discord-dialog__activity-started')).forEach((node) => {
+      const start = Number(node.getAttribute('data-started-at'));
+      if (!Number.isFinite(start) || start <= 0) return;
+      const mode = node.getAttribute('data-timestamp-mode') === 'elapsed' ? 'elapsed' : 'relative';
+      text(node, startedLabel(start, mode, now));
+    });
+  }
+
   function miniActivityText(snapshot, primary) {
     if (primary) {
       const title = String(primary.title || primary.name || '').trim();
@@ -361,11 +482,62 @@
     return '';
   }
 
+  function renderTriggerActivity(node, value) {
+    const label = String(value || '');
+    const copies = node.querySelectorAll ? Array.from(node.querySelectorAll('.nav__discord-activity-copy')) : [];
+    if (copies.length) copies.forEach((copy) => text(copy, label));
+    else text(node, label);
+    node.classList.toggle('is-marquee', label.length >= 18);
+  }
+
+  function triggerActivitySignature(snapshot, selected) {
+    if (selected && selected.item) {
+      const activity = selected.item;
+      return JSON.stringify([
+        'activity', activity.kind || '', activity.name || '', activity.eyebrow || '',
+        activity.title || '', activity.subtitle || '', activity.art || '',
+        activity.secondaryArt || '', activity.startedAt || 0,
+        activity.party || null
+      ]);
+    }
+    const custom = snapshot && snapshot.customStatus;
+    const customText = String(custom && custom.text || '').trim();
+    const emojiText = String(custom && custom.emojiText || '').trim();
+    const emojiImage = String(custom && custom.emojiImage || '').trim();
+    return customText || emojiText || emojiImage
+      ? JSON.stringify(['custom', customText, emojiText, emojiImage])
+      : '';
+  }
+
+  function animateTriggerActivity(state) {
+    if (triggerMotionResetTimer != null) window.clearTimeout(triggerMotionResetTimer);
+    const motionClass = state === 'ended' ? 'is-activity-ended' : 'is-activity-changing';
+    triggers.forEach((node) => {
+      node.classList.remove('is-activity-changing', 'is-activity-ended');
+      // Reflow lets the same one-shot animation replay when consecutive updates use the same state.
+      void node.offsetWidth;
+      node.setAttribute('data-activity-motion', state);
+      node.classList.add(motionClass);
+    });
+    triggerMotionResetTimer = window.setTimeout(() => {
+      triggers.forEach((node) => {
+        node.classList.remove('is-activity-changing', 'is-activity-ended');
+        node.removeAttribute('data-activity-motion');
+      });
+      triggerMotionResetTimer = null;
+    }, 1050);
+  }
+
   function renderPresence(snapshot) {
     if (!snapshot) return;
     const status = formatStatus(snapshot.status);
     const statusLabel = PRESENCE_LABELS[status] || 'Status unavailable';
     const selected = selectedActivity(snapshot);
+    const nextTriggerActivityKey = triggerActivitySignature(snapshot, selected);
+    if (renderedTriggerActivityKey !== null && nextTriggerActivityKey !== renderedTriggerActivityKey) {
+      animateTriggerActivity(nextTriggerActivityKey ? 'changed' : 'ended');
+    }
+    renderedTriggerActivityKey = nextTriggerActivityKey;
     const primary = summaryFor(snapshot);
     const accountName = String(snapshot.displayName || snapshot.username || 'loxdpsy');
     const handle = String(snapshot.username || 'loxd_psy');
@@ -385,9 +557,11 @@
     renderDevices(snapshot.devices);
     renderCustomStatus(snapshot.customStatus);
     renderPrimaryTiming(primary);
+    const triggerTiming = renderTriggerPlayer(primary);
 
     setAvatar(snapshot.avatar, 'Discord avatar for @' + handle.replace(/^@/, ''));
     const artSrc = cleanHttpsUrl(primary.art);
+    updateTriggerArt(artSrc || cleanHttpsUrl(primary.secondaryArt));
     if (fields.artWrap && fields.art) {
       fields.artWrap.hidden = !artSrc;
       if (artSrc) {
@@ -397,18 +571,16 @@
     }
 
     renderExtraActivities(snapshot, selected);
-    const announce = statusAndActivity ? statusAndActivity : statusLabel;
-    const label = 'Open Discord activity for ' + accountName + ' (@' + handle.replace(/^@/, '') + '): ' + statusLabel + (statusAndActivity ? ', ' + announce : '');
     triggers.forEach((node) => {
       node.setAttribute('data-presence', status);
       node.classList.toggle('has-activity', Boolean(statusAndActivity));
-      node.setAttribute('aria-label', label);
-      node.setAttribute('data-tip', label);
+      node.setAttribute('aria-label', triggerAccessibleLabel(snapshot, statusAndActivity, triggerTiming));
+      node.setAttribute('data-tip', TRIGGER_TOOLTIP);
       const dot = node.querySelector('.nav__discord-dot');
       if (dot) dot.setAttribute('data-presence', status);
       const activity = node.querySelector('.nav__discord-activity');
       if (activity) {
-        text(activity, statusAndActivity);
+        renderTriggerActivity(activity, statusAndActivity);
         activity.hidden = !statusAndActivity;
       }
     });
@@ -531,7 +703,13 @@
   window.setInterval(() => {
     if (document.hidden || !liveSnapshot) return;
     const selected = selectedActivity(liveSnapshot);
-    if (selected) renderPrimaryTiming(selected.item);
+    const activity = selected ? selected.item : null;
+    const now = Date.now();
+    renderPrimaryTiming(activity, now);
+    renderExtraActivityTimes(now);
+    const timing = renderTriggerPlayer(activity);
+    const activityLabel = miniActivityText(liveSnapshot, activity);
+    triggers.forEach((node) => node.setAttribute('aria-label', triggerAccessibleLabel(liveSnapshot, activityLabel, timing)));
   }, 1000);
 
   syncFromPresence();

@@ -346,13 +346,13 @@ header.nav#site-nav .nav__discord-btn svg {
   header.nav#site-nav .nav__discord-btn { width: 32px !important; padding: 0 !important; }
 }
 @media (min-width: 769px) {
-  header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .nav__discord-btn {
+  header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-btn {
     width: 30px !important;
     min-width: 30px !important;
     padding: 0 !important;
     gap: 0 !important;
   }
-  header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .nav__discord-label { display: none !important; }
+  header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-label { display: none !important; }
 }
 
 /* Shared page utilities use the same persistent lower-left pill on every page. */
@@ -1137,7 +1137,7 @@ html[data-theme="dawn"] #etherealmber .atlas-stage {
     min-width: 0 !important;
     transition: width .34s cubic-bezier(.22, 1, .36, 1), max-width .34s cubic-bezier(.22, 1, .36, 1), opacity .2s ease !important;
   }
-  header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .nav__page-tabs {
+  header.nav#site-nav.is-compact:not(.is-peek) .nav__page-tabs {
     width: 0 !important;
     min-width: 0 !important;
     max-width: 0 !important;
@@ -1152,13 +1152,13 @@ html[data-theme="dawn"] #etherealmber .atlas-stage {
   header.nav#site-nav .nav__discord-btn {
     transition: width .22s ease, min-width .22s ease, padding .22s ease, background .18s ease, border-color .18s ease !important;
   }
-  header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .nav__discord-btn {
+  header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-btn {
     width: 30px !important;
     min-width: 30px !important;
     padding-inline: 0 !important;
     gap: 0 !important;
   }
-  header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .nav__discord-label {
+  header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-label {
     display: none !important;
   }
 }
@@ -1570,7 +1570,8 @@ a.discord-dialog__activity-card-title:hover { color: var(--activity-accent); tex
   .discord-dialog__activity-card-art-secondary { width: 17px; height: 17px; }
 }
 
-/* Give the clock dial and readouts independent breathing room at every width. */
+/* Keep the clock dial fully inside its responsive hero lane while preserving its
+   full-size artwork at tablet and desktop widths. */
 .hero__crest {
   max-width: min(100%, 640px) !important;
   width: 100% !important;
@@ -1588,8 +1589,9 @@ a.discord-dialog__activity-card-title:hover { color: var(--activity-accent); tex
 }
 .hero__crest .tclock__wheel {
   order: 0 !important;
-  width: min(330px, 82vw) !important;
+  width: min(330px, 82vw, 100%) !important;
   height: min(330px, 82vw) !important;
+  max-width: 100% !important;
 }
 .hero__crest .tclock__hud {
   order: 1 !important;
@@ -1721,6 +1723,15 @@ html[data-theme="dawn"] .hero__crest .tclock__hint { color: #695a42 !important; 
   .hero__crest .tclock__readout > .tclock__time { font-size: 19px !important; }
 }
 
+/* The base hero keeps a two-column layout from 861px up, but its clock column
+   was narrower than the fixed-size dial and got clipped by the hero boundary. */
+@media (min-width: 861px) and (max-width: 1020px) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(350px, .72fr) !important;
+    gap: clamp(18px, 2.6vw, 28px) !important;
+  }
+}
+
 /* Ensure the custom cursor layer stays visible above page chrome on pointer devices. */
 @media not all and (hover: none) and (pointer: coarse) {
   #gi-page-cursor.gi-ptr.is-visible {
@@ -1743,14 +1754,14 @@ html[data-theme="dawn"] .hero__crest .tclock__hint { color: #695a42 !important; 
     gap: 6px !important;
   }
   header.nav#site-nav .nav__discord-btn.has-activity .nav__discord-activity { max-width: 105px !important; }
-  header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .nav__discord-btn.has-activity {
+  header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-btn.has-activity {
     width: auto !important;
     min-width: 36px !important;
     max-width: 190px !important;
     padding-inline: 8px !important;
     gap: 6px !important;
   }
-  header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .nav__discord-btn.has-activity .nav__discord-activity {
+  header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-btn.has-activity .nav__discord-activity {
     display: block !important;
     max-width: 105px !important;
   }
@@ -1811,23 +1822,23 @@ html[data-theme="dawn"] .hero__crest .tclock__hint { color: #695a42 !important; 
     font-size: 11px !important;
     line-height: 1.25 !important;
   }
-  html header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) {
+  html header.nav#site-nav.is-compact:not(.is-peek) {
     height: 44px !important;
     min-height: 44px !important;
     padding-inline: 14px !important;
   }
-  html header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .nav__discord-btn {
+  html header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-btn {
     height: 36px !important;
     min-height: 36px !important;
   }
-  header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .nav__discord-btn.has-activity {
+  header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-btn.has-activity {
     width: auto !important;
     min-width: 40px !important;
     max-width: min(340px, 32vw) !important;
     padding-inline: 9px !important;
     gap: 6px !important;
   }
-  header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .nav__discord-btn.has-activity .nav__discord-activity {
+  header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-btn.has-activity .nav__discord-activity {
     display: block !important;
     max-width: min(245px, 24vw) !important;
   }
@@ -1840,7 +1851,7 @@ html[data-theme="dawn"] .hero__crest .tclock__hint { color: #695a42 !important; 
     max-width: min(140px, 19vw) !important;
     font-size: 10.5px !important;
   }
-  html header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .nav__discord-btn.has-activity .nav__discord-activity {
+  html header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-btn.has-activity .nav__discord-activity {
     max-width: min(175px, 22vw) !important;
   }
 }
@@ -1851,7 +1862,7 @@ html[data-theme="dawn"] .hero__crest .tclock__hint { color: #695a42 !important; 
   header.nav#site-nav .nav__discord-btn.has-activity .nav__discord-activity {
     max-width: min(180px, 20vw) !important;
   }
-  html header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .nav__discord-btn.has-activity .nav__discord-activity {
+  html header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-btn.has-activity .nav__discord-activity {
     max-width: min(175px, 19vw) !important;
   }
 }
@@ -1883,27 +1894,34 @@ html[data-theme="dawn"] .hero__crest .tclock__hint { color: #695a42 !important; 
   gap: 6px !important;
 }
 .site-quick-tools .nav__icon-btn.is-quick-label-visible > span { display: inline !important; }
-/* On tablet-sized book spreads, give chapter titles and chapter controls separate
-   rows instead of letting the sub-page pills intrude into the heading. */
+/* Keep the chapter heading and its controls on one shared line on tablet spreads. */
 @media (min-width: 761px) and (max-width: 1180px) {
   .gi-advbook__topbar {
-    grid-template-columns: minmax(0, 1fr) !important;
-    column-gap: 0 !important;
-    row-gap: 8px !important;
-    align-items: start !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    column-gap: clamp(8px, 1.6vw, 16px) !important;
+    row-gap: 0 !important;
+    align-items: center !important;
   }
   .gi-advbook__title,
-  .gi-advbook__titlewrap { width: 100% !important; }
+  .gi-advbook__titlewrap {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
   .gi-advbook__toptools {
-    grid-column: 1 !important;
-    justify-content: flex-start !important;
-    flex-wrap: wrap !important;
+    grid-column: 2 !important;
+    justify-self: end !important;
+    width: max-content !important;
+    max-width: 100% !important;
+    justify-content: flex-end !important;
+    flex-wrap: nowrap !important;
+    gap: clamp(4px, .7vw, 8px) !important;
   }
   .gi-subpills,
   #adv-subpills:not([hidden]) {
     max-width: 100% !important;
-    flex-wrap: wrap !important;
-    flex-shrink: 1 !important;
+    flex-wrap: nowrap !important;
+    flex-shrink: 0 !important;
   }
 }
 
@@ -2086,7 +2104,7 @@ header.nav#site-nav .nav__discord-btn {
   gap: 6px !important;
 }
 header.nav#site-nav .nav__discord-label,
-html header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .nav__discord-label {
+html header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-label {
   display: inline !important;
   flex: 0 0 auto !important;
 }
@@ -2503,15 +2521,15 @@ html[data-page="dontoliver"] #dt-corner-hazmat.is-aside:not([hidden]) {
 
 /* Compact desktop topbar: keep the activity preview in the trigger tooltip, not squeezed into the capsule. */
 @media (min-width: 769px) {
-  html header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) {
+  html header.nav#site-nav.is-compact:not(.is-peek) {
     min-width: max-content !important;
     padding-inline: 14px !important;
   }
-  html header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .nav__inner {
+  html header.nav#site-nav.is-compact:not(.is-peek) .nav__inner {
     justify-content: center !important;
     gap: clamp(10px, 1.2vw, 15px) !important;
   }
-  html header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .nav__page-tabs {
+  html header.nav#site-nav.is-compact:not(.is-peek) .nav__page-tabs {
     width: 0 !important;
     min-width: 0 !important;
     max-width: 0 !important;
@@ -2522,11 +2540,11 @@ html[data-page="dontoliver"] #dt-corner-hazmat.is-aside:not([hidden]) {
     opacity: 0 !important;
     pointer-events: none !important;
   }
-  html header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .burger {
+  html header.nav#site-nav.is-compact:not(.is-peek) .burger {
     display: none !important;
   }
-  html header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .nav__discord-btn,
-  html header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .nav__discord-btn.has-activity {
+  html header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-btn,
+  html header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-btn.has-activity {
     width: 34px !important;
     min-width: 34px !important;
     max-width: 34px !important;
@@ -2536,13 +2554,13 @@ html[data-page="dontoliver"] #dt-corner-hazmat.is-aside:not([hidden]) {
     gap: 0 !important;
     flex: 0 0 34px !important;
   }
-  html header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .nav__discord-label,
-  html header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .nav__discord-activity,
-  html header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .nav__discord-btn.has-activity .nav__discord-label,
-  html header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .nav__discord-btn.has-activity .nav__discord-activity {
+  html header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-label,
+  html header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-activity,
+  html header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-btn.has-activity .nav__discord-label,
+  html header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-btn.has-activity .nav__discord-activity {
     display: none !important;
   }
-  html header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .nav__discord-dot {
+  html header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-dot {
     position: absolute !important;
     top: 3px !important;
     right: 3px !important;
@@ -3026,4 +3044,860 @@ html[data-page="asta"][data-theme="dawn"] .discord-activity-dialog,
 html[data-page="etherealmber"][data-theme="dawn"] .discord-activity-dialog,
 html[data-page="dontoliver"]:not([data-theme="dawn"]) .discord-activity-dialog {
   color-scheme: light;
+}
+
+/* Cross-page readability tokens: shared text, accents, focus rings, and test swatches for
+   the least favorable footer region in each palette. Don Toliver's Dawn toggle is its dark mode. */
+html[data-page="genshin"] {
+  --footer-contrast-surface: #101726;
+  --footer-ink: #f4ecdb; --footer-muted: #c1ccdc; --footer-link: #dfe8f4;
+  --footer-accent: #d8c394; --footer-link-hover: #fff6dc;
+  --footer-hover-bg: #d8c394; --footer-hover-ink: #171a22; --footer-separator: #aebbd0;
+  --ui-focus-ring: #d8c394;
+  --text: #f4ecdb; --dim: #c9d3e2; --mute: #b7c3d8; --ink-muted: #b7c3d8;
+  --gold: #d8c394; --gold-bright: #f6e7c1; --sky: #7eb8f7; --sky-hi: #cde4ff;
+  --parchment: #f2ece1; --ink-dark: #222e46;
+}
+html[data-page="genshin"][data-theme="dawn"] {
+  --footer-contrast-surface: #e5d8bc;
+  --footer-ink: #2c2110; --footer-muted: #50442e; --footer-link: #3d3321;
+  --footer-accent: #71551f; --footer-link-hover: #352611;
+  --footer-hover-bg: #71551f; --footer-hover-ink: #ffffff; --footer-separator: #544832;
+  --ui-focus-ring: #71551f;
+  --text: #2c2110; --dim: #4c4232; --mute: #50442e; --ink-muted: #50442e;
+  --gold: #71551f; --gold-bright: #614719; --sky: #365c96; --sky-hi: #2a4a7a;
+  --parchment: #3b2a11; --ink-dark: #ffffff;
+  --ended: #963b36; --ended-text: #84302c; --ended-soft: #f4e1dc;
+}
+
+html[data-page="skirk"] {
+  --footer-contrast-surface: #263048;
+  --footer-ink: #eaf6ff; --footer-muted: #c3d7e8; --footer-link: #e6f6ff;
+  --footer-accent: #7ee4ff; --footer-link-hover: #ffffff;
+  --footer-hover-bg: #7ee4ff; --footer-hover-ink: #061420; --footer-separator: #91b5d0;
+  --ui-focus-ring: #7ee4ff;
+  --text: #eaf6ff; --dim: #c5d7e7; --mute: #b4c9de; --ink-muted: #b4c9de;
+  --gold: #7ee4ff; --gold-bright: #b49eff; --sky: #7ee4ff; --sky-hi: #b49eff;
+  --parchment: #eaf6ff; --ink-dark: #07101f;
+}
+html[data-page="skirk"][data-theme="dawn"] {
+  --footer-contrast-surface: #dcd9f5;
+  --footer-ink: #0f2038; --footer-muted: #3a506e; --footer-link: #24486e;
+  --footer-accent: #075985; --footer-link-hover: #123f63;
+  --footer-hover-bg: #075985; --footer-hover-ink: #ffffff; --footer-separator: #445a75;
+  --ui-focus-ring: #075985;
+  --text: #0f2038; --dim: #344b68; --mute: #425c7c; --ink-muted: #405674;
+  --gold: #075985; --gold-bright: #5b21b6; --sky: #075985; --sky-hi: #5b21b6;
+  --parchment: #163a66; --ink-dark: #ffffff;
+  --ended: #9d2932; --ended-text: #84303a; --ended-soft: #fde8e8;
+}
+
+html[data-page="asta"] {
+  --footer-contrast-surface: #110406;
+  --footer-ink: #f7f2ec; --footer-muted: #d1c2bc; --footer-link: #f5e2a7;
+  --footer-accent: #f4d67c; --footer-link-hover: #ff777b;
+  --footer-hover-bg: #c40002; --footer-hover-ink: #ffffff; --footer-separator: #c9bbb5;
+  --ui-focus-ring: #f4d67c;
+  --text: #f7f2ec; --dim: #d5c4be; --mute: #c9bbb5; --ink-muted: #c9bbb5;
+  --gold: #f4d67c; --gold-bright: #ffebad; --sky: #ff5a50; --sky-hi: #d8b34c;
+  --parchment: #f7f2ec; --ink-dark: #120d10;
+}
+html[data-page="asta"][data-theme="dawn"] {
+  --footer-contrast-surface: #efe7d6;
+  --footer-ink: #201416; --footer-muted: #4a3b3f; --footer-link: #382a2f;
+  --footer-accent: #7a0008; --footer-link-hover: #710008;
+  --footer-hover-bg: #c40002; --footer-hover-ink: #ffffff; --footer-separator: #504146;
+  --ui-focus-ring: #87000a;
+  --text: #201416; --dim: #3f3034; --mute: #4a3b3f; --ink-muted: #514145;
+  --gold: #7a0008; --gold-bright: #8a0002; --sky: #8a0002; --sky-hi: #72551f;
+  --parchment: #120d10; --ink-dark: #ffffff;
+  --ended: #96343a; --ended-text: #7e2630; --ended-soft: #f8e2e1;
+}
+
+/* NITROUS reverses the site-wide Dawn toggle: Garage is concrete/light; Studio is dark. */
+html[data-page="dontoliver"]:not([data-theme="dawn"]) {
+  --footer-contrast-surface: #c2c3bf;
+  --footer-ink: #17191d; --footer-muted: #42464d; --footer-link: #202226;
+  --footer-accent: #514000; --footer-link-hover: #111214;
+  --footer-hover-bg: #f3df6d; --footer-hover-ink: #17181a; --footer-separator: #565a60;
+  --ui-focus-ring: #0c1f8f;
+  --text: #17191d; --dim: #363a40; --mute: #42464d; --ink-muted: #4a4e56;
+  --gold: #514000; --gold-bright: #514000; --sky: #0c1f8f; --sky-hi: #514000;
+  --parchment: #202226; --ink-dark: #ffffff;
+  color-scheme: light;
+}
+html[data-page="dontoliver"][data-theme="dawn"] {
+  --footer-contrast-surface: #101216;
+  --footer-ink: #f5f6f7; --footer-muted: #c2c7d1; --footer-link: #f4f5f7;
+  --footer-accent: #f3df6d; --footer-link-hover: #ffffff;
+  --footer-hover-bg: #f3df6d; --footer-hover-ink: #17181a; --footer-separator: #a0a6b1;
+  --ui-focus-ring: #f3df6d;
+  --text: #f5f6f7; --dim: #c2c7d1; --mute: #b4b9c4; --ink-muted: #a0a6b1;
+  --gold: #f3df6d; --gold-bright: #ffe98a; --sky: #9ab2ff; --sky-hi: #f3df6d;
+  --parchment: #f4f5f7; --ink-dark: #17181a;
+  color-scheme: dark;
+}
+
+html[data-page="etherealmber"] {
+  --footer-contrast-surface: #060607;
+  --footer-ink: #f4f4f5; --footer-muted: #c3c3ca; --footer-link: #e4e4e7;
+  --footer-accent: #ffffff; --footer-link-hover: #ffffff;
+  --footer-hover-bg: #ffffff; --footer-hover-ink: #111114; --footer-separator: #b8b8c1;
+  --ui-focus-ring: #ffffff;
+  --text: #f4f4f5; --dim: #d7d7dc; --mute: #c3c3ca; --ink-muted: #c3c3ca;
+  --gold: #e4e4e7; --gold-bright: #ffffff; --sky: #e4e4e7; --sky-hi: #b8b8c1;
+  --parchment: #f4f4f5; --ink-dark: #111114;
+}
+html[data-page="etherealmber"][data-theme="dawn"] {
+  --footer-contrast-surface: #f4f4f5;
+  --footer-ink: #111827; --footer-muted: #4b5563; --footer-link: #303038;
+  --footer-accent: #303034; --footer-link-hover: #111827;
+  --footer-hover-bg: #111827; --footer-hover-ink: #ffffff; --footer-separator: #52525b;
+  --ui-focus-ring: #111827;
+  --text: #111827; --dim: #3f3f46; --mute: #52525b; --ink-muted: #52525b;
+  --gold: #303034; --gold-bright: #242429; --sky: #343438; --sky-hi: #52525b;
+  --parchment: #111827; --ink-dark: #ffffff;
+  --ended: #9d2932; --ended-text: #842f36; --ended-soft: #f6e3e5;
+}
+
+/* Footer copy is high-contrast, links stay identifiable, and controls have real tap targets. */
+html[data-page] footer.footer { color: var(--footer-ink) !important; }
+html[data-page] footer.footer .footer__top {
+  border-bottom-color: var(--footer-separator) !important;
+}
+html[data-page] footer.footer .brand { color: var(--footer-ink) !important; }
+html[data-page] footer.footer .brand__sep { color: var(--footer-separator) !important; }
+html[data-page] footer.footer .brand__sub { color: var(--footer-accent) !important; }
+html[data-page] footer.footer .footer-brand-handle {
+  color: var(--footer-muted) !important;
+  opacity: 1 !important;
+  font-size: .94em;
+}
+html[data-page] footer.footer .footer__nav {
+  gap: 5px 12px;
+  color: var(--footer-muted) !important;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+html[data-page] footer.footer .footer__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--footer-link) !important;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--footer-link) 48%, transparent);
+  text-decoration-thickness: .08em;
+  text-underline-offset: 3px;
+}
+html[data-page] footer.footer .footer__bottom {
+  color: var(--footer-muted) !important;
+  font-size: 13px;
+  line-height: 1.55;
+}
+html[data-page] footer.footer .footer__bottom a {
+  color: var(--footer-link) !important;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--footer-link) 52%, transparent);
+  text-underline-offset: 3px;
+}
+html[data-page] footer.footer .footer__disc {
+  color: var(--footer-muted) !important;
+  font-size: 12.5px;
+  line-height: 1.68;
+  text-wrap: pretty;
+}
+html[data-page] footer.footer .footer__legal-links {
+  gap: 6px 10px;
+  margin-top: 14px;
+}
+html[data-page] footer.footer .footer__legal-btn {
+  min-height: 40px;
+  padding: 8px 8px;
+  color: var(--footer-accent) !important;
+  font-size: 12.5px;
+  line-height: 1.35;
+  text-decoration-color: color-mix(in srgb, var(--footer-accent) 56%, transparent) !important;
+  text-underline-offset: 3px;
+}
+html[data-page] footer.footer .footer__nav a:hover,
+html[data-page] footer.footer .footer__bottom a:hover {
+  color: var(--footer-link-hover) !important;
+  text-decoration-color: currentColor !important;
+}
+html[data-page] footer.footer .footer__legal-btn:hover {
+  border-color: var(--footer-hover-bg) !important;
+  background: var(--footer-hover-bg) !important;
+  color: var(--footer-hover-ink) !important;
+  text-decoration-color: currentColor !important;
+}
+html[data-page] footer.footer .footer__service-pill {
+  min-height: 32px;
+  padding: 6px 11px;
+  font-size: 12px;
+  line-height: 1.35;
+  letter-spacing: .06em;
+}
+html[data-page] footer.footer :is(.footer__nav a, .footer__bottom a, .footer__legal-btn):focus-visible {
+  outline: 3px solid var(--ui-focus-ring) !important;
+  outline-offset: 3px !important;
+}
+@media (max-width: 600px) {
+  html[data-page] footer.footer .footer__top { gap: 12px 18px; padding-bottom: 17px; }
+  html[data-page] footer.footer .footer__nav { gap: 3px 8px; }
+  html[data-page] footer.footer .footer__bottom { gap: 12px; margin-top: 16px; }
+  html[data-page] footer.footer .footer__legal-links { gap: 6px; }
+  html[data-page] footer.footer .footer__legal-btn {
+    flex: 1 1 136px;
+    min-height: 44px;
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+/* A consistent focus outline and native-control palette on every page. */
+html[data-page] :is(a, button, input, select, textarea, summary, [role="button"], [role="tab"], [tabindex]):focus-visible {
+  outline: 3px solid var(--ui-focus-ring) !important;
+  outline-offset: 3px !important;
+}
+
+/* Recent Discord artwork is a visual activity cue in both header states. */
+header.nav#site-nav .nav__discord-thumb {
+  display: none;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, .14);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .18);
+  object-fit: cover;
+}
+header.nav#site-nav .nav__discord-thumb[hidden] { display: none !important; }
+header.nav#site-nav .nav__discord-btn.has-art .nav__discord-thumb:not([hidden]) { display: block !important; }
+header.nav#site-nav .nav__discord-btn.has-art > svg,
+header.nav#site-nav .nav__discord-btn.has-art .nav__discord-label { display: none !important; }
+
+/* Duplicate the live label for a seamless, slow marquee when it would be truncated. */
+header.nav#site-nav .nav__discord-activity-track {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+header.nav#site-nav .nav__discord-activity-copy {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+header.nav#site-nav .nav__discord-activity-copy[aria-hidden="true"] { display: none; }
+header.nav#site-nav .nav__discord-activity.is-marquee .nav__discord-activity-track {
+  display: flex;
+  width: max-content;
+  max-width: none;
+  animation: discordTopbarActivityMarquee 12s linear infinite;
+  will-change: transform;
+}
+header.nav#site-nav .nav__discord-activity.is-marquee .nav__discord-activity-copy {
+  flex: 0 0 auto;
+  max-width: none;
+  overflow: visible;
+  padding-inline-end: 2.4em;
+  text-overflow: clip;
+}
+header.nav#site-nav .nav__discord-activity.is-marquee .nav__discord-activity-copy[aria-hidden="true"] { display: block; }
+@keyframes discordTopbarActivityMarquee {
+  to { transform: translateX(-50%); }
+}
+@media (min-width: 769px) {
+  html header.nav#site-nav.is-compact:not(.is-peek):not(.is-discord-target):not(:focus-within) .nav__discord-activity-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  header.nav#site-nav .nav__discord-activity.is-marquee .nav__discord-activity-track {
+    display: block;
+    width: 100%;
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+  header.nav#site-nav .nav__discord-activity.is-marquee .nav__discord-activity-copy {
+    max-width: 100%;
+    overflow: hidden;
+    padding-inline-end: 0;
+    text-overflow: ellipsis;
+  }
+  header.nav#site-nav .nav__discord-activity.is-marquee .nav__discord-activity-copy[aria-hidden="true"] { display: none; }
+}
+
+/* Keep the activity title and song progress in one ordered text lane. */
+header.nav#site-nav .nav__discord-details {
+  display:flex;
+  flex:1 1 auto;
+  align-items:center;
+  min-width:0;
+}
+header.nav#site-nav .nav__discord-player[hidden] { display:none !important; }
+header.nav#site-nav .nav__discord-player {
+  display:grid;
+  grid-template-columns:auto minmax(8px,1fr) auto;
+  align-items:center;
+  gap:6px;
+  min-width:0;
+  color:var(--activity-muted);
+  font:700 8px/1 var(--mono, 'JetBrains Mono', monospace);
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.01em;
+  white-space:nowrap;
+}
+header.nav#site-nav .nav__discord-player-track {
+  display:block;
+  min-width:8px;
+  height:3px;
+  overflow:hidden;
+  border-radius:999px;
+  background:color-mix(in srgb, var(--activity-accent) 22%, transparent);
+}
+header.nav#site-nav .nav__discord-player-track > span {
+  display:block;
+  width:0;
+  height:100%;
+  border-radius:inherit;
+  background:var(--activity-accent);
+  transition:width .45s linear;
+}
+@media (min-width:769px) {
+  header.nav#site-nav .nav__discord-btn.has-player {
+    display:grid !important;
+    grid-template-columns:24px minmax(0,1fr) 6px !important;
+    grid-template-rows:minmax(0,1fr) !important;
+    align-items:center !important;
+    justify-items:stretch !important;
+    column-gap:8px !important;
+    row-gap:0 !important;
+    width:auto !important;
+    min-width:min(185px,24vw) !important;
+    max-width:min(340px,34vw) !important;
+    height:46px !important;
+    min-height:46px !important;
+    padding:5px 9px !important;
+    text-align:left !important;
+  }
+  header.nav#site-nav .nav__discord-btn.has-player > svg,
+  header.nav#site-nav .nav__discord-btn.has-player .nav__discord-thumb {
+    grid-column:1 !important;
+    grid-row:1 !important;
+    justify-self:center !important;
+    align-self:center !important;
+  }
+  header.nav#site-nav .nav__discord-btn.has-player .nav__discord-label { display:none !important; }
+  header.nav#site-nav .nav__discord-btn.has-player .nav__discord-details {
+    grid-column:2 !important;
+    grid-row:1 !important;
+    display:flex !important;
+    flex:1 1 auto !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    justify-content:center !important;
+    gap:3px !important;
+    width:100% !important;
+    height:100% !important;
+    min-width:0 !important;
+    min-height:0 !important;
+  }
+  header.nav#site-nav .nav__discord-btn.has-player .nav__discord-activity {
+    order:0 !important;
+    align-self:stretch !important;
+    width:100% !important;
+    max-width:none !important;
+    min-width:0 !important;
+    font-size:10px !important;
+    line-height:1.1 !important;
+  }
+  header.nav#site-nav .nav__discord-btn.has-player .nav__discord-player {
+    order:1 !important;
+    align-self:stretch !important;
+    width:100% !important;
+    max-width:none !important;
+  }
+  header.nav#site-nav .nav__discord-btn.has-player .nav__discord-dot {
+    grid-column:3 !important;
+    grid-row:1 !important;
+    align-self:start !important;
+    justify-self:end !important;
+  }
+  header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-btn.has-player {
+    display:inline-flex !important;
+    grid-template-columns:none !important;
+    grid-template-rows:none !important;
+  }
+  header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-btn.has-player .nav__discord-details {
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    width:auto !important;
+    height:auto !important;
+    min-height:0 !important;
+    grid-column:auto !important;
+    grid-row:auto !important;
+  }
+  header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-player,
+  header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-dot {
+    display:none !important;
+  }
+}
+@media (max-width:768px) {
+  header.nav#site-nav .nav__discord-btn.has-player {
+    display:grid !important;
+    grid-template-columns:22px minmax(0,1fr) 5px !important;
+    grid-template-rows:minmax(0,1fr) !important;
+    align-items:center !important;
+    justify-items:stretch !important;
+    column-gap:6px !important;
+    row-gap:0 !important;
+    width:auto !important;
+    min-width:0 !important;
+    max-width:min(240px,46vw) !important;
+    height:44px !important;
+    min-height:44px !important;
+    padding:4px 7px !important;
+    text-align:left !important;
+  }
+  header.nav#site-nav .nav__discord-btn.has-player > svg,
+  header.nav#site-nav .nav__discord-btn.has-player .nav__discord-thumb {
+    grid-column:1 !important;
+    grid-row:1 !important;
+    justify-self:center !important;
+    align-self:center !important;
+    width:22px !important;
+    height:22px !important;
+    flex:0 0 22px !important;
+  }
+  header.nav#site-nav .nav__discord-btn.has-player .nav__discord-label { display:none !important; }
+  header.nav#site-nav .nav__discord-btn.has-player .nav__discord-details {
+    grid-column:2 !important;
+    grid-row:1 !important;
+    display:flex !important;
+    flex:1 1 auto !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    justify-content:center !important;
+    gap:2px !important;
+    width:100% !important;
+    height:100% !important;
+    min-width:0 !important;
+    min-height:0 !important;
+  }
+  header.nav#site-nav .nav__discord-btn.has-player .nav__discord-activity {
+    order:0 !important;
+    align-self:stretch !important;
+    width:100% !important;
+    max-width:none !important;
+    min-width:0 !important;
+    font-size:9px !important;
+    line-height:1.05 !important;
+  }
+  header.nav#site-nav .nav__discord-btn.has-player .nav__discord-player {
+    order:1 !important;
+    align-self:stretch !important;
+    width:100% !important;
+    max-width:none !important;
+    gap:4px !important;
+    font-size:7.5px !important;
+  }
+  header.nav#site-nav .nav__discord-btn.has-player .nav__discord-dot {
+    grid-column:3 !important;
+    grid-row:1 !important;
+    align-self:start !important;
+    justify-self:end !important;
+  }
+}
+@media (max-width:480px) {
+  header.nav#site-nav .nav__discord-btn.has-player {
+    max-width:min(148px,42vw) !important;
+    padding:4px 6px !important;
+    column-gap:5px !important;
+  }
+  header.nav#site-nav .nav__discord-btn.has-player .nav__discord-activity { font-size:8.2px !important; }
+  header.nav#site-nav .nav__discord-btn.has-player .nav__discord-player { gap:3px !important; font-size:7px !important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  header.nav#site-nav .nav__discord-player-track > span { transition:none !important; }
+}
+
+/* Desktop floating header: keep the wordmark in its own non-shrinking lane and let
+   the tabs/activity copy absorb any remaining width instead of clipping both ends. */
+@media (min-width: 769px) {
+  header.nav#site-nav {
+    box-sizing: border-box !important;
+    width: fit-content !important;
+    max-width: calc(100vw - 24px) !important;
+    min-width: 0 !important;
+  }
+  header.nav#site-nav .nav__inner {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    justify-content: space-between !important;
+    gap: clamp(6px, .9vw, 12px) !important;
+  }
+  header.nav#site-nav .brand {
+    flex: 0 0 auto !important;
+    min-width: max-content !important;
+    max-width: none !important;
+  }
+  header.nav#site-nav .brand__stack,
+  header.nav#site-nav .brand__word {
+    min-width: max-content !important;
+    max-width: none !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
+  }
+  header.nav#site-nav .nav__page-tabs {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: 680px !important;
+    justify-content: center !important;
+  }
+  header.nav#site-nav .nav__discord-btn {
+    flex: 0 1 auto !important;
+    min-width: 34px !important;
+    max-width: min(360px, 34vw) !important;
+  }
+  header.nav#site-nav .nav__discord-btn.has-player {
+    min-width: min(185px, 24vw) !important;
+    max-width: min(340px, 34vw) !important;
+  }
+  header.nav#site-nav .nav__discord-activity { min-width: 0 !important; }
+}
+
+/* Minimized means the page tabs fold away, not the live activity. Keep a stable,
+   readable activity chip beside the complete wordmark so pointer targeting never
+   resizes/repositions the control under the cursor. */
+@media (min-width: 769px) {
+  html header.nav#site-nav.is-compact:not(.is-peek) {
+    top: 10px !important;
+    box-sizing: border-box !important;
+    width: fit-content !important;
+    min-width: 0 !important;
+    max-width: calc(100vw - 24px) !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    padding-inline: 14px !important;
+    opacity: .92 !important;
+    transform: translateX(-50%) !important;
+  }
+  html header.nav#site-nav.is-compact:not(.is-peek) .nav__inner {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    justify-content: space-between !important;
+    gap: clamp(8px, 1vw, 12px) !important;
+  }
+  html header.nav#site-nav.is-compact:not(.is-peek) .brand {
+    flex: 0 0 auto !important;
+    min-width: max-content !important;
+    max-width: none !important;
+    gap: 8px !important;
+    padding: 0 !important;
+    font-size: 11.6px !important;
+    letter-spacing: .22em !important;
+  }
+  html header.nav#site-nav.is-compact:not(.is-peek) .brand__stack,
+  html header.nav#site-nav.is-compact:not(.is-peek) .brand__word {
+    min-width: max-content !important;
+    max-width: none !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
+  }
+  html header.nav#site-nav.is-compact:not(.is-peek) .brand__inv,
+  html header.nav#site-nav.is-compact:not(.is-peek) .burger {
+    display: none !important;
+  }
+  html header.nav#site-nav.is-compact:not(.is-peek) .brand__pill-dot {
+    width: 6px !important;
+    opacity: 1 !important;
+    transform: rotate(45deg) scale(1) !important;
+  }
+  html header.nav#site-nav.is-compact:not(.is-peek) .nav__page-tabs {
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: 0 !important;
+    flex: 0 0 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+  html header.nav#site-nav.is-compact:not(.is-peek) .nav__utils {
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: 0 !important;
+    flex: 0 0 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+  html header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    flex: 0 0 34px !important;
+    transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease !important;
+  }
+  html header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-btn.has-activity {
+    justify-content: flex-start !important;
+    width: clamp(156px, 26vw, 244px) !important;
+    min-width: min(144px, calc(100vw - 152px)) !important;
+    max-width: min(244px, calc(100vw - 120px)) !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding-inline: 8px !important;
+    gap: 7px !important;
+    flex: 0 1 auto !important;
+  }
+  html header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-btn.has-art .nav__discord-thumb {
+    width: 22px !important;
+    height: 22px !important;
+    flex: 0 0 22px !important;
+  }
+  html header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-label {
+    display: none !important;
+  }
+  html header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-btn.has-activity .nav__discord-activity {
+    display: block !important;
+    align-self: center !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
+  }
+  html header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-player,
+  html header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-dot {
+    display: none !important;
+  }
+}
+
+@media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
+  html header.nav#site-nav.is-compact.is-discord-target:not(.is-peek) .nav__discord-activity.is-marquee .nav__discord-activity-track,
+  html header.nav#site-nav.is-compact:focus-within:not(.is-peek) .nav__discord-activity.is-marquee .nav__discord-activity-track {
+    animation: discordTopbarActivityMarquee 12s linear infinite !important;
+  }
+}
+
+/* Activity transitions use the active page's palette and never alter layout geometry. */
+header.nav#site-nav .nav__discord-btn::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: -4px;
+  border: 1px solid var(--activity-accent);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(.88);
+}
+header.nav#site-nav .nav__discord-btn.is-activity-changing::after {
+  --discord-activity-halo: color-mix(in srgb, var(--activity-accent) 42%, transparent);
+  border-color: var(--activity-accent);
+  animation: discordActivityChangePulse .86s cubic-bezier(.2,.72,.18,1) both;
+}
+header.nav#site-nav .nav__discord-btn.is-activity-ended::after {
+  --discord-activity-halo: color-mix(in srgb, var(--activity-accent-2) 34%, transparent);
+  border-color: var(--activity-accent-2);
+  animation: discordActivityEndPulse .9s cubic-bezier(.2,.72,.18,1) both;
+}
+header.nav#site-nav .nav__discord-btn.is-activity-changing .nav__discord-thumb {
+  animation: discordActivityArtReveal .64s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes discordActivityChangePulse {
+  0% { opacity: 0; transform: scale(.88); box-shadow: 0 0 0 0 var(--discord-activity-halo); }
+  24% { opacity: .92; transform: scale(1); box-shadow: 0 0 0 2px var(--discord-activity-halo); }
+  100% { opacity: 0; transform: scale(1.16); box-shadow: 0 0 0 8px transparent; }
+}
+@keyframes discordActivityEndPulse {
+  0% { opacity: 0; transform: scale(.88); box-shadow: 0 0 0 0 var(--discord-activity-halo); }
+  24% { opacity: .76; transform: scale(.99); box-shadow: 0 0 0 2px var(--discord-activity-halo); }
+  100% { opacity: 0; transform: scale(1.13); box-shadow: 0 0 0 7px transparent; }
+}
+@keyframes discordActivityArtReveal {
+  0% { opacity: .35; transform: scale(.82) rotate(-4deg); }
+  65% { opacity: 1; transform: scale(1.06) rotate(1deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  header.nav#site-nav .nav__discord-btn.is-activity-changing::after,
+  header.nav#site-nav .nav__discord-btn.is-activity-ended::after,
+  header.nav#site-nav .nav__discord-btn.is-activity-changing .nav__discord-thumb {
+    animation: none !important;
+  }
+}
+
+
+/* Narrow desktop widths reserve separate lanes. A shrinking, centered tab list can
+   push its first button underneath the wordmark when the Discord chip is wide. */
+@media (min-width:769px) and (max-width:900px) {
+  header.nav#site-nav {
+    padding-inline:9px !important;
+  }
+  header.nav#site-nav .nav__inner {
+    justify-content:space-between !important;
+    gap:8px !important;
+  }
+  header.nav#site-nav .brand {
+    flex:0 0 auto !important;
+    min-width:max-content !important;
+    max-width:none !important;
+    white-space:nowrap !important;
+  }
+  header.nav#site-nav .brand__stack,
+  header.nav#site-nav .brand__word {
+    min-width:max-content !important;
+    max-width:none !important;
+    white-space:nowrap !important;
+  }
+  header.nav#site-nav .nav__page-tabs {
+    flex:0 0 auto !important;
+    width:max-content !important;
+    min-width:max-content !important;
+    max-width:none !important;
+    margin:0 !important;
+    justify-content:flex-start !important;
+    gap:1px !important;
+    overflow:visible !important;
+  }
+  header.nav#site-nav .nav__page-tabs .page-tab {
+    flex:0 0 auto !important;
+    padding:4px 6px !important;
+    font-size:9.4px !important;
+    letter-spacing:.03em !important;
+    gap:3px !important;
+  }
+  header.nav#site-nav .nav__page-tabs .page-tab__dia,
+  header.nav#site-nav .nav__page-tabs .page-tab__ico {
+    width:7px !important;
+    height:7px !important;
+  }
+  header.nav#site-nav .nav__discord-btn.has-activity {
+    flex:0 1 auto !important;
+    max-width:min(230px,29vw) !important;
+    padding-inline:7px !important;
+    gap:5px !important;
+  }
+  header.nav#site-nav .nav__discord-btn.has-activity .nav__discord-activity {
+    max-width:min(150px,19vw) !important;
+  }
+  header.nav#site-nav .nav__discord-btn.has-player {
+    flex:0 1 auto !important;
+    min-width:min(180px,24vw) !important;
+    max-width:min(230px,29vw) !important;
+    grid-template-columns:22px minmax(0,1fr) 5px !important;
+    column-gap:5px !important;
+  }
+  header.nav#site-nav .nav__discord-btn.has-player .nav__discord-thumb {
+    width:22px !important;
+    height:22px !important;
+    flex:0 0 22px !important;
+  }
+}
+@media (min-width:901px) and (max-width:1040px) {
+  header.nav#site-nav .nav__discord-btn.has-activity {
+    max-width:min(270px,28vw) !important;
+  }
+  header.nav#site-nav .nav__discord-btn.has-player {
+    min-width:min(185px,22vw) !important;
+    max-width:min(270px,28vw) !important;
+  }
+}
+
+/* Stretch the mid-desktop navigation across the available viewport so the brand,
+   shared tabs, and live Discord player each keep a separate lane. Compact-without-
+   peek retains its content-sized capsule from the rule above. */
+@media (min-width:769px) and (max-width:1040px) {
+  header.nav#site-nav {
+    width:min(980px, calc(100vw - 24px)) !important;
+  }
+  header.nav#site-nav .nav__inner {
+    justify-content:space-between !important;
+    gap:clamp(8px, 1vw, 12px) !important;
+  }
+  header.nav#site-nav .brand {
+    flex:0 0 auto !important;
+  }
+  header.nav#site-nav .nav__page-tabs {
+    flex:0 0 auto !important;
+    width:max-content !important;
+    min-width:max-content !important;
+    max-width:none !important;
+    margin:0 !important;
+    justify-content:flex-start !important;
+  }
+  header.nav#site-nav .nav__discord-btn {
+    flex:0 1 auto !important;
+  }
+}
+
+/* Keep the minimized, icon-only Discord launcher borderless; the expanded activity pill keeps its outline. */
+html header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-btn:not(.has-activity),
+html header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-btn:not(.has-activity):hover,
+html header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-btn:not(.has-activity):focus-visible {
+  border:0 !important;
+  border-radius:8px !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+
+/* One shared content rail keeps the Genshin, Skirk, Asta, NITROUS, and Etherealmber pages aligned. */
+#top > .hero__inner,
+#etherealmber > .wrap,
+html[data-page="dontoliver"] #dontoliver > .dt-wrap,
+#skirk > .wrap,
+#asta > .wrap {
+  box-sizing:border-box !important;
+}
+@media (min-width:769px) {
+  #top > .hero__inner,
+  #etherealmber > .wrap,
+  html[data-page="dontoliver"] #dontoliver > .dt-wrap,
+  #skirk > .wrap,
+  #asta > .wrap {
+    width:min(100% - clamp(48px, 6vw, 96px), var(--maxw)) !important;
+    max-width:var(--maxw) !important;
+    margin-inline:auto !important;
+    padding-inline:0 !important;
+  }
+}
+@media (max-width:768px) {
+  #top > .hero__inner,
+  #etherealmber > .wrap,
+  html[data-page="dontoliver"] #dontoliver > .dt-wrap,
+  #skirk > .wrap,
+  #asta > .wrap {
+    width:100% !important;
+    max-width:100% !important;
+    margin-inline:0 !important;
+    padding-inline:max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)) !important;
+  }
 }
