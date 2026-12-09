@@ -13597,8 +13597,6 @@
     let navPeekTimer = null;
     let pointerInsideNav = false;
     let pointerOnDiscord = false;
-    let pointerOnDiscordTouch = false;
-    let pointerRevealsDiscord = false;
     let focusInsideNav = false;
     let focusOnDiscord = false;
     let lastScrollY = window.scrollY || window.pageYOffset || 0;
@@ -13637,13 +13635,18 @@
       const y = Number(event.clientY);
       if (!Number.isFinite(x) || !Number.isFinite(y)) return false;
       const rect = discordTrigger.getBoundingClientRect();
-      return x >= rect.left - 12 && x <= rect.right + 12 && y >= rect.top - 16 && y <= rect.bottom + 16;
+      // Keep the header folded while the pointer travels up into the fixed Discord
+      // chip. The edge-peek lane used to expand the whole nav at y=68, then collapse
+      // it again over the button, moving the target out from under the cursor.
+      const approachTop = Math.max(0, rect.top - 24);
+      const approachBottom = Math.max(68, rect.bottom + 24);
+      return x >= rect.left - 24 && x <= rect.right + 24
+        && y >= approachTop && y <= approachBottom;
     };
     const syncDiscordTarget = (expandWhenUntargeted) => {
-      const targeted = pointerOnDiscord || focusOnDiscord;
-      const revealPreview = pointerRevealsDiscord || (focusOnDiscord && !pointerOnDiscordTouch);
+      const otherNavControlHasFocus = focusInsideNav && !focusOnDiscord;
+      const targeted = !otherNavControlHasFocus && (pointerOnDiscord || focusOnDiscord);
       nav.classList.toggle('is-discord-target', targeted);
-      nav.classList.toggle('is-discord-preview', revealPreview);
       if (targeted) setNavPeek(false, true);
       else if (expandWhenUntargeted) setNavPeek(true, true);
       return targeted;
@@ -13656,7 +13659,7 @@
 
     const updateCompact = () => {
       if (!canCompact()) {
-        nav.classList.remove('is-compact', 'is-peek', 'is-scroll-up');
+        nav.classList.remove('is-compact', 'is-peek', 'is-scroll-up', 'is-discord-target');
         lastScrollY = window.scrollY || window.pageYOffset || 0;
         return;
       }
@@ -13669,6 +13672,7 @@
         accumDelta = 0;
         lastDir = 0;
         applyChromeState(false, false);
+        syncDiscordTarget(false);
         setNavPeek(false, true);
         return;
       }
@@ -13694,29 +13698,25 @@
         // On restored scroll positions and resize, compact the bar below the hero threshold.
         applyChromeState(y > 56, false);
       }
+      syncDiscordTarget(false);
     };
 
     nav.addEventListener('pointerenter', () => { pointerInsideNav = true; });
     nav.addEventListener('pointerover', (event) => {
       pointerInsideNav = true;
-      pointerOnDiscord = isDiscordTarget(event && event.target);
-      pointerOnDiscordTouch = pointerOnDiscord && event.pointerType === 'touch';
-      pointerRevealsDiscord = pointerOnDiscord && event.pointerType !== 'touch';
+      pointerOnDiscord = isDiscordTarget(event && event.target)
+        || (nav.classList.contains('is-compact') && isDiscordApproach(event));
       syncDiscordTarget(true);
     });
     nav.addEventListener('pointerdown', (event) => {
       if (!isDiscordTarget(event && event.target)) return;
       pointerInsideNav = true;
       pointerOnDiscord = true;
-      pointerOnDiscordTouch = event.pointerType === 'touch';
-      pointerRevealsDiscord = !pointerOnDiscordTouch;
       syncDiscordTarget(false);
     });
     nav.addEventListener('pointerleave', () => {
       pointerInsideNav = false;
       pointerOnDiscord = false;
-      pointerOnDiscordTouch = false;
-      pointerRevealsDiscord = false;
       if (syncDiscordTarget(false)) setNavPeek(false, true);
       else if (focusInsideNav) setNavPeek(true, true);
       else setNavPeek(false, false);

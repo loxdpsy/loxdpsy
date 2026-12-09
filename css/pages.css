@@ -1060,16 +1060,16 @@ html[data-theme="dawn"] .page-tab--asta[aria-selected="true"]{
 }
 @media (min-width: 769px) {
   /* TRUE MINIMAL COMPACT CAPSULE when scrolled down */
-  header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) {
+  header.nav#site-nav.is-compact:not(.is-peek) {
     top: 8px !important;
     height: 34px !important;
     min-height: 34px !important;
     padding: 0 14px !important;
   }
-  header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .nav__inner {
+  header.nav#site-nav.is-compact:not(.is-peek) .nav__inner {
     gap: 0 !important;
   }
-  header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .nav__page-tabs {
+  header.nav#site-nav.is-compact:not(.is-peek) .nav__page-tabs {
     max-width: 0 !important;
     overflow: hidden !important;
     padding: 0 !important;
@@ -1078,7 +1078,7 @@ html[data-theme="dawn"] .page-tab--asta[aria-selected="true"]{
     pointer-events: none !important;
     transform: scale(.92) !important;
   }
-  header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .nav__utils {
+  header.nav#site-nav.is-compact:not(.is-peek) .nav__utils {
     max-width: 0 !important;
     overflow: hidden !important;
     padding-left: 0 !important;
@@ -1089,15 +1089,15 @@ html[data-theme="dawn"] .page-tab--asta[aria-selected="true"]{
     pointer-events: none !important;
     transform: scale(.92) !important;
   }
-  header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .brand__inv {
+  header.nav#site-nav.is-compact:not(.is-peek) .brand__inv {
     display: none !important;
   }
-  header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .brand__pill-dot {
+  header.nav#site-nav.is-compact:not(.is-peek) .brand__pill-dot {
     width: 6px !important;
     opacity: 1 !important;
     transform: rotate(45deg) scale(1) !important;
   }
-  header.nav#site-nav.is-compact:not(.is-peek):not(:hover):not(:focus-within) .brand--teyvat::after {
+  header.nav#site-nav.is-compact:not(.is-peek) .brand--teyvat::after {
     content: attr(data-active-label);
     font-size: 9.2px;
     font-weight: 800;

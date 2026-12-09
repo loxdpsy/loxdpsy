@@ -54,6 +54,8 @@
   let liveSnapshot = null;
   let connectionState = { mode: 'connecting', pingMs: null, lastLiveAt: 0 };
   let renderedActivityKey = '';
+  let renderedTriggerActivityKey = null;
+  let triggerMotionResetTimer = null;
   let currentTriggerArt = '';
   let failedTriggerArt = '';
 
@@ -449,11 +451,54 @@
     node.classList.toggle('is-marquee', label.length >= 18);
   }
 
+  function triggerActivitySignature(snapshot, selected) {
+    if (selected && selected.item) {
+      const activity = selected.item;
+      return JSON.stringify([
+        'activity', activity.kind || '', activity.name || '', activity.eyebrow || '',
+        activity.title || '', activity.subtitle || '', activity.art || '',
+        activity.secondaryArt || '', activity.startedAt || 0,
+        activity.party || null
+      ]);
+    }
+    const custom = snapshot && snapshot.customStatus;
+    const customText = String(custom && custom.text || '').trim();
+    const emojiText = String(custom && custom.emojiText || '').trim();
+    const emojiImage = String(custom && custom.emojiImage || '').trim();
+    return customText || emojiText || emojiImage
+      ? JSON.stringify(['custom', customText, emojiText, emojiImage])
+      : '';
+  }
+
+  function animateTriggerActivity(state) {
+    if (triggerMotionResetTimer != null) window.clearTimeout(triggerMotionResetTimer);
+    const motionClass = state === 'ended' ? 'is-activity-ended' : 'is-activity-changing';
+    triggers.forEach((node) => {
+      node.classList.remove('is-activity-changing', 'is-activity-ended');
+      // Reflow lets the same one-shot animation replay when consecutive updates use the same state.
+      void node.offsetWidth;
+      node.setAttribute('data-activity-motion', state);
+      node.classList.add(motionClass);
+    });
+    triggerMotionResetTimer = window.setTimeout(() => {
+      triggers.forEach((node) => {
+        node.classList.remove('is-activity-changing', 'is-activity-ended');
+        node.removeAttribute('data-activity-motion');
+      });
+      triggerMotionResetTimer = null;
+    }, 1050);
+  }
+
   function renderPresence(snapshot) {
     if (!snapshot) return;
     const status = formatStatus(snapshot.status);
     const statusLabel = PRESENCE_LABELS[status] || 'Status unavailable';
     const selected = selectedActivity(snapshot);
+    const nextTriggerActivityKey = triggerActivitySignature(snapshot, selected);
+    if (renderedTriggerActivityKey !== null && nextTriggerActivityKey !== renderedTriggerActivityKey) {
+      animateTriggerActivity(nextTriggerActivityKey ? 'changed' : 'ended');
+    }
+    renderedTriggerActivityKey = nextTriggerActivityKey;
     const primary = summaryFor(snapshot);
     const accountName = String(snapshot.displayName || snapshot.username || 'loxdpsy');
     const handle = String(snapshot.username || 'loxd_psy');

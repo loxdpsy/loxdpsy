@@ -264,7 +264,7 @@ test('shared reading colors, footer controls, and Etherealmber labels stay acces
   assert.ok(refinements.includes('footer.footer .footer__legal-btn {'));
   assert.ok(refinements.includes('footer.footer .footer__service-pill {\n  min-height: 32px;'));
   assert.match(html, /atlas-bento\.css\?v=97["']/);
-  assert.match(html, /ui-refinements\.css\?v=117["']/);
+  assert.match(html, /ui-refinements\.css\?v=120["']/);
   assert.ok(refinements.includes('min-height: 44px;\n    text-align: center;'));
   assert.match(palettes['Don Garage'], /color-scheme:\s*light;/);
   assert.match(palettes['Don Studio'], /color-scheme:\s*dark;/);
@@ -355,32 +355,57 @@ test('custom cursor stays visible and is reparented into the Discord modal top l
   assert.match(fs.readFileSync(path.join(root, 'js', 'cursor.js'), 'utf8'), /root\.classList\.add\('gi-ptr-live'\)/);
 });
 
-test('compact desktop header keeps the artwork and launcher but hides only the round live-status dot', () => {
-  const compact = refinements.slice(refinements.lastIndexOf('/* Compact desktop topbar:'));
+test('compact desktop header preserves the wordmark and exposes a single-line Discord activity chip', () => {
+  const desktopLayout = refinements.slice(refinements.lastIndexOf('/* Desktop floating header:'));
+  const compact = refinements.slice(refinements.lastIndexOf('/* Minimized means the page tabs fold away'));
+  assert.match(desktopLayout, /\.nav__inner\s*\{[\s\S]*?width: 100% !important;[\s\S]*?max-width: 100% !important;[\s\S]*?justify-content: space-between !important/);
+  assert.match(desktopLayout, /\.brand\s*\{[\s\S]*?flex: 0 0 auto !important;[\s\S]*?min-width: max-content !important/);
+  assert.match(desktopLayout, /\.nav__page-tabs\s*\{[\s\S]*?flex: 1 1 auto !important;[\s\S]*?min-width: 0 !important/);
   assert.match(compact, /\.nav__page-tabs\s*\{[\s\S]*?width: 0 !important;[\s\S]*?max-width: 0 !important/);
+  assert.match(compact, /\.nav__inner\s*\{[\s\S]*?width: 100% !important;[\s\S]*?justify-content: space-between !important/);
+  assert.match(compact, /transform: translateX\(-50%\) !important;/);
   assert.match(compact, /\.burger\s*\{\s*display: none !important/);
-  assert.match(compact, /\.nav__discord-btn\.has-activity\s*\{[\s\S]*?width: 34px !important;[\s\S]*?max-width: 34px !important;[\s\S]*?flex: 0 0 34px !important/);
-  assert.match(compact, /\.nav__discord-btn\.has-activity \.nav__discord-activity\s*\{\s*display: none !important/);
-  assert.match(compact, /\.nav__discord-dot\s*\{[\s\S]*?position: absolute !important/);
-  assert.match(compact, /is-compact:not\(\.is-peek\):not\(:hover\):not\(:focus-within\) \.nav__discord-dot\s*\{\s*display:none !important/);
-  assert.doesNotMatch(compact, /is-compact:not\(\.is-peek\):not\(:hover\):not\(:focus-within\) \.nav__discord-thumb\s*\{\s*display:none/);
+  assert.match(compact, /\.brand__stack,[\s\S]*?\.brand__word\s*\{[\s\S]*?min-width: max-content !important;[\s\S]*?white-space: nowrap !important/);
+  assert.match(compact, /\.nav__discord-btn\.has-activity\s*\{[\s\S]*?width: clamp\(156px, 26vw, 244px\) !important;[\s\S]*?flex: 0 1 auto !important/);
+  assert.match(compact, /\.nav__discord-btn\.has-activity \.nav__discord-activity\s*\{[\s\S]*?display: block !important;[\s\S]*?flex: 1 1 auto !important/);
+  assert.match(compact, /\.nav__discord-player,[\s\S]*?\.nav__discord-dot\s*\{\s*display: none !important/);
   assert.match(popover, /node\.classList\.toggle\('has-activity', Boolean\(statusAndActivity\)\)/);
 });
 
-test('hovering or focusing Discord keeps the topbar compact while revealing its live preview', () => {
-  const targetStyles = refinements.slice(refinements.lastIndexOf('/* The Discord launcher is its own peek target'));
+test('hovering or focusing Discord preserves the minimized header and stable activity hit area', () => {
+  const targetStyles = refinements.slice(refinements.lastIndexOf('/* Minimized means the page tabs fold away'));
   assert.match(core, /nav\.addEventListener\('pointerover',[\s\S]*?pointerOnDiscord = isDiscordTarget/);
   assert.match(core, /nav\.addEventListener\('pointerdown',[\s\S]*?syncDiscordTarget\(false\)/);
   assert.match(core, /nav\.addEventListener\('focusin',[\s\S]*?focusOnDiscord = isDiscordTarget/);
-  assert.match(core, /nav\.classList\.toggle\('is-discord-preview', revealPreview\)/);
+  assert.match(core, /nav\.classList\.toggle\('is-discord-target', targeted\)/);
   assert.match(core, /pointerOnDiscord \|\| focusOnDiscord \|\| isDiscordApproach\(event\)/);
-  assert.match(targetStyles, /is-compact\.is-discord-target[^{}]*\.nav__page-tabs\s*\{[\s\S]*?width: 0 !important;[\s\S]*?pointer-events: none !important/);
-  assert.match(targetStyles, /is-discord-target:not\(\.is-discord-preview\)[^{}]*\.nav__discord-btn\s*\{[\s\S]*?display: inline-flex !important;[\s\S]*?width: 34px !important;/);
-  assert.match(targetStyles, /is-compact\.is-discord-target[^{}]*\.nav__discord-btn\.has-player\s*\{[\s\S]*?grid-template-columns: 24px minmax\(0, 1fr\) 6px/);
-  assert.match(targetStyles, /prefers-reduced-motion: no-preference\)[\s\S]*?is-compact\.is-discord-target[\s\S]*?animation: discordTopbarActivityMarquee 17s linear infinite/);
+  assert.match(core, /approachBottom = Math\.max\(68, rect\.bottom \+ 24\)/);
+  assert.match(targetStyles, /is-compact:not\(\.is-peek\)[^{}]*\.nav__page-tabs\s*\{[\s\S]*?width: 0 !important;[\s\S]*?pointer-events: none !important/);
+  assert.match(targetStyles, /is-compact:not\(\.is-peek\)[^{}]*\.nav__discord-btn\.has-activity\s*\{[\s\S]*?width: clamp\(156px, 26vw, 244px\) !important;[\s\S]*?height: 34px !important/);
+  assert.match(targetStyles, /is-compact:not\(\.is-peek\)[^{}]*\.nav__discord-player,[\s\S]*?display: none !important/);
+  assert.match(targetStyles, /is-compact\.is-discord-target[^{}]*\.nav__discord-activity\.is-marquee[^{}]*\{[^}]*animation: discordTopbarActivityMarquee 12s linear infinite !important/);
+  assert.doesNotMatch(targetStyles, /is-discord-target[^{}]*\.nav__discord-btn\.has-player\s*\{[^}]*grid-template-columns/);
+  assert.doesNotMatch([baseCss, genshinCss, pagesCss, atlasCss, fxCss, refinements].join(''), /header\.nav#site-nav\.is-compact:hover \.nav__discord-btn\.has-player/);
+  assert.match(refinements, /is-compact:not\(\.is-peek\)/);
+  assert.doesNotMatch(core, /is-discord-preview/);
   assert.match(popover, /const TRIGGER_TOOLTIP = 'Open Discord activity';/);
   assert.match(popover, /node\.setAttribute\('data-tip', TRIGGER_TOOLTIP\)/);
   assert.match(html, /id="discord-activity-trigger"[^>]*data-tip="Open Discord activity"/);
+});
+
+test('activity changes and ends animate in the active page palette with reduced-motion support', () => {
+  assert.match(popover, /function triggerActivitySignature\(snapshot, selected\)/);
+  assert.match(popover, /animateTriggerActivity\(nextTriggerActivityKey \? 'changed' : 'ended'\)/);
+  assert.match(popover, /node\.classList\.add\(motionClass\)/);
+  assert.match(refinements, /\.nav__discord-btn\.is-activity-changing::after/);
+  assert.match(refinements, /\.nav__discord-btn\.is-activity-ended::after/);
+  assert.match(refinements, /--discord-activity-halo: color-mix\(in srgb, var\(--activity-accent\) 42%, transparent\)/);
+  assert.match(refinements, /--discord-activity-halo: color-mix\(in srgb, var\(--activity-accent-2\) 34%, transparent\)/);
+  assert.match(refinements, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.nav__discord-btn\.is-activity-changing::after[\s\S]*?animation: none !important/);
+  for (const page of ['genshin', 'skirk', 'asta', 'dontoliver', 'etherealmber']) {
+    assert.match(cssBlock(`html[data-page="${page}"]`), /--activity-accent:/, `${page} Night palette drives the activity transition`);
+    assert.match(cssBlock(`html[data-page="${page}"][data-theme="dawn"]`), /--activity-accent:/, `${page} Dawn palette drives the activity transition`);
+  }
 });
 
 test('Discord activity art appears in the compact header and long labels marquee in the expanded header', () => {
@@ -389,15 +414,36 @@ test('Discord activity art appears in the compact header and long labels marquee
   assert.ok(html.includes('<img class="nav__discord-thumb" id="nav-discord-art"'));
   assert.ok(html.includes('<span class="nav__discord-activity-track">'));
   assert.ok(html.includes('<span class="nav__discord-activity-copy" aria-hidden="true"></span>'));
-  assert.ok(html.includes('discord-activity-popover.js?v=111'));
+  assert.ok(html.includes('discord-activity-popover.js?v=112'));
   assert.match(popover, /updateTriggerArt\(artSrc \|\| cleanHttpsUrl\(primary\.secondaryArt\)\)/);
   assert.match(popover, /renderTriggerActivity\(activity, statusAndActivity\)/);
   assert.match(popover, /node\.classList\.toggle\('is-marquee', label\.length >= 18\)/);
   assert.match(previewStyles, /nav__discord-btn\.has-art \.nav__discord-thumb:not\(\[hidden\]\)\s*\{\s*display: block !important/);
-  assert.match(previewStyles, /nav__discord-activity\.is-marquee \.nav__discord-activity-track\s*\{[\s\S]*?animation: discordTopbarActivityMarquee 17s linear infinite/);
+  assert.match(previewStyles, /nav__discord-activity\.is-marquee \.nav__discord-activity-track\s*\{[\s\S]*?animation: discordTopbarActivityMarquee 12s linear infinite/);
   assert.ok(compactStyles.includes('.nav__discord-activity,'));
   assert.ok(compactStyles.includes('display: none !important;'));
   assert.match(previewStyles, /prefers-reduced-motion: reduce\)[\s\S]*?nav__discord-activity\.is-marquee \.nav__discord-activity-track\s*\{[\s\S]*?animation: none !important/);
+});
+
+test('expanded Discord music timing stays directly beneath its activity title and the narrow desktop header protects the brand', () => {
+  const triggerStart = html.indexOf('<button class="nav__discord-btn" id="discord-activity-trigger"');
+  const triggerEnd = html.indexOf('</button>', triggerStart);
+  const trigger = html.slice(triggerStart, triggerEnd);
+  const detailsStart = trigger.indexOf('<span class="nav__discord-details">');
+  const activityStart = trigger.indexOf('id="nav-discord-activity"');
+  const playerStart = trigger.indexOf('id="nav-discord-player"');
+  assert.ok(detailsStart >= 0 && activityStart > detailsStart && playerStart > activityStart, 'activity copy precedes progress inside a shared details lane');
+  assert.match(refinements, /\.nav__discord-btn\.has-player \.nav__discord-details\s*\{[^}]*grid-column:2 !important;[^}]*grid-row:1 !important;[^}]*flex-direction:column !important;[^}]*justify-content:center !important/);
+  assert.match(refinements, /\.nav__discord-btn\.has-player \.nav__discord-activity\s*\{[^}]*order:0 !important/);
+  assert.match(refinements, /\.nav__discord-btn\.has-player \.nav__discord-player\s*\{[^}]*order:1 !important/);
+  assert.match(refinements, /grid-template-columns:auto minmax\(8px,1fr\) auto/);
+  assert.match(refinements, /\.nav__discord-player-track\s*\{[^}]*min-width:8px/);
+
+  const narrowDesktop = refinements.slice(refinements.lastIndexOf('/* Narrow desktop widths'));
+  assert.match(narrowDesktop, /@media \(min-width:769px\) and \(max-width:900px\)/);
+  assert.match(narrowDesktop, /nav__page-tabs \.page-tab\s*\{[^}]*font-size:9px !important/);
+  assert.match(narrowDesktop, /nav__discord-btn\.has-player\s*\{[^}]*max-width:min\(205px,27vw\) !important/);
+  assert.match(refinements, /\.brand__stack,[\s\S]*?\.brand__word\s*\{[\s\S]*?white-space: nowrap !important/);
 });
 
 test('expanded Discord launcher presents accessible music timing in each active page palette', () => {
@@ -411,7 +457,7 @@ test('expanded Discord launcher presents accessible music timing in each active 
   assert.match(refinements, /\.nav__discord-player-track > span\s*\{[\s\S]*?background:var\(--activity-accent\)/);
   assert.match(refinements, /\.nav__discord-player\s*\{[\s\S]*?color:var\(--activity-muted\)/);
   assert.match(refinements, /@media \(max-width:768px\)[\s\S]*?\.nav__discord-btn\.has-player\s*\{[\s\S]*?grid-template-rows/);
-  assert.match(refinements, /is-compact:not\(\.is-peek\):not\(:hover\):not\(:focus-within\) \.nav__discord-player\s*\{\s*display:none !important/);
+  assert.match(refinements, /is-compact:not\(\.is-peek\) \.nav__discord-player,\s*header\.nav#site-nav\.is-compact:not\(\.is-peek\) \.nav__discord-dot\s*\{\s*display:none !important/);
   assert.match(refinements, /prefers-reduced-motion:reduce\)[\s\S]*?\.nav__discord-player-track > span\s*\{\s*transition:none !important/);
 });
 

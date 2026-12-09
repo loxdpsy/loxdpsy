@@ -113,24 +113,42 @@ test('Discord hover, focus, and activation target the launcher without peeking t
   zone.dispatch('pointerenter', { clientX: 900, clientY: 44 });
   window.dispatch('mousemove', { clientX: 900, clientY: 44 });
   assert.equal(nav.classList.contains('is-peek'), false, 'the top-edge peek zone should not expand while approaching the Discord control');
+  window.dispatch('mousemove', { clientX: 900, clientY: 66 });
+  assert.equal(nav.classList.contains('is-peek'), false, 'the approach lane covers the threshold that previously caused the minimized bar to flicker');
+
+  nav.dispatch('pointerover', {
+    target: new MockElement('nav-gap'), pointerType: 'mouse', clientX: 790, clientY: 20
+  });
+  assert.equal(nav.classList.contains('is-discord-target'), true, 'the approach corridor catches the nav gap just before the launcher');
+  assert.equal(nav.classList.contains('is-peek'), false, 'crossing the capsule toward Discord never peeks the rest of the nav');
+  nav.dispatch('pointerleave');
+  nav.dispatch('pointerover', {
+    target: new MockElement('nav-approach'), pointerType: 'mouse', clientX: 900, clientY: 66
+  });
+  assert.equal(nav.classList.contains('is-discord-target'), true, 'the pointer remains in the Discord approach lane before it reaches the chip');
+  assert.equal(nav.classList.contains('is-peek'), false, 'approaching from below cannot trigger the edge-peek flicker');
+  nav.dispatch('pointerleave');
 
   nav.dispatch('pointerover', { target: activityCopy, pointerType: 'touch' });
   assert.equal(nav.classList.contains('is-discord-target'), true, 'touch is tracked so the whole topbar stays compact');
-  assert.equal(nav.classList.contains('is-discord-preview'), false, 'a touch should not resize the control before click activation');
-  assert.equal(nav.classList.contains('is-peek'), false, 'touching the activity preview must not maximize the header');
+  assert.equal(nav.classList.contains('is-compact'), true, 'touching the activity never clears the minimized state');
+  assert.equal(nav.classList.contains('is-discord-preview'), false, 'the activity capsule does not grow to show a preview');
+  assert.equal(nav.classList.contains('is-peek'), false, 'touching the activity must not maximize the header');
   nav.dispatch('pointerdown', { target: trigger, pointerType: 'touch' });
   assert.equal(nav.classList.contains('is-discord-target'), true);
+  assert.equal(nav.classList.contains('is-compact'), true);
   assert.equal(nav.classList.contains('is-discord-preview'), false);
   assert.equal(nav.classList.contains('is-peek'), false, 'tap activation keeps the compact button hit target stable');
   nav.dispatch('focusin', { target: trigger });
-  assert.equal(nav.classList.contains('is-discord-preview'), false, 'touch focus should not resize the button mid-tap');
+  assert.equal(nav.classList.contains('is-discord-preview'), false, 'touch focus does not resize the button mid-tap');
   nav.dispatch('focusout', { target: trigger, relatedTarget: new MockElement('dialog-close') });
   nav.dispatch('pointerleave');
 
   nav.dispatch('pointerover', { target: activityCopy, pointerType: 'mouse' });
   assert.equal(nav.classList.contains('is-discord-target'), true);
-  assert.equal(nav.classList.contains('is-discord-preview'), true, 'mouse hover may reveal the activity preview');
-  assert.equal(nav.classList.contains('is-peek'), false, 'hovering the activity preview must keep the rest of the header compact');
+  assert.equal(nav.classList.contains('is-compact'), true, 'mouse hover keeps the minimized header state');
+  assert.equal(nav.classList.contains('is-discord-preview'), false, 'hover cannot expand the activity capsule into a preview');
+  assert.equal(nav.classList.contains('is-peek'), false, 'hovering Discord must not open the rest of the header');
   window.dispatch('mousemove', { clientX: 900, clientY: 20 });
   assert.equal(nav.classList.contains('is-peek'), false, 'top-edge mouse tracking must respect the Discord target');
 
@@ -148,6 +166,6 @@ test('Discord hover, focus, and activation target the launcher without peeking t
   assert.equal(nav.classList.contains('is-discord-target'), false);
   assert.equal(nav.classList.contains('is-peek'), true, 'other header controls still intentionally expand the compact topbar');
   nav.dispatch('pointerover', { target: trigger });
-  assert.equal(nav.classList.contains('is-discord-target'), true);
-  assert.equal(nav.classList.contains('is-peek'), false);
+  assert.equal(nav.classList.contains('is-discord-target'), false, 'a focused non-Discord nav control keeps normal expanded navigation behavior');
+  assert.equal(nav.classList.contains('is-peek'), true);
 });

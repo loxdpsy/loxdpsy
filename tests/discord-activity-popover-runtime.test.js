@@ -10,7 +10,7 @@ class MockClassList {
   constructor(node) { this.node = node; }
   values() { return new Set(String(this.node.className || '').split(/\s+/).filter(Boolean)); }
   add(name) { const s = this.values(); s.add(name); this.node.className = [...s].join(' '); }
-  remove(name) { const s = this.values(); s.delete(name); this.node.className = [...s].join(' '); }
+  remove(...names) { const s = this.values(); names.forEach((name) => s.delete(name)); this.node.className = [...s].join(' '); }
   contains(name) { return this.values().has(name); }
   toggle(name, force) {
     const shouldAdd = force === undefined ? !this.contains(name) : Boolean(force);
@@ -101,6 +101,14 @@ function buildHarness() {
   let clockNow = Date.now();
   class HarnessDate extends Date { static now() { return clockNow; } }
   const intervalCallbacks = [];
+  const timeoutCallbacks = new Map();
+  let timeoutId = 0;
+  const runTimeout = (id) => {
+    const entry = timeoutCallbacks.get(id);
+    if (!entry) return;
+    timeoutCallbacks.delete(id);
+    entry.callback();
+  };
   const setTime = (value) => { clockNow = Number(value); };
   const add = (id, tag, attrs = {}) => {
     const node = new MockNode(tag, attrs);
@@ -112,12 +120,13 @@ function buildHarness() {
   headerTrigger.appendChild(triggerArt);
   headerTrigger.appendChild(new MockNode('svg'));
   headerTrigger.appendChild(new MockNode('span', { class: 'nav__discord-label' }));
+  const triggerDetails = new MockNode('span', { class: 'nav__discord-details' });
   const triggerActivity = add('nav-discord-activity', 'span', { class: 'nav__discord-activity', hidden: '' });
   const activityTrack = new MockNode('span', { class: 'nav__discord-activity-track' });
   activityTrack.appendChild(new MockNode('span', { class: 'nav__discord-activity-copy' }));
   activityTrack.appendChild(new MockNode('span', { class: 'nav__discord-activity-copy', 'aria-hidden': 'true' }));
   triggerActivity.appendChild(activityTrack);
-  headerTrigger.appendChild(triggerActivity);
+  triggerDetails.appendChild(triggerActivity);
   const triggerPlayer = add('nav-discord-player', 'span', { class: 'nav__discord-player', hidden: '', 'aria-hidden': 'true' });
   add('nav-discord-player-current', 'span');
   const triggerPlayerTrack = add('nav-discord-player-track', 'span', { class: 'nav__discord-player-track' });
@@ -126,7 +135,8 @@ function buildHarness() {
   triggerPlayer.appendChild(ids.get('nav-discord-player-current'));
   triggerPlayer.appendChild(triggerPlayerTrack);
   triggerPlayer.appendChild(ids.get('nav-discord-player-total'));
-  headerTrigger.appendChild(triggerPlayer);
+  triggerDetails.appendChild(triggerPlayer);
+  headerTrigger.appendChild(triggerDetails);
   headerTrigger.appendChild(new MockNode('i', { class: 'nav__discord-dot' }));
 
   const dialog = add('discord-activity-dialog', 'dialog');
@@ -178,7 +188,12 @@ function buildHarness() {
   window.requestAnimationFrame = undefined;
   window.location = { hash: '' };
   window.history = { replaceState(_state, _title, hash) { window.location.hash = hash; } };
-  window.setTimeout = (callback) => { callback(); return 1; };
+  window.setTimeout = (callback, delay) => {
+    timeoutId += 1;
+    timeoutCallbacks.set(timeoutId, { callback, delay });
+    return timeoutId;
+  };
+  window.clearTimeout = (id) => timeoutCallbacks.delete(id);
   const context = vm.createContext({
     window,
     document,
@@ -191,7 +206,7 @@ function buildHarness() {
     console
   });
   vm.runInContext(source, context, { filename: 'discord-activity-popover.js' });
-  return { window, ids, headerTrigger, document, intervalCallbacks, setTime };
+  return { window, ids, headerTrigger, document, intervalCallbacks, timeoutCallbacks, runTimeout, setTime };
 }
 
 test('the dialog follows the selected live activity and renders presence details safely', () => {
@@ -265,6 +280,54 @@ test('the dialog follows the selected live activity and renders presence details
   }));
   assert.equal(ids.get('discord-dialog-activity-title').textContent, 'Midnight City');
   assert.equal(ids.get('discord-dialog-activities').textContent.includes('Genshin Impact'), true);
+});
+
+test('activity changes and ends trigger one-shot launcher motion without reacting to timing or connection updates', () => {
+  const { window, headerTrigger, timeoutCallbacks, runTimeout, setTime } = buildHarness();
+  const now = Date.now();
+  setTime(now);
+  const active = {
+    displayName: 'Loxdpsy', username: 'loxd_psy', status: 'online', connectionMode: 'live',
+    pingMs: 32, lastUpdated: now, selectedIndex: 0, customStatus: null,
+    activities: [{
+      kind: 'spotify', name: 'Spotify', eyebrow: 'Listening to Spotify', title: 'Song A',
+      subtitle: 'Artist A', art: 'https://cdn.example.test/song-a.webp', startedAt: now - 30000,
+      endsAt: now + 90000, timestampMode: 'progress', isMusic: true
+    }]
+  };
+  const publish = (detail) => window.dispatchEvent(new CustomEvent('loxdpsy:discord-presence', { detail }));
+
+  assert.equal(headerTrigger.classList.contains('is-activity-changing'), false, 'an empty initial snapshot is quiet');
+  publish(active);
+  assert.equal(headerTrigger.classList.contains('is-activity-changing'), true, 'a new active song receives the themed change pulse');
+  assert.equal(headerTrigger.classList.contains('is-activity-ended'), false);
+  assert.equal(headerTrigger.getAttribute('data-activity-motion'), 'changed');
+  const firstMotionTimer = [...timeoutCallbacks.keys()][0];
+  assert.equal(timeoutCallbacks.size, 1);
+
+  setTime(now + 10000);
+  publish({ ...active, pingMs: 19, lastUpdated: now + 10000 });
+  assert.equal(headerTrigger.classList.contains('is-activity-changing'), true);
+  assert.deepEqual([...timeoutCallbacks.keys()], [firstMotionTimer], 'progress/ping refreshes do not restart the activity animation');
+  window.dispatchEvent(new CustomEvent('loxdpsy:discord-connection', {
+    detail: { mode: 'fallback', pingMs: null, lastLiveAt: now + 10000 }
+  }));
+  assert.deepEqual([...timeoutCallbacks.keys()], [firstMotionTimer], 'connection-mode refreshes do not restart activity motion');
+
+  publish({ ...active, activities: [{ ...active.activities[0], title: 'Song B' }] });
+  assert.equal(headerTrigger.classList.contains('is-activity-changing'), true, 'a different activity gets a fresh pulse');
+  assert.equal(headerTrigger.getAttribute('data-activity-motion'), 'changed');
+  const changedMotionTimer = [...timeoutCallbacks.keys()][0];
+  assert.notEqual(changedMotionTimer, firstMotionTimer);
+
+  publish({ ...active, activities: [], customStatus: null, lastUpdated: now + 12000 });
+  assert.equal(headerTrigger.classList.contains('is-activity-ended'), true, 'clearing the active activity gets a separate end cue');
+  assert.equal(headerTrigger.classList.contains('is-activity-changing'), false);
+  assert.equal(headerTrigger.getAttribute('data-activity-motion'), 'ended');
+  const endedMotionTimer = [...timeoutCallbacks.keys()][0];
+  runTimeout(endedMotionTimer);
+  assert.equal(headerTrigger.classList.contains('is-activity-ended'), false, 'the motion class clears after its one-shot animation');
+  assert.equal(headerTrigger.getAttribute('data-activity-motion'), null);
 });
 
 test('hover-like pointer events do not open the dialog; a click opens the modal', () => {
@@ -351,6 +414,8 @@ test('Lanyard snapshots render music timing in the expanded launcher and refresh
   assert.equal(ids.get('nav-discord-player-total').textContent, '4:00');
   assert.equal(ids.get('nav-discord-player-fill').style.width, '25%');
   assert.equal(headerTrigger.classList.contains('has-player'), true);
+  const triggerDetails = headerTrigger.querySelector('.nav__discord-details');
+  assert.deepEqual(triggerDetails.children.map((node) => String(node.className).split(/\s+/)[0]), ['nav__discord-activity', 'nav__discord-player']);
   assert.match(headerTrigger.getAttribute('aria-label'), /music playback 1:00 of 4:00/);
   assert.equal(ids.get('discord-dialog-custom-status').hidden, false);
   assert.equal(ids.get('discord-dialog-extras').hidden, false);
