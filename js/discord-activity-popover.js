@@ -63,6 +63,46 @@
     if (node) node.textContent = value == null || value === '' ? (fallback || '') : String(value);
   }
 
+  function supportsActivityMarquee(activity) {
+    const kind = String(activity && activity.kind || '').toLowerCase();
+    const eyebrow = String(activity && activity.eyebrow || '').toLowerCase();
+    return Boolean(activity && (activity.isMusic || kind === 'spotify' || kind === 'music'
+      || kind === 'game' || kind === 'app' || kind === 'application'
+      || eyebrow.startsWith('playing ') || eyebrow.startsWith('listening to ')));
+  }
+
+  function renderActivityLine(node, value, fallback, { animate = false, minLength = 24 } = {}) {
+    if (!node) return;
+    const label = value == null || value === '' ? (fallback || '') : String(value);
+    const moving = Boolean(animate && label.length >= minLength);
+    const signature = JSON.stringify([moving, label]);
+    if (node.getAttribute('data-activity-render-key') === signature) return;
+    node.setAttribute('data-activity-render-key', signature);
+    node.setAttribute('aria-label', label);
+    node.setAttribute('title', label);
+    node.classList.toggle('is-marquee', moving);
+    if (typeof node.replaceChildren === 'function') node.replaceChildren();
+    else node.textContent = '';
+    if (!moving) {
+      node.textContent = label;
+      return;
+    }
+
+    const track = document.createElement('span');
+    track.className = 'discord-dialog__activity-marquee';
+    track.style.animationDuration = `${Math.min(28, Math.max(12, 8 + label.length * 0.32))}s`;
+    const first = document.createElement('span');
+    first.className = 'discord-dialog__activity-marquee-copy';
+    first.textContent = label;
+    const second = document.createElement('span');
+    second.className = 'discord-dialog__activity-marquee-copy';
+    second.setAttribute('aria-hidden', 'true');
+    second.textContent = label;
+    track.appendChild(first);
+    track.appendChild(second);
+    node.appendChild(track);
+  }
+
   function setExpanded(expanded) {
     triggers.forEach((node) => node.setAttribute('aria-expanded', String(Boolean(expanded))));
   }
@@ -552,8 +592,9 @@
     else text(fields.connection, connectionLabel(snapshot), 'Connecting to Lanyard');
     if (fields.connection) fields.connection.setAttribute('data-state', snapshot.connectionMode || 'connecting');
     text(fields.type, primary.eyebrow, 'Discord status');
-    text(fields.activityTitle, primary.title, 'currently doing nothing');
-    text(fields.subtitle, primary.subtitle, 'No active activity');
+    const moveActivityText = supportsActivityMarquee(primary);
+    renderActivityLine(fields.activityTitle, primary.title, 'currently doing nothing', { animate: moveActivityText, minLength: 22 });
+    renderActivityLine(fields.subtitle, primary.subtitle, 'No active activity', { animate: moveActivityText, minLength: 28 });
     renderDevices(snapshot.devices);
     renderCustomStatus(snapshot.customStatus);
     renderPrimaryTiming(primary);

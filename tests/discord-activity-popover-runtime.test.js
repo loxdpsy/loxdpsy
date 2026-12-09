@@ -511,11 +511,37 @@ test('long song titles keep their full accessible text and marquee across the la
 
   const preview = headerTrigger.querySelector('.nav__discord-activity');
   const fullPreview = '♫ · ' + title + ' · Don Toliver';
-  assert.equal(ids.get('discord-dialog-activity-title').textContent, title);
+  const dialogTitle = ids.get('discord-dialog-activity-title');
+  assert.equal(dialogTitle.getAttribute('aria-label'), title);
+  assert.equal(dialogTitle.classList.contains('is-marquee'), true);
+  assert.deepEqual(dialogTitle.querySelectorAll('.discord-dialog__activity-marquee-copy').map((copy) => copy.textContent), [title, title]);
+  assert.equal(dialogTitle.querySelectorAll('.discord-dialog__activity-marquee-copy')[1].getAttribute('aria-hidden'), 'true');
+  assert.equal(ids.get('discord-dialog-activity-sub').classList.contains('is-marquee'), true);
   assert.equal(preview.classList.contains('is-marquee'), true);
   assert.deepEqual(preview.querySelectorAll('.nav__discord-activity-copy').map((copy) => copy.textContent), [fullPreview, fullPreview]);
   assert.match(headerTrigger.getAttribute('aria-label'), /Leave This Moment \(feat\. Malcolm Todd\)/);
   assert.equal(headerTrigger.getAttribute('data-tip'), 'Open Discord activity');
+});
+
+test('long currently-playing game titles and details scroll in the dialog without losing their full labels', () => {
+  const { window, ids } = buildHarness();
+  const title = 'Genshin Impact · Spiral Abyss Floor Twelve';
+  const subtitle = 'Skirk Freeze rotation · team damage check';
+  window.dispatchEvent(new CustomEvent('loxdpsy:discord-presence', {
+    detail: {
+      displayName: 'Haytam', username: 'loxd_psy', status: 'online', connectionMode: 'live',
+      activities: [{ kind: 'app', name: 'Genshin Impact', eyebrow: 'Playing Genshin Impact', title, subtitle }],
+      selectedIndex: 0
+    }
+  }));
+
+  const titleNode = ids.get('discord-dialog-activity-title');
+  const subtitleNode = ids.get('discord-dialog-activity-sub');
+  assert.equal(titleNode.getAttribute('aria-label'), title);
+  assert.equal(titleNode.classList.contains('is-marquee'), true);
+  assert.equal(subtitleNode.getAttribute('aria-label'), subtitle);
+  assert.equal(subtitleNode.classList.contains('is-marquee'), true);
+  assert.deepEqual(titleNode.querySelectorAll('.discord-dialog__activity-marquee-copy').map((copy) => copy.textContent), [title, title]);
 });
 
 test('broken activity art falls back to the Discord mark and retries after the art changes', () => {

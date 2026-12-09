@@ -63,11 +63,11 @@
 </style>
 <noscript><style>#paimon-loader{display:none!important}</style></noscript>
 <link rel="stylesheet" href="css/base.css?v=98">
-<link rel="stylesheet" href="css/genshin.css?v=103">
+<link rel="stylesheet" href="css/genshin.css?v=106">
 <link rel="stylesheet" href="css/pages.css?v=97">
 <link rel="stylesheet" href="css/fx.css?v=99">
 <link rel="stylesheet" href="css/atlas-bento.css?v=97">
-<link rel="stylesheet" href="css/ui-refinements.css?v=125">
+<link rel="stylesheet" href="css/ui-refinements.css?v=127">
 </head>
 <body>
 <div class="gi-theme-veil" id="gi-theme-veil" aria-hidden="true"></div>
@@ -4041,7 +4041,7 @@
             </div>
 
             <div class="wish-src-table-wrap">
-              <table class="wish-table" aria-label="Major version cycle wish totals">
+              <table class="wish-table wish-table--era" aria-label="Major version cycle wish totals">
                 <thead>
                   <tr>
                     <th style="width:36px">Inc.</th>
@@ -4645,7 +4645,7 @@
           <img id="skirk-splash-img" src="https://enka.network/ui/UI_Gacha_AvatarImg_SkirkNew.png" data-fallbacks="https://static.nanoka.cc/assets/gi/UI_Gacha_AvatarImg_SkirkNew.webp|https://static.nanoka.cc/assets/gi/UI_AvatarIcon_SkirkNew.webp|https://enka.network/ui/UI_AvatarIcon_SkirkNew.png" alt="Skirk official splash artwork" loading="lazy" decoding="async" referrerpolicy="no-referrer">
           <div class="skirk-art-caption" aria-hidden="true">
             <span>CRYO &middot; SWORD</span>
-            <em>4pc Finale of the Deep Galleries</em>
+            <em id="skirk-hero-set-name">4pc Finale of the Deep Galleries</em>
           </div>
         </div>
 
@@ -4803,7 +4803,7 @@
 
         <div class="skirk-relics-head">
           <h3 id="skirk-set-name">4pc Finale of the Deep Galleries</h3>
-          <small>All 5 pieces synced directly from UID 675891424</small>
+          <small id="skirk-relics-source">All 5 pieces synced directly from UID 675891424</small>
         </div>
         <div class="skirk-relics-grid" id="skirk-relics-grid"></div>
       </section>
@@ -4843,7 +4843,20 @@
             <h3 id="skirk-team-title">My Verified Skirk Squad</h3>
             <span class="skirk-tag">Hydro / Cryo Core</span>
           </div>
-          <p class="skirk-team-sub">All teammates below are real Lv. 90 characters built on my <code>loxd_psy</code> account. Click any unit to jump to their showcase profile.</p>
+          <p class="skirk-team-sub">Each card uses the latest saved public Enka showcase for level, constellation, talents, and combat stats. Tap a teammate to open their synced profile.</p>
+          <div class="skirk-team-dps" id="skirk-team-dps" data-state="loading" role="group" aria-label="Current Skirk squad damage model">
+            <div class="skirk-team-dps__main">
+              <span class="skirk-team-dps__eyebrow">CURRENT ROTATION MODEL &middot; ESTIMATE</span>
+              <strong class="skirk-team-dps__value" id="skirk-team-dps-value" aria-live="polite">Waiting for DPS model</strong>
+              <span class="skirk-team-dps__meta" id="skirk-team-dps-meta">Uses the active team-DPS preset and its current settings.</span>
+              <span class="skirk-team-dps__note">Calculator estimate only—not recorded in-game DPS. Reloading the Enka preset rebuilds it from saved showcase data.</span>
+              <div class="skirk-team-dps__breakdown" id="skirk-team-dps-breakdown" aria-label="Per-character estimated DPS"></div>
+            </div>
+            <div class="skirk-team-dps__actions">
+              <button type="button" id="skirk-team-dps-refresh" title="Rebuild the team-DPS preset from the latest saved Enka showcase data">Reload Enka preset</button>
+              <a href="#dps" data-go-page="genshin">Open full DPS model &rarr;</a>
+            </div>
+          </div>
           <div class="skirk-team-grid" id="skirk-team-grid"></div>
         </section>
       </div>
@@ -7951,6 +7964,10 @@ const CONFIG = {
   ],
   /* EVENTS:END */
 
+  /* GUNS_VIEWS_SYNC:START */
+  gunsViewsSyncedAt: '2026-12-05',
+  /* GUNS_VIEWS_SYNC:END */
+
   links: {
     ethOrg: 'https://github.com/Etherealmber',
     ethCore: 'https://github.com/Etherealmber/atlas-commerce',
@@ -7972,9 +7989,9 @@ window.__GUNS_VIEWS_BASE = /*GUNS_VIEWS_START*/27/*GUNS_VIEWS_END*/;
 </script>
 <script src="js/sakuga-fx.js?v=96" defer></script>
 <script src="js/discord-activity-history.js?v=97" defer></script>
-<script src="js/core.js?v=110" defer></script>
+<script src="js/core.js?v=111" defer></script>
 <script src="js/paimon-loader.js?v=1" defer></script>
-<script src="js/discord-activity-popover.js?v=113" defer></script>
+<script src="js/discord-activity-popover.js?v=114" defer></script>
 <script src="js/skirk-rift.js?v=96" defer></script>
 <script src="js/asta.js?v=97" defer></script>
 <script src="js/chrome.js?v=106" defer></script>

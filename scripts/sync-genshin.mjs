@@ -21,7 +21,7 @@
  *   GENSHIN_UID=675891424 node scripts/sync-genshin.mjs
  *   node scripts/sync-genshin.mjs --uid=675891424 --dry-run
  *   node scripts/sync-genshin.mjs --uid=675891424 --force
- *   node scripts/sync-genshin.mjs --skip-banner --skip-maintenance --skip-codes
+ *   node scripts/sync-genshin.mjs --skip-enka --skip-events --skip-banner --skip-maintenance --skip-codes
  */
 
 import fs from 'node:fs/promises';
@@ -54,6 +54,12 @@ const CODES_END = '/* CODES:END */';
 const EVENTS_START = '/* EVENTS:START */';
 const EVENTS_END = '/* EVENTS:END */';
 const HOYOLAB_ANN_URL = 'https://sg-hk4e-api.hoyoverse.com/common/hk4e_global/announcement/api/getAnnList?game=hk4e&game_biz=hk4e_global&lang=en&bundle_id=hk4e_global&platform=pc&region=os_usa&level=55&uid=888888888';
+const ENNEAD_API_BASE = 'https://api.ennead.cc/mihoyo/genshin';
+const ENNEAD_CALENDAR_URL = `${ENNEAD_API_BASE}/calendar?lang=en-us`;
+const ENNEAD_CODES_URL = `${ENNEAD_API_BASE}/codes`;
+const MAX_FETCH_ATTEMPTS = 2;
+const MAX_RESPONSE_BYTES = 8 * 1024 * 1024;
+const RETRY_BASE_MS = 350;
 
 const README_PROFILE_START = '<!-- GENSHIN-PROFILE:START -->';
 const README_PROFILE_END = '<!-- GENSHIN-PROFILE:END -->';
@@ -160,6 +166,18 @@ function fmtUtcShort(iso) {
   return d.toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
 }
 
+function fmtDateOnlyShort(iso) {
+  const match = /^([0-9]{4})-([0-9]{2})-([0-9]{2})$/.exec(String(iso || ''));
+  if (!match) return 'TBA';
+  const year = Number(match[1]);
+  const monthIndex = Number(match[2]) - 1;
+  const day = Number(match[3]);
+  const date = new Date(Date.UTC(year, monthIndex, day));
+  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== monthIndex || date.getUTCDate() !== day) return 'TBA';
+  const month = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][monthIndex];
+  return `${month} ${day}, ${year}`;
+}
+
 function stripTags(htmlFragment) {
   return String(htmlFragment || '')
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
@@ -188,8 +206,9 @@ export function inferRegionFromUid(uid) {
 
 // ── Human date parser: e.g. "Tuesday, December 15 at 5:00 PM EST" -> ISO UTC ──
 const MONTHS = {
-  january: 0, february: 1, march: 2, april: 3, may: 4, june: 5,
-  july: 6, august: 7, september: 8, october: 9, november: 10, december: 11
+  january: 0, jan: 0, february: 1, feb: 1, march: 2, mar: 2, april: 3, apr: 3,
+  may: 4, june: 5, jun: 5, july: 6, jul: 6, august: 7, aug: 7, september: 8,
+  sep: 8, sept: 8, october: 9, oct: 9, november: 10, nov: 10, december: 11, dec: 11
 };
 const TZ_OFFSETS_MIN = {
   UTC: 0, GMT: 0,
@@ -215,6 +234,7 @@ export function parseHumanDateToISO(text, now = new Date()) {
   let hour = Number(m[4]);
   const minute = Number(m[5]);
   const ampm = (m[6] || '').toUpperCase();
+  if (minute > 59 || hour > (ampm ? 12 : 23) || (ampm && hour < 1)) return '';
   if (ampm === 'PM' && hour < 12) hour += 12;
   if (ampm === 'AM' && hour === 12) hour = 0;
 
@@ -223,7 +243,9 @@ export function parseHumanDateToISO(text, now = new Date()) {
   if (offsetMin === undefined) {
     const um = /^UTC([+-]\d{1,2})$/.exec(tzToken);
     if (!um) return '';
-    offsetMin = Number(um[1]) * 60;
+    const offsetHours = Number(um[1]);
+    if (Math.abs(offsetHours) > 14) return '';
+    offsetMin = offsetHours * 60;
   }
 
   let year = m[3] ? Number(m[3]) : now.getUTCFullYear();
@@ -233,9 +255,33 @@ export function parseHumanDateToISO(text, now = new Date()) {
     else if (diffMonths > 6) year -= 1;
   }
 
-  const utcMs = Date.UTC(year, monthIdx, day, hour, minute, 0) - offsetMin * 60_000;
-  const d = new Date(utcMs);
+  const localMs = Date.UTC(year, monthIdx, day, hour, minute, 0);
+  const localDate = new Date(localMs);
+  if (Number.isNaN(localMs) || localDate.getUTCFullYear() !== year
+    || localDate.getUTCMonth() !== monthIdx || localDate.getUTCDate() !== day) return '';
+  const d = new Date(localMs - offsetMin * 60_000);
   return Number.isNaN(d.getTime()) ? '' : d.toISOString().replace('.000Z', 'Z');
+}
+
+export function parseDateOnlyToISO(text) {
+  const m = /([A-Za-z]+)[ ]+([0-9]{1,2}),?[ ]+([0-9]{4})/i.exec(String(text || ''));
+  if (!m) return '';
+  const month = MONTHS[m[1].toLowerCase()];
+  if (month === undefined) return '';
+  const day = Number(m[2]);
+  const year = Number(m[3]);
+  const date = new Date(Date.UTC(year, month, day));
+  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month || date.getUTCDate() !== day) return '';
+  return date.toISOString().slice(0, 10);
+}
+
+function parseVersionReleaseDate(note, version) {
+  if (!note || !version) return '';
+  const versionToken = String(version).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const versionMention = new RegExp(`Genshin\\s+Impact\\s+(?:Version\\s+|v)?${versionToken}(?:\\b|$)`, 'i');
+  if (!versionMention.test(String(note))) return '';
+  const dateMention = /(?:set to release|will be released|will release|will launch|scheduled for|release date(?:[ ]+(?:is|will be))?|releases?)[ ]*(?:on[ ]+|is[ ]+|:[ ]*)?([A-Za-z]+[ ]+[0-9]{1,2},?[ ]+[0-9]{4})/i.exec(String(note));
+  return dateMention ? parseDateOnlyToISO(dateMention[1]) : '';
 }
 
 // ── 1. Enka.Network Profile & Showcase normalization ──
@@ -581,8 +627,11 @@ export function parseGengamerBannerHtml(html, now = new Date()) {
   bannerSubtitle = bannerSubtitle.replace(/\s+Banner\s+Countdown$/i, '').trim();
 
   const plain = stripTags(raw).replace(/\n+/g, '\n');
-  const noteMatch = /(Genshin\s+Impact\s+\d+\.\d+[^\n]{0,100}?\.)/i.exec(plain);
+  const noteMatch = /(Genshin\s+Impact\s+(?:Version\s+|v)?\d+\.\d+[^\n.]{0,180}\.)/i.exec(plain);
   const bannerReleaseNote = noteMatch ? noteMatch[1].trim() : '';
+  const versionMatch = /Genshin\s+Impact\s+(?:Version\s+|v)?(\d+\.\d+)/i.exec(bannerTitle) || /Genshin\s+Impact\s+(?:Version\s+|v)?(\d+\.\d+)/i.exec(plain);
+  const bannerVersion = versionMatch ? versionMatch[1] : '';
+  const versionReleaseDate = parseVersionReleaseDate(bannerReleaseNote, bannerVersion);
 
   const relRe = new RegExp(`Release\\s+Date\\s*&\\s*Time:\\s*([^\\n<|]{6,72}?\\b${TZ_PAT}\\b)`, 'gi');
   const times = { asia: '', europe: '', america: '' };
@@ -621,6 +670,8 @@ export function parseGengamerBannerHtml(html, now = new Date()) {
     bannerTitle: bannerTitle || 'Genshin Impact Banner Countdown',
     bannerSubtitle,
     bannerReleaseNote,
+    bannerVersion,
+    versionReleaseDate,
     bannerDefaultServer: 'america',
     bannerTimesISO: times
   };
@@ -804,17 +855,178 @@ export function buildCodesBlock(data) {
   ].join('\n');
 }
 
+function timestampToIso(value) {
+  if (typeof value === 'number' || (typeof value === 'string' && /^[0-9]+([.][0-9]+)?$/.test(value.trim()))) {
+    const numeric = Number(value);
+    const ms = Math.abs(numeric) < 100_000_000_000 ? numeric * 1000 : numeric;
+    const date = new Date(ms);
+    return Number.isNaN(date.getTime()) ? '' : date.toISOString().replace('.000Z', 'Z');
+  }
+  const date = new Date(String(value || ''));
+  return Number.isNaN(date.getTime()) ? '' : date.toISOString().replace('.000Z', 'Z');
+}
+
+export function isValidBannerData(data, now = new Date()) {
+  if (!data || !/genshin/i.test(String(data.bannerTitle || '')) || !data.bannerTimesISO) return false;
+  const values = ['america', 'europe', 'asia'].map((region) => Date.parse(data.bannerTimesISO[region] || ''));
+  return values.every((value) => Number.isFinite(value)
+    && value >= now.getTime() - 60 * 86400000
+    && value <= now.getTime() + 180 * 86400000);
+}
+
+export function isValidMaintenanceData(data, now = new Date()) {
+  if (!data || !/genshin|maintenance|update/i.test(String(data.maintenanceTitle || ''))) return false;
+  const start = Date.parse(data.maintenanceStartISO || '');
+  const end = Date.parse(data.maintenanceEndISO || '');
+  const duration = Number(data.maintenanceDurationMin);
+  return Number.isFinite(start) && Number.isFinite(end) && end > start
+    && start >= now.getTime() - 30 * 86400000 && start <= now.getTime() + 365 * 86400000
+    && end - start >= 60 * 60000 && end - start <= 12 * 3600000
+    && Number.isFinite(duration) && duration >= 60 && duration <= 720;
+}
+
+export function isValidCodesData(data, now = new Date()) {
+  if (!data || !Array.isArray(data.livestreamCodes) || data.livestreamCodes.length < 1 || data.livestreamCodes.length > 6) return false;
+  if (!data.livestreamCodes.every((item) => /^[A-Z0-9]{6,24}$/.test(String(item?.code || '').toUpperCase())
+    && typeof item?.rewards === 'string' && item.rewards.length <= 160)) return false;
+  if (data.codesExpiresISO) {
+    const expiresMs = Date.parse(data.codesExpiresISO);
+    if (!Number.isFinite(expiresMs) || expiresMs <= now.getTime()) return false;
+  }
+  if (data.codesAiredISO) {
+    const airedMs = Date.parse(data.codesAiredISO);
+    if (!Number.isFinite(airedMs) || airedMs > now.getTime() + 30 * 86400000
+      || now.getTime() - airedMs > 14 * 86400000) return false;
+  }
+  return true;
+}
+
+export function isValidLivestreamDate(data, now = new Date()) {
+  const livestreamMs = Date.parse(data?.livestreamISO || '');
+  return Number.isFinite(livestreamMs)
+    && livestreamMs >= now.getTime() - 365 * 86400000
+    && livestreamMs <= now.getTime() + 365 * 86400000;
+}
+
+export function isValidLivestreamData(data, now = new Date()) {
+  return isValidLivestreamDate(data, now) || isValidCodesData(data, now);
+}
+
+export function parseGunsViews(html) {
+  const text = String(html || '').slice(0, 4_000_000);
+  if (!text.trim()) return null;
+  const patterns = [
+    /\\"views\\"\s*:\s*\\?"?([\d,]{1,12})/i,
+    /"views"\s*:\s*\\?"?([\d,]{1,12})/i,
+    /\\"profileViews\\"\s*:\s*\\?"?([\d,]{1,12})/i,
+    /"profileViews"\s*:\s*\\?"?([\d,]{1,12})/i,
+    /aria-label="Profile Views"[^>]*>\s*([\d,]{1,12})/i,
+    /([\d,]{1,12})\s*(?:<[^>]+>\s*)*Profile\s*Views/i
+  ];
+  for (const pattern of patterns) {
+    const match = text.match(pattern);
+    if (!match?.[1]) continue;
+    const views = Number(match[1].replace(/,/g, ''));
+    if (Number.isSafeInteger(views) && views >= 0 && views <= 9_999_999_999) return views;
+  }
+  return null;
+}
+
+export function isValidGunsViews(value) {
+  return Number.isSafeInteger(value) && value >= 0 && value <= 9_999_999_999;
+}
+
+export function hasGunsViewsMarkers(html) {
+  const dateStart = '/* GUNS_VIEWS_SYNC:START */';
+  const dateEnd = '/* GUNS_VIEWS_SYNC:END */';
+  if (typeof html !== 'string'
+    || !hasMarkerPair(html, '/*GUNS_VIEWS_START*/', '/*GUNS_VIEWS_END*/')
+    || !hasMarkerPair(html, '<!--GUNS_VIEWS_TEXT_START-->', '<!--GUNS_VIEWS_TEXT_END-->')
+    || !hasMarkerPair(html, dateStart, dateEnd)) return false;
+  const countBlocks = html.match(/\/\*GUNS_VIEWS_START\*\/\d{1,10}\/\*GUNS_VIEWS_END\*\//g) || [];
+  const textBlocks = html.match(/<!--GUNS_VIEWS_TEXT_START-->[^<]*<!--GUNS_VIEWS_TEXT_END-->/g) || [];
+  const syncDates = html.match(/gunsViewsSyncedAt:\s*'[^']*'/g) || [];
+  const dateValueIndex = html.indexOf('gunsViewsSyncedAt:');
+  const dateStartIndex = html.indexOf(dateStart);
+  const dateEndIndex = html.indexOf(dateEnd, dateStartIndex + dateStart.length);
+  return countBlocks.length === 1 && textBlocks.length === 1 && syncDates.length === 1
+    && dateValueIndex > dateStartIndex && dateValueIndex < dateEndIndex;
+}
+
+export function replaceGunsViews(html, views, syncedAt, { force = false } = {}) {
+  if (!hasGunsViewsMarkers(html) || !isValidGunsViews(views) || toEventIsoDay(syncedAt) !== syncedAt) {
+    return { html, updated: false };
+  }
+  const previous = Number(/\/\*GUNS_VIEWS_START\*\/(\d{1,10})\/\*GUNS_VIEWS_END\*\//.exec(html)?.[1]);
+  if (previous === views && !force) return { html, updated: false };
+  const next = html
+    .replace(/\/\*GUNS_VIEWS_START\*\/\d{1,10}\/\*GUNS_VIEWS_END\*\//, `/*GUNS_VIEWS_START*/${views}/*GUNS_VIEWS_END*/`)
+    .replace(/gunsViewsSyncedAt:\s*'[^']*'/, `gunsViewsSyncedAt: '${syncedAt}'`)
+    .replace(/<!--GUNS_VIEWS_TEXT_START-->[^<]*<!--GUNS_VIEWS_TEXT_END-->/, `<!--GUNS_VIEWS_TEXT_START-->${views.toLocaleString('en-US')}<!--GUNS_VIEWS_TEXT_END-->`);
+  return { html: next, updated: next !== html };
+}
+
+export function isValidEnkaPayload(payload) {
+  const info = payload?.playerInfo;
+  if (!info || typeof info !== 'object' || Array.isArray(info)) return false;
+  const level = Number(info.level);
+  const worldLevel = Number(info.worldLevel);
+  const achievements = Number(info.finishAchievementNum);
+  return Number.isFinite(level) && level >= 1 && level <= 60
+    && Number.isFinite(worldLevel) && worldLevel >= 0 && worldLevel <= 9
+    && Number.isFinite(achievements) && achievements >= 0 && achievements <= 5000;
+}
+
+export function normalizeEnneadCodes(payload, now = new Date()) {
+  const active = Array.isArray(payload?.active) ? payload.active : payload?.data?.active;
+  if (!Array.isArray(active)) return null;
+  const codes = [];
+  for (const item of active) {
+    const code = String(item?.code || item?.cdkey || '').trim().toUpperCase();
+    if (!/^[A-Z0-9]{6,24}$/.test(code) || codes.some((entry) => entry.code === code)) continue;
+    const rawRewards = item?.rewards;
+    const rewards = Array.isArray(rawRewards)
+      ? rawRewards.map((reward) => String(reward || '').trim()).filter(Boolean).join(', ')
+      : String(rawRewards || '').trim();
+    const expiry = timestampToIso(item?.expires_at || item?.expiresAt || item?.expire_time || item?.expiration);
+    if (expiry && Date.parse(expiry) <= now.getTime()) continue;
+    codes.push({ code, rewards: rewards.slice(0, 120) || 'In-game rewards', expiry });
+    if (codes.length >= 6) break;
+  }
+  if (!codes.length) return null;
+  const expiries = codes.map((item) => Date.parse(item.expiry)).filter(Number.isFinite);
+  const codesExpiresISO = expiries.length ? new Date(Math.min(...expiries)).toISOString().replace('.000Z', 'Z') : '';
+  const totalPrimogems = codes.reduce((sum, item) => {
+    const match = /(?:[×x]?[ ]*)([0-9]+)[ ]*Primogems?/i.exec(item.rewards);
+    return sum + (match ? Number(match[1]) : 0);
+  }, 0);
+  return {
+    codesHeading: 'Active Genshin Impact Codes · Community Mirror',
+    codesTotalReward: totalPrimogems ? `${totalPrimogems} Primogems` : `${codes.length} Active Codes`,
+    codesAiredISO: '',
+    codesExpiresISO,
+    livestreamCodes: codes.map(({ code, rewards }) => ({ code, rewards }))
+  };
+}
+
 // ── Marker replacement helpers ──
 function stripTimestamp(block) {
   return block.replace(/^\s*genshinSyncedAt:.*$/m, '').trim();
 }
 
-function replaceMarkerBlock(html, startMarker, endMarker, nextBlock, { ignoreTimestamp = false, force = false } = {}) {
+export function hasMarkerPair(html, startMarker, endMarker) {
+  if (typeof html !== 'string' || !startMarker || !endMarker) return false;
   const startIdx = html.indexOf(startMarker);
-  const endIdx = html.indexOf(endMarker);
-  if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) {
+  if (startIdx < 0) return false;
+  return html.indexOf(endMarker, startIdx + String(startMarker).length) >= 0;
+}
+
+function replaceMarkerBlock(html, startMarker, endMarker, nextBlock, { ignoreTimestamp = false, force = false } = {}) {
+  if (!hasMarkerPair(html, startMarker, endMarker)) {
     throw new Error(`Could not locate ${startMarker} ... ${endMarker} in index.html.`);
   }
+  const startIdx = html.indexOf(startMarker);
+  const endIdx = html.indexOf(endMarker, startIdx + startMarker.length);
   const lineStart = html.lastIndexOf('\n', startIdx) + 1;
   const lineEnd = endIdx + endMarker.length;
   const currentBlock = html.slice(lineStart, lineEnd);
@@ -952,42 +1164,92 @@ export function replaceMaintenanceBlock(html, data, opts = {}) {
 export function replaceLivestreamBlock(html, data, opts = {}) {
   return replaceMarkerBlock(html, LIVESTREAM_START, LIVESTREAM_END, buildLivestreamBlock(data), opts);
 }
+function toEventIsoDay(value) {
+  if (typeof value === 'number' || (typeof value === 'string' && /^[0-9]+([.][0-9]+)?$/.test(value.trim()))) {
+    const numeric = Number(value);
+    const ms = Math.abs(numeric) < 100_000_000_000 ? numeric * 1000 : numeric;
+    const date = new Date(ms);
+    return Number.isNaN(date.getTime()) ? '' : date.toISOString().slice(0, 10);
+  }
+  const text = String(value || '').trim();
+  const dayMatch = /^([0-9]{4})-([0-9]{2})-([0-9]{2})/.exec(text);
+  if (dayMatch) {
+    const year = Number(dayMatch[1]);
+    const month = Number(dayMatch[2]) - 1;
+    const day = Number(dayMatch[3]);
+    const date = new Date(Date.UTC(year, month, day));
+    return date.getUTCFullYear() === year && date.getUTCMonth() === month && date.getUTCDate() === day
+      ? `${dayMatch[1]}-${dayMatch[2]}-${dayMatch[3]}`
+      : '';
+  }
+  const timestamp = Date.parse(text);
+  return Number.isNaN(timestamp) ? '' : new Date(timestamp).toISOString().slice(0, 10);
+}
+
+function eventKey(name) {
+  return String(name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+function mergeEventRecord(events, incoming) {
+  const key = eventKey(incoming.name);
+  if (!key) return;
+  const idx = events.findIndex((event) => {
+    const existingKey = eventKey(event.name);
+    const shorterLength = Math.min(existingKey.length, key.length);
+    return existingKey === key || (shorterLength >= 16
+      && (existingKey.includes(key.slice(0, 16)) || key.includes(existingKey.slice(0, 16))));
+  });
+  if (idx < 0) {
+    events.push(incoming);
+    return;
+  }
+  const existing = events[idx];
+  if (existing.start !== incoming.start || existing.end !== incoming.end) {
+    events[idx] = { ...existing, ...incoming, name: existing.name || incoming.name };
+  }
+}
+
+function classifyEvent(name) {
+  if (/event wish|epitome invocation|chronicled wish|banner/i.test(name)) return 'wish';
+  if (/spiral abyss|imaginarium theater|stygian onslaught/i.test(name)) return 'endgame';
+  if (/maintenance|update/i.test(name)) return 'system';
+  if (/flagship|festival/i.test(name)) return 'flagship';
+  return 'event';
+}
+
+function rewardLabel(item, fallback) {
+  const reward = item?.special_reward;
+  const amount = Number(reward?.amount);
+  const name = String(reward?.name || '');
+  if (Number.isFinite(amount) && amount > 0 && /primogem/i.test(name)) return `${amount} Primo`;
+  if (Number.isFinite(amount) && amount > 0 && name) return `${amount} ${name}`;
+  return fallback;
+}
+
 export function normalizeHoyolabEvents(payload, existingEvents = []) {
-  const base = Array.isArray(existingEvents) && existingEvents.length ? existingEvents.map((e) => ({ ...e })) : [];
+  const base = Array.isArray(existingEvents) ? existingEvents.map((event) => ({ ...event })) : [];
+  if (payload?.retcode !== undefined && Number(payload.retcode) !== 0) return base;
   const rawLists = payload?.data?.list;
   if (!Array.isArray(rawLists)) return base;
-  const known = new Set(base.map((e) => String(e.name || '').toLowerCase().replace(/[^a-z0-9]/g, '')));
-  const stripHtml = (s) => String(s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
-  const toIsoDay = (s) => {
-    const m = /^(\d{4}-\d{2}-\d{2})/.exec(String(s || '').trim());
-    return m ? m[1] : null;
-  };
-  for (const grp of rawLists) {
-    if (!Array.isArray(grp?.list)) continue;
-    for (const item of grp.list) {
-      if (Number(item?.type) !== 1) continue; // type 1 = Event / Wish announcements
-      const title = stripHtml(item.title || item.subtitle || '');
-      if (!title || title.length < 4) continue;
-      if (/survey|check-in|top-up|feedback|issue|known|hoyolab|privacy|update details|version highlights/i.test(title)) continue;
-      const start = toIsoDay(item.start_time);
-      const end = toIsoDay(item.end_time);
+  for (const group of rawLists) {
+    if (!Array.isArray(group?.list)) continue;
+    for (const item of group.list) {
+      if (Number(item?.type) !== 1) continue;
+      const title = stripTags(item.title || item.subtitle || '').replace(/\s+/g, ' ').trim();
+      if (title.length < 4 || /survey|check-in|top-up|feedback|issue|known|hoyolab|privacy|update details|version highlights/i.test(title)) continue;
+      const start = toEventIsoDay(item.start_time);
+      const end = toEventIsoDay(item.end_time);
       if (!start || !end || end < start) continue;
-      // Ignore permanent multi-year notices
       const spanDays = (Date.parse(end + 'T00:00:00Z') - Date.parse(start + 'T00:00:00Z')) / 86400000;
       if (spanDays > 60) continue;
-      const key = title.toLowerCase().replace(/[^a-z0-9]/g, '');
-      if (known.has(key) || [...known].some((k) => k.length > 10 && (key.includes(k.slice(0, 12)) || k.includes(key.slice(0, 12))))) continue;
-      known.add(key);
-      const isWish = /event wish|epitome invocation|chronicled wish/i.test(title);
-      const isEndgame = /spiral abyss|imaginarium theater|stygian onslaught/i.test(title);
-      const isMaint = /maintenance/i.test(title);
-      base.push({
+      const category = classifyEvent(title);
+      mergeEventRecord(base, {
         name: title.slice(0, 68),
         start,
         end,
-        category: isWish ? 'wish' : (isEndgame ? 'endgame' : (isMaint ? 'system' : 'event')),
-        reward: isWish ? '5★ Wishes' : (isMaint ? '300 Primogems' : 'In-Game Rewards'),
-        primos: isMaint ? 300 : 0,
+        category,
+        reward: category === 'wish' ? '5★ Wishes' : (category === 'system' ? '300 Primogems' : 'In-Game Rewards'),
+        primos: category === 'system' ? 300 : 0,
         desc: 'Auto-synced from official HoYoLAB Global in-game announcements (' + start + ' to ' + end + ').'
       });
     }
@@ -995,17 +1257,57 @@ export function normalizeHoyolabEvents(payload, existingEvents = []) {
   return base.sort((a, b) => String(a.start).localeCompare(String(b.start))).slice(-18);
 }
 
-export function replaceEventsBlock(html, events, { now = new Date(), source = 'HoYoLAB Global + Official v7.3 Calendar', force = false } = {}) {
+export function normalizeEnneadEvents(payload, existingEvents = []) {
+  const base = Array.isArray(existingEvents) ? existingEvents.map((event) => ({ ...event })) : [];
+  if (!Array.isArray(payload?.events)) return base;
+  for (const item of payload.events) {
+    const title = stripTags(item?.name || item?.title || '').replace(/\s+/g, ' ').trim();
+    const start = toEventIsoDay(item?.start_time ?? item?.startTime ?? item?.start);
+    const end = toEventIsoDay(item?.end_time ?? item?.endTime ?? item?.end);
+    if (title.length < 4 || !start || !end || end < start) continue;
+    const spanDays = (Date.parse(end + 'T00:00:00Z') - Date.parse(start + 'T00:00:00Z')) / 86400000;
+    if (spanDays > 90) continue;
+    const category = classifyEvent(`${title} ${item?.type_name || ''}`);
+    const desc = stripTags(item?.description || '').replace(/\s+/g, ' ').slice(0, 240);
+    mergeEventRecord(base, {
+      name: title.slice(0, 68),
+      start,
+      end,
+      category,
+      reward: rewardLabel(item, category === 'wish' ? '5★ Wishes' : 'In-Game Rewards'),
+      primos: Number(item?.special_reward?.amount) || 0,
+      desc: desc || `Calendar entry synchronized from the Ennead Genshin calendar (${start} to ${end}).`
+    });
+  }
+  return base.sort((a, b) => String(a.start).localeCompare(String(b.start))).slice(-18);
+}
+
+export function hasValidHoyolabEvents(payload) {
+  return normalizeHoyolabEvents(payload, []).length > 0;
+}
+
+export function hasValidEnneadCalendar(payload) {
+  return Array.isArray(payload?.events) && normalizeEnneadEvents(payload, []).length > 0;
+}
+
+export function replaceEventsBlock(html, events, { now = new Date(), source = 'HoYoLAB Global Announcements', force = false } = {}) {
+  if (!hasMarkerPair(html, EVENTS_START, EVENTS_END) || !Array.isArray(events) || !events.length) {
+    return { updated: false, html };
+  }
   const s = html.indexOf(EVENTS_START);
-  const e = html.indexOf(EVENTS_END);
-  if (s === -1 || e === -1 || e < s || !Array.isArray(events) || !events.length) return { updated: false, html };
+  const e = html.indexOf(EVENTS_END, s + EVENTS_START.length);
   const cur = html.slice(s, e + EVENTS_END.length);
   const stripTs = (t) => t.replace(/eventsSyncedAt:\s*"[^"]*"/, 'eventsSyncedAt: ""');
+  const safeEventsJson = JSON.stringify(events, null, 2)
+    .replace(/<\//g, '<\\/')
+    .replace(/<!--/g, '<\\!--')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
   const next = [
     EVENTS_START,
-    `  eventsSyncedAt: "${now.toISOString().replace(/\.\d{3}Z$/, 'Z')}",`,
-    `  eventsSource: ${JSON.stringify(source)},`,
-    `  versionEvents: ${JSON.stringify(events, null, 2).split('\n').map((l, i) => (i === 0 ? l : '  ' + l)).join('\n')},`,
+    `  eventsSyncedAt: ${safeJsString(now.toISOString().replace(/\.\d{3}Z$/, 'Z'))},`,
+    `  eventsSource: ${safeJsString(source)},`,
+    `  versionEvents: ${safeEventsJson.split('\n').map((l, i) => (i === 0 ? l : '  ' + l)).join('\n')},`,
     `  ${EVENTS_END}`
   ].join('\n');
   if (!force && stripTs(cur) === stripTs(next)) return { updated: false, html };
@@ -1192,12 +1494,20 @@ ${cardsXml}
 `;
 }
 
-export function buildCountdownsBoardSvg({ banner, maintenance, livestream, patchLabel = 'v7.2 -> v7.3', patchSub = 'The World She Loves', patchDate = 'Dec 16, 2026' }, now = new Date()) {
+export function buildCountdownsBoardSvg({ banner, maintenance, livestream, currentVersion = '', nextVersion = '', nextVersionName = '', nextVersionDate = '' } = {}, now = new Date()) {
   const nowMs = now.getTime();
+  const hasNextVersion = Boolean(nextVersion && nextVersion !== 'TBA');
+  const patchLabel = hasNextVersion
+    ? `v${currentVersion || '—'} → v${nextVersion}`
+    : (currentVersion ? `v${currentVersion} → TBA` : 'Version schedule pending');
+  const patchSub = hasNextVersion ? (nextVersionName || 'Next version details pending') : 'Next version not announced';
+  const patchDate = hasNextVersion ? fmtDateOnlyShort(nextVersionDate) : 'TBA';
+  const boardVersion = hasNextVersion ? nextVersion : (currentVersion || '');
+  const boardAriaLabel = boardVersion ? `Genshin Impact Version ${boardVersion} Countdowns Board` : 'Genshin Impact Countdowns Board';
 
   // Banner card state
   let bBadge = 'UPCOMING', bBadgeBg = '#2c2a29', bBadgeStroke = '#7d7058', bBadgeInk = '#d8c394';
-  let bTitle = 'Anastasya & Danica', bLine = 'Phase 1 · Global', bTime = '2026-12-16 03:00 UTC';
+  let bTitle = 'Genshin Impact Banner', bLine = 'Schedule pending', bTime = 'TBA';
   if (banner?.bannerTimesISO) {
     const t = banner.bannerTimesISO;
     bTitle = clipText((banner.bannerSubtitle || banner.bannerTitle || 'Event Wish').replace(/\s*\(Tsaritsa\)/i, ''), 20);
@@ -1208,13 +1518,14 @@ export function buildCountdownsBoardSvg({ banner, maintenance, livestream, patch
       bBadge = 'ENDED'; bBadgeBg = '#36222c'; bBadgeStroke = '#784548'; bBadgeInk = '#f7c5c0';
       bLine = 'Awaiting next banner';
     } else {
-      bLine = 'P2: Nicole & Varka · Jan 5';
+      bLine = banner.bannerVersion ? `Version ${banner.bannerVersion} · Event Wish` : 'Scheduled Event Wish';
     }
   }
 
   // Maintenance card state
   let mBadge = 'UPCOMING', mBadgeBg = '#1b2f4b', mBadgeStroke = '#4a70a8', mBadgeInk = '#cde4ff';
-  let mTitle = 'Version 7.3 Update', mLine = '5h · Primogems ×300', mTime = '2026-12-15 22:00 UTC';
+  let mTitle = nextVersion && nextVersion !== 'TBA' ? `Version ${nextVersion} Update` : 'Update Maintenance';
+  let mLine = 'Maintenance schedule pending', mTime = 'TBA';
   if (maintenance?.maintenanceStartISO) {
     const sMs = new Date(maintenance.maintenanceStartISO).getTime();
     const durMin = Number(maintenance.maintenanceDurationMin) || 300;
@@ -1235,7 +1546,8 @@ export function buildCountdownsBoardSvg({ banner, maintenance, livestream, patch
 
   // Livestream card state
   let lBadge = 'ENDED', lBadgeBg = '#36222c', lBadgeStroke = '#784548', lBadgeInk = '#f7c5c0';
-  let lTitle = '7.3 Special Program', lLine = 'VOD on YouTube', lTime = '2026-12-04 12:00 UTC';
+  let lTitle = nextVersion && nextVersion !== 'TBA' ? `${nextVersion} Special Program` : 'Special Program';
+  let lLine = 'Schedule pending', lTime = 'TBA';
   if (livestream?.livestreamISO) {
     const sMs = new Date(livestream.livestreamISO).getTime();
     const durMs = (Number(livestream.livestreamDurationMin) || 90) * 60_000;
@@ -1297,7 +1609,7 @@ export function buildCountdownsBoardSvg({ banner, maintenance, livestream, patch
     ].join('\n');
   }).join('\n');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 218" width="960" height="218" role="img" aria-label="Genshin Impact Version 7.3 Countdowns Board">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 218" width="960" height="218" role="img" aria-label="${escapeXml(boardAriaLabel)}">
   <rect x="1" y="1" width="958" height="216" rx="12" fill="#232b3e" stroke="#8c7a5b" stroke-width="1.3"/>
   <rect x="5" y="5" width="950" height="208" rx="9" fill="none" stroke="#d3bc8e" stroke-opacity="0.2" stroke-width="0.8"/>
   ${genshinCorners(960, 218, '#d3bc8e', 9)}
@@ -1313,9 +1625,22 @@ ${cardsXml}
 `;
 }
 
-export function buildEventCalendarSvg(events = DEFAULT_VERSION_EVENTS, now = new Date()) {
-  const winStart = Date.UTC(2026, 11, 4); // Dec 4, 2026
-  const winEnd = Date.UTC(2027, 0, 27);   // Jan 27, 2027
+export function buildEventCalendarSvg(events = DEFAULT_VERSION_EVENTS, now = new Date(), { version = '', source = 'Auto-synced Event Calendar' } = {}) {
+  events = Array.isArray(events) ? events : [];
+  const dayMs = 86400000;
+  const todayMs = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const eventTimes = events.flatMap((event) => [event.start, event.end]
+    .map((value) => {
+      const day = toEventIsoDay(value);
+      return day ? Date.parse(day + 'T00:00:00Z') : NaN;
+    })
+    .filter(Number.isFinite));
+  const rangeStart = Math.min(todayMs, ...(eventTimes.length ? eventTimes : [todayMs]));
+  const rangeEnd = Math.max(todayMs, ...(eventTimes.length ? eventTimes : [todayMs]));
+  const padding = Math.max(2 * dayMs, Math.round((rangeEnd - rangeStart) * 0.06));
+  const winStart = Math.floor((rangeStart - padding) / dayMs) * dayMs;
+  let winEnd = Math.ceil((rangeEnd + padding) / dayMs) * dayMs;
+  if (winEnd - winStart < 6 * dayMs) winEnd = winStart + 6 * dayMs;
   const span = winEnd - winStart;
 
   const trackX = 282;
@@ -1323,22 +1648,27 @@ export function buildEventCalendarSvg(events = DEFAULT_VERSION_EVENTS, now = new
   const rowStartY = 66;
   const rowH = 22;
   const height = rowStartY + events.length * rowH + 34;
-
   const toX = (isoDate) => {
-    const ms = Date.parse(isoDate + (isoDate.length === 10 ? 'T00:00:00Z' : ''));
+    const day = toEventIsoDay(isoDate);
+    const ms = day ? Date.parse(day + 'T00:00:00Z') : winStart;
     const ratio = Math.max(0, Math.min(1, (ms - winStart) / span));
     return +(trackX + ratio * trackW).toFixed(1);
   };
-
-  const ticks = [
-    { d: '2026-12-04', label: 'Dec 4' },
-    { d: '2026-12-16', label: 'Dec 16' },
-    { d: '2026-12-23', label: 'Dec 23' },
-    { d: '2026-12-31', label: 'Dec 31' },
-    { d: '2027-01-08', label: 'Jan 8' },
-    { d: '2027-01-18', label: 'Jan 18' },
-    { d: '2027-01-26', label: 'Jan 26' }
-  ];
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const ticks = Array.from({ length: 7 }, (_, index) => {
+    const tickDate = new Date(winStart + span * index / 6);
+    const yearSuffix = tickDate.getUTCFullYear() === now.getUTCFullYear() ? '' : ` '${String(tickDate.getUTCFullYear()).slice(-2)}`;
+    return { d: tickDate.getTime(), label: `${months[tickDate.getUTCMonth()]} ${tickDate.getUTCDate()}${yearSuffix}` };
+  });
+  const gridXml = ticks.map((tick) => {
+    const x = +(trackX + ((tick.d - winStart) / span) * trackW).toFixed(1);
+    return [
+      `  <line x1="${x}" y1="54" x2="${x}" y2="${rowStartY + events.length * rowH - 2}" stroke="#283856" stroke-width="0.9" stroke-dasharray="2 3"/>`,
+      `  <text x="${x}" y="48" text-anchor="middle" fill="#8898b2" font-family="${FONT_MONO}" font-size="8.8">${escapeXml(tick.label)}</text>`
+    ].join('\n');
+  }).join('\n');
+  const showToday = todayMs >= winStart && todayMs <= winEnd;
+  const todayX = showToday ? +(trackX + ((todayMs - winStart) / span) * trackW).toFixed(1) : -1;
 
   const catColors = {
     wish: '#d8c394',
@@ -1348,24 +1678,15 @@ export function buildEventCalendarSvg(events = DEFAULT_VERSION_EVENTS, now = new
     event: '#79d4bc'
   };
 
-  const gridXml = ticks.map((t) => {
-    const x = toX(t.d);
-    return [
-      `  <line x1="${x}" y1="54" x2="${x}" y2="${rowStartY + events.length * rowH - 2}" stroke="#283856" stroke-width="0.9" stroke-dasharray="2 3"/>`,
-      `  <text x="${x}" y="48" text-anchor="middle" fill="#8898b2" font-family="${FONT_MONO}" font-size="8.8">${t.label}</text>`
-    ].join('\n');
-  }).join('\n');
-
-  const todayMs = now.getTime();
-  const showToday = todayMs >= winStart && todayMs <= winEnd;
-  const todayX = showToday ? +(trackX + ((todayMs - winStart) / span) * trackW).toFixed(1) : -1;
+  const nowMs = now.getTime();
 
   const rowsXml = events.map((ev, i) => {
     const y = rowStartY + i * rowH;
     const x1 = toX(ev.start);
     const x2 = Math.max(x1 + 10, toX(ev.end));
-    const endMs = Date.parse(ev.end + 'T23:59:59Z');
-    const isEnded = todayMs > endMs;
+    const endDay = toEventIsoDay(ev.end);
+    const endMs = endDay ? Date.parse(endDay + 'T23:59:59Z') : 0;
+    const isEnded = nowMs > endMs;
     const fill = isEnded ? '#3b4559' : (catColors[ev.category] || '#7eb8f7');
     const barOp = isEnded ? '0.55' : '0.9';
     const textInk = isEnded ? '#73829c' : '#dde4f0';
@@ -1388,7 +1709,10 @@ export function buildEventCalendarSvg(events = DEFAULT_VERSION_EVENTS, now = new
     : '';
 
   const legY = height - 13;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 ${height}" width="960" height="${height}" role="img" aria-label="Version 7.3 Event Calendar Timeline">
+  const eventVersionLabel = version ? `VERSION ${escapeXml(version)} EVENT CALENDAR` : 'LIVE EVENT CALENDAR';
+  const accessibleLabel = version ? `Genshin Impact Version ${version} Event Calendar Timeline` : 'Genshin Impact Event Calendar Timeline';
+  const eventSourceLabel = escapeXml(clipText(source || 'Auto-synced Event Calendar', 42));
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 ${height}" width="960" height="${height}" role="img" aria-label="${escapeXml(accessibleLabel)}">
   <!-- Adventurer's Handbook Leather Cover + Brass Corner Mounts (image-35.png) -->
   <rect x="1" y="1" width="958" height="${height - 2}" rx="13" fill="#261f19" stroke="#9d814f" stroke-width="1.6"/>
   <rect x="7" y="7" width="946" height="${height - 14}" rx="9" fill="#1c2538" stroke="#c7a96c" stroke-opacity="0.46" stroke-width="1"/>
@@ -1398,8 +1722,8 @@ export function buildEventCalendarSvg(events = DEFAULT_VERSION_EVENTS, now = new
   <path d="M958 ${height - 20} V${height - 5} Q958 ${height - 2} 955 ${height - 2} H940 L945 ${height - 7} H953 V${height - 15} Z" fill="#c7a25c"/>
   <!-- Primogem Crystal & Handbook Header -->
   <path d="M31 15 L33.6 20.4 L39 23 L33.6 25.6 L31 31 L28.4 25.6 L23 23 L28.4 20.4 Z" fill="#a8e4ff" stroke="#537ab0" stroke-width="0.7"/>
-  <text x="46" y="26.8" fill="#f3e6c8" font-family="${FONT_SERIF}" font-size="11.2" font-weight="700" letter-spacing="1.2">ADVENTURER&#39;S HANDBOOK · VERSION 7.3 EVENT CALENDAR</text>
-  <text x="934" y="26.8" text-anchor="end" fill="#d8c394" font-family="${FONT_MONO}" font-size="9.8">Auto-Synced via HoYoLAB · ${events.length} Scheduled Entries</text>
+  <text x="46" y="26.8" fill="#f3e6c8" font-family="${FONT_SERIF}" font-size="11.2" font-weight="700" letter-spacing="1.2">ADVENTURER&#39;S HANDBOOK · ${eventVersionLabel}</text>
+  <text x="934" y="26.8" text-anchor="end" fill="#d8c394" font-family="${FONT_MONO}" font-size="9.8">${eventSourceLabel} · ${events.length} Scheduled Entries</text>
 
 ${rowsXml}
 ${gridXml}
@@ -1422,14 +1746,39 @@ ${todayXml}
 }
 
 
-export function buildResetsBannersSvg(events = [], now = new Date()) {
-  const chronFromEvents = (Array.isArray(events) ? events : []).find((e) => /chronicled wish/i.test(String(e.name || '')));
-  const chronTitle = escapeXml(clipText(chronFromEvents?.name || 'Names Forged Beneath Blazing Skies', 38));
-  const chronDates = chronFromEvents ? (chronFromEvents.start + ' -> ' + chronFromEvents.end) : 'Nov 24 -> Dec 15, 2026 (LIVE)';
-  const isV72Live = now.getTime() < Date.parse('2026-12-15T19:59:00Z');
-  const badgeTxt = isV72Live ? 'LIVE NOW' : 'NEXT CYCLE';
-  const badgeBg = isV72Live ? '#143c35' : '#2a2836';
-  const badgeInk = isV72Live ? '#8cf4dc' : '#d8c394';
+export function buildResetsBannersSvg(events = [], now = new Date(), { currentVersion = '', nextVersion = '' } = {}) {
+  const safeEvents = Array.isArray(events) ? events : [];
+  const today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())).toISOString().slice(0, 10);
+  const dateLabel = (value) => {
+    const day = toEventIsoDay(value);
+    return day ? `${day.slice(5, 7)}/${day.slice(8, 10)}` : 'TBA';
+  };
+  const wishes = safeEvents.filter((event) => (event.category === 'wish' || /wish|banner/i.test(String(event.name || '')))
+      && !/epitome invocation|chronicled wish/i.test(String(event.name || '')))
+    .sort((a, b) => String(a.start).localeCompare(String(b.start)));
+  const activeWish = wishes.find((event) => event.start <= today && event.end >= today);
+  const nextWish = wishes.find((event) => event.start > today);
+  const selectedWish = activeWish || nextWish;
+  const chronicledWishes = safeEvents.filter((event) => /chronicled wish/i.test(String(event.name || '')))
+    .sort((a, b) => String(a.start).localeCompare(String(b.start)));
+  const activeChronicledWish = chronicledWishes.find((event) => event.start <= today && event.end >= today);
+  const nextChronicledWish = chronicledWishes.find((event) => event.start > today);
+  const chronFromEvents = activeChronicledWish || nextChronicledWish;
+  const wishTitle = escapeXml(clipText(selectedWish?.name || 'No scheduled Event Wish', 32));
+  const wishDateLine = selectedWish
+    ? `${currentVersion ? `v${currentVersion} · ` : ''}${dateLabel(selectedWish.start)}–${dateLabel(selectedWish.end)}`
+    : 'No confirmed wish schedule';
+  const wishRewardLine = escapeXml(clipText(selectedWish?.reward || 'Banner details pending', 32));
+  const nextScheduledWish = nextWish || nextChronicledWish;
+  const nextWishLine = escapeXml(clipText(nextScheduledWish
+    ? `Next: ${nextScheduledWish.name}`
+    : (nextVersion && nextVersion !== 'TBA' ? `Next patch: ${nextVersion}` : 'Next schedule TBA'), 34));
+  const chronTitle = escapeXml(clipText(chronFromEvents?.name || 'No Chronicled Wish scheduled', 38));
+  const chronDates = chronFromEvents ? `${dateLabel(chronFromEvents.start)} -> ${dateLabel(chronFromEvents.end)}` : 'Dates TBA';
+  const isWishLive = Boolean(activeWish || activeChronicledWish);
+  const badgeTxt = isWishLive ? 'LIVE NOW' : (nextWish || nextChronicledWish ? 'NEXT CYCLE' : 'SCHEDULE TBA');
+  const badgeBg = isWishLive ? '#143c35' : '#2a2836';
+  const badgeInk = isWishLive ? '#8cf4dc' : '#d8c394';
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 138" width="960" height="138" role="img" aria-label="Daily and Weekly Server Resets plus Active and Chronicled Wish Banners">
   <rect x="1" y="1" width="958" height="136" rx="12" fill="#1e273a" stroke="#8c7a5b" stroke-width="1.3"/>
@@ -1475,16 +1824,16 @@ export function buildResetsBannersSvg(events = [], now = new Date()) {
   <line x1="498" y1="45" x2="932" y2="45" stroke="#36322b" stroke-width="0.85"/>
 
   <rect x="498" y="52" width="194" height="60" rx="6" fill="#1a243a" stroke="#475878" stroke-width="0.8"/>
-  <text x="508" y="65.5" fill="#9cc6f8" font-family="${FONT_MONO}" font-size="7.9" font-weight="700">v7.2 P2 · ENDS DEC 15</text>
-  <text x="508" y="79.5" fill="#f2ece1" font-family="${FONT_SANS}" font-size="9.4" font-weight="700">Zibai (Geo) · Linnea (Geo)</text>
-  <text x="508" y="92.5" fill="#a8b8d0" font-family="${FONT_SANS}" font-size="8.0">4★: Illuga · Aino · Ningguang</text>
-  <text x="508" y="104" fill="#d8c394" font-family="${FONT_MONO}" font-size="7.6">Next: Anastasya &amp; Danica (Dec 16)</text>
+  <text x="508" y="65.5" fill="#9cc6f8" font-family="${FONT_MONO}" font-size="7.9" font-weight="700">${escapeXml(clipText(wishDateLine.toUpperCase(), 30))}</text>
+  <text x="508" y="79.5" fill="#f2ece1" font-family="${FONT_SANS}" font-size="9.4" font-weight="700">${wishTitle}</text>
+  <text x="508" y="92.5" fill="#a8b8d0" font-family="${FONT_SANS}" font-size="8.0">${wishRewardLine}</text>
+  <text x="508" y="104" fill="#d8c394" font-family="${FONT_MONO}" font-size="7.6">${nextWishLine}</text>
 
   <rect x="702" y="52" width="230" height="60" rx="6" fill="#221d24" stroke="#a68a52" stroke-width="0.9"/>
-  <text x="712" y="65.5" fill="#f3cf7a" font-family="${FONT_MONO}" font-size="7.8" font-weight="700">NATLAN CHRONICLED WISH · 1 FATE PT</text>
+  <text x="712" y="65.5" fill="#f3cf7a" font-family="${FONT_MONO}" font-size="7.8" font-weight="700">CHRONICLED WISH</text>
   <text x="712" y="79.5" fill="#f8efe0" font-family="${FONT_SANS}" font-size="8.8" font-weight="700">${chronTitle}</text>
-  <text x="712" y="92.5" fill="#e0d0b4" font-family="${FONT_SANS}" font-size="7.9">Varesa · Chasca · Xilonen · Mualani · Kinich</text>
-  <text x="712" y="104" fill="#9eb0cb" font-family="${FONT_MONO}" font-size="7.4">${escapeXml(chronDates)} · +5 Sig Weapons</text>
+  <text x="712" y="92.5" fill="#e0d0b4" font-family="${FONT_SANS}" font-size="7.9">Synced event window</text>
+  <text x="712" y="104" fill="#9eb0cb" font-family="${FONT_MONO}" font-size="7.4">${escapeXml(chronDates)}</text>
 </svg>
 `;
 }
@@ -1766,16 +2115,158 @@ function readConfigString(html, key) {
   try { return m[1] === '"' ? JSON.parse(`"${m[2]}"`) : m[2]; } catch { return m[2]; }
 }
 
+function readConfigCodes(html) {
+  const start = html.indexOf(CODES_START);
+  const end = html.indexOf(CODES_END, start);
+  if (start < 0 || end < 0) return [];
+  const section = html.slice(start, end);
+  const codes = [];
+  const pattern = /\bcode:\s*"([A-Z0-9]{6,24})"/g;
+  let match;
+  while ((match = pattern.exec(section)) !== null) codes.push(match[1]);
+  return codes;
+}
+
+function preserveCodeDatesWhenUnchanged(html, data, now = new Date()) {
+  const incoming = (data?.livestreamCodes || []).map((item) => String(item?.code || '').toUpperCase()).sort();
+  const existing = readConfigCodes(html).sort();
+  if (!incoming.length || incoming.length !== existing.length || incoming.some((code, index) => code !== existing[index])) return data;
+  if (!data.codesExpiresISO) {
+    const previousExpiry = readConfigString(html, 'codesExpiresISO');
+    const expiryMs = Date.parse(previousExpiry);
+    if (Number.isFinite(expiryMs) && expiryMs > now.getTime()) data.codesExpiresISO = previousExpiry;
+  }
+  if (!data.codesAiredISO) {
+    const previousAired = readConfigString(html, 'codesAiredISO');
+    const airedMs = Date.parse(previousAired);
+    if (Number.isFinite(airedMs) && airedMs <= now.getTime() && now.getTime() - airedMs <= 14 * 86400000) data.codesAiredISO = previousAired;
+  }
+  return data;
+}
+
+function configSegment(html) {
+  const start = html.indexOf('const CONFIG = {');
+  const end = html.indexOf(ENKA_START, start);
+  return start >= 0 && end > start ? { start, end, text: html.slice(start, end) } : null;
+}
+
+function replaceConfigString(html, key, value) {
+  const config = configSegment(html);
+  if (!config) return html;
+  const propertyIndex = config.text.indexOf(`${key}:`);
+  if (propertyIndex < 0) return html;
+  const newline = String.fromCharCode(10);
+  const lineStart = config.text.lastIndexOf(newline, propertyIndex) + 1;
+  const nextNewline = config.text.indexOf(newline, propertyIndex);
+  const lineEnd = nextNewline < 0 ? config.text.length : nextNewline;
+  const line = config.text.slice(lineStart, lineEnd);
+  const colon = line.indexOf(':');
+  if (colon < 0) return html;
+  const comma = line.trimEnd().endsWith(',') ? ',' : '';
+  const replacement = `${line.slice(0, colon + 1)} ${JSON.stringify(String(value ?? ''))}${comma}`;
+  const nextConfig = config.text.slice(0, lineStart) + replacement + config.text.slice(lineEnd);
+  return html.slice(0, config.start) + nextConfig + html.slice(config.end);
+}
+
+function replaceConfigArray(html, key, values) {
+  const config = configSegment(html);
+  if (!config) return html;
+  const property = `${key}:`;
+  const propertyIndex = config.text.indexOf(property);
+  if (propertyIndex < 0) return html;
+  const open = config.text.indexOf('[', propertyIndex + property.length);
+  const close = config.text.indexOf('],', open);
+  if (open < 0 || close < 0) return html;
+  const newline = String.fromCharCode(10);
+  const lineStart = config.text.lastIndexOf(newline, propertyIndex) + 1;
+  const replacement = `${config.text.slice(lineStart, propertyIndex)}${key}: ${JSON.stringify(values)},`;
+  const nextConfig = config.text.slice(0, lineStart) + replacement + config.text.slice(close + 2);
+  return html.slice(0, config.start) + nextConfig + html.slice(config.end);
+}
+
+function comparePatchVersions(a, b) {
+  const parse = (value) => {
+    const parts = String(value || '').split('.');
+    if (parts.length !== 2 || parts.some((part) => !/^[0-9]+$/.test(part))) return null;
+    return parts.map(Number);
+  };
+  const left = parse(a);
+  const right = parse(b);
+  if (!left) return right ? -1 : 0;
+  if (!right) return 1;
+  return left[0] - right[0] || left[1] - right[1];
+}
+
+export function syncVersionMetadata(html, banner, now = new Date()) {
+  // Version fields are security/release-sensitive; only an explicitly marked official announcement may update them.
+  if (banner?.authoritative !== true) return { html, updated: false };
+  const version = String(banner?.bannerVersion || '').trim();
+  const releaseDate = String(banner?.versionReleaseDate || '').trim();
+  if (version.split('.').length !== 2 || version.split('.').some((part) => !/^[0-9]+$/.test(part))
+    || !/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/.test(releaseDate)) {
+    return { html, updated: false };
+  }
+  const releaseMs = Date.parse(`${releaseDate}T00:00:00Z`);
+  const releaseDay = new Date(releaseMs);
+  if (!Number.isFinite(releaseMs) || releaseDay.toISOString().slice(0, 10) !== releaseDate) return { html, updated: false };
+  const currentVersion = readConfigString(html, 'currentVersion');
+  const nextVersion = readConfigString(html, 'nextVersion');
+  if (comparePatchVersions(version, currentVersion) <= 0) return { html, updated: false };
+
+  let next = html;
+  const utcToday = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  if (releaseMs > utcToday) {
+    next = replaceConfigString(next, 'nextVersion', version);
+    next = replaceConfigString(next, 'nextVersionDate', releaseDate);
+    if (nextVersion !== version) {
+      next = replaceConfigString(next, 'nextVersionName', `Version ${version} — Details pending`);
+      next = replaceConfigArray(next, 'nextVersionNotes', []);
+    }
+  } else if (utcToday >= releaseMs && nextVersion === version) {
+    const nextName = readConfigString(html, 'nextVersionName');
+    next = replaceConfigString(next, 'currentVersion', version);
+    next = replaceConfigString(next, 'currentVersionName', nextName.startsWith(`Version ${version}`) ? nextName : `Version ${version}`);
+    next = replaceConfigString(next, 'currentVersionDate', releaseDate);
+    next = replaceConfigArray(next, 'currentVersionNotes', []);
+    next = replaceConfigString(next, 'nextVersion', 'TBA');
+    next = replaceConfigString(next, 'nextVersionName', 'Next version not announced');
+    next = replaceConfigString(next, 'nextVersionDate', '');
+    next = replaceConfigArray(next, 'nextVersionNotes', []);
+  }
+  return { html: next, updated: next !== html };
+}
+
+export function readVersionEvents(html) {
+  const start = html.indexOf(EVENTS_START);
+  const end = html.indexOf(EVENTS_END, start);
+  if (start < 0 || end < 0) return null;
+  const section = html.slice(start, end);
+  const property = section.indexOf('versionEvents:');
+  const open = section.indexOf('[', property);
+  const close = section.lastIndexOf(']');
+  if (property < 0 || open < 0 || close < open) return null;
+  try {
+    const events = JSON.parse(section.slice(open, close + 1));
+    return Array.isArray(events) && events.every((event) => event && typeof event.name === 'string'
+      && toEventIsoDay(event.start) && toEventIsoDay(event.end)) ? events : null;
+  } catch {
+    return null;
+  }
+}
+
 // ── Network loaders ──
-function parseArgs(argv) {
+export function parseArgs(argv) {
   const opts = {
     uid: '', dryRun: false, force: false,
+    skipEnka: false, skipEvents: false,
     skipBanner: false, skipMaintenance: false, skipCodes: false,
     mockFile: '', bannerMockFile: '', maintMockFile: '', codesMockFile: ''
   };
   for (const arg of argv) {
     if (arg === '--dry-run') opts.dryRun = true;
     else if (arg === '--force') opts.force = true;
+    else if (arg === '--skip-enka') opts.skipEnka = true;
+    else if (arg === '--skip-events') opts.skipEvents = true;
     else if (arg === '--skip-banner') opts.skipBanner = true;
     else if (arg === '--skip-maintenance') opts.skipMaintenance = true;
     else if (arg === '--skip-codes') opts.skipCodes = true;
@@ -1788,25 +2279,150 @@ function parseArgs(argv) {
   return opts;
 }
 
-async function fetchJsonSafe(url) {
+function waitForRetry(ms) {
+  return ms > 0 ? new Promise((resolve) => setTimeout(resolve, ms)) : Promise.resolve();
+}
+
+function retryDelay(response, attempt, baseMs) {
+  const header = response?.headers?.get?.('retry-after');
+  const seconds = Number(header);
+  const retryAfterMs = Number.isFinite(seconds) && seconds > 0
+    ? seconds * 1000
+    : (header && Number.isFinite(Date.parse(header)) ? Math.max(0, Date.parse(header) - Date.now()) : 0);
+  return Math.min(5000, Math.max(baseMs * (2 ** (attempt - 1)), retryAfterMs));
+}
+
+export async function fetchFirstValidated(providers, {
+  fetchImpl = globalThis.fetch,
+  maxAttempts = MAX_FETCH_ATTEMPTS,
+  timeoutMs = TIMEOUT_MS,
+  retryDelayMs = RETRY_BASE_MS,
+  wait = waitForRetry
+} = {}) {
+  const history = [];
+  const defaultAttempts = Math.max(1, Math.min(4, Math.floor(Number(maxAttempts) || MAX_FETCH_ATTEMPTS)));
+  for (const provider of providers || []) {
+    if (!provider?.url || typeof fetchImpl !== 'function') continue;
+    const requestedAttempts = Number(provider.maxAttempts);
+    const attempts = Number.isFinite(requestedAttempts) && requestedAttempts > 0
+      ? Math.max(1, Math.min(4, Math.floor(requestedAttempts)))
+      : defaultAttempts;
+    for (let attempt = 1; attempt <= attempts; attempt += 1) {
+      let response = null;
+      try {
+        const format = provider.format || 'text';
+        const headers = {
+          'User-Agent': USER_AGENT,
+          Accept: format === 'json' ? 'application/json' : 'text/html,application/xhtml+xml',
+          ...(provider.headers || {})
+        };
+        response = await fetchImpl(provider.url, {
+          headers,
+          signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout
+            ? AbortSignal.timeout(timeoutMs)
+            : undefined
+        });
+        if (!response?.ok) {
+          const status = Number(response?.status) || 0;
+          const transient = status === 408 || status === 424 || status === 425 || status === 429 || status >= 500 || status === 0;
+          history.push({ provider: provider.name || provider.url, url: provider.url, attempt, status, valid: false });
+          if (transient && attempt < attempts) {
+            await wait(retryDelay(response, attempt, retryDelayMs));
+            continue;
+          }
+          break;
+        }
+        const requestedLimit = Number(provider.maxBytes);
+        const maxBytes = Number.isFinite(requestedLimit) && requestedLimit > 0
+          ? Math.min(MAX_RESPONSE_BYTES, Math.floor(requestedLimit))
+          : MAX_RESPONSE_BYTES;
+        const declaredBytes = Number(response?.headers?.get?.('content-length'));
+        if (Number.isFinite(declaredBytes) && declaredBytes > maxBytes) {
+          throw new Error(`response body exceeds ${maxBytes}-byte limit`);
+        }
+        const body = await response.text();
+        if (Buffer.byteLength(String(body || ''), 'utf8') > maxBytes) {
+          throw new Error(`response body exceeds ${maxBytes}-byte limit`);
+        }
+        if (!String(body || '').trim()) throw new Error('empty response body');
+        const payload = format === 'json' ? JSON.parse(body) : body;
+        const value = provider.parse ? await provider.parse(payload, body) : payload;
+        const valid = provider.validate ? await provider.validate(value, payload) : value !== null && value !== undefined;
+        if (!valid) throw new Error('payload failed schema validation');
+        history.push({ provider: provider.name || provider.url, url: provider.url, attempt, status: response.status, valid: true });
+        return { source: provider.name || provider.url, url: provider.url, value, payload, attempts: history };
+      } catch (error) {
+        history.push({
+          provider: provider.name || provider.url,
+          url: provider.url,
+          attempt,
+          status: Number(response?.status) || 0,
+          valid: false,
+          error: String(error?.message || error)
+        });
+        if (attempt < attempts) await wait(retryDelay(response, attempt, retryDelayMs));
+      }
+    }
+  }
+  return { source: '', url: '', value: null, payload: null, attempts: history };
+}
+
+export function decodeGithubContentsPayload(payload) {
+  if (payload?.encoding !== 'base64' || typeof payload.content !== 'string') return payload;
   try {
-    const res = await fetch(url, {
-      headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' },
-      signal: AbortSignal.timeout(TIMEOUT_MS)
-    });
-    return res.ok ? res.json() : null;
+    const base64 = payload.content.split(String.fromCharCode(10)).join('').split(String.fromCharCode(13)).join('');
+    return JSON.parse(Buffer.from(base64, 'base64').toString('utf8'));
   } catch {
     return null;
   }
 }
 
-async function fetchHtml(url, mockFile) {
-  if (mockFile) return fs.readFile(mockFile, 'utf8');
-  const res = await fetch(url, {
-    headers: { 'User-Agent': USER_AGENT, Accept: 'text/html' },
-    signal: AbortSignal.timeout(TIMEOUT_MS)
-  });
-  return res.ok ? res.text() : null;
+export function enkaDocsFallbackProvider(url, validate) {
+  const prefix = 'https://raw.githubusercontent.com/EnkaNetwork/API-docs/';
+  if (!String(url).startsWith(prefix)) return null;
+  const parts = String(url).slice(prefix.length).split('/');
+  if (!['master', 'main'].includes(parts[0]) || parts.length < 2) return null;
+  const ref = parts.shift();
+  const relative = parts.map(encodeURIComponent).join('/');
+  return {
+    name: 'EnkaNetwork API docs via GitHub Contents API',
+    url: `https://api.github.com/repos/EnkaNetwork/API-docs/contents/${relative}?ref=${encodeURIComponent(ref)}`,
+    format: 'json',
+    headers: { Accept: 'application/vnd.github+json' },
+    parse: decodeGithubContentsPayload,
+    validate
+  };
+}
+
+async function fetchJsonSafe(url, { validate = (payload) => payload && typeof payload === 'object' && !Array.isArray(payload), fallbackProviders = [], fetchOptions = {} } = {}) {
+  const primary = { name: url, url, format: 'json', validate };
+  const providers = [primary, ...fallbackProviders];
+  const githubFallback = enkaDocsFallbackProvider(url, validate);
+  if (githubFallback && !providers.some((provider) => provider.url === githubFallback.url)) providers.push(githubFallback);
+  const result = await fetchFirstValidated(providers, fetchOptions);
+  return result.value;
+}
+
+async function fetchHtmlSource(url, mockFile, { name = url, parse, validate = (value) => value !== null && value !== undefined } = {}) {
+  if (mockFile) {
+    try {
+      const payload = await fs.readFile(mockFile, 'utf8');
+      const value = await parse(payload);
+      const valid = await validate(value, payload);
+      return valid
+        ? { source: 'mock file', url: mockFile, value, payload, attempts: [] }
+        : { source: '', url: '', value: null, payload, attempts: [{ provider: 'mock file', url: mockFile, valid: false, error: 'payload failed schema validation' }] };
+    } catch (error) {
+      return { source: '', url: '', value: null, payload: null, attempts: [{ provider: 'mock file', url: mockFile, valid: false, error: String(error?.message || error) }] };
+    }
+  }
+  return fetchFirstValidated([{ name, url, format: 'text', parse, validate }]);
+}
+
+function fetchFailureDetail(result) {
+  const last = result?.attempts?.at(-1);
+  if (!last) return 'no valid response';
+  return last.error || (last.status ? `HTTP ${last.status}` : 'request failed');
 }
 
 async function main() {
@@ -1827,79 +2443,99 @@ async function main() {
   let latestCodes = null;
 
   // ── 1. Enka.Network Profile + Full Showcase ──
-  if (!uid) {
+  if (opts.skipEnka) {
+    console.log('Enka.Network sync skipped by --skip-enka.');
+  } else if (!uid) {
     console.log('GENSHIN_UID not set — skipping Enka.Network sync.');
   } else if (!/^\d{9,10}$/.test(uid)) {
     console.error(`Invalid GENSHIN_UID format ("${uid}"). Expected 9 or 10 digits.`);
     process.exit(1);
   } else {
-    let response = null;
-    try {
-      if (opts.mockFile) {
-        response = { status: 200, data: JSON.parse(await fs.readFile(opts.mockFile, 'utf8')) };
-      } else {
-        const res = await fetch(`https://enka.network/api/uid/${encodeURIComponent(uid)}`, {
-          headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' },
-          signal: AbortSignal.timeout(TIMEOUT_MS)
-        });
-        response = (res.status === 424 || res.status === 429 || res.status >= 500)
-          ? { status: res.status, data: null, transient: true }
-          : (res.ok ? { status: 200, data: await res.json() } : { status: res.status, data: null });
+    let enkaPayload = null;
+    if (opts.mockFile) {
+      try {
+        const mockPayload = JSON.parse(await fs.readFile(opts.mockFile, 'utf8'));
+        if (isValidEnkaPayload(mockPayload)) enkaPayload = mockPayload;
+        else console.warn('Enka mock payload failed schema validation — keeping existing profile.');
+      } catch (error) {
+        console.warn(`Enka mock file could not be read (${error.message}) — keeping existing profile.`);
       }
-    } catch (err) {
-      console.warn(`Transient Enka.Network error: ${err.message}. Keeping existing profile.`);
+    } else {
+      const result = await fetchFirstValidated([{
+        name: 'Enka.Network',
+        url: `https://enka.network/api/uid/${encodeURIComponent(uid)}`,
+        format: 'json',
+        validate: isValidEnkaPayload
+      }], { timeoutMs: TIMEOUT_MS });
+      enkaPayload = result.value;
+      if (!enkaPayload) {
+        const lastAttempt = result.attempts.at(-1);
+        const detail = lastAttempt?.error || (lastAttempt?.status ? `HTTP ${lastAttempt.status}` : 'no valid response');
+        console.warn(`Enka.Network sync skipped (${detail}) — keeping existing profile.`);
+      }
     }
 
-    if (response?.transient) {
-      console.warn(`Enka.Network transient HTTP ${response.status} — keeping existing profile.`);
-    } else if (response && (response.status !== 200 || !response.data)) {
-      console.error(`Enka.Network returned HTTP ${response.status} for UID ${uid}.`);
-      process.exit(1);
-    } else if (response?.data) {
+    if (enkaPayload) {
       const prevCard = readConfigString(html, 'genshinNamecardUrl');
       let resolvedCard = '';
-      if (!opts.mockFile && response.data?.playerInfo?.nameCardId) {
-        const ncMap = await fetchJsonSafe(NAMECARDS_URL);
-        const icon = ncMap?.[String(response.data.playerInfo.nameCardId)]?.icon;
+      if (!opts.mockFile && enkaPayload?.playerInfo?.nameCardId) {
+        const ncMap = await fetchJsonSafe(NAMECARDS_URL, { validate: (payload) => payload && typeof payload === 'object' && !Array.isArray(payload) });
+        const icon = ncMap?.[String(enkaPayload.playerInfo.nameCardId)]?.icon;
         if (typeof icon === 'string' && /^[A-Za-z0-9_]+$/.test(icon)) {
           resolvedCard = `https://enka.network/ui/${icon}.png`;
         }
       }
-      const stats = normalizePlayerInfo(uid, response.data, { namecardUrl: resolvedCard || prevCard, syncedAt: now.toISOString() });
+      const stats = normalizePlayerInfo(uid, enkaPayload, { namecardUrl: resolvedCard || prevCard, syncedAt: now.toISOString() });
       latestStats = stats;
-      const r = replaceEnkaBlock(html, stats, { force: opts.force });
       console.log(`Enka OK: ${stats.genshinNickname} (${stats.genshinRegion}) AR ${stats.genshinAR} · WL ${stats.genshinWorldLevel} · Ach ${stats.genshinAchievements}`);
-      if (r.updated) { html = r.html; changed.push('index.html:ENKA'); }
+      if (hasMarkerPair(html, ENKA_START, ENKA_END)) {
+        const r = replaceEnkaBlock(html, stats, { force: opts.force });
+        if (r.updated) { html = r.html; changed.push('index.html:ENKA'); }
+      } else {
+        console.warn('Enka profile markers are missing — leaving the saved profile untouched.');
+      }
 
-      if (Array.isArray(response.data.avatarInfoList) && response.data.avatarInfoList.length && html.includes(SHOWCASE_START)) {
-        const [avatarsMeta, locs] = opts.mockFile
-          ? [{}, {}]
-          : await Promise.all([fetchJsonSafe(AVATARS_URL), fetchJsonSafe(LOCS_URL)]);
-        const normalized = normalizeShowcaseAvatars(response.data, avatarsMeta || {}, locs?.en || {});
-        if (normalized.length) {
-          latestShowcase = normalized;
-          const hr = archivePreviousBuildsBlock(html, normalized, { force: opts.force });
-          if (hr.updated) { html = hr.html; changed.push('index.html:BUILD_HISTORY'); }
-          const sr = replaceShowcaseBlock(html, normalized, { force: opts.force });
-          if (sr.updated) { html = sr.html; changed.push('index.html:SHOWCASE'); }
+      if (Array.isArray(enkaPayload.avatarInfoList) && enkaPayload.avatarInfoList.length
+        && hasMarkerPair(html, SHOWCASE_START, SHOWCASE_END)) {
+        try {
+          const [avatarsMeta, locs] = opts.mockFile
+            ? [{}, {}]
+            : await Promise.all([
+                fetchJsonSafe(AVATARS_URL, { validate: (payload) => payload && typeof payload === 'object' && !Array.isArray(payload) }),
+                fetchJsonSafe(LOCS_URL, { validate: (payload) => payload && typeof payload === 'object' && !Array.isArray(payload) })
+              ]);
+          const normalized = normalizeShowcaseAvatars(enkaPayload, avatarsMeta || {}, locs?.en || {});
+          if (normalized.length) {
+            latestShowcase = normalized;
+            const hr = archivePreviousBuildsBlock(html, normalized, { force: opts.force });
+            if (hr.updated) { html = hr.html; changed.push('index.html:BUILD_HISTORY'); }
+            const sr = replaceShowcaseBlock(html, normalized, { force: opts.force });
+            if (sr.updated) { html = sr.html; changed.push('index.html:SHOWCASE'); }
+          }
+        } catch (error) {
+          console.warn(`Showcase sync skipped (${error.message}) — keeping saved showcase.`);
         }
       }
     }
   }
 
   // ── 1b. Akasha.cv Leaderboard Rankings (prefer Enka-linked alias e.g. loxd_psy, fall back to numeric UID) ──
-  if (!opts.skipEnka && !opts.mockFile && html.includes(AKASHA_START)) {
+  if (!opts.skipEnka && !opts.mockFile && hasMarkerPair(html, AKASHA_START, AKASHA_END)) {
     const akProfile = (process.env.AKASHA_PROFILE || readConfigString(html, 'akashaProfile') || uid).trim();
     const candidates = akProfile && akProfile !== uid ? [akProfile, uid] : [uid];
     for (const target of candidates) {
       try {
-        const akData = await fetchJsonSafe(`${AKASHA_API_BASE}/${encodeURIComponent(target)}`);
+        const akData = await fetchJsonSafe(`${AKASHA_API_BASE}/${encodeURIComponent(target)}`, {
+          validate: (payload) => Array.isArray(payload?.data)
+        });
         const rankings = normalizeAkashaRankings(akData);
         if (rankings.length) {
           latestAkasha = rankings;
-          const ar = replaceAkashaBlock(html, rankings, { force: opts.force });
           console.log(`Akasha OK (${target}): ${rankings.length} ranked builds (best: ${rankings[0].name} Top ${rankings[0].topPct}%)`);
-          if (ar.updated) { html = ar.html; changed.push('index.html:AKASHA'); }
+          if (hasMarkerPair(html, AKASHA_START, AKASHA_END)) {
+            const ar = replaceAkashaBlock(html, rankings, { force: opts.force });
+            if (ar.updated) { html = ar.html; changed.push('index.html:AKASHA'); }
+          }
           break;
         }
       } catch (err) {
@@ -1910,67 +2546,97 @@ async function main() {
 
   // ── 2. Banner Countdown ──
   if (!opts.skipBanner) {
-    try {
-      const bHtml = await fetchHtml(GENGAMER_BANNER_URL, opts.bannerMockFile);
-      if (bHtml) {
-        const parsed = parseGengamerBannerHtml(bHtml, now);
-        if (parsed && parsed.bannerTimesISO.america) {
-          latestBanner = parsed;
-          const r = replaceBannerBlock(html, parsed, { force: opts.force });
-          console.log(`Banner OK: "${parsed.bannerTitle}" (${parsed.bannerSubtitle || '—'}) -> NA ${parsed.bannerTimesISO.america}`);
-          if (r.updated) { html = r.html; changed.push('index.html:BANNER'); }
-        }
+    const result = await fetchHtmlSource(GENGAMER_BANNER_URL, opts.bannerMockFile, {
+      name: 'Gengamer banner countdown',
+      parse: (payload) => parseGengamerBannerHtml(payload, now),
+      validate: (value) => isValidBannerData(value, now)
+    });
+    const parsed = result.value;
+    if (parsed) {
+      latestBanner = parsed;
+      console.log(`Banner OK: "${parsed.bannerTitle}" (${parsed.bannerSubtitle || '—'}) -> NA ${parsed.bannerTimesISO.america} via ${result.source}`);
+      if (hasMarkerPair(html, BANNER_START, BANNER_END)) {
+        const r = replaceBannerBlock(html, parsed, { force: opts.force });
+        if (r.updated) { html = r.html; changed.push('index.html:BANNER'); }
+      } else {
+        console.warn('Banner markers are missing — leaving saved banner data untouched.');
       }
-    } catch (err) {
-      console.warn(`Banner sync skipped (${err.message}).`);
+      // Version metadata is intentionally not changed from this community countdown feed.
+    } else {
+      console.warn(`Banner sync skipped (${fetchFailureDetail(result)}) — keeping saved banner data.`);
     }
   }
 
   // ── 3. Maintenance Countdown ──
   if (!opts.skipMaintenance) {
-    try {
-      const mHtml = await fetchHtml(GENGAMER_MAINT_URL, opts.maintMockFile);
-      if (mHtml) {
-        const parsed = parseGengamerMaintenanceHtml(mHtml, now);
-        if (parsed && parsed.maintenanceStartISO) {
-          latestMaint = parsed;
-          if (html.includes(MAINT_START)) {
-            const mr = replaceMaintenanceBlock(html, parsed, { force: opts.force });
-            console.log(`Maintenance OK: "${parsed.maintenanceTitle}" -> ${parsed.maintenanceStartISO} (${parsed.maintenanceRewards})`);
-            if (mr.updated) { html = mr.html; changed.push('index.html:MAINTENANCE'); }
-          }
-        }
+    const result = await fetchHtmlSource(GENGAMER_MAINT_URL, opts.maintMockFile, {
+      name: 'Gengamer maintenance countdown',
+      parse: (payload) => parseGengamerMaintenanceHtml(payload, now),
+      validate: (value) => isValidMaintenanceData(value, now)
+    });
+    const parsed = result.value;
+    if (parsed) {
+      latestMaint = parsed;
+      if (hasMarkerPair(html, MAINT_START, MAINT_END)) {
+        const mr = replaceMaintenanceBlock(html, parsed, { force: opts.force });
+        console.log(`Maintenance OK: "${parsed.maintenanceTitle}" -> ${parsed.maintenanceStartISO} (${parsed.maintenanceRewards}) via ${result.source}`);
+        if (mr.updated) { html = mr.html; changed.push('index.html:MAINTENANCE'); }
       }
-    } catch (err) {
-      console.warn(`Maintenance sync skipped (${err.message}).`);
+    } else {
+      console.warn(`Maintenance sync skipped (${fetchFailureDetail(result)}) — keeping saved maintenance data.`);
     }
   }
 
   // ── 4. Livestream Countdown & Redemption Codes ──
   if (!opts.skipCodes) {
-    try {
-      const lHtml = await fetchHtml(GENGAMER_LIVESTREAM_URL, opts.codesMockFile);
-      if (lHtml) {
-        const parsed = parseGengamerHtml(lHtml, now);
-        if (parsed) {
-          if (parsed.livestreamISO) {
-            latestLivestream = parsed;
-            const lr = replaceLivestreamBlock(html, parsed, { force: opts.force });
-            console.log(`Livestream OK: "${parsed.livestreamLabel}" -> ${parsed.livestreamISO}`);
-            if (lr.updated) { html = lr.html; changed.push('index.html:LIVESTREAM'); }
-          }
-          if (parsed.livestreamCodes.length) {
-            if (!parsed.codesExpiresISO) parsed.codesExpiresISO = readConfigString(html, 'codesExpiresISO');
-            if (!parsed.codesAiredISO) parsed.codesAiredISO = readConfigString(html, 'codesAiredISO');
-            latestCodes = parsed;
-            const cr = replaceCodesBlock(html, parsed, { force: opts.force });
-            console.log(`Codes OK: ${parsed.livestreamCodes.map((c) => c.code).join(', ')}`);
-            if (cr.updated) { html = cr.html; changed.push('index.html:CODES'); }
-          }
+    const result = await fetchHtmlSource(GENGAMER_LIVESTREAM_URL, opts.codesMockFile, {
+      name: 'Gengamer livestream and codes',
+      parse: (payload) => parseGengamerHtml(payload, now),
+      validate: (value) => isValidLivestreamData(value, now)
+    });
+    const parsed = result.value;
+    if (parsed) {
+      if (isValidLivestreamDate(parsed, now)) {
+        latestLivestream = parsed;
+        console.log(`Livestream OK: "${parsed.livestreamLabel}" -> ${parsed.livestreamISO} via ${result.source}`);
+        if (hasMarkerPair(html, LIVESTREAM_START, LIVESTREAM_END)) {
+          const lr = replaceLivestreamBlock(html, parsed, { force: opts.force });
+          if (lr.updated) { html = lr.html; changed.push('index.html:LIVESTREAM'); }
         }
       }
-    } catch (err) {
-      console.warn(`Livestream/codes sync skipped (${err.message}).`);
+      if (isValidCodesData(parsed, now)) {
+        const codeData = preserveCodeDatesWhenUnchanged(html, { ...parsed, livestreamCodes: parsed.livestreamCodes.map((item) => ({ ...item })) }, now);
+        latestCodes = codeData;
+        console.log(`Codes OK: ${codeData.livestreamCodes.map((item) => item.code).join(', ')} via ${result.source}`);
+        if (hasMarkerPair(html, CODES_START, CODES_END)) {
+          const cr = replaceCodesBlock(html, codeData, { force: opts.force });
+          if (cr.updated) { html = cr.html; changed.push('index.html:CODES'); }
+        }
+      }
+    } else {
+      console.warn(`Livestream/codes sync skipped (${fetchFailureDetail(result)}) — keeping saved timer and codes.`);
+    }
+
+    // Community-maintained codes are a fallback only; their calendar data never drives version metadata.
+    if (!latestCodes && !opts.codesMockFile) {
+      const codeResult = await fetchFirstValidated([{
+        name: 'Ennead active codes (community fallback)',
+        url: ENNEAD_CODES_URL,
+        format: 'json',
+        parse: (payload) => normalizeEnneadCodes(payload, now),
+        validate: (value) => isValidCodesData(value, now)
+      }], { timeoutMs: TIMEOUT_MS });
+      if (codeResult.value) {
+        const codeData = preserveCodeDatesWhenUnchanged(html, codeResult.value, now);
+        latestCodes = codeData;
+        console.log(`Codes OK: ${codeData.livestreamCodes.map((item) => item.code).join(', ')} via ${codeResult.source}`);
+        if (hasMarkerPair(html, CODES_START, CODES_END)) {
+          const cr = replaceCodesBlock(html, codeData, { force: opts.force });
+          if (cr.updated) { html = cr.html; changed.push('index.html:CODES'); }
+        }
+      } else {
+        console.warn(`Codes fallback skipped (${fetchFailureDetail(codeResult)}) — keeping saved codes.`);
+      }
     }
   }
 
@@ -1990,7 +2656,7 @@ async function main() {
       changed.push('akasha-tops.svg');
     }
   }
-  if (latestBanner || latestMaint || latestLivestream) {
+  {
     const fallbackBanner = latestBanner || {
       bannerSubtitle: readConfigString(html, 'bannerSubtitle'),
       bannerTitle: readConfigString(html, 'bannerTitle'),
@@ -2012,93 +2678,101 @@ async function main() {
       livestreamISO: readConfigString(html, 'livestreamISO'),
       livestreamDurationMin: 90
     };
-    const boardSvg = buildCountdownsBoardSvg({ banner: fallbackBanner, maintenance: fallbackMaint, livestream: fallbackStream }, now);
+    const boardSvg = buildCountdownsBoardSvg({
+      banner: fallbackBanner,
+      maintenance: fallbackMaint,
+      livestream: fallbackStream,
+      currentVersion: readConfigString(html, 'currentVersion'),
+      nextVersion: readConfigString(html, 'nextVersion'),
+      nextVersionName: readConfigString(html, 'nextVersionName'),
+      nextVersionDate: readConfigString(html, 'nextVersionDate')
+    }, now);
     if (await writeSvgIfChanged('countdowns-board.svg', boardSvg, { dryRun: opts.dryRun, force: opts.force })) {
       changed.push('countdowns-board.svg');
     }
   }
   // ── 4b. Auto-sync exact Profile Views from guns.lol/loxdpsy (pure GitHub Actions) ──
   const gunsUser = String(process.env.GUNS_USERNAME || 'loxdpsy').trim();
-  if (!opts.mockFile && /^[A-Za-z0-9_.-]{2,32}$/.test(gunsUser) && html.includes('/*GUNS_VIEWS_START*/')) {
-    try {
-      const gRes = await fetch(`https://guns.lol/${encodeURIComponent(gunsUser)}`, {
-        headers: {
-          'User-Agent': `Mozilla/5.0 (compatible; loxdpsy-github-sync/1.0; +https://github.com/${process.env.GITHUB_REPOSITORY || 'loxdpsy'})`,
-          Accept: 'text/html,application/xhtml+xml'
-        },
-        signal: AbortSignal.timeout(15000)
-      });
-      if (gRes.ok) {
-        const gHtml = await gRes.text();
-        const gPatterns = [
-          /\\"views\\"\s*:\s*(\d{1,10})/i,
-          /"views"\s*:\s*(\d{1,10})/i,
-          /\\"profileViews\\"\s*:\s*(\d{1,10})/i,
-          /"profileViews"\s*:\s*(\d{1,10})/i,
-          /aria-label="Profile Views"[^>]*>\s*([\d,]{1,12})/i,
-          /([\d,]{1,12})\s*(?:<[^>]+>\s*)*Profile\s*Views/i
-        ];
-        let gViews = null;
-        for (const re of gPatterns) {
-          const m = gHtml.match(re);
-          if (m && m[1]) {
-            const n = Number(m[1].replace(/,/g, ''));
-            if (Number.isFinite(n) && n >= 0) { gViews = Math.floor(n); break; }
-          }
-        }
-        if (gViews !== null) {
-          const prevMatch = /\/\*GUNS_VIEWS_START\*\/(\d+)\/\*GUNS_VIEWS_END\*\//.exec(html);
-          const prevViews = prevMatch ? Number(prevMatch[1]) : -1;
-          const dateStr = now.toISOString().slice(0, 10);
-          const fmtViews = gViews.toLocaleString('en-US');
-          if (gViews !== prevViews || opts.force) {
-            html = html
-              .replace(/\/\*GUNS_VIEWS_START\*\/\d+\/\*GUNS_VIEWS_END\*\//, `/*GUNS_VIEWS_START*/${gViews}/*GUNS_VIEWS_END*/`)
-              .replace(/gunsViewsSyncedAt:\s*'[^']*'/, `gunsViewsSyncedAt: '${dateStr}'`)
-              .replace(/<!--GUNS_VIEWS_TEXT_START-->[^<]*<!--GUNS_VIEWS_TEXT_END-->/, `<!--GUNS_VIEWS_TEXT_START-->${fmtViews}<!--GUNS_VIEWS_TEXT_END-->`);
-            changed.push('index.html:GUNS_VIEWS');
-          }
-          console.log(`guns.lol OK: @${gunsUser} = ${gViews} views`);
-        } else {
-          console.warn('guns.lol sync skipped (views field not found in HTML).');
-        }
-      } else {
-        console.warn(`guns.lol sync skipped (HTTP ${gRes.status}).`);
+  const validGunsUser = /^[A-Za-z0-9_.-]{2,32}$/.test(gunsUser);
+  const hasValidGunsMarkers = hasGunsViewsMarkers(html);
+  if (!opts.mockFile && validGunsUser && hasValidGunsMarkers) {
+    const result = await fetchFirstValidated([{
+      name: `guns.lol @${gunsUser}`,
+      url: `https://guns.lol/${encodeURIComponent(gunsUser)}`,
+      format: 'text',
+      maxAttempts: MAX_FETCH_ATTEMPTS,
+      parse: parseGunsViews,
+      validate: isValidGunsViews,
+      headers: { Accept: 'text/html,application/xhtml+xml' }
+    }], { timeoutMs: 15000 });
+    const gViews = result.value;
+    if (isValidGunsViews(gViews)) {
+      const updatedViews = replaceGunsViews(html, gViews, now.toISOString().slice(0, 10), { force: opts.force });
+      if (updatedViews.updated) {
+        html = updatedViews.html;
+        changed.push('index.html:GUNS_VIEWS');
       }
-    } catch (err) {
-      console.warn(`guns.lol sync skipped (${err.message}).`);
+      console.log(`guns.lol OK: @${gunsUser} = ${gViews} views`);
+    } else {
+      console.warn(`guns.lol sync skipped (${fetchFailureDetail(result)}) — keeping saved view count.`);
     }
+  } else if (!opts.mockFile && validGunsUser && !hasValidGunsMarkers) {
+    console.warn('guns.lol sync skipped (view markers are incomplete) — leaving saved count untouched.');
   }
 
-  // ── 5. Auto-sync live Event Calendar from HoYoLAB Global Announcements ──
-  let latestEvents = DEFAULT_VERSION_EVENTS;
-  if (!opts.skipEvents && !opts.mockFile && html.includes(EVENTS_START)) {
-    try {
-      const existingRaw = html.slice(html.indexOf(EVENTS_START), html.indexOf(EVENTS_END));
-      let existing = DEFAULT_VERSION_EVENTS;
-      const vmMatch = /versionEvents:\s*(\[[\s\S]*\])/.exec(existingRaw);
-      if (vmMatch) {
-        try { existing = JSON.parse(vmMatch[1]); } catch { existing = DEFAULT_VERSION_EVENTS; }
+  // ── 6. Auto-sync event entries: official HoYoLAB first, community mirror as failover.
+  // The fallback only merges event rows; it never changes current/next version metadata. ──
+  let latestEvents = readVersionEvents(html) || DEFAULT_VERSION_EVENTS;
+  let latestEventSource = readConfigString(html, 'eventsSource') || 'Saved calendar data';
+  if (!opts.skipEvents && !opts.mockFile && hasMarkerPair(html, EVENTS_START, EVENTS_END)) {
+    const existing = latestEvents;
+    const eventResult = await fetchFirstValidated([
+      {
+        name: 'HoYoLAB Global announcements',
+        url: HOYOLAB_ANN_URL,
+        format: 'json',
+        validate: hasValidHoyolabEvents
+      },
+      {
+        name: 'Ennead calendar (community fallback)',
+        url: ENNEAD_CALENDAR_URL,
+        format: 'json',
+        validate: hasValidEnneadCalendar
       }
-      const annData = await fetchJsonSafe(HOYOLAB_ANN_URL);
-      const merged = normalizeHoyolabEvents(annData, existing);
+    ], { timeoutMs: TIMEOUT_MS });
+    if (eventResult.value) {
+      const fromHoyolab = eventResult.source === 'HoYoLAB Global announcements';
+      const merged = fromHoyolab
+        ? normalizeHoyolabEvents(eventResult.value, existing)
+        : normalizeEnneadEvents(eventResult.value, existing);
       if (merged.length) {
         latestEvents = merged;
-        const er = replaceEventsBlock(html, merged, { now, force: opts.force });
-        console.log(`Events OK: ${merged.length} calendar entries synced`);
+        latestEventSource = eventResult.source;
+        const er = replaceEventsBlock(html, merged, { now, source: latestEventSource, force: opts.force });
+        console.log(`Events OK: ${merged.length} calendar entries via ${latestEventSource}`);
         if (er.updated) { html = er.html; changed.push('index.html:EVENTS'); }
+      } else {
+        console.warn(`Events sync skipped (${eventResult.source} returned no usable entries) — keeping saved calendar data.`);
       }
-    } catch (err) {
-      console.warn(`Events sync skipped (${err.message}).`);
+    } else {
+      console.warn(`Events sync skipped (${fetchFailureDetail(eventResult)}) — keeping saved calendar data.`);
     }
+  } else if (!opts.skipEvents && !opts.mockFile && !hasMarkerPair(html, EVENTS_START, EVENTS_END)) {
+    console.warn('Event markers are missing — keeping saved calendar data.');
   }
 
-  if (await writeSvgIfChanged('event-calendar.svg', buildEventCalendarSvg(latestEvents, now), { dryRun: opts.dryRun, force: opts.force })) {
+  const currentVersion = readConfigString(html, 'currentVersion');
+  const nextVersion = readConfigString(html, 'nextVersion');
+  const nextVersionName = readConfigString(html, 'nextVersionName');
+  const nextVersionDate = readConfigString(html, 'nextVersionDate');
+  const eventVersion = nextVersion && nextVersion !== 'TBA' ? nextVersion : currentVersion;
+  if (await writeSvgIfChanged('event-calendar.svg', buildEventCalendarSvg(latestEvents, now, { version: eventVersion, source: latestEventSource }), { dryRun: opts.dryRun, force: opts.force })) {
     changed.push('event-calendar.svg');
   }
-  if (await writeSvgIfChanged('resets-banners.svg', buildResetsBannersSvg(latestEvents, now), { dryRun: opts.dryRun, force: opts.force })) {
+  if (await writeSvgIfChanged('resets-banners.svg', buildResetsBannersSvg(latestEvents, now, { currentVersion, nextVersion }), { dryRun: opts.dryRun, force: opts.force })) {
     changed.push('resets-banners.svg');
   }
+
   if (latestCodes) {
     const expMs = latestCodes.codesExpiresISO ? new Date(latestCodes.codesExpiresISO).getTime() : NaN;
     const cList = (latestCodes.livestreamCodes || []).slice(0, 6);
