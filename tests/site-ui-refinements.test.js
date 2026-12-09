@@ -8,6 +8,8 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const refinements = fs.readFileSync(path.join(root, 'css', 'ui-refinements.css'), 'utf8');
 const baseCss = fs.readFileSync(path.join(root, 'css', 'base.css'), 'utf8');
 const genshinCss = fs.readFileSync(path.join(root, 'css', 'genshin.css'), 'utf8');
+const pagesCss = fs.readFileSync(path.join(root, 'css', 'pages.css'), 'utf8');
+const atlasCss = fs.readFileSync(path.join(root, 'css', 'atlas-bento.css'), 'utf8');
 const fxCss = fs.readFileSync(path.join(root, 'css', 'fx.css'), 'utf8');
 const popover = fs.readFileSync(path.join(root, 'js', 'discord-activity-popover.js'), 'utf8');
 const paimonLoader = fs.readFileSync(path.join(root, 'js', 'paimon-loader.js'), 'utf8');
@@ -23,6 +25,18 @@ function cssBlock(selector) {
     if (refinements[i] === '}' && --depth === 0) return refinements.slice(open + 1, i);
   }
   assert.fail(`Unclosed CSS theme rule: ${selector}`);
+}
+
+function cssLastBlock(selector) {
+  const start = refinements.lastIndexOf(selector + ' {');
+  assert.notEqual(start, -1, `Missing final CSS rule: ${selector}`);
+  const open = refinements.indexOf('{', start);
+  let depth = 0;
+  for (let i = open; i < refinements.length; i += 1) {
+    if (refinements[i] === '{') depth += 1;
+    if (refinements[i] === '}' && --depth === 0) return refinements.slice(open + 1, i);
+  }
+  assert.fail(`Unclosed final CSS rule: ${selector}`);
 }
 
 function cssToken(block, name) {
@@ -203,6 +217,61 @@ test('Discord dialog follows each page theme, keeps readable contrast, and prese
   assert.doesNotMatch(refinements, /discord-activity-open body \*[^\{]*\{\s*cursor: auto !important/);
 });
 
+test('shared reading colors, footer controls, and Etherealmber labels stay accessible across both themes', () => {
+  const palettes = {
+    'Genshin Night': cssLastBlock('html[data-page="genshin"]'),
+    'Genshin Dawn': cssLastBlock('html[data-page="genshin"][data-theme="dawn"]'),
+    'Skirk Void': cssLastBlock('html[data-page="skirk"]'),
+    'Skirk Frost': cssLastBlock('html[data-page="skirk"][data-theme="dawn"]'),
+    'Asta Grimoire': cssLastBlock('html[data-page="asta"]'),
+    'Asta Manga': cssLastBlock('html[data-page="asta"][data-theme="dawn"]'),
+    'Don Garage': cssLastBlock('html[data-page="dontoliver"]:not([data-theme="dawn"])'),
+    'Don Studio': cssLastBlock('html[data-page="dontoliver"][data-theme="dawn"]'),
+    'Etherealmber Noir': cssLastBlock('html[data-page="etherealmber"]'),
+    'Etherealmber Light': cssLastBlock('html[data-page="etherealmber"][data-theme="dawn"]'),
+  };
+
+  for (const [name, palette] of Object.entries(palettes)) {
+    const surface = cssToken(palette, 'footer-contrast-surface');
+    for (const token of ['footer-ink', 'footer-muted', 'footer-link', 'footer-accent', 'footer-link-hover', 'text', 'dim', 'mute', 'ink-muted', 'gold', 'gold-bright', 'sky', 'sky-hi']) {
+      const ratio = contrastRatio(cssToken(palette, token), surface);
+      assert.ok(ratio >= 4.5, `${name} ${token} contrast ${ratio.toFixed(2)}:1 must meet WCAG AA`);
+    }
+    const hoverRatio = contrastRatio(cssToken(palette, 'footer-hover-ink'), cssToken(palette, 'footer-hover-bg'));
+    const focusRatio = contrastRatio(cssToken(palette, 'ui-focus-ring'), surface);
+    const separatorRatio = contrastRatio(cssToken(palette, 'footer-separator'), surface);
+    assert.ok(hoverRatio >= 4.5, `${name} footer hover text contrast ${hoverRatio.toFixed(2)}:1 must meet WCAG AA`);
+    assert.ok(focusRatio >= 3, `${name} focus ring contrast ${focusRatio.toFixed(2)}:1 must meet WCAG 2.2 non-text contrast`);
+    assert.ok(separatorRatio >= 3, `${name} footer divider contrast ${separatorRatio.toFixed(2)}:1 must meet non-text contrast`);
+  }
+
+  const footerPaints = [
+    'background: linear-gradient(180deg, #101726 0%, #0b101c 100%) !important;',
+    'background: linear-gradient(180deg, #efe6d2 0%, #e5d8bc 100%) !important;',
+    'radial-gradient(ellipse 60% 80% at 20% 0%, rgba(126,228,255,.10), transparent 60%)',
+    'radial-gradient(ellipse 50% 70% at 85% 0%, rgba(169,154,255,.12), transparent 60%)',
+    'repeating-linear-gradient(-45deg, rgba(196,0,2,.045) 0 10px, transparent 10px 22px)',
+    'background: linear-gradient(180deg, #dfeefb 0%, #dcd9f5 100%) !important;',
+    'background: #efe7d6 !important;',
+    'background: #060607 !important;',
+    'background: #f4f4f5 !important;',
+    'background: rgba(235, 236, 232, .56) !important;',
+    'background: rgba(10, 12, 16, .92) !important;',
+  ];
+  for (const paint of footerPaints) assert.ok(pagesCss.includes(paint), `Expected actual footer paint ${paint}`);
+  assert.ok(refinements.includes('footer.footer .footer__top {\n  border-bottom-color: var(--footer-separator) !important;'));
+  assert.ok(refinements.includes('footer.footer .footer__nav a {'));
+  assert.ok(refinements.includes('footer.footer .footer__legal-btn {'));
+  assert.ok(refinements.includes('footer.footer .footer__service-pill {\n  min-height: 32px;'));
+  assert.match(html, /atlas-bento\.css\?v=97["']/);
+  assert.match(html, /ui-refinements\.css\?v=116["']/);
+  assert.ok(refinements.includes('min-height: 44px;\n    text-align: center;'));
+  assert.match(palettes['Don Garage'], /color-scheme:\s*light;/);
+  assert.match(palettes['Don Studio'], /color-scheme:\s*dark;/);
+  assert.ok(atlasCss.includes('#etherealmber .eth-stat span { margin-top: 7px; color: var(--atlas-muted); font: 700 9px/1.35'));
+  assert.ok(atlasCss.includes('#etherealmber .eth-stat span { font-size: 9px; letter-spacing: .025em; }'));
+});
+
 test('Discord presence and activity history run without the removed live card', () => {
   const history = fs.readFileSync(path.join(root, 'js', 'discord-activity-history.js'), 'utf8');
   assert.match(core, /function setupDiscordRpc\(\) \{[\s\S]*?const card = \$\('gi-rpc-card'\) \|\| \$\('discord-dialog-profile-card'\);[\s\S]*?const activityHistoryClient/);
@@ -286,14 +355,67 @@ test('custom cursor stays visible and is reparented into the Discord modal top l
   assert.match(fs.readFileSync(path.join(root, 'js', 'cursor.js'), 'utf8'), /root\.classList\.add\('gi-ptr-live'\)/);
 });
 
-test('compact desktop header retains a compact Discord launcher without clipping live activity text', () => {
+test('compact desktop header keeps the artwork and launcher but hides only the round live-status dot', () => {
   const compact = refinements.slice(refinements.lastIndexOf('/* Compact desktop topbar:'));
   assert.match(compact, /\.nav__page-tabs\s*\{[\s\S]*?width: 0 !important;[\s\S]*?max-width: 0 !important/);
   assert.match(compact, /\.burger\s*\{\s*display: none !important/);
   assert.match(compact, /\.nav__discord-btn\.has-activity\s*\{[\s\S]*?width: 34px !important;[\s\S]*?max-width: 34px !important;[\s\S]*?flex: 0 0 34px !important/);
   assert.match(compact, /\.nav__discord-btn\.has-activity \.nav__discord-activity\s*\{\s*display: none !important/);
   assert.match(compact, /\.nav__discord-dot\s*\{[\s\S]*?position: absolute !important/);
+  assert.match(compact, /is-compact:not\(\.is-peek\):not\(:hover\):not\(:focus-within\) \.nav__discord-dot\s*\{\s*display:none !important/);
+  assert.doesNotMatch(compact, /is-compact:not\(\.is-peek\):not\(:hover\):not\(:focus-within\) \.nav__discord-thumb\s*\{\s*display:none/);
   assert.match(popover, /node\.classList\.toggle\('has-activity', Boolean\(statusAndActivity\)\)/);
+});
+
+test('Discord activity art appears in the compact header and long labels marquee in the expanded header', () => {
+  const compactStyles = refinements.slice(refinements.lastIndexOf('/* Compact desktop topbar:'));
+  const previewStyles = refinements.slice(refinements.lastIndexOf('/* Recent Discord artwork'));
+  assert.ok(html.includes('<img class="nav__discord-thumb" id="nav-discord-art"'));
+  assert.ok(html.includes('<span class="nav__discord-activity-track">'));
+  assert.ok(html.includes('<span class="nav__discord-activity-copy" aria-hidden="true"></span>'));
+  assert.ok(html.includes('discord-activity-popover.js?v=110'));
+  assert.match(popover, /updateTriggerArt\(artSrc \|\| cleanHttpsUrl\(primary\.secondaryArt\)\)/);
+  assert.match(popover, /renderTriggerActivity\(activity, statusAndActivity\)/);
+  assert.match(popover, /node\.classList\.toggle\('is-marquee', label\.length >= 18\)/);
+  assert.match(previewStyles, /nav__discord-btn\.has-art \.nav__discord-thumb:not\(\[hidden\]\)\s*\{\s*display: block !important/);
+  assert.match(previewStyles, /nav__discord-activity\.is-marquee \.nav__discord-activity-track\s*\{[\s\S]*?animation: discordTopbarActivityMarquee 17s linear infinite/);
+  assert.ok(compactStyles.includes('.nav__discord-activity,'));
+  assert.ok(compactStyles.includes('display: none !important;'));
+  assert.match(previewStyles, /prefers-reduced-motion: reduce\)[\s\S]*?nav__discord-activity\.is-marquee \.nav__discord-activity-track\s*\{[\s\S]*?animation: none !important/);
+});
+
+test('expanded Discord launcher presents accessible music timing in each active page palette', () => {
+  assert.match(html, /id="nav-discord-player"[^>]*aria-hidden="true" hidden/);
+  assert.match(html, /id="nav-discord-player-track"/);
+  assert.match(popover, /function renderTriggerPlayer\(activity\)/);
+  assert.match(popover, /isMusicActivity\(activity\)/);
+  assert.match(popover, /renderTriggerPlayer\(primary\)/);
+  assert.match(popover, /music playback ' \+ timing\.elapsedText \+ ' of ' \+ timing\.totalText/);
+  assert.match(popover, /window\.setInterval\(\(\) => \{[\s\S]*?renderTriggerPlayer\(activity\)/);
+  assert.match(refinements, /\.nav__discord-player-track > span\s*\{[\s\S]*?background:var\(--activity-accent\)/);
+  assert.match(refinements, /\.nav__discord-player\s*\{[\s\S]*?color:var\(--activity-muted\)/);
+  assert.match(refinements, /@media \(max-width:768px\)[\s\S]*?\.nav__discord-btn\.has-player\s*\{[\s\S]*?grid-template-rows/);
+  assert.match(refinements, /is-compact:not\(\.is-peek\):not\(:hover\):not\(:focus-within\) \.nav__discord-player\s*\{\s*display:none !important/);
+  assert.match(refinements, /prefers-reduced-motion:reduce\)[\s\S]*?\.nav__discord-player-track > span\s*\{\s*transition:none !important/);
+});
+
+test('Skirk roadmap reflects the crowned Burst and adds account-based squad upgrades', () => {
+  assert.match(html, /aria-label="3 of 4 milestones complete"/);
+  assert.match(html, /aria-valuemax="4" aria-valuenow="3" aria-valuetext="3 of 4 complete"/);
+  assert.match(html, /3 \/ 4 Complete/);
+  assert.match(html, /width:75%/);
+  assert.match(html, /<strong>Crown Elemental Burst<\/strong>[\s\S]*?Lv\. 10 crowned/);
+  assert.match(html, /BURST &middot; CROWNED LV\. 10/);
+  assert.match(html, /2 \/ 11 \/ 10 &middot; 2 Crowns/);
+  assert.doesNotMatch(html, /Crown Burst \(9|BURST &middot; LV\. 9|Talents 2 \/ 10 \/ 9/);
+  const squadPlan = html.slice(html.indexOf('<section class="skirk-team-upgrades"'), html.indexOf('</section>', html.indexOf('<section class="skirk-team-upgrades"')));
+  assert.match(squadPlan, /Furina[\s\S]*?54\.5% CR[\s\S]*?209\.8% ER/);
+  assert.match(squadPlan, /Escoffier[\s\S]*?Raise Elemental Burst from Lv\. 8 to Lv\. 10/);
+  assert.match(squadPlan, /Vodyanitsa[\s\S]*?Burst Lv\. 7 toward Lv\. 9/);
+  assert.match(genshinCss, /html\[data-theme="dawn"\] \.skirk-team-upgrades/);
+  assert.match(genshinCss, /@media \(max-width: 520px\)[\s\S]*?\.skirk-team-upgrades__grid\{ grid-template-columns:minmax\(0,1fr\); \}/);
+  assert.match(core, /const skirk = byName\('Skirk',[\s\S]*?tQ: 10/);
+  assert.match(core, /skirk-talents-tag'\)\.textContent = 'Talents ' \+ \(sk\.talents \|\| '2 \/ 11 \/ 10'\)/);
 });
 
 test('compact topbar initializes at restored scroll and Don Toliver footer/legal contrast is improved', () => {

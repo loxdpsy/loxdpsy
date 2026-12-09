@@ -5169,7 +5169,7 @@
       };
     };
 
-    const skirk = byName('Skirk', { name: 'Skirk', element: 'Cryo', level: 90, cons: 0, tNA: 2, tE: 10, tQ: 9, scale: 'ATK', baseHp: 12417, baseAtk: 1033, hp: 20097, atk: 2029, def: 997, em: 0, cr: 50.5, cd: 263.9, er: 100, elemDmg: 61.6, artSetId: 'finale', weapId: 'chrysalis', weapRef: 1, weapon: 'Beyond the Chrysalis', burstCost: 0 });
+    const skirk = byName('Skirk', { name: 'Skirk', element: 'Cryo', level: 90, cons: 0, tNA: 2, tE: 10, tQ: 10, scale: 'ATK', baseHp: 12417, baseAtk: 1033, hp: 20097, atk: 2029, def: 997, em: 0, cr: 50.5, cd: 263.9, er: 100, elemDmg: 61.6, artSetId: 'finale', weapId: 'chrysalis', weapRef: 1, weapon: 'Beyond the Chrysalis', burstCost: 0 });
     const furina = byName('Furina', { name: 'Furina', element: 'Hydro', level: 90, cons: 1, tNA: 1, tE: 9, tQ: 10, scale: 'HP', baseHp: 15307, baseAtk: 698, hp: 39976, atk: 1116, def: 847, em: 0, cr: 54.5, cd: 154.2, er: 209.8, elemDmg: 0, artSetId: 'gt', weapId: 'favonius', weapRef: 5, weapon: 'Favonius Sword', burstCost: 60 });
     const escoffier = byName('Escoffier', { name: 'Escoffier', element: 'Cryo', level: 90, cons: 1, tNA: 1, tE: 10, tQ: 8, scale: 'ATK', baseHp: 13348, baseAtk: 801, hp: 18905, atk: 1822, def: 840, em: 40, cr: 77.7, cd: 173.6, er: 133.7, elemDmg: 46.6, artSetId: 'scroll', weapId: 'deathmatch', weapRef: 1, weapon: 'Deathmatch', burstCost: 60 });
     const vodyanitsa = byName('Vodyanitsa', { name: 'Vodyanitsa', element: 'Hydro', level: 90, cons: 0, tNA: 1, tE: 9, tQ: 7, scale: 'HP', baseHp: 14818, baseAtk: 650, hp: 62437, atk: 1078, def: 755, em: 44, cr: 28.7, cd: 50.0, er: 122.0, elemDmg: 0, artSetId: 'tenacity', weapId: 'hymn', weapRef: 1, weapon: 'Hymn of the Maelstrom', burstCost: 60 });
@@ -12177,7 +12177,7 @@
         $('skirk-lvl-badge').textContent = 'Lv. ' + (sk.level || 90) + ' · C' + (sk.constellation || 0) + ' · Friendship ' + (sk.friendship || 10);
       }
       if ($('skirk-talents-tag')) {
-        $('skirk-talents-tag').textContent = 'Talents ' + (sk.talents || '2 / 10 / 9');
+        $('skirk-talents-tag').textContent = 'Talents ' + (sk.talents || '2 / 11 / 10');
       }
       const subCv = Number(sk.critValue || 0);
       const circletBonus = (sk.artifacts || []).some((a) => a.slot === 4 && /CRIT/i.test(a.mainStat || '')) ? 62.2 : 0;
@@ -12195,7 +12195,7 @@
       if ($('skirk-rib-lvl')) $('skirk-rib-lvl').textContent = 'Lv. ' + (sk.level || 90) + ' · C' + (sk.constellation || 0) + ' · F' + (sk.friendship || 10);
       if ($('skirk-rib-crit')) $('skirk-rib-crit').textContent = crNum.toFixed(1) + '% / ' + cdNum.toFixed(1) + '%';
       if ($('skirk-rib-cv')) $('skirk-rib-cv').textContent = totalCv.toFixed(1) + ' CV';
-      const tParts = String(sk.talents || '2/10/9').split('/').map((s) => parseInt(s.trim(), 10) || 1);
+      const tParts = String(sk.talents || '2/10/10').split('/').map((s) => parseInt(s.trim(), 10) || 1);
       const crowns = tParts.filter((n) => n >= 10).length;
       if ($('skirk-rib-tal')) {
         $('skirk-rib-tal').textContent = tParts.join(' / ') + (crowns > 0 ? ' · ' + crowns + (crowns === 1 ? ' Crown' : ' Crowns') : '');

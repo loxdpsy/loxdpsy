@@ -34,8 +34,14 @@
     extras: $('discord-dialog-extras'),
     extraCount: $('discord-dialog-activity-count'),
     activities: $('discord-dialog-activities'),
-    footNote: $('discord-dialog-foot-note')
+    footNote: $('discord-dialog-foot-note'),
+    triggerPlayer: $('nav-discord-player'),
+    triggerPlayerCurrent: $('nav-discord-player-current'),
+    triggerPlayerTotal: $('nav-discord-player-total'),
+    triggerPlayerTrack: $('nav-discord-player-track'),
+    triggerPlayerFill: $('nav-discord-player-fill')
   };
+  const triggerArt = $('nav-discord-art');
   const fallbackAvatar = fields.avatar ? fields.avatar.getAttribute('src') : '';
   const PRESENCE_LABELS = {
     online: 'Online',
@@ -47,6 +53,8 @@
   let liveSnapshot = null;
   let connectionState = { mode: 'connecting', pingMs: null, lastLiveAt: 0 };
   let renderedActivityKey = '';
+  let currentTriggerArt = '';
+  let failedTriggerArt = '';
 
   function text(node, value, fallback) {
     if (node) node.textContent = value == null || value === '' ? (fallback || '') : String(value);
@@ -79,6 +87,34 @@
     } catch {
       return '';
     }
+  }
+
+  function updateTriggerArt(value) {
+    if (!triggerArt) return;
+    const safe = cleanHttpsUrl(value);
+    if (safe !== currentTriggerArt) {
+      currentTriggerArt = safe;
+      failedTriggerArt = '';
+    }
+    const visible = Boolean(safe && safe !== failedTriggerArt);
+    triggerArt.hidden = !visible;
+    if (visible) {
+      const existing = cleanHttpsUrl(triggerArt.getAttribute('src')) || cleanHttpsUrl(triggerArt.src);
+      if (existing !== safe) triggerArt.src = safe;
+    } else if (!safe) {
+      triggerArt.removeAttribute('src');
+    }
+    triggers.forEach((node) => node.classList.toggle('has-art', visible));
+  }
+
+  if (triggerArt) {
+    triggerArt.addEventListener('error', () => {
+      const failed = cleanHttpsUrl(triggerArt.currentSrc) || cleanHttpsUrl(triggerArt.src) || currentTriggerArt;
+      if (failed && currentTriggerArt && failed !== currentTriggerArt) return;
+      failedTriggerArt = currentTriggerArt || failed;
+      triggerArt.hidden = true;
+      triggers.forEach((node) => node.classList.remove('has-art'));
+    });
   }
 
   function formatStatus(raw) {
@@ -201,6 +237,49 @@
     const minutes = Math.floor((total % 3600) / 60);
     const seconds = total % 60;
     return hours ? hours + ':' + String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0') : minutes + ':' + String(seconds).padStart(2, '0');
+  }
+
+  function isMusicActivity(activity) {
+    const kind = String(activity && activity.kind || '').toLowerCase();
+    return Boolean(activity && (activity.isMusic || kind === 'spotify' || kind === 'music'));
+  }
+
+  function renderTriggerPlayer(activity) {
+    const start = Number(activity && activity.startedAt);
+    const end = Number(activity && activity.endsAt);
+    const mode = String(activity && activity.timestampMode || '');
+    const duration = end - start;
+    const supportsProgress = Boolean(
+      fields.triggerPlayer && isMusicActivity(activity) &&
+      (mode === 'range' || mode === 'progress') &&
+      Number.isFinite(start) && start > 0 && Number.isFinite(end) && duration > 0
+    );
+    if (fields.triggerPlayer) fields.triggerPlayer.hidden = !supportsProgress;
+    triggers.forEach((node) => node.classList.toggle('has-player', supportsProgress));
+    if (!supportsProgress) return null;
+
+    const elapsed = Math.min(duration, Math.max(0, Date.now() - start));
+    const percent = Math.max(0, Math.min(100, Math.round(elapsed / duration * 100)));
+    const elapsedText = formatClock(elapsed);
+    const totalText = formatClock(duration);
+    text(fields.triggerPlayerCurrent, elapsedText, '0:00');
+    text(fields.triggerPlayerTotal, totalText, '0:00');
+    if (fields.triggerPlayerFill) fields.triggerPlayerFill.style.width = percent + '%';
+    if (fields.triggerPlayerTrack) {
+      fields.triggerPlayerTrack.setAttribute('aria-valuenow', String(percent));
+      fields.triggerPlayerTrack.setAttribute('aria-valuetext', elapsedText + ' of ' + totalText);
+    }
+    return { elapsedText, totalText, percent };
+  }
+
+  function triggerAccessibleLabel(snapshot, statusAndActivity, timing) {
+    const status = formatStatus(snapshot && snapshot.status);
+    const statusLabel = PRESENCE_LABELS[status] || 'Status unavailable';
+    const accountName = String(snapshot && (snapshot.displayName || snapshot.username) || 'loxdpsy');
+    const handle = String(snapshot && snapshot.username || 'loxd_psy');
+    const activityPart = statusAndActivity ? ', ' + statusAndActivity : '';
+    const timingPart = timing ? ', music playback ' + timing.elapsedText + ' of ' + timing.totalText : '';
+    return 'Open Discord activity for ' + accountName + ' (@' + handle.replace(/^@/, '') + '): ' + statusLabel + activityPart + timingPart;
   }
 
   function renderPrimaryTiming(activity) {
@@ -361,6 +440,14 @@
     return '';
   }
 
+  function renderTriggerActivity(node, value) {
+    const label = String(value || '');
+    const copies = node.querySelectorAll ? Array.from(node.querySelectorAll('.nav__discord-activity-copy')) : [];
+    if (copies.length) copies.forEach((copy) => text(copy, label));
+    else text(node, label);
+    node.classList.toggle('is-marquee', label.length >= 18);
+  }
+
   function renderPresence(snapshot) {
     if (!snapshot) return;
     const status = formatStatus(snapshot.status);
@@ -385,9 +472,11 @@
     renderDevices(snapshot.devices);
     renderCustomStatus(snapshot.customStatus);
     renderPrimaryTiming(primary);
+    const triggerTiming = renderTriggerPlayer(primary);
 
     setAvatar(snapshot.avatar, 'Discord avatar for @' + handle.replace(/^@/, ''));
     const artSrc = cleanHttpsUrl(primary.art);
+    updateTriggerArt(artSrc || cleanHttpsUrl(primary.secondaryArt));
     if (fields.artWrap && fields.art) {
       fields.artWrap.hidden = !artSrc;
       if (artSrc) {
@@ -402,13 +491,13 @@
     triggers.forEach((node) => {
       node.setAttribute('data-presence', status);
       node.classList.toggle('has-activity', Boolean(statusAndActivity));
-      node.setAttribute('aria-label', label);
+      node.setAttribute('aria-label', triggerAccessibleLabel(snapshot, statusAndActivity, triggerTiming));
       node.setAttribute('data-tip', label);
       const dot = node.querySelector('.nav__discord-dot');
       if (dot) dot.setAttribute('data-presence', status);
       const activity = node.querySelector('.nav__discord-activity');
       if (activity) {
-        text(activity, statusAndActivity);
+        renderTriggerActivity(activity, statusAndActivity);
         activity.hidden = !statusAndActivity;
       }
     });
@@ -531,7 +620,11 @@
   window.setInterval(() => {
     if (document.hidden || !liveSnapshot) return;
     const selected = selectedActivity(liveSnapshot);
-    if (selected) renderPrimaryTiming(selected.item);
+    const activity = selected ? selected.item : null;
+    renderPrimaryTiming(activity);
+    const timing = renderTriggerPlayer(activity);
+    const activityLabel = miniActivityText(liveSnapshot, activity);
+    triggers.forEach((node) => node.setAttribute('aria-label', triggerAccessibleLabel(liveSnapshot, activityLabel, timing)));
   }, 1000);
 
   syncFromPresence();

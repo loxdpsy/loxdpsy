@@ -79,6 +79,16 @@ class MockNode extends EventTarget {
     }
     return null;
   }
+  querySelectorAll(selector) {
+    const matches = [];
+    const className = selector.startsWith('.') ? selector.slice(1) : '';
+    const visit = (node) => node.children.forEach((child) => {
+      if (className && child.classList.contains(className)) matches.push(child);
+      visit(child);
+    });
+    visit(this);
+    return matches;
+  }
   focus() { this.focused = true; }
   scrollIntoView(options) { this.scrolledIntoView = true; this.scrollOptions = options; }
   show() { this.open = true; }
@@ -88,15 +98,35 @@ class MockNode extends EventTarget {
 
 function buildHarness() {
   const ids = new Map();
+  let clockNow = Date.now();
+  class HarnessDate extends Date { static now() { return clockNow; } }
+  const intervalCallbacks = [];
+  const setTime = (value) => { clockNow = Number(value); };
   const add = (id, tag, attrs = {}) => {
     const node = new MockNode(tag, attrs);
     ids.set(id, node);
     return node;
   };
   const headerTrigger = add('discord-activity-trigger', 'button');
+  const triggerArt = add('nav-discord-art', 'img', { class: 'nav__discord-thumb', hidden: '' });
+  headerTrigger.appendChild(triggerArt);
   headerTrigger.appendChild(new MockNode('svg'));
   headerTrigger.appendChild(new MockNode('span', { class: 'nav__discord-label' }));
-  headerTrigger.appendChild(new MockNode('span', { class: 'nav__discord-activity', hidden: '' }));
+  const triggerActivity = add('nav-discord-activity', 'span', { class: 'nav__discord-activity', hidden: '' });
+  const activityTrack = new MockNode('span', { class: 'nav__discord-activity-track' });
+  activityTrack.appendChild(new MockNode('span', { class: 'nav__discord-activity-copy' }));
+  activityTrack.appendChild(new MockNode('span', { class: 'nav__discord-activity-copy', 'aria-hidden': 'true' }));
+  triggerActivity.appendChild(activityTrack);
+  headerTrigger.appendChild(triggerActivity);
+  const triggerPlayer = add('nav-discord-player', 'span', { class: 'nav__discord-player', hidden: '', 'aria-hidden': 'true' });
+  add('nav-discord-player-current', 'span');
+  const triggerPlayerTrack = add('nav-discord-player-track', 'span', { class: 'nav__discord-player-track' });
+  triggerPlayerTrack.appendChild(add('nav-discord-player-fill', 'span'));
+  add('nav-discord-player-total', 'span');
+  triggerPlayer.appendChild(ids.get('nav-discord-player-current'));
+  triggerPlayer.appendChild(triggerPlayerTrack);
+  triggerPlayer.appendChild(ids.get('nav-discord-player-total'));
+  headerTrigger.appendChild(triggerPlayer);
   headerTrigger.appendChild(new MockNode('i', { class: 'nav__discord-dot' }));
 
   const dialog = add('discord-activity-dialog', 'dialog');
@@ -141,7 +171,10 @@ function buildHarness() {
   const window = new EventTarget();
   window.CustomEvent = CustomEvent;
   window.matchMedia = () => ({ matches: true });
-  window.setInterval = () => 0;
+  window.setInterval = (callback, delay) => {
+    intervalCallbacks.push({ callback, delay });
+    return intervalCallbacks.length;
+  };
   window.requestAnimationFrame = undefined;
   window.location = { hash: '' };
   window.history = { replaceState(_state, _title, hash) { window.location.hash = hash; } };
@@ -150,6 +183,7 @@ function buildHarness() {
     window,
     document,
     URL,
+    Date: HarnessDate,
     CustomEvent,
     MutationObserver: undefined,
     setTimeout: () => 0,
@@ -157,7 +191,7 @@ function buildHarness() {
     console
   });
   vm.runInContext(source, context, { filename: 'discord-activity-popover.js' });
-  return { window, ids, headerTrigger, document };
+  return { window, ids, headerTrigger, document, intervalCallbacks, setTime };
 }
 
 test('the dialog follows the selected live activity and renders presence details safely', () => {
@@ -266,9 +300,10 @@ test('the top-bar launcher keeps the themed cursor above the modal and restores 
   assert.equal(headerTrigger.focused, true);
 });
 
-test('Lanyard snapshots render the top-bar music/game label plus complete activity details', () => {
-  const { window, ids, headerTrigger } = buildHarness();
+test('Lanyard snapshots render music timing in the expanded launcher and refresh its progress each second', () => {
+  const { window, ids, headerTrigger, intervalCallbacks, setTime } = buildHarness();
   const now = Date.now();
+  setTime(now);
   window.dispatchEvent(new CustomEvent('loxdpsy:discord-presence', {
     detail: {
       displayName: 'Haytam',
@@ -305,15 +340,76 @@ test('Lanyard snapshots render the top-bar music/game label plus complete activi
   assert.equal(ids.get('discord-dialog-activity-title').textContent, 'Midnight City');
   assert.equal(ids.get('discord-dialog-primary-progress').hidden, false);
   assert.equal(ids.get('discord-dialog-progress-track').getAttribute('aria-valuenow'), '25');
+  assert.equal(ids.get('nav-discord-player').hidden, false);
+  assert.equal(ids.get('nav-discord-player-current').textContent, '1:00');
+  assert.equal(ids.get('nav-discord-player-total').textContent, '4:00');
+  assert.equal(ids.get('nav-discord-player-fill').style.width, '25%');
+  assert.equal(headerTrigger.classList.contains('has-player'), true);
+  assert.match(headerTrigger.getAttribute('aria-label'), /music playback 1:00 of 4:00/);
   assert.equal(ids.get('discord-dialog-custom-status').hidden, false);
   assert.equal(ids.get('discord-dialog-extras').hidden, false);
   assert.equal(ids.get('discord-dialog-activities').children.length, 1);
   assert.match(ids.get('discord-dialog-activities').children[0].textContent, /Joinable/);
   assert.match(ids.get('discord-dialog-activities').children[0].textContent, /2 \/ 4 in party/);
   assert.equal(headerTrigger.getAttribute('data-presence'), 'dnd');
-  assert.match(headerTrigger.querySelector('.nav__discord-activity').textContent, /Midnight City/);
+  assert.equal(ids.get('nav-discord-art').hidden, false);
+  assert.equal(ids.get('nav-discord-art').src, 'https://cdn.example.test/album.webp');
+  assert.equal(headerTrigger.classList.contains('has-art'), true);
+  const activityPreview = headerTrigger.querySelector('.nav__discord-activity');
+  assert.match(activityPreview.textContent, /Midnight City/);
+  assert.equal(activityPreview.classList.contains('is-marquee'), true);
+  assert.deepEqual(activityPreview.querySelectorAll('.nav__discord-activity-copy').map((copy) => copy.textContent), [
+    '♫ · Midnight City · M83',
+    '♫ · Midnight City · M83'
+  ]);
+  assert.equal(activityPreview.querySelectorAll('.nav__discord-activity-copy')[1].getAttribute('aria-hidden'), 'true');
   assert.match(headerTrigger.getAttribute('aria-label'), /Midnight City/);
   assert.equal(headerTrigger.querySelector('.nav__discord-dot').getAttribute('data-presence'), 'dnd');
+  setTime(now + 10000);
+  intervalCallbacks.find((entry) => entry.delay === 1000).callback();
+  assert.equal(ids.get('nav-discord-player-current').textContent, '1:10');
+  assert.equal(ids.get('nav-discord-player-fill').style.width, '29%');
+  assert.match(headerTrigger.getAttribute('aria-label'), /music playback 1:10 of 4:00/);
+
+  window.dispatchEvent(new CustomEvent('loxdpsy:discord-presence', {
+    detail: {
+      displayName: 'Haytam', username: 'loxd_psy', avatar: 'https://cdn.example.test/avatar.webp',
+      status: 'dnd', connectionMode: 'live', pingMs: 38, lastUpdated: now, devices: [],
+      activities: [{
+        kind: 'app', name: 'Genshin Impact', eyebrow: 'Playing Genshin Impact', title: 'Spiral Abyss',
+        subtitle: 'Floor 12', art: 'https://cdn.example.test/game.webp',
+        secondaryArt: 'https://cdn.example.test/character.webp'
+      }],
+      selectedIndex: 0, customStatus: null
+    }
+  }));
+  assert.equal(ids.get('nav-discord-art').src, 'https://cdn.example.test/game.webp');
+  assert.match(activityPreview.textContent, /Spiral Abyss/);
+  assert.equal(ids.get('nav-discord-player').hidden, true, 'the timing line is music-only');
+  assert.equal(headerTrigger.classList.contains('has-player'), false);
+});
+
+test('broken activity art falls back to the Discord mark and retries after the art changes', () => {
+  const { window, ids, headerTrigger } = buildHarness();
+  const presence = {
+    displayName: 'Haytam', username: 'loxd_psy', avatar: 'https://cdn.example.test/avatar.webp',
+    status: 'online', connectionMode: 'live', devices: [], selectedIndex: 0, customStatus: null,
+    activities: [{ kind: 'app', name: 'Game', title: 'Long Game Session', art: 'https://cdn.example.test/broken.webp' }]
+  };
+  window.dispatchEvent(new CustomEvent('loxdpsy:discord-presence', { detail: presence }));
+  assert.equal(ids.get('nav-discord-art').hidden, false);
+  ids.get('nav-discord-art').dispatchEvent(new Event('error'));
+  assert.equal(ids.get('nav-discord-art').hidden, true);
+  assert.equal(headerTrigger.classList.contains('has-art'), false);
+
+  window.dispatchEvent(new CustomEvent('loxdpsy:discord-presence', { detail: presence }));
+  assert.equal(ids.get('nav-discord-art').hidden, true, 'a failed URL should not flicker back on every presence update');
+  window.dispatchEvent(new CustomEvent('loxdpsy:discord-presence', {
+    detail: { ...presence, activities: [{ ...presence.activities[0], art: 'https://cdn.example.test/recovered.webp' }] }
+  }));
+  assert.equal(ids.get('nav-discord-art').src, 'https://cdn.example.test/recovered.webp');
+  assert.equal(ids.get('nav-discord-art').hidden, false);
+  assert.equal(headerTrigger.classList.contains('has-art'), true);
 });
 
 test('connection updates preserve the profile while changing the live indicator, then offline clears activity', () => {
@@ -322,7 +418,7 @@ test('connection updates preserve the profile while changing the live indicator,
     detail: {
       displayName: 'loxdpsy', username: 'loxd_psy', avatar: 'https://cdn.example.test/avatar.webp',
       status: 'online', connectionMode: 'live', pingMs: null, lastUpdated: Date.now(),
-      devices: [], activities: [{ kind: 'app', name: 'Genshin Impact', eyebrow: 'Playing Genshin Impact', title: 'Genshin Impact', subtitle: 'Exploring', art: '', startedAt: 0 }],
+      devices: [], activities: [{ kind: 'app', name: 'Genshin Impact', eyebrow: 'Playing Genshin Impact', title: 'Genshin Impact', subtitle: 'Exploring', art: 'https://cdn.example.test/game.webp', startedAt: 0 }],
       selectedIndex: 0, customStatus: null
     }
   }));
@@ -330,6 +426,8 @@ test('connection updates preserve the profile while changing the live indicator,
   assert.equal(ids.get('discord-dialog-title').textContent, 'loxdpsy');
   assert.equal(ids.get('discord-dialog-connection-label').textContent, 'Reconnecting to Lanyard');
   assert.equal(headerTrigger.getAttribute('data-presence'), 'online');
+  assert.equal(ids.get('nav-discord-art').hidden, false);
+  assert.equal(headerTrigger.classList.contains('has-art'), true);
 
   window.dispatchEvent(new CustomEvent('loxdpsy:discord-presence', {
     detail: {
@@ -343,4 +441,6 @@ test('connection updates preserve the profile while changing the live indicator,
   assert.equal(ids.get('discord-dialog-extras').hidden, true);
   assert.equal(ids.get('discord-dialog-primary-progress').hidden, true);
   assert.equal(headerTrigger.querySelector('.nav__discord-activity').hidden, true);
+  assert.equal(ids.get('nav-discord-art').hidden, true);
+  assert.equal(headerTrigger.classList.contains('has-art'), false);
 });
