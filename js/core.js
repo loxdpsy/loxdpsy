@@ -3043,8 +3043,7 @@
         tfoot.innerHTML = '';
         const tr = document.createElement('tr');
         const vals = [
-          { t: '' },
-          { t: 'Selected Total (Est. Wishes)' },
+          { t: 'Selected Total (Est. Wishes)', span: 2, label: true },
           { t: String(sumP), num: true },
           { t: fmtNum(Math.round(sumF2p)), num: true },
           { t: fmtNum(Math.round(sumBp)), num: true },
@@ -3054,7 +3053,9 @@
         ];
         vals.forEach((v) => {
           const td = document.createElement('td');
-          if (v.num) td.className = 'num';
+          if (v.span) td.colSpan = v.span;
+          if (v.label) td.className = 'wish-total-label';
+          if (v.num) td.classList.add('num');
           td.textContent = v.t;
           tr.appendChild(td);
         });
@@ -5247,8 +5248,9 @@
         ]
       };
     }
-    // Default: Haytam's EXACT live Enka Skirk Freeze Squad (real nanoka Lv.10 MVs + exact talent scaling + real kits!)
-    // Skirk E -> Q(Extinction, 3 Void Rifts) -> 3×N5 (21 hits total, avg 215% MV/hit at Lv.10 = 1505.9% per N5!) + CA (264.3%)
+    // The preset's character stats are populated from the saved Enka showcase above.
+    // Its configured attack rows model 21 Skirk Flash normal hits and 3 charged hits;
+    // Skirk's own Skill/Burst hits are not separate rotation steps, so the result stays an estimate.
     return {
       preset: 'enka', enemyLv: 100, enemyRes: 10, targets: 1, defShred: 0, defIgn: 0, minRot: 20, fanfare: 350, voidRifts: 3,
       buffs: { frozen: true, kitAuto: true, artAuto: true, weapAuto: true },
@@ -5286,6 +5288,31 @@
 
     function renderDps() {
       const res = computeTeamDps(state);
+      const enkaNames = new Set((Array.isArray(CONFIG.enkaShowcase) ? CONFIG.enkaShowcase : [])
+        .map((record) => String(record?.name || '').toLowerCase()));
+      const dpsSnapshot = {
+        preset: String(state.preset || 'custom'),
+        teamDps: Number(res.teamDps) || 0,
+        totalDpr: Number(res.totalDpr) || 0,
+        rotLen: Number(res.rotLen) || 0,
+        targets: Number(state.targets) || 1,
+        members: (res.perMember || []).map((member, index) => {
+          const source = state.members[index] || {};
+          const name = String(member.name || source.name || 'Character');
+          return {
+            name,
+            level: Number(source.level) || 0,
+            constellation: Number(source.cons) || 0,
+            accountRecordAvailable: enkaNames.has(name.toLowerCase()),
+            dps: Number(member.dps) || 0,
+            share: Number(member.share) || 0
+          };
+        })
+      };
+      window.__LOXDPSY_TEAM_DPS_SNAPSHOT = dpsSnapshot;
+      if (typeof window.CustomEvent === 'function' && typeof window.dispatchEvent === 'function') {
+        window.dispatchEvent(new window.CustomEvent('loxdpsy:team-dps-updated', { detail: dpsSnapshot }));
+      }
       document.querySelectorAll('.dps-preset-btn').forEach((b) => {
         b.setAttribute('aria-pressed', String(b.dataset.preset === state.preset));
       });
@@ -12157,6 +12184,69 @@
     const sk = scList.find((c) => c && c.name === 'Skirk');
     const ak = akList.find((c) => c && c.name === 'Skirk');
 
+    const renderTeamDpsSnapshot = (snapshot) => {
+      const card = $('skirk-team-dps');
+      const value = $('skirk-team-dps-value');
+      const meta = $('skirk-team-dps-meta');
+      const breakdown = $('skirk-team-dps-breakdown');
+      if (!card || !value || !meta) return;
+      const members = Array.isArray(snapshot?.members) ? snapshot.members : [];
+      const includesSkirk = members.some((member) => String(member?.name || '').toLowerCase() === 'skirk');
+      if (!includesSkirk) {
+        card.dataset.state = 'missing';
+        value.textContent = 'Skirk team not selected';
+        meta.textContent = 'Choose “Live Enka Squad (Skirk Freeze)” or reload the preset from saved Enka showcase data.';
+        if (breakdown) breakdown.replaceChildren();
+        return;
+      }
+      if (snapshot.preset === 'enka') {
+        const missing = members.filter((member) => member.accountRecordAvailable !== true)
+          .map((member) => String(member.name || 'Character'));
+        if (missing.length) {
+          card.dataset.state = 'unavailable';
+          value.textContent = 'Enka build data unavailable';
+          meta.textContent = `Cannot ground this estimate: no saved Enka showcase data for ${missing.join(', ')}.`;
+          if (breakdown) breakdown.replaceChildren();
+          return;
+        }
+      }
+
+      const teamDps = Number(snapshot.teamDps);
+      value.textContent = Number.isFinite(teamDps) && teamDps >= 0
+        ? `${Math.round(teamDps).toLocaleString('en-US')} /s`
+        : 'DPS estimate unavailable';
+      const rotation = Number(snapshot.rotLen);
+      const targets = Math.max(1, Number(snapshot.targets) || 1);
+      const teamNames = members.map((member) => String(member.name || 'Character')).join(' · ');
+      const source = snapshot.preset === 'enka' ? 'Enka preset calculator state' : 'active custom model';
+      meta.textContent = `${source} · ${Number.isFinite(rotation) ? rotation.toFixed(1) : '—'}s rotation · ${targets} target${targets === 1 ? '' : 's'} · ${teamNames}`;
+      card.dataset.state = 'ready';
+
+      if (breakdown) {
+        breakdown.replaceChildren();
+        members.forEach((member) => {
+          const share = document.createElement('span');
+          share.className = 'skirk-team-dps__share';
+          const memberDps = Number(member.dps);
+          const memberShare = Number(member.share);
+          share.textContent = `${member.name}: ${Number.isFinite(memberDps) ? Math.round(memberDps).toLocaleString('en-US') : '—'}/s · ${Number.isFinite(memberShare) ? memberShare.toFixed(1) : '0.0'}%`;
+          breakdown.appendChild(share);
+        });
+      }
+    };
+    window.addEventListener('loxdpsy:team-dps-updated', (event) => renderTeamDpsSnapshot(event.detail));
+    renderTeamDpsSnapshot(window.__LOXDPSY_TEAM_DPS_SNAPSHOT);
+
+    const refreshDps = $('skirk-team-dps-refresh');
+    if (refreshDps && !refreshDps.dataset.skirkDpsBound) {
+      refreshDps.dataset.skirkDpsBound = '1';
+      refreshDps.addEventListener('click', () => {
+        const livePreset = document.querySelector('.dps-preset-btn[data-preset="enka"]');
+        if (livePreset) livePreset.click();
+        else renderTeamDpsSnapshot(window.__LOXDPSY_TEAM_DPS_SNAPSHOT);
+      });
+    }
+
     // Resilient images for namecard & splash artwork
     ['skirk-nc-img', 'skirk-splash-img'].forEach((id) => {
       const im = $(id);
@@ -12173,69 +12263,103 @@
     });
 
     if (sk) {
+      const accountNumber = (value) => {
+        if (value === null || value === undefined || value === '') return null;
+        const number = Number(value);
+        return Number.isFinite(number) ? number : null;
+      };
+      const displayNumber = (value, digits = 0) => {
+        const number = accountNumber(value);
+        return number === null ? '—' : (digits ? number.toFixed(digits) : Math.round(number).toLocaleString('en-US'));
+      };
+      const displayPercent = (value, digits = 1) => {
+        const number = accountNumber(value);
+        return number === null ? '—' : `${number.toFixed(digits)}%`;
+      };
+      const level = accountNumber(sk.level);
+      const constellation = accountNumber(sk.constellation);
+      const friendship = accountNumber(sk.friendship);
+      const talentText = String(sk.talents || '').replace(/\s+/g, ' ').trim();
+      const talentLabel = talentText || '—';
       if ($('skirk-lvl-badge')) {
-        $('skirk-lvl-badge').textContent = 'Lv. ' + (sk.level || 90) + ' · C' + (sk.constellation || 0) + ' · Friendship ' + (sk.friendship || 10);
+        $('skirk-lvl-badge').textContent = `Lv. ${level ?? '—'} · C${constellation ?? '—'} · Friendship ${friendship ?? '—'}`;
       }
       if ($('skirk-talents-tag')) {
-        $('skirk-talents-tag').textContent = 'Talents ' + (sk.talents || '2 / 11 / 10');
+        $('skirk-talents-tag').textContent = 'Talents ' + talentLabel;
       }
-      const subCv = Number(sk.critValue || 0);
-      const circletBonus = (sk.artifacts || []).some((a) => a.slot === 4 && /CRIT/i.test(a.mainStat || '')) ? 62.2 : 0;
+      const artifacts = Array.isArray(sk.artifacts) ? sk.artifacts : [];
+      const subCv = accountNumber(sk.critValue);
+      const circlet = artifacts.find((artifact) => Number(artifact.slot) === 4);
+      const circletMain = String(circlet?.mainStat || '');
+      const circletMainValue = Number(String(circlet?.mainVal || '').match(/[0-9]+(?:\.[0-9]+)?/)?.[0]);
+      const circletBonus = /CRIT DMG/i.test(circletMain) && Number.isFinite(circletMainValue)
+        ? circletMainValue
+        : (/CRIT Rate/i.test(circletMain) && Number.isFinite(circletMainValue) ? circletMainValue * 2 : null);
       if ($('skirk-cv-pill')) {
-        $('skirk-cv-pill').textContent = subCv.toFixed(1) + ' Sub CV · ' + (subCv + circletBonus).toFixed(1) + ' Total CV';
+        $('skirk-cv-pill').textContent = `${displayNumber(subCv, 1)} Sub CV · ${subCv !== null && circletBonus !== null ? (subCv + circletBonus).toFixed(1) : '—'} Total CV`;
       }
-      if ($('skirk-set-name') && sk.artifactSet) {
-        $('skirk-set-name').textContent = sk.artifactSet;
-      }
+      if ($('skirk-set-name')) $('skirk-set-name').textContent = sk.artifactSet || 'Artifact set unavailable';
+      if ($('skirk-hero-set-name')) $('skirk-hero-set-name').textContent = sk.artifactSet || 'Artifact set unavailable';
 
-      const totalCv = subCv + circletBonus;
-      const crNum = Number(sk.cr || 50.5);
-      const cdNum = Number(sk.cd || 263.9);
-      const effCr = Math.min(100, crNum + 15);
-      if ($('skirk-rib-lvl')) $('skirk-rib-lvl').textContent = 'Lv. ' + (sk.level || 90) + ' · C' + (sk.constellation || 0) + ' · F' + (sk.friendship || 10);
-      if ($('skirk-rib-crit')) $('skirk-rib-crit').textContent = crNum.toFixed(1) + '% / ' + cdNum.toFixed(1) + '%';
-      if ($('skirk-rib-cv')) $('skirk-rib-cv').textContent = totalCv.toFixed(1) + ' CV';
-      const tParts = String(sk.talents || '2/10/10').split('/').map((s) => parseInt(s.trim(), 10) || 1);
-      const crowns = tParts.filter((n) => n >= 10).length;
+      const totalCv = subCv !== null && circletBonus !== null ? subCv + circletBonus : null;
+      const crValue = accountNumber(sk.cr);
+      const cdValue = accountNumber(sk.cd);
+      const crNum = crValue ?? 0;
+      const cdNum = cdValue ?? 0;
+      const effCr = crValue === null ? null : Math.min(100, crNum + 15);
+      if ($('skirk-rib-lvl')) $('skirk-rib-lvl').textContent = `Lv. ${level ?? '—'} · C${constellation ?? '—'} · F${friendship ?? '—'}`;
+      if ($('skirk-rib-crit')) $('skirk-rib-crit').textContent = `${displayNumber(crValue, 1)}% / ${displayNumber(cdValue, 1)}%`;
+      if ($('skirk-rib-cv')) $('skirk-rib-cv').textContent = `${displayNumber(totalCv, 1)} CV`;
+      const tParts = talentText.split('/').map((part) => Number.parseInt(part.trim(), 10));
+      const validTalents = tParts.length === 3 && tParts.every((talent) => Number.isInteger(talent) && talent >= 1 && talent <= 15);
+      const crowns = validTalents ? tParts.filter((talent) => talent >= 10).length : 0;
       if ($('skirk-rib-tal')) {
-        $('skirk-rib-tal').textContent = tParts.join(' / ') + (crowns > 0 ? ' · ' + crowns + (crowns === 1 ? ' Crown' : ' Crowns') : '');
+        $('skirk-rib-tal').textContent = validTalents
+          ? tParts.join(' / ') + (crowns > 0 ? ' · ' + crowns + (crowns === 1 ? ' Crown' : ' Crowns') : '')
+          : 'Talents —';
       }
-      if ($('skirk-crit-eff')) $('skirk-crit-eff').textContent = effCr.toFixed(1) + '% CR : ' + cdNum.toFixed(1) + '% CD';
+      if ($('skirk-crit-eff')) $('skirk-crit-eff').textContent = `${effCr === null ? '—' : effCr.toFixed(1)}% CR : ${displayNumber(cdValue, 1)}% CD`;
       if ($('skirk-bar-cr')) $('skirk-bar-cr').style.width = Math.min(100, crNum).toFixed(1) + '%';
       if ($('skirk-bar-cr-res')) {
         $('skirk-bar-cr-res').style.left = Math.min(100, crNum).toFixed(1) + '%';
-        $('skirk-bar-cr-res').style.width = Math.max(0, Math.min(100 - crNum, 15)).toFixed(1) + '%';
+        $('skirk-bar-cr-res').style.width = crValue === null ? '0%' : Math.max(0, Math.min(100 - crNum, 15)).toFixed(1) + '%';
       }
-      if ($('skirk-bar-cr-val')) $('skirk-bar-cr-val').textContent = crNum.toFixed(1) + '% (+15%)';
+      if ($('skirk-bar-cr-val')) $('skirk-bar-cr-val').textContent = crValue === null ? '—' : crNum.toFixed(1) + '% (+15%)';
       if ($('skirk-bar-cd')) $('skirk-bar-cd').style.width = Math.min(100, (cdNum / 300) * 100).toFixed(1) + '%';
-      if ($('skirk-bar-cd-val')) $('skirk-bar-cd-val').textContent = cdNum.toFixed(1) + '%';
+      if ($('skirk-bar-cd-val')) $('skirk-bar-cd-val').textContent = cdValue === null ? '—' : cdNum.toFixed(1) + '%';
       const talStrip = $('skirk-tal-strip');
-      if (talStrip && tParts.length === 3) {
-        const names = ['Normal', 'Elemental Skill', 'Elemental Burst'];
-        talStrip.innerHTML = '';
-        tParts.forEach((lv, ti) => {
-          const chip = document.createElement('div');
-          chip.className = 'skirk-tal-chip' + (lv >= 10 ? ' is-crown' : '');
-          const sp = document.createElement('span');
-          sp.textContent = names[ti];
-          const st = document.createElement('strong');
-          st.textContent = 'Lv. ' + lv + (lv >= 10 ? ' · Crown' : '');
-          chip.append(sp, st);
-          talStrip.appendChild(chip);
-        });
+      if (talStrip) {
+        talStrip.replaceChildren();
+        if (validTalents) {
+          const names = ['Normal', 'Elemental Skill', 'Elemental Burst'];
+          tParts.forEach((lv, ti) => {
+            const chip = document.createElement('div');
+            chip.className = 'skirk-tal-chip' + (lv >= 10 ? ' is-crown' : '');
+            const sp = document.createElement('span');
+            sp.textContent = names[ti];
+            const st = document.createElement('strong');
+            st.textContent = 'Lv. ' + lv + (lv >= 10 ? ' · Crown' : '');
+            chip.append(sp, st);
+            talStrip.appendChild(chip);
+          });
+        } else {
+          const missing = document.createElement('strong');
+          missing.textContent = 'Talent data unavailable';
+          talStrip.appendChild(missing);
+        }
       }
 
       const statGrid = $('skirk-stat-grid');
       if (statGrid) {
         const rows = [
-          { k: 'Max HP', v: Number(sk.hp || 0).toLocaleString('en-US') },
-          { k: 'ATK', v: Number(sk.atk || 0).toLocaleString('en-US'), hi: true },
-          { k: 'DEF', v: Number(sk.def || 0).toLocaleString('en-US') },
-          { k: 'CRIT Rate', v: Number(sk.cr || 0).toFixed(1) + '%', hi: true },
-          { k: 'CRIT DMG', v: Number(sk.cd || 0).toFixed(1) + '%', hi: true },
-          { k: 'Cryo DMG', v: Number(sk.elemDmg || 0).toFixed(1) + '%', hi: true },
-          { k: 'Energy Recharge', v: Number(sk.er || 100).toFixed(0) + '%' },
-          { k: 'Elemental Mastery', v: String(sk.em || 0) }
+          { k: 'Max HP', v: displayNumber(sk.hp) },
+          { k: 'ATK', v: displayNumber(sk.atk), hi: true },
+          { k: 'DEF', v: displayNumber(sk.def) },
+          { k: 'CRIT Rate', v: displayPercent(crValue), hi: true },
+          { k: 'CRIT DMG', v: displayPercent(cdValue), hi: true },
+          { k: 'Cryo DMG', v: displayPercent(sk.elemDmg), hi: true },
+          { k: 'Energy Recharge', v: displayPercent(sk.er, 0) },
+          { k: 'Elemental Mastery', v: displayNumber(sk.em) }
         ];
         statGrid.innerHTML = '';
         rows.forEach((r) => {
@@ -12253,30 +12377,39 @@
       const wBox = $('skirk-weap-box');
       if (wBox && sk.weapon) {
         const w = sk.weapon;
-        if ($('skirk-weap-meta')) $('skirk-weap-meta').textContent = 'Lv. ' + (w.level || 90) + ' · R' + (w.refinement || 1);
-        wBox.innerHTML = '';
+        if ($('skirk-weap-meta')) $('skirk-weap-meta').textContent = `Lv. ${accountNumber(w.level) ?? '—'} · R${accountNumber(w.refinement) ?? '—'}`;
+        wBox.replaceChildren();
         const img = document.createElement('img');
         img.className = 'skirk-weap-img';
         img.alt = w.name || 'Equipped weapon';
         img.width = 64; img.height = 64;
         img.loading = 'lazy'; img.decoding = 'async';
         const wUrls = [w.iconUrl, w.gachaUrl].filter(Boolean);
-        img.src = wUrls[0] || '';
+        if (wUrls.length) img.src = wUrls[0];
         if (typeof loadImgWithFallbacks === 'function' && wUrls.length > 1) loadImgWithFallbacks(img, wUrls);
         const info = document.createElement('div');
         info.className = 'skirk-weap-info';
         const nm = document.createElement('strong');
-        nm.textContent = w.name || 'Sword';
+        nm.textContent = w.name || 'Weapon name unavailable';
         const meta = document.createElement('span');
-        meta.textContent = (w.rarity || 5) + '★ ' + (w.type || 'Sword') + ' · Base ATK ' + (w.baseAtk || 674) + (w.subStat ? ' · ' + w.subStat : '');
+        meta.textContent = `${accountNumber(w.rarity) ?? '—'}★ ${w.type || 'Weapon type unavailable'} · Base ATK ${displayNumber(w.baseAtk)}${w.subStat ? ' · ' + w.subStat : ''}`;
         info.append(nm, meta);
         wBox.append(img, info);
+      } else if (wBox) {
+        wBox.replaceChildren();
+        if ($('skirk-weap-meta')) $('skirk-weap-meta').textContent = 'Weapon data unavailable';
       }
 
+      const relicsSource = $('skirk-relics-source');
+      if (relicsSource) {
+        relicsSource.textContent = artifacts.length
+          ? `${artifacts.length} artifact piece${artifacts.length === 1 ? '' : 's'} from the current Enka showcase`
+          : 'Artifact data unavailable from the current Enka showcase';
+      }
       const rGrid = $('skirk-relics-grid');
-      if (rGrid && Array.isArray(sk.artifacts)) {
-        rGrid.innerHTML = '';
-        sk.artifacts.forEach((a) => {
+      if (rGrid) {
+        rGrid.replaceChildren();
+        artifacts.forEach((a) => {
           const card = document.createElement('article');
           card.className = 'skirk-relic';
           const top = document.createElement('div');
@@ -12296,9 +12429,10 @@
           const mn = document.createElement('strong');
           mn.textContent = (a.mainStat || '') + ' ' + (a.mainVal || '');
           headTxt.append(sl, mn);
+          const cvValue = accountNumber(a.cv);
           const cv = document.createElement('em');
-          cv.className = 'skirk-relic__cv' + (Number(a.cv) >= 34 ? ' is-high' : '');
-          cv.textContent = Number(a.cv || 0).toFixed(1) + ' CV';
+          cv.className = 'skirk-relic__cv' + (cvValue !== null && cvValue >= 34 ? ' is-high' : '');
+          cv.textContent = cvValue === null ? '— CV' : `${cvValue.toFixed(1)} CV`;
           top.append(im, headTxt, cv);
 
           const ul = document.createElement('ul');
@@ -12314,18 +12448,62 @@
             li.append(k, v);
             ul.appendChild(li);
           });
-          const cvNum = Number(a.cv || 0);
-          const tier = cvNum >= 35 ? 'is-gold' : (cvNum >= 30 ? 'is-cyan' : 'is-violet');
-          card.classList.add(tier);
-          const barWrap = document.createElement('div');
-          barWrap.className = 'skirk-relic__bar';
-          const barFill = document.createElement('i');
-          barFill.style.width = Math.min(100, Math.round((cvNum / 45) * 100)) + '%';
-          barWrap.appendChild(barFill);
-          card.append(top, ul, barWrap);
+          const cvNum = accountNumber(a.cv);
+          if (cvNum !== null) {
+            const tier = cvNum >= 35 ? 'is-gold' : (cvNum >= 30 ? 'is-cyan' : 'is-violet');
+            card.classList.add(tier);
+            const barWrap = document.createElement('div');
+            barWrap.className = 'skirk-relic__bar';
+            const barFill = document.createElement('i');
+            barFill.style.width = Math.min(100, Math.round((cvNum / 45) * 100)) + '%';
+            barWrap.appendChild(barFill);
+            card.append(top, ul, barWrap);
+          } else {
+            card.append(top, ul);
+          }
           rGrid.appendChild(card);
         });
       }
+    } else {
+      const unavailable = 'Enka showcase unavailable';
+      if ($('skirk-lvl-badge')) $('skirk-lvl-badge').textContent = unavailable;
+      if ($('skirk-talents-tag')) $('skirk-talents-tag').textContent = 'Talents —';
+      if ($('skirk-cv-pill')) $('skirk-cv-pill').textContent = 'Build metrics unavailable';
+      if ($('skirk-set-name')) $('skirk-set-name').textContent = 'Artifact set unavailable';
+      if ($('skirk-hero-set-name')) $('skirk-hero-set-name').textContent = 'Artifact set unavailable';
+      if ($('skirk-rib-lvl')) $('skirk-rib-lvl').textContent = unavailable;
+      if ($('skirk-rib-crit')) $('skirk-rib-crit').textContent = '— / —';
+      if ($('skirk-rib-cv')) $('skirk-rib-cv').textContent = '— CV';
+      if ($('skirk-rib-tal')) $('skirk-rib-tal').textContent = 'Talents —';
+      if ($('skirk-crit-eff')) $('skirk-crit-eff').textContent = '— CR : — CD';
+      if ($('skirk-bar-cr')) $('skirk-bar-cr').style.width = '0%';
+      if ($('skirk-bar-cr-res')) { $('skirk-bar-cr-res').style.left = '0%'; $('skirk-bar-cr-res').style.width = '0%'; }
+      if ($('skirk-bar-cr-val')) $('skirk-bar-cr-val').textContent = '—';
+      if ($('skirk-bar-cd')) $('skirk-bar-cd').style.width = '0%';
+      if ($('skirk-bar-cd-val')) $('skirk-bar-cd-val').textContent = '—';
+      const statGrid = $('skirk-stat-grid');
+      if (statGrid) {
+        statGrid.replaceChildren();
+        const status = document.createElement('div');
+        status.className = 'skirk-stat';
+        const label = document.createElement('dt');
+        label.textContent = 'Account build';
+        const value = document.createElement('dd');
+        value.textContent = 'No current Enka showcase data';
+        status.append(label, value);
+        statGrid.appendChild(status);
+      }
+      const talStrip = $('skirk-tal-strip');
+      if (talStrip) {
+        talStrip.replaceChildren();
+        const status = document.createElement('strong');
+        status.textContent = 'Talent data unavailable';
+        talStrip.appendChild(status);
+      }
+      if ($('skirk-weap-meta')) $('skirk-weap-meta').textContent = 'Weapon data unavailable';
+      $('skirk-weap-box')?.replaceChildren();
+      if ($('skirk-relics-source')) $('skirk-relics-source').textContent = 'Artifact data unavailable from the current Enka showcase';
+      $('skirk-relics-grid')?.replaceChildren();
     }
 
     const akBox = $('skirk-akasha-box');
@@ -12348,14 +12526,14 @@
     const tGrid = $('skirk-team-grid');
     if (tGrid) {
       const mates = [
-        { name: 'Skirk', role: 'On-Field Cryo Carry', cons: 'C0', icon: 'https://static.nanoka.cc/assets/gi/UI_AvatarIcon_SkirkNew.webp', fb: 'https://enka.network/ui/UI_AvatarIcon_SkirkNew.png', el: 'cryo' },
-        { name: 'Furina', role: 'Hydro DMG% Buffer', cons: 'C1', icon: 'https://enka.network/ui/UI_AvatarIcon_Furina.png', fb: 'https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Furina.webp', el: 'hydro' },
-        { name: 'Escoffier', role: 'Cryo Shred & Healer', cons: 'C1', icon: 'https://enka.network/ui/UI_AvatarIcon_Escoffier.png', fb: 'https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Escoffier.webp', el: 'cryo' },
-        { name: 'Vodyanitsa', role: 'Hydro Sub-DPS / Flex', cons: 'C0', icon: 'https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Vodyanitsa.webp', fb: 'https://enka.network/ui/UI_AvatarIcon_Vodyanitsa.png', el: 'hydro' }
+        { name: 'Skirk', role: 'On-Field Cryo Carry', icon: 'https://static.nanoka.cc/assets/gi/UI_AvatarIcon_SkirkNew.webp', fb: 'https://enka.network/ui/UI_AvatarIcon_SkirkNew.png', el: 'cryo' },
+        { name: 'Furina', role: 'Hydro DMG% Buffer', icon: 'https://enka.network/ui/UI_AvatarIcon_Furina.png', fb: 'https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Furina.webp', el: 'hydro' },
+        { name: 'Escoffier', role: 'Cryo Shred & Healer', icon: 'https://enka.network/ui/UI_AvatarIcon_Escoffier.png', fb: 'https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Escoffier.webp', el: 'cryo' },
+        { name: 'Vodyanitsa', role: 'Hydro Sub-DPS / Flex', icon: 'https://static.nanoka.cc/assets/gi/UI_AvatarIcon_Vodyanitsa.webp', fb: 'https://enka.network/ui/UI_AvatarIcon_Vodyanitsa.png', el: 'hydro' }
       ];
       tGrid.innerHTML = '';
       mates.forEach((m) => {
-        const live = scList.find((c) => c && c.name === m.name);
+        const live = scList.find((c) => c && String(c.name || '').toLowerCase() === m.name.toLowerCase());
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'skirk-mate skirk-mate--' + m.el;
@@ -12366,10 +12544,37 @@
         im.src = iUrls[0] || '';
         if (typeof loadImgWithFallbacks === 'function' && iUrls.length > 1) loadImgWithFallbacks(im, iUrls);
         const nm = document.createElement('strong');
-        nm.textContent = m.name + ' ' + (live ? ('C' + (live.constellation || 0)) : m.cons);
+        nm.textContent = m.name;
         const rl = document.createElement('span');
         rl.textContent = m.role;
-        btn.append(im, nm, rl);
+        const meta = document.createElement('small');
+        meta.className = 'skirk-mate__meta';
+        const level = Number(live?.level);
+        const liveConstellation = live && live.constellation !== null && live.constellation !== undefined ? Number(live.constellation) : NaN;
+        const constellation = Number.isFinite(liveConstellation) && liveConstellation >= 0 ? liveConstellation : '—';
+        const talentText = String(live?.talents || '').replace(/\s+/g, ' ').trim();
+        meta.textContent = live
+          ? `Lv. ${Number.isFinite(level) && level > 0 ? level : '—'} · C${constellation} · Talents ${talentText || '—'}`
+          : 'No live Enka showcase data';
+        const build = document.createElement('small');
+        build.className = 'skirk-mate__build';
+        if (live) {
+          const weaponName = String(live.weapon?.name || 'Weapon not shown');
+          const weaponRef = Number(live.weapon?.refinement);
+          const atk = Number(live.atk);
+          const cr = Number(live.cr);
+          const cd = Number(live.cd);
+          const buildDetails = [
+            Number.isFinite(weaponRef) && weaponRef > 0 ? `${weaponName} R${weaponRef}` : weaponName,
+            Number.isFinite(atk) && atk > 0 ? `${Math.round(atk).toLocaleString('en-US')} ATK` : '',
+            Number.isFinite(cr) && Number.isFinite(cd) ? `${cr.toFixed(1)} / ${cd.toFixed(1)} CR/CD` : ''
+          ].filter(Boolean);
+          build.textContent = buildDetails.join(' · ');
+        } else {
+          build.textContent = 'Sync this character to see current stats';
+        }
+        btn.setAttribute('aria-label', `${m.name} · ${m.role} · ${meta.textContent}`);
+        btn.append(im, nm, rl, meta, build);
         btn.addEventListener('click', () => {
           const gTab = $('ptab-genshin');
           if (gTab) gTab.click();
@@ -12432,7 +12637,7 @@
     timeZone: 'Africa/Casablanca',
     gunsUsername: 'loxdpsy',
     gunsViewsBase: (typeof window.__GUNS_VIEWS_BASE === 'number' ? window.__GUNS_VIEWS_BASE : 27),
-    gunsViewsSyncedAt: '2026-12-05',
+    gunsViewsSyncedAt: String(CONFIG.gunsViewsSyncedAt || ''),
     fallback: {
       status: 'unknown',
       eyebrow: 'Waiting for live Discord presence',

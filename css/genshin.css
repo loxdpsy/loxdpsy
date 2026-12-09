@@ -9330,3 +9330,182 @@ html[data-theme="dawn"] .gi-rpc__history-status[data-state="unavailable"] { colo
 .paimon-loader__quote-tag { color: #f5d68a; font-weight: 700; text-transform: uppercase; font-size: 10px; letter-spacing: 0.12em; margin-right: 7px; }
 html[data-theme="dawn"] .paimon-loader__quote { background: rgba(252, 248, 238, 0.86); border-color: rgba(176, 134, 52, 0.35); color: #3f2f12; }
 html[data-theme="dawn"] .paimon-loader__quote-tag { color: #966b18; }
+
+/* Book wish tables: keep narrow spreads scrollable instead of squeezing numeric columns together. */
+#wpanel-patch .wish-src-table-wrap,
+#wpanel-overall .wish-src-table-wrap{
+  min-width:0 !important;
+  overflow-x:auto !important;
+  overflow-y:hidden !important;
+  overscroll-behavior-x:contain;
+  scrollbar-width:thin;
+  -webkit-overflow-scrolling:touch;
+}
+#wpanel-patch .wish-table,
+#wpanel-overall .wish-table{
+  table-layout:fixed !important;
+  width:100% !important;
+  font-variant-numeric:tabular-nums;
+}
+#wpanel-patch .wish-table{ min-width:460px !important; }
+#wpanel-patch .wish-table th,
+#wpanel-patch .wish-table td{
+  box-sizing:border-box;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+#wpanel-overall .wish-table{ min-width:644px !important; }
+#wpanel-overall .wish-table th,
+#wpanel-overall .wish-table td{
+  box-sizing:border-box;
+  padding:5px 5px !important;
+  font-size:9.8px !important;
+  line-height:1.22 !important;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap !important;
+}
+#wpanel-overall .wish-table th:nth-child(1),
+#wpanel-overall .wish-table td:nth-child(1){ width:38px !important; text-align:center !important; }
+#wpanel-overall .wish-table th:nth-child(2),
+#wpanel-overall .wish-table td:nth-child(2){ width:190px !important; }
+#wpanel-overall .wish-table th:nth-child(3),
+#wpanel-overall .wish-table td:nth-child(3){ width:60px !important; }
+#wpanel-overall .wish-table th:nth-child(4),
+#wpanel-overall .wish-table td:nth-child(4),
+#wpanel-overall .wish-table th:nth-child(5),
+#wpanel-overall .wish-table td:nth-child(5){ width:68px !important; }
+#wpanel-overall .wish-table th:nth-child(6),
+#wpanel-overall .wish-table td:nth-child(6){ width:78px !important; }
+#wpanel-overall .wish-table th:nth-child(7),
+#wpanel-overall .wish-table td:nth-child(7){ width:74px !important; }
+#wpanel-overall .wish-table th:nth-child(8),
+#wpanel-overall .wish-table td:nth-child(8){ width:68px !important; }
+#wpanel-overall .wish-table td:nth-child(2) > strong,
+#wpanel-overall .wish-table td:nth-child(2) > div{
+  display:block;
+  max-width:100%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+#wpanel-overall .wish-table tfoot td.wish-total-label{
+  text-align:left !important;
+  overflow:visible;
+  text-overflow:clip;
+  font-size:9.4px !important;
+  letter-spacing:-.015em;
+}
+#wpanel-overall .wish-table tfoot td.num{
+  text-align:right !important;
+  font-size:9.3px !important;
+  padding-inline:3px !important;
+}
+#era-compare-chart{ min-width:0; }
+#era-compare-chart .wchart-row{
+  grid-template-columns:minmax(62px,84px) minmax(0,1fr) minmax(42px,64px) !important;
+  min-width:0;
+}
+
+/* Skirk squad snapshot now reflects the synced showcase and the live DPS model. */
+.skirk-mate{ min-width:0; }
+.skirk-mate__meta,
+.skirk-mate__build{
+  display:block;
+  max-width:100%;
+  color:#a5bede;
+  font-size:9.2px;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+.skirk-team-dps{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:12px 18px;
+  margin:10px 0 14px;
+  padding:12px 14px;
+  border:1px solid rgba(134,226,255,.28);
+  border-radius:12px;
+  background:linear-gradient(115deg,rgba(22,40,66,.82),rgba(28,36,58,.72));
+}
+.skirk-team-dps__main{ min-width:0; display:grid; gap:4px; }
+.skirk-team-dps__eyebrow{
+  color:#9eeeff;
+  font:800 9px/1.2 var(--mono);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.skirk-team-dps__value{
+  color:#fff;
+  font:800 clamp(18px,2.1vw,25px)/1.05 var(--mono);
+  font-variant-numeric:tabular-nums;
+}
+.skirk-team-dps__meta{ color:#b8cce5; font-size:10.5px; line-height:1.4; }
+.skirk-team-dps__breakdown{ display:flex; flex-wrap:wrap; gap:5px 7px; margin-top:3px; }
+.skirk-team-dps__share{
+  border:1px solid rgba(154,218,255,.2);
+  border-radius:999px;
+  padding:3px 7px;
+  color:#dbeafa;
+  font:600 9px/1.25 var(--mono);
+  font-variant-numeric:tabular-nums;
+}
+.skirk-team-dps__actions{ display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:7px; }
+.skirk-team-dps__actions button,
+.skirk-team-dps__actions a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:32px;
+  padding:6px 10px;
+  border:1px solid rgba(154,218,255,.35);
+  border-radius:8px;
+  background:rgba(255,255,255,.05);
+  color:#e8f5ff;
+  font:700 10px/1.2 var(--font-sans,system-ui,sans-serif);
+  text-decoration:none;
+  cursor:pointer;
+}
+.skirk-team-dps__actions button:hover,
+.skirk-team-dps__actions a:hover{ border-color:#93e7ff; background:rgba(134,226,255,.12); }
+.skirk-team-dps[data-state="missing"] .skirk-team-dps__value{ color:#d9c894; }
+html[data-theme="dawn"] .skirk-mate__meta,
+html[data-theme="dawn"] .skirk-mate__build{ color:#4e5664; }
+html[data-theme="dawn"] .skirk-team-dps{
+  border-color:#9bc2db;
+  background:linear-gradient(115deg,#e6f1f8,#f5f1e8);
+}
+html[data-theme="dawn"] .skirk-team-dps__eyebrow{ color:#1f5e84; }
+html[data-theme="dawn"] .skirk-team-dps__value{ color:#18202c; }
+html[data-theme="dawn"] .skirk-team-dps__meta{ color:#4e5664; }
+html[data-theme="dawn"] .skirk-team-dps__share{ border-color:#c2d6e3; color:#283747; background:rgba(255,255,255,.55); }
+html[data-theme="dawn"] .skirk-team-dps__actions button,
+html[data-theme="dawn"] .skirk-team-dps__actions a{ border-color:#9bbbd0; background:#fbfaf5; color:#1d3547; }
+html[data-theme="dawn"] .skirk-team-dps__actions button:hover,
+html[data-theme="dawn"] .skirk-team-dps__actions a:hover{ border-color:#3984aa; background:#e5f2f8; }
+@media (max-width:720px){
+  .skirk-team-dps{ grid-template-columns:minmax(0,1fr); }
+  .skirk-team-dps__actions{ justify-content:flex-start; }
+}
+@media (prefers-reduced-motion:reduce){
+  .skirk-team-dps__actions button,
+  .skirk-team-dps__actions a{ transition:none !important; }
+}
+#wpanel-overall .wish-table tfoot td.wish-total-label{ width:228px !important; }
+#wpanel-overall .wish-table tfoot td:nth-child(2){ width:60px !important; }
+#wpanel-overall .wish-table tfoot td:nth-child(3),
+#wpanel-overall .wish-table tfoot td:nth-child(4){ width:68px !important; }
+#wpanel-overall .wish-table tfoot td:nth-child(5){ width:78px !important; }
+#wpanel-overall .wish-table tfoot td:nth-child(6){ width:74px !important; }
+#wpanel-overall .wish-table tfoot td:nth-child(7){ width:68px !important; }
+.skirk-team-dps__note{ color:#95a9c1; font-size:9px; line-height:1.4; }
+html[data-theme="dawn"] .skirk-team-dps__note{ color:#596574; }
+@media (max-width:1020px){
+  #wpanel-patch:not([hidden]),
+  #wpanel-overall:not([hidden]){ grid-template-columns:minmax(0,1fr) !important; }
+  #wpanel-patch .wish-src-table-wrap,
+  #wpanel-overall .wish-src-table-wrap,
+  #wpanel-patch > .planner-box,
+  #wpanel-overall > .planner-box{ grid-column:1 !important; width:100%; }
+}

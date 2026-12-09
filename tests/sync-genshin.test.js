@@ -1,0 +1,337 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const syncModule = import('../scripts/sync-genshin.mjs');
+
+function response(status, body, headers = {}) {
+  return {
+    ok: status >= 200 && status < 300,
+    status,
+    headers: { get: (name) => headers[name.toLowerCase()] ?? null },
+    text: async () => body
+  };
+}
+
+test('banner parser extracts a version and release date from optional Version wording', async () => {
+  const {
+    parseGengamerBannerHtml,
+    isValidBannerData,
+    parseDateOnlyToISO,
+    parseHumanDateToISO
+  } = await syncModule;
+  const now = new Date('2026-12-05T12:00:00Z');
+  const html = `
+    <h1>Genshin Impact Version 7.3 Banner Countdown</h1>
+    <h2>Phase 1 Banner Countdown</h2>
+    <p>Genshin Impact Version 7.3 will be released on Dec 16, 2026.</p>
+    <p>America Release Date &amp; Time: December 16, 2026 at 10:00 PM EST</p>
+    <p>Europe Release Date &amp; Time: December 16, 2026 at 4:00 AM UTC</p>
+    <p>Asia Release Date &amp; Time: December 16, 2026 at 11:00 AM UTC</p>
+  `;
+  const parsed = parseGengamerBannerHtml(html, now);
+
+  assert.equal(parsed.bannerVersion, '7.3');
+  assert.equal(parsed.versionReleaseDate, '2026-12-16');
+  assert.equal(parsed.bannerTimesISO.america, '2026-12-17T03:00:00Z');
+  assert.equal(parsed.bannerTimesISO.europe, '2026-12-16T04:00:00Z');
+  assert.equal(isValidBannerData(parsed, now), true);
+  assert.equal(parseDateOnlyToISO('February 29, 2027'), '');
+  assert.equal(parseDateOnlyToISO('Feb 28, 2027'), '2027-02-28');
+  assert.equal(parseHumanDateToISO('February 30, 2027 at 10:00 PM UTC', now), '');
+  assert.equal(parseHumanDateToISO('December 16, 2026 at 13:00 PM UTC', now), '');
+});
+
+test('event normalizers merge useful data while preserving saved events through sparse or invalid responses', async () => {
+  const { normalizeHoyolabEvents, hasValidHoyolabEvents, normalizeEnneadEvents, hasValidEnneadCalendar } = await syncModule;
+  const saved = [{
+    name: 'Saved event', start: '2026-12-01', end: '2026-12-08', category: 'event', reward: 'Existing reward'
+  }];
+
+  assert.deepEqual(normalizeHoyolabEvents({ retcode: 0, data: { list: [] } }, saved), saved);
+  assert.equal(hasValidHoyolabEvents({ retcode: 1, data: { list: [{ list: [{ type: 1, title: 'Bad response', start_time: '2026-12-01', end_time: '2026-12-02' }] }] } }), false);
+
+  const announcement = {
+    retcode: 0,
+    data: {
+      list: [{ list: [{
+        type: 1,
+        title: 'Event Wish: <b>Boosted Drop Rate</b>',
+        start_time: '2026-12-10T00:00:00Z',
+        end_time: '2026-12-30T00:00:00Z'
+      }] }]
+    }
+  };
+  const merged = normalizeHoyolabEvents(announcement, saved);
+  assert.equal(merged.length, 2);
+  assert.equal(merged.some((event) => event.name === 'Saved event'), true);
+  assert.equal(merged.find((event) => event.category === 'wish')?.start, '2026-12-10');
+  assert.equal(hasValidHoyolabEvents(announcement), true);
+
+  const ennead = {
+    events: [{
+      name: 'Wind Festival', start_time: 1796342400, end_time: 1796947200,
+      type_name: 'Flagship Event', special_reward: { name: 'Primogems', amount: 420 }
+    }]
+  };
+  assert.equal(hasValidEnneadCalendar(ennead), true);
+  assert.equal(normalizeEnneadEvents(ennead, saved).some((event) => event.reward === '420 Primo'), true);
+  assert.equal(normalizeEnneadEvents({ events: [] }, saved).length, 1);
+});
+
+test('event marker serialization stays parseable, escapes script terminators, and ignores empty outage responses', async () => {
+  const { hasMarkerPair, replaceEventsBlock, readVersionEvents } = await syncModule;
+  const html = `const CONFIG = {\n  /* EVENTS:START */\n  eventsSyncedAt: "",\n  eventsSource: "saved",\n  versionEvents: [],\n  /* EVENTS:END */\n};`;
+  assert.equal(hasMarkerPair(html, '/* EVENTS:START */', '/* EVENTS:END */'), true);
+  assert.equal(hasMarkerPair('/* EVENTS:END */\n/* EVENTS:START */', '/* EVENTS:START */', '/* EVENTS:END */'), false);
+  const partial = 'const CONFIG = { /* EVENTS:START */ versionEvents: [] };';
+  assert.equal(hasMarkerPair(partial, '/* EVENTS:START */', '/* EVENTS:END */'), false);
+  const partialWrite = replaceEventsBlock(partial, [{ name: 'Do not insert', start: '2026-12-05', end: '2026-12-06' }]);
+  assert.equal(partialWrite.updated, false);
+  assert.equal(partialWrite.html, partial);
+  const events = [{ name: '</script><script>alert(1)</script>', start: '2026-12-05', end: '2026-12-06', category: 'event', reward: 'Rewards' }];
+  const updated = replaceEventsBlock(html, events, { now: new Date('2026-12-05T00:00:00Z'), source: 'test source' });
+  assert.equal(updated.updated, true);
+  assert.match(updated.html, /<\\\/script>/);
+  assert.deepEqual(readVersionEvents(updated.html), events);
+  assert.deepEqual(replaceEventsBlock(updated.html, [], {}).html, updated.html);
+});
+
+test('Ennead active-code normalization rejects expired entries and validates the surviving set', async () => {
+  const { normalizeEnneadCodes, isValidCodesData } = await syncModule;
+  const now = new Date('2026-12-05T00:00:00Z');
+  const future = Math.floor(Date.parse('2026-12-08T00:00:00Z') / 1000);
+  const past = Math.floor(Date.parse('2026-12-04T00:00:00Z') / 1000);
+  const result = normalizeEnneadCodes({
+    active: [
+      { code: 'abc123', rewards: ['100 Primogems'], expires_at: future },
+      { code: 'expired1', rewards: '60 Primogems', expires_at: past },
+      { code: 'not-valid!', rewards: 'A reward', expires_at: future }
+    ]
+  }, now);
+
+  assert.deepEqual(result.livestreamCodes.map((item) => item.code), ['ABC123']);
+  assert.equal(result.codesExpiresISO, '2026-12-08T00:00:00Z');
+  assert.equal(result.codesTotalReward, '100 Primogems');
+  assert.equal(isValidCodesData(result, now), true);
+  assert.equal(isValidCodesData({ ...result, codesExpiresISO: '1970-01-01T00:00:00Z' }, now), false);
+});
+
+test('guns.lol view parsing rejects missing or out-of-range data and guarded writes preserve malformed markers', async () => {
+  const { hasGunsViewsMarkers, isValidGunsViews, parseGunsViews, replaceGunsViews } = await syncModule;
+  const saved = `window.__GUNS_VIEWS_BASE = /*GUNS_VIEWS_START*/27/*GUNS_VIEWS_END*/;\nconst CFG = { /* GUNS_VIEWS_SYNC:START */ gunsViewsSyncedAt: '2026-12-05', /* GUNS_VIEWS_SYNC:END */ };\n<span><!--GUNS_VIEWS_TEXT_START-->27<!--GUNS_VIEWS_TEXT_END--></span>`;
+  assert.equal(parseGunsViews('{"views": "12,345"}'), 12345);
+  assert.equal(parseGunsViews('{\\"profileViews\\": 7654321}'), 7654321);
+  assert.equal(parseGunsViews('<span>1,234 Profile Views</span>'), 1234);
+  assert.equal(parseGunsViews('<main>Access denied</main>'), null);
+  assert.equal(isValidGunsViews(0), true);
+  assert.equal(isValidGunsViews(10_000_000_000), false);
+  assert.equal(hasGunsViewsMarkers(saved), true);
+
+  const updated = replaceGunsViews(saved, 12345, '2026-12-06');
+  assert.equal(updated.updated, true);
+  assert.match(updated.html, /GUNS_VIEWS_START\*\/12345/);
+  assert.match(updated.html, /gunsViewsSyncedAt: '2026-12-06'/);
+  assert.match(updated.html, /GUNS_VIEWS_TEXT_START-->12,345/);
+  assert.equal(replaceGunsViews(updated.html, 12345, '2026-12-07').updated, false);
+  assert.equal(replaceGunsViews(saved, 10_000_000_000, '2026-12-06').html, saved);
+
+  for (const malformed of [
+    saved.replace('/*GUNS_VIEWS_END*/', ''),
+    saved.replace('<!--GUNS_VIEWS_TEXT_END-->', ''),
+    saved.replace('gunsViewsSyncedAt:', 'gunsViewsSyncedOn:'),
+    saved.replace('/*GUNS_VIEWS_START*/27/*GUNS_VIEWS_END*/', '/*GUNS_VIEWS_START*/27/*GUNS_VIEWS_END*//*GUNS_VIEWS_START*/28/*GUNS_VIEWS_END*/')
+  ]) {
+    assert.equal(hasGunsViewsMarkers(malformed), false);
+    assert.equal(replaceGunsViews(malformed, 999, '2026-12-06').updated, false);
+    assert.equal(replaceGunsViews(malformed, 999, '2026-12-06').html, malformed);
+  }
+});
+
+test('Guns view sync markers in the real index permit one atomic validated count/date update', async () => {
+  const { hasGunsViewsMarkers, replaceGunsViews } = await syncModule;
+  const saved = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  assert.equal(hasGunsViewsMarkers(saved), true);
+  const updated = replaceGunsViews(saved, 12345, '2026-12-06');
+  assert.equal(updated.updated, true);
+  assert.match(updated.html, /window\.__GUNS_VIEWS_BASE = \/\*GUNS_VIEWS_START\*\/12345/);
+  assert.match(updated.html, /gunsViewsSyncedAt: '2026-12-06'/);
+  assert.match(updated.html, /GUNS_VIEWS_TEXT_START-->12,345/);
+  assert.match(saved, /gunsViewsSyncedAt: '2026-12-05'/);
+});
+
+test('Enka schema accepts a complete profile and rejects malformed player snapshots', async () => {
+  const { isValidEnkaPayload } = await syncModule;
+  assert.equal(isValidEnkaPayload({ playerInfo: { level: 59, worldLevel: 9, finishAchievementNum: 1116 } }), true);
+  assert.equal(isValidEnkaPayload({ playerInfo: { level: 0, worldLevel: 9, finishAchievementNum: 1116 } }), false);
+  assert.equal(isValidEnkaPayload({ playerInfo: [] }), false);
+});
+
+test('provider fetch retries transient and schema failures, then returns the first validated failover', async () => {
+  const { fetchFirstValidated } = await syncModule;
+  const calls = [];
+  const waits = [];
+  let primaryCalls = 0;
+  const result = await fetchFirstValidated([
+    {
+      name: 'primary', url: 'https://example.test/primary', format: 'json', maxAttempts: 2,
+      validate: (payload) => payload?.ok === true
+    },
+    {
+      name: 'fallback', url: 'https://example.test/fallback', format: 'json',
+      validate: (payload) => payload?.ok === true
+    }
+  ], {
+    fetchImpl: async (url) => {
+      calls.push(url);
+      if (url.endsWith('/primary')) {
+        primaryCalls += 1;
+        return primaryCalls === 1
+          ? response(503, 'temporary upstream error')
+          : response(200, JSON.stringify({ ok: false }));
+      }
+      return response(200, JSON.stringify({ ok: true, from: 'fallback' }));
+    },
+    retryDelayMs: 25,
+    wait: async (ms) => waits.push(ms)
+  });
+
+  assert.equal(result.source, 'fallback');
+  assert.deepEqual(result.value, { ok: true, from: 'fallback' });
+  assert.deepEqual(calls, [
+    'https://example.test/primary',
+    'https://example.test/primary',
+    'https://example.test/fallback'
+  ]);
+  assert.deepEqual(waits, [25]);
+  assert.equal(result.attempts.length, 3);
+  assert.equal(result.attempts.at(-1).valid, true);
+  assert.match(result.attempts[1].error, /schema validation/);
+});
+
+test('provider body-size limits reject oversized feeds before they can be accepted', async () => {
+  const { fetchFirstValidated } = await syncModule;
+  const result = await fetchFirstValidated([
+    {
+      name: 'oversized primary', url: 'https://example.test/large', format: 'text', maxBytes: 4,
+      validate: (value) => value === 'valid'
+    },
+    {
+      name: 'small failover', url: 'https://example.test/small', format: 'text',
+      validate: (value) => value === 'valid'
+    }
+  ], {
+    fetchImpl: async (url) => url.endsWith('/large')
+      ? response(200, 'oversized payload', { 'content-length': '16' })
+      : response(200, 'valid'),
+    retryDelayMs: 0,
+    wait: async () => {}
+  });
+  assert.equal(result.source, 'small failover');
+  assert.equal(result.value, 'valid');
+  assert.match(result.attempts[0].error, /4-byte limit/);
+});
+
+test('Enka HTTP 424 is treated as transient and retried before preserving the profile', async () => {
+  const { fetchFirstValidated } = await syncModule;
+  let calls = 0;
+  const waits = [];
+  const result = await fetchFirstValidated([{
+    name: 'Enka.Network', url: 'https://enka.test/profile', format: 'json',
+    validate: (payload) => payload?.playerInfo?.level === 59
+  }], {
+    fetchImpl: async () => {
+      calls += 1;
+      return calls === 1 ? response(424, 'temporarily unavailable') : response(200, JSON.stringify({ playerInfo: { level: 59 } }));
+    },
+    retryDelayMs: 15,
+    wait: async (ms) => waits.push(ms)
+  });
+
+  assert.equal(result.value.playerInfo.level, 59);
+  assert.equal(calls, 2);
+  assert.deepEqual(waits, [15]);
+});
+
+test('Enka GitHub Contents fallback keeps its source branch and decodes wrapped JSON', async () => {
+  const { decodeGithubContentsPayload, enkaDocsFallbackProvider } = await syncModule;
+  const expected = { name: 'localized names' };
+  const encoded = Buffer.from(JSON.stringify(expected)).toString('base64');
+  const payload = { encoding: 'base64', content: `${encoded.slice(0, 8)}\n${encoded.slice(8)}` };
+  const validate = (value) => value?.name === 'localized names';
+  const provider = enkaDocsFallbackProvider(
+    'https://raw.githubusercontent.com/EnkaNetwork/API-docs/main/store/gi/locs.json',
+    validate
+  );
+
+  assert.deepEqual(decodeGithubContentsPayload(payload), expected);
+  assert.equal(provider.url, 'https://api.github.com/repos/EnkaNetwork/API-docs/contents/store/gi/locs.json?ref=main');
+  assert.equal(provider.validate(decodeGithubContentsPayload(payload)), true);
+});
+
+test('version metadata updates require explicit authoritative confirmation', async () => {
+  const { syncVersionMetadata } = await syncModule;
+  const html = `const CONFIG = {
+  currentVersion: '7.2',
+  currentVersionName: 'Version 7.2',
+  currentVersionDate: '2026-11-04',
+  currentVersionNotes: [],
+  nextVersion: '7.3',
+  nextVersionName: 'Version 7.3 — The World She Loves',
+  nextVersionDate: '2026-12-16',
+  nextVersionNotes: [
+    'Existing confirmed notes'
+  ],
+  /* ENKA:START */
+`;
+  const candidate = { bannerVersion: '7.4', versionReleaseDate: '2027-01-27' };
+  const now = new Date('2026-12-05T00:00:00Z');
+
+  const untrusted = syncVersionMetadata(html, candidate, now);
+  assert.equal(untrusted.updated, false);
+  assert.equal(untrusted.html, html);
+
+  const invalidDate = syncVersionMetadata(html, { ...candidate, authoritative: true, versionReleaseDate: '2027-02-30' }, now);
+  assert.equal(invalidDate.updated, false);
+  assert.equal(invalidDate.html, html);
+
+  const trusted = syncVersionMetadata(html, { ...candidate, authoritative: true }, now);
+  assert.equal(trusted.updated, true);
+  assert.match(trusted.html, /nextVersion: "7\.4"/);
+  assert.match(trusted.html, /nextVersionDate: "2027-01-27"/);
+  assert.match(trusted.html, /nextVersionNotes: \[\]/);
+});
+
+test('generated countdown and event cards use current config and synced event data', async () => {
+  const { buildCountdownsBoardSvg, buildEventCalendarSvg, buildResetsBannersSvg } = await syncModule;
+  const now = new Date('2026-12-05T12:00:00Z');
+  const events = [{
+    name: 'Event Wish: Aurora Banner', start: '2026-12-05', end: '2026-12-15', category: 'wish', reward: '5★ Wishes'
+  }];
+  const calendar = buildEventCalendarSvg(events, now, { version: '7.4', source: 'HoYoLAB Global' });
+  const resetBoard = buildResetsBannersSvg(events, now, { currentVersion: '7.2', nextVersion: '7.3' });
+  const countdownBoard = buildCountdownsBoardSvg({
+    currentVersion: '7.2', nextVersion: '7.4', nextVersionName: 'Version 7.4 — New chapter', nextVersionDate: '2027-01-27',
+    banner: { bannerSubtitle: 'Aurora Banner', bannerTimesISO: { america: '2026-12-05T00:00:00Z', europe: '2026-12-05T00:00:00Z', asia: '2026-12-05T00:00:00Z' } },
+    maintenance: {}, livestream: {}
+  }, now);
+
+  assert.match(calendar, /VERSION 7\.4 EVENT CALENDAR/);
+  assert.match(calendar, /HoYoLAB Global/);
+  assert.match(calendar, /Aurora Banner/);
+  assert.match(resetBoard, /Aurora Banner/);
+  assert.match(resetBoard, /12\/05/);
+  assert.match(countdownBoard, /v7\.2 → v7\.4/);
+  assert.match(countdownBoard, /Genshin Impact Version 7\.4 Countdowns Board/);
+  assert.doesNotMatch(countdownBoard, /Anastasya|Zibai|Varka/);
+});
+
+test('sync CLI exposes independent Enka and events skip switches', async () => {
+  const { parseArgs } = await syncModule;
+  const options = parseArgs(['--skip-enka', '--skip-events', '--skip-codes', '--uid=123456789']);
+  assert.equal(options.skipEnka, true);
+  assert.equal(options.skipEvents, true);
+  assert.equal(options.skipCodes, true);
+  assert.equal(options.uid, '123456789');
+});

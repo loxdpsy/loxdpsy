@@ -47,6 +47,34 @@ function cssToken(block, name) {
   return match[1];
 }
 
+function readShowcaseRecords() {
+  const startMarker = '/* SHOWCASE:START */';
+  const endMarker = '/* SHOWCASE:END */';
+  const sectionStart = html.indexOf(startMarker);
+  const sectionEnd = html.indexOf(endMarker, sectionStart + startMarker.length);
+  assert.ok(sectionStart >= 0 && sectionEnd > sectionStart, 'Expected ordered showcase markers');
+  const section = html.slice(sectionStart, sectionEnd);
+  const property = section.indexOf('enkaShowcase:');
+  const arrayStart = section.indexOf('[', property);
+  assert.ok(property >= 0 && arrayStart > property, 'Expected Enka showcase array');
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+  for (let index = arrayStart; index < section.length; index += 1) {
+    const char = section[index];
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (char === '\\') escaped = true;
+      else if (char === '"') inString = false;
+      continue;
+    }
+    if (char === '"') inString = true;
+    else if (char === '[') depth += 1;
+    else if (char === ']' && --depth === 0) return JSON.parse(section.slice(arrayStart, index + 1));
+  }
+  assert.fail('Unterminated Enka showcase array');
+}
+
 function contrastRatio(foreground, background) {
   const luminance = (hex) => {
     const channels = [1, 3, 5].map((offset) => parseInt(hex.slice(offset, offset + 2), 16) / 255);
@@ -291,7 +319,7 @@ test('shared reading colors, footer controls, and Etherealmber labels stay acces
   assert.ok(refinements.includes('footer.footer .footer__legal-btn {'));
   assert.ok(refinements.includes('footer.footer .footer__service-pill {\n  min-height: 32px;'));
   assert.match(html, /atlas-bento\.css\?v=97["']/);
-  assert.match(html, /ui-refinements\.css\?v=125["']/);
+  assert.match(html, /ui-refinements\.css\?v=127["']/);
   assert.ok(refinements.includes('min-height: 44px;\n    text-align: center;'));
   assert.match(palettes['Don Garage'], /color-scheme:\s*light;/);
   assert.match(palettes['Don Studio'], /color-scheme:\s*dark;/);
@@ -425,6 +453,17 @@ test('the compact icon-only Discord launcher has no persistent circular outline'
   assert.match(refinements, /nav__discord-btn:not\(\.has-activity\)/);
 });
 
+test('Discord topbar hover feedback keeps its pointer hitbox stationary', () => {
+  const baseRule = refinements.match(/header\.nav#site-nav \.nav__discord-btn\s*\{([^}]*)\}/);
+  const hoverRule = refinements.match(/header\.nav#site-nav \.nav__discord-btn:hover,\s*header\.nav#site-nav \.nav__discord-btn:focus-visible\s*\{([^}]*)\}/);
+  assert.ok(baseRule, 'expected the shared Discord launcher rule');
+  assert.ok(hoverRule, 'expected the shared Discord hover/focus rule');
+  assert.doesNotMatch(baseRule[1], /transition:[^;]*\btransform\b/i);
+  assert.match(hoverRule[1], /transform:\s*none !important;/);
+  assert.doesNotMatch(hoverRule[1], /translate|scale|rotate/i);
+  assert.ok(html.includes('css/ui-refinements.css?v=127'), 'the hover fix must bypass cached stylesheets');
+});
+
 test('hovering or focusing Discord preserves the minimized header and stable activity hit area', () => {
   const targetStyles = refinements.slice(refinements.lastIndexOf('/* Minimized means the page tabs fold away'));
   assert.match(core, /nav\.addEventListener\('pointerover',[\s\S]*?pointerOnDiscord = isDiscordTarget/);
@@ -467,7 +506,7 @@ test('Discord activity art appears in the compact header and long labels marquee
   assert.ok(html.includes('<img class="nav__discord-thumb" id="nav-discord-art"'));
   assert.ok(html.includes('<span class="nav__discord-activity-track">'));
   assert.ok(html.includes('<span class="nav__discord-activity-copy" aria-hidden="true"></span>'));
-  assert.ok(html.includes('discord-activity-popover.js?v=113'));
+  assert.ok(html.includes('discord-activity-popover.js?v=114'));
   assert.match(popover, /updateTriggerArt\(artSrc \|\| cleanHttpsUrl\(primary\.secondaryArt\)\)/);
   assert.match(popover, /renderTriggerActivity\(activity, statusAndActivity\)/);
   assert.match(popover, /node\.classList\.toggle\('is-marquee', label\.length >= 18\)/);
@@ -535,7 +574,73 @@ test('Skirk roadmap reflects the crowned Burst and adds account-based squad upgr
   assert.match(genshinCss, /html\[data-theme="dawn"\] \.skirk-team-upgrades/);
   assert.match(genshinCss, /@media \(max-width: 520px\)[\s\S]*?\.skirk-team-upgrades__grid\{ grid-template-columns:minmax\(0,1fr\); \}/);
   assert.match(core, /const skirk = byName\('Skirk',[\s\S]*?tQ: 10/);
-  assert.match(core, /skirk-talents-tag'\)\.textContent = 'Talents ' \+ \(sk\.talents \|\| '2 \/ 11 \/ 10'\)/);
+  assert.match(core, /skirk-talents-tag'\)\.textContent = 'Talents ' \+ talentLabel/);
+});
+
+test('the wish archive table keeps totals aligned and scrolls rather than crushing book columns', () => {
+  assert.match(html, /class="wish-table wish-table--era" aria-label="Major version cycle wish totals"/);
+  assert.match(core, /\{ t: 'Selected Total \(Est\. Wishes\)', span: 2, label: true \}/);
+  assert.match(core, /if \(v\.span\) td\.colSpan = v\.span/);
+  assert.match(genshinCss, /#wpanel-overall \.wish-src-table-wrap\{[\s\S]*?overflow-x:auto !important/);
+  assert.match(genshinCss, /#wpanel-overall \.wish-table\{ min-width:644px !important; \}/);
+  assert.match(genshinCss, /@media \(max-width:1020px\)[\s\S]*?#wpanel-overall:not\(\[hidden\]\)\{ grid-template-columns:minmax\(0,1fr\) !important; \}/);
+  assert.match(genshinCss, /#wpanel-overall \.wish-table tfoot td\.wish-total-label\{[\s\S]*?text-align:left !important/);
+  assert.match(genshinCss, /#era-compare-chart \.wchart-row\{[\s\S]*?minmax\(0,1fr\)/);
+});
+
+test('Skirk cards and DPS summary follow synced Enka levels, talents, stats, and the active rotation model', () => {
+  assert.match(html, /Each card uses the latest saved public Enka showcase for level, constellation, talents, and combat stats/);
+  assert.match(html, /id="skirk-hero-set-name"/);
+  assert.match(html, /id="skirk-team-dps-value"/);
+  assert.match(html, /id="skirk-team-dps-breakdown"/);
+  assert.match(html, /id="skirk-team-dps-refresh"/);
+  assert.match(html, /Reload Enka preset/);
+  assert.match(html, /Calculator estimate only—not recorded in-game DPS/);
+  assert.match(core, /21 Skirk Flash normal hits and 3 charged hits/);
+  assert.doesNotMatch(core, /Skirk E -> Q\(Extinction/);
+  assert.match(core, /accountRecordAvailable: enkaNames\.has\(name\.toLowerCase\(\)\)/);
+  assert.match(core, /no saved Enka showcase data for/);
+  assert.match(core, /window\.__LOXDPSY_TEAM_DPS_SNAPSHOT = dpsSnapshot/);
+  assert.match(core, /loxdpsy:team-dps-updated/);
+  assert.match(core, /renderTeamDpsSnapshot\(window\.__LOXDPSY_TEAM_DPS_SNAPSHOT\)/);
+  assert.match(core, /skirk-mate__meta/);
+  assert.match(core, /live\.weapon\?\.name/);
+});
+
+test('Skirk showcase and squad stats are sourced from available synced Enka records, never stale numeric fallbacks', () => {
+  const records = readShowcaseRecords();
+  const byName = new Map(records.map((record) => [String(record.name || '').toLowerCase(), record]));
+  const squad = ['Skirk', 'Furina', 'Escoffier', 'Vodyanitsa'];
+  for (const name of squad) {
+    const record = byName.get(name.toLowerCase());
+    assert.ok(record, `${name} must have a saved Enka showcase record`);
+    assert.ok(Number.isInteger(record.level) && record.level >= 1 && record.level <= 100, `${name} level is synced`);
+    assert.ok(Number.isInteger(record.constellation) && record.constellation >= 0, `${name} constellation is synced`);
+    assert.match(record.talents, /^\d+\s*\/\s*\d+\s*\/\s*\d+$/, `${name} talents are synced`);
+    assert.ok(record.weapon && Number.isInteger(record.weapon.level) && Number.isInteger(record.weapon.refinement), `${name} weapon data is synced`);
+    assert.ok(Number.isFinite(record.atk) && Number.isFinite(record.cr) && Number.isFinite(record.cd), `${name} combat stats are synced`);
+  }
+  const skirkPage = core.slice(core.indexOf('function setupSkirkPage'), core.indexOf('const DISCORD_RPC_CONFIG'));
+  assert.match(skirkPage, /const sk = scList\.find\(\(c\) => c && c\.name === 'Skirk'\)/);
+  assert.match(skirkPage, /accountNumber\(sk\.level\)/);
+  assert.match(skirkPage, /accountNumber\(sk\.cr\)/);
+  assert.match(skirkPage, /displayNumber\(sk\.hp\)/);
+  assert.match(skirkPage, /skirk-hero-set-name/);
+  assert.match(skirkPage, /Enka showcase unavailable/);
+  assert.doesNotMatch(skirkPage, /sk\.level\s*\|\|\s*90|sk\.talents\s*\|\|\s*'2 \/ 11 \/ 10'|sk\.cr\s*\|\|\s*50\.5|sk\.cd\s*\|\|\s*263\.9/);
+  assert.match(core, /const f = enka\.find\(\(c\) => c\.name\.toLowerCase\(\) === n\.toLowerCase\(\)\)/);
+  assert.match(core, /window\.__LOXDPSY_TEAM_DPS_SNAPSHOT = dpsSnapshot/);
+});
+
+test('playing and listening activity copy gets an accessible dialog marquee with reduced-motion fallback', () => {
+  assert.match(popover, /function supportsActivityMarquee\(activity\)/);
+  assert.match(popover, /function renderActivityLine\(node, value, fallback/);
+  assert.match(popover, /renderActivityLine\(fields\.activityTitle, primary\.title/);
+  assert.match(popover, /renderActivityLine\(fields\.subtitle, primary\.subtitle/);
+  assert.match(popover, /second\.setAttribute\('aria-hidden', 'true'\)/);
+  assert.match(refinements, /discord-dialog__activity-marquee\s*\{[\s\S]*?animation-name:discordDialogActivityMarquee/);
+  assert.match(refinements, /@keyframes discordDialogActivityMarquee\s*\{[\s\S]*?translateX\(-50%\)/);
+  assert.match(refinements, /@media \(prefers-reduced-motion:reduce\)[\s\S]*?discord-dialog__activity-marquee\s*\{[\s\S]*?animation:none !important/);
 });
 
 test('compact topbar initializes at restored scroll and Don Toliver footer/legal contrast is improved', () => {

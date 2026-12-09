@@ -280,14 +280,15 @@ header.nav#site-nav .nav__discord-btn {
   letter-spacing: .06em !important;
   white-space: nowrap !important;
   cursor: pointer;
-  transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease !important;
+  transition: color .18s ease, background .18s ease, border-color .18s ease !important;
 }
 header.nav#site-nav .nav__discord-btn:hover,
 header.nav#site-nav .nav__discord-btn:focus-visible {
   border-color: var(--quick-accent) !important;
   background: var(--quick-hover) !important;
   color: var(--quick-ink) !important;
-  transform: translateY(-1px) !important;
+  /* Keep the pointer hitbox stationary; translating the launcher can make it flicker at the top edge. */
+  transform: none !important;
 }
 header.nav#site-nav .nav__discord-btn svg {
   display: block;
@@ -3900,4 +3901,65 @@ html[data-page="dontoliver"] #dontoliver > .dt-wrap,
     margin-inline:0 !important;
     padding-inline:max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)) !important;
   }
+}
+
+/* Long Discord game/music copy scrolls in the activity dialog without losing its full accessible label. */
+.discord-activity-dialog .discord-dialog__panel .gi-rpc__act-title.is-marquee,
+.discord-activity-dialog .discord-dialog__layout .discord-dialog__activity-title.is-marquee,
+.discord-activity-dialog .discord-dialog__panel .gi-rpc__act-sub.is-marquee,
+.discord-activity-dialog .discord-dialog__layout .discord-dialog__activity-sub.is-marquee{
+  display:block !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  overflow:hidden !important;
+  overflow-wrap:normal !important;
+  text-overflow:clip !important;
+  white-space:nowrap !important;
+}
+.discord-activity-dialog .discord-dialog__activity-marquee{
+  display:flex;
+  width:max-content;
+  min-width:100%;
+  max-width:none;
+  gap:2.6rem;
+  padding-right:2.6rem;
+  animation-name:discordDialogActivityMarquee;
+  animation-timing-function:linear;
+  animation-iteration-count:infinite;
+  will-change:transform;
+}
+.discord-activity-dialog .discord-dialog__activity-marquee-copy{
+  flex:0 0 auto;
+  white-space:nowrap;
+}
+.discord-activity-dialog .discord-dialog__activity-marquee-copy[aria-hidden="true"]{ user-select:none; }
+.discord-activity-dialog .gi-rpc__act-title.is-marquee:hover > .discord-dialog__activity-marquee,
+.discord-activity-dialog .discord-dialog__activity-title.is-marquee:hover > .discord-dialog__activity-marquee,
+.discord-activity-dialog .gi-rpc__act-title.is-marquee:focus-within > .discord-dialog__activity-marquee,
+.discord-activity-dialog .discord-dialog__activity-title.is-marquee:focus-within > .discord-dialog__activity-marquee{
+  animation-play-state:paused;
+}
+@keyframes discordDialogActivityMarquee{
+  to{ transform:translateX(-50%); }
+}
+@media (prefers-reduced-motion:reduce){
+  .discord-activity-dialog .discord-dialog__activity-marquee{
+    display:block;
+    width:100%;
+    min-width:0;
+    padding:0;
+    overflow:hidden;
+    animation:none !important;
+    transform:none !important;
+    will-change:auto;
+  }
+  .discord-activity-dialog .discord-dialog__activity-marquee-copy{
+    display:block;
+    max-width:100%;
+    overflow:hidden;
+    overflow-wrap:anywhere;
+    text-overflow:ellipsis;
+    white-space:normal;
+  }
+  .discord-activity-dialog .discord-dialog__activity-marquee-copy[aria-hidden="true"]{ display:none; }
 }
