@@ -264,7 +264,7 @@ test('shared reading colors, footer controls, and Etherealmber labels stay acces
   assert.ok(refinements.includes('footer.footer .footer__legal-btn {'));
   assert.ok(refinements.includes('footer.footer .footer__service-pill {\n  min-height: 32px;'));
   assert.match(html, /atlas-bento\.css\?v=97["']/);
-  assert.match(html, /ui-refinements\.css\?v=121["']/);
+  assert.match(html, /ui-refinements\.css\?v=122["']/);
   assert.ok(refinements.includes('min-height: 44px;\n    text-align: center;'));
   assert.match(palettes['Don Garage'], /color-scheme:\s*light;/);
   assert.match(palettes['Don Studio'], /color-scheme:\s*dark;/);
@@ -441,7 +441,9 @@ test('expanded Discord music timing stays directly beneath its activity title an
 
   const narrowDesktop = refinements.slice(refinements.lastIndexOf('/* Narrow desktop widths'));
   assert.match(narrowDesktop, /@media \(min-width:769px\) and \(max-width:900px\)/);
-  assert.match(narrowDesktop, /\.nav__inner\s*\{[^}]*justify-content:flex-start !important/);
+  assert.match(narrowDesktop, /@media \(min-width:769px\) and \(max-width:1040px\)/);
+  assert.match(narrowDesktop, /header\.nav#site-nav\s*\{[^}]*width:min\(860px, calc\(100vw - 48px\)\) !important/);
+  assert.match(narrowDesktop, /\.nav__inner\s*\{[^}]*justify-content:space-between !important/);
   assert.match(narrowDesktop, /\.nav__page-tabs\s*\{[^}]*flex:0 0 auto !important;[^}]*width:max-content !important;[^}]*min-width:max-content !important;[^}]*margin:0 !important;[^}]*justify-content:flex-start !important/);
   assert.match(narrowDesktop, /nav__page-tabs \.page-tab\s*\{[^}]*font-size:9\.4px !important/);
   assert.match(narrowDesktop, /nav__discord-btn\.has-player\s*\{[^}]*min-width:min\(180px,24vw\) !important;[^}]*max-width:min\(230px,29vw\) !important/);
