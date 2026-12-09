@@ -3851,3 +3851,13 @@ header.nav#site-nav .nav__discord-btn.is-activity-changing .nav__discord-thumb {
     flex:0 1 auto !important;
   }
 }
+
+/* Keep the minimized, icon-only Discord launcher borderless; the expanded activity pill keeps its outline. */
+html header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-btn:not(.has-activity),
+html header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-btn:not(.has-activity):hover,
+html header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-btn:not(.has-activity):focus-visible {
+  border:0 !important;
+  border-radius:8px !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}

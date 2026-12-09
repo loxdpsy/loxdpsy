@@ -2095,6 +2095,22 @@ html[data-theme="dawn"] .gi-bm-passive h4{ color:#7a5614; }
 }
 
 @media (max-width:960px){
+  .gi-advbook-outer{
+    flex-direction:column !important;
+    align-items:stretch !important;
+  }
+  .gi-advbook__tabs{
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    box-sizing:border-box !important;
+  }
+  .gi-advbook__cover{
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    box-sizing:border-box !important;
+  }
   .gi-pbook__left,
   .gi-pbook__right{ min-height:0 !important; height:auto !important; }
   .gi-pbook__pane:not([hidden]){ min-height:0 !important; }
@@ -5245,6 +5261,12 @@ html[data-theme="dawn"] .tclock__tri{ color:#9c752b; }
 html.js.is-loading main,
 html.js.is-loading footer{
   visibility:hidden !important;
+}
+html.js.is-loading #site-quick-tools,
+html.js.is-loading .btt-fab{
+  visibility:hidden !important;
+  opacity:0 !important;
+  pointer-events:none !important;
 }
 html.js.is-loading .hero__astrolabe,
 html.js.is-loading .paimon-clock__outer,

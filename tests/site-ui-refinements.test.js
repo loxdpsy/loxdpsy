@@ -14,6 +14,8 @@ const fxCss = fs.readFileSync(path.join(root, 'css', 'fx.css'), 'utf8');
 const popover = fs.readFileSync(path.join(root, 'js', 'discord-activity-popover.js'), 'utf8');
 const paimonLoader = fs.readFileSync(path.join(root, 'js', 'paimon-loader.js'), 'utf8');
 const core = fs.readFileSync(path.join(root, 'js', 'core.js'), 'utf8');
+const cursorJs = fs.readFileSync(path.join(root, 'js', 'cursor.js'), 'utf8');
+const chromeJs = fs.readFileSync(path.join(root, 'js', 'chrome.js'), 'utf8');
 
 function cssBlock(selector) {
   const start = refinements.indexOf(selector + ' {');
@@ -67,6 +69,31 @@ test('Genshin hero copy stays local while all shared page tabs remain intact', (
   assert.match(hero, /Current Patch &amp; Nations/);
   assert.doesNotMatch(hero, /Archive of Etherealmber|worlds beyond|founder of <strong>Etherealmber|Explore Etherealmber|Don Toliver|Black Clover/);
   for (const page of ['GENSHIN', 'SKIRK', 'ASTA', 'DON TOLIVER', 'ETHEREALMBER']) assert.match(tabs, new RegExp(page));
+});
+
+test('the shared Cyrillic header wordmark stays constant while its active page label changes', () => {
+  const pageChrome = chromeJs.slice(chromeJs.indexOf('const PAGE_CHROME'), chromeJs.indexOf('window.__syncThemeLabels'));
+  for (const page of ['skirk', 'asta', 'dontoliver', 'etherealmber']) {
+    const start = pageChrome.indexOf(`${page}: {`);
+    const end = pageChrome.indexOf('\n      }', start);
+    const entry = pageChrome.slice(start, end);
+    assert.match(entry, /brandWord: 'Хайтэм'/, `${page} uses the shared Cyrillic wordmark`);
+    assert.match(entry, /brandSuffix: '\?'/, `${page} keeps the question-mark styling`);
+    assert.match(entry, /brandSub: 'Хайтэм\?'/, `${page} keeps the matching reflection`);
+  }
+  assert.match(chromeJs, /const activeBrandLabel = shortNames\[key\] \|\| key\.toUpperCase\(\)/);
+  assert.match(chromeJs, /aria-label', meta\.brandWord \+ meta\.brandSuffix \+ ' · ' \+ activeBrandLabel \+ ' Top'/);
+});
+
+test('the Skirk choice section is removed without changing unrelated Asta or team copy', () => {
+  assert.doesNotMatch(html, /Why I Chose Skirk|skirk-why-title|skirk-personal-copy|class="skirk-essay"|class="skirk-pillars"/);
+  assert.match(html, /When I build my own projects from scratch \(<em>Etherealmber<\/em>\)/);
+  assert.match(core, /thanks to Fischl/);
+});
+
+test('the Genshin intro hides the persistent bottom controls until the loader exits', () => {
+  const introIsolation = genshinCss.slice(genshinCss.indexOf('/* Shared intro overlays isolate the page beneath them while they are active. */'));
+  assert.match(introIsolation, /html\.js\.is-loading #site-quick-tools,[\s\S]*?html\.js\.is-loading \.btt-fab\s*\{[\s\S]*?visibility:hidden !important;[\s\S]*?pointer-events:none !important;/);
 });
 
 test('global Discord dialog restores the former profile details beside the live activity and keeps history collapsed', () => {
@@ -264,7 +291,7 @@ test('shared reading colors, footer controls, and Etherealmber labels stay acces
   assert.ok(refinements.includes('footer.footer .footer__legal-btn {'));
   assert.ok(refinements.includes('footer.footer .footer__service-pill {\n  min-height: 32px;'));
   assert.match(html, /atlas-bento\.css\?v=97["']/);
-  assert.match(html, /ui-refinements\.css\?v=123["']/);
+  assert.match(html, /ui-refinements\.css\?v=124["']/);
   assert.ok(refinements.includes('min-height: 44px;\n    text-align: center;'));
   assert.match(palettes['Don Garage'], /color-scheme:\s*light;/);
   assert.match(palettes['Don Studio'], /color-scheme:\s*dark;/);
@@ -315,9 +342,16 @@ test('intro replay keeps each page loader and mobile shortcut on the shared acti
   assert.match(runtime, /deskIntro && deskIntro\.click\) deskIntro\.click\(\)/);
 });
 
-test('tablet handbook controls wrap below chapter titles instead of colliding with them', () => {
+test('tablet handbook controls wrap below chapter titles and the book stays full-width through 960px', () => {
   assert.match(refinements, /@media \(min-width: 761px\) and \(max-width: 1180px\)[\s\S]*?\.gi-advbook__topbar\s*\{[\s\S]*?grid-template-columns: minmax\(0, 1fr\)/);
   assert.match(refinements, /\.gi-advbook__toptools\s*\{[\s\S]*?flex-wrap: wrap !important/);
+
+  const tabletBookStart = genshinCss.indexOf('@media (max-width:960px){');
+  const tabletBookEnd = genshinCss.indexOf('@media (max-width:640px){', tabletBookStart);
+  const tabletBook = genshinCss.slice(tabletBookStart, tabletBookEnd);
+  assert.match(tabletBook, /\.gi-advbook-outer\s*\{[^}]*flex-direction:column !important;[^}]*align-items:stretch !important/);
+  assert.match(tabletBook, /\.gi-advbook__tabs\s*\{[^}]*width:100% !important;[^}]*max-width:100% !important/);
+  assert.match(tabletBook, /\.gi-advbook__cover\s*\{[^}]*width:100% !important;[^}]*box-sizing:border-box !important/);
 });
 
 test('Discord dialog publishes live Lanyard details and renders multiple activity records', () => {
@@ -350,7 +384,8 @@ test('custom cursor stays visible and is reparented into the Discord modal top l
   assert.match(popover, /dialog\.appendChild\(cursor\)/);
   assert.match(popover, /document\.body\.appendChild\(cursor\)/);
   assert.match(refinements, /\.discord-activity-dialog\[open\] > #gi-page-cursor/);
-  assert.match(fs.readFileSync(path.join(root, 'js', 'cursor.js'), 'utf8'), /dialog\.appendChild\(wrap\)/);
+  assert.match(cursorJs, /dialog\.appendChild\(wrap\)/);
+  assert.match(cursorJs, /const HOVER_SEL = '[^'\n]*\[tabindex\]:not\(#gi-advbook-outer\)'/);
   assert.doesNotMatch(refinements, /html\.discord-activity-open #gi-page-cursor\s*\{[\s\S]*?display: none !important/);
   assert.doesNotMatch(refinements, /html\.discord-activity-open body \*,[\s\S]*?cursor: auto !important/);
   assert.match(refinements, /\.discord-dialog__activity-list\s*\{[\s\S]*?max-height: none !important;[\s\S]*?overflow: visible !important/);
@@ -372,6 +407,11 @@ test('compact desktop header preserves the wordmark and exposes a single-line Di
   assert.match(compact, /\.nav__discord-btn\.has-activity \.nav__discord-activity\s*\{[\s\S]*?display: block !important;[\s\S]*?flex: 1 1 auto !important/);
   assert.match(compact, /\.nav__discord-player,[\s\S]*?\.nav__discord-dot\s*\{\s*display: none !important/);
   assert.match(popover, /node\.classList\.toggle\('has-activity', Boolean\(statusAndActivity\)\)/);
+});
+
+test('the compact icon-only Discord launcher has no persistent circular outline', () => {
+  assert.match(refinements, /html header\.nav#site-nav\.is-compact:not\(\.is-peek\) \.nav__discord-btn:not\(\.has-activity\),[\s\S]*?\.nav__discord-btn:not\(\.has-activity\):focus-visible\s*\{[^}]*border:0 !important;[^}]*background:transparent !important;[^}]*box-shadow:none !important/);
+  assert.match(refinements, /nav__discord-btn:not\(\.has-activity\)/);
 });
 
 test('hovering or focusing Discord preserves the minimized header and stable activity hit area', () => {

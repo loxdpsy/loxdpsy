@@ -57,7 +57,7 @@
     }
   };
 
-  const HOVER_SEL = 'a, button, [role="button"], [role="tab"], [role="menuitem"], label, select, summary, input[type="checkbox"], input[type="radio"], input[type="range"], input[type="submit"], input[type="button"], .dt-ed-card, .dt-swatch, .dt-track, .dt-vid-card, .dt-era-tab, .bc-vo-item, .gi-pcard, .enka-slot, .ak-card, [tabindex]';
+  const HOVER_SEL = 'a, button, [role="button"], [role="tab"], [role="menuitem"], label, select, summary, input[type="checkbox"], input[type="radio"], input[type="range"], input[type="submit"], input[type="button"], .dt-ed-card, .dt-swatch, .dt-track, .dt-vid-card, .dt-era-tab, .bc-vo-item, .gi-pcard, .enka-slot, .ak-card, [tabindex]:not(#gi-advbook-outer)';
   const SUPPRESS_SEL = 'iframe, input[type="text"], input[type="search"], input[type="email"], input[type="url"], input[type="password"], input[type="number"], textarea, [contenteditable="true"]';
   const TAB_PAGE_MAP = {
     'ptab-genshin': 'genshin',
