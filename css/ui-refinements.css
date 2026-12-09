@@ -1570,7 +1570,8 @@ a.discord-dialog__activity-card-title:hover { color: var(--activity-accent); tex
   .discord-dialog__activity-card-art-secondary { width: 17px; height: 17px; }
 }
 
-/* Give the clock dial and readouts independent breathing room at every width. */
+/* Keep the clock dial fully inside its responsive hero lane while preserving its
+   full-size artwork at tablet and desktop widths. */
 .hero__crest {
   max-width: min(100%, 640px) !important;
   width: 100% !important;
@@ -1588,8 +1589,9 @@ a.discord-dialog__activity-card-title:hover { color: var(--activity-accent); tex
 }
 .hero__crest .tclock__wheel {
   order: 0 !important;
-  width: min(330px, 82vw) !important;
+  width: min(330px, 82vw, 100%) !important;
   height: min(330px, 82vw) !important;
+  max-width: 100% !important;
 }
 .hero__crest .tclock__hud {
   order: 1 !important;
@@ -1719,6 +1721,15 @@ html[data-theme="dawn"] .hero__crest .tclock__hint { color: #695a42 !important; 
   .hero__crest .tclock__readout { padding: 8px 9px !important; gap: 3px 8px !important; }
   .hero__crest .tclock__readout > .tclock__lbl { font-size: 10px !important; }
   .hero__crest .tclock__readout > .tclock__time { font-size: 19px !important; }
+}
+
+/* The base hero keeps a two-column layout from 861px up, but its clock column
+   was narrower than the fixed-size dial and got clipped by the hero boundary. */
+@media (min-width: 861px) and (max-width: 1020px) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(350px, .72fr) !important;
+    gap: clamp(18px, 2.6vw, 28px) !important;
+  }
 }
 
 /* Ensure the custom cursor layer stays visible above page chrome on pointer devices. */
@@ -3814,11 +3825,12 @@ header.nav#site-nav .nav__discord-btn.is-activity-changing .nav__discord-thumb {
   }
 }
 
-/* Give the mid-desktop navigation enough horizontal room for three distinct lanes.
-   Compact-without-peek retains its content-sized capsule from the rule above. */
+/* Stretch the mid-desktop navigation across the available viewport so the brand,
+   shared tabs, and live Discord player each keep a separate lane. Compact-without-
+   peek retains its content-sized capsule from the rule above. */
 @media (min-width:769px) and (max-width:1040px) {
   header.nav#site-nav {
-    width:min(860px, calc(100vw - 48px)) !important;
+    width:min(980px, calc(100vw - 24px)) !important;
   }
   header.nav#site-nav .nav__inner {
     justify-content:space-between !important;

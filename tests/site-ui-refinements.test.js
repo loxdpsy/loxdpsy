@@ -264,7 +264,7 @@ test('shared reading colors, footer controls, and Etherealmber labels stay acces
   assert.ok(refinements.includes('footer.footer .footer__legal-btn {'));
   assert.ok(refinements.includes('footer.footer .footer__service-pill {\n  min-height: 32px;'));
   assert.match(html, /atlas-bento\.css\?v=97["']/);
-  assert.match(html, /ui-refinements\.css\?v=122["']/);
+  assert.match(html, /ui-refinements\.css\?v=123["']/);
   assert.ok(refinements.includes('min-height: 44px;\n    text-align: center;'));
   assert.match(palettes['Don Garage'], /color-scheme:\s*light;/);
   assert.match(palettes['Don Studio'], /color-scheme:\s*dark;/);
@@ -337,6 +337,8 @@ test('Genshin clock readouts stay separated and shared labels have room to wrap'
   assert.match(html, /tclock__readout--current/);
   assert.match(html, /tclock__readout--target/);
   assert.match(refinements, /\.hero__crest \.tclock\s*\{[\s\S]*?grid-template-columns:\s*minmax\(0, 1fr\)/);
+  assert.match(refinements, /\.hero__crest \.tclock__wheel\s*\{[\s\S]*?width: min\(330px, 82vw, 100%\) !important;[\s\S]*?max-width: 100% !important/);
+  assert.match(refinements, /@media \(min-width: 861px\) and \(max-width: 1020px\)[\s\S]*?\.hero__grid\s*\{[\s\S]*?grid-template-columns: minmax\(0, 1fr\) minmax\(350px, \.72fr\) !important/);
   assert.match(refinements, /@media \(min-width:\s*1200px\)[\s\S]*?\.hero__crest \.tclock__wheel/);
 });
 
@@ -442,7 +444,7 @@ test('expanded Discord music timing stays directly beneath its activity title an
   const narrowDesktop = refinements.slice(refinements.lastIndexOf('/* Narrow desktop widths'));
   assert.match(narrowDesktop, /@media \(min-width:769px\) and \(max-width:900px\)/);
   assert.match(narrowDesktop, /@media \(min-width:769px\) and \(max-width:1040px\)/);
-  assert.match(narrowDesktop, /header\.nav#site-nav\s*\{[^}]*width:min\(860px, calc\(100vw - 48px\)\) !important/);
+  assert.match(narrowDesktop, /header\.nav#site-nav\s*\{[^}]*width:min\(980px, calc\(100vw - 24px\)\) !important/);
   assert.match(narrowDesktop, /\.nav__inner\s*\{[^}]*justify-content:space-between !important/);
   assert.match(narrowDesktop, /\.nav__page-tabs\s*\{[^}]*flex:0 0 auto !important;[^}]*width:max-content !important;[^}]*min-width:max-content !important;[^}]*margin:0 !important;[^}]*justify-content:flex-start !important/);
   assert.match(narrowDesktop, /nav__page-tabs \.page-tab\s*\{[^}]*font-size:9\.4px !important/);
