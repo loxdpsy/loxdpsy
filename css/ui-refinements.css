@@ -1894,27 +1894,34 @@ html[data-theme="dawn"] .hero__crest .tclock__hint { color: #695a42 !important; 
   gap: 6px !important;
 }
 .site-quick-tools .nav__icon-btn.is-quick-label-visible > span { display: inline !important; }
-/* On tablet-sized book spreads, give chapter titles and chapter controls separate
-   rows instead of letting the sub-page pills intrude into the heading. */
+/* Keep the chapter heading and its controls on one shared line on tablet spreads. */
 @media (min-width: 761px) and (max-width: 1180px) {
   .gi-advbook__topbar {
-    grid-template-columns: minmax(0, 1fr) !important;
-    column-gap: 0 !important;
-    row-gap: 8px !important;
-    align-items: start !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    column-gap: clamp(8px, 1.6vw, 16px) !important;
+    row-gap: 0 !important;
+    align-items: center !important;
   }
   .gi-advbook__title,
-  .gi-advbook__titlewrap { width: 100% !important; }
+  .gi-advbook__titlewrap {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
   .gi-advbook__toptools {
-    grid-column: 1 !important;
-    justify-content: flex-start !important;
-    flex-wrap: wrap !important;
+    grid-column: 2 !important;
+    justify-self: end !important;
+    width: max-content !important;
+    max-width: 100% !important;
+    justify-content: flex-end !important;
+    flex-wrap: nowrap !important;
+    gap: clamp(4px, .7vw, 8px) !important;
   }
   .gi-subpills,
   #adv-subpills:not([hidden]) {
     max-width: 100% !important;
-    flex-wrap: wrap !important;
-    flex-shrink: 1 !important;
+    flex-wrap: nowrap !important;
+    flex-shrink: 0 !important;
   }
 }
 
@@ -3860,4 +3867,37 @@ html header.nav#site-nav.is-compact:not(.is-peek) .nav__discord-btn:not(.has-act
   border-radius:8px !important;
   background:transparent !important;
   box-shadow:none !important;
+}
+
+/* One shared content rail keeps the Genshin, Skirk, Asta, NITROUS, and Etherealmber pages aligned. */
+#top > .hero__inner,
+#etherealmber > .wrap,
+html[data-page="dontoliver"] #dontoliver > .dt-wrap,
+#skirk > .wrap,
+#asta > .wrap {
+  box-sizing:border-box !important;
+}
+@media (min-width:769px) {
+  #top > .hero__inner,
+  #etherealmber > .wrap,
+  html[data-page="dontoliver"] #dontoliver > .dt-wrap,
+  #skirk > .wrap,
+  #asta > .wrap {
+    width:min(100% - clamp(48px, 6vw, 96px), var(--maxw)) !important;
+    max-width:var(--maxw) !important;
+    margin-inline:auto !important;
+    padding-inline:0 !important;
+  }
+}
+@media (max-width:768px) {
+  #top > .hero__inner,
+  #etherealmber > .wrap,
+  html[data-page="dontoliver"] #dontoliver > .dt-wrap,
+  #skirk > .wrap,
+  #asta > .wrap {
+    width:100% !important;
+    max-width:100% !important;
+    margin-inline:0 !important;
+    padding-inline:max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)) !important;
+  }
 }

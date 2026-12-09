@@ -285,7 +285,7 @@
     return 'Open Discord activity for ' + accountName + ' (@' + handle.replace(/^@/, '') + '): ' + statusLabel + activityPart + timingPart;
   }
 
-  function renderPrimaryTiming(activity) {
+  function renderPrimaryTiming(activity, now = Date.now()) {
     const start = Number(activity && activity.startedAt);
     const end = Number(activity && activity.endsAt);
     const mode = String(activity && activity.timestampMode || '');
@@ -293,7 +293,7 @@
     if (fields.progress) {
       fields.progress.hidden = !supportsProgress;
       if (supportsProgress) {
-        const elapsed = Math.min(end - start, Math.max(0, Date.now() - start));
+        const elapsed = Math.min(end - start, Math.max(0, now - start));
         const percent = Math.max(0, Math.min(100, Math.round(elapsed / (end - start) * 100)));
         text(fields.progressCurrent, formatClock(elapsed), '0:00');
         text(fields.progressTotal, formatClock(end - start), '0:00');
@@ -306,22 +306,37 @@
     if (mode === 'since' && Number.isFinite(end) && end > 0) {
       label = 'Ends at ' + new Date(end).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
     } else if (Number.isFinite(start) && start > 0 && !supportsProgress) {
-      label = timeAgo(start);
+      label = mode === 'elapsed' ? elapsedTime(start, now) : timeAgo(start, now);
     }
     text(fields.primaryTime, label);
+    if (label && mode === 'elapsed') fields.primaryTime.title = 'Started ' + timeAgo(start, now).replace(/^Started /, '');
+    else fields.primaryTime.removeAttribute('title');
     fields.primaryTime.hidden = !label || Boolean(fields.progress && !fields.progress.hidden);
   }
 
-  function timeAgo(startedAt) {
+  function elapsedTime(startedAt, now = Date.now()) {
     const start = Number(startedAt);
     if (!Number.isFinite(start) || start <= 0) return '';
-    const seconds = Math.max(0, Math.floor((Date.now() - start) / 1000));
+    return formatClock(Math.max(0, now - start)) + ' elapsed';
+  }
+
+  function startedLabel(startedAt, timestampMode, now = Date.now()) {
+    return String(timestampMode || '') === 'elapsed'
+      ? elapsedTime(startedAt, now)
+      : timeAgo(startedAt, now);
+  }
+
+  function timeAgo(startedAt, now = Date.now()) {
+    const start = Number(startedAt);
+    if (!Number.isFinite(start) || start <= 0) return '';
+    const seconds = Math.max(0, Math.floor((now - start) / 1000));
     if (seconds < 60) return 'Started just now';
     const minutes = Math.floor(seconds / 60);
     if (minutes < 60) return 'Started ' + minutes + ' min ago';
     const hours = Math.floor(minutes / 60);
     if (hours < 24) return 'Started ' + hours + ' hr ago';
-    return 'Started ' + Math.floor(hours / 24) + ' days ago';
+    const days = Math.floor(hours / 24);
+    return 'Started ' + days + (days === 1 ? ' day' : ' days') + ' ago';
   }
 
   function createActivityCard(activity) {
@@ -361,14 +376,16 @@
       copy.appendChild(subtitle);
     }
     const details = [];
-    const started = timeAgo(activity && activity.startedAt);
     const timestampMode = String(activity && activity.timestampMode || '');
+    const startedAt = Number(activity && activity.startedAt);
     const endsAt = Number(activity && activity.endsAt);
+    let started = '';
     if (timestampMode === 'since' && endsAt > Date.now()) {
       const until = new Date(endsAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
       details.push('Ends at ' + until);
-    } else if (started) {
-      details.push(started);
+    } else {
+      started = startedLabel(startedAt, timestampMode);
+      if (started) details.push(started);
     }
     const party = activity && activity.party;
     if (party && party.size && party.size[0] != null) {
@@ -378,7 +395,19 @@
     if (details.length) {
       const stamp = document.createElement('span');
       stamp.className = 'discord-dialog__activity-time';
-      stamp.textContent = details.join(' · ');
+      if (started) {
+        const startedTime = document.createElement('time');
+        startedTime.className = 'discord-dialog__activity-started';
+        startedTime.setAttribute('data-started-at', String(startedAt));
+        startedTime.setAttribute('data-timestamp-mode', timestampMode === 'elapsed' ? 'elapsed' : 'relative');
+        startedTime.setAttribute('datetime', new Date(startedAt).toISOString());
+        startedTime.title = 'Activity started ' + new Date(startedAt).toLocaleString();
+        startedTime.textContent = started;
+        stamp.appendChild(startedTime);
+        if (details.length > 1) stamp.appendChild(document.createTextNode(' · ' + details.slice(1).join(' · ')));
+      } else {
+        stamp.textContent = details.join(' · ');
+      }
       copy.appendChild(stamp);
     }
     card.appendChild(copy);
@@ -423,6 +452,16 @@
     }
     fields.extras.hidden = extras.length === 0;
     text(fields.extraCount, extras.length + (extras.length === 1 ? ' more activity' : ' more activities'));
+  }
+
+  function renderExtraActivityTimes(now = Date.now()) {
+    if (!fields.activities || typeof fields.activities.querySelectorAll !== 'function') return;
+    Array.from(fields.activities.querySelectorAll('.discord-dialog__activity-started')).forEach((node) => {
+      const start = Number(node.getAttribute('data-started-at'));
+      if (!Number.isFinite(start) || start <= 0) return;
+      const mode = node.getAttribute('data-timestamp-mode') === 'elapsed' ? 'elapsed' : 'relative';
+      text(node, startedLabel(start, mode, now));
+    });
   }
 
   function miniActivityText(snapshot, primary) {
@@ -665,7 +704,9 @@
     if (document.hidden || !liveSnapshot) return;
     const selected = selectedActivity(liveSnapshot);
     const activity = selected ? selected.item : null;
-    renderPrimaryTiming(activity);
+    const now = Date.now();
+    renderPrimaryTiming(activity, now);
+    renderExtraActivityTimes(now);
     const timing = renderTriggerPlayer(activity);
     const activityLabel = miniActivityText(liveSnapshot, activity);
     triggers.forEach((node) => node.setAttribute('aria-label', triggerAccessibleLabel(liveSnapshot, activityLabel, timing)));

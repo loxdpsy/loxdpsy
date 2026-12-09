@@ -369,6 +369,41 @@ test('the top-bar launcher keeps the themed cursor above the modal and restores 
   assert.equal(headerTrigger.focused, true);
 });
 
+test('game activity shows a live elapsed timer in the primary card and extra activity rows', () => {
+  const { window, ids, intervalCallbacks, setTime } = buildHarness();
+  const now = Date.now();
+  setTime(now);
+  window.dispatchEvent(new CustomEvent('loxdpsy:discord-presence', {
+    detail: {
+      displayName: 'Haytam', username: 'loxd_psy', status: 'online', connectionMode: 'live',
+      activities: [
+        {
+          kind: 'app', name: 'Kuro', eyebrow: 'Playing Kuro', title: 'Dans Kuro',
+          subtitle: 'Navigation dans la bibliothèque', startedAt: now - 305000, timestampMode: 'elapsed'
+        },
+        {
+          kind: 'app', name: 'Genshin Impact', eyebrow: 'Playing Genshin Impact', title: 'Spiral Abyss',
+          subtitle: 'Floor 12', startedAt: now - 420000, timestampMode: 'elapsed',
+          party: { size: [2, 4] }, joinable: true
+        }
+      ],
+      selectedIndex: 0
+    }
+  }));
+
+  assert.equal(ids.get('discord-dialog-primary-time').textContent, '5:05 elapsed');
+  assert.equal(ids.get('discord-dialog-primary-time').hidden, false);
+  const extraCard = ids.get('discord-dialog-activities').children[0];
+  const extraStarted = extraCard.querySelector('.discord-dialog__activity-started');
+  assert.equal(extraStarted.textContent, '7:00 elapsed');
+  assert.match(extraCard.textContent, /2 \/ 4 in party · Joinable/);
+
+  setTime(now + 1000);
+  intervalCallbacks.find((entry) => entry.delay === 1000).callback();
+  assert.equal(ids.get('discord-dialog-primary-time').textContent, '5:06 elapsed');
+  assert.equal(extraStarted.textContent, '7:01 elapsed');
+});
+
 test('Lanyard snapshots render music timing in the expanded launcher and refresh its progress each second', () => {
   const { window, ids, headerTrigger, intervalCallbacks, setTime } = buildHarness();
   const now = Date.now();

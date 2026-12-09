@@ -291,7 +291,7 @@ test('shared reading colors, footer controls, and Etherealmber labels stay acces
   assert.ok(refinements.includes('footer.footer .footer__legal-btn {'));
   assert.ok(refinements.includes('footer.footer .footer__service-pill {\n  min-height: 32px;'));
   assert.match(html, /atlas-bento\.css\?v=97["']/);
-  assert.match(html, /ui-refinements\.css\?v=124["']/);
+  assert.match(html, /ui-refinements\.css\?v=125["']/);
   assert.ok(refinements.includes('min-height: 44px;\n    text-align: center;'));
   assert.match(palettes['Don Garage'], /color-scheme:\s*light;/);
   assert.match(palettes['Don Studio'], /color-scheme:\s*dark;/);
@@ -342,9 +342,11 @@ test('intro replay keeps each page loader and mobile shortcut on the shared acti
   assert.match(runtime, /deskIntro && deskIntro\.click\) deskIntro\.click\(\)/);
 });
 
-test('tablet handbook controls wrap below chapter titles and the book stays full-width through 960px', () => {
-  assert.match(refinements, /@media \(min-width: 761px\) and \(max-width: 1180px\)[\s\S]*?\.gi-advbook__topbar\s*\{[\s\S]*?grid-template-columns: minmax\(0, 1fr\)/);
-  assert.match(refinements, /\.gi-advbook__toptools\s*\{[\s\S]*?flex-wrap: wrap !important/);
+test('tablet handbook chapter title and controls share one line while the book stays full-width through 960px', () => {
+  const chapterRow = refinements.slice(refinements.lastIndexOf('/* Keep the chapter heading and its controls on one shared line'));
+  assert.match(chapterRow, /@media \(min-width: 761px\) and \(max-width: 1180px\)[\s\S]*?\.gi-advbook__topbar\s*\{[\s\S]*?grid-template-columns: minmax\(0, 1fr\) auto !important/);
+  assert.match(chapterRow, /\.gi-advbook__toptools\s*\{[\s\S]*?grid-column: 2 !important;[\s\S]*?flex-wrap: nowrap !important/);
+  assert.match(chapterRow, /\.gi-subpills,[\s\S]*?#adv-subpills:not\(\[hidden\]\)\s*\{[\s\S]*?flex-wrap: nowrap !important/);
 
   const tabletBookStart = genshinCss.indexOf('@media (max-width:960px){');
   const tabletBookEnd = genshinCss.indexOf('@media (max-width:640px){', tabletBookStart);
@@ -352,6 +354,15 @@ test('tablet handbook controls wrap below chapter titles and the book stays full
   assert.match(tabletBook, /\.gi-advbook-outer\s*\{[^}]*flex-direction:column !important;[^}]*align-items:stretch !important/);
   assert.match(tabletBook, /\.gi-advbook__tabs\s*\{[^}]*width:100% !important;[^}]*max-width:100% !important/);
   assert.match(tabletBook, /\.gi-advbook__cover\s*\{[^}]*width:100% !important;[^}]*box-sizing:border-box !important/);
+});
+
+test('all five page canvases use the same desktop content rail and mobile gutters', () => {
+  const sharedRail = refinements.slice(refinements.lastIndexOf('/* One shared content rail keeps the Genshin'));
+  for (const selector of [
+    '#top > .hero__inner', '#etherealmber > .wrap', 'html[data-page="dontoliver"] #dontoliver > .dt-wrap', '#skirk > .wrap', '#asta > .wrap'
+  ]) assert.ok(sharedRail.includes(selector), `${selector} uses the shared page rail`);
+  assert.match(sharedRail, /width:min\(100% - clamp\(48px, 6vw, 96px\), var\(--maxw\)\) !important/);
+  assert.match(sharedRail, /padding-inline:max\(16px, env\(safe-area-inset-left, 0px\)\) max\(16px, env\(safe-area-inset-right, 0px\)\) !important/);
 });
 
 test('Discord dialog publishes live Lanyard details and renders multiple activity records', () => {
@@ -456,7 +467,7 @@ test('Discord activity art appears in the compact header and long labels marquee
   assert.ok(html.includes('<img class="nav__discord-thumb" id="nav-discord-art"'));
   assert.ok(html.includes('<span class="nav__discord-activity-track">'));
   assert.ok(html.includes('<span class="nav__discord-activity-copy" aria-hidden="true"></span>'));
-  assert.ok(html.includes('discord-activity-popover.js?v=112'));
+  assert.ok(html.includes('discord-activity-popover.js?v=113'));
   assert.match(popover, /updateTriggerArt\(artSrc \|\| cleanHttpsUrl\(primary\.secondaryArt\)\)/);
   assert.match(popover, /renderTriggerActivity\(activity, statusAndActivity\)/);
   assert.match(popover, /node\.classList\.toggle\('is-marquee', label\.length >= 18\)/);
