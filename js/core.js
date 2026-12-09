@@ -13593,8 +13593,14 @@
     const zone = $('nav-hover-zone');
     if (!nav) return;
 
+    const discordTrigger = (typeof nav.querySelector === 'function' && nav.querySelector('.nav__discord-btn')) || $('discord-activity-trigger');
     let navPeekTimer = null;
     let pointerInsideNav = false;
+    let pointerOnDiscord = false;
+    let pointerOnDiscordTouch = false;
+    let pointerRevealsDiscord = false;
+    let focusInsideNav = false;
+    let focusOnDiscord = false;
     let lastScrollY = window.scrollY || window.pageYOffset || 0;
     let accumDelta = 0;
     let lastDir = 0; // 1 = down, -1 = up
@@ -13613,10 +13619,34 @@
         nav.classList.remove('is-peek');
       } else {
         navPeekTimer = setTimeout(() => {
-          if (!pointerInsideNav) nav.classList.remove('is-peek');
+          if ((!pointerInsideNav && !focusInsideNav) || nav.classList.contains('is-discord-target')) nav.classList.remove('is-peek');
           navPeekTimer = null;
         }, 260);
       }
+    };
+
+    const isDiscordTarget = (target) => Boolean(
+      discordTrigger && target && (
+        target === discordTrigger ||
+        (typeof discordTrigger.contains === 'function' && discordTrigger.contains(target))
+      )
+    );
+    const isDiscordApproach = (event) => {
+      if (!discordTrigger || !event || typeof discordTrigger.getBoundingClientRect !== 'function') return false;
+      const x = Number(event.clientX);
+      const y = Number(event.clientY);
+      if (!Number.isFinite(x) || !Number.isFinite(y)) return false;
+      const rect = discordTrigger.getBoundingClientRect();
+      return x >= rect.left - 12 && x <= rect.right + 12 && y >= rect.top - 16 && y <= rect.bottom + 16;
+    };
+    const syncDiscordTarget = (expandWhenUntargeted) => {
+      const targeted = pointerOnDiscord || focusOnDiscord;
+      const revealPreview = pointerRevealsDiscord || (focusOnDiscord && !pointerOnDiscordTouch);
+      nav.classList.toggle('is-discord-target', targeted);
+      nav.classList.toggle('is-discord-preview', revealPreview);
+      if (targeted) setNavPeek(false, true);
+      else if (expandWhenUntargeted) setNavPeek(true, true);
+      return targeted;
     };
 
     const applyChromeState = (minimized, scrolledUp) => {
@@ -13666,13 +13696,52 @@
       }
     };
 
-    nav.addEventListener('pointerenter', () => { pointerInsideNav = true; setNavPeek(true, true); });
-    nav.addEventListener('pointerleave', () => { pointerInsideNav = false; setNavPeek(false, false); });
-    nav.addEventListener('focusin', () => setNavPeek(true, true));
-    nav.addEventListener('focusout', () => setNavPeek(false, false));
+    nav.addEventListener('pointerenter', () => { pointerInsideNav = true; });
+    nav.addEventListener('pointerover', (event) => {
+      pointerInsideNav = true;
+      pointerOnDiscord = isDiscordTarget(event && event.target);
+      pointerOnDiscordTouch = pointerOnDiscord && event.pointerType === 'touch';
+      pointerRevealsDiscord = pointerOnDiscord && event.pointerType !== 'touch';
+      syncDiscordTarget(true);
+    });
+    nav.addEventListener('pointerdown', (event) => {
+      if (!isDiscordTarget(event && event.target)) return;
+      pointerInsideNav = true;
+      pointerOnDiscord = true;
+      pointerOnDiscordTouch = event.pointerType === 'touch';
+      pointerRevealsDiscord = !pointerOnDiscordTouch;
+      syncDiscordTarget(false);
+    });
+    nav.addEventListener('pointerleave', () => {
+      pointerInsideNav = false;
+      pointerOnDiscord = false;
+      pointerOnDiscordTouch = false;
+      pointerRevealsDiscord = false;
+      if (syncDiscordTarget(false)) setNavPeek(false, true);
+      else if (focusInsideNav) setNavPeek(true, true);
+      else setNavPeek(false, false);
+    });
+    nav.addEventListener('focusin', (event) => {
+      focusInsideNav = true;
+      focusOnDiscord = isDiscordTarget(event && event.target);
+      syncDiscordTarget(true);
+    });
+    nav.addEventListener('focusout', (event) => {
+      const nextTarget = event && event.relatedTarget;
+      if (nextTarget && typeof nav.contains === 'function' && nav.contains(nextTarget)) return;
+      focusInsideNav = false;
+      focusOnDiscord = false;
+      if (syncDiscordTarget(false)) setNavPeek(false, true);
+      else if (pointerInsideNav) setNavPeek(true, true);
+      else setNavPeek(false, false);
+    });
     if (zone) {
-      zone.addEventListener('pointerenter', () => setNavPeek(true, true));
-      zone.addEventListener('pointerleave', () => { if (!pointerInsideNav) setNavPeek(false, false); });
+      zone.addEventListener('pointerenter', (event) => {
+        if (!isDiscordApproach(event)) setNavPeek(true, true);
+      });
+      zone.addEventListener('pointerleave', () => {
+        if (!pointerInsideNav && !focusInsideNav) setNavPeek(false, false);
+      });
     }
 
     if (typeof window.addEventListener === 'function') {
@@ -13681,8 +13750,9 @@
         const clientY = event && typeof event.clientY === 'number' ? event.clientY : 9999;
         if (!nav.classList.contains('is-compact')) return;
         if (clientY <= 68) {
-          setNavPeek(true, true);
-        } else if (!pointerInsideNav && clientY > 104 && nav.classList.contains('is-peek')) {
+          if (pointerOnDiscord || focusOnDiscord || isDiscordApproach(event)) setNavPeek(false, true);
+          else setNavPeek(true, true);
+        } else if (!pointerInsideNav && !focusInsideNav && clientY > 104 && nav.classList.contains('is-peek')) {
           setNavPeek(false, false);
         }
       }, { passive: true });

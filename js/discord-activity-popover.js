@@ -50,6 +50,7 @@
     offline: 'Offline',
     unknown: 'Status unavailable'
   };
+  const TRIGGER_TOOLTIP = 'Open Discord activity';
   let liveSnapshot = null;
   let connectionState = { mode: 'connecting', pingMs: null, lastLiveAt: 0 };
   let renderedActivityKey = '';
@@ -486,13 +487,11 @@
     }
 
     renderExtraActivities(snapshot, selected);
-    const announce = statusAndActivity ? statusAndActivity : statusLabel;
-    const label = 'Open Discord activity for ' + accountName + ' (@' + handle.replace(/^@/, '') + '): ' + statusLabel + (statusAndActivity ? ', ' + announce : '');
     triggers.forEach((node) => {
       node.setAttribute('data-presence', status);
       node.classList.toggle('has-activity', Boolean(statusAndActivity));
       node.setAttribute('aria-label', triggerAccessibleLabel(snapshot, statusAndActivity, triggerTiming));
-      node.setAttribute('data-tip', label);
+      node.setAttribute('data-tip', TRIGGER_TOOLTIP);
       const dot = node.querySelector('.nav__discord-dot');
       if (dot) dot.setAttribute('data-presence', status);
       const activity = node.querySelector('.nav__discord-activity');

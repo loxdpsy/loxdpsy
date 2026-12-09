@@ -3470,3 +3470,136 @@ header.nav#site-nav .nav__discord-player-track > span {
 @media (prefers-reduced-motion:reduce) {
   header.nav#site-nav .nav__discord-player-track > span { transition:none !important; }
 }
+
+/* The Discord launcher is its own peek target: reveal its live details without
+   opening the rest of the compact floating navigation. */
+@media (min-width: 769px) {
+  html header.nav#site-nav.is-compact.is-discord-target:not(.is-peek):not(.is-scroll-up) {
+    top: 10px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    padding-inline: 14px !important;
+    opacity: 1 !important;
+    transform: translateX(-50%) translateY(-2px) scale(.97) !important;
+  }
+  html header.nav#site-nav.is-compact.is-discord-target:not(.is-peek):not(.is-scroll-up) .nav__inner {
+    justify-content: center !important;
+    gap: clamp(10px, 1.2vw, 15px) !important;
+  }
+  html header.nav#site-nav.is-compact.is-discord-target:not(.is-peek):not(.is-scroll-up) .nav__page-tabs {
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: 0 !important;
+    flex: 0 0 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+  html header.nav#site-nav.is-compact.is-discord-target:not(.is-peek):not(.is-scroll-up) .nav__utils {
+    max-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+  html header.nav#site-nav.is-compact.is-discord-target:not(.is-peek):not(.is-scroll-up) .burger,
+  html header.nav#site-nav.is-compact.is-discord-target:not(.is-peek):not(.is-scroll-up) .brand__inv {
+    display: none !important;
+  }
+  html header.nav#site-nav.is-compact.is-discord-target:not(.is-peek):not(.is-scroll-up) .brand__pill-dot {
+    width: 6px !important;
+    opacity: 1 !important;
+    transform: rotate(45deg) scale(1) !important;
+  }
+  html header.nav#site-nav.is-compact.is-discord-target:not(.is-discord-preview):not(.is-peek):not(.is-scroll-up) .nav__discord-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    flex: 0 0 34px !important;
+  }
+  html header.nav#site-nav.is-compact.is-discord-target:not(.is-discord-preview):not(.is-peek):not(.is-scroll-up) .nav__discord-label,
+  html header.nav#site-nav.is-compact.is-discord-target:not(.is-discord-preview):not(.is-peek):not(.is-scroll-up) .nav__discord-activity,
+  html header.nav#site-nav.is-compact.is-discord-target:not(.is-discord-preview):not(.is-peek):not(.is-scroll-up) .nav__discord-player {
+    display: none !important;
+  }
+  html header.nav#site-nav.is-compact.is-discord-target.is-discord-preview:not(.is-peek):not(.is-scroll-up) .nav__discord-btn {
+    width: auto !important;
+    min-width: 40px !important;
+    max-width: min(360px, 46vw) !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 4px 8px !important;
+    gap: 6px !important;
+    flex: 0 1 auto !important;
+  }
+  html header.nav#site-nav.is-compact.is-discord-target.is-discord-preview:not(.is-peek):not(.is-scroll-up) .nav__discord-btn.has-activity .nav__discord-activity {
+    display: block !important;
+    flex: 0 1 auto !important;
+    max-width: min(270px, 35vw) !important;
+    min-width: 0 !important;
+  }
+  html header.nav#site-nav.is-compact.is-discord-target.is-discord-preview:not(.is-peek):not(.is-scroll-up) .nav__discord-btn.has-player {
+    display: grid !important;
+    grid-template-columns: 24px minmax(0, 1fr) 6px !important;
+    grid-template-rows: minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    justify-items: stretch !important;
+    column-gap: 7px !important;
+    row-gap: 2px !important;
+    min-width: min(185px, 40vw) !important;
+    max-width: min(360px, 46vw) !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 3px 8px !important;
+    text-align: left !important;
+  }
+  html header.nav#site-nav.is-compact.is-discord-target.is-discord-preview:not(.is-peek):not(.is-scroll-up) .nav__discord-btn.has-player > svg,
+  html header.nav#site-nav.is-compact.is-discord-target.is-discord-preview:not(.is-peek):not(.is-scroll-up) .nav__discord-btn.has-player .nav__discord-thumb {
+    grid-column: 1 !important;
+    grid-row: 1 / span 2 !important;
+    justify-self: center !important;
+    align-self: center !important;
+  }
+  html header.nav#site-nav.is-compact.is-discord-target.is-discord-preview:not(.is-peek):not(.is-scroll-up) .nav__discord-btn.has-player .nav__discord-label {
+    display: none !important;
+  }
+  html header.nav#site-nav.is-compact.is-discord-target.is-discord-preview:not(.is-peek):not(.is-scroll-up) .nav__discord-btn.has-player .nav__discord-activity {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    align-self: end !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    font-size: 10px !important;
+    line-height: 1.1 !important;
+  }
+  html header.nav#site-nav.is-compact.is-discord-target.is-discord-preview:not(.is-peek):not(.is-scroll-up) .nav__discord-btn.has-player .nav__discord-player {
+    display: grid !important;
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    align-self: start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  html header.nav#site-nav.is-compact.is-discord-target:not(.is-peek):not(.is-scroll-up) .nav__discord-dot {
+    display: none !important;
+  }
+}
+
+@media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
+  html header.nav#site-nav.is-compact.is-discord-target.is-discord-preview:not(.is-peek):not(.is-scroll-up) .nav__discord-activity.is-marquee .nav__discord-activity-track {
+    animation: discordTopbarActivityMarquee 17s linear infinite !important;
+  }
+}

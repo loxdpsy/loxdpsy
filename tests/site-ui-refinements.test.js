@@ -264,7 +264,7 @@ test('shared reading colors, footer controls, and Etherealmber labels stay acces
   assert.ok(refinements.includes('footer.footer .footer__legal-btn {'));
   assert.ok(refinements.includes('footer.footer .footer__service-pill {\n  min-height: 32px;'));
   assert.match(html, /atlas-bento\.css\?v=97["']/);
-  assert.match(html, /ui-refinements\.css\?v=116["']/);
+  assert.match(html, /ui-refinements\.css\?v=117["']/);
   assert.ok(refinements.includes('min-height: 44px;\n    text-align: center;'));
   assert.match(palettes['Don Garage'], /color-scheme:\s*light;/);
   assert.match(palettes['Don Studio'], /color-scheme:\s*dark;/);
@@ -367,13 +367,29 @@ test('compact desktop header keeps the artwork and launcher but hides only the r
   assert.match(popover, /node\.classList\.toggle\('has-activity', Boolean\(statusAndActivity\)\)/);
 });
 
+test('hovering or focusing Discord keeps the topbar compact while revealing its live preview', () => {
+  const targetStyles = refinements.slice(refinements.lastIndexOf('/* The Discord launcher is its own peek target'));
+  assert.match(core, /nav\.addEventListener\('pointerover',[\s\S]*?pointerOnDiscord = isDiscordTarget/);
+  assert.match(core, /nav\.addEventListener\('pointerdown',[\s\S]*?syncDiscordTarget\(false\)/);
+  assert.match(core, /nav\.addEventListener\('focusin',[\s\S]*?focusOnDiscord = isDiscordTarget/);
+  assert.match(core, /nav\.classList\.toggle\('is-discord-preview', revealPreview\)/);
+  assert.match(core, /pointerOnDiscord \|\| focusOnDiscord \|\| isDiscordApproach\(event\)/);
+  assert.match(targetStyles, /is-compact\.is-discord-target[^{}]*\.nav__page-tabs\s*\{[\s\S]*?width: 0 !important;[\s\S]*?pointer-events: none !important/);
+  assert.match(targetStyles, /is-discord-target:not\(\.is-discord-preview\)[^{}]*\.nav__discord-btn\s*\{[\s\S]*?display: inline-flex !important;[\s\S]*?width: 34px !important;/);
+  assert.match(targetStyles, /is-compact\.is-discord-target[^{}]*\.nav__discord-btn\.has-player\s*\{[\s\S]*?grid-template-columns: 24px minmax\(0, 1fr\) 6px/);
+  assert.match(targetStyles, /prefers-reduced-motion: no-preference\)[\s\S]*?is-compact\.is-discord-target[\s\S]*?animation: discordTopbarActivityMarquee 17s linear infinite/);
+  assert.match(popover, /const TRIGGER_TOOLTIP = 'Open Discord activity';/);
+  assert.match(popover, /node\.setAttribute\('data-tip', TRIGGER_TOOLTIP\)/);
+  assert.match(html, /id="discord-activity-trigger"[^>]*data-tip="Open Discord activity"/);
+});
+
 test('Discord activity art appears in the compact header and long labels marquee in the expanded header', () => {
   const compactStyles = refinements.slice(refinements.lastIndexOf('/* Compact desktop topbar:'));
   const previewStyles = refinements.slice(refinements.lastIndexOf('/* Recent Discord artwork'));
   assert.ok(html.includes('<img class="nav__discord-thumb" id="nav-discord-art"'));
   assert.ok(html.includes('<span class="nav__discord-activity-track">'));
   assert.ok(html.includes('<span class="nav__discord-activity-copy" aria-hidden="true"></span>'));
-  assert.ok(html.includes('discord-activity-popover.js?v=110'));
+  assert.ok(html.includes('discord-activity-popover.js?v=111'));
   assert.match(popover, /updateTriggerArt\(artSrc \|\| cleanHttpsUrl\(primary\.secondaryArt\)\)/);
   assert.match(popover, /renderTriggerActivity\(activity, statusAndActivity\)/);
   assert.match(popover, /node\.classList\.toggle\('is-marquee', label\.length >= 18\)/);

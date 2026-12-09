@@ -195,7 +195,7 @@ function buildHarness() {
 }
 
 test('the dialog follows the selected live activity and renders presence details safely', () => {
-  const { window, ids } = buildHarness();
+  const { window, ids, headerTrigger } = buildHarness();
   assert.equal(ids.has('gi-rpc-card'), false, 'the popup must not depend on the removed Genshin card');
   const presence = {
     displayName: 'Loxdpsy',
@@ -242,6 +242,8 @@ test('the dialog follows the selected live activity and renders presence details
 
   assert.equal(ids.get('discord-dialog-title').textContent, 'Loxdpsy');
   assert.equal(ids.get('discord-dialog-handle').textContent, '@loxd_psy');
+  assert.equal(headerTrigger.getAttribute('data-tip'), 'Open Discord activity');
+  assert.match(headerTrigger.getAttribute('aria-label'), /Open Discord activity for Loxdpsy/);
   assert.equal(ids.get('discord-dialog-presence').textContent, 'Online');
   assert.equal(ids.get('discord-dialog-connection-label').textContent, 'Live WebSocket · 42 ms');
   assert.equal(ids.get('discord-dialog-activity-title').textContent, 'Genshin Impact');
@@ -267,9 +269,13 @@ test('the dialog follows the selected live activity and renders presence details
 
 test('hover-like pointer events do not open the dialog; a click opens the modal', () => {
   const { ids, headerTrigger } = buildHarness();
+  assert.equal(headerTrigger.getAttribute('data-tip'), 'Open Discord activity');
   const pointerEnter = new Event('pointerenter');
   Object.defineProperty(pointerEnter, 'pointerType', { value: 'touch' });
   headerTrigger.dispatchEvent(pointerEnter);
+  const touchStart = new Event('pointerdown', { cancelable: true });
+  Object.defineProperty(touchStart, 'pointerType', { value: 'touch' });
+  headerTrigger.dispatchEvent(touchStart);
   assert.equal(ids.get('discord-activity-dialog').open, false);
 
   const tap = new Event('click', { cancelable: true });
@@ -387,6 +393,29 @@ test('Lanyard snapshots render music timing in the expanded launcher and refresh
   assert.match(activityPreview.textContent, /Spiral Abyss/);
   assert.equal(ids.get('nav-discord-player').hidden, true, 'the timing line is music-only');
   assert.equal(headerTrigger.classList.contains('has-player'), false);
+});
+
+test('long song titles keep their full accessible text and marquee across the launcher preview', () => {
+  const { window, ids, headerTrigger } = buildHarness();
+  const title = 'Leave This Moment (feat. Malcolm Todd)';
+  window.dispatchEvent(new CustomEvent('loxdpsy:discord-presence', {
+    detail: {
+      displayName: 'Haytam', username: 'loxd_psy', status: 'dnd', connectionMode: 'live',
+      activities: [{
+        kind: 'spotify', name: 'Spotify', eyebrow: 'Listening to Spotify', title,
+        subtitle: 'Don Toliver · Hardstone Psycho', isMusic: true
+      }],
+      selectedIndex: 0
+    }
+  }));
+
+  const preview = headerTrigger.querySelector('.nav__discord-activity');
+  const fullPreview = '♫ · ' + title + ' · Don Toliver';
+  assert.equal(ids.get('discord-dialog-activity-title').textContent, title);
+  assert.equal(preview.classList.contains('is-marquee'), true);
+  assert.deepEqual(preview.querySelectorAll('.nav__discord-activity-copy').map((copy) => copy.textContent), [fullPreview, fullPreview]);
+  assert.match(headerTrigger.getAttribute('aria-label'), /Leave This Moment \(feat\. Malcolm Todd\)/);
+  assert.equal(headerTrigger.getAttribute('data-tip'), 'Open Discord activity');
 });
 
 test('broken activity art falls back to the Discord mark and retries after the art changes', () => {
